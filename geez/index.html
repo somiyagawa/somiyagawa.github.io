@@ -24,7 +24,7 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:126px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 var(--ja);overflow-x:clip}
 .wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
@@ -125,7 +125,7 @@ label.tog input{width:20px;height:20px;accent-color:var(--red)}
 .syl.col{background:color-mix(in srgb,var(--blue) 12%,var(--bg))}
 .syl.sel{outline:3px solid var(--red);outline-offset:0}
 .syl.nil{visibility:hidden}
-.fdet{position:sticky;top:76px;display:grid;gap:6px}
+.fdet{position:sticky;top:124px;display:grid;gap:6px}
 .fdet .fbig{font-family:var(--eth);font-size:110px;line-height:1.1;text-align:center;background:var(--bg);border-radius:12px;border:1px solid var(--line)}
 .fdet .ftr{font-family:var(--lat);color:var(--blue);font-size:30px;text-align:center}
 .fdet dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px}
@@ -380,6 +380,50 @@ h1{font-size:34px}
 .ilx .il .w{cursor:default}
 .ilx .trans{font-size:17px;margin:10px 0 4px}
 .ilx .n{margin:0}
+.switchbar{display:flex;align-items:center;gap:18px;padding-top:1px;padding-bottom:9px;font-size:14px;line-height:1.35}
+.schoice{display:flex;border:1px solid var(--line);border-radius:9px;background:var(--pan);padding:2px}
+.switchbar button,#guideClose{font:inherit;font-weight:700;min-height:34px;padding:4px 12px;border-radius:7px;background:none;border:0;color:var(--ink);cursor:pointer}
+.schoice button span{font:normal 18px/1 var(--lat);margin-left:6px;word-spacing:2px}
+.schoice button[aria-pressed=true]{background:var(--band);color:#fff}
+.accentToggle{display:flex;align-items:center;gap:6px;min-height:38px;cursor:pointer;white-space:nowrap}
+#stressOn{width:18px;height:18px;margin:0;accent-color:var(--red);cursor:pointer}
+#wordSample{font-size:17px}
+#wordSample .tr{margin-left:4px}
+#schemeHelp{margin-left:auto;padding:4px;color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+#schemeGuide{width:min(640px,94vw);max-height:86dvh;padding:0 clamp(13px,3vw,26px) 12px;border:1px solid var(--line);border-radius:15px;background:var(--bg);color:var(--ink);font-size:16px;overscroll-behavior:contain}
+#schemeGuide::backdrop{background:#180c0b99}
+.guideTop{position:sticky;top:0;padding:14px 0 10px;display:flex;align-items:center;justify-content:space-between;background:var(--bg);gap:6px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.guideTop h2{font-size:clamp(19px,4vw,25px);margin:0;color:var(--red)}
+#guideClose{background:var(--pan);border:1px solid var(--line);font-size:14px;white-space:nowrap}
+table.compare{width:100%;min-width:0;border-collapse:collapse;margin:0 0 16px;table-layout:fixed;font-size:17px}
+.compare caption{text-align:left;font-weight:700;margin-bottom:6px}
+.compare tr>*{padding:6px 0;text-align:center;white-space:nowrap;border:0;border-bottom:1px solid var(--line)}
+.compare tr>th{font:700 14px var(--ja);color:var(--ink)}
+.compare tr>:first-child{text-align:left;width:6.8em;font-size:14px}
+.compare tr>:is(:nth-child(2),:nth-child(5),:nth-child(7)){background:var(--pan);color:var(--red);font-weight:700}
+.stress{text-decoration:underline .12em var(--red);text-decoration-skip-ink:none;text-underline-offset:.15em}
+.hideStress :is(main,#wordSample) .stress{ text-decoration:none }
+#stressGuide{scroll-margin-top:8px}
+#stressGuide .tr{white-space:nowrap}
+#stressGuide li{margin-bottom:8px}
+@media(max-width:760px){
+.switchbar{gap:8px;justify-content:space-between;padding-inline:max(3vw,8px);font-size:13px}
+.switchbar button{padding-inline:9px}
+.schoice button span,#wordSample,#schemeHelp span{display:none}
+#schemeHelp{margin:0}
+.accentToggle{gap:4px}
+}
+@media(max-width:410px){
+.switchbar{gap:4px;font-size:12px}
+.switchbar button{padding-inline:7px}
+.compare tr>:first-child{width:6.1em;font-size:12px}
+table.compare{font-size:15px}
+}
+@media(max-width:335px){
+.switchbar{padding-inline:4px;gap:2px}
+.switchbar button{padding-inline:4px}
+#stressOn{width:14px;height:14px}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -397,7 +441,33 @@ h1{font-size:34px}
 </header>
 <svg class="harag" aria-hidden="true" focusable="false"><defs><pattern id="hp" width="36" height="24" patternUnits="userSpaceOnUse"><rect width="36" height="24" fill="var(--band)"/><path d="M0 6C9 6 9 18 18 18S27 6 36 6" fill="none" stroke="#2a0709" stroke-width="6"/><path d="M0 6C9 6 9 18 18 18S27 6 36 6" fill="none" stroke="var(--gold)" stroke-width="3"/><path d="M0 18C9 18 9 6 18 6S27 18 36 18" fill="none" stroke="#2a0709" stroke-width="6"/><path d="M0 18C9 18 9 6 18 6S27 18 36 18" fill="none" stroke="#ffffff" stroke-width="3"/><circle cx="18" cy="12" r="2" fill="var(--gold)"/></pattern></defs><rect width="100%" height="24" fill="url(#hp)"/></svg>
 
-<nav class="rail" aria-label="レッスン"><div class="row" id="rail"></div></nav>
+<nav class="rail" aria-label="レッスン"><div class="row" id="rail"></div>
+<div class="switchbar wrap" aria-label="翻字と発音の設定">
+<div class="schoice" role="group" aria-label="翻字方式">
+<button type="button" data-scheme="book" aria-pressed="true">教材式<span> a ā ə</span></button>
+<button type="button" data-scheme="aeth" aria-pressed="false">Aethiopica<span> ä a ǝ</span></button>
+</div>
+<label class="accentToggle"><input type="checkbox" id="stressOn" checked>アクセント</label>
+<span id="wordSample" aria-live="polite"><span class="eth">ነገረ</span> <span class="tr">nag<span class="stress">a</span>ra</span></span>
+<button type="button" id="schemeHelp" aria-haspopup="dialog" aria-controls="schemeGuide">対照表<span>と解説</span></button>
+</div></nav>
+<dialog id="schemeGuide" aria-labelledby="schemeTitle">
+<div class="guideTop"><h2 id="schemeTitle">翻字とアクセント</h2><button type="button" id="guideClose" autofocus>閉じる</button></div>
+<p>画面上部のボタンで、全課の翻字とローマ字入力を切り替えられます。同じ音でも、文献によって母音の書き方が違います。</p>
+<table class="compare">
+<caption>ገ の行で比べる</caption>
+<thead><tr><th scope="col">段</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead>
+<tbody>
+<tr class="eth"><th scope="row">文字</th><td>ገ</td><td>ጉ</td><td>ጊ</td><td>ጋ</td><td>ጌ</td><td>ግ</td><td>ጎ</td></tr>
+<tr class="tr"><th scope="row">教材式</th><td>ga</td><td>gu</td><td>gi</td><td>gā</td><td>ge</td><td>gə</td><td>go</td></tr>
+<tr class="tr"><th scope="row">Aethiopica</th><td>gä</td><td>gu</td><td>gi</td><td>ga</td><td>ge</td><td>gǝ</td><td>go</td></tr>
+</tbody></table>
+<p>エチオピア学の学術誌『Aethiopica』の方式では、第1段に <b class="tr">ä</b>、第4段に <b class="tr">a</b>、第6段に母音があれば <b class="tr">ǝ</b> を使います。母音のない <span class="eth">ግ</span> はどちらでも <span class="tr">g</span> です。</p>
+<p>たとえば <span class="eth">ሰማይ</span>「天」は教材式で <span class="tr">samāy</span>、Aethiopica 式で <span class="tr">sämay</span>。重子音はどちらでも重ねて書きます。<span class="eth">ቀደሰ</span>「聖別した」は <span class="tr">qaddasa</span> と <span class="tr">qäddäsä</span> です。</p>
+<p><b>喉音の例外</b>　<span class="tr">h ḥ ḫ ʾ ʿ</span> の直後は第1段も <span class="tr">a</span> です。<span class="eth">ሐ</span> と <span class="eth">ሓ</span> はともに <span class="tr">ḥa</span>。唇音化した <span class="eth">ኈ</span> と <span class="eth">ኋ</span> は <span class="tr">ḫʷä</span> と <span class="tr">ḫʷa</span> に分かれます。</p>
+<p><b>アクセント</b>　下線の母音を含む音節を強く読みます。<span class="eth">ነገረ</span>「彼は話した」なら <span class="tr">nag<span class="stress">a</span>ra</span> ／ <span class="tr">näg<span class="stress">ä</span>rä</span>。ゲエズ文字には強勢を書きません。教材では伝統的な読み方の一つを示し、判定を保留した語には印を付けていません。<a href="#sounds" id="accentLink">「発音」で規則と例を見る</a></p>
+<p class="small mut">教材式は Lambdin（1978）の第1・4段の表記を採り、第5・6段には原著の <span class="tr">ē e</span> に代えて <span class="tr">e ə</span> を用います（Tropper &amp; Hasselbach-Andee 2021、3.2.4節）。対照には <a href="https://journals.sub.uni-hamburg.de/toc-aethiopica/Miscellaneous/Aethiopica_Transliteration.pdf" target="_blank" rel="noopener noreferrer">『Aethiopica』翻字表（1〜3頁）</a>を参照しました。</p>
+</dialog>
 
 <main>
 
@@ -429,7 +499,7 @@ h1{font-size:34px}
 <h3>このサイトの進み方</h3>
 <p>上のバーか下の一覧から、順番に進むのがおすすめです。各課の最後で「この課を完了」を押すと、このブラウザに記録されます。</p>
 <div class="map" id="map"></div>
-<p class="note small">翻字は Lambdin (1978) の方式に従い、第1段を <span class="tr">a</span>、第4段を <span class="tr">ā</span> と書きます。エチオピア学の多くの文献（<i>Encyclopaedia Aethiopica</i> など）は同じ母音を <span class="tr">ä</span>／<span class="tr">a</span> と書くので、他の本を読むときは読み替えてください。「作例」と記した例文は学習用に作ったもので、文献からの引用には出典を付けています。</p>
+<p class="note small" data-fixed>上の「教材式」と「Aethiopica」で翻字を切り替えられます。<span class="eth">ገ</span> は <span class="tr">ga</span> と <span class="tr">gä</span>、<span class="eth">ጋ</span> は <span class="tr">gā</span> と <span class="tr">ga</span> に対応します。「対照表」で違いを確認できます。下線は強く読む母音の目安です。詳しくは<a href="#sounds">「発音」</a>へ。「作例」と記した例文は学習用に作ったもので、文献からの引用には出典を付けています。</p>
 </div></section>
 
 <!-- 1 -->
@@ -440,7 +510,7 @@ h1{font-size:34px}
 <div>
 <p>ゲエズ文字（<span class="eth">ፊደል</span> <span class="tr">fidal</span>「文字」）は、もともと南アラビア文字と同じく子音だけを書く文字でした。4世紀ごろ、子音字の形を少し変えて母音を示すしくみが生まれます。1つの子音について7つの形があり、これを<b>段（オーダー）</b>と呼びます。</p>
 <p>各段には伝統的な名前があります。第3段から第7段の名前は、ゲエズ語の序数そのもの（<span class="eth">ሣልስ</span>「3番目」… <span class="eth">ሳብዕ</span>「7番目」）です。第2段の <span class="eth">ካዕብ</span> は、副詞 <span class="eth">ካዕበ</span> <span class="tr">kāʿəba</span>「2度・再び」と同じ語根 k-ʿ-b（「重ねる・繰り返す」）の語で、序数の「2番目」（<span class="eth">ካልእ</span> <span class="tr">kāləʾ</span>）とは別の語です。第1段だけは言語と同じ <span class="eth">ግዕዝ</span> と呼ばれます。</p>
-<p class="note">言語学の用語「アブギダ（abugida）」は、エチオピア文字のもう一つの唱え方 <span class="eth">አ ቡ ጊ ዳ</span> <span class="tr">ʾa bu gi dā</span> から、文字研究者 P. T. Daniels が採ったものです。この唱え方では、子音をヘブライ文字やギリシア文字と同じ ʾ・b・g・d の順に並べ、母音を第1・2・3・4段と1つずつ進めます（ふつうの並び順は <span class="eth">ሀ ለ ሐ መ</span> …）。4つ目の <span class="eth">ዳ</span> は第4段なので、このサイトの翻字では <span class="tr">dā</span> です（用語の綴り abugida は、第4段を a と書く方式によるもの）。</p>
+<p class="note">言語学の用語「アブギダ（abugida）」は、エチオピア文字のもう一つの唱え方 <span class="eth">አ ቡ ጊ ዳ</span> <span class="tr">ʾa bu gi dā</span> から、文字研究者 P. T. Daniels が採ったものです。この唱え方では、子音をヘブライ文字やギリシア文字と同じ ʾ・b・g・d の順に並べ、母音を第1・2・3・4段と1つずつ進めます（ふつうの並び順は <span class="eth">ሀ ለ ሐ መ</span> …）。4つ目の <span class="eth">ዳ</span> は第4段なので、<span data-fixed>教材式で <span class="tr">dā</span>、Aethiopica 式で <span class="tr">da</span> と書きます。用語の綴り abugida も、第4段を a と書く方式に対応します。</span></p>
 </div>
 <div class="scroll"><table class="tbl stack">
 <thead><tr><th>段</th><th>名前</th><th>母音</th><th>形の目安</th></tr></thead>
@@ -481,7 +551,7 @@ h1{font-size:34px}
 </div>
 <label class="tog"><input type="checkbox" id="fShowT" checked> ローマ字を表示</label>
 <span class="small mut">段の見出しを押すと、同じ段の字に色が付きます。</span>
-<p class="note small">ここで扱う伝統的な読み方では、喉音の5行（<span class="eth">ሀ ሐ ኀ አ ዐ</span>）の第1段と第4段は、どちらも母音が [a] です。たとえば <span class="eth">ሐ</span> <span class="tr">ḥa</span> と <span class="eth">ሓ</span> <span class="tr">ḥā</span> は、ともに [ha] と読み、翻字では区別します（Shelemay・Jeffery・Monson 1993, p. 55）。</p>
+<p class="note small">ここで扱う伝統的な読み方では、喉音の5行（<span class="eth">ሀ ሐ ኀ አ ዐ</span>）の第1段と第4段は、どちらも母音が [a] です。たとえば <span class="eth">ሐ</span> <span class="tr">ḥa</span> と <span class="eth">ሓ</span> <span class="tr">ḥā</span> は、ともに [ha] と読みます。<span data-fixed>教材式では ḥa と ḥā を区別しますが、Aethiopica 式ではどちらも ḥa です</span>（Shelemay・Jeffery・Monson 1993, p. 55）。</p>
 <div class="fgrid">
 <div>
 <div class="scroll" id="fTab"></div>
@@ -536,9 +606,20 @@ h1{font-size:34px}
 <div class="two">
 <div class="vowchart" id="vowChart"></div>
 <div>
-<p>第1段 <span class="tr">a</span> は [ä]（アとエの中間の弱い音）、第4段 <span class="tr">ā</span> は [a]。古くは長短の対立だったと考えられ、翻字で <span class="tr">ā</span> と書くのはそのためです。</p>
+<p>ふつう、第1段 <span class="tr">a</span> は [ä]（アとエの中間の弱い音）、第4段 <span class="tr">ā</span> は [a] と読みます。古くは長短の対立だったと考えられ、教材式の第4段には長音記号が付きます。喉音の5行では第1段も [a] と読みます。</p>
 <p>第6段 <span class="tr">ə</span> は [ɨ]（唇を丸めずに言う「ウ」に近い）か、母音なし。前後の音によっては「イ」に近く響くこともあります（<span class="eth">እግዚአብሔር</span> <span class="tr">ʾƎgziʾabḥer</span> の語頭 <span class="eth">እ</span> <span class="tr">ʾə</span> は、しばしば「イグズィアブヘル」の「イ」と聞こえる）。</p>
 </div>
+</div>
+<div class="card" id="stressGuide">
+<h3 style="margin-top:0">アクセントはどこに置く？</h3>
+<p>下線が付いた母音を含む音節を、少し強く読みましょう。上の「アクセント」で下線を隠して、自分で読んでから確かめることもできます。</p>
+<ul>
+<li><b>名詞と形容詞</b>　単独で読む見出し形では、原則として最後の音節に強勢があります。<span class="eth">ንጉሥ</span> <span class="tr">nəg<span class="stress">u</span>ś</span>「王」に対格の <span class="tr">-a</span> を付けた <span class="eth">ንጉሠ</span> <span class="tr">nəg<span class="stress">u</span>śa</span>「王を」でも、強く読む母音は <span class="tr">u</span> のままです。</li>
+<li><b>動詞</b>　目的語の接尾辞が付かない定形では、原則として後ろから2音節目を強く読みます。たとえば <span class="eth">ነገረ</span> <span class="tr">nag<span class="stress">a</span>ra</span>「彼は話した」と <span class="eth">ይነግር</span> <span class="tr">yən<span class="stress">a</span>ggər</span>「彼は話す」です。完了形の2人称女性複数は例外で、<span class="eth">ነገርክን</span> <span class="tr">nagark<span class="stress">ə</span>n</span>「あなたたち（女性）は話した」の最後の音節に強勢があります。</li>
+</ul>
+<p class="small">数えるのは母音のある音節です。第6段が子音だけを表すときは数えません。子音の分類でいう「強勢音」（放出音）と、語の中でどの音節を強く読むかは別の話です。</p>
+<p class="small mut">ゲエズ文字にはアクセントの印がなく、古代の強勢位置は確定していません。ここでは Mittwoch（1926）が記録した伝統的な読み方の一つを採り、語ごとに主強勢の目安を示します。短い前置詞や連語形では強勢が弱まったり失われたりします。無印には、接尾辞が付いた語など、位置の判断を保留したものも含みます。</p>
+<p class="small mut">参照　Lambdin（1978）p. 5, C. Stress、<a href="https://doi.org/10.4324/9780429025563-6" target="_blank" rel="noopener noreferrer">Butts（2019）p. 123・注3</a>、Tropper &amp; Hasselbach-Andee（2021）<a href="https://doi.org/10.5325/jj.22136020.6" target="_blank" rel="noopener noreferrer">3.5節、pp. 37–39</a>、4.1.1節。</p>
 </div>
 <h3>確認問題</h3>
 <div class="card" data-check="sounds"></div>
@@ -599,7 +680,7 @@ h1{font-size:34px}
 <div>
 <h3 style="margin-top:0">格</h3>
 <p>主格（主語）は語尾なし、対格（目的語）は <span class="tr">-a</span>。語順は「動詞 − 主語 − 目的語」が基本です。</p>
-<div class="ex"><span class="eth">ርእየ ፡ ብእሲ ፡ ንጉሠ ።</span><span class="tr">rəʾya bəʾəsi nəguśa</span></div>
+<div class="ex"><span class="eth">ርእየ ፡ ብእሲ ፡ ንጉሠ ።</span><span class="tr">r<span class="stress">ə</span>ʾya bəʾəs<span class="stress">i</span> nəg<span class="stress">u</span>śa</span></div>
 <p class="small">見た − 男が − 王を「男は王を見た」（作例）</p>
 <p class="small mut">固有名詞や母音で終わる名詞などには、対格語尾が付かないものもあります。</p>
 </div>
@@ -733,7 +814,7 @@ h1{font-size:34px}
 <!-- 11 -->
 <section class="lesson" id="L-reading" data-id="reading"><div class="wrap">
 <h2><span class="no">11</span>読んでみよう</h2>
-<p class="goal">ここまでの知識で、聖書の有名な箇所を読みます。単語を押すと解説が出ます。</p>
+<p class="goal">ここまでの知識で、聖書の有名な箇所を読みます。単語を押すと解説が出ます。下線は強く読む母音の目安です。連語形など、下線を付けていない語もあります。</p>
 <div>
 <label class="tog"><input type="checkbox" id="rdT" checked> 翻字</label>
 <label class="tog"><input type="checkbox" id="rdG" checked> 文法グロス</label>
@@ -746,7 +827,7 @@ h1{font-size:34px}
 <!-- 12 -->
 <section class="lesson" id="L-words" data-id="words"><div class="wrap">
 <h2><span class="no">12</span>単語帳</h2>
-<p class="goal">基本語彙をカードで覚えます。カードを押すと裏返ります。「覚えた」はこのブラウザに記録されます。</p>
+<p class="goal">基本語彙をカードで覚えます。カードを押すと裏返ります。「覚えた」はこのブラウザに記録されます。下線は強く読む母音の目安です。機能語は強勢の表示を省いています。</p>
 <div class="chips" id="vCat" role="group" aria-label="分類"></div>
 <div class="two">
 <div>
@@ -780,7 +861,9 @@ h1{font-size:34px}
 <label class="tog"><input type="checkbox" id="tCap" checked> 大文字を代用キーとして使う</label>
 <div class="out" id="tOut" aria-live="polite"></div>
 <div class="chips"><button class="btn" type="button" id="tCopy">ゲエズ文字をコピー</button><span class="small mut" id="tMsg"></span></div>
-<p class="small mut">キーボードだけで打つときの代用：H=ḥ x=ḫ S=ś T=ṭ P=p̣ C=ṣ D=ṣ́ '=ʾ `=ʿ @=ə A または aa=ā W=ʷ（qW → qʷ）。固有名詞の大文字を含む翻字（<span class="tr">ʾAdām</span>、<span class="tr">Dāwit</span> など）を貼るときは「大文字を代用キーとして使う」を外してください。母音のない子音は第6段になり、同じ子音が2つ続くと1文字にまとめます（重子音は書かないため。<span class="tr">ggʷ</span> のような唇軟口蓋音の重なりも同じ）。ハイフンは無視します。<span class="tr">ä</span> は第1段の <span class="tr">a</span> として読むので、第4段を <span class="tr">a</span> と書く方式（<i>Encyclopaedia Aethiopica</i> など）の翻字は、第4段を <span class="tr">ā</span> に直してから入れてください。</p>
+<p class="small mut">キーボードだけで打つときの代用：H=ḥ x=ḫ S=ś T=ṭ P=p̣ C=ṣ D=ṣ́ '=ʾ `=ʿ @=ə A または aa で第4段 W=ʷ（qW → qʷ）。固有名詞の大文字を含む翻字（<span class="tr">ʾAdām</span>、<span class="tr">Dāwit</span> など）を貼るときは「大文字を代用キーとして使う」を外してください。母音のない子音は第6段になり、同じ子音が2つ続くと1文字にまとめます（重子音は書かないため。<span class="tr">ggʷ</span> のような唇軟口蓋音の重なりも同じ）。ハイフンは無視します。</p>
+<p class="note small" data-fixed data-mode-note="book">教材式では <span class="tr">ga → ገ</span>、<span class="tr">gā → ጋ</span> です。第1段には <span class="tr">ä</span> も使えます。</p>
+<p class="note small" data-fixed data-mode-note="aeth" hidden>Aethiopica 式では <span class="tr">gä → ገ</span>、<span class="tr">ga → ጋ</span> です。喉音の直後の <span class="tr">a</span> は第1段を優先します。第4段を指定したいときだけ <span class="tr">ā</span> と入力してください（<span class="tr">ḥa → ሐ</span>、<span class="tr">ḥā → ሓ</span>）。</p>
 </div>
 <div class="card">
 <label for="rIn"><b>ゲエズ文字 → 翻字</b></label>
@@ -985,7 +1068,7 @@ h1{font-size:34px}
 <div>
 <p><b>中空動詞</b>（第2語根が w・y）：w の動詞は、完了が <span class="tr">CoCa</span>（<span class="eth">ኮነ</span> <span class="tr">kona</span>）、未完了で w が子音として戻り（<span class="eth">ይከውን</span> <span class="tr">yəkawwən</span>）、接続法・命令は <span class="tr">u</span>（<span class="eth">ይኩን</span> <span class="tr">yəkun</span>, <span class="eth">ኩን</span> <span class="tr">kun</span>）。y の動詞は同じ型で、o が e に、u が i になります（<span class="eth">ሤመ</span> <span class="tr">śema</span>「任命する」、<span class="eth">ይሠይም</span> <span class="tr">yəśayyəm</span>、<span class="eth">ይሢም</span> <span class="tr">yəśim</span>）。</p>
 <p><b>第1語根が w の動詞</b>：多くの動詞で、接続法と命令の w が落ちます（<span class="eth">ወረደ</span> → <span class="eth">ይረድ</span> <span class="tr">yərad</span>、<span class="eth">ረድ</span> <span class="tr">rad</span>）。未完了では w が残ります（<span class="eth">ይወርድ</span> <span class="tr">yəwarrəd</span>）。</p>
-<p><b>喉音を含む動詞</b>：第2・第3語根が喉音（ʾ ʿ ḥ ḫ h）の動詞は、接続法・命令の語幹母音がふつう ə ではなく a になります（<span class="tr">yəqtal</span> 型）。さらに第3語根の喉音が音節を閉じると、その前の a は長い ā になります（<span class="eth">ይስማዕ</span> <span class="tr">yəsmāʿ</span>、<span class="eth">ይምጻእ</span> <span class="tr">yəmṣāʾ</span>。名詞 <span class="eth">ሰማዕት</span> <span class="tr">samāʿt</span>「証人」も同じ）。</p>
+<p><b>喉音を含む動詞</b>：第2・第3語根が喉音（ʾ ʿ ḥ ḫ h）の動詞は、接続法・命令の語幹母音がふつう ə ではなく a になります（<span class="tr">yəqtal</span> 型）。さらに第3語根の喉音が音節を閉じると、その前の第1段 a は第4段 ā になります（<span class="eth">ይስማዕ</span> <span class="tr">yəsmāʿ</span>、<span class="eth">ይምጻእ</span> <span class="tr">yəmṣāʾ</span>。名詞 <span class="eth">ሰማዕት</span> <span class="tr">samāʿt</span>「証人」も同じ）。</p>
 </div>
 </div>
 <div class="scroll" style="margin-top:18px"><table class="tbl stack" id="wkTab"><thead><tr><th>完了</th><th>未完了</th><th>接続法</th><th>命令（男単）</th><th>種類</th></tr></thead><tbody></tbody></table></div>
@@ -1072,6 +1155,7 @@ h1{font-size:34px}
 <p><b>参考文献</b>　T. O. Lambdin, <i>Introduction to Classical Ethiopic (Geʿez)</i>, Harvard Semitic Studies 24, 1978／A. Dillmann, <i>Ethiopic Grammar</i>, 2nd ed. by C. Bezold, tr. J. A. Crichton, 1907／W. Leslau, <i>Comparative Dictionary of Geʿez</i>, 1987／Beta maṣāḥǝft（オンライン版 Dillmann 辞書）／J. Tropper &amp; R. Hasselbach-Andee, <a href="https://www.eisenbrauns.org/books/titles/978-1-57506-841-1.html" target="_blank" rel="noopener noreferrer"><i>Classical Ethiopic</i></a>, 2021, §2.3.2／K. K. Shelemay, P. Jeffery &amp; I. Monson, <a href="https://doi.org/10.1017/S0261127900000140" target="_blank" rel="noopener noreferrer">“Oral and Written Transmission in Ethiopian Christian Chant”</a>, <i>Early Music History</i> 12, 1993, pp. 55–117。</p>
 <p>聖書本文はエチオピア教会で伝承される本文に拠ります。版・写本により異同があります。進み具合、メモ、カードの記録、書き込みは、お使いのブラウザに保存されます。別の端末や別のサイトとは同期されません。</p>
 <details id="changelog"><summary>更新履歴</summary><ul>
+<li>2026-12-13　「発音」と「変換ツール」を点検。教材式と Aethiopica 式の切り替えと対照表を追加。入力と採点も両方式に対応。単語帳、活用表、読解などに伝統的な読み方の主強勢を下線で表示。要確認　目的語・所有接尾辞を伴う語などの個別の強勢位置。</li>
 <li>2026-12-13：「文字表」「文字の覚え方」を点検。同音字30字の参照先を同じ段に修正し、喉音の第1段、第6段の母音の有無、<span class="eth">ባ</span> と <span class="eth">ቦ</span> の見分け方を整理。確認問題3問を追加し、スマートフォンで説明とペンボタンが重なる箇所を修正。</li>
 <li>2026-12-13：唇軟口蓋音の重子音は <span class="tr">ggʷ</span> の形で統一（Lambdin 1978, p. 4）。ヨハネ 14:6 にアスマラ刊本（1920年頃、209頁）の並列形 <span class="eth">ፍኖት ወጽድቅ ወሕይወት</span> を併記。要確認：Wechsler 校訂本の同節の読み。</li>
 <li>2026-12-13：「はじめに」「文字のしくみ」を点検。第4段の字の翻字を訂正（段の名前 <span class="eth">ካዕብ</span> kaʿəb → kāʿəb、アブギダの唱え方 <span class="eth">አ ቡ ጊ ዳ</span> ʾa bu gi da → ʾa bu gi dā。Beta maṣāḥǝft の項目名も ʾAbugidā）。用語の綴り abugida は第4段を a と書く方式によることを補足。「はじめに」は誤りなし。</li>
@@ -1083,7 +1167,6 @@ h1{font-size:34px}
 <li>2026-12-10：「読んでみよう」「関係節」を点検。福音書の本文（ヨハネ 1:1・3:16・6:35、マタイ 5:3・5:4・6:9–10）を YouVersion 所収のゲエズ語新約（ሐዲስ ኪዳን በልሳነ ግእዝ）と照合して異同なし、出典を明記。創世記 1:1 を八書の電子テクスト（R. HaCohen、Beta maṣāḥǝft 所収）に合わせて <span class="eth">በቀዳሚ</span> ba-qadāmi に改め、<span class="eth">እግዚአብሔር</span> の語構成の説明を訂正（ʾəgziʾ ＋ ʾabḥer ではなく、連語形 ʾəgziʾa ＋ <span class="eth">ብሔር</span> bəḥer「地域・国」）。関係節の課のマタイ 5:4 で省かれていた <span class="eth">ይእዜ</span>「いま」を補った。要確認：<span class="eth">በ</span> のない「ቀዳሚ ገብረ …」で始まる版の有無、詩編 2:7 の <span class="eth">ይቤለኒ</span>（後半 ወልድየ አንተ ወአነ ዮም ወለድኩከ はヘブライ 1:5 の引用と一致）、<span class="eth">የዋህ</span> の重子音 yawwāh（Dillmann の辞書には翻字なし）。</li>
 <li>2026-12-10：「読んでみよう」にマタイ 5:5「柔和な人々は幸いである」を追加（目的語の予告 <span class="eth">ይወርስዋ ፡ ለምድር</span> と、-u で終わる動詞に付く目的語接尾辞 -əwwā）。</li>
 <li>2026-12-08：「動詞 3 いろいろな動詞」「語根と派生」を点検。中空動詞の説明を訂正（完了 CoCa・接続法 u は第2語根 w の型で、y の型では o → e、u → i）、第2語根 y の例 <span class="eth">ሤመ</span> śema「任命する」を表とドリルに追加（接続法 <span class="eth">ይሢም</span> は Dillmann の辞書、Beta maṣāḥǝft 版で確認）。第1語根 w の動詞で w が落ちるのは「多くの動詞」と限定し、喉音動詞の説明を正確に（接続法の語幹母音 a と、音節を閉じる喉音の前の ā）。詩編 1:1 の引用形を <span class="eth">ወዘኢቆመ</span> に。「語根と派生」は誤りなし。要確認：派生語幹 L の和名「接触」（Lambdin は Type C と呼ぶ）。</li>
-<li>2026-12-08：「動詞 3 いろいろな動詞」に確認問題3問を追加（<span class="eth">ቆመ</span> の未完了形 <span class="eth">ይቀውም</span>、<span class="eth">ወለደ</span> の接続法 <span class="eth">ይለድ</span> で w が落ちること、主の祈り <span class="eth">ትምጻእ</span> の ā）。</li>
 </ul></details>
 </div></footer>
 
@@ -1092,6 +1175,50 @@ h1{font-size:34px}
 const $=(s,e=document)=>e.querySelector(s);
 const $$=(s,e=document)=>[...e.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* 原データと学習記録は常に教材式。表示の切り替えで問題やカードを作り直さない。 */
+const spellingKey='geez-translit-v1';
+let aeth=false;
+const throat=c=>/[hḥḫʾʿ]/iu.test(c||'');
+function altForm(s,prev=''){
+return s.replace(/[aāəAĀƏ]/g,(v,i)=>v==='ā'?'a':v==='Ā'?'A':v==='ə'?'ǝ':v==='Ə'?'Ǝ':throat(i?s[i-1]:prev)?v:v==='A'?'Ä':'ä')}
+const displayForm=s=>aeth?altForm(s):s;
+/* a が両段に対応するときは第1段を優先し、ā で明示した第4段を保つ。 */
+function inputBase(s,cap=true){
+if(!aeth)return s;
+return s.normalize('NFC').replace(/aa|[äÄaAǝ]/g,(v,i,src)=>{
+if(v==='aa'||(cap&&v==='A'))return 'ā';
+if(v==='ǝ')return 'ə';
+if(v==='ä'||v==='Ä')return 'a';
+return /[hḥḫʾʿx'’ʼ`‘ʽ]/iu.test(src[i-1]||'')?'a':'ā'})}
+function switchInput(s,cap){
+if(aeth)return inputBase(s,cap);
+return s.normalize('NFC').replace(/aa|[aāəAĀƏ]/g,(v,i,src)=>{
+const h=/[hḥḫʾʿx'’ʼ`‘ʽ]/iu.test(src[i-1]||'');
+if(v==='aa'||(v==='A'&&cap)||v==='ā'||v==='Ā')return h?'ā':'a';
+return altForm(v,h?'h':'')})}
+const keyLetters=()=>aeth?[...VK.slice(0,9),'ä','a','ǝ','ā','ʷ']:VK;
+function quizMatch(typed,answer){
+if(aeth&&/[hḥḫʾʿx'’ʼ`‘ʽ]ä/iu.test(typed.normalize('NFC')))return false;
+const key=x=>aeth?altForm(normT(x)):normT(x);
+return key(inputBase(typed))===key(answer)}
+function distinctOptions(pool,first,get){
+const used=new Set([altForm(get(first))]);
+return shuffle(pool).filter(x=>{const k=altForm(get(x));if(used.has(k))return false;used.add(k);return true})}
+
+/* 強勢は語末から数える。語形分解の太字・コピー用テキストと独立させる。 */
+function markStress(t,back,html=esc(t)){
+if(!back)return html;
+const vowels=t.match(/[auieoāəƎ]/gi)||[];
+let n=Math.max(1,vowels.length-back+1);
+return html.replace(/<[^>]+>|[auieoāəƎ]/gi,c=>c[0]==='<'||--n!==0?c:'<span class="stress">'+c+'</span>')}
+const stressed=(s,back)=>'<span class="tr">'+markStress(s,back)+'</span>';
+const headT=w=>stressed(w.t,w.c==='機能語'?0:w.c==='動詞'?2:1);
+const pronBack=s=>['ʾantən','ʾəmuntu','ʾəmāntu','wəʾəton'].includes(s)?1:2;
+/* 読解の中で扱った語形だけを指定する。連語形、目的語・所有接尾辞などには一律に規則を当てない。 */
+const lastStress=new Set(('nəguś ʿabiy ḥəywat maṣḥaf bet ba-qadāmi ʾƎgziʾabḥer qāl wa-ʾƎgziʾabḥer za-ba-samāyāt ba-samāy ba-mədr bəṣ́uʿ bəʾəsi rasiʿān ḫāṭəʾān mastaśāləqān yom la-ʿālam bezā za-la-ʿālam bəṣ́uʿān nadāyān ba-manfas samāyāt yawwāhān ʾəmuntu la-mədr ʾƎgziʾ ṣədq wa-ḥəywat ʾab la-mənt ʾaḥzāb wa-ḥəzbə-ni zə ḫāṭəʾānə-ssa kāhən ʾaḥadu qəddus wald manfas ʾəm-mutān ba-ʿabiy ḫāyl wa-śəlṭān ʾanta-ssa maḥāri wa-mastaśāhəl maʿāt məḥrat wa-ṣādəq').split(' '));
+const penStress=new Set(('za-nabara wa-za-yəmaṣṣəʾ gabra samāya wa-mədra wəʾətu wa-wəʾətu yətqaddas təmṣāʾ wa-yəkun za-ʾi-ḥora wa-za-ʾi-qoma wa-za-ʾi-nabara ʾanta wa-ʾana wāḥəda maṭṭawa wa-wahaba za-yaʾammən ʾi-yətḫaggʷal yərakkəb ḥəywata yəʾəti ʾana za-yəmaṣṣəʾ ʾangalagu nababu yəbal tanśəʾa nəʿu nəsgəd yətbārak').split(' '));
+const readBack=t=>lastStress.has(t)?1:penStress.has(t)?2:0;
+
 const rnd=n=>Math.floor(Math.random()*n);
 const pick=a=>a[rnd(a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1184,7 +1311,8 @@ return out}
 function toLatin(src){
 const a=[...src];let h='',t='';
 a.forEach((k,i)=>{const f=F2T[k];
-if(f){if(f.v==='ə'){if(F2T[a[i+1]]){h+=esc(f.c)+'<span class="amb">ə</span>';t+=f.c+'ə'}else{h+=esc(f.c);t+=f.c}}else{h+=esc(f.c+f.v);t+=f.c+f.v}return}
+if(f){const tSyl=displayForm(f.c+f.v);
+if(f.v==='ə'){if(F2T[a[i+1]]){h+=esc(f.c)+'<span class="amb">'+displayForm('ə')+'</span>';t+=tSyl}else{h+=esc(f.c);t+=f.c}}else{h+=esc(tSyl);t+=tSyl}return}
 const p={'፡':' ','።':'. ','፣':', ','፤':'; ','፥':': ','፦':': ','፧':'? ','፨':' ¶ '}[k];const r=p!==undefined?p:k;h+=esc(r);t+=r});
 return{h:h.replace(/ {2,}/g," ").replace(/ ([.,;:?])/g,"$1"),t:t.replace(/ {2,}/g," ").replace(/ ([.,;:?])/g,"$1").trim()}}
 
@@ -1231,11 +1359,11 @@ $$('.opt',box).forEach(b=>b.addEventListener('click',()=>{if(ans)return;ans=true
 $$('.opt',box).forEach((x,k)=>{x.disabled=true;if(k===q.ans)x.classList.add('ok')});if(!ok)b.classList.add('ng');
 $('.fb',box).innerHTML=`<b class="${ok?'okt':'ngt'}">${ok?'正解！':'おしい！'}</b> ${q.ex||''}`;done&&done(ok)}))}
 function inputQ(box,q,done){
-box.innerHTML=`<div class="qp ${q.big?'big':''}">${q.prompt}</div><div class="inrow"><input type="text" class="ain" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="答えを入力" placeholder="${esc(q.ph||'ローマ字で入力')}"><button class="btn pri" type="button">答え合わせ</button></div><div class="vkeys">${VK.map(k=>`<button type="button" data-k="${k}" aria-label="${k} を入力">${k}</button>`).join('')}</div><div class="fb" aria-live="polite"></div>`;
+box.innerHTML=`<div class="qp ${q.big?'big':''}">${q.prompt}</div><div class="inrow"><input type="text" class="ain" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="答えを入力" placeholder="${esc(q.ph||'ローマ字で入力')}"><button class="btn pri" type="button">答え合わせ</button></div><div class="vkeys">${keyLetters().map(k=>`<button type="button" data-k="${k}" aria-label="${k} を入力">${k}</button>`).join('')}</div><div class="fb" aria-live="polite"></div>`;
 const inp=$('.ain',box),btn=$('.inrow button',box);let ans=false;
 $('.vkeys',box).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||ans)return;const k=b.dataset.k,a=inp.selectionStart??inp.value.length,z=inp.selectionEnd??a;inp.value=inp.value.slice(0,a)+k+inp.value.slice(z);inp.focus();inp.setSelectionRange(a+k.length,a+k.length)});
 const check=()=>{if(ans)return;const v=inp.value.trim();if(!v){inp.focus();return}ans=true;inp.disabled=true;btn.disabled=true;$$('.vkeys button',box).forEach(b=>b.disabled=true);
-const ok=q.answers.some(a=>normT(a)===normT(v)),near=!ok&&q.answers.some(a=>looseT(a)===looseT(v));
+const ok=q.answers.some(a=>quizMatch(v,a)),near=!ok&&q.answers.some(a=>looseT(a)===looseT(inputBase(v)));
 $('.fb',box).innerHTML=`<b class="${ok?'okt':'ngt'}">${ok?'正解！':near?'おしい！ ʾ ʿ ā ə や点などの記号を確かめよう。':'残念'}</b> 正解：${q.show} ${q.ex||''}`;done&&done(ok)};
 btn.addEventListener('click',check);
 inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check()}});
@@ -1258,15 +1386,15 @@ if(r==='all')LAB.forEach((c,i)=>Object.keys(LABO).forEach(v=>p.push({ch:ch(c.cp+
 const sylEx=s=>`${E(s.ch)} = ${T(s.t+s.v)}。第${s.o+1}段（${E(ORD[s.o].g)}）${s.v==='ə'?'：ə または母音なし':''}`;
 function letterQ(mode,r){
 const pool=sylPool(r),s=pick(pool);
-const same=shuffle(pool.filter(x=>x.t===s.t&&x.v!==s.v)).slice(0,2);
+const same=distinctOptions(pool.filter(x=>x.t===s.t),s,x=>x.t+x.v).slice(0,2);
 const other=shuffle(pool.filter(x=>x.t!==s.t&&x.v===s.v)).slice(0,3-same.length);
 const opts=shuffle([s,...same,...other]);
-if(mode==='t2g')return{prompt:T(s.t+s.v),big:true,opts:opts.map(o=>E(o.ch)),ans:opts.indexOf(s),ex:sylEx(s)};
+if(mode==='t2g')return{prompt:T(s.t+s.v)+(throat(s.t)&&s.t.length===1&&[0,3].includes(s.o)?` <span class="small mut">第${s.o+1}段</span>`:''),big:true,opts:opts.map(o=>E(o.ch)),ans:opts.indexOf(s),ex:sylEx(s)};
 return{prompt:E(s.ch),big:true,opts:opts.map(o=>T(o.t+o.v)),ans:opts.indexOf(s),ex:sylEx(s)}}
-function wordQ(){const w=pick(CONTENT);const o=shuffle([w,...shuffle(CONTENT.filter(x=>x!==w)).slice(0,3)]);
-return{prompt:`<span class="eth mid">${w.g}</span><br><span class="small mut">この語の読みは？</span>`,big:true,opts:o.map(x=>T(x.t)),ans:o.indexOf(w),ex:`${E(w.g)} ${T(w.t)}「${esc(w.j)}」`}}
+function wordQ(){const w=pick(CONTENT);const o=shuffle([w,...distinctOptions(CONTENT,w,x=>x.t).slice(0,3)]);
+return{prompt:`<span class="eth mid">${w.g}</span><br><span class="small mut">この語の読みは？</span>`,big:true,opts:o.map(headT),ans:o.indexOf(w),ex:`${E(w.g)} ${headT(w)}「${esc(w.j)}」`}}
 function meanQ(){const w=pick(CONTENT);const o=shuffle([w,...shuffle(CONTENT.filter(x=>x!==w&&x.c===w.c)).slice(0,3)]);
-return{prompt:`<span class="eth mid">${w.g}</span> ${T(w.t)}<br><span class="small mut">意味は？</span>`,big:true,opts:o.map(x=>esc(x.j)),ans:o.indexOf(w),ex:`${E(w.g)} ${T(w.t)}「${esc(w.j)}」`}}
+return{prompt:`<span class="eth mid">${w.g}</span> ${headT(w)}<br><span class="small mut">意味は？</span>`,big:true,opts:o.map(x=>esc(x.j)),ans:o.indexOf(w),ex:`${E(w.g)} ${headT(w)}「${esc(w.j)}」`}}
 function verbQ(f,vs){
 const v=pick(vs);const idxs=PERS.map((_,i)=>i).filter(i=>form(v,f,i));const i=pick(idxs);const fm=form(v,f,i);
 const fname={pf:'完了形',impf:'未完了形',sbj:'接続法',imp:'命令形'}[f];
@@ -1274,25 +1402,25 @@ if(Math.random()<0.5){
 const cand=shuffle(idxs.filter(k=>k!==i&&form(v,f,k).lat!==fm.lat)).slice(0,3);const o=shuffle([i,...cand]);
 /* 同形の人称（未完了形・接続法の 3SG.F と 2SG.M）は選択肢から除き、解説で知らせる */
 const twin=idxs.filter(k=>k!==i&&form(v,f,k).lat===fm.lat);
-return{prompt:`<span class="eth mid">${toFidel(fm.lat)}</span> ${T(fm.lat)}<br><span class="small mut">${E(v.g)}「${esc(v.ja)}」の${fname}。主語は？</span>`,big:true,opts:o.map(k=>esc(PERS[k].ja)),ans:o.indexOf(i),ex:`<span class="seg tr">${fm.seg}</span>（${PERS[i].ja}・${PERS[i].gl}）${twin.length?`。同じ形で「${twin.map(k=>esc(PERS[k].ja)).join('・')}」（${twin.map(k=>PERS[k].gl).join('・')}）も表し、どちらかは文脈で決まる`:''}`}}
+return{prompt:`<span class="eth mid">${toFidel(fm.lat)}</span> ${stressed(fm.lat,f==='pf'&&PERS[i].k==='2fp'?1:2)}<br><span class="small mut">${E(v.g)}「${esc(v.ja)}」の${fname}。主語は？</span>`,big:true,opts:o.map(k=>esc(PERS[k].ja)),ans:o.indexOf(i),ex:`<span class="seg tr">${markStress(fm.lat,f==='pf'&&PERS[i].k==='2fp'?1:2,fm.seg)}</span>（${PERS[i].ja}・${PERS[i].gl}）${twin.length?`。同じ形で「${twin.map(k=>esc(PERS[k].ja)).join('・')}」（${twin.map(k=>PERS[k].gl).join('・')}）も表し、どちらかは文脈で決まる`:''}`}}
 /* 選択肢の形が重ならないようにする（3SG.F と 2SG.M が同形のため、同じ形が2つ並ぶことがあった） */
 const seen=new Set([fm.lat]);const cand=shuffle(idxs.filter(k=>k!==i)).filter(k=>{const l=form(v,f,k).lat;if(seen.has(l))return false;seen.add(l);return true}).slice(0,3);const o=shuffle([i,...cand]);
-return{prompt:`<span class="mid">「${esc(PERS[i].ja)}」が主語の${fname}は？</span><br><span class="small mut">${E(v.g)} ${T(v.t)}「${esc(v.ja)}」</span>`,opts:o.map(k=>{const x=form(v,f,k);return `${E(toFidel(x.lat))} ${T(x.lat)}`}),ans:o.indexOf(i),ex:`<span class="seg tr">${fm.seg}</span>（${PERS[i].gl}）`}}
+return{prompt:`<span class="mid">「${esc(PERS[i].ja)}」が主語の${fname}は？</span><br><span class="small mut">${E(v.g)} ${stressed(v.t,2)}「${esc(v.ja)}」</span>`,opts:o.map(k=>{const x=form(v,f,k);return `${E(toFidel(x.lat))} ${stressed(x.lat,f==='pf'&&PERS[k].k==='2fp'?1:2)}`}),ans:o.indexOf(i),ex:`<span class="seg tr">${markStress(fm.lat,f==='pf'&&PERS[i].k==='2fp'?1:2,fm.seg)}</span>（${PERS[i].gl}）`}}
 function numQ(){const n=1+rnd(2999);const right=ethNum(n);const set=new Set([right]);const alts=[n+10,n-10,n+100,n>100?n-100:n+200,n+1,n+9].filter(x=>x>0);
 for(const a of shuffle(alts)){if(set.size>=4)break;set.add(ethNum(a))}
 const o=shuffle([...set]);return{prompt:`<span class="mid">${n}</span><br><span class="small mut">をゲエズ数字で書くと？</span>`,big:true,opts:o.map(E),ans:o.indexOf(right),ex:`${n} = ${E(right)}`}}
 
 const GQ={
 dir:{prompt:'ゲエズ文字の書字方向は？',opts:['左から右','右から左','上から下','行ごとに折り返す（牛耕式）'],ans:0,ex:'セム系の文字としては珍しく、左から右へ書きます。'},
-six:{prompt:`第6段（${E('ሳድስ')}）の文字が表すのは？`,opts:['ə または母音なし','長母音 ā','重子音','必ず母音 o'],ans:0,ex:`${E('መንግሥት')} ${T('mangəśt')} のように、同じ第6段でも ə と母音なしの両方があります。`},
+six:{prompt:`第6段（${E('ሳድስ')}）の文字が表すのは？`,opts:['ə または母音なし','第4段の母音 ā','重子音','必ず母音 o'],ans:0,ex:`${E('መንግሥት')} ${T('mangəśt')} のように、同じ第6段でも ə と母音なしの両方があります。`},
 abug:{prompt:'用語「アブギダ」の由来は？',opts:[`エチオピア文字の唱え方 ${E('አ ቡ ጊ ዳ')}`,'ギリシア語の alpha beta','ヘブライ語の aleph bet','ラテン語の abecedarium'],ans:0,ex:'第1〜4段を順に使って唱える ʾa bu gi dā（ዳ は第4段）から、P. T. Daniels が採りました。'},
 gem:{prompt:`${E('ቀደሰ')} が ${T('qaddasa')} と読まれるのに、文字に dd が見えないのはなぜ？`,opts:['重子音は書かない習慣だから','第6段だから','d が無声化するから','写本の誤りだから'],ans:0,ex:'ゲエズ文字は子音の重なりを表しません。'},
 hm:{prompt:`伝統的発音で ${E('ሐ')} ḥ と同じ [h] で読まれる文字の組は？`,opts:[`${E('ሀ')} と ${E('ኀ')}`,`${E('ቀ')} と ${E('ከ')}`,`${E('ገ')} と ${E('ጠ')}`,`${E('ነ')} と ${E('መ')}`],ans:0,ex:'ሀ・ሐ・ኀ はどれも [h] と読みます。'},
 ej:{prompt:'次のうち放出音（強勢音）を表す文字は？',opts:[`${E('ቀ')} q`,`${E('ከ')} k`,`${E('ገ')} g`,`${E('ሀ')} h`],ans:0,ex:'ቀ ጠ ጰ ጸ ፀ が放出音です。'},
-o4:{prompt:`第4段（${E('ራብዕ')}）の母音は？`,opts:['ā','u','o','ə'],ans:0,ex:'第1段 a [ä] と第4段 ā [a] を混同しないように。'},
+o4:{prompt:`${E('ጋ')}（第4段 ${E('ራብዕ')}）の母音の翻字は？`,opts:['ā','u','o','ə'],ans:0,ex:'ገ の行で比べると、第1段は ga [gä]、第4段は gā [ga]。'},
 hund:{prompt:`数字 ${E('፻')} が表す数は？`,opts:['100','10','1000','10000'],ans:0,ex:`${E('፲')} は10、${E('፼')} は10000です。`},
 wsep:{prompt:`句読点 ${E('።')} の役割は？`,opts:['文の終わり','語の区切り','疑問','段落の区切り'],ans:0,ex:`語の区切りは ${E('፡')} です。`},
-acc:{prompt:'名詞の対格（目的語）を表す語尾は？',opts:['-a','-u','-i','-t'],ans:0,ex:`${E('ንጉሥ')} → ${E('ንጉሠ')} ${T('nəguśa')}「王を」`},
+acc:{prompt:'名詞の対格（目的語）を表す語尾は？',opts:['-a','-u','-i','-t'],ans:0,ex:`${E('ንጉሥ')} → ${E('ንጉሠ')} ${stressed('nəguśa',2)}「王を」`},
 cst:{prompt:`${E('ቤተ ፡ ንጉሥ')} ${T('beta nəguś')} の意味は？`,opts:['王の家','家の王','王と家','家にいる王'],ans:0,ex:'前の名詞に -a を付けて後ろの名詞につなぐ「連語形」の構文です。'},
 pl:{prompt:`${E('ቤት')}「家」の複数形 ${E('አብያት')} ${T('ʾabyāt')} は？`,opts:['内部複数（語の形が変わる）','外部複数（語尾 -ān）','外部複数（語尾 -āt）','双数'],ans:0,ex:'語尾を足すのではなく、語の形そのものが変わっています。'},
 pro:{prompt:'「私たち」を表す独立代名詞は？',opts:[`${E('ንሕነ')} ${T('nəḥna')}`,`${E('አነ')} ${T('ʾana')}`,`${E('አንትሙ')} ${T('ʾantəmu')}`,`${E('እሙንቱ')} ${T('ʾəmuntu')}`],ans:0,ex:'ʾana は「私」、ʾantəmu は「あなたたち（男）」、ʾəmuntu は「彼ら」。'},
@@ -1318,7 +1446,7 @@ l2:{prompt:`${E('ንዑ ፡ ንስግድ')}「来なさい、ひれ伏そう」�
 l3:{prompt:`ト書き ${E('ይበል ፡ ካህን')} の ${E('ይበል')} は？`,opts:['3人称への命令（接続法）「言え」','完了形「言った」','2人称の命令形','名詞「声」'],ans:0,ex:'「司祭は言え」。接続法は3人称への命令にも使う。'},
 w1:{prompt:`${E('ይኩን')} ${T('yəkun')} はどの動詞の接続法？`,opts:[`${E('ኮነ')} 〜である`,`${E('ቆመ')} 立つ`,`${E('ሖረ')} 行く`,`${E('ሞተ')} 死ぬ`],ans:0,ex:'主の祈りの ወይኩን「成りますように」。'},
 fl1:{prompt:`唇軟口蓋音（${E('ቈ ኰ ጐ ኈ')}）の各行で専用の字形がないのはどの段？`,opts:['第2段 u と第7段 o','第1段 a と第4段 ā','第3段 i と第5段 e','第6段 ə だけ'],ans:0,ex:`唇軟口蓋音には第1・3・4・5・6段の5つの形だけがあります：${E('ቈ ቊ ቋ ቌ ቍ')} ${T('qʷa qʷi qʷā qʷe qʷə')}。`},
-fl2:{prompt:`伝統的な文字名が ${T('ʾAlf')}（ヘブライ文字の ʾālef に対応する名）の文字は？`,opts:[E('አ'),E('ዐ'),E('ሀ'),E('የ')],ans:0,ex:`${E('አ')} ${T('ʾ')} が ʾAlf。${E('ዐ')} ${T('ʿ')} は ʿAyn、${E('ሀ')} ${T('h')} は Hoy、${E('የ')} ${T('y')} は Yaman。`},
+fl2:{prompt:`伝統的な文字名が <span class="tr" data-fixed>ʾAlf</span>（ヘブライ文字の ʾālef に対応する名）の文字は？`,opts:[E('አ'),E('ዐ'),E('ሀ'),E('የ')],ans:0,ex:`${E('አ')} ${T('ʾ')} が ʾAlf。${E('ዐ')} ${T('ʿ')} は ʿAyn、${E('ሀ')} ${T('h')} は Hoy、${E('የ')} ${T('y')} は Yaman。`},
 fl3:{prompt:`${E('ቈ')} の読みは？`,opts:[T('qʷa'),T('kʷa'),T('qo'),T('qu')],ans:0,ex:`${E('ቀ')} ${T('q')} に唇の丸め ʷ が加わった第1段。${T('kʷa')} は ${E('ኰ')}、${T('qo')} は ${E('ቆ')}、${T('qu')} は ${E('ቁ')}。`}});
 Object.assign(GQ,{
 rel1:{prompt:'「来た女」を、関係代名詞も動詞も女性単数にそろえて書いたものは？',opts:[E('ብእሲት ፡ እንተ ፡ መጽአት'),E('ብእሲት ፡ እለ ፡ መጽኡ'),E('ብእሲት ፡ እንተ ፡ መጽኡ'),E('ብእሲት ፡ ዘመጽአ')],ans:0,ex:`女性単数の先行詞には ${E('እንተ')} ${T('ʾənta')}。動詞も3人称女性単数 ${T('maṣʾat')} にそろえる。`},
@@ -1404,7 +1532,7 @@ $('#fDet').innerHTML=`<div class="fbig">${g}</div><div><div class="ftr">${esc(c.
 <dt>カナ目安</dt><dd>${kana(c.k,c.t,v)}${v==='ə'?'（または子音のみ）':''}</dd>
 ${rec?`<dt>再建音</dt><dd>${esc(rec)}</dd>`:''}
 ${mg?`<dt>注意</dt><dd>伝統発音では ${E(mg)} と同じ音</dd>`:''}
-<dt>文字名</dt><dd>${T(nm)}</dd></dl><p class="small mut fnote" style="margin:0">文字名は Dillmann などに見える伝統的な呼び名を簡略表記しています。ヘブライ語の文字名と比べてみましょう。</p>`}
+<dt>文字名</dt><dd data-fixed>${T(nm)}</dd></dl><p class="small mut fnote" style="margin:0">文字名は Dillmann などに見える伝統的な呼び名を簡略表記しています。ヘブライ語の文字名と比べてみましょう。</p>`}
 $('#fTab').addEventListener('click',fClick);$('#fLab').addEventListener('click',fClick);
 function fClick(e){const col=e.target.closest('.colh');if(col){fCol=fCol===+col.dataset.col?-1:+col.dataset.col;fRender();return}
 const b=e.target.closest('.syl');if(!b||b.classList.contains('nil'))return;
@@ -1448,7 +1576,7 @@ $('#ecYear').innerHTML=`ちなみにエチオピア暦では、今年は <b>${ey
 
 /* ---------- 6: nouns ---------- */
 const PL=[['ጻድቅ','ṣādəq','ጻድቃን','ṣādəqān','正しい人','外部 -ān'],['መምህር','mamhər','መምህራን','mamhərān','教師','外部 -ān'],['ሰማይ','samāy','ሰማያት','samāyāt','天','外部 -āt'],['ቃል','qāl','ቃላት','qālāt','言葉','外部 -āt'],['ቤት','bet','አብያት','ʾabyāt','家','内部'],['ሀገር','hagar','አህጉር','ʾahgur','町','内部'],['ንጉሥ','nəguś','ነገሥት','nagaśt','王','内部'],['መጽሐፍ','maṣḥaf','መጻሕፍት','maṣāḥəft','書物','内部'],['ልብ','ləbb','አልባብ','ʾalbāb','心','内部'],['ብእሲ','bəʾəsi','ዕደው','ʿədaw','男','別語根（補充）']];
-$('#plTab').innerHTML=PL.map(p=>`<tr><td>${E(p[0])} ${T(p[1])}</td><td>${E(p[2])} ${T(p[3])}</td><td>${p[4]}</td><td>${p[5]}</td></tr>`).join('');
+$('#plTab').innerHTML=PL.map(p=>`<tr><td>${E(p[0])} ${stressed(p[1],1)}</td><td>${E(p[2])} ${stressed(p[3],1)}</td><td>${p[4]}</td><td>${p[5]}</td></tr>`).join('');
 const GE=[{a:['ንጉሥ','nəguś','王'],b:['ቤት','bet','家'],cs:['ቤተ','beta'],sf:['ቤቱ','betu','彼の家']},{a:['እግዚአብሔር','ʾƎgziʾabḥer','神'],b:['ቃል','qāl','言葉'],cs:['ቃለ','qāla'],sf:['ቃሉ','qālu','彼の言葉']},{a:['ብእሲ','bəʾəsi','男'],b:['ወልድ','wald','息子'],cs:['ወልደ','walda'],sf:['ወልዱ','waldu','彼の息子']},{a:['ንግሥት','nəgəśt','女王'],b:['ቤት','bet','家'],cs:['ቤተ','beta'],sf:['ቤታ','betā','彼女の家']}];
 let geI=0;
 $('#gePick').innerHTML=GE.map((g,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i===geI}">${g.a[2]}の${g.b[2]}</button>`).join('');
@@ -1459,11 +1587,11 @@ geShow();
 
 /* ---------- 7: pronouns ---------- */
 const PRO=[['1人称','አነ','ʾana','私','ንሕነ','nəḥna','私たち'],['2人称 男','አንተ','ʾanta','あなた','አንትሙ','ʾantəmu','あなたたち'],['2人称 女','አንቲ','ʾanti','あなた','አንትን','ʾantən','あなたたち'],['3人称 男','ውእቱ','wəʾətu','彼','እሙንቱ','ʾəmuntu','彼ら（ውእቶሙ wəʾətomu とも）'],['3人称 女','ይእቲ','yəʾəti','彼女','እማንቱ','ʾəmāntu','彼女ら（ውእቶን wəʾəton とも）']];
-$('#proTab').innerHTML=PRO.map(p=>`<tr><td>${p[0]}</td><td>${E(p[1])} ${T(p[2])}<br><span class="small mut">${p[3]}</span></td><td>${E(p[4])} ${T(p[5])}<br><span class="small mut">${p[6]}</span></td></tr>`).join('');
+$('#proTab').innerHTML=PRO.map(p=>`<tr><td>${p[0]}</td><td>${E(p[1])} ${stressed(p[2],pronBack(p[2]))}<br><span class="small mut">${p[3]}</span></td><td>${E(p[4])} ${stressed(p[5],pronBack(p[5]))}<br><span class="small mut">${p[6]}</span></td></tr>`).join('');
 const SUF=[['私の','ቤትየ','betəya','ቤትየ','betəya'],['あなた（男）の','ቤትከ','betəka','ቤተከ','betaka'],['あなた（女）の','ቤትኪ','betəki','ቤተኪ','betaki'],['彼の','ቤቱ','betu','ቤቶ','beto'],['彼女の','ቤታ','betā','ቤታ','betā'],['私たちの','ቤትነ','betəna','ቤተነ','betana'],['あなたたち（男）の','ቤትክሙ','betəkəmu','ቤተክሙ','betakəmu'],['あなたたち（女）の','ቤትክን','betəkən','ቤተክን','betakən'],['彼らの','ቤቶሙ','betomu','ቤቶሙ','betomu'],['彼女らの','ቤቶን','beton','ቤቶን','beton']];
 $('#sufTab').innerHTML=SUF.map(s=>`<tr><td>${s[0]}</td><td>${E(s[1])} ${T(s[2])}</td><td>${E(s[3])} ${T(s[4])}</td></tr>`).join('');
 /* interlinear example: w = [[ゲエズ文字, 翻字, 日本語, 略号グロス]], ja = 訳, n = 解説（HTML） */
-const ilEx=x=>`<div class="ilx"><div class="il">${x.w.map(w=>`<span class="w"><span class="g">${w[0]}</span><span class="t">${esc(w[1])}</span><span class="gl">${esc(w[3])}</span><span class="ja">${esc(w[2])}</span></span>`).join('')}</div><p class="trans">${esc(x.ja)}</p><p class="small mut n">${x.n}</p></div>`;
+const ilEx=x=>`<div class="ilx"><div class="il">${x.w.map(w=>`<span class="w"><span class="g">${w[0]}</span><span class="t">${markStress(w[1],readBack(w[1]))}</span><span class="gl">${esc(w[3])}</span><span class="ja">${esc(w[2])}</span></span>`).join('')}</div><p class="trans">${esc(x.ja)}</p><p class="small mut n">${x.n}</p></div>`;
 const NS=[
 {w:[['ወልድየ','waldəya','わが子','son-1SG'],['አንተ','ʾanta','あなたは','2SG.M']],ja:'あなたはわが子だ。',n:'繋辞を置かない名詞文。詩編 2:7（ゲエズ語訳詩編、THEOT プロジェクトの翻刻稿による）。'},
 {w:[['አነ','ʾana','私','1SG'],['ውእቱ','wəʾətu','である','COP']],ja:'私だ。',n:'湖の上を歩いて来たイエスが弟子たちに名乗る句（ヨハネ 6:20。ギリシア語 ἐγώ εἰμι の訳）。主語が1人称でも繋辞は ውእቱ。ゲエズ語新約（ሐዲስ ኪዳን በልሳነ ግእዝ）による。'},
@@ -1482,14 +1610,14 @@ $('#pnPick').innerHTML=PN.map((p,i)=>`<button class="chip" type="button" data-i=
 function ppShow(){const p=PP[ppI],n=PN[pnI];
 /* እም ʾəm- + m で始まる語：mm は重子音なので ም を1つだけ書く（እምድር ʾəm-mədr） */
 const mm=p[0]==='እም'&&n[1][0]==='m';
-$('#ppG').textContent=mm?'እ'+n[0]:p[2]?p[0]+n[0]:`${p[0]} ፡ ${n[0]}`;$('#ppT').textContent=p[2]?p[1]+n[1]:`${p[1]} ${n[1]}`;$('#ppJ').textContent=`「${p[3](n[2])}」`;
+$('#ppG').textContent=mm?'እ'+n[0]:p[2]?p[0]+n[0]:`${p[0]} ፡ ${n[0]}`;$('#ppT').innerHTML=esc(p[1])+(p[2]?'':' ')+markStress(n[1],1);$('#ppJ').textContent=`「${p[3](n[2])}」`;
 $('#ppNote').textContent=mm?'接語なので次の語にくっつけて書きます。ここでは m が重なって重子音 mm になるため、文字には ም を1つだけ書きます（ヨハネ 3:31 の ወዘእምድርሰ と同じ綴り）。':p[2]?'接語なので、次の語にくっつけて1語として書きます。':'独立した語として書きます（伝統的には語の間に ፡ を置きます）。'}
 $('#ppPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ppI=+b.dataset.i;$$('#ppPick button').forEach(x=>x.setAttribute('aria-pressed',x===b));ppShow()});
 $('#pnPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pnI=+b.dataset.i;$$('#pnPick button').forEach(x=>x.setAttribute('aria-pressed',x===b));ppShow()});
 ppShow();
 
 /* ---------- 9 & 10: verbs ---------- */
-const conjRows=(v,f)=>PERS.map((p,i)=>{const x=form(v,f,i);return x?`<tr><td>${p.ja}</td><td>${E(toFidel(x.lat))}</td><td><span class="tr">${x.seg}</span></td><td class="small mut">${p.gl}</td></tr>`:''}).join('');
+const conjRows=(v,f)=>PERS.map((p,i)=>{const x=form(v,f,i);return x?`<tr><td>${p.ja}</td><td>${E(toFidel(x.lat))}</td><td><span class="tr">${markStress(x.lat,f==='pf'&&p.k==='2fp'?1:2,x.seg)}</span></td><td class="small mut">${p.gl}</td></tr>`:''}).join('');
 let pfV=0;
 $('#pfVerb').innerHTML=VERBS.map((v,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i===pfV}">${E(v.g)} ${esc(v.ja)}</button>`).join('');
 const pfShow=()=>{$('#pfTab tbody').innerHTML=conjRows(VERBS[pfV],'pf')};
@@ -1576,11 +1704,11 @@ const LT=[
 {id:'ps85',title:'詩編 85:15（ヘブライ語聖書では 86:15）',src:'ゲエズ語訳詩編（THEOT プロジェクトの IES 77 翻刻稿による）。番号は七十人訳に従う。',line:'አንተሰ ፡ እግዚኦ ፡ መሓሪ ፡ ወመስተሣህል ። ርሑቀ ፡ መዓት ፡ ወብዙኀ ፡ ምሕረት ፡ ወጻድቅ ።',ja:'しかしあなたは、主よ、憐れみ深く慈しみ深い方。怒るに遅く、憐れみに富み、正しい方。',w:[['አንተሰ','ʾanta-ssa','あなたこそは','you-TOP','-ssa「〜は（というと）」'],['እግዚኦ','ʾƎgziʾo','主よ','lord.VOC','ʾƎgziʾ「主」の呼びかけ形'],['መሓሪ','maḥāri','憐れみ深い','merciful','ምሕረት məḥrat「憐れみ」と同じ語根 m-ḥ-r。第1段で መሐሪ maḥari とも綴る（喉音 ḥ の後の第1段と第4段は伝統的発音で同じに読まれるため）'],['ወመስተሣህል','wa-mastaśāhəl','そして慈しみ深い','and-compassionate',''],['ርሑቀ','rəḥuqa','遠い','far.CST','ርሑቅ rəḥuq「遠い」の連語形。次の名詞と結んで「怒りに遠い＝怒るに遅い」'],['መዓት','maʿāt','怒りに','wrath',''],['ወብዙኀ','wa-bəzuḫa','そして多い','and-much.CST','ብዙኅ bəzuḫ「多い」の連語形。「憐れみに多い＝憐れみに富む」'],['ምሕረት','məḥrat','憐れみに','mercy',''],['ወጻድቅ','wa-ṣādəq','そして正しい','and-righteous','']],pts:['呼びかけの -o','-ssa による対比','形容詞の連語形 ＋ 名詞で「〜に富む」「〜に遅い」という形容詞句を作る：ርሑቀ መዓት、ብዙኀ ምሕረት（名詞の課の①の構文を形容詞に使ったもの）']}];
 TX.push(...TX2);
 const ALLTX=[];
-const txCard=x=>`<article class="txt card" data-t="${x.id}"><h3>${x.title}</h3><p class="src">${x.src}</p><div class="line">${x.line||x.w.map(w=>w[0]).join(' ፡ ')+' ።'}</div><div class="il">${x.w.map((w,i)=>`<button class="w" type="button" data-i="${i}" aria-pressed="false"><span class="g">${w[0]}</span><span class="t">${esc(w[1])}</span><span class="gl">${esc(w[3])}</span><span class="ja">${esc(w[2])}</span></button>`).join('')}</div><div class="wd" aria-live="polite"><span class="small mut">単語を押すと解説が出ます。</span></div><p class="trans">${x.ja}</p>${x.pts?`<ul>${x.pts.map(p=>`<li>${p}</li>`).join('')}</ul>`:''}</article>`;
+const txCard=x=>`<article class="txt card" data-t="${x.id}"><h3>${x.title}</h3><p class="src">${x.src}</p><div class="line">${x.line||x.w.map(w=>w[0]).join(' ፡ ')+' ።'}</div><div class="il">${x.w.map((w,i)=>`<button class="w" type="button" data-i="${i}" aria-pressed="false"><span class="g">${w[0]}</span><span class="t">${markStress(w[1],readBack(w[1]))}</span><span class="gl">${esc(w[3])}</span><span class="ja">${esc(w[2])}</span></button>`).join('')}</div><div class="wd" aria-live="polite"><span class="small mut">単語を押すと解説が出ます。</span></div><p class="trans">${x.ja}</p>${x.pts?`<ul>${x.pts.map(p=>`<li>${p}</li>`).join('')}</ul>`:''}</article>`;
 function txMount(box,list){ALLTX.push(...list);box.innerHTML=list.map(txCard).join('');
 box.addEventListener('click',e=>{const b=e.target.closest('.w');if(!b)return;const art=b.closest('article');const x=ALLTX.find(t=>t.id===art.dataset.t);const w=x.w[+b.dataset.i];
 $$('.w',art).forEach(y=>y.setAttribute('aria-pressed',y===b));
-$('.wd',art).innerHTML=`${E(w[0])} ${T(w[1])}「${esc(w[2])}」 <span class="small mut">${esc(w[3])}</span>${w[4]?`<br>${esc(w[4])}`:''}`})}
+$('.wd',art).innerHTML=`${E(w[0])} ${stressed(w[1],readBack(w[1]))}「${esc(w[2])}」 <span class="small mut" data-fixed>${esc(w[3])}</span>${w[4]?`<br>${esc(w[4])}`:''}`})}
 txMount($('#rdBox'),TX);txMount($('#qsBox'),QS);txMount($('#ltBox'),LT);
 [['rdT','hide-t'],['rdG','hide-gl'],['rdJ','hide-ja'],['rdTr','hide-tr']].forEach(([id,c])=>$$('#L-liturgy .'+id).forEach(cb=>cb.addEventListener('change',e=>$('#ltBox').classList.toggle(c,!e.target.checked))));
 [['rdT','hide-t'],['rdG','hide-gl'],['rdJ','hide-ja'],['rdTr','hide-tr']].forEach(([id,c])=>$('#'+id).addEventListener('change',e=>$('#rdBox').classList.toggle(c,!e.target.checked)));
@@ -1591,7 +1719,7 @@ let vC='すべて',vList=VOC.slice(),vI=0,vFlip=false;
 $('#vCat').innerHTML=CATS.map(c=>`<button class="chip" type="button" data-c="${c}" aria-pressed="${c===vC}">${c}</button>`).join('');
 function vFilter(){vList=VOC.filter(w=>vC==='すべて'||(vC==='未習のみ'?!store.learned[w.g+w.t]:w.c===vC));if(!vList.length)vList=VOC.slice();vI=0;vFlip=false;vShow()}
 function vShow(){const w=vList[vI];const L=!!store.learned[w.g+w.t];
-$('#vCard').innerHTML=vFlip?`<div class="back"><span class="eth">${w.g}</span><span class="tr">${esc(w.t)}</span><div>${esc(w.j)}</div>${w.pg?`<div class="small mut">複数形 ${E(w.pg)} ${T(w.pt)}</div>`:''}<div class="small mut">${w.c==='動詞'?'見出しは完了形3人称男性単数「彼は〜した」':esc(w.c)}</div></div>`:`<div><span class="eth">${w.g}</span><span class="small mut">押して答えを見る</span></div>`;
+$('#vCard').innerHTML=vFlip?`<div class="back"><span class="eth">${w.g}</span>${headT(w)}<div>${esc(w.j)}</div>${w.pg?`<div class="small mut">複数形 ${E(w.pg)} ${stressed(w.pt,1)}</div>`:''}<div class="small mut">${w.c==='動詞'?'見出しは完了形3人称男性単数「彼は〜した」':esc(w.c)}</div></div>`:`<div><span class="eth">${w.g}</span><span class="small mut">押して答えを見る</span></div>`;
 $('#vPos').textContent=`${vI+1} / ${vList.length}`;$('#vLearn').textContent=L?'覚えた ✓':'覚えた';$('#vLearn').setAttribute('aria-pressed',L)}
 $('#vCard').addEventListener('click',()=>{vFlip=!vFlip;vShow()});
 $('#vNext').addEventListener('click',()=>{vI=(vI+1)%vList.length;vFlip=false;vShow()});
@@ -1599,17 +1727,17 @@ $('#vPrev').addEventListener('click',()=>{vI=(vI-1+vList.length)%vList.length;vF
 $('#vShuf').addEventListener('click',()=>{vList=shuffle(vList);vI=0;vFlip=false;vShow()});
 $('#vLearn').addEventListener('click',()=>{const w=vList[vI],k=w.g+w.t;store.learned[k]=!store.learned[k];if(!store.learned[k])delete store.learned[k];save();vShow();vTable()});
 $('#vCat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vC=b.dataset.c;$$('#vCat button').forEach(x=>x.setAttribute('aria-pressed',x===b));vFilter()});
-function vTable(){const q=$('#vSearch').value.trim().toLowerCase();
-const rows=VOC.filter(w=>!q||w.g.includes(q)||w.t.toLowerCase().includes(q)||w.j.includes(q));
-$('#vList tbody').innerHTML=rows.length?rows.map(w=>`<tr><td>${E(w.g)}${store.learned[w.g+w.t]?' <span class="okt small">✓</span>':''}</td><td>${T(w.t)}</td><td>${esc(w.j)}</td><td>${w.pg?`${E(w.pg)} ${T(w.pt)}`:''}</td></tr>`).join(''):'<tr><td colspan="4" class="mut">見つかりませんでした。別の書き方で探してみてください。</td></tr>'}
+function vTable(){const q=$('#vSearch').value.trim().normalize('NFC').toLowerCase();
+const rows=VOC.filter(w=>!q||w.g.includes(q)||w.pg.includes(q)||[w.t,w.pt].some(t=>[t,altForm(t)].some(s=>s.toLowerCase().replace(/ǝ/g,'ə').includes(q.replace(/ǝ/g,'ə'))))||w.j.includes(q));
+$('#vList tbody').innerHTML=rows.length?rows.map(w=>`<tr><td>${E(w.g)}${store.learned[w.g+w.t]?' <span class="okt small">✓</span>':''}</td><td>${headT(w)}</td><td>${esc(w.j)}</td><td>${w.pg?`${E(w.pg)} ${stressed(w.pt,1)}`:''}</td></tr>`).join(''):'<tr><td colspan="4" class="mut">見つかりませんでした。別の書き方で探してみてください。</td></tr>'}
 $('#vSearch').addEventListener('input',vTable);
 vShow();vTable();
 
 /* ---------- 13: tools ---------- */
 const VK=['ʾ','ʿ','ḥ','ḫ','ś','ṣ','ṣ́','ṭ','p̣','ā','ə','ʷ'];
-$('#vkeys').innerHTML=VK.map(k=>`<button type="button" data-k="${k}" aria-label="${k} を挿入">${k}</button>`).join('');
+$('#vkeys').innerHTML=keyLetters().map(k=>`<button type="button" data-k="${k}" aria-label="${k} を挿入">${k}</button>`).join('');
 const tIn=$('#tIn'),rIn=$('#rIn');
-const tUpd=()=>{$('#tOut').textContent=toFidel(tIn.value,$('#tSep').checked,$('#tCap').checked)};
+const tUpd=()=>{$('#tOut').textContent=toFidel(inputBase(tIn.value,$('#tCap').checked),$('#tSep').checked,$('#tCap').checked)};
 const rUpd=()=>{$('#rOut').innerHTML=toLatin(rIn.value).h};
 $('#vkeys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,s=tIn.selectionStart??tIn.value.length,en=tIn.selectionEnd??s;
 tIn.value=tIn.value.slice(0,s)+k+tIn.value.slice(en);tIn.focus();tIn.setSelectionRange(s+k.length,s+k.length);tUpd()});
@@ -1624,9 +1752,9 @@ tUpd();rUpd();
 const normT=s=>{let x=String(s).normalize('NFC');AL.forEach(([a,b])=>{x=x.split(a).join(b)});return x.toLowerCase().replace(/aa/g,'ā').replace(/[-‐\s]+/g,'').normalize('NFC')};
 const looseT=s=>normT(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[ʾʿʷ]/g,'').replace(/ə/g,'e');
 function letterTQ(r){const s=pick(sylPool(r));return{input:true,big:true,prompt:`${E(s.ch)}<br><span class="small mut">読みをローマ字で書こう</span>`,answers:s.v==='ə'?[s.t+'ə',s.t]:[s.t+s.v],show:T(s.t+s.v),ex:sylEx(s),ph:'例：ga, ḥu, qʷā'}}
-function wordTQ(){const w=pick(CONTENT);return{input:true,big:true,prompt:`<span class="eth mid">${w.g}</span><br><span class="small mut">読みをローマ字で書こう</span>`,answers:[w.t],show:`${T(w.t)}「${esc(w.j)}」`,ph:'例：nəguś'}}
+function wordTQ(){const w=pick(CONTENT);return{input:true,big:true,prompt:`<span class="eth mid">${w.g}</span><br><span class="small mut">読みをローマ字で書こう</span>`,answers:[w.t],show:`${headT(w)}「${esc(w.j)}」`,ph:'例：nəguś'}}
 function verbTQ(f,vs){const v=pick(vs);const idxs=PERS.map((_,i)=>i).filter(i=>form(v,f,i));const i=pick(idxs);const fm=form(v,f,i);const fname={pf:'完了形',impf:'未完了形',sbj:'接続法',imp:'命令形'}[f];
-return{input:true,prompt:`<span class="mid">「${esc(PERS[i].ja)}」が主語の${fname}を書こう</span><br><span class="small mut">${E(v.g)} ${T(v.t)}「${esc(v.ja)}」</span>`,answers:[fm.lat],show:`${E(toFidel(fm.lat))} <span class="seg tr">${fm.seg}</span>`,ph:'例：nagarku'}}
+return{input:true,prompt:`<span class="mid">「${esc(PERS[i].ja)}」が主語の${fname}を書こう</span><br><span class="small mut">${E(v.g)} ${stressed(v.t,2)}「${esc(v.ja)}」</span>`,answers:[fm.lat],show:`${E(toFidel(fm.lat))} <span class="seg tr">${markStress(fm.lat,f==='pf'&&PERS[i].k==='2fp'?1:2,fm.seg)}</span>`,ph:'例：nagarku'}}
 
 /* ---------- 3: memory ---------- */
 const KW={h:['鉢','はち','上が開いた U は「鉢」'],l:['ラムダ','らむだ','ギリシア文字の小文字 λ（ラムダ）に似た形'],'ḥ':['ひな壇','ひなだん','中央に柱が通り、両側に段がある「ひな壇」'],m:['メガネ','めがね','上に丸いレンズが2つ並ぶ'],'ś':['三本爪','さんぼんづめ','Ш のような3本の爪'],r:['ロール','ろーる','くるっと巻いたロール'],s:['侍','さむらい','山（∩）の頭にちょんまげ'],q:['串団子','くしだんご','丸い団子を串が貫く（q は喉に力を入れた「ク」）'],b:['ブリッジ','ぶりっじ','2本脚の橋（∩）。文字名 Bet は「家」'],t:['十','とお','真ん中で交わる「十」の字'],'ḫ':['ひげ','ひげ','ገ の左上に「ひげ」'],n:['ネギ','ねぎ','1本立ちで先が垂れたネギ'],'ʾ':['あの人','あのひと','漢字の「人」の形'],k:['傘の柄','かさのえ','左の柱の頭がくるんと曲がった傘の柄'],w:['わっか','わっか','一つの輪の中に仕切りがある'],'ʿ':['穴','あな','まんまるの穴。文字名 ʿAyn は「目」'],z:['絶対 H','ぜったい','どう見ても H、でも音は z'],y:['ヨーヨー','よーよー','丸い頭にひも'],d:['堂','どう','台の上にくるりと丸い屋根のお堂'],g:['ガンマ','がんま','Γ（ガンマ）を左右反転した形。ハングルの ㄱ も g'],'ṭ':['鳥居','とりい','鳥居が2つ並んだ形'],'p̣':['ポンポン','ぽんぽん','ጸ の頭にポンポン飾り'],'ṣ':['ツイスト','ついすと','8の字にねじれた結び目'],'ṣ́':['鍔','つば','刀の鍔（つば）のような丸に横一文字（θ にも似る）'],f:['富士山','ふじさん','右に伸びる裾と、その上に浮かぶ小さな雲'],p:['パイプ','ぱいぷ','T 字のパイプ']};
@@ -1641,7 +1769,7 @@ $('#tips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 $('#mmMini').innerHTML='<span></span>'+VOW.map((v,o)=>`<span class="hh">${o+1}</span>`).join('')+CONS.map(c=>`<span class="h">${esc(c.t)}</span>`+VOW.map((v,o)=>`<span class="${o?'cx':'c1'}">${ch(c.cp+o)}</span>`).join('')).join('');
 const cpOf=g=>CONS[F2T[g].ci].cp;
 $('#vmCards').innerHTML=VM.map(v=>`<div><div class="kw">第${v[0]+1}段 ${T(v[1])}　「<b>${esc(v[3][0])}</b>」${esc(v[2])}</div><div class="small">${esc(v[4])}</div><div class="vx">${v[5].map(g=>`${g}→${ch(cpOf(g)+v[0])}`).join('　')}</div></div>`).join('');
-const orderQ=()=>{const c=pick(CONS),o=rnd(7),g=ch(c.cp+o);const others=shuffle([0,1,2,3,4,5,6].filter(x=>x!==o)).slice(0,3);const opts=shuffle([o,...others]);const lab=k=>k===0?'第1段 a（基本形）':`第${k+1}段 ${VM[k-1][1]}（${VM[k-1][2]}）`;
+const orderQ=()=>{const c=pick(CONS),o=rnd(7),g=ch(c.cp+o);const others=shuffle([0,1,2,3,4,5,6].filter(x=>x!==o)).slice(0,3);const opts=shuffle([o,...others]);const lab=k=>`第${k+1}段 ${c.t+VOW[k]}（${k===0?'基本形':VM[k-1][2]}）`;
 return{prompt:`${E(g)}<br><span class="small mut">この字は第何段？</span>`,big:true,opts:opts.map(k=>esc(lab(k))),ans:opts.indexOf(o),ex:`${E(g)} ${T(c.t+VOW[o])}。第1段 ${E(ch(c.cp))} と比べると${o===0?'印なしの基本形':`「${esc(VM[o-1][2])}」の印：${esc(VM[o-1][4])}`}。`}};
 runner($('#vmQ'),orderQ,0);
 $('#mmSnd').innerHTML=[['ሀ ሐ ኀ','[h]','h ḥ ḫ'],['አ ዐ','[ʔ]','ʾ ʿ'],['ሰ ሠ','[s]','s ś'],['ጸ ፀ','[tsʼ]','ṣ ṣ́']].map(g=>`<div class="snd"><span class="eth">${g[0]}</span><b>${g[1]}</b><span class="small mut">翻字では ${g[2]} と区別</span></div>`).join('');
@@ -1705,7 +1833,7 @@ const sDeck=()=>sD==='26'?CONS.map(c=>ch(c.cp)):CONS.flatMap(c=>VOW.map((v,o)=>c
 const sBox=g=>store.srs[g]||0;
 function sNext(){const d=sDeck();const min=Math.min(...d.map(sBox));let c=d.filter(g=>sBox(g)===min&&g!==sLast);if(!c.length)c=d.filter(g=>g!==sLast);sCur=pick(c);sShow=false;sLast=sCur;sRender()}
 function sRender(){const f=F2T[sCur];const c=CONS[f.ci];
-$('#srsCard').innerHTML=sShow?`<div><span class="eth big">${sCur}</span><span class="tr">${esc(f.c+f.v)}</span><div class="small">第${f.o+1}段 ${E(ORD[f.o].g)}　伝統発音 ${readIPA(c,f.v)}</div>${f.o===0?`<div class="small mut">${esc(MN[f.c]||'')}</div>`:`<div class="small mut">第1段 ${E(ch(c.cp))} ＋ 印（${esc(ORD[f.o].hint)}）</div>`}${store.memo[f.c]?`<div class="small">メモ：${esc(store.memo[f.c])}</div>`:''}</div>`:`<div><span class="eth big">${sCur}</span><span class="small mut">読みを思い浮かべてから「答えを見る」</span></div>`;
+$('#srsCard').innerHTML=sShow?`<div><span class="eth big">${sCur}</span><span class="tr">${esc(f.c+f.v)}</span><div class="small">第${f.o+1}段 ${E(ORD[f.o].g)}　伝統発音 ${readIPA(c,f.v)}</div>${f.o===0?`<div class="small mut">${esc(MN[f.c]||'')}</div>`:`<div class="small mut">第1段 ${E(ch(c.cp))} ＋ 印（${esc(ORD[f.o].hint)}）</div>`}${store.memo[f.c]?`<div class="small" data-fixed>メモ：${esc(store.memo[f.c])}</div>`:''}</div>`:`<div><span class="eth big">${sCur}</span><span class="small mut">読みを思い浮かべてから「答えを見る」</span></div>`;
 $('#srsBtns').innerHTML=sShow?`<button class="btn" type="button" data-s="no">まだ（箱1へ）</button><button class="btn pri" type="button" data-s="ok">わかった（次の箱へ）</button>`:`<span></span><button class="btn pri" type="button" data-s="show">答えを見る</button>`;
 const d=sDeck(),cnt=[0,0,0,0,0,0];d.forEach(g=>cnt[sBox(g)]++);const lab=['未学習','箱1 毎回','箱2','箱3','箱4','箱5 定着'];
 $('#srsBoxes').innerHTML=cnt.map((n,i)=>`<div><span>${lab[i]}</span><i style="width:${n/d.length*100}%;opacity:${.35+i*.13}"></i><span>${n}</span></div>`).join('')}
@@ -1744,7 +1872,7 @@ wShow();
 
 /* ---------- adjectives ---------- */
 const ADJ=[['聖なる','ቅዱስ','qəddus','ቅድስት','qəddəst','ቅዱሳን／ቅዱሳት','qəddusān（男）／qəddusāt（女）'],['大きい・偉大な','ዐቢይ','ʿabiy','ዐባይ','ʿabbāy','ዐበይት','ʿabayt'],['新しい','ሐዲስ','ḥaddis','ሐዳስ','ḥaddās','',''],['良い・美しい','ሠናይ','śannāy','ሠናይት','śannāyt','',''],['小さい','ንኡስ','nəʾus','ንእስት','nəʾəst','',''],['幸いな','ብፁዕ','bəṣ́uʿ','','','ብፁዓን','bəṣ́uʿān']];
-$('#adjTab tbody').innerHTML=ADJ.map(a=>`<tr><td>${a[0]}</td><td>${E(a[1])} ${T(a[2])}</td><td>${a[3]?`${E(a[3])} ${T(a[4])}`:'—'}</td><td>${a[5]?`${E(a[5])} ${T(a[6])}`:'—'}</td></tr>`).join('');
+$('#adjTab tbody').innerHTML=ADJ.map(a=>`<tr><td>${a[0]}</td><td>${E(a[1])} ${stressed(a[2],1)}</td><td>${a[3]?`${E(a[3])} ${stressed(a[4],1)}`:'—'}</td><td>${a[5]?`${E(a[5])} ${a[6].split('／').map(t=>stressed(t,1)).join('／')}`:'—'}</td></tr>`).join('');
 const AG=[['መንፈስ','manfas','霊','男性単数','መንፈስ ቅዱስ','manfas qəddus','聖霊'],['ቤተ ክርስቲያን','beta krəstiyān','教会','女性単数','ቅድስት ቤተ ክርስቲያን','qəddəst beta krəstiyān','聖なる教会（形容詞が前）'],['ሐዋርያት','ḥawāryāt','使徒たち','男性複数','ቅዱሳን ሐዋርያት','qəddusān ḥawāryāt','聖なる使徒たち'],['መጻሕፍት','maṣāḥəft','書物（複）','無生物の複数 → 女性複数','ቅዱሳት መጻሕፍት','qəddusāt maṣāḥəft','聖典']];
 let agI=0;$('#agPick').innerHTML=AG.map((a,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i===agI}">${E(a[0])} ${esc(a[2])}</button>`).join('');
 const agShow=()=>{const a=AG[agI];$('#agG').textContent=a[4];$('#agT').textContent=a[5];$('#agJ').innerHTML=`「${esc(a[6])}」── ${E(a[0])} は<b>${esc(a[3])}</b>`};
@@ -1762,11 +1890,11 @@ $('#ngTog').addEventListener('click',()=>{ngN=!ngN;ngShow()});ngShow();
 /* ---------- weak verbs ---------- */
 const WK=[['ነገረ','nagara','話す','ይነግር','yənaggər','ይንግር','yəngər','ንግር','nəgər','規則動詞','比べるための基準の形。'],['ኮነ','kona','〜である・成る','ይከውን','yəkawwən','ይኩን','yəkun','ኩን','kun','中空動詞（w）','詩編 1:3 に ወይከውን「そして〜となる」、主の祈りに ወይኩን「成りますように」。'],['ሖረ','ḥora','行く','ይሐውር','yəḥawwər','ይሑር','yəḥur','ሑር','ḥur','中空動詞（w）','詩編 1:1 の ዘኢሖረ「行かなかった者」。'],['ቆመ','qoma','立つ','ይቀውም','yəqawwəm','ይቁም','yəqum','ቁም','qum','中空動詞（w）','詩編 1:1 の ወዘኢቆመ「そして立たなかった者」。'],['ሞተ','mota','死ぬ','ይመውት','yəmawwət','ይሙት','yəmut','ሙት','mut','中空動詞（w）','名詞 ሞት mot「死」、ሙታን mutān「死者たち」（復活の讃歌の እሙታን）と同じ語根 m-w-t。'],['ሤመ','śema','任命する・置く','ይሠይም','yəśayyəm','ይሢም','yəśim','ሢም','śim','中空動詞（y）','第2語根が y の型。ኮነ などの o が e に、u が i になる。接続法 ይሢም は A. Dillmann, Lexicon linguae Aethiopicae（Beta maṣāḥǝft のオンライン版）s.v. ሤመ による。'],['ወረደ','warada','降りる','ይወርድ','yəwarrəd','ይረድ','yərad','ረድ','rad','第1語根 w','接続法・命令で w が落ちる。未完了では残る。'],['ወለደ','walada','生む','ይወልድ','yəwalləd','ይለድ','yəlad','ለድ','lad','第1語根 w','詩編 2:7 の ወለድኩከ「私はあなたを生んだ」。接続法・命令の ለ は第1段で、ወረደ の ይረድ yərad と同じく語幹母音は a（綴り ይለድ は eotcmk.org の活用練習「ዝርዝር ርባታ」でも同じ）。'],['ሰምዐ','samʿa','聞く','ይሰምዕ','yəsamməʿ','ይስማዕ','yəsmāʿ','ስማዕ','səmāʿ','喉音を含む','接続法・命令は a 型（yəqtal）。音節を閉じる ʿ の前で a が ā になる。'],['መጽአ','maṣʾa','来る','ይመጽእ','yəmaṣṣəʾ','ይምጻእ','yəmṣāʾ','ነዓ','naʿā','喉音を含む','主の祈りの ትምጻእ は接続法。命令「来い」は別語根で、複数は ንዑ nəʿu。'],['ጸለየ','ṣallaya','祈る','ይጼሊ','yəṣelli','ይጸሊ','yəṣalli','ጸሊ','ṣalli','第3語根 y','語末の y が i として現れる。強意語幹（D）。']];
 let wkI=1;$('#wkPick').innerHTML=WK.map((w,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i===wkI}">${E(w[0])} ${esc(w[2])}</button>`).join('');
-const wkShow=()=>{const w=WK[wkI];$('#wkBig').innerHTML=[['完了',w[0],w[1]],['未完了',w[3],w[4]],['接続法',w[5],w[6]],['命令',w[7],w[8]]].map(x=>`<div><small>${x[0]}</small><span class="eth">${x[1]}</span>${T(x[2])}</div>`).join('');$('#wkNote').innerHTML=`<b>${esc(w[9])}</b>：${esc(w[10])}`};
+const wkShow=()=>{const w=WK[wkI];$('#wkBig').innerHTML=[['完了',w[0],w[1]],['未完了',w[3],w[4]],['接続法',w[5],w[6]],['命令',w[7],w[8]]].map(x=>`<div><small>${x[0]}</small><span class="eth">${x[1]}</span>${stressed(x[2],2)}</div>`).join('');$('#wkNote').innerHTML=`<b>${esc(w[9])}</b>：${esc(w[10])}`};
 $('#wkPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;wkI=+b.dataset.i;$$('#wkPick button').forEach(x=>x.setAttribute('aria-pressed',x===b));wkShow()});wkShow();
-$('#wkTab tbody').innerHTML=WK.map(w=>`<tr><td>${E(w[0])} ${T(w[1])}<br><span class="small mut">${esc(w[2])}</span></td><td>${E(w[3])} ${T(w[4])}</td><td>${E(w[5])} ${T(w[6])}</td><td>${E(w[7])} ${T(w[8])}</td><td class="small">${esc(w[9])}</td></tr>`).join('');
+$('#wkTab tbody').innerHTML=WK.map(w=>`<tr><td>${E(w[0])} ${stressed(w[1],2)}<br><span class="small mut">${esc(w[2])}</span></td><td>${E(w[3])} ${stressed(w[4],2)}</td><td>${E(w[5])} ${stressed(w[6],2)}</td><td>${E(w[7])} ${stressed(w[8],2)}</td><td class="small">${esc(w[9])}</td></tr>`).join('');
 const weakQ=()=>{const w=pick(WK.slice(1));const k=pick([['未完了形',3],['接続法',5],['命令形',7],['完了形',0]]);const all=[[w[0],w[1]],[w[3],w[4]],[w[5],w[6]],[w[7],w[8]]];const o=shuffle(all);
-return{prompt:`<span class="mid">${E(w[0])} ${T(w[1])}「${esc(w[2])}」の<b>${k[0]}</b>は？</span>`,opts:o.map(x=>`${E(x[0])} ${T(x[1])}`),ans:o.findIndex(x=>x[1]===w[k[1]+1]),ex:`${esc(w[9])}。${esc(w[10])}`}};
+return{prompt:`<span class="mid">${E(w[0])} ${stressed(w[1],2)}「${esc(w[2])}」の<b>${k[0]}</b>は？</span>`,opts:o.map(x=>`${E(x[0])} ${stressed(x[1],2)}`),ans:o.findIndex(x=>x[1]===w[k[1]+1]),ex:`${esc(w[9])}。${esc(w[10])}`}};
 runner($('#wkDrill'),weakQ,0);
 
 /* ---------- relative clauses ---------- */
@@ -1796,7 +1924,7 @@ const RT=[{r:['q','d','s'],g:'ቅ ድ ስ',m:'聖',w:[['ቅዱስ','qəddus','�
 const hlRoot=(t0,r)=>{const cut=t0.lastIndexOf('-')+1,pre=t0.slice(0,cut),t=t0.slice(cut);const cs=[...t.normalize('NFC')];let out='',k=0;for(let i=0;i<cs.length;i++){let c=cs[i],j=i+1;while(j<cs.length&&/[̀-ͯʷ]/.test(cs[j])){c+=cs[j];j++}i=j-1;
 if(k<r.length&&c===r[k]){out+=`<b>${esc(c)}</b>`;k++}else if(k+1<r.length&&/^[wy]$/.test(r[k])&&c===r[k+1]){out+=`<b>${esc(c)}</b>`;k+=2}else out+=esc(c)}return esc(pre)+out};
 let rtI=0;$('#rtPick').innerHTML=RT.map((r,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i===rtI}">${esc(r.r.join('-'))}「${r.m}」</button>`).join('');
-const rtShow=()=>{const R=RT[rtI];$('#rtCore').innerHTML=`<div><span class="eth">${R.g}</span><span class="tr">${esc(R.r.join(' - '))}</span><span class="m">「${R.m}」</span></div>`;$('#rtWords').innerHTML=R.w.map(w=>`<div class="rw"><span class="eth">${w[0]}</span><span class="tr">${hlRoot(w[1],R.r)}</span> ${esc(w[2])}<small>${esc(w[3])}</small></div>`).join('')};
+const rtShow=()=>{const R=RT[rtI];$('#rtCore').innerHTML=`<div><span class="eth">${R.g}</span><span class="tr">${esc(R.r.join(' - '))}</span><span class="m">「${R.m}」</span></div>`;$('#rtWords').innerHTML=R.w.map(w=>`<div class="rw"><span class="eth">${w[0]}</span><span class="tr">${markStress(w[1],w[1].includes(' ')?0:/動詞|接続法/.test(w[3])?2:1,hlRoot(w[1],R.r))}</span> ${esc(w[2])}<small>${esc(w[3])}</small></div>`).join('')};
 $('#rtPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rtI=+b.dataset.i;$$('#rtPick button').forEach(x=>x.setAttribute('aria-pressed',x===b));rtShow()});rtShow();
 $('#stTab tbody').innerHTML=[['基本（G）','そのまま','ገብረ gabra／ነገረ nagara','する／話す'],['強意（D）','第2語根が重なる（文字には出ない）','ቀደሰ qaddasa','聖別する'],['接触（L）','第1語根の後が長い ā','ባረከ bāraka','祝福する'],['使役（CG）','頭に ʾa-','አምጽአ ʾamṣəʾa／አንገሠ ʾangaśa','連れて来る（← 来る）／王に立てる'],['受動・再帰（tG・tD・tL）','頭に ta-（未完了・接続法では -t-）','ተወልደ tawalda／ተቀደሰ taqaddasa／ይትባረክ yətbārak','生まれる／聖とされる／ほめたたえられよ'],['使役再帰（ʾast-）','頭に ʾasta-','አስተርአየ ʾastarʾaya','現れる（← 見る）']].map(s=>`<tr><td>${s[0]}</td><td>${s[1]}</td><td>${s[2].split('／').map(x=>{const [g,...t]=x.split(' ');return `${E(g)} ${T(t.join(' '))}`}).join('<br>')}</td><td>${s[3]}</td></tr>`).join('');
 
@@ -1860,9 +1988,85 @@ function quizInView(nodes){
 if(nodes.length<2)return nodes[0];
 const dist=e=>{const r=e.getBoundingClientRect();return Math.abs((r.top+r.bottom-innerHeight)/2)};
 return nodes.sort((a,b)=>dist(a)-dist(b))[0]}
-document.addEventListener('keydown',e=>{if(A.on&&e.key==='Escape'){anOn(false);return}if(A.on&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.target.closest('[contenteditable=true],input,textarea')){e.preventDefault();anUndo();return}if(e.target.closest('input,textarea,[contenteditable=true]'))return;const sec=$('.lesson.on');if(!sec)return;
+document.addEventListener('keydown',e=>{if(guide.open)return;if(A.on&&e.key==='Escape'){anOn(false);return}if(A.on&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.target.closest('[contenteditable=true],input,textarea')){e.preventDefault();anUndo();return}if(e.target.closest('input,textarea,[contenteditable=true]'))return;const sec=$('.lesson.on');if(!sec)return;
 if(/^[1-4]$/.test(e.key)){const box=quizInView($$('.opts',sec).filter(o=>$('.opt:not(:disabled)',o)));if(box){const b=$$('.opt',box)[+e.key-1];if(b){b.click();e.preventDefault()}}}
 else if(e.key==='Enter'&&!e.target.closest('button,a')){const nb=quizInView($$('.qnext button',sec).filter(b=>!b.disabled));if(nb){nb.click();e.preventDefault()}}});
+
+/* 翻字は常に元の文字列から表示する。発音記号、グロス、私用メモ、対照例は固定。 */
+const baseText=new WeakMap(),baseAttrs=new WeakMap();
+const stableText='[data-fixed],.fname,.fpron,.gl,.ja,.gt,.gh,.gk,.anote,[contenteditable],.vkeys,textarea,#tOut,#rOut,#fDet dd:last-of-type';
+function inlineForms(s){
+return s.replace(/\[[^\]]*\]|[\p{Script=Latin}\p{M}ʾʿʷ-]+/gu,t=>{
+if(!/^[hlḥmśrsqbtḫnʾkwʿzydgṭṣfṕ̣ʷauiāeəo-]+$/u.test(t)||['abugida','beta','aleph','alpha','ʾālef','yāh'].includes(t))return t;
+return altForm(t)})}
+function showNode(n){
+if(!aeth){if(baseText.has(n))n.data=baseText.get(n);return}
+const s=baseText.get(n)??n.data;
+if(!/[aāəAĀƏ]/.test(s))return;
+const e=n.parentElement;
+if(!e||e.closest(stableText))return;
+const span=e.closest('.tr,.w .t,.et,.ftr,.syl small,#chRow small,#pTr,#pStrip figcaption');
+let result;
+if(span){
+let cur=n;
+while(cur!==span&&!cur.previousSibling)cur=cur.parentNode;
+const prev=cur===span?'':cur.previousSibling.textContent.slice(-1);
+result=altForm(s,prev)
+}else{
+if(e.closest('.src,i'))return;
+result=inlineForms(s)}
+if(result!==s){baseText.set(n,s);n.data=result}}
+const attrSelector='.syl[aria-label],#vowRow button,#pStrip img,input.ain';
+function showAttrs(el){
+let src=baseAttrs.get(el);
+if(!src){
+src={};for(const k of ['title','aria-label','alt','placeholder'])if(el.hasAttribute(k))src[k]=el.getAttribute(k);
+baseAttrs.set(el,src)}
+for(const [k,s] of Object.entries(src)){
+let v=displayForm(s);
+if(aeth&&k==='aria-label'&&el.matches('.syl')&&/^[hḥḫʾʿ]a$/.test(v))v+='（第'+(+el.dataset.o+1)+'段）';
+el.setAttribute(k,v)}}
+function showTree(root){
+if(root.nodeType===3){showNode(root);return}
+if(root.nodeType!==1)return;
+const it=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+let n;while((n=it.nextNode()))showNode(n);
+if(root.matches(attrSelector))showAttrs(root);
+$$(attrSelector,root).forEach(showAttrs)}
+function saveReading(){
+try{localStorage.setItem(spellingKey,JSON.stringify({aeth,stress:$('#stressOn').checked}))}catch(e){}}
+function paintStress(){
+document.documentElement.classList.toggle('hideStress',!$('#stressOn').checked)}
+function selectScheme(next){
+const changed=next!==aeth;
+if(changed)for(const el of $$('#tIn,input.ain')){
+const start=el.selectionStart,end=el.selectionEnd;
+el.value=switchInput(el.value,el!==tIn||$('#tCap').checked);
+el.setSelectionRange(start,end)}
+aeth=next;
+$$('[data-scheme]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.scheme==='aeth')===aeth)));
+$$('[data-mode-note]').forEach(el=>el.hidden=(el.dataset.modeNote==='aeth')!==aeth);
+if(changed){
+for(const box of $$('.vkeys')){
+const disabled=$('button',box)?.disabled;
+box.innerHTML=keyLetters().map(k=>`<button type="button" data-k="${k}" aria-label="${k} を入力"${disabled?' disabled':''}>${k}</button>`).join('')}
+tUpd();rUpd();
+for(const root of $$('main,.seal,#wordSample'))showTree(root)}}
+const guide=$('#schemeGuide');
+$('#schemeHelp').addEventListener('click',()=>{guide.showModal();guide.scrollTop=0});
+$('#guideClose').addEventListener('click',()=>guide.close());
+$('#accentLink').addEventListener('click',()=>{guide.close();setTimeout(()=>$('#stressGuide').scrollIntoView(),60)});
+$$('[data-scheme]').forEach(b=>b.addEventListener('click',()=>{selectScheme(b.dataset.scheme==='aeth');saveReading()}));
+$('#stressOn').addEventListener('change',()=>{paintStress();saveReading()});
+let preferences;
+try{preferences=JSON.parse(localStorage.getItem(spellingKey))}catch(e){}
+$('#stressOn').checked=preferences?.stress!==false;
+paintStress();selectScheme(preferences?.aeth===true);
+/* 新しい問題、語釈やカードだけを処理する。文字の置換では再発火しない。 */
+new MutationObserver(records=>{
+if(!aeth)return;
+for(const m of records)for(const n of m.addedNodes)if(n.isConnected)showTree(n)
+}).observe($('main'),{subtree:true,childList:true});
 
 paintDone();route();
 {const s=$('.lesson.on');if(s&&AN[s.dataset.id]&&(AN[s.dataset.id].s.length||AN[s.dataset.id].n.length))anFit(anLayer(s))}
