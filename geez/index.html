@@ -194,7 +194,11 @@ textarea{min-height:96px;resize:vertical}
 .txt h3{margin-top:0}
 /* cards */
 .flash{display:grid;place-items:center;text-align:center;min-height:270px;border-radius:18px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;padding:18px;width:100%;font:inherit;color:var(--ink)}
-.flash .eth{font-size:clamp(56px,9vw,96px);line-height:1.2;display:block}
+.flash{container-type:inline-size}
+.flash>div>.eth{font-size:clamp(56px,9vw,96px);font-size:min(96px,16cqi);line-height:1.2;display:block}
+.flash .back .small .eth{font-size:22px}
+.flash,.opt,.qp,.w,.big4 div,.rw{overflow-wrap:anywhere}
+.w,.w>*{max-width:100%}
 .flash .back{font-size:20px}
 .flash .back .tr{font-size:28px;display:block}
 .fcnav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
@@ -296,14 +300,17 @@ input[type=range]{accent-color:var(--red);width:10em;flex:none;min-width:8em}
 .rw .eth{font-size:28px;display:block}
 .rw .tr b{color:var(--red)}
 .rw small{display:block;color:var(--mut);font-size:13px}
-.big4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#L-weak .two>.card{container-type:inline-size}
+.big4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.big4 div{container-type:inline-size}
+@container (min-width:680px){.big4{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .big4 div{text-align:center;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 4px}
-.big4 .eth{font-size:clamp(30px,4.5vw,46px);display:block;line-height:1.25}
+.big4 .eth{font-size:28px;font-size:min(46px,24cqi);display:block;line-height:1.25}
 .big4 small{display:block;color:var(--mut);font-size:13px}
 .negbox{font-family:var(--eth);font-size:clamp(34px,6vw,54px);line-height:1.3;margin:10px 0 2px}
 .negbox b{color:var(--red);font-weight:400}
 @media(max-width:600px){.abar{gap:4px;padding:6px;bottom:6px}.agrp{gap:3px}.abar button{min-height:40px;min-width:40px;padding:2px 8px;font-size:13px}.abar .sw{width:36px;min-width:36px;min-height:36px}#aFull{display:none}}
-@media(max-width:760px){.wgrid,.rootc{grid-template-columns:minmax(0,1fr)}.big4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.wgrid,.rootc{grid-template-columns:minmax(0,1fr)}}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 16px}
 .steps>div{background:var(--band);color:#fff;border-radius:16px;padding:14px 16px;display:grid;gap:4px;align-content:start}
 .steps b{font-size:30px;line-height:1;color:var(--gold)}
@@ -374,6 +381,8 @@ h1{font-size:34px}
 .stack thead{display:none}
 .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
 .stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}
+#stTab td:nth-child(3){display:block}
+#stTab td:nth-child(3)::before{display:block}
 .stack td::before{content:attr(data-l);color:var(--mut);font-size:13px}
 }
 /* interlinear examples (pronouns, relative clauses) */
@@ -500,7 +509,7 @@ table.compare{font-size:15px}
 <h3>このサイトの進み方</h3>
 <p>上のバーか下の一覧から、順番に進むのがおすすめです。各課の最後で「この課を完了」を押すと、このブラウザに記録されます。</p>
 <div class="map" id="map"></div>
-<p class="note small" data-fixed>上の「教材式」と「Aethiopica」で翻字を切り替えられます。<span class="eth">ገ</span> は <span class="tr">ga</span> と <span class="tr">gä</span>、<span class="eth">ጋ</span> は <span class="tr">gā</span> と <span class="tr">ga</span> に対応します。「対照表」で違いを確認できます。下線は強く読む母音の目安です。詳しくは<a href="#sounds">「発音」</a>へ。「作例」と記した例文は学習用に作ったもので、文献からの引用には出典を付けています。</p>
+<p class="note small" data-fixed>上のボタンで翻字を切り替えられます。<span data-mode-note="aeth" hidden>Aethiopica 式では、第1段の <span class="eth">ገ</span> は <span class="tr">gä</span>、第4段の <span class="eth">ጋ</span> は <span class="tr">ga</span> です。ただし <span class="eth">ሐ</span> などの喉音は第1段でも <span class="tr">ḥa</span> のように書きます。</span><span data-mode-note="book">教材式では、第1段の <span class="eth">ገ</span> は <span class="tr">ga</span>、第4段の <span class="eth">ጋ</span> は <span class="tr">gā</span> です。</span>「対照表」で違いを確認できます。下線は強く読む母音の目安です。詳しくは<a href="#sounds">「発音」</a>へ。「作例」と記した例文は学習用に作ったもので、文献からの引用には出典を付けています。</p>
 </div></section>
 
 <!-- 1 -->
@@ -1160,7 +1169,7 @@ table.compare{font-size:15px}
 <p><b>参考文献</b>　T. O. Lambdin, <i>Introduction to Classical Ethiopic (Geʿez)</i>, Harvard Semitic Studies 24, 1978／A. Dillmann, <i>Ethiopic Grammar</i>, 2nd ed. by C. Bezold, tr. J. A. Crichton, 1907／W. Leslau, <i>Comparative Dictionary of Geʿez</i>, 1987／Beta maṣāḥǝft（オンライン版 Dillmann 辞書）／J. Tropper &amp; R. Hasselbach-Andee, <a href="https://www.eisenbrauns.org/books/titles/978-1-57506-841-1.html" target="_blank" rel="noopener noreferrer"><i>Classical Ethiopic</i></a>, 2021, §2.3.2／K. K. Shelemay, P. Jeffery &amp; I. Monson, <a href="https://doi.org/10.1017/S0261127900000140" target="_blank" rel="noopener noreferrer">“Oral and Written Transmission in Ethiopian Christian Chant”</a>, <i>Early Music History</i> 12, 1993, pp. 55–117。</p>
 <p>聖書本文はエチオピア教会で伝承される本文に拠ります。版・写本により異同があります。進み具合、メモ、カードの記録、書き込みは、お使いのブラウザに保存されます。別の端末や別のサイトとは同期されません。</p>
 <details id="changelog"><summary>更新履歴</summary><ul>
-<li>2026-12-14　初回の翻字方式を Aethiopica 式に変更。保存済みの翻字方式とアクセント表示の設定は引き継ぎます。</li>
+<li>2026-12-14　初回は Aethiopica 式で表示し、保存済みの設定を優先。文字表・覚え方・確認問題の文字名も翻字を切り替え、「動詞 3」・単語帳・派生形の表で長い語が枠に収まるよう調整。</li>
 <li>2026-12-14　「文字を書こう」「読みの練習」を点検。同じ字で書き方を替えても筆跡を保持。選択中の段の翻字を読みやすくし、第6段の単字の正解に子音だけの形も明示。単語問題では文字の範囲指定を非表示にし、段・母音の有無・重子音を見分ける確認問題を3問追加。</li>
 <li>2026-12-13　「発音」と「変換ツール」を点検。教材式と Aethiopica 式の切り替えと対照表を追加。入力と採点も両方式に対応。単語帳、活用表、読解などに伝統的な読み方の主強勢を下線で表示。要確認　目的語・所有接尾辞を伴う語などの個別の強勢位置。</li>
 <li>2026-12-13：「文字表」「文字の覚え方」を点検。同音字30字の参照先を同じ段に修正し、喉音の第1段、第6段の母音の有無、<span class="eth">ባ</span> と <span class="eth">ቦ</span> の見分け方を整理。確認問題3問を追加し、スマートフォンで説明とペンボタンが重なる箇所を修正。</li>
@@ -1250,19 +1259,19 @@ const VJA={a:'アとエの中間の弱いア',u:'ウ',i:'イ',ā:'はっきり�
 const K5={t:['タ','ティ','トゥ','テ','ト'],d:['ダ','ディ','ドゥ','デ','ド'],s:['サ','スィ','ス','セ','ソ'],z:['ザ','ズィ','ズ','ゼ','ゾ'],ts:['ツァ','ツィ','ツ','ツェ','ツォ'],w:['ワ','ウィ','ウ','ウェ','ウォ'],y:['ヤ','イ','ユ','イェ','ヨ'],a:['ア','イ','ウ','エ','オ'],f:['ファ','フィ','フ','フェ','フォ'],p:['パ','ピ','プ','ペ','ポ'],h:['ハ','ヒ','フ','ヘ','ホ'],l:['ラ','リ','ル','レ','ロ'],m:['マ','ミ','ム','メ','モ'],n:['ナ','ニ','ヌ','ネ','ノ'],k:['カ','キ','ク','ケ','コ'],b:['バ','ビ','ブ','ベ','ボ'],g:['ガ','ギ','グ','ゲ','ゴ'],kw:['クァ','クィ','ク','クェ','クォ'],gw:['グァ','グィ','グ','グェ','グォ'],hw:['ホァ','ホィ','ホゥ','ホェ','ホ']};
 const CONS=[
 {t:'h',cp:0x1200,nm:'Hoy',ipa:'h',k:'h',grp:['gut']},
-{t:'l',cp:0x1208,nm:'Lawe',ipa:'l',k:'l',grp:[]},
+{t:'l',cp:0x1208,nm:'Lāwe',ipa:'l',k:'l',grp:[]},
 {t:'ḥ',cp:0x1210,nm:'Ḥawt',ipa:'h',rec:'ħ（無声咽頭摩擦音）',mg:'ሀ',k:'h',grp:['gut','mrg']},
-{t:'m',cp:0x1218,nm:'May',ipa:'m',k:'m',grp:[]},
+{t:'m',cp:0x1218,nm:'Māy',ipa:'m',k:'m',grp:[]},
 {t:'ś',cp:0x1220,nm:'Śawt',ipa:'s',rec:'ɬ（無声歯茎側面摩擦音）',mg:'ሰ',k:'s',grp:['mrg']},
 {t:'r',cp:0x1228,nm:'Rəʾs',ipa:'r',k:'l',grp:[]},
-{t:'s',cp:0x1230,nm:'Sat',ipa:'s',k:'s',grp:[]},
-{t:'q',cp:0x1240,nm:'Qaf',ipa:'kʼ',k:'k',grp:['emp']},
+{t:'s',cp:0x1230,nm:'Sāt',ipa:'s',k:'s',grp:[]},
+{t:'q',cp:0x1240,nm:'Qāf',ipa:'kʼ',k:'k',grp:['emp']},
 {t:'b',cp:0x1260,nm:'Bet',ipa:'b',k:'b',grp:[]},
 {t:'t',cp:0x1270,nm:'Tawe',ipa:'t',k:'t',grp:[]},
 {t:'ḫ',cp:0x1280,nm:'Ḫarm',ipa:'h',rec:'x（無声軟口蓋摩擦音）',mg:'ሀ',k:'h',grp:['gut','mrg']},
-{t:'n',cp:0x1290,nm:'Nahas',ipa:'n',k:'n',grp:[]},
+{t:'n',cp:0x1290,nm:'Nahās',ipa:'n',k:'n',grp:[]},
 {t:'ʾ',cp:0x12A0,nm:'ʾAlf',ipa:'ʔ',k:'a',grp:['gut']},
-{t:'k',cp:0x12A8,nm:'Kaf',ipa:'k',k:'k',grp:[]},
+{t:'k',cp:0x12A8,nm:'Kāf',ipa:'k',k:'k',grp:[]},
 {t:'w',cp:0x12C8,nm:'Wawe',ipa:'w',k:'w',grp:[]},
 {t:'ʿ',cp:0x12D0,nm:'ʿAyn',ipa:'ʔ',rec:'ʕ（有声咽頭摩擦音）',mg:'አ',k:'a',grp:['gut','mrg']},
 {t:'z',cp:0x12D8,nm:'Zay',ipa:'z',k:'z',grp:[]},
@@ -1274,7 +1283,7 @@ const CONS=[
 {t:'ṣ',cp:0x1338,nm:'Ṣaday',ipa:'tsʼ',k:'ts',grp:['emp']},
 {t:'ṣ́',cp:0x1340,nm:'Ṣ́appa',ipa:'tsʼ',rec:'側面の放出音（tɬʼ または ɬʼ。諸説あり）',mg:'ጸ',k:'ts',grp:['emp','mrg']},
 {t:'f',cp:0x1348,nm:'ʾAf',ipa:'f',k:'f',grp:[]},
-{t:'p',cp:0x1350,nm:'Psa',ipa:'p',k:'p',grp:['loan']}];
+{t:'p',cp:0x1350,nm:'Psā',ipa:'p',k:'p',grp:['loan']}];
 const LAB=[{t:'qʷ',cp:0x1248,base:'q',ipa:'kʷʼ',k:'kw'},{t:'ḫʷ',cp:0x1288,base:'ḫ',ipa:'hʷ',rec:'xʷ',k:'hw'},{t:'kʷ',cp:0x12B0,base:'k',ipa:'kʷ',k:'kw'},{t:'gʷ',cp:0x1310,base:'g',ipa:'gʷ',k:'gw'}];
 const LABO={a:0,i:2,'ā':3,e:4,'ə':5};
 const ch=cp=>String.fromCodePoint(cp);
@@ -1452,7 +1461,7 @@ l2:{prompt:`${E('ንዑ ፡ ንስግድ')}「来なさい、ひれ伏そう」�
 l3:{prompt:`ト書き ${E('ይበል ፡ ካህን')} の ${E('ይበል')} は？`,opts:['3人称への命令（接続法）「言え」','完了形「言った」','2人称の命令形','名詞「声」'],ans:0,ex:'「司祭は言え」。接続法は3人称への命令にも使う。'},
 w1:{prompt:`${E('ይኩን')} ${T('yəkun')} はどの動詞の接続法？`,opts:[`${E('ኮነ')} 〜である`,`${E('ቆመ')} 立つ`,`${E('ሖረ')} 行く`,`${E('ሞተ')} 死ぬ`],ans:0,ex:'主の祈りの ወይኩን「成りますように」。'},
 fl1:{prompt:`唇軟口蓋音（${E('ቈ ኰ ጐ ኈ')}）の各行で専用の字形がないのはどの段？`,opts:['第2段 u と第7段 o','第1段 a と第4段 ā','第3段 i と第5段 e','第6段 ə だけ'],ans:0,ex:`唇軟口蓋音には第1・3・4・5・6段の5つの形だけがあります：${E('ቈ ቊ ቋ ቌ ቍ')} ${T('qʷa qʷi qʷā qʷe qʷə')}。`},
-fl2:{prompt:`伝統的な文字名が <span class="tr" data-fixed>ʾAlf</span>（ヘブライ文字の ʾālef に対応する名）の文字は？`,opts:[E('አ'),E('ዐ'),E('ሀ'),E('የ')],ans:0,ex:`${E('አ')} ${T('ʾ')} が ʾAlf。${E('ዐ')} ${T('ʿ')} は ʿAyn、${E('ሀ')} ${T('h')} は Hoy、${E('የ')} ${T('y')} は Yaman。`},
+fl2:{prompt:`伝統的な文字名が <span class="tr" data-fixed>ʾAlf</span>（ヘブライ文字の ʾālef に対応する名）の文字は？`,opts:[E('አ'),E('ዐ'),E('ሀ'),E('የ')],ans:0,ex:`${E('አ')} ${T('ʾ')} が ʾAlf。${E('ዐ')} ${T('ʿ')} は ʿAyn、${E('ሀ')} ${T('h')} は Hoy、${E('የ')} ${T('y')} は ${T(CONS[17].nm)}。`},
 fl3:{prompt:`${E('ቈ')} の読みは？`,opts:[T('qʷa'),T('kʷa'),T('qo'),T('qu')],ans:0,ex:`${E('ቀ')} ${T('q')} に唇の丸め ʷ が加わった第1段。${T('kʷa')} は ${E('ኰ')}、${T('qo')} は ${E('ቆ')}、${T('qu')} は ${E('ቁ')}。`}});
 Object.assign(GQ,{
 rel1:{prompt:'「来た女」を、関係代名詞も動詞も女性単数にそろえて書いたものは？',opts:[E('ብእሲት ፡ እንተ ፡ መጽአት'),E('ብእሲት ፡ እለ ፡ መጽኡ'),E('ብእሲት ፡ እንተ ፡ መጽኡ'),E('ብእሲት ፡ ዘመጽአ')],ans:0,ex:`女性単数の先行詞には ${E('እንተ')} ${T('ʾənta')}。動詞も3人称女性単数 ${T('maṣʾat')} にそろえる。`},
@@ -1542,7 +1551,7 @@ $('#fDet').innerHTML=`<div class="fbig">${g}</div><div><div class="ftr">${esc(c.
 <dt>カナ目安</dt><dd>${kana(c.k,c.t,v)}${v==='ə'?'（または子音のみ）':''}</dd>
 ${rec?`<dt>再建音</dt><dd>${esc(rec)}</dd>`:''}
 ${mg?`<dt>注意</dt><dd>伝統発音では ${E(mg)} と同じ音</dd>`:''}
-<dt>文字名</dt><dd data-fixed>${T(nm)}</dd></dl><p class="small mut fnote" style="margin:0">文字名は Dillmann などに見える伝統的な呼び名を簡略表記しています。ヘブライ語の文字名と比べてみましょう。</p>`}
+<dt>文字名</dt><dd>${T(nm)}</dd></dl><p class="small mut fnote" style="margin:0">文字名には異形があります。ここでは <span class="eth">ገምል</span> ${T(CONS[19].nm)}、<span class="eth">የመን</span> ${T(CONS[17].nm)} などの形を用います（<a href="https://www.geez.org/Entities/" target="_blank" rel="noopener noreferrer">Ethiopic Entity Names の文字名対照表</a>参照）。ヘブライ語の文字名と比べてみましょう。</p>`}
 $('#fTab').addEventListener('click',fClick);$('#fLab').addEventListener('click',fClick);
 function fClick(e){const col=e.target.closest('.colh');if(col){fCol=fCol===+col.dataset.col?-1:+col.dataset.col;fRender();return}
 const b=e.target.closest('.syl');if(!b||b.classList.contains('nil'))return;
@@ -1817,7 +1826,7 @@ const pairQ=()=>{const p=pick(PAIRS);const g=pick(p[0]);let opts=p[0].slice();co
 return{prompt:E(g),big:true,opts:opts.map(x=>T(tOf(x))),ans:opts.indexOf(g),ex:`${E(g)}＝${kwH(tOf(g))}。${esc(p[1])}`}};
 runner($('#mmPairQ'),pairQ,0);
 /* keyword gallery */
-function galRender(){const only=$('#mmOnlyMemo').checked;$('#mmGal').innerHTML=CONS.filter(c=>!only||store.memo[c.t]).map(c=>`<div class="gc"><span class="gg">${ch(c.cp)}</span><span class="gt">${esc(c.t)} <i>${esc(c.nm)}</i></span><span class="gk">${kwH(c.t)} → ${esc(c.t)}</span><span class="gh" style="grid-column:1/-1">${esc(KW[c.t][2])}</span><input type="text" data-t="${esc(c.t)}" value="${esc(store.memo[c.t]||'')}" placeholder="自分のイメージを書き込もう" aria-label="${esc(c.t)} の覚え方メモ"></div>`).join('')||'<p class="mut">まだメモがありません。チェックを外して書き込んでみましょう。</p>'}
+function galRender(){const only=$('#mmOnlyMemo').checked;$('#mmGal').innerHTML=CONS.filter(c=>!only||store.memo[c.t]).map(c=>`<div class="gc"><span class="gg">${ch(c.cp)}</span><span class="gt">${esc(c.t)} <i class="tr">${esc(c.nm)}</i></span><span class="gk">${kwH(c.t)} → ${esc(c.t)}</span><span class="gh" style="grid-column:1/-1">${esc(KW[c.t][2])}</span><input type="text" data-t="${esc(c.t)}" value="${esc(store.memo[c.t]||'')}" placeholder="自分のイメージを書き込もう" aria-label="${esc(c.t)} の覚え方メモ"></div>`).join('')||'<p class="mut">まだメモがありません。チェックを外して書き込んでみましょう。</p>'}
 let memoT=null;
 $('#mmGal').addEventListener('input',e=>{const i=e.target.closest('input[data-t]');if(!i)return;const v=i.value.trim();if(v)store.memo[i.dataset.t]=i.value;else delete store.memo[i.dataset.t];clearTimeout(memoT);memoT=setTimeout(save,300)});
 $('#mmOnlyMemo').addEventListener('change',galRender);
@@ -2009,7 +2018,7 @@ else if(e.key==='Enter'&&!e.target.closest('button,a')){const nb=quizInView($$('
 
 /* 翻字は常に元の文字列から表示する。発音記号、グロス、私用メモ、対照例は固定。 */
 const baseText=new WeakMap(),baseAttrs=new WeakMap();
-const stableText='[data-fixed],.fname,.fpron,.gl,.ja,.gt,.gh,.gk,.anote,[contenteditable],.vkeys,textarea,#tOut,#rOut,#fDet dd:last-of-type';
+const stableText='[data-fixed],.fpron,.gl,.ja,.gh,.gk,.anote,[contenteditable],.vkeys,textarea,#tOut,#rOut';
 function inlineForms(s){
 return s.replace(/\[[^\]]*\]|[\p{Script=Latin}\p{M}ʾʿʷ-]+/gu,t=>{
 if(!/^[hlḥmśrsqbtḫnʾkwʿzydgṭṣfṕ̣ʷauiāeəo-]+$/u.test(t)||['abugida','beta','aleph','alpha','ʾālef','yāh'].includes(t))return t;
