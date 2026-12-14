@@ -445,8 +445,8 @@ table.compare{font-size:15px}
 <nav class="rail" aria-label="レッスン"><div class="row" id="rail"></div>
 <div class="switchbar wrap" aria-label="翻字と発音の設定">
 <div class="schoice" role="group" aria-label="翻字方式">
-<button type="button" data-scheme="book" aria-pressed="true">教材式<span> a ā ə</span></button>
-<button type="button" data-scheme="aeth" aria-pressed="false">Aethiopica<span> ä a ǝ</span></button>
+<button type="button" data-scheme="book" aria-pressed="false">教材式<span> a ā ə</span></button>
+<button type="button" data-scheme="aeth" aria-pressed="true">Aethiopica<span> ä a ǝ</span></button>
 </div>
 <label class="accentToggle"><input type="checkbox" id="stressOn" checked>アクセント</label>
 <span id="wordSample" aria-live="polite"><span class="eth">ነገረ</span> <span class="tr">nag<span class="stress">a</span>ra</span></span>
@@ -454,7 +454,7 @@ table.compare{font-size:15px}
 </div></nav>
 <dialog id="schemeGuide" aria-labelledby="schemeTitle">
 <div class="guideTop"><h2 id="schemeTitle">翻字とアクセント</h2><button type="button" id="guideClose" autofocus>閉じる</button></div>
-<p>画面上部のボタンで、全課の翻字とローマ字入力を切り替えられます。同じ音でも、文献によって母音の書き方が違います。</p>
+<p>初回は Aethiopica 式で開きます。画面上部のボタンで全課の翻字とローマ字入力を切り替えると、次回も同じブラウザでその方式が使えます。同じ音でも、文献によって母音の書き方が違います。</p>
 <table class="compare">
 <caption>ገ の行で比べる</caption>
 <thead><tr><th scope="col">段</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead>
@@ -1160,6 +1160,7 @@ table.compare{font-size:15px}
 <p><b>参考文献</b>　T. O. Lambdin, <i>Introduction to Classical Ethiopic (Geʿez)</i>, Harvard Semitic Studies 24, 1978／A. Dillmann, <i>Ethiopic Grammar</i>, 2nd ed. by C. Bezold, tr. J. A. Crichton, 1907／W. Leslau, <i>Comparative Dictionary of Geʿez</i>, 1987／Beta maṣāḥǝft（オンライン版 Dillmann 辞書）／J. Tropper &amp; R. Hasselbach-Andee, <a href="https://www.eisenbrauns.org/books/titles/978-1-57506-841-1.html" target="_blank" rel="noopener noreferrer"><i>Classical Ethiopic</i></a>, 2021, §2.3.2／K. K. Shelemay, P. Jeffery &amp; I. Monson, <a href="https://doi.org/10.1017/S0261127900000140" target="_blank" rel="noopener noreferrer">“Oral and Written Transmission in Ethiopian Christian Chant”</a>, <i>Early Music History</i> 12, 1993, pp. 55–117。</p>
 <p>聖書本文はエチオピア教会で伝承される本文に拠ります。版・写本により異同があります。進み具合、メモ、カードの記録、書き込みは、お使いのブラウザに保存されます。別の端末や別のサイトとは同期されません。</p>
 <details id="changelog"><summary>更新履歴</summary><ul>
+<li>2026-12-14　初回の翻字方式を Aethiopica 式に変更。保存済みの翻字方式とアクセント表示の設定は引き継ぎます。</li>
 <li>2026-12-14　「文字を書こう」「読みの練習」を点検。同じ字で書き方を替えても筆跡を保持。選択中の段の翻字を読みやすくし、第6段の単字の正解に子音だけの形も明示。単語問題では文字の範囲指定を非表示にし、段・母音の有無・重子音を見分ける確認問題を3問追加。</li>
 <li>2026-12-13　「発音」と「変換ツール」を点検。教材式と Aethiopica 式の切り替えと対照表を追加。入力と採点も両方式に対応。単語帳、活用表、読解などに伝統的な読み方の主強勢を下線で表示。要確認　目的語・所有接尾辞を伴う語などの個別の強勢位置。</li>
 <li>2026-12-13：「文字表」「文字の覚え方」を点検。同音字30字の参照先を同じ段に修正し、喉音の第1段、第6段の母音の有無、<span class="eth">ባ</span> と <span class="eth">ቦ</span> の見分け方を整理。確認問題3問を追加し、スマートフォンで説明とペンボタンが重なる箇所を修正。</li>
@@ -1171,7 +1172,6 @@ table.compare{font-size:15px}
 <li>2026-12-11：「典礼のことば」「単語帳」を点検。復活の讃歌を訂正（後半の「<span class="eth">ሞተ ፡ ወኬዶ ፡ ለሞት</span>」はエチオピアの讃歌の本文に見えないため、eotcmk.org 所載の冒頭4句 <span class="eth">ክርስቶስ ተንሥአ እሙታን ፤ በዐቢይ ኃይል ወሥልጣን ፤ አሰሮ ለሰይጣን ፤ አግዐዞ ለአዳም</span> に差し替え）。ハレルヤの語釈を訂正（<span class="eth">ሃሌ</span>／<span class="eth">ሉያ</span> の区切りはヘブライ語 hallelū ＋ yāh と一致しない。Dillmann の辞書 s.v. <span class="eth">ሃሌሉያ</span>）。詩編 85:15 を THEOT の IES 77 翻刻稿と照合し、後半 <span class="eth">ርሑቀ ፡ መዓት …</span> を補って綴りを <span class="eth">መሓሪ</span> に。聖体礼儀の句（<span class="eth">ቅዳሴ ሐዋርያት</span>、<span class="eth">፩ዱ</span> の表記、会衆の応答 <span class="eth">በአማን</span> …）とスィグド祭の祈りの出典を明記。単語帳は誤りなし。要確認：<span class="eth">ኃይል</span>（eotcmk の綴り）と <span class="eth">ኀይል</span> のどちらを示すか、讃歌後半の <span class="eth">ፍስሐ</span>／<span class="eth">ፍሥሓ</span> の綴りと翻字、ト書き <span class="eth">ይበል ፡ ካህን</span> が典礼書でこの句の前に実際に置かれるか。</li>
 <li>2026-12-11：「典礼のことば」に確認問題3問を追加（目的語の予告 <span class="eth">አሰሮ … ለሰይጣን</span>、数字に読みの末尾を添えた <span class="eth">፩ዱ</span>、形容詞の連語形 <span class="eth">ርሑቀ ፡ መዓት</span>）。</li>
 <li>2026-12-10：「読んでみよう」「関係節」を点検。福音書の本文（ヨハネ 1:1・3:16・6:35、マタイ 5:3・5:4・6:9–10）を YouVersion 所収のゲエズ語新約（ሐዲስ ኪዳን በልሳነ ግእዝ）と照合して異同なし、出典を明記。創世記 1:1 を八書の電子テクスト（R. HaCohen、Beta maṣāḥǝft 所収）に合わせて <span class="eth">በቀዳሚ</span> ba-qadāmi に改め、<span class="eth">እግዚአብሔር</span> の語構成の説明を訂正（ʾəgziʾ ＋ ʾabḥer ではなく、連語形 ʾəgziʾa ＋ <span class="eth">ብሔር</span> bəḥer「地域・国」）。関係節の課のマタイ 5:4 で省かれていた <span class="eth">ይእዜ</span>「いま」を補った。要確認：<span class="eth">በ</span> のない「ቀዳሚ ገብረ …」で始まる版の有無、詩編 2:7 の <span class="eth">ይቤለኒ</span>（後半 ወልድየ አንተ ወአነ ዮም ወለድኩከ はヘブライ 1:5 の引用と一致）、<span class="eth">የዋህ</span> の重子音 yawwāh（Dillmann の辞書には翻字なし）。</li>
-<li>2026-12-10：「読んでみよう」にマタイ 5:5「柔和な人々は幸いである」を追加（目的語の予告 <span class="eth">ይወርስዋ ፡ ለምድር</span> と、-u で終わる動詞に付く目的語接尾辞 -əwwā）。</li>
 </ul></details>
 </div></footer>
 
@@ -2080,7 +2080,7 @@ $('#stressOn').addEventListener('change',()=>{paintStress();saveReading()});
 let preferences;
 try{preferences=JSON.parse(localStorage.getItem(spellingKey))}catch(e){}
 $('#stressOn').checked=preferences?.stress!==false;
-paintStress();selectScheme(preferences?.aeth===true);
+paintStress();selectScheme(preferences?.aeth!==false);
 /* 新しい問題、語釈やカードだけを処理する。文字の置換では再発火しない。 */
 new MutationObserver(records=>{
 if(!aeth)return;
