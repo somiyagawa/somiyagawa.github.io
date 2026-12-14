@@ -1,0 +1,60 @@
+.abcIntro{margin:6px 0 21px;color:var(--dim)}
+.abcBoard{display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);grid-template-rows:auto 1fr;grid-template-areas:"board lesson" "quiz lesson";gap:18px;align-items:start}
+.abcBoard .panel{padding:clamp(18px,2vw,26px);min-width:0}
+.abcPicker{grid-area:board}
+.abcLesson{grid-area:lesson;scroll-margin-top:8px}
+.abcQuiz{grid-area:quiz}
+.abcLetters,.abcShapes,.abcAnswers{display:grid;gap:8px}
+.abcLetters{grid-template-columns:repeat(7,minmax(0,1fr));margin:15px 0 12px}
+.abcLetters button,.abcAnswers button{display:grid;place-items:center;position:relative;color:var(--dark);border:1px solid var(--border);border-radius:10px;min-width:0;height:clamp(54px,5.3vw,65px)}
+.abcGlyph{display:block;font:700 2.25rem/1.3 Naskh,serif}
+.abcLetters button:hover,.abcAnswers button:enabled:hover{background:var(--mint)}
+.abcLetters button[aria-pressed=true],.abcAnswers .abcRight{color:white;background:var(--teal);border-color:var(--teal);opacity:1}
+.abcKey{display:flex;gap:7px;align-items:center;font-size:.84rem;font-weight:700;color:var(--terra);margin-bottom:6px}
+.abcBreak:after,.abcKey span{content:"";display:block;width:7px;height:7px;border-radius:50%;background:var(--terra)}
+.abcBreak:after{position:absolute;left:6px;bottom:6px}
+.abcBreak[aria-pressed=true]:after{background:#ffd29d}
+.abcTitle,.abcTest,.abcSteps,.abcCheck{display:flex;align-items:center;gap:16px}
+.abcTitle>.abcGlyph{min-width:79px;text-align:center;background:var(--mint);color:var(--teal);border-radius:13px;font-size:3.85rem;line-height:1.35}
+.abcTitle h2 span{color:var(--terra);font-family:var(--serif);margin-left:4px}
+.abcShapes{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:17px}
+.abcShapes>div{background:var(--bg);padding:7px 0 2px;text-align:center;border-radius:10px}
+.abcShapes .abcGlyph{font-size:2.5rem;line-height:1.5}
+.abcShapes .abcActual{background:var(--sand);outline:1px solid #e6be99}
+.abcActual .abcGlyph,.abcActual small,.abcInk,.abcPlace{color:var(--terra)}
+.abcStudy{display:flex;align-items:center;justify-content:space-evenly;flex-wrap:wrap;text-align:center;gap:10px;margin:15px 0 20px}
+.abcPlace{font-weight:700;font-size:.92rem;margin-bottom:9px}
+.abcStudy .soft{font-size:.9rem;min-height:42px;padding:9px 12px;gap:6px}
+.inter.letterWord{--word:2.85rem;--roman:1.15rem;--kata:1.05rem;--meaning:.93rem}
+.abcSteps{margin-top:20px;gap:10px}
+.abcSteps button{flex:1}
+.abcLesson .readTools{margin:12px 0 0;justify-content:center}
+.abcTest{margin:13px 0 0}
+.abcTest>.abcGlyph{font-size:3rem;width:24%;text-align:center;background:var(--sand);border-radius:11px;color:var(--terra)}
+.abcAnswers{flex:1;grid-template-columns:repeat(3,minmax(0,1fr))}
+.abcAnswers .abcWrong{background:var(--sand);color:var(--terra)}
+.abcAnswers button:disabled{cursor:default}
+.abcCheck{flex-wrap:wrap;color:var(--teal);gap:10px;font-size:.9rem}
+.abcCheck:not(:empty){margin-top:12px}
+.abcCheck .soft{margin-left:auto;font-size:.88rem;padding:8px 13px;min-height:40px}
+.abcRefs{margin-top:16px}
+@media(max-width:840px){
+ .abcBoard{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"board" "lesson" "quiz";gap:14px}
+ .abcLetters button{height:58px}
+}
+@media(max-width:540px){
+ .abcBoard .panel{padding:15px}
+ .abcLetters{gap:4px;margin:12px 0 9px}
+ .abcLetters button{height:46px;border-radius:8px}
+ .abcLetters .abcGlyph{font-size:1.85rem}
+ .abcBreak:after{left:3px;bottom:3px;width:5px;height:5px}
+ .abcIntro{font-size:.93rem;margin-bottom:16px}
+ .abcTitle{gap:10px}
+ .abcTitle>.abcGlyph{font-size:3rem;min-width:63px}
+ .abcTitle h2{font-size:1.2rem}
+ .abcShapes{gap:6px}
+ .abcShapes .abcGlyph{font-size:2.1rem}
+ .abcShapes small{font-size:.8rem}
+ .abcStudy{gap:7px;margin:10px 0 15px}
+ .abcSteps button{min-height:44px;padding:9px 12px}
+}
