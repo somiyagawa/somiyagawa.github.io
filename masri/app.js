@@ -40,7 +40,7 @@ const paths={
 const ic=(id,s=20,fill=false)=>`<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="${fill||['play','stop'].includes(id)?'currentColor':'none'}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="${paths[id]}"/></svg>`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const pad=i=>String(i).padStart(2,'0');
-const main=$('#main'),modal=$('#modal'), storageKey="masri.pages.v1";
+const main=$('#main'),modal=$('#modal'), storageKey="masri.so.v1";
 const day=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/86400000);
 const mix=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]]}return b};
 let state={stars:[],levels:{},seen:{},done:[],sounds:[],grammar:[],sims:[],days:[],notes:{},current:null,voice:''};
@@ -63,13 +63,13 @@ const nav=[['home','home','ホーム'],['talk','mic','会話'],['sounds','sound'
 const logo=`<a class="logo" href="#home" aria-label="Masri ホーム"><img src="assets/mark.svg" width="47" height="47" alt="">Masri<span dir="rtl" lang="ar">مصري</span></a>`;
 function header(){
  const a=({lesson:'home',nubia:'talk',sim:'talk',listen:'sounds',train:'review',forms:'grammar',levels:'grammar',letters:'sounds'})[page]||page;
- $('#header').innerHTML=`<div class="wrap head">${logo}<nav>${nav.map(([key,id,title])=>`<a href="#${key}" ${a===key?'aria-current="page"':''}>${ic(id,20)}${title}${key==='review'&&due().length?`<span class="count">${due().length}</span>`:''}</a>`).join('')}</nav><div class="tools"><a class="fieldLink ${page==='field'?'active':''}" href="#field">${ic('map')}現地フレーズ</a><a href="#saved" aria-label="保存したカード" class="icon ${page==='saved'?'active':''}" title="保存したカード">${ic('mark',22,page==='saved')}</a><button class="avatar" data-act="profile" title="学習記録・音声設定" aria-label="学習記録と音声設定">${ic('book',19)}</button></div></div>`;
+ $('#header').innerHTML=`<div class="wrap head">${logo}<nav>${nav.map(([key,id,title])=>`<a href="#${key}" ${a===key?'aria-current="page"':''}>${ic(id,20)}${title}${key==='review'&&due().length?`<span class="count">${due().length}</span>`:''}</a>`).join('')}</nav><div class="tools"><a class="fieldLink ${page==='field'?'active':''}" href="#field">${ic('map')}現地フレーズ</a><a href="#saved" aria-label="保存したカード" class="icon ${page==='saved'?'active':''}" title="保存したカード">${ic('mark',22,page==='saved')}</a><button class="avatar" data-act="profile" title="学習記録・音声設定" aria-label="宮川先生の学習記録と音声設定">SM</button></div></div>`;
  $('#footer').innerHTML=`<div class="wrap foot"><span>Masri　/　宮川創のフィールドノート</span><div class="line"><button data-act="guide">使い方と参考資料</button><button data-act="profile">学習記録・音声設定</button></div></div>`
 }
 const btn=(action,label,style='primary',other='')=>`<button class="${style}" data-act="${action}" ${other}>${label}</button>`;
 const link=(to,label,style='primary')=>`<a class="${style}" href="#${to}">${label}</a>`;
 const tab=(to,label,yes)=>link(to,label,'chip '+(yes?'on':''));
-const pic=i=>`<img class="spot" src="assets/spot${i}.webp" alt="">`;
+const pic=i=>`<img class="spot" src="assets/${i>=11?"cairo":"spot"+i}.webp" alt="">`;
 const bar=(a,b)=>`<div class="meter" role="progressbar" aria-label="進捗" aria-valuenow="${a}" aria-valuemin="0" aria-valuemax="${b}"><i style="width:${100*a/b}%"></i></div>`;
 const ar=(text,cls='')=>`<bdi class="arab ${cls}" lang="ar-EG" dir="rtl">${text}</bdi>`;
 const mark=c=>`<button class="icon star ${state.stars.includes(c.id)?'saved':''}" data-act="star" data-id="${c.id}" aria-pressed="${state.stars.includes(c.id)}" title="保存・解除" aria-label="カードを保存">${ic('mark',22,state.stars.includes(c.id))}</button>`;
@@ -85,10 +85,10 @@ function realClip(c){
 }
 function lead(title,icon){return `<h2 class="lead">${ic(icon,25)}${title}</h2>`}
 function listLessons(nubia){
- const set=nubia?[8,9,10]:[0,1,2,3,4,5,6,7],n=set.filter(i=>state.done.includes(i)).length;
- return `<section id="lessons"><div class="sectionrow">${lead(nubia?'ノビーン語調査編':'場面別レッスン','book')}<div class="line progress">${bar(n,set.length)}<b>${n} / ${set.length}</b> 完了</div></div><div class="stack">${set.map(i=>{
+ const set=nubia==='coptic'?less.map((l,i)=>i).filter(i=>less[i].series==='coptic'):nubia?[8,9,10]:[0,1,2,3,4,5,6,7],n=set.filter(i=>state.done.includes(i)).length;
+ return `<section id="lessons"><div class="sectionrow">${lead(nubia==='coptic'?'コプト正教会・修道院訪問編':nubia?'ノビーン語調査編':'場面別レッスン','book')}<div class="line progress">${bar(n,set.length)}<b>${n} / ${set.length}</b> 完了</div></div><div class="stack">${set.map(i=>{
  let l=less[i],done=state.done.includes(i),j=state.seen[i]||0;
- return `<a class="lesson panel" href="#lesson/${i}/${done?0:j}">${pic(i)}<div class="lessoninfo"><div class="metadata"><span class="over">${i>=8?'FIELD':'LESSON'} ${pad(i>=8?i-7:i+1)}</span><span>${done?'学習済み':j?'続きから ・ '+(j+1)+' / '+l.cards.length:l.cards.length+'フレーズ'}</span></div><h3>${l.title}</h3><p>${l.goal.replace(/。$/,'')}</p></div><span class="start ${done?'checked':''}">${ic(done?'check':'play',done?20:15)}</span></a>`}).join('')}</div></section>`
+ return `<a class="lesson panel" href="#lesson/${i}/${done?0:j}">${pic(i)}<div class="lessoninfo"><div class="metadata"><span class="over">${i>=11?'COPTIC':i>=8?'FIELD':'LESSON'} ${pad(i>=11?i-10:i>=8?i-7:i+1)}</span><span>${done?'学習済み':j?'続きから ・ '+(j+1)+' / '+l.cards.length:l.cards.length+'フレーズ'}</span></div><h3>${l.title}</h3><p>${l.goal.replace(/。$/,'')}</p></div><span class="start ${done?'checked':''}">${ic(done?'check':'play',done?20:15)}</span></a>`}).join('')}</div></section>`
 }
 function daily(nubia=false){
  const cards=(nubia?[phrase(8,0),phrase(9,0),phrase(10,0)]:[phrase(0,0),phrase(4,4),phrase(2,0),phrase(5,0),phrase(3,3)]);
@@ -104,12 +104,12 @@ function daily(nubia=false){
 }
 function home(nubia=false){
  let i=nubia?8:0,j=0;
- if(state.current!=null&&(state.current>=8)===nubia&&!state.done.includes(state.current)){i=state.current;j=state.seen[i]||0}else if(state.done.includes(i)){let x=less.findIndex((l,k)=>(k>=8)===nubia&&!state.done.includes(k)); if(x>=0)i=x}
+ if(state.current!=null&&(nubia?state.current>=8&&state.current<11:state.current<8)&&!state.done.includes(state.current)){i=state.current;j=state.seen[i]||0}else if(state.done.includes(i)){let x=less.findIndex((l,k)=>(nubia?k>=8&&k<11:k<8)&&!state.done.includes(k)); if(x>=0)i=x}
  let again=state.current===i&&!state.done.includes(i);
- let top=nubia?`${ic('pin',18)} アスワン　/　フィールドワーク実習`:`<span class="welcome" lang="ar" dir="rtl">أهلاً وسهلاً</span><span class="dash"></span>カイロ口語のフィールドノート`;
+ let top=nubia?`${ic('pin',18)} アスワン　/　フィールドワーク実習`:`<span class="welcome" lang="ar" dir="rtl">أهلاً وسهلاً</span><span class="dash"></span>宮川先生、ようこそ`;
  return `<section class="hero ${nubia?'aswan':''}"><div class="heroText"><div class="kicker">${top}</div><h1>${nubia?'ノビーン語の聞き取り':'エジプト・アラビア語'}</h1><p>${nubia?'アラビア語で問いかけ、呼び名・語形・声調を記録する。':'入門から上級まで。言語調査の現場で使うカイロ方言。'}</p>
  <div class="line">${link(nubia?'talk':`lesson/${i}/${j}`,ic(nubia?'mic':'play',17)+(nubia?'音声で会話する':again?'続きから学ぶ':'レッスンを始める'))}${link(nubia?'home':'nubia',ic(nubia?'book':'compass',21)+(nubia?'入門会話に戻る':'ノビーン語調査編'),'secondary')}</div></div></section>
- ${nubia?'':homeStages()}
+ ${nubia?'':homeStages()}<div class="panel sidebox"><h2>コプト正教会・修道院訪問編</h2><p>教会での会話、修道院訪問とコプト語・写本の調査に向けたカイロ口語。</p>${link('coptic','訪問編を学ぶ','primary')}</div>
  <div class="columns homecols"><div>${listLessons(nubia)}
  ${nubia?`<div class="space"></div>${lead('調査のリハーサル','chat')}${simLinks()}<div class="space"></div>${noteBox('この実習ではカイロ口語を調査の媒介語として使います。ヌビア諸語を一括りにせず、ノビーン語とケンジ語（マットキ）を区別します。アスワンの現地アラビア語には、ここで学ぶ発音や語形と異なるものもあります。')}`:`<a class="trip" href="#nubia"><span class="over">ASWAN</span><h3>ノビーン語調査編</h3><p>聞き取りの実習へ</p></a>`}</div>
  <aside class="stack"><section id="daily" class="panel">${daily(nubia)}</section>
@@ -126,13 +126,18 @@ function recorder(){
 }
 function note(c){return `<details class="detail"><summary>${ic('note',18)} 自分の覚え方${state.notes[c.id]?'・メモあり':''}</summary><textarea aria-label="自分の覚え方" maxlength="600" data-note="${c.id}" placeholder="例：出土品のラベルを指して ēh。自分だけの連想を残す。">${esc(state.notes[c.id])}</textarea><small>このブラウザに自動保存。協力者の個人情報は入力しないでください。</small></details>`}
 function phoneticNotice(){return `<small class="audiohint"><button data-act="profile">${ic('speaker',15)}<span class="voiceStatus">${voiceLabel()}</span></button>　${link('listen','教材の録音を聞く','textbtn')}</small>`}
-const endlink=(i)=>i>=8?'nubia':'home';
+const endlink=(i)=>i>=11?'coptic':i>=8?'nubia':'home';
+function copticHome(){
+ return head('CAIRO / COPTIC ORTHODOX','コプト正教会・修道院訪問','カイロ口語で教会・修道院の訪問と調査に備えます。',link('home','ホーム','outline'))+
+ listLessons('coptic')+
+ `<div class="panel sidebox"><h2>音声会話・復習</h2><p>教材用の架空の会話。コプト語やノビーン語の発話ではありません。新しい質問と案内の4文はエジプト口語合成音声の分かち読み（語単位接続）です。通常・低速で再生できます。</p>${link('talk/5','入口で道を尋ねる','primary')} ${btn('practice','訪問編の復習','outline','data-set="coptic"')}<h3>聞き取り：教会？ 修道院？ 左？</h3><p>音声を聞き、日本語で答えてから答えを開きます。</p>${[2,3,5].map(i=>{const c=phrase(11,i);return `<div class="notebox">${btn('play',ic('speaker',20)+'聞く','voice soft',`data-lat="${esc(c.lat)}" data-rate="1" aria-label="問題の音声を聞く"`)} ${btn('play',ic('turtle',20)+'低速','voice soft',`data-lat="${esc(c.lat)}" data-rate="0.68" aria-label="問題の低速音声を聞く"`)}<details class="detail"><summary>答えを確認</summary>${lineWords(c,'exwords',true)}<p>${c.ja}</p></details></div>`}).join('')}<details class="detail"><summary>照合資料と訪問時の注意</summary><p>${ext('https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/006.html','東京外国語大学：存在文')}／${ext('https://coelang.tufs.ac.jp/modules/ar-eg/dmod/class/ja_33.html','東京外国語大学：場所の疑問と丁寧な依頼')}／${ext('https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=66','カイロ方言辞書：dēr')}／${ext('https://eu.lisaanmasry.org/online/dictionary.php/word.php?cn=321&id=2964&ui=','Lisaan Masry：kinīsa')}／${ext('https://copticorthodox.church/dioceses/old-cairo-manial/','コプト正教会公式：教会の名称')}。作例は施設の公式な訪問規則を示すものではありません。</p></details></div>`;
+}
 function lesson(i,j){
  const l=less[i],c=phrase(i,j),last=j===l.cards.length-1;
  state.current=i;state.seen[i]=j;save(true);
  return `<div class="topline">${link(endlink(i),ic('list',19)+'レッスン一覧','textbtn')}${btn('syllables','翻字とカナの見方','textbtn')}</div>
- <div class="columns"><section class="panel study"><div class="sectionrow"><div class="over">${i>=8?'FIELD '+pad(i-7):'LESSON '+pad(i+1)}　·　${j+1} / ${l.cards.length}</div>${mark(c)}</div><h1>${l.title}</h1>${bar(j+1,l.cards.length)}
- ${viewCard(c)}<details class="detail morph"><summary>文全体の読みと形態素の分解</summary><p class="latin">${c.lat}</p><div class="gloss">${c.gloss}</div></details>${memory(c.memo,'記憶のヒント')}<p class="tip">${c.note}</p>
+ <div class="columns"><section class="panel study"><div class="sectionrow"><div class="over">${i>=11?'COPTIC '+pad(i-10):i>=8?'FIELD '+pad(i-7):'LESSON '+pad(i+1)}　·　${j+1} / ${l.cards.length}</div>${mark(c)}</div><h1>${l.title}</h1>${bar(j+1,l.cards.length)}
+ ${viewCard(c)}<details class="detail morph"><summary>文全体の読みと形態素の分解</summary><p class="latin">${c.lat}</p><div class="gloss">${c.gloss}</div></details>${memory(c.memo,'宮川先生の記憶のヒント')}<p class="tip">${c.note}</p>
  <div class="sectionrow actions">${j?link(`lesson/${i}/${j-1}`,'前のカード','outline'):btn('listcards',ic('list',18)+'全カード','outline')}${last?btn('finish',ic('check',19)+'この課を終える'):link(`lesson/${i}/${j+1}`,'次のカード')}</div>
  ${phoneticNotice()}</section>
  <aside class="stack"><div class="panel sidebox"><div class="asidepic">${pic(i)}<h3>この場面の型</h3></div><div class="pattern">${l.pattern}</div><p>${l.tip}</p>
@@ -146,7 +151,7 @@ function lesson(i,j){
  ${i===7&&j===6?link('sounds/19','どの入口かを聞く','textbtn'):''}
  ${i===7?link('sounds/16','再訪の返事を聞き分ける','textbtn'):''}
  ${i===9?btn('photos','島の写真を見る','outline'):''}
- ${realClip(c)}
+ ${i>=11?link('talk/'+DATA.dialogues.findIndex(d=>d.lesson===i),'会話を練習','textbtn'):''}${realClip(c)}
  </div><div class="panel sidebox"><h3>声に出して練習</h3>${recorder()}${note(c)}</div>
  <div class="panel sidebox"><h3>この課のカード</h3><div class="tiles">${l.cards.map((a,k)=>link(`lesson/${i}/${k}`,k+1,'smalltile '+(k===j?'selected':''))).join('')}</div>
  ${btn('practice',ic('cards',18)+'日本語から思い出す','outline wide',`data-set="lesson" data-i="${i}"`)}</div></aside></div>`;
@@ -155,7 +160,7 @@ function finish(){
  if(!state.done.includes(idx))state.done.push(idx);
  for(let c of phrases.filter(c=>c.group===idx))state.levels[c.id]??={stage:0,due:day()};
  state.current=null;save(true);header();
- main.innerHTML=`<section class="panel complete">${pic(idx)}<div class="over">LESSON COMPLETE</div><h1>「${less[idx].title}」を学びました</h1><p>今の8枚を、今度は日本語だけで言ってみましょう。</p><div class="line middle">${btn('practice','8枚を復習する','primary',`data-set="lesson" data-i="${idx}"`)}${idx===10?link('sim/0','調査を体験する','outline'):link(idx===7?'nubia':`lesson/${idx+1}/0`,idx===7?'ノビーン語調査編':'次のレッスン','outline')}</div>${link(endlink(idx),'一覧に戻る','textbtn')}</section>`;
+ main.innerHTML=`<section class="panel complete">${pic(idx)}<div class="over">LESSON COMPLETE</div><h1>「${less[idx].title}」を学びました</h1><p>今の${less[idx].cards.length}枚を、今度は日本語だけで言ってみましょう。</p><div class="line middle">${btn('practice',less[idx].cards.length+'枚を復習する','primary',`data-set="lesson" data-i="${idx}"`)}${idx>=11?link('coptic','訪問編へ戻る','outline'):idx===10?link('sim/0','調査を体験する','outline'):link(idx===7?'nubia':`lesson/${idx+1}/0`,idx===7?'ノビーン語調査編':'次のレッスン','outline')}</div>${link(endlink(idx),'一覧に戻る','textbtn')}</section>`;
  window.scrollTo(0,0)
 }
 
@@ -183,6 +188,209 @@ function frictionLesson(t){
  <li>東京外国語大学　${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/052.html','未来形')}　${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/card/068.html','目的語の接尾代名詞')}</li></ul></details>`
 }
 const mediaAxes=[['listener','誰に尋ねた？',['男性','女性']],['item','何について？',['録音','写真']]];
+const attributionKinds=['特定の人の証言','資料目録の記述','調査報告書の記述'];
+const attributionContexts=[
+ '直前に「彼」が協力者 C17 を指すと確認してから、この発言を聞きました。',
+ '資料目録 CAT-04 の該当項目を開いて、この要約を聞きました。',
+ '調査報告書 REP-12 の該当ページを開いて、この要約を聞きました。',
+ '「彼」が誰を指すか未確認のまま、この発言だけを聞きました。',
+ 'どの資料目録・版か未確認のまま、この発言だけを聞きました。',
+ 'どの調査報告書・頁か未確認のまま、この発言だけを聞きました。'
+];
+const attributionSafe=[
+ '人物出所：C17／文書出所：空欄／確認日：証言を聞いた日',
+ '人物出所：空欄／文書出所：CAT-04・該当箇所／確認日：目録を照合した日',
+ '人物出所：空欄／文書出所：REP-12・該当頁／確認日：報告書を照合した日',
+ '人物出所：未特定／文書出所：空欄／確認日：人物を同定するまで空欄',
+ '人物出所：空欄／文書出所：目録名・版を確認するまで未特定／確認日：照合日を後で記入',
+ '人物出所：空欄／文書出所：報告書名・頁を確認するまで未特定／確認日：照合日を後で記入'
+];
+function attributionChoices(k){return [attributionSafe[k],'人物出所と文書出所の両方に同じ主張を書き、確認済みにする','出所の種類を省き、内容だけを調査者の確認済み事実として書く']}
+function attributionLesson(t){
+ const a=t.examples;
+ return `<h3>吹き出し・紙のタブ・カレンダー</h3>
+ ${examples(a)}
+ <p><i>ʕala ḥasab kalāmu</i> は「彼の話に基づけば」で、人物の証言を指します。<i>ḥasab il-fihris</i> と <i>ḥasab it-taʔrīr</i> は文書を指します。どの形も、述べた内容を調査者が独立に確認したという印にはしません。</p>
+ <div class="earTask"><h3>宮川先生の出所カード</h3>
+ <p>六つの練習場面で、まず人物証言・資料目録・調査報告書を選びます。次に人物出所・文書出所・確認日の三欄を埋めます。欠けたIDや日付は推測しません。練習内容は実際のノビーン語調査記録には書き込みません。</p>
+ <div id="attributionTask" aria-live="polite">${attributionTurn(t)}</div></div>
+ <details class="detail"><summary>ʕ・ḥ・ʔ と長い ā</summary>
+ ${examples([a[0],a[2]])}
+ <p><i>ʕala</i> は語頭で声を保ち、<i>ḥasab</i> は ḥ で喉を狭めます。<i>kalām</i> は ā を長く。<i>taʔrīr</i> の ق はこのカイロ口語音声では ʔ です。カナでも ʕ・ḥ・ʔ と長音を別々に残します。</p></details>
+ <details class="detail"><summary>辞書・文法書とフィールドノート</summary>
+ <p>${ext('https://www.lisaanmasry.org/grammar/prepositions.html','Lisaan Masry・Prepositions')} は <i>ḥasab kalām il-būlīs</i> と <i>ḥasab kalām Aḥmad</i> を「〜によれば」の例に挙げます。${ext('https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=46','Zaza-Gain & Cabon・Lexique')} は <i>ḥasab</i> が <i>ʕala</i> を伴う場合と名詞を後置する場合を示します。したがって <i>ʕala ḥasab kalām …</i> は可能ですが、ʕala を必須とはしません。</p>
+ <p>Chelliah &amp; de Reuse, ${ext('https://www.linguisticsnetwork.org/wp-content/uploads/Linguistic-Fieldwork-A-Practical-Guide.pdf#page=71','Linguistic Fieldwork: A Practical Guide, Data Organization')} の item metadata（固有ID・話者・記録日・相互参照）に沿い、人物と文書を別欄にし、実際に確認した日を残します。三文と六場面は教材用の作例です。</p></details>
+ <div class="line">${link('grammar/184','証言と文書の出所を組み立てる','textbtn')}${link('sounds/33','直接聴取と伝聞を復習','textbtn')}</div>`
+}
+function attributionStart(){return {order:mix([0,1,2,3,4,5]),at:0,step:0,miss:new Set(),score:[0,0]}}
+function attributionTurn(t){
+ const r=attempt.attribution??=attributionStart(),a=t.examples;
+ if(r.at===r.order.length)return `<div class="result ok"><b>初回正解</b><p>出所の種類　${r.score[0]} / 6<br>三欄の記録　${r.score[1]} / 6</p></div>${btn('attributionReset','順を替えて再挑戦','outline')}`;
+ const k=r.order[r.at],ex=k%3,c=a[ex],title=`<p><b>出所カード　${r.at+1} / 6</b><br>${attributionContexts[k]}</p>`;
+ if(r.step===2){
+  const why=k<3?'確認できたIDと実際の照合日だけを該当欄に残します。出所を示しても、内容を独立に実見したことにはなりません。':'出所の種類は分かっても、固有ID・版・頁・確認日を推測で補いません。未特定のまま次の確認事項に残します。';
+  return title+`<div class="result ok"><b>${attributionSafe[k]}</b><p>${why}</p></div>${examples([c])}${btn('attributionNext',r.at===5?'結果を見る':'次の出所へ')}`
+ }
+ const opts=r.step?attributionChoices(k):attributionKinds,prompt=r.step?'人物出所・文書出所・確認日の安全な記録は？':'この文が指す出所は？';
+ return title+`<div class="line">${pacePlay(c.lat,'出所発言を聞く')}</div><p>${prompt}</p>
+ <div class="choices">${opts.map((v,i)=>btn('attributionPick',v,'choice',`data-i="${i}" ${r.miss.has(i)?'disabled':''}`)).join('')}</div>
+ ${r.miss.size?`<p class="error">${r.step?'未確認のID・頁・日付を埋めず、人物欄と文書欄を分けます。':'kalām の人か、fihris・taʔrīr の文書かを聞き直しましょう。'}</p>`:''}
+ <details class="detail"><summary>文字で確認</summary>${examples([c])}</details>`
+}
+function attributionAction(action,i){
+ const t=sounds[idx],r=attempt?.attribution;
+ if(page!=='sounds'||t?.fieldFocus!=='attribution'||!r)return;
+ if(r.at===r.order.length){if(action!=='attributionReset')return;delete attempt.attribution}
+ else if(action==='attributionPick'&&r.step<2&&Number.isInteger(i)&&i>=0&&i<3){
+  const correct=r.step?0:r.order[r.at]%3;
+  if(i!==correct)r.miss.add(i);else{if(!r.miss.size)r.score[r.step]++;r.step++;r.miss.clear()}
+ }else if(action==='attributionNext'&&r.step===2){r.at++;r.step=0}
+ else return;
+ stop();const el=$('#attributionTask');el.innerHTML=attributionTurn(t);
+ $(r.step===2?'[data-act="attributionNext"]':'button:not(:disabled)',el)?.focus({preventScroll:true});
+ el.scrollIntoView({block:el.getBoundingClientRect?.().height>window.innerHeight?'start':'nearest'})
+}
+const evidenceKinds=['自分で聞いた対象を述べる','命題を聞いたが、情報源は未提示','発信者を特定しない流布情報'];
+const evidenceNotes=['録音ID・再生位置・確認者を記録','伝聞と明記し、話者・日時は確認まで空欄','流布情報と明記し、発信者不明のまま保留'];
+function evidenceLesson(t){
+ const a=t.examples;
+ return `<h3>耳・吹き出し・人だかり</h3>
+ ${examples(a)}
+ <p><i>simiʕt it-tasgīl bi-nafsi</i> は、話し手自身が録音を聞いたという記録です。録音内の主張が真だと直接観察した、という意味にはしません。<i>simiʕt inn …</i> は聞いた命題、<i>biyʔūlu inn …</i> は発信者を特定しない流布情報です。</p>
+ <div class="earTask"><h3>宮川先生の出所ノート</h3>
+ <p>六つの練習場面で、まず情報へのアクセスの仕方を選びます。次に、その文だけから記入できる出所欄を選びます。練習結果は実際のノビーン語調査記録には書き込みません。</p>
+ <div id="evidenceTask" aria-live="polite">${evidenceTurn(t)}</div></div>
+ <details class="detail"><summary>ʕ・ʔ と語末 t を耳で分ける</summary>
+ ${examples([a[0],a[2]])}
+ <p><i>simiʕt</i> の ʕ は声を保ち、最後の t は母音を足さずに閉じます。<i>biyʔūlu</i> は y から ʔ で一度声門を閉じ、ū を長くします。上付きの ʕ・ʔ と小さい ㇳで違いを残します。</p></details>
+ <details class="detail"><summary>辞書・文法書とフィールドノート</summary>
+ <p>Hinds &amp; Badawi, <i>A Dictionary of Egyptian Arabic</i>（1986）p. 431 の <i>simiʕ</i>「聞く」と p. 723 の <i>bi-yʔūlu</i>「人々が言う」の例を照合しました。${ext('https://djvu.online/file/8PffxZO0sR26w','辞書の全文')}</p>
+ <p>${ext('https://eu.lisaanmasry.org/online/verb.php?cn=64&id=4814&ui=','Lisaan Masry・simiʕ の活用')} と ${ext('https://eu.lisaanmasry.org/online/download.php?id=pg1.1&send=y#page=53','Lisaan Masry Grammar・inn 内容節')} でも形を確認しました。Chelliah &amp; de Reuse, ${ext('https://www.linguisticsnetwork.org/wp-content/uploads/Linguistic-Fieldwork-A-Practical-Guide.pdf#page=71','Linguistic Fieldwork: A Practical Guide, Data Organization')} に従い、録音の固有番号、話者、日付、相互参照を残します。三例と出所場面は教材用の作例です。</p></details>
+ <div class="line">${link('grammar/183','直接聴取と伝聞を組み立てる','textbtn')}${link('sounds/32','条件範囲の記録を復習','textbtn')}</div>`
+}
+function evidenceStart(){return {order:mix([0,1,2,0,1,2]),at:0,step:0,miss:new Set(),score:[0,0]}}
+function evidenceTurn(t){
+ const r=attempt.evidence??=evidenceStart(),a=t.examples;
+ if(r.at===r.order.length)return `<div class="result ok"><b>初回正解</b><p>出所の種類　${r.score[0]} / 6<br>記録できる範囲　${r.score[1]} / 6</p></div>${btn('evidenceReset','順を替えて再挑戦','outline')}`;
+ const k=r.order[r.at],opts=r.step?evidenceNotes:evidenceKinds;
+ const title=`<p><b>出所メモ　${r.at+1} / 6</b></p>`;
+ if(r.step===2){
+  const why=k===0?'自分で聞いた対象は録音です。内容の真偽まで直接観察したとは記しません。':k===1?'inn 以下は聞いた命題です。誰から聞いたかは、この文だけでは分かりません。':'biyʔūlu は発信者を特定しない伝聞です。実在や真偽は別に確認します。';
+  return title+`<div class="result ok"><b>${evidenceNotes[k]}</b><p>${why}</p></div>${examples([a[k]])}${btn('evidenceNext',r.at===5?'結果を見る':'次の出所へ')}`
+ }
+ const prompt=r.step?'調査ノートへ記入できるのは？':'情報へのアクセスはどれですか？';
+ return title+`<div class="line">${pacePlay(a[k].lat,'出所発言を聞く')}</div><p>${prompt}</p>
+ <div class="choices">${opts.map((v,i)=>btn('evidencePick',v,'choice',`data-i="${i}" ${r.miss.has(i)?'disabled':''}`)).join('')}</div>
+ ${r.miss.size?`<p class="error">${r.step?'録音ID・話者・発信者不明を推測で埋めません。':'名詞を聞いたのか、inn 以下の命題を聞いたのか確かめましょう。'}</p>`:''}
+ <details class="detail"><summary>文字で確認</summary>${examples([a[k]])}</details>`
+}
+function evidenceAction(action,i){
+ const t=sounds[idx],r=attempt?.evidence;
+ if(page!=='sounds'||t?.fieldFocus!=='evidence'||!r)return;
+ if(r.at===r.order.length){if(action!=='evidenceReset')return;delete attempt.evidence}
+ else if(action==='evidencePick'&&r.step<2&&Number.isInteger(i)&&i>=0&&i<3){
+  const correct=r.order[r.at];
+  if(i!==correct)r.miss.add(i);else{if(!r.miss.size)r.score[r.step]++;r.step++;r.miss.clear()}
+ }else if(action==='evidenceNext'&&r.step===2){r.at++;r.step=0}
+ else return;
+ stop();const el=$('#evidenceTask');el.innerHTML=evidenceTurn(t);
+ $(r.step===2?'[data-act="evidenceNext"]':'button:not(:disabled)',el)?.focus({preventScroll:true});
+ el.scrollIntoView({block:el.getBoundingClientRect?.().height>window.innerHeight?'start':'nearest'})
+}
+const conditionKinds=['条件の幅を開いている（mahma）','一つの条件を極端な例として挙げる（ḥatta law）','条件を述べていない'];
+const conditionNotes=['文中で指定された範囲に限り、一般方針として記録','挙げられた一条件だけを記録し、他の条件は未確認','すべての条件に同じ方針だと記録'];
+function conditionLesson(t){
+ const a=t.examples;
+ return `<h3>扇を開くか、一点に旗を立てるか</h3>
+ ${examples([a[2],a[4]])}
+ <p><i>mahma kān ṭūl it-tasgīl</i> は、短い・長いなど録音の長さの値を開いたままにします。ただし、共有や保存など別の条件まで含みません。<i>ḥatta law ʔuṣayyara</i> は「短い」という一条件を挙げます。他の長さや事情は、この一文だけでは未確認です。</p>
+ <div class="earTask"><h3>宮川先生の条件メモ</h3>
+ <p>六つの発言を聞き、まず条件の示し方を選びます。次に、調査ノートへ一般方針として残せる範囲を決めます。練習結果は実際のノビーン語調査記録には書き込みません。</p>
+ <div id="conditionTask" aria-live="polite">${conditionTurn(t)}</div></div>
+ <details class="detail"><summary>h・ḥ と tt を耳で分ける</summary>
+ ${examples([a[0],a[5]])}
+ <p><i>mahma</i> の h は無印のハです。<i>ḥatta</i> の ḥ は喉の奥を狭め、tt は一度の閉鎖を長く保ちます。カタカナでは上付きの ḥ と小さい ㇳで区別します。</p></details>
+ <details class="detail"><summary>辞書・文法研究と調査上の注意</summary>
+ <p>Hinds &amp; Badawi, <i>A Dictionary of Egyptian Arabic</i>（1986）p. 839 は <i>mahma</i> を “no matter how much” とし、値を変えても結論が続く実例を挙げます。p. 189 の <i>ḥatta</i> と p. 803 の <i>law</i> の譲歩条件用法も照合しました。${ext('https://djvu.online/file/8PffxZO0sR26w','辞書の全文')}</p>
+ <p>${ext('https://scholarsarchive.byu.edu/etd/4440/','Bentley, Conditional Sentences in Egyptian Colloquial and Modern Standard Arabic（BYU, 2015）')} はエジプト口語コーパスで <i>law</i> 条件節を検討しています。${ext('https://resources.lingualism.com/egyptian-arabic/16-of-the-most-common-conjunctions-in-egyptian-arabic/','Lingualism の ḥatta law')} でもカイロ口語の形を確認しました。六例と調査メモは教材用の作例です。発言を一般化するときも、文中で変数として示された範囲だけに限定します。</p></details>
+ <div class="line">${link('grammar/182','mahma の範囲を組み立てる','textbtn')}${link('grammar/168','ḥatta law の一条件を組み立てる','textbtn')}${link('sounds/31','否定の作用域を復習','textbtn')}</div>`
+}
+function conditionStart(){return {order:mix([0,1,2,3,4,5]),at:0,step:0,miss:new Set(),score:[0,0]}}
+function conditionTurn(t){
+ const r=attempt.condition??=conditionStart(),a=t.examples;
+ if(r.at===r.order.length)return `<div class="result ok"><b>初回正解</b><p>条件の示し方　${r.score[0]} / 6<br>記録の範囲　${r.score[1]} / 6</p></div>${btn('conditionReset','順を替えて再挑戦','outline')}`;
+ const k=r.order[r.at],broad=k<3,correct=broad?0:1,opts=r.step?conditionNotes:conditionKinds;
+ const title=`<p><b>条件メモ　${r.at+1} / 6</b></p>`;
+ if(r.step===2){
+  const why=broad?'mahma が開くのは、文中に示された出来事・理由・長さの範囲です。別の条件には広げません。':'ḥatta law は挙げられた一条件でも結論が保たれると述べます。ほかの条件は未確認です。';
+  return title+`<div class="result ok"><b>${conditionNotes[correct]}</b><p>${why}</p></div>${examples([a[k]])}${btn('conditionNext',r.at===5?'結果を見る':'次の条件へ')}`
+ }
+ const prompt=r.step?'調査ノートへ残せる範囲は？':'条件はどう示されていますか？';
+ return title+`<div class="line">${pacePlay(a[k].lat,'条件発言を聞く')}</div><p>${prompt}</p>
+ <div class="choices">${opts.map((v,i)=>btn('conditionPick',v,'choice',`data-i="${i}" ${r.miss.has(i)?'disabled':''}`)).join('')}</div>
+ ${r.miss.size?`<p class="error">${r.step?'文にある条件の範囲だけを記録します。':'mahma と ḥatta law のどちらを聞いたか確かめましょう。'}</p>`:''}
+ <details class="detail"><summary>文字で確認</summary>${examples([a[k]])}</details>`
+}
+function conditionAction(action,i){
+ const t=sounds[idx],r=attempt?.condition;
+ if(page!=='sounds'||t?.fieldFocus!=='condition'||!r)return;
+ if(r.at===r.order.length){if(action!=='conditionReset')return;delete attempt.condition}
+ else if(action==='conditionPick'&&r.step<2&&Number.isInteger(i)&&i>=0&&i<3){
+  const correct=r.order[r.at]<3?0:1;
+  if(i!==correct)r.miss.add(i);else{if(!r.miss.size)r.score[r.step]++;r.step++;r.miss.clear()}
+ }else if(action==='conditionNext'&&r.step===2){r.at++;r.step=0}
+ else return;
+ stop();const el=$('#conditionTask');el.innerHTML=conditionTurn(t);
+ $(r.step===2?'[data-act="conditionNext"]':'button:not(:disabled)',el)?.focus({preventScroll:true});
+ el.scrollIntoView({block:el.getBoundingClientRect?.().height>window.innerHeight?'start':'nearest'})
+}
+const scopeMeaning=['少なくとも一人は当てはまらない。該当人数は未確定','当てはまる人はゼロ','全員が当てはまる'];
+const scopeRecord=['発言者・時刻と集計発言だけ記録し、個人欄は空白','個人名に「はい」を推定記入','個人名に「いいえ」を推定記入'];
+function scopeLesson(t){
+ const a=t.examples;
+ return `<h3>輪に斜線か、丸がゼロか</h3>
+ ${examples(a.slice(0,3))}
+ <p>miš kull は「全員」という一般化を退けます。該当者が一人以上いるとは、この形だけでは言っていません。wala wāḥid は極小量の一人さえ否定します。複数の集合を受ける wāfiʔu・ʔālu と、wāḥid を受ける単数の wāfiʔ も聞き分けましょう。</p>
+ <div class="earTask"><h3>宮川先生の集計ノート</h3>
+ <p>六つの練習場面で、まず集計発言が保証する範囲を選びます。次に、その発言だけから個人別の欄を埋めてよいかを判断します。練習結果は実際の調査記録には書き込みません。</p>
+ <div id="scopeTask" aria-live="polite">${scopeTurn(t)}</div></div>
+ <details class="detail"><summary>wala と walla を耳で分ける</summary>
+ ${examples([a[1],a[3]])}
+ <p>否定の wala は l を一つ、選択の walla「それとも」は l を長くします。アラビア文字では後者を ولّا として重子音を示しました。長い l を二つの候補を結ぶ橋として覚えます。</p></details>
+ <details class="detail"><summary>辞書・大学教材と調査上の注意</summary>
+ <p>Hinds &amp; Badawi, <i>A Dictionary of Egyptian Arabic</i>（1986）p. 927 は <i>walla tneen</i>「それとも二つ」と <i>wala wāḥid</i>「一つもない」を同じ項目で対照し、p. 954 は wala の「極端な最小例すら否定する」用法を説明します。${ext('https://djvu.online/file/8PffxZO0sR26w','辞書の全文')}</p>
+ <p>${ext('https://openlibrary-repo.ecampusontario.ca/jspui/bitstream/123456789/815/2/From%20MSA%20to%20CA_%20A%20Beginners%20Guide%20for%20Transitioning%20into%20Colloqu.pdf#page=67','Lina Gomaa, From MSA to CA, p. 67')} のエジプト口語の miš の説明とも照合しました。例文と集計場面は本教材用の作例です。集計発言の出所を残し、個人別回答は本人ごとの記録で確認します。</p></details>
+ <div class="line">${link('grammar/181','否定の作用域を組み立てる','textbtn')}${link('sounds/30','訳と本文の未確認欄','textbtn')}</div>`
+}
+function scopeStart(){return {order:mix([0,1,2,0,1,2]),at:0,step:0,miss:new Set(),score:[0,0]}}
+function scopeTurn(t){
+ const r=attempt.scope??=scopeStart(),a=t.examples;
+ if(r.at===r.order.length)return `<div class="result ok"><b>初回正解</b><p>意味の範囲　${r.score[0]} / 6<br>記録の範囲　${r.score[1]} / 6</p></div>${btn('scopeReset','順を替えて再挑戦','outline')}`;
+ const k=r.order[r.at],semantic=k===1?1:0,correct=r.step?0:semantic,opts=r.step?scopeRecord:scopeMeaning;
+ const title=`<p><b>集計メモ　${r.at+1} / 6</b></p>`;
+ if(r.step===2){
+  const why=k===1?'wala wāḥid は「一人さえ〜ない」。集計上の該当者数はゼロです。':'miš kull は全員への一般化を退けますが、該当人数は決めません。';
+  return title+`<div class="result ok"><b>${scopeMeaning[semantic]}</b><p>${why} 発言者と時刻を添えて集計発言として残し、個人別の欄は本人ごとの回答を確認するまで空白にします。</p></div>${examples([a[k]])}${btn('scopeNext',r.at===5?'結果を見る':'次の集計へ')}`
+ }
+ const prompt=r.step?'この集計発言だけを聞いた段階で、個人別の欄は？':'この発言が保証するのは？';
+ return title+`<div class="line">${pacePlay(a[k].lat,'集計発言を聞く')}</div><p>${prompt}</p>
+ <div class="choices">${opts.map((v,i)=>btn('scopePick',v,'choice',`data-i="${i}" ${r.miss.has(i)?'disabled':''}`)).join('')}</div>
+ ${r.miss.size?`<p class="error">${r.step?'集計発言の出所と、個々の回答の出所を分けます。':'miš kull と wala wāḥid のどちらを聞いたか確かめましょう。'}</p>`:''}
+ <details class="detail"><summary>文字で確認</summary>${examples([a[k]])}</details>`
+}
+function scopeAction(action,i){
+ const t=sounds[idx],r=attempt?.scope;
+ if(page!=='sounds'||t?.fieldFocus!=='scope'||!r)return;
+ if(r.at===r.order.length){if(action!=='scopeReset')return;delete attempt.scope}
+ else if(action==='scopePick'&&r.step<2&&Number.isInteger(i)&&i>=0&&i<3){
+  const correct=r.step?0:r.order[r.at]===1?1:0;
+  if(i!==correct)r.miss.add(i);else{if(!r.miss.size)r.score[r.step]++;r.step++;r.miss.clear()}
+ }else if(action==='scopeNext'&&r.step===2){r.at++;r.step=0}
+ else return;
+ stop();const el=$('#scopeTask');el.innerHTML=scopeTurn(t);
+ $(r.step===2?'[data-act="scopeNext"]':'button:not(:disabled)',el)?.focus({preventScroll:true});
+ el.scrollIntoView({block:el.getBoundingClientRect?.().height>window.innerHeight?'start':'nearest'})
+}
 const revisionNotes=['修正済み','変更なし','未確認'];
 const revisionKeys=[[0,1],[1,0],[0,2],[2,0],[1,2],[2,1],[0,0],[1,1]];
 function revisionLesson(t){
@@ -190,7 +398,7 @@ function revisionLesson(t){
  return `<h3>どちらも「本文はそのまま」。訳は？</h3>
  ${examples([a[0],a[5]])}
  <p>上の文では「訳を直した」と明言しています。下の文で分かるのは本文のことだけです。訳まで「修正済み」と記入すると、元の発言に情報を足してしまいます。</p>
- <div class="earTask"><h3>調査者の修正記録</h3>
+ <div class="earTask"><h3>宮川先生の修正記録</h3>
  <p>各場面で返答を聞き、訳と本文の順に記入してください。片方が未確認ならその欄だけを聞き返し、両方分かったらお礼で終えます。練習の選択は実際の調査資料には書き込まれません。</p>
  <div id="revisionTask" aria-live="polite">${revisionTurn(t)}</div></div>
  <details class="detail"><summary>語末を聞く　ㇽㇳ と ㇽティㇱ</summary>
@@ -226,7 +434,7 @@ function revisionTurn(t){
  const pick=(i,label)=>btn('revisionPick',label,'choice',`data-i="${i}" ${r.miss.has(i)?'disabled':''}`);
  if(r.step===3){
   const why=other>=0?`${other?'本文':'訳'}についてはまだ発言がありません。${female?'女性一人への -ti':'男性一人への -t'} で尋ね、答えを聞くまで未確認のままにします。`:k<2?'miš の後の候補だけが退けられました。両欄が埋まったので、ここでお礼を言います。':k===6?'il-itnēn は「両方」。訳も本文も修正済みです。':'否定文の ḥāga はここでは「何も」。両方とも変更なしです。';
-  return title+`<div class="result ok">${memo}<p>${why}</p></div><p class="waitSpeaker">協力者</p>${examples([a[k]])}<p class="waitSpeaker">調査者</p>${examples([a[clips[key]]])}${btn('revisionNext',r.at===7?'結果を見る':'次の場面へ')}`
+  return title+`<div class="result ok">${memo}<p>${why}</p></div><p class="waitSpeaker">協力者</p>${examples([a[k]])}<p class="waitSpeaker">宮川先生</p>${examples([a[clips[key]]])}${btn('revisionNext',r.at===7?'結果を見る':'次の場面へ')}`
  }
  if(r.step===2)return title+memo+`<p>次の一言を音声で選んでください。</p>
  <div class="rowClips">${clips.map((id,i)=>`<div>${pacePlay(a[id].lat,'候補 '+(i+1))}${pick(i,(i+1)+' を選ぶ')}</div>`).join('')}</div>
@@ -359,8 +567,8 @@ function clarityTurn(t){
  const r=attempt.clarity??={list:[...mix([0,1,2,3,4,5,6,7]),...mix([8,9])],at:0,step:0,miss:new Set(),order:mix([0,1]),score:[0,0,0]};
  if(r.at===10)return `<div class="result ok"><b>初回正解</b><p>記入欄　${r.score[0]} / 8<br>メモ　${r.score[1]} / 8<br>再生の判断　${r.score[2]} / 2</p></div>${btn('clarityReset','順を替えて再挑戦','outline')}`;
  const {k,group,first,done,note,options}=clarityRound(r),a=t.examples,replay=k>=8,card=a[replay?k+1:k];
- const title=replay?`<p><b>再生の判断　${r.at-7} / 2</b></p><p>調査者が「この一組をもう一度聞きますか」と提案しました。</p>${examples([a[8]])}`:`<p><b>返答　${r.at+1} / 8</b>　${done?clarityTopics[group]:first?'どの欄に記入しますか？':clarityTopics[group]+'の欄に何と書きますか？'}</p>`;
- if(done)return title+`<div class="result ok"><b>${note}</b><p>${clarityWhy[k]}</p></div>${examples([card])}${k===9?'<p class="waitSpeaker">調査者</p>'+examples([a[11]]):''}${btn('clarityNext',r.at===9?'結果を見る':r.at===7?'再生の判断へ':'次の場面へ')}`;
+ const title=replay?`<p><b>再生の判断　${r.at-7} / 2</b></p><p>宮川先生が「この一組をもう一度聞きますか」と提案しました。</p>${examples([a[8]])}`:`<p><b>返答　${r.at+1} / 8</b>　${done?clarityTopics[group]:first?'どの欄に記入しますか？':clarityTopics[group]+'の欄に何と書きますか？'}</p>`;
+ if(done)return title+`<div class="result ok"><b>${note}</b><p>${clarityWhy[k]}</p></div>${examples([card])}${k===9?'<p class="waitSpeaker">宮川先生</p>'+examples([a[11]]):''}${btn('clarityNext',r.at===9?'結果を見る':r.at===7?'再生の判断へ':'次の場面へ')}`;
  const order=first?[0,1,2,3]:r.order;
  const hint=replay?'aywa と laʔ のどちらで始まりましたか？':first?'音そのもの、聞く人、意味、訳のどれについて話していますか？':'文末の語に注目してもう一度聞きましょう。';
  return title+`<div class="line">${pacePlay(card.lat,'返答を聞く')}</div>
@@ -398,7 +606,7 @@ function easeLesson(t){
  <p>ここで聞くのは、ノビーン語の調査中に交わすカイロ口語の合成音声です。調査対象のノビーン語の音声や判断は含みません。</p>
  <div class="earTask"><h3>同じ相手に言い分ける</h3><div id="easePair" aria-live="polite">${easePair(t)}</div></div>
  <div class="earTask"><h3>返事を聞いて、調査票に残す</h3>
- <p>八つの独立した場面です。相手の返事を聞いてメモを選び、次に調査者の一言を選びます。最後に六つの単語で ʔ と ʕ を聞き分けます。</p>
+ <p>八つの独立した場面です。相手の返事を聞いてメモを選び、次に宮川先生の一言を選びます。最後に六つの単語で ʔ と ʕ を聞き分けます。</p>
  <div id="easeTask" aria-live="polite">${easeTurn(t)}</div></div>
  <details class="detail"><summary>「差なし」と「保留」を分ける理由</summary>
  ${examples([a[9],a[11],a[13]])}
@@ -442,7 +650,7 @@ function easeTurn(t){
  const next=btn('easeNext',r.at===13?'結果を見る':r.at===7?'一語の聞き分けへ':word?'次の語へ':'次の場面へ');
  if(done){
   if(word)return title+`<div class="result ok">${s.opts[s.key]}</div><p>元の文で確認</p>${examples([a[easeClips[r.list[r.at]-8][0]]])}`+next;
-  return title+`<div class="result ok"><b>${easeNotes[s.n][0]}</b><p>${easeNotes[s.n][1]}</p></div><p class="waitSpeaker">協力者</p>${examples([s.card])}<p class="waitSpeaker">調査者</p>${examples([a[s.n===0?2+s.who:15]])}`+next
+  return title+`<div class="result ok"><b>${easeNotes[s.n][0]}</b><p>${easeNotes[s.n][1]}</p></div><p class="waitSpeaker">協力者</p>${examples([s.card])}<p class="waitSpeaker">宮川先生</p>${examples([a[s.n===0?2+s.who:15]])}`+next
  }
  const pick=(i,label)=>btn('easePick',label,'choice',`data-i="${i}" ${r.miss.has(i)?'disabled':''}`);
  const hint=r.miss.size?`<p class="error">${s.hint}</p>`:'';
@@ -492,7 +700,7 @@ function paceLesson(t){
  const a=t.examples;
  return `<h3>語末の指摘から、文の再発話へ</h3>
  <p>練習の音声はすべて調査に使うカイロ口語です。協力者がノビーン語で言い直す文は、ご本人の発話を待つ箇所です。</p>
- <p class="waitSpeaker">調査者　どこが長く聞こえたか尋ねる</p>${examples([a[0]])}
+ <p class="waitSpeaker">宮川先生　どこが長く聞こえたか尋ねる</p>${examples([a[0]])}
  <p class="waitSpeaker">協力者　位置を答える</p>${examples([a[1]])}
  <p>ここで分かったのは語末という位置まで。どの母音や子音かは保留し、先ほどの自然な発話と同じ速さで文全体をお願いします。</p>
  <div class="earTask"><h3>依頼する相手を選ぶ</h3><div id="paceTalk" aria-live="polite">${paceTalk(t)}</div></div>
@@ -520,7 +728,7 @@ function paceTalk(t){
  ${examples([a[3+p.who]])}
  <p class="waitSpeaker">協力者の返事を聞く</p><div class="line">${pacePlay(a[9+p.reply].lat,'返事を聞く')}</div>
  ${done?`<div class="result ${p.pick===p.reply?'ok':'no'}"><b>${p.pick===p.reply?'正解':'もう一度確認しましょう'}</b><p>${p.reply?'今は難しいとのこと。ここで終えてお礼を言います。':'引き受けてくれました。ここで話すのをやめ、ノビーン語の文を待ちます。'}</p></div>
- ${examples([a[9+p.reply]])}${p.reply?'<p class="waitSpeaker">調査者</p>'+examples([a[11]]):'<p>調査票には「同じ速さで依頼」と書き、実際の速さや母音の長さの欄は測定まで空けます。</p>'}
+ ${examples([a[9+p.reply]])}${p.reply?'<p class="waitSpeaker">宮川先生</p>'+examples([a[11]]):'<p>調査票には「同じ速さで依頼」と書き、実際の速さや母音の長さの欄は測定まで空けます。</p>'}
  ${btn('paceOther','もう一つの返事を聞く','outline')}`:
  `<div class="choices">${['発話を待つ','お礼を言って終える'].map((v,i)=>btn('paceRespond',v,'choice',`data-i="${i}"`)).join('')}</div><details class="detail"><summary>返事を文字で確認</summary>${examples([a[9+p.reply]])}</details>`}`
 }
@@ -602,7 +810,7 @@ function whereTurn(t){
  const note=`${rank?'二':'一'}番目に聞いた文 ${file} のほうが少し長く聞こえた。`;
  if(!r.step)return title+'<p>長く聞こえたのはどちらですか？</p>'+hear(reply)+
  `<div class="choices">${pick(0,'文 A')}${pick(1,'文 B')}</div>${r.miss.size?'<p class="error">ūla は①、tānya は②。上の再生順と照らしてみましょう。</p>':''}${reveal(reply)}`;
- if(r.step===1)return title+`<p>${note}</p><p class="waitSpeaker">調査者</p>${examples([a[2]])}
+ if(r.step===1)return title+`<p>${note}</p><p class="waitSpeaker">宮川先生</p>${examples([a[2]])}
  <p>協力者の答えをどう記録しますか？</p>${hear(area)}
  <div class="choices">${whereParts.map((v,i)=>pick(i,v)).join('')}</div>
  ${r.miss.size?'<p class="error">fi の後の位置、kullaha の前の名詞、miš の有無を聞き取ってみましょう。</p>':''}${reveal(area)}`;
@@ -638,7 +846,7 @@ function noticeLesson(t){
  return `<h3>比べる一組を選ぶ</h3>
  <p>文 A と文 B から一つずつ選びます。番号は各文の反復順。選んだ番号は下の聞き取りメモに入ります。六通りの返事は互いに独立した想定です。</p>
  <div id="noticePair">${noticePair()}</div>
- <p class="waitSpeaker">調査者　再生を提案する</p>${examples([a[0]])}
+ <p class="waitSpeaker">宮川先生　再生を提案する</p>${examples([a[0]])}
  <p class="waitSpeaker">二つを順に聞いた後　男性一人に</p>${examples([a[1]])}
  <p>相手が話し始めるまで待ちます。比較したい箇所を指さしたり、先に高低や長短の候補を挙げたりせず、返答をそのまま書き留めましょう。</p>
  <div class="earTask"><h3>返事を聞いて、次の一言を選ぶ</h3>
@@ -692,7 +900,7 @@ function noticeTurn(t){
  ${r.miss.size?`<p class="error">${c.why}</p>`:''}
  <details class="detail"><summary>候補を文字で比べる</summary>${examples(options.map(v=>a[v]))}</details>`;
  return title+`<div class="result ok"><b>${c.label}</b><p>${c.why}</p></div>
- <p class="waitSpeaker">協力者</p>${examples([reply])}<p class="waitSpeaker">調査者</p>${examples([a[c.answer]])}
+ <p class="waitSpeaker">協力者</p>${examples([reply])}<p class="waitSpeaker">宮川先生</p>${examples([a[c.answer]])}
  ${btn('noticeNext',r.at===5?'結果を見る':'別の返答を聞く')}`
 }
 function noticeAction(action,i){
@@ -720,7 +928,7 @@ function repLesson(t){
  const a=t.examples;
  return `<h3>語を替えて、回数と速さを相談する</h3>
  <p>一つ目の文はすでに教えてもらいました。もう一方の語に替えても自然か確かめてから、回数を相談します。A・B は記録用のラベルです。ノビーン語の発話は協力者から聞き取ります。</p>
- ${[10,11,5,12,6].map((k,i)=>`<p class="waitSpeaker">${i%2?'協力者':'調査者'}</p>${examples([a[k]])}`).join('')}
+ ${[10,11,5,12,6].map((k,i)=>`<p class="waitSpeaker">${i%2?'協力者':'宮川先生'}</p>${examples([a[k]])}`).join('')}
  ${repGrid(2,3)}
  <p>この表は必要な発話数を示します。実際には A と B を交ぜて録り、録音順も別に記録します。</p>
  <div class="earTask"><h3>依頼を聞いて調査票を作る</h3>
@@ -793,7 +1001,7 @@ function takeLesson(t){
  const a=t.examples;
  return `<p class="waitSpeaker">協力者からの確認</p>${examples([a[12]])}
  <p>ノビーン語の回答は「語 A」として記録します。ここでは語形や声調を仮定しません。</p>
- <p class="waitSpeaker">調査者からの依頼（男性一人に）</p>${examples([a[0]])}
+ <p class="waitSpeaker">宮川先生からの依頼（男性一人に）</p>${examples([a[0]])}
  <p><b>marra</b> の直後が一回目の条件、<b>wi-marra</b> の直後がもう一回の条件です。wi- は「そして」。依頼で挙げた順と録音順が違っても、録れた内容で分類しましょう。</p>
  <div class="earTask"><h3>調査票の空欄を埋める</h3>
  <p>依頼を聞いて、先に挙げた条件を選びます。次に、届いた録音のメモを読み、残る一つだけを頼んでください。</p>
@@ -856,7 +1064,7 @@ function takeAction(action,i){
 const addressWho=['男性一人','女性一人','二人以上'];
 const addressAccent=['ti-<b>ʔūl</b>','ti-<b>ʔū</b>-li','ti-<b>ʔū</b>-lu','ti-<b>ʔul</b>-ha','ti-ʔu-<b>lī</b>-ha','ti-ʔu-<b>lū</b>-ha'];
 function addressLesson(t){
- return `<p class="waitSpeaker">聞くのは調査者の依頼です。音声はカイロ口語。調査対象のノビーン語は「語 A」として扱い、発音は協力者に確認します。</p>
+ return `<p class="waitSpeaker">聞くのは宮川先生の依頼です。音声はカイロ口語。調査対象のノビーン語は「語 A」として扱い、発音は協力者に確認します。</p>
  <h3>同じ人に、二通りで頼む</h3>
  <p>調査票の語 A をはっきり示すときは il-kilma。どの語か共有できたら、動詞の末尾で -ha「それを」と受けます。太字が強勢のある音節です。</p>
  <div id="addressCompare">${addressCompare(t,0)}</div>
@@ -930,9 +1138,9 @@ function rowLesson(t){
  const a=t.examples;
  return `<h3>調査票のどの行に書く？</h3>
  <p>ノビーン語の語彙調査で二つの語を順に聞きました。A・B は調査票の仮ラベルです。ここで再生するのは調査に使うカイロ口語だけで、ノビーン語の語形や録音は含みません。</p>
- <p class="waitSpeaker">調査者　どちらを指しているか確かめる</p>${examples(a.slice(0,2))}
+ <p class="waitSpeaker">宮川先生　どちらを指しているか確かめる</p>${examples(a.slice(0,2))}
  <div class="earTask"><h3>聞き取って、次の依頼を選ぶ</h3>
- <p>最初に協力者の返事を聞き、該当する行を選びます。次に、目的に合う調査者の一言を音声で選びましょう。各場面で発話の順番を確認してください。</p>
+ <p>最初に協力者の返事を聞き、該当する行を選びます。次に、目的に合う宮川先生の一言を音声で選びましょう。各場面で発話の順番を確認してください。</p>
  <div id="rowTask" aria-live="polite">${rowTurn(t)}</div></div>
  <h3>語末を聞いてから、定冠詞を確認</h3>
  <p>男性一人への依頼を比べます。tāni のニは i で終わります。tānya の「ンヤ」は舌先を n に付けたら、間に母音を入れずに ya へ移ります。</p>
@@ -1041,7 +1249,7 @@ function gateTurn(t){
  if(r.step===3){
   const clue=['šimāl は左','yamīn は右','il-bank は銀行','il-funduʔ はホテル'][s.clue];
   return title+memo+`<p>${clue}。この図では${marks[s.side]}の隣が${sides[s.side]}の入口です。</p>
-  <p class="waitSpeaker">協力者</p>${first}${s.ask?`<p class="waitSpeaker">調査者</p>${examples([a[0]])}<p class="waitSpeaker">協力者</p>${examples([a[10+s.clue]])}`:''}
+  <p class="waitSpeaker">協力者</p>${first}${s.ask?`<p class="waitSpeaker">宮川先生</p>${examples([a[0]])}<p class="waitSpeaker">協力者</p>${examples([a[10+s.clue]])}`:''}
   ${btn('gateNext',r.at===7?'結果を見る':'次の駅へ')}`
  }
  const pick=(i,label)=>btn(['gatePick','gateAsk','gateFinish'][r.step],label,'choice',`data-i="${i}" ${r.miss.has(i)?'disabled':''}`);
@@ -1050,7 +1258,7 @@ function gateTurn(t){
  const clip=a[r.step===2?10+s.clue:s.first];
  const playCue=slow=>btn('play',ic(slow?'turtle':'speaker',17)+(slow?'ゆっくり':'協力者の声を聞く'),'soft voice',`data-lat="${esc(clip.lat)}" data-rate="${slow?0.68:1}"`);
  const hint=s.ask&&!r.step?'「入口」の後に説明が続きましたか？　二つとも候補に残るときは聞き返します。':'長い īn と āl、あるいは銀行とホテルのどちらかを聞き取って、もう一度図を見てください。';
- return title+memo+(r.step===2?`<p class="waitSpeaker">調査者</p>${examples([a[0]])}`:'')+`
+ return title+memo+(r.step===2?`<p class="waitSpeaker">宮川先生</p>${examples([a[0]])}`:'')+`
  <div class="line gatePlay">${playCue(false)}${playCue(true)}</div>
  <div class="gateMap" dir="ltr" role="group" aria-label="駅の外から正面を見た図">
  ${sides.map((side,i)=>pick(i,`<span>${marks[i]}</span><b>${side}の入口</b>`)).join('')}
@@ -1089,9 +1297,9 @@ function stationLesson(t){
  const a=t.examples;
  return `<h3>再訪の時刻は明朝8時半。場所は？</h3>
  <p>ノビーン語の調査を再開する前に、協力者と駅で落ち合います。二人が打ち合わせに使うのはエジプト・アラビア語（カイロ口語）です。</p>
- <p class="waitSpeaker">調査者</p>${examples([a[0]])}
+ <p class="waitSpeaker">宮川先生</p>${examples([a[0]])}
  <div class="earTask"><h3>見取り図で集合場所を選ぶ</h3>
- <p>まず、調査者が復唱した場所を選びます。次に、協力者の返事を聞いて場所を確定します。合っていたら同じ場所をもう一度選びましょう。</p>
+ <p>まず、宮川先生が復唱した場所を選びます。次に、協力者の返事を聞いて場所を確定します。合っていたら同じ場所をもう一度選びましょう。</p>
  <div id="stationTask" aria-live="polite">${stationTurn(t)}</div></div>
  <h3>場所を伝える二つの組み立て方</h3>
  <p>「駅」を残して、その前を ʔuddām「前で」から guwwa「中で」に替えます。今度は gamb「横で」を残して、後ろの目印を入口から出口に替えてみましょう。</p>
@@ -1111,10 +1319,10 @@ function stationTurn(t){
  const pair=stationRounds[r.order[r.at]];
  if(!pair)return `<div class="result ok"><b>初回正解</b><p>復唱　${r.score[0]} / 8　　確定　${r.score[1]} / 8</p></div>${btn('stationReset','順番を替えてもう一度','outline')}`;
  const [first,last]=pair,a=t.examples,ask=a[1+first],reply=a[(first===last?9:5)+last],clip=r.step?reply:ask;
- const title=`<p><b>${r.at+1} / 8　${['調査者の復唱は？','協力者の返事を聞いて確定','調査ノートを確認'][r.step]}</b></p>`;
+ const title=`<p><b>${r.at+1} / 8　${['宮川先生の復唱は？','協力者の返事を聞いて確定','調査ノートを確認'][r.step]}</b></p>`;
  const memo=`<div class="stationMemo">明日　08:30　<b>${r.step===0?'場所未定':r.step===1?'仮記入　'+stationNames[first]:stationNames[last]}</b></div>`;
  if(r.step===2)return title+memo+`<p>${first===last?'aywa で確認できました。場所はそのままです。':'laʔ で訂正されました。'+stationNames[first]+' から '+stationNames[last]+' に直します。'}${stationHints[last]}</p>
- <p class="waitSpeaker">調査者の復唱</p>${examples([ask])}<p class="waitSpeaker">協力者の返事</p>${examples([reply])}
+ <p class="waitSpeaker">宮川先生の復唱</p>${examples([ask])}<p class="waitSpeaker">協力者の返事</p>${examples([reply])}
  ${btn('stationNext',r.at===7?'結果を見る':'次の場面へ')}`;
  const playClip=slow=>btn('play',ic(slow?'turtle':'speaker',17)+(slow?'ゆっくり':r.step?'返事を聞く':'復唱を聞く'),'soft voice',`data-lat="${esc(clip.lat)}" data-rate="${slow?0.68:1}"`);
  const pins=[1,2,3,0].map(i=>btn(r.step?'stationWrite':'stationHear',stationNames[i],'choice',`data-i="${i}" ${r.miss.has(i)?'disabled':''}`)).join('');
@@ -1157,7 +1365,7 @@ function clockLesson(t){
  const a=t.examples;
  return `<h3>再訪の約束を取る</h3>
  <p>ノビーン語の調査を明日も続けることになりました。ここでの相談はすべてエジプト・アラビア語（カイロ口語）です。</p>
- <p class="waitSpeaker">調査者</p>${examples([a[0]])}
+ <p class="waitSpeaker">宮川先生</p>${examples([a[0]])}
  <div class="earTask"><h3>調査ノートに何時と書く？</h3>
  <p>まず時刻を聞きます。次に、聞き返しや復唱に対する返事を聞いて、24時間表記で記録しましょう。</p>
  <div id="clockTask" aria-live="polite">${clockTurn(t)}</div></div>
@@ -1181,7 +1389,7 @@ function clockTurn(t){
  const k=r.order[r.at],a=t.examples,c=clockCases[k];
  if(!c)return `<div class="result ok"><b>初回正解</b><p>時刻の聞き取り　${r.score[0]} / 4　　記録　${r.score[1]} / 4</p></div>${btn('clockReset','順番を替えてもう一度','outline')}`;
  const title=`<p><b>${r.at+1} / 4　${['聞こえた時刻は？','最後の返事を聞いて記録','記録を確認'][r.step]}</b></p>`;
- const transcript=r.step?`<p class="waitSpeaker">協力者</p>${examples([a[k+1]])}<p class="waitSpeaker">調査者の${c.ask===5?'聞き返し':'復唱'}</p>${examples([a[c.ask]])}`:'';
+ const transcript=r.step?`<p class="waitSpeaker">協力者</p>${examples([a[k+1]])}<p class="waitSpeaker">宮川先生の${c.ask===5?'聞き返し':'復唱'}</p>${examples([a[c.ask]])}`:'';
  if(r.step===2)return title+transcript+`<p class="waitSpeaker">協力者の返事</p>${examples([a[c.reply]])}<div class="result ok"><b>調査ノート　明日</b>${clockFace(c.final)}<p>${c.why}</p></div>${btn('clockNext',r.at===3?'結果を見る':'次の場面へ')}`;
  const clip=a[r.step?c.reply:k+1];
  const playReply=slow=>btn('play',ic(slow?'turtle':'speaker',17)+(slow?'ゆっくり':'返事を聞く'),'soft voice',`data-lat="${esc(clip.lat)}" data-rate="${slow?0.68:1}"`);
@@ -1215,11 +1423,11 @@ const visitCases=[
 function visitLesson(t){
  const a=t.examples;
  return `<h3>自分の希望と相手の都合</h3>
- <p>調査者は明日も調査を続けたいと思っています。まず希望を伝え、それから相手に都合を尋ねます。</p>
+ <p>宮川先生は明日も調査を続けたいと思っています。まず希望を伝え、それから相手に都合を尋ねます。</p>
  ${examples(a.slice(0,2))}
  <p>yā rēt は二語で「〜だといいな」。yinfaʕ は「都合がつく」。どちらを言っても、相手の返事を待つところまでが一組です。</p>
  <div class="earTask"><h3>返事を聞いて、次の一言を選ぶ</h3>
- <p>同じ「明日で大丈夫ですか？」への三通りの返事です。まず相手の希望を聞き取り、次に調査者の役で答えましょう。</p>
+ <p>同じ「明日で大丈夫ですか？」への三通りの返事です。まず相手の希望を聞き取り、次に宮川先生の役で答えましょう。</p>
  <div id="visitTask" aria-live="polite">${visitTurn(t)}</div></div>
  <h3>ㇰ と ㇺ で一瞬止める</h3>
  <p>bukra はブㇰラ。ㇰ で舌の奥を上げ、ウを挟まず舌先で r を弾きます。imta はイㇺタ。ㇺ で唇を閉じたまま舌先を t の位置へ。どちらも母音は二つです。</p>
@@ -1234,7 +1442,7 @@ function visitLesson(t){
 }
 function visitPair(a,k){
  const c=visitCases[k];
- return `<p class="waitSpeaker">協力者</p>${examples([a[2+k]])}<p class="waitSpeaker">調査者の応答例</p>${examples([a[5+k]])}<p>${c.why}</p><p><b>調査ノートの例</b><br>${c.memo}</p>`
+ return `<p class="waitSpeaker">協力者</p>${examples([a[2+k]])}<p class="waitSpeaker">宮川先生の応答例</p>${examples([a[5+k]])}<p>${c.why}</p><p><b>調査ノートの例</b><br>${c.memo}</p>`
 }
 function visitTurn(t){
  const r=attempt.visit??={order:mix([0,1,2]),at:0,step:0,miss:new Set(),score:[0,0],choices:mix([0,1,2])};
@@ -1286,7 +1494,7 @@ function resumeLesson(t){
  <div class="line">${link('sounds/16','次はいつ会いましょうか？','textbtn')}${link('sounds/14','少し待ってください','textbtn')}${link('grammar/'+grammar.findIndex(g=>g.title==='提案と控えめな依頼'),'提案の文法を復習','textbtn')}</div>`
 }
 function resumePair(a,k){
- return `<p class="waitSpeaker">協力者</p>${examples([a[k+2]])}<p class="waitSpeaker">調査者の応答例</p>${examples([a[k+6]])}<p>${resumeCases[k][2]}</p>`
+ return `<p class="waitSpeaker">協力者</p>${examples([a[k+2]])}<p class="waitSpeaker">宮川先生の応答例</p>${examples([a[k+6]])}<p>${resumeCases[k][2]}</p>`
 }
 function resumeTurn(t){
  const r=attempt.resume??={order:mix([0,1,2,3]),at:0,miss:new Set(),score:0,done:false};
@@ -1328,9 +1536,9 @@ function waitLesson(t){
 }
 function waitScene(t,i){
  const a=t.examples;
- return `<p class="waitSpeaker">調査者から${a[i].who}へ</p>${examples([a[i]])}
+ return `<p class="waitSpeaker">宮川先生から${a[i].who}へ</p>${examples([a[i]])}
  <p>${a[i].tip}</p><p class="waitSpeaker">協力者の返事</p>${examples([a[9]])}
- <p class="waitSpeaker">ファイルを確認した後、調査者から同じ相手へ</p>${examples([a[i+10]])}
+ <p class="waitSpeaker">ファイルを確認した後、宮川先生から同じ相手へ</p>${examples([a[i+10]])}
  <p>「待つ」のは相手なので、命令形は相手に合わせます。「残す」のは私なので、aḫallīh は変わりません。ここでの ḥāḍir は「待って」への返事です。録音を残してよいかは、この後の返事で確かめます。</p>`
 }
 function waitTurn(t){
@@ -1519,7 +1727,7 @@ function lab(type,i){
  attempt=phon?{}:{pool:mix(t.drill.tokens.map((_,k)=>k)),chosen:[]};
  if(!phon&&attempt.pool.every((a,b)=>a===b))attempt.pool.reverse();
  return head(phon?'PRONUNCIATION':'GRAMMAR',phon?'発音ラボ':'文法の組み立て',phon?'口の動きと音の対立を確かめ、自分の声で試しましょう。':'第'+(chapters.indexOf(chapterOf(i))+1)+'章　'+chapterOf(i).title,'<div class="line">'+(phon?link('letters',ic('note',16)+'文字表','outline')+link('listen',ic('phones')+'録音で聞き取り','secondary'):tierLink(chapterOf(i))+link('grammar',ic('list',17)+'文法の目次','outline'))+'</div>')+
- `<div class="lab">${phon?indexMenu(type,ls,i):withinChapter(i)}<div class="stack"><section class="panel study"><div class="over">${phon?'SOUND':'PATTERN'} ${pad(i+1)} / ${pad(ls.length)}</div><h2>${t.title}</h2><div class="pattern">${phon?t.focus+'　'+t.ipa:t.pattern}</div><p>${phon?t.how:t.explanation}</p>${memory(t.hook,'思い出す手がかり')}${phon?(t.fieldFocus==='revision'?revisionLesson(t):t.fieldFocus==='contrast'?contrastLesson(t):t.fieldFocus==='clarity'?clarityLesson(t):t.fieldFocus==='ease'?easeLesson(t):t.fieldFocus==='pace'?paceLesson(t):t.fieldFocus==='location'?whereLesson(t):t.fieldFocus==='noticing'?noticeLesson(t):t.fieldFocus==='repetitions'?repLesson(t):t.fieldFocus==='takes'?takeLesson(t):t.fieldFocus==='address'?addressLesson(t):t.fieldFocus==='elicitation'?rowLesson(t):t.fieldFocus==='gate'?gateLesson(t):t.fieldFocus==='station'?stationLesson(t):t.fieldFocus==='clock'?clockLesson(t):t.fieldFocus==='visit'?visitLesson(t):t.fieldFocus==='resume'?resumeLesson(t):t.fieldFocus==='wait'?waitLesson(t):t.fieldFocus==='media'?mediaLesson(t):t.fieldFocus==='recipient'?recipientLesson(t):t.fieldFocus==='recording'?recordingLesson(t):t.fieldFocus==='friction'?frictionLesson(t):examples(t.examples)):grammarExamples(i)}${readingButtons()}${phon?'':relatedForms(i)}${phon?`<h3>声に出す</h3><p>${t.practice}</p>${recorder()}`:''}${phoneticNotice()}</section>
+ `<div class="lab">${phon?indexMenu(type,ls,i):withinChapter(i)}<div class="stack"><section class="panel study"><div class="over">${phon?'SOUND':'PATTERN'} ${pad(i+1)} / ${pad(ls.length)}</div><h2>${t.title}</h2><div class="pattern">${phon?t.focus+'　'+t.ipa:t.pattern}</div><p>${phon?t.how:t.explanation}</p>${memory(t.hook,'思い出す手がかり')}${phon?(t.fieldFocus==='attribution'?attributionLesson(t):t.fieldFocus==='evidence'?evidenceLesson(t):t.fieldFocus==='condition'?conditionLesson(t):t.fieldFocus==='scope'?scopeLesson(t):t.fieldFocus==='revision'?revisionLesson(t):t.fieldFocus==='contrast'?contrastLesson(t):t.fieldFocus==='clarity'?clarityLesson(t):t.fieldFocus==='ease'?easeLesson(t):t.fieldFocus==='pace'?paceLesson(t):t.fieldFocus==='location'?whereLesson(t):t.fieldFocus==='noticing'?noticeLesson(t):t.fieldFocus==='repetitions'?repLesson(t):t.fieldFocus==='takes'?takeLesson(t):t.fieldFocus==='address'?addressLesson(t):t.fieldFocus==='elicitation'?rowLesson(t):t.fieldFocus==='gate'?gateLesson(t):t.fieldFocus==='station'?stationLesson(t):t.fieldFocus==='clock'?clockLesson(t):t.fieldFocus==='visit'?visitLesson(t):t.fieldFocus==='resume'?resumeLesson(t):t.fieldFocus==='wait'?waitLesson(t):t.fieldFocus==='media'?mediaLesson(t):t.fieldFocus==='recipient'?recipientLesson(t):t.fieldFocus==='recording'?recordingLesson(t):t.fieldFocus==='friction'?frictionLesson(t):examples(t.examples)):grammarExamples(i)}${readingButtons()}${phon?'':relatedForms(i)}${phon?`<h3>声に出す</h3><p>${t.practice}</p>${recorder()}`:''}${phoneticNotice()}</section>
  <section class="panel study" id="drill">${drill(type,i)}</section></div></div>`
 }
 function drill(type,i){
@@ -1529,7 +1737,7 @@ function drill(type,i){
  `<div dir="rtl" class="tokens targetzone">${a.chosen.length?a.chosen.map((j,k)=>btn('remove',pieces[j],'token',`data-i="${k}" ${a.pass?'disabled':''}`)).join(''):'<small>最初の語を選ぶと右端に入ります</small>'}</div><div class="tokens" dir="rtl">${a.pool.map(j=>btn('insert',pieces[j],'token',`data-i="${j}" ${a.chosen.includes(j)?'disabled':''}`)).join('')}</div>
  ${!a.pass?`<div class="line">${btn('validate','答え合わせ','primary',a.chosen.length===a.pool.length?'':'disabled')}${btn('clear','並べ直す','outline')}${btn('hint','ヒント','textbtn')}</div>`:''}`;
  const ch=phon?null:chapterOf(i);
- const next=t.fieldFocus==='revision'?link('grammar/180','部分訂正を練習する'):t.fieldFocus==='contrast'?link('grammar/179','話題を対照させる'):t.fieldFocus==='clarity'?link('grammar/178','話題を組み立てる'):t.fieldFocus==='ease'?link('grammar/177','答え方を相手にゆだねる'):t.fieldFocus==='pace'?link('grammar/176','「〜せずに」を組み立てる'):t.fieldFocus==='location'?link('grammar/175','語の位置を組み立てる'):t.fieldFocus==='noticing'?link('talk/3','会話で聞き返す'):t.fieldFocus==='repetitions'?link('talk/3','声調と母音長の会話へ'):t.fieldFocus==='takes'?link('grammar/173','二つの条件を組み立てる'):t.fieldFocus==='address'?link('lesson/3/3','聞き返しの会話へ'):t.fieldFocus==='elicitation'?link('grammar/166','再発話と別の語を復習する'):t.fieldFocus==='gate'?link('grammar/164','調査で候補を絞る'):t.fieldFocus==='station'?link('lesson/7/7','別れの挨拶へ'):t.fieldFocus==='clock'?link('lesson/7/6','待ち合わせ場所も相談する'):t.fieldFocus==='visit'?link('lesson/7/3','次の約束を練習する'):t.fieldFocus==='resume'?link('talk/1','録音と同意の会話へ'):t.fieldFocus==='wait'?link('grammar/143','別の依頼を組み立てる'):t.fieldFocus==='media'?link('talk/4','録音の扱いを相談する'):t.fieldFocus==='recording'?link('talk/4','録音の扱いを相談する'):t.fieldFocus==='friction'?link('talk/4','削除の依頼に応じる'):t.fieldFocus==='recipient'?link('talk/4','録音後の会話で使う'):ch?.tier!=null&&i===ch.start+ch.size-1?link(unitPath(ch),'この章の語彙と章末練習へ'):i<items.length-1?link(`${type}/${i+1}`,'次の問題'):link(phon?'listen':'review',phon?'会話を聞く':'復習へ');
+ const next=t.fieldFocus==='attribution'?link('grammar/184','証言と文書の出所を練習する'):t.fieldFocus==='evidence'?link('grammar/183','直接聴取と伝聞を練習する'):t.fieldFocus==='condition'?link('grammar/182','mahma の条件範囲を練習する'):t.fieldFocus==='scope'?link('grammar/181','否定の作用域を練習する'):t.fieldFocus==='revision'?link('grammar/180','部分訂正を練習する'):t.fieldFocus==='contrast'?link('grammar/179','話題を対照させる'):t.fieldFocus==='clarity'?link('grammar/178','話題を組み立てる'):t.fieldFocus==='ease'?link('grammar/177','答え方を相手にゆだねる'):t.fieldFocus==='pace'?link('grammar/176','「〜せずに」を組み立てる'):t.fieldFocus==='location'?link('grammar/175','語の位置を組み立てる'):t.fieldFocus==='noticing'?link('talk/3','会話で聞き返す'):t.fieldFocus==='repetitions'?link('talk/3','声調と母音長の会話へ'):t.fieldFocus==='takes'?link('grammar/173','二つの条件を組み立てる'):t.fieldFocus==='address'?link('lesson/3/3','聞き返しの会話へ'):t.fieldFocus==='elicitation'?link('grammar/166','再発話と別の語を復習する'):t.fieldFocus==='gate'?link('grammar/164','調査で候補を絞る'):t.fieldFocus==='station'?link('lesson/7/7','別れの挨拶へ'):t.fieldFocus==='clock'?link('lesson/7/6','待ち合わせ場所も相談する'):t.fieldFocus==='visit'?link('lesson/7/3','次の約束を練習する'):t.fieldFocus==='resume'?link('talk/1','録音と同意の会話へ'):t.fieldFocus==='wait'?link('grammar/143','別の依頼を組み立てる'):t.fieldFocus==='media'?link('talk/4','録音の扱いを相談する'):t.fieldFocus==='recording'?link('talk/4','録音の扱いを相談する'):t.fieldFocus==='friction'?link('talk/4','削除の依頼に応じる'):t.fieldFocus==='recipient'?link('talk/4','録音後の会話で使う'):ch?.tier!=null&&i===ch.start+ch.size-1?link(unitPath(ch),'この章の語彙と章末練習へ'):i<items.length-1?link(`${type}/${i+1}`,'次の問題'):link(phon?'listen':'review',phon?'会話を聞く':'復習へ');
  return `<div class="over">${phon?'聞き分けのポイント':'語順トレーニング'}</div><h3>${phon?t.question:d.ja}</h3>${q}<div aria-live="polite">${a.pass?`<div class="result ok"><b>${ic('check',18)} 正解</b><p>${phon?t.why:d.why}</p>${phon?'':`<div class="line">${lineWords({...d,ar:d.tokens.join(' ')},'exwords',true)}${sound({ar:d.tokens.join(' '),lat:d.lat})}</div>`}</div>${next}`:a.error?`<p class="error">${a.error}</p>`:''}</div>`
 }
 function redrawDrill(){
@@ -1555,7 +1763,7 @@ function focusChapter(){
 }
 function filtered(){
  const pool=page==='words'?vocab:page==='saved'?all.filter(c=>state.stars.includes(c.id)):phrases;
- const matched=pool.filter(c=>(page!=='words'||range<0||c.group>=collections[range].start&&c.group<collections[range].start+collections[range].size)&&(!starOnly||state.stars.includes(c.id))&&(category===-1||category===c.group||category===-2&&c.group>=8)&&(!query||matchKana(c,query)||[c.ar,c.ja,c.lat,c.tag,c.memo].some(v=>(normalize(query)?normalize(v).includes(normalize(query)):v.includes(query.trim())))))
+ const matched=pool.filter(c=>(page!=='words'||range<0||c.group>=collections[range].start&&c.group<collections[range].start+collections[range].size)&&(!starOnly||state.stars.includes(c.id))&&(category===-1||category===c.group||category===-2&&c.group>=8&&c.group<11||category===-3&&c.group>=11)&&(!query||matchKana(c,query)||[c.ar,c.ja,c.lat,c.tag,c.memo].some(v=>(normalize(query)?normalize(v).includes(normalize(query)):v.includes(query.trim())))))
  if(!query)return matched;
  return matched.map(c=>({c,rank:rankTerm(c,query.trim())})).sort((a,b)=>a.rank-b.rank).map(x=>x.c)
 }
@@ -1563,8 +1771,8 @@ function finder(){
  const word=page==='words',saved=page==='saved';
  return head(saved?'BOOKMARKS':word?'VOCABULARY':'FIELD GUIDE',saved?'保存したカード':word?'単語帳':'現地フレーズ',saved?'持ち歩きたい表現を、まとめて復習できます。':word?groups.length+'分野・'+vocab.length+'語。分野を絞って、まずは10語ずつ思い出しましょう。':'調査中に探して、聞いて、大きな文字で相手に見せられます。',word?btn('practice',ic('cards')+'この範囲から10語','primary practiceButton','data-set="ten"'):saved?'':btn('offline',ic('download',19)+'持ち出し用に保存','outline'))+
  `${word?'<div id="wordBack">'+wordBack()+'</div>'+lexMenu():''}<div class="filters"><label class="search">${ic('search')}<input type="search" id="search" placeholder="日本語・アラビア語・翻字・カナで検索" aria-label="検索" value="${esc(query)}"></label>
- ${saved?'':`<select aria-label="分野を選択" id="category">${word?wordOptions():`<option value="-1">${word?'すべての分野':'すべての場面'}</option>${word?'':'<option value="-2">ノビーン語調査編・全3課</option>'}${(word?groups:less.map(x=>x.title)).map((n,i)=>`<option value="${i}">${n}</option>`).join('')}`}</select>${btn('only',ic('mark',18)+'保存のみ','outline','aria-pressed="false"')}`}</div>
- ${page==='field'?`<div class="chips">${[[2,'録音と同意'],[3,'聞き返し'],[4,'意味の確認'],[-2,'ノビーン語調査']].map(([k,n])=>btn('cat',n,'chip',`data-i="${k}"`)).join('')}${btn('photos','島の写真','chip')}</div>`:''}
+ ${saved?'':`<select aria-label="分野を選択" id="category">${word?wordOptions():`<option value="-1">${word?'すべての分野':'すべての場面'}</option>${word?'':'<option value="-2">ノビーン語調査編・全3課</option><option value="-3">コプト正教会・修道院訪問編</option>'}${(word?groups:less.map(x=>x.title)).map((n,i)=>`<option value="${i}">${n}</option>`).join('')}`}</select>${btn('only',ic('mark',18)+'保存のみ','outline','aria-pressed="false"')}`}</div>
+ ${page==='field'?`<div class="chips">${[[2,'録音と同意'],[3,'聞き返し'],[4,'意味の確認'],[-2,'ノビーン語調査'],[-3,'教会・修道院']].map(([k,n])=>btn('cat',n,'chip',`data-i="${k}"`)).join('')}${btn('photos','島の写真','chip')}</div>`:''}
  <div id="found">${results()}</div>`
 }
 function results(){
@@ -1598,12 +1806,12 @@ function review(){
  const n=due().length,remaining=all.filter(c=>state.levels[c.id]?.due>day());
  return head('REVIEW','思い出す練習','日本語を見て先に声に出します。答えを開いたら、言えたかどうかで次回を決めます。')+`<div class="columns"><div class="stack"><div class="panel study"><div class="over">今日の復習</div><h2>${n?`${n} 枚のカード`:'今すぐ復習するカードはありません'}</h2><p>${n?'言えなかったカードは、今日のうちにもう一度。':remaining.length?`次の復習は ${Math.min(...remaining.map(c=>state.levels[c.id].due))-day()} 日後です。`:'まずは下のメニューで5枚だけ練習しましょう。'}</p>
  ${n?btn("practice","復習を始める","primary",'data-set="due"'):btn('practice','5枚で腕試し','primary','data-set="first"')}</div>
- <div class="panel sidebox">${lead('テーマを選ぶ','cards')}<div class="practices">${[['nub','ノビーン語調査から5枚'],['random','全フレーズから5枚'],['word','単語から10枚'],['syntax','文法の例文から5枚'],['paradigm','人称と活用から8枚'],['saved',`保存したカード（${state.stars.length}枚）`]].map(([key,n])=>btn('practice',ic('play',14)+n,'outline',`data-set="${key}" ${key==='saved'&&!state.stars.length?'disabled':''}`)).join('')}</div></div></div>
+ <div class="panel sidebox">${lead('テーマを選ぶ','cards')}<div class="practices">${[['nub','ノビーン語調査から5枚'],['coptic','教会・修道院訪問から5枚'],['random','全フレーズから5枚'],['word','単語から10枚'],['syntax','文法の例文から5枚'],['paradigm','人称と活用から8枚'],['saved',`保存したカード（${state.stars.length}枚）`]].map(([key,n])=>btn('practice',ic('play',14)+n,'outline',`data-set="${key}" ${key==='saved'&&!state.stars.length?'disabled':''}`)).join('')}</div></div></div>
  <aside class="stack"><div class="panel sidebox">${lead('復習の間隔','clock')}<p>「言えた」は翌日、3日後、7日後、14日後、30日後、60日後と間隔が伸びます。「もう一度」は今日、「迷った」は翌日です。</p></div>${simLinks()}</aside></div>`
 }
 function practice(b){
  let type=b.dataset.set;
- const sets={syntax:mix(usageCards).slice(0,5),paradigm:mix(formCards).slice(0,8),ten:mix(filtered()).slice(0,10),grammar:usageCards.filter(a=>a.grammarNo===+b.dataset.i),forms:formCards.filter(a=>+b.dataset.i<forms.length?a.form===+b.dataset.i:a.person===+b.dataset.i-forms.length),lesson:phrases.filter(c=>c.group===+b.dataset.i),one:[get(b.dataset.id)],search:filtered(),due:due(),first:phrases.slice(0,5),nub:mix(phrases.filter(c=>c.group>=8)).slice(0,5),random:mix(phrases).slice(0,5),word:mix(vocab).slice(0,10),saved:all.filter(c=>state.stars.includes(c.id))};
+ const sets={syntax:mix(usageCards).slice(0,5),paradigm:mix(formCards).slice(0,8),ten:mix(filtered()).slice(0,10),grammar:usageCards.filter(a=>a.grammarNo===+b.dataset.i),forms:formCards.filter(a=>+b.dataset.i<forms.length?a.form===+b.dataset.i:a.person===+b.dataset.i-forms.length),lesson:phrases.filter(c=>c.group===+b.dataset.i),one:[get(b.dataset.id)],search:filtered(),due:due(),first:phrases.slice(0,5),nub:mix(phrases.filter(c=>c.group>=8&&c.group<11)).slice(0,5),coptic:mix(phrases.filter(c=>c.group>=11)).slice(0,5),random:mix(phrases).slice(0,5),word:mix(vocab).slice(0,10),saved:all.filter(c=>state.stars.includes(c.id))};
  const section=type==='unit'?chapters[+b.dataset.i]:null;
  const cards=section?usageCards.filter(c=>lessonList(section).includes(c.grammarNo)):sets[type];
  if(!cards?.length)return toast('練習するカードを選んでください。');
@@ -1635,7 +1843,7 @@ function sim(i){
  return head('ASWAN　/　ROLE PLAY',s.title,s.context,link('nubia','調査編へ戻る','outline'))+`<div class="columns"><section class="panel study" id="role">
  ${r?`<div class="over">場面 ${simStep+1} / ${s.rounds.length}</div>${bar(simStep+1,s.rounds.length)}${r.photo!=null?photo(r.photo):''}
  ${r.said?`<div class="bubble">協力者${lineWords(phrases.find(x=>x.ar===r.said[0])||{ar:r.said[0],lat:r.said[1],ja:'朝のあいさつ'},'exwords',true)}<div class="line">${sound({ar:r.said[0],lat:r.said[1]})}</div></div>`:''}
- <h3>${r.cue}</h3><p>あなたなら、どう声をかけますか？</p><div class="choices">${r.options.map((id,j)=>{let c=get('p'+id);return `<div class="line">${btn('role',lineWords(c,'choicewords'),'choice grow',`data-i="${j}"`)}${sound(c)}</div>`}).join('')}</div><div aria-live="polite" id="roleResult"></div>`:
+ <h3>${r.cue}</h3><p>宮川先生なら、どう声をかけますか？</p><div class="choices">${r.options.map((id,j)=>{let c=get('p'+id);return `<div class="line">${btn('role',lineWords(c,'choicewords'),'choice grow',`data-i="${j}"`)}${sound(c)}</div>`}).join('')}</div><div aria-live="polite" id="roleResult"></div>`:
  `<div class="complete">${pic(8+i)}<h2>おつかれさまでした</h2><p>全${s.rounds.length}場面を練習しました。${simFails?`選び直した回数は${simFails}回です。`:'すべて一度で正解です。'}</p><div class="line middle">${btn('repeatSim','もう一周','outline')}${i<2?link('sim/'+(i+1),'次の実習'):link('nubia','調査編に戻る')}</div></div>`}</section>
  <aside class="stack">${simLinks()}<div class="panel sidebox"><h3>役割を分ける</h3><p>選択肢は聞き手のエジプト・アラビア語です。ノビーン語の回答は協力者に委ねます。</p>${link(`lesson/${8+i}/0`,'関連フレーズを学ぶ','textbtn')}</div></aside></div>`
 }
@@ -1707,14 +1915,14 @@ function openModal(title,body,nav=null){
 }
 function profile(){
 
- openModal("学習記録",`<div class="stats">${[['学習日',state.days.length+'日'],['レッスン',state.done.length+'/'+less.length],['発音',state.sounds.length+'/'+sounds.length],['文法',state.grammar.length+'/'+grammar.length]].map(([t,n])=>`<div><strong>${n}</strong>${t}</div>`).join('')}</div><p>${persistent?'この公開版の進捗とメモは、お使いのブラウザに保存されます。ほかの端末や本人限定版とは同期しません。':'この環境では保存を利用できません。'} 音声ロールプレイは ${state.talks?.length||0} / ${DATA.dialogues.length} 場面を完了。復習に ${due().length} 枚、しおりに ${state.stars.length} 枚あります。</p>
+ openModal("宮川先生の学習記録",`<div class="stats">${[['学習日',state.days.length+'日'],['レッスン',state.done.length+'/'+less.length],['発音',state.sounds.length+'/'+sounds.length],['文法',state.grammar.length+'/'+grammar.length]].map(([t,n])=>`<div><strong>${n}</strong>${t}</div>`).join('')}</div><p>${persistent?'進捗とメモは、このブラウザに保存されます。':'この環境では保存を利用できません。'} 音声ロールプレイは ${state.talks?.length||0} / ${DATA.dialogues.length} 場面を完了。復習に ${due().length} 枚、しおりに ${state.stars.length} 枚あります。</p>
  <h3>単語の下の表示</h3>${readingButtons()}<h3>カイロ口語の音声</h3>${voicePicker()}
  <p class="fine">選んだ声で「元気？」を試聴できます。教材の翻字に合わせたエジプト・アラビア語の合成音声です。</p>
  ${lineWords(phrase(0,0),'exwords')}${controls(phrase(0,0))}
  <div class="line middle">${link('voices','話者の実録音と比べる','textbtn')}${link('listen','会話を聞く','textbtn')}${btn('guide','参考資料','textbtn')}</div>`)
 }
 function guide(){
- openModal("使い方と参考資料",`<h3>この教材について</h3><p>言語調査の現場で使うエジプト・アラビア語を学びます。自己紹介の例では調査者の宮川創を演じます。慣れたら自分の名前や所属に替えて話してください。ノビーン語は調査の対象で、質問や応答の音声はカイロ口語です。</p><h3>まず、3分だけ</h3><ol><li>イラストの物を思い浮かべ、カードの音を聞きます。転写と見比べて一度まねします。</li><li>同じ課の「日本語から思い出す」で答えを隠し、先に声を出します。「もう一度」のカードだけもう一周。</li><li>「会話」で例文を開いて質問し、相手の返答を聞きます。二周目は例文や字幕を隠します。「現地フレーズ」は検索でき、通信なしで読むためのファイルも作れます。</li></ol>
+ openModal("使い方と参考資料",`<h3>まず、3分だけ</h3><ol><li>イラストの物を思い浮かべ、カードの音を聞きます。転写と見比べて一度まねします。</li><li>同じ課の「日本語から思い出す」で答えを隠し、先に声を出します。「もう一度」のカードだけもう一周。</li><li>「会話」で例文を開いて質問し、相手の返答を聞きます。二周目は例文や字幕を隠します。「現地フレーズ」は検索でき、通信なしで読むためのファイルも作れます。</li></ol>
  <details class="detail"><summary>翻字・カタカナ・グロスの見方</summary>${keyText()}</details><h3>学習用の転写</h3><p>カイロの日常会話を目安にした広い表記です。ā ī ū ē ō は長母音、重ねた子音は重子音。ハイフンは分解の手がかり。語頭の声門閉鎖や連続発話での母音の脱落・短縮はすべてを示していません。発音ラボでは IPA を併記します。</p>
  <div class="key">${[['ج','g [ɡ]'],['ق','ʔ [ʔ]・q [q]'],['ع','ʕ [ʕ]'],['ح','ḥ [ħ]'],['ش','š [ʃ]'],['خ','ḫ [χ~x]'],['غ','ġ [ʁ~ɣ]'],['ص','ṣ [sˤ]'],['ض','ḍ [dˤ]'],['ط','ṭ [tˤ]'],['ظ','ẓ [zˤ] など'],['ء','ʔ [ʔ]']].map(([s,x])=>`<div>${ar(s)} ${x}</div>`).join('')}</div>
  <p>口語の綴りには幅があります。ق は語・場面によって [q] でも発音されます。現在の会話の性・数と聞き手への敬意を確認して例文を使い分けてください。</p>
@@ -1860,6 +2068,7 @@ function play(b,preview=false){
   }
  }catch{fallback()}
 }
+
 let recording=null,stream=null,objectURL=null,recTimeout,recSeq=0;
 function stopRec(){if(recording?.state==='recording')recording.stop();stream?.getTracks().forEach(t=>t.stop());clearTimeout(recTimeout)}
 function release(){
@@ -1900,6 +2109,7 @@ function route(){
   case 'talk':return Talk.start(idx);
   case 'lesson':return lesson(idx,sub);
   case 'nubia':return home(true);
+  case 'coptic':return copticHome();
   case 'levels':return levelPage(pathways[idx]?idx:0,pathways[idx]?.units[sub]?sub:0);
   case 'letters':return letters();
   case 'words':
@@ -1978,6 +2188,10 @@ document.addEventListener('click',e=>{
  case 'stepDetail':stepDetail(i);break;
  case 'copy':if(navigator.clipboard?.writeText)navigator.clipboard.writeText(get(id).ar).then(()=>toast('コピーしました')).catch(()=>toast('文字を選択してコピーしてください'));else toast('文字を選択してコピーしてください');break;
  case 'offline':offline();break;
+ case 'attributionPick':case 'attributionNext':case 'attributionReset':attributionAction(b.dataset.act,i);break;
+ case 'evidencePick':case 'evidenceNext':case 'evidenceReset':evidenceAction(b.dataset.act,i);break;
+ case 'conditionPick':case 'conditionNext':case 'conditionReset':conditionAction(b.dataset.act,i);break;
+ case 'scopePick':case 'scopeNext':case 'scopeReset':scopeAction(b.dataset.act,i);break;
  case 'revisionPick':case 'revisionNext':case 'revisionReset':revisionAction(b.dataset.act,i);break;
  case 'contrastMaterial':case 'contrastPick':case 'contrastNext':case 'contrastReset':contrastAction(b.dataset.act,i);break;
  case 'clarityPick':case 'clarityNext':case 'clarityReset':clarityAction(b.dataset.act,i);break;

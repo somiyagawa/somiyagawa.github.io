@@ -12,6 +12,7 @@ window.MasriAudioFile=(()=>{
  function cached(id){return recent.get(id)}
  async function get(id){
   if(recent.has(id))return recent.get(id);
+  if(!items[id]){if(!/^[a-f0-9]{16}$/.test(id))throw Error("Invalid clip");return "cairo/"+id.slice(0,2)+"/"+id+".mp3";}
   const [part,start,size]=items[id],end=start+size,[name,total]=packs[part];
   let block=loaded.get(part),bytes;
   if(!block){
@@ -34,3 +35,4 @@ window.MasriAudioFile=(()=>{
  }
  return {cached,get,cancel};
 })();
+

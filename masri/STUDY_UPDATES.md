@@ -1,0 +1,238 @@
+# Masri　宮川創のフィールドノート
+
+## 改訂記録
+
+### 2026年12月12日　語ごとの読みと音声ロールプレイ
+- 入門8課とノビーン語調査3課の計88例、70語の単語帳、文法・発音の練習と調査会話に、各語の直下で翻字、発音補助カナ、日本語の語グロスを対応させた。文脈中の音と綴りが分かれる場合は readings を用いる。語を押すと分節、母音の長短、子音だけの場所を確認できる。
+- アスワンでの架空の会話4場面を追加。言語歴、録音と同意、絵による語形の聞き取り、高さと長さ。ハサンさんはノビーン語話者役で、練習言語はエジプト・アラビア語。音声認識は希望者の練習に限る。音声の正誤評価はしない。本人が話し、例文を確認し、返答を聞く流れを保つ。
+- 音声は端末のアラビア語話者を利用し、なければリズムの簡易合成を使う。オレゴン大学のエジプト・アラビア語教材は別の聞き取り教材。実録・合成・仮想会話の区別を明記する。
+- 確認済み。デスクトップとスマートフォン幅での4段表示、入力、同意の分岐、振り返り。自動試験では対応する語の件数、各音の区別、全会話の各経路と模擬音声認識を確認。端末のマイクと個別の声の品質は未確認。
+
+### 2026年12月12日　アラビア文字の読む方向
+- 右端の丸印から左へ進む矢印を、アラビア文字の上に行ごとに表示。折り返しとカナの表示切り替えに追従する。各語内の翻字とカナは左から右へ読む。語順練習では選んだ語の列に表示する。
+- dist/direction.js はサイト内と持ち出し用 HTML の両方で使用。会話の質問・返答、スマートフォン幅の改行、語順の並べ替えとオフライン版全88例を確認。下記の教材拡充は次回に継続。
+
+### 2026年12月12日　矢印の位置を翻字の直上に変更
+- アラビア文字、左向きの語順矢印、翻字（ラテン文字）、発音補助カナ、日本語グロスの順に統一。矢印は行ごとに翻字のすぐ上に置く。翻字のない表示には付けない。語の中の翻字とカナは左から右に読む。現地フレーズの持ち出し版にも適用。
+
+### 2026年12月12日　文法全8章と実用語彙の拡張
+- 文法8課から106課へ。各課に例文3件、記憶のヒントと語順練習を付けた。文法目次で形式・意味・未習を絞り込み、各例文を単独でも保存・復習できる。活用表は12系列と8人称区分の96枠。新しい第8章は所有の否定、知覚・結果状態、一般人称、過去完了などの応用練習。
+- 単語帳は70分野、1,000項目。元の70項目を先頭に維持。研究と資料112項目、日常生活、移動、数、機能語、動作、形容詞、街の用事。検索、10語以内の四択、誤答のみ再試行、日本語からの想起、保存、間隔を空けた復習に対応。活用形や同形異義も学習単位として数える。語彙項目と異なり例文中の単語を件数に加算しない。
+- 東京外国語大学のエジプトのアラビア語文法、オレゴン大学の入門教材、Lisaan Masry、Lingualism、Abdel-Massih ほかの語彙集、アレクサンドリア図書館やコプト博物館の資料等を参照。詳細は dist/app.js の「使い方と参考資料」。主な文法項目と語彙を扱う。エジプト各地域の例外や変種を網羅するものではなく、全項目を母語話者が校閲したわけではない。
+- 実機相当のブラウザで文法検索、語順の採点、例文の復習、活用の切り替え、単語検索、正答・誤答と再挑戦を確認。画面の幅を変えて単語ごとの対応と読み順の矢印を確認。全件の表示とデータの検査を実行。
+
+### 2026年12月12日　入門から上級までの5段階
+
+- 従来の8章と1,000項目の位置を保ち、各レベル4章ずつ計20章を追加。入門と初級は各16課と各80項目、初中級・中級・上級は各20課と各120項目。総計28章198課、文法例594件、語順198問、113分野1,520項目。個別に同じ綴りになる見出しを整理したが、人称形・表現・地名を含むため異なり語彙素数とは区別する。
+- ホームと文法、単語帳から #levels に進める。#levels/0 から #levels/4 の順で入門、初級、初中級、中級、上級。第4章の実習は #levels/2/3 録音とその後の相談、#levels/3/3 音の違い、#levels/4/3 写本と口承。場面例の暗唱、録音、復習、10問テストを章ごとに実装。#letters は28字の独立形と接続形、例語の音、三択練習。練習言語はカイロ口語。難度区分は教材内の目安で、CEFR等との等価性は主張しない。
+- 東外大言語モジュールの名詞文、疑問文、依頼と可能、University of Oregon の法表現、The Open University の字形表、Lingualism の発音・正書法、Lisaan Masry の前置詞、人称、活用、Elon の談話と推論等を確認。アラビア語例は練習用作例。全例の母語話者校閲は未実施。参照先は各画面および参考資料に掲載。
+- データ検査で全198課、単語帳の各分野、文字28字、全20章の動作と表示、カナとグロスの語対応を確認。ブラウザで携帯幅の折返し・翻字の直上の矢印、文字切替、語順問題の正解と進捗、絞り込み、章末3問の自己評価から元の章に戻る流れ、簡易合成への切り替えを確認。端末ごとの音質、実マイクは未検証。
+
+### 2026年12月12日　矢印のみの表示と「録音のあと」
+
+- 本人の希望により、読み順は翻字直上の左向き矢印だけで示す。線の途中や周囲に方向を説明するラベルを戻さない。dist/direction.js を通常画面と持ち出し版で共用する。入門と初中級の覚え方にあった同じ文言も整理した。
+- ノビーン語調査の音声ロールプレイ第5場面「録音のあと」を追加。第20章から #talk/4 に進める。研究目的に限った保存、聞ける人の範囲、非公開、無記名、本人へのコピーの5往復に加え、削除希望を受け止めて2往復で終える分岐もある。既存の bridgeLab.json の例文を再利用。未来形の否定と接尾辞は東京外国語大学のエジプトのアラビア語文法 014、023、069 も参照。架空の作例であり、録音ファイルの削除や転送をする機能はない。
+- サイト、持ち出し用全88例、スマホ幅の折り返し、ロールプレイの返答切り替えと削除分岐を確認。check-arrows.mjs で行ごとの矢印の幅、翻字の位置、文字なしの表示を検証。check-dialogues.mjs で全会話の各経路を確認。マイクの実音認識は未検証。
+
+### 2026年12月12日　録音後の「あなたの・あなたに」
+
+- 第20章と音声ロールプレイ第5場面から、発音ラボ第11項（#sounds/10）へ。ノビーン語調査で使うエジプト・アラビア語の作例5文を追加。名札で ismak / ismik、封筒で abʕatlak / abʕatlik / abʕatluku を想起する。単数の語末 ㇰ と複数の ku を対照し、元の会話と章の「送る」にも母音記号を補った。ノビーン語の語形は追加していない。
+- 東京外国語大学「エジプトのアラビア語」文法069で動詞と受け手・目的語の順序、Lisaan Masry の Verbs と動詞項目8483で人称形と「送る」、オレゴン大学の Useful Vocabulary で「あなたの名前」を照合。各出典は発音ラボ内に掲載。同大学教材の挨拶の台本を確認し、既存の音声02・03へリンクした。作例の再生には合成音声を使用。音源の聴取、端末ごとの音質、実マイク、母語話者による作例の校閲は未確認。
+- 5問の初答得点は練習中のみ保持。最後の四択の正答を既存の masri.so.v1 の発音欄に追記する。旧版と教材順を比較し、既存の発音10項を含む学習用IDを保持。ビルド、教材検査、全会話の経路、語対応4,856件、発音11項、5問の採点・再挑戦、矢印、配信JSの構文検査に合格。ブラウザでスマホ幅とPC幅の語別表示、誤答後のヒント・再回答、次問、章末四択の判定を確認。
+
+### 2026年12月13日　エジプト口語の音声に全面変更
+
+- 宮川先生から標準アラビア語の読み上げになっているとの指摘があった。端末の音声一覧と保存済みの音声 URI に依存する処理を削除。教材のカイロ口語転写 2,850 通りをエジプト口語用の Tiny Voca Neural で事前合成し、男女各2,846本のMP3を同じサイトに収録。発音が共通する異表記は音声を共有する。用例、語単位、会話、活用、通常・低速再生が共通の索引を使う。実録音ボタンは合成音声で代替しない。音声を取得できない場合に限り、合成音用ボタンは注意を出して翻字によるリズム練習へ移る。標準語への切替はしない。学習記録のキーと教材IDは維持。
+- #voices で男女の声を選択でき、Lingua Libre のエジプト・アラビア語（arz）10語の実録音とも比較できる。Wikimedia Commons の各原典・CC0および発話者を記載。合成は https://huggingface.co/oddadmix/tiny-voca-neural-egyptian-code-switching のARZCS-1の音素IDと強勢指定を用いる。教材の g、ʔ、q、ē、ō、重子音を区別。モデルに強調子音専用のIDがなく、近接母音や音色での近似となる。強勢はカイロの音節量による規則を参考にした近似（Phonology, doi:10.1017/S0952675722000033）。固有名詞を含め母語話者の聴取校閲は未了。
+- ビルドと全教材検査、4,856語の対応、矢印、構文、音声の索引・停止・切替・旧設定の検証を通過。libsndfile で全5,702本をデコードし、空ファイル・無音等を検査。ブラウザのプレビューで男性・女性の切替、再読込、通常・低速・実録音の再生と終了表示を確認。全例の聴取と各実機の音質は未確認。
+- 次回は下記の削除希望と応答を継続。音声も h・ḥ・ḫ が十分に区別できるか重点的に確認する。
+
+### 2026年12月13日　録音を消すときの h・ḥ・ḫ
+
+- 発音ラボ第12項 #sounds/11 とロールプレイ #talk/4 を相互に接続。ノビーン語調査で使うカイロ口語の作例。削除依頼に応じる会話と、研究用の保存が許可された場合のコピーの確認を別の場面として区別した。ノビーン語そのものの発話は含まない。
+- 同じ母音の hā・ḥā・ḫā と imsaḥu「それを消して」・hamsaḥu「それを消します」・nusḫa「コピー」を各3問で聞き分ける。誤答時に調音のヒントを表示し、初答だけを採点。h- と語根 m–s–ḥ の ḥ、録音を受ける -u を区別し、会話の分析とグロスも校訂。ㇺ・ㇲ には母音を足さない。ḥ の説明を声門との位置関係に合わせた。
+- 照合先は [Xu, UCLA §2.1 Table 4](https://linguistics.ucla.edu/wp-content/uploads/2021/08/Xu_MA_EgyptianArabic_final.pdf#page=12) の声門・咽頭・口蓋垂の対照、[Lisaan Masry の活用表](https://eu.lisaanmasry.org/online/verb.php?cn=541&id=10635&ui=) の命令形・未来形、東京外国語大学言語モジュールのエジプト・アラビア語文法 052・068。比較用の3音節は練習用に合成し、訳の欄には調音の目安を示した。
+- 男女各3音を追加。カイロ口語用の同梱音声だけを使い、端末音声への切替なし。全5,708ファイルのデコード、追加音節の語頭の音響差、教材・会話・矢印・音声対応・採点の各検査が通過。ブラウザで単語直下の矢印・翻字・カナ・グロス、通常と低速の再生操作、誤答ヒント、再回答、まとめ問題と会話へのリンクを確認。既存の項目順と masri.so.v1 を維持。合成音の自然さと聞き分けやすさについて母語話者の聴取判断は未確認。
+
+### 2026年12月13日　「録音を残す？ 消す？」と目的語接尾辞
+
+- 発音ラボ第13項 #sounds/12 を追加し、#talk/4 と相互に接続した。ノビーン語調査の相談に使うカイロ口語の作例。tasgīl「録音」に同じ参照番号を振り、ḫallī-h と imsaḥ-u の接尾代名詞が同じ男性単数の対象を指すことを練習する。会話の語グロスも補った。
+- 前半3問は ḫallīh・ḫallī と imsaḥu の動作を選び、後半3問は「研究目的のみ」「聞けるのは調査者本人だけ」「削除希望」を聞き分ける。後半は会話の原文と音声を共有。復習欄に聞き手の確認を収録。初答の採点・やり直しと、進捗に残る四択を用意した。
+- [McCarthy, Formal Problems in Semitic Phonology and Morphology, 規則16前後](https://pure.mpg.de/rest/items/item_401166_4/component/file_401165/content#page=115) の語末の接尾辞 h と強勢長母音の交替をこの語に応用。[Lisaan Masry, Object pronoun](https://eu.lisaanmasry.org/online/download.php?id=pg1.1&send=y#page=32) は -uh と表記。東京外国語大学のエジプトのアラビア語文法023・068は検索で確認できた抜粋を参照。作例は実録資料と区別。
+- カイロ口語の男女各1件を追加。ḫallīh と ḫallī の合成入力で強勢が共に ī、末尾の h のみが異なることを確認。全5,710音声をデコードし、端末の標準語音声に切り替わらないこと、逐語対応・矢印・会話分岐・採点を検査した。ブラウザでもㇵ・ㇺと上付き字、通常・低速の再生操作、ヒント、再解答、四択を確認。既存の課順と masri.so.v1 を維持。合成音の語末摩擦の聞き取りやすさ・自然さの母語話者評価は未実施。
+
+### 2026年12月13日　録音と写真を指す語尾と呼びかけ
+
+- 第11版の続き。発音ラボ第14項 #sounds/13 を末尾に追加。初中級の #grammar/155 と録音後の #talk/4 から接続し、初中級の解説と解答も校訂。ノビーン語調査で宮川先生が使うエジプト・アラビア語の作例。調査対象のノビーン語は収録していない。
+- 協力者への law samaḥt／law samaḥti、録音 tasgīl と写真 ṣūra を指す -h・-u／-ha、残す・消すの各2通りを組み合わせた8問。調査票の相手欄と資料欄を別に採点し、誤答した欄だけヒントを表示。四択の正解を既存の学習記録に追加できる。
+- [Youssef 2013 §2.2.2.6 (24b)](https://munin.uit.no/bitstream/handle/10037/5347/thesis.pdf?isAllowed=y&sequence=2#page=53) のカイロ口語の順行同化を amsaḥ-ha に応用。出典の用例そのものとは区別した。[Lisaan Masry の目的語](https://eu.lisaanmasry.org/online/download.php?id=pg1.1&send=y#page=32)・[指示詞](https://www.lisaanmasry.org/grammar/pronouns.html) と [ArabicPod101 第3課](https://d2fahduf2624mg.cloudfront.net/pre_purchase_docs/BK_INNO_001875/2020-06-24-04-27-33/bk_inno_001875.pdf#page=16) を照合。
+- 男女で各9件のカイロ口語合成音を追加。amsaḥha と amsaḥḥa の合成入力の ḥh／ḥḥ と強勢位置、対応する小書きㇵ・上付きḥを確認。全5,728音声をデコード。既存の音声キー・課順・masri.so.v1 を維持。標準語への自動切替なし。逐語対応、矢印、会話分岐、全8問の初答と再解答、リセット、構文検査が通過。ブラウザで通常と低速の再生操作、各欄のヒント、正解表示、次問、まとめの四択を確認。母語話者による同化の聞こえ方と作例の自然さの確認は残る。
+
+### 2026年12月13日　少し待ってください
+
+- 第12版から発音ラボ第15項 #sounds/14 を追加。#grammar/143 と相互に接続し、前項 #sounds/13 からも移動可能。語彙集 istanna と文法の記憶のヒントを校訂。ノビーン語の調査で使うカイロ口語の作例で、ノビーン語の実例は含まない。
+- 男性一人・女性一人・複数を切り替え、law samaḥt／samaḥti／samaḥtu と istanna／istanni／istannu の一致を確認。録音を残すか尋ねる一人称 aḫallīh との違いを示した。ṭ ではなく t の子音止めをㇳで示し、ティ・トゥと区別。待つことの了承と保存の可否を分けた。依頼の前半と後半を聞いて補う各3問、初答の採点と再挑戦、まとめの四択を追加。
+- [Lisaan Masry の please](https://www.lisaanmasry.org/online/search.php?action=s&key=please&language=EN&ui=en) と [istanna](https://www.lisaanmasry.org/online/word.php?cn=4&id=10410)、[Parallel Arabic の命令形活用表と用例](https://www.parallel-arabic.com/grammar/egyptian-arabic/imperative) に照合。[東京外国語大学 053](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/053.html) は検索抜粋で命令形の三区分を確認。教材の広い転写 šuwayya を維持した。
+- カイロ口語の合成音を男女各10件追加。全5,748件をデコードし、既存音声の対応、標準語への切替がないこと、4,933語の整列、矢印、会話、採点、再挑戦、構文を検査。ブラウザで三者の切替、語別表示、通常・低速の再生操作、誤答ヒント、再回答、次問、四択を確認。切替時に一瞬文字が見えにくくなるため相手ボタンの色の遷移を解除。従来の項目順・masri.so.v1 を維持。連続発話での語のつながりや合成音の自然さは母語話者未確認。
+
+### 2026年12月13日　休憩のあと、続けますか？
+
+- 第13版から発音ラボ第16項 #sounds/15 を追加。前項「少し待ってください」、文法「提案と控えめな依頼」の yalla nibdaʔ と「録音を断られたら」の mumkin nikammil? から接続。語彙 kammil のヒントも校訂し、まとめから nikammil? を使う #talk/1 へ。ノビーン語の写真調査を想定したカイロ口語の作例で、ノビーン語の資料は含まない。
+- 写真の束で思い出す語末 ʔ・重子音 mm、子音だけの b・l、提案の n-。開始・再開・録音なしでの継続・終了の四場面を音だけで判断し、宮川先生の返答例を聞く。録音の再開を前提にしない。kifāya kida の「今日」は場面からの補い。
+- [Othman 2011 の yibdaʔ](https://kratylos.org/~raphael/arabicProject/wp-content/uploads/2017/11/Othman-2011.pdf#page=130)、[Parallel Arabic の語末ハムザ](https://www.parallel-arabic.com/egyptian-arabic/conjugations/bada2)、[Lisaan Masry の kammil](https://www.lisaanmasry.org/online/word.php?id=16756) と[シャッダ](https://m.lisaanmasry.org/help/online/en/arabic.html)、[Yaani Eh の kifāya kida](https://yaanieh.com/word/kifaya-kida/) に照合。[辞書形の揺れ](https://en.wiktionary.org/wiki/بدا#Egyptian_Arabic) は補助資料。閉鎖を伴う形を練習し、必須とはしなかった。
+- カイロ口語の男女合成音声を各7件追加。旧2,873件の読みと音声の対応、従来の配列順・学習ID・masri.so.v1 を維持。計5,762音声のデコード、標準語への切替防止、4,955語の整列、矢印、全分岐・初答採点・再挑戦、構文・会話を検査。プレビューで通常・低速の再生操作、誤答ヒントと再回答を確認。画面撮影時にタブが停止し、別タブで四場面の展開、四択正解と #talk/1 のリンク、4語の各行と翻字上の矢印の座標を確認。合成音の自然さと会話の語用は母語話者未確認。
+
+### 2026年12月13日　次はいつ会いましょうか？
+
+- 第14版を基に発音ラボ第17項 #sounds/16 を末尾に追加。#sounds/15、#lesson/7、#grammar/144・145 から接続。ノビーン語の写真調査後に日程を相談するカイロ口語の作例で、ノビーン語の実例は含まない。yā rēt nikammil bukra の和訳と解説、時刻の質問、単語帳の bukra・imta を校訂。希望と合意を分ける。
+- 同じ yinfaʕ bukra? に対する明日可・別日希望・相談保留を聞き、次の応答を選ぶ二段階計6問。日付と時刻を分けたメモ例で、保留を約束にしない。buk.ra の ㇰ と im.ta の ㇺ、yinfaʕ と ma yinfaʕš の語末、文末の imta を復習。初答採点・再挑戦とまとめの四択を追加。
+- [Lisaan Masry の時間副詞](https://eu.lisaanmasry.org/online/download.php?id=pg1.1&send=y#page=40) と[疑問詞](https://eu.lisaanmasry.org/online/download.php?id=pg1.1&send=y#page=92)、[Yalla Masry の日程相談](https://www.getyallamasry.com/lessons/mohandessin/plans-in-the-group)、DK『15-Minute Arabic』招待に応じる yōm tāni の用例と照合。辞書の bukrah は本教材の bukra で統一。[東外大 005](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/card/005.html) の疑問詞の位置と [Yaani Eh の希望表現](https://yaanieh.com/word/ya-rayt/) は検索抜粋を補助に使用。
+- カイロ口語の合成音声を男女各4件追加し計5,770件をデコード。第14版の2,880件の音声対応、学習項目の順序と masri.so.v1 を維持。全4,979語の整列、子音表示、矢印、会話分岐、採点・再挑戦、構文・音声の検査を通過。標準語への切替なし。今回のブラウザ実機操作と母語話者による音声・会話の自然さは未確認。
+
+### 2026年12月13日　単語の詳細を前後に移動
+
+- 第15版の単語帳・保存したカード・現地フレーズに、詳細を開いたまま前後に移る矢印と現在位置を追加。絞り込みと検索順位を保ち、一覧のページをまたいで移動できる。閉じると最後に見たカードへ戻る。例文で開く「一語ずつ、音を確認」では、アラビア語の順に左が次、右が前。キーボードの左右にも対応し、メモ編集中は無効。
+- 先頭・末尾、単独結果、ページ境界の往復、検索・分野・しおり、例文の語順、メモ欄と学習状態の保持を check-course.mjs で検査。ブラウザでの実機確認は未実施。教材の内容、音声、学習ID、次回の時刻練習の予定は維持。
+
+### 2026年12月13日　明日は何時に？　聞き返して時刻を直す
+
+- 第16版から発音ラボ第18項（#sounds/17）を末尾に追加。#sounds/16 の再訪相談から続く。#lesson/7/4・5、#grammar/72・77 からも接続。ノビーン語の調査日程をカイロ口語で相談する作例12発話（冒頭の問いは再掲）。ノビーン語の発話や現地録音は含めない。
+- 4場面を順不同で出す。7:45・8:00・8:15・8:30 の聞き取りと、聞き返し・復唱に対する返事から 07:45・20:00・20:15・08:30 のいずれかを記入する計8問。答えた後に逐語表示と時計を出す。最後の応用問題は別の時刻で再確認。bil-lēl は夜に限定。分数の語彙の「針が直角」を分針の移動量に修正し、時刻の文法と朝の復唱カードを校訂。
+- [Lisaan Masry, Time](https://eu.lisaanmasry.org/online/download.php?id=pg1.1&send=y#page=101) の時刻の足し引き、[東京外国語大学 094](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/094.html) の時刻と分、[Yalla Masry](https://www.getyallamasry.com/lessons/taxi-metro/time) の15分前・過ぎと半、[Lina Gomaa, From MSA to CA, p. 34](https://vle.pce.edu.bt/pluginfile.php/32283/mod_page/content/8/From%20MSA%20to%20CA-%20A%20Beginners%20Guide%20for%20Transitioning%20into%20Colloqu.pdf#page=34) の朝・夜を照合。資料間の母音や重子音の表記差は既存の広い転写に統一。録音の編集点は記憶用の比喩。
+- 新規の読み12件（新規発話11件と単語1件）にエジプト口語モデルの2声、計24音声を生成。既存2,884件の音声対応を維持。標準語への切替なし。合成の強調子音は近似で、母語話者による自然さの確認とブラウザ実機確認は未実施。
+- build・フォント更新、全JS構文、validate、check-dialogues、check-course、check-voice、check-arrows、check_audio、git diff --check 合格。発音18項、文法198項、語彙1,520件、整列5,012件、MP3 5,784件とWAV 10件。時計の両針・誤答と再試行・別採点・リセット・単語直下の翻字とカナとグロス・矢印往復を検査。旧版と教材配列を比較し既存IDと並びを保持。練習中に masri.so.v1 の学習状態が変わらないことを模擬データで確認。
+
+### 2026年12月13日　どこで会う？　駅での待ち合わせ
+
+- 第17版から発音ラボ第19項（#sounds/18）を末尾に追加。前項の朝8時半を引き継ぎ、ノビーン語調査の再訪に使うカイロ口語で駅の前・駅の中・入口の横・出口の横を聞き分ける。復唱を仮記入し、相手の確認4場面と訂正4場面で時刻を保ったまま場所を確定する。見取り図と会話は練習用。ノビーン語の発話・実地録音は含まない。#lesson/7/6・#grammar/36・#sounds/17 から接続。
+- [東京外国語大学 001](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/instances/001.html) の駅前の例、[Lisaan Masry, Prepositions](https://www.lisaanmasry.org/grammar/prepositions.html) の gamb と guwwa、Wightwick & Gaafar『Colloquial Arabic of Egypt』の入口・出口の語根、[Elon.io の場所名詞の用例](https://elon.io/grammar/egyptian-arabic/word-formation/prefix-ma) を照合。既存の集合場所の質問、空間表現の説明、madḫal と maḫrag の覚え方を校訂。ḫ の位置、語末 l と g、gamb の子音連続に注目。転写は本教材に統一。
+- 17発話のうち2件を再利用。新規15発話と定冠詞付き2語を各2声で生成（34音声）。標準語への自動切替なし。前版の2,896件の音声対応と全教材IDを比較。新しい練習は学習状態を変更せず、項末問題は既存の保存方式を使用。
+- build、フォント再生成、全JS構文、validate、check-dialogues、check-course、check-voice、check-arrows、check_audio、git diff --check 合格。発音19項、語単位の整列5,058件、MP3 5,818件・WAV 10件。全16選択、仮記入と確定、時刻保持、再試行・採点・リセット、両声、逐語表示と前後移動を自動検証。母語話者による聴取確認とブラウザ実機確認は未実施。
+
+### 2026年12月13日　どの入口ですか？　左右と目印を聞く
+
+- 第18版に発音ラボ第20項（#sounds/19）を追記。#sounds/18・#lesson/7/6・#grammar/127・164 から接続。ノビーン語調査の再訪をカイロ口語で相談する。朝8時半を保ち、左右や銀行・ホテルで一つに絞れる4場面と、聞き返す4場面を混ぜた。後者は未確定のまま入口を尋ね、追加の返事を聞いて初めて確定する。図は架空で、ノビーン語の実例は含まない。
+- [Zaza-Gain & Cabon、辞典抜粋](https://www.egypt.edu/pdf/arabe/lexiquextrait.pdf#page=12) の男性形 anhu・女性形 anhi と、[Yalla Masry](https://www.getyallamasry.com/lessons/alexandria/the-train) の男性名詞にも anhi を前置する例を区別。両方の質問を収録。#grammar/127 の語順解説と #lesson/7/6 を校訂。[東外大037](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/037.html) の関係詞、[Yaani Eh](https://yaanieh.com/topic/city/) と [Asking Directions](https://products.innovativelanguage.com/books/findaway_PDFs/Arabic/arabic_egyptian_survival_phrases_2_audiobook.pdf#page=36) の左右と発音差、[Lisaan Masry](https://www.lisaanmasry.org/online/thesaurus.php?cat=501&language=MS) の「左」と「北」の記載を照合。単語帳の左右2語の記憶法を改め、道案内での「左」と同綴りの方角「北」を分けた。
+- 新規15発話と3語にカイロ口語の合成音声2声ずつ、計36件を追加。既存2,913件の読みと音声IDの対応は保持。標準語への切替なし。前版との配列比較で既存学習IDの維持を確認。ブラウザの保存形式は不変。
+- build、フォント再生成、JS構文、validate、check-dialogues、check-course、check-voice、check-arrows、check_audio、git diff --check 合格。語単位の整列5,109件、MP3 5,854件・WAV 10件。8場面16選択、図の配置、聞き返し前の保留、両声、正誤と再試行、時刻・学習状態の維持、翻字・特殊カナ・グロスと前後の矢印を自動検査。実機ブラウザ表示と母語話者による自然さの確認は未実施。
+
+### 2026年12月13日　どの語ですか？　再発話と別の語
+
+- 第19版に発音ラボ第21項（#sounds/20）を追記。前項の anhi kilma? から、最初と二番目を確かめて依頼する場面へ。調査するノビーン語は仮ラベルA・Bで示し、音声はカイロ口語のみ。男性・女性各一人に対し、最初の語・二番目の語の指定、同じ語の再発話、別の語の依頼を練習する。8場面で語の特定と三候補の音声選択を別々に採点。#sounds/19・#grammar/5・71・164・166 から接続。
+- [Lisaan Masry の序数表](https://eu.lisaanmasry.org/online/download.php?id=pg1.1&send=y#page=82)、[東京外国語大学・エジプトのアラビア語037](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/037.html)、Hinds & Badawi『A Dictionary of Egyptian Arabic』p. 140 の tāni、[Basic Egyptian Dialect の再発話依頼](https://mywce.org/egyptian-dialect/Basic_Egyptian_Dialect_Revised_2026.pdf#page=7) と照合。#grammar/71 の定冠詞の同化、#grammar/166 の解説と記憶法、単語帳の tāni を校訂。女性形は kilma との一致を示す。「二番目」「別の」は語尾だけで決めず、定性と文脈から判断する。
+- 15発話中5件は既存音声を再利用。新規10発話と1語にカイロ口語の合成音声を各2声、計22件追加。標準語への切替なし。既存2,931件の音声対応と教材IDを前版と比較し、学習記録の保存形式を維持。
+- build、フォント再生成、JS構文、validate、check-dialogues、check-course、check-voice、check-arrows、check_audio、git diff --check 合格。5,155件の語単位の整列、MP3 5,876件、WAV 10件。計16問、A・Bの並び替え、両声、男女の依頼、誤答後の再試行・初回採点・リセット、既存学習状態、逐語表示と前後移動を自動検査。実機ブラウザでの表示と母語話者による合成音声の自然さは未確認。
+
+### 2026年12月14日　誰に「もう一度」と頼む？
+
+- 第20版の末尾に発音ラボ第22項（#sounds/21）を追加。#sounds/20、#grammar/5・166、#lesson/3/3・4 から接続。語 A はノビーン語の調査項目を表す仮の記号。カイロ口語の依頼だけを音声化した。男性一人・女性一人・複数の各相手で、il-kilma を明示する形と -ha で受ける形を比較。6場面で相手と目的語の表し方を替え、聞き分けと言い換えを別々に採点する。
+- Woidich & Heinen-Nasr『Kullu Tamām!』第III・VII・VIII課、[東京外国語大学・エジプトのアラビア語 023](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/023.html)、[Lingualism の発音解説 pp. 4–5](https://resources.lingualism.com/wp-content/uploads/Egyptian-Arabic-Pronunciation-Linguallism.pdf#page=4)、補助的に[「言う」の活用表](https://en.wiktionary.org/wiki/قال#Egyptian_Arabic)を参照。6文は活用・接尾辞・強勢規則を組み合わせた作例。動詞末の l と h が並ぶ場合の短化、女性・複数の -i・-u が -ha の前で長くなった際の強勢移動を区別。tiʔulha、tiʔulīha、tiʔulūha とし、lessons、middleGrammar、middleLab、sounds の関連する旧表記とグロスを校訂。語を区切る練習の il-kilma と連続発話の l-kilma を解説。
+- 音声索引は旧9項目を外し、校訂・追加13項目を2声で生成（26ファイル）。共通2,933項目の音声対応を維持。現行索引は2,946項目、MP3 5,884件。旧版の未参照18件も含めて MP3 5,902件と WAV 10件を復号確認。標準アラビア語への自動切替なし。
+- build、フォント再生成、JS構文、validate（5,176件整列）、check-dialogues、check-course、check-voice、check-arrows、check_audio、git diff --check 合格。新規12問、強勢位置、カナの ʔ・L・ㇽ・長音、語ごとの表示順、再試行・初回採点・リセット、前後移動を検証。既存の教材順、語彙、保存先 masri.so.v1 を維持し、模擬学習記録の保持を確認。実機での表示・再生と母語話者による合成音声の自然さは未確認。
+
+### 2026年12月14日　一語だけ？ 文の中で？
+
+- 第21版を基に発音ラボ第23項（#sounds/22）を追加。#sounds/21、#grammar/173、#lesson/9/5・5/1 から接続。島の写真を使う #talk/2 の確認発話に続き、男性一人・女性一人・複数に、語だけと文中の二通りで依頼する。先に挙げた条件を聞き取り、録音メモを見て欠けた方だけを頼む6場面12問。順番通りと逆順を毎回含める。音声は調査用カイロ口語だけ。ノビーン語は語 A の仮ラベルで示す。
+- Hinds & Badawi, A Dictionary of Egyptian Arabic (1986) の gumla 第2義 p. 172、fi- p. 678、marra と marra … wi-marra … p. 816、waḥd と女性形の例 p. 926、[東外大・エジプトのアラビア語 084](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/084.html) を照合。各一回と頼むのは調査用の作例で、対比や交替の意味も解説。wi- を時間順と区別した。対象箇所の連続発話で前置詞を fi gumla に統一。li-waḥd-a-ha の ḥ と h、gumla の g・ml、marra の rr を校訂・解説。
+- 既存の確認発話と新しい依頼を含む13例。使用中の音声索引は旧3件を差し替え、10件を追加。2声で26ファイル生成、共通2,943件は音声対応不変。現行2,956件・MP3 5,904件、未参照を含むMP3 5,928件とWAV 10件を復号確認。標準語への切替なし。
+- build、フォント再生成、JS構文、validate（5,242件整列）、check-dialogues、check-course、check-voice、check-arrows、check_audio、git diff --check 合格。三種類の聞き手、両順序、追加依頼、誤答・再試行・初回得点・リセットを自動検査。既存の章・カード順と語彙を前版と比較し、模擬記録の保持を確認。Chrome のプレビューで逐語表示、翻字の上の矢印、再生ボタン、逆順で届いた録音に対する追加依頼と正答画面を確認。宮川先生の端末での音出しと母語話者による自然さの評価は未確認。
+
+### 2026年12月14日　二文を三回ずつ、同じ速さで
+
+- 第22版から発音ラボ第24項（#sounds/23）を追加。#sounds/22、#lesson/10/1・2・3、#grammar/64・65・75 から接続。#talk/3 の二語を入れ替える会話を起点に、文数・各文の反復回数・相手に合わせた速度の依頼を別々に採点。9通りの表と27問、会話・例文13件、最後に四択。二文を各三回と三文を各二回はどちらも六発話だが、異なる表として表示する。A〜C はノビーン語の文の仮ラベル。音声は調査用カイロ口語のみ。
+- Hinds & Badawi, A Dictionary of Egyptian Arabic (1986) p. 172 gumla / gumal、pp. 509・935 の marriteen、p. 816 の marra と talat marraat を照合。[東外大 029 双数形](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/029.html)・[089 数詞の名詞修飾用](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/089.html) を参照。前回の予定にあった marratēn は辞書の用例に合わせ marritēn に校訂し、文法と単語帳にも反映。双数形 gumlitēn との対比、ㇺ・ㇽ・ㇳ、母音長、ḥ と ʕ を説明。調査の依頼は作例。各文を三回言うことと異なる用例を三つ集めることを区別し、会話とリハーサルを修正。
+- 現行の音声索引は2,964件。2件差し替え・8件追加で二声計20ファイル生成、共通2,954件の対応を維持。現行MP3 5,920件。旧版の未参照分を含むMP3 5,948件とWAV 10件を復号確認。端末の標準語への自動切替なし。
+- build、フォント再生成、JS構文、validate（5,289件整列）、check-dialogues、check-course、check-voice、check-arrows、check_audio、git diff --check 合格。9通りの行列・発話数、三段階の正誤と再試行・初回点・リセット、二声と低速指定、強勢位置、逐語表示と前後移動を自動検査。既存章・語彙・カード順を比較し、masri.so.v1 と模擬学習状態の保持を確認。今回のブラウザ実画面・端末での聴取と母語話者による合成音の自然さは未確認。
+
+### 2026年12月14日　何に気づきましたか？
+
+- 第23版から発音ラボ第25項（#sounds/24）を追加。#sounds/23、#lesson/10/4〜7、#grammar/163・174、#talk/3 の振り返りから接続。再生許可を得た想定で、各三回の A と B から一組を指定する。六つの独立した返事について、記録する内容と次の一言を選ぶ12問と四択。差を感じたら説明を聞く。差を聞き取れない・判断保留なら礼を言って終了。不明瞭なら再聴を相談。高さまたは長さの片方を答えたときだけ、同意のもとで残る項目を確認する。ノビーン語は番号だけで、実際の語形・声調・測定値を与えない。音声は練習用のカイロ口語。
+- Hinds & Badawi, A Dictionary of Egyptian Arabic (1986) p. 782 の見出し lāḥiẓ と活用例 laḥiẓt を紙面で照合し、動詞カード・調査会話・リハーサルを校訂。pp. 531–532 の ṭabaʔa（話し声の調子・音域）、p. 551 の ṭūl、p. 262 の muḫtalif、東京外国語大学 [002 性数の一致](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/002.html)・[054 過去形](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/054.html)・[057 能動分詞](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/057.html) を参照。聞き手に合わせる -t / -ti と名詞に合わせる形容詞の語尾を区別。bi-nafs の表記を統一。[Seth Cable の調査法教材](https://people.umass.edu/scable/LING748-FA23/Materials/LING748-ElicitationAdvice.pdf)を参照して、答える時間を置き、一回の判断と音響測定を区別する説明を追加。
+- 15発話を搭載。音声索引は旧5件を外し10件を登録。共通2,959件は音声対応不変。二声で新規18ファイル、現行2,969件・MP3 5,932件。未参照分を含むMP3 5,966件とWAV 10件を復号確認。標準語への自動切替なし。
+- build、フォント再生成、JS構文、validate、check-dialogues（5,335件整列）、check-course、check-voice、check-arrows、check_audio、git diff --check 合格。9組の選択、6返答と全12問、二択を重ねずに終える分岐、再試行・初回点・リセット、両声、カナと語別の表示順、前後移動を自動検査。前版との章・カード・語彙の順序比較と模擬学習状態の保持を確認。保存キー masri.so.v1 は維持。今回は実機表示・聴取および母語話者による合成音声の自然さは未確認。
+
+### 2026年12月14日　二番目の、どの部分？
+
+- 第24版から発音ラボ第26項（#sounds/25）を追加。#sounds/24、#lesson/10/7、#grammar/175 から接続。文 A・B の提示順と一番目・二番目の組合せを各3回。録音の特定に続き anhi ḥitta? と尋ね、語頭・語中・語末・文全体・語全体・位置未確認のいずれかを記録する12場面24問と四択。長く聞こえたという判断と、対象の分節音や実測値を区別。#talk/3 でも母音を先に決めつけないよう修正。ノビーン語は架空の録音番号だけを提示。10発話は調査用のカイロ口語の作例。
+- Hinds & Badawi, A Dictionary of Egyptian Arabic (1986) pp. 11, 44, 190, 213, 678, 866 で āḫir、awwil、ḥitta、kull-a-ha、前置詞 fi- と fi-nuṣṣ の用例を照合。[東京外国語大学の文法096](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/096.html)で女性形と名詞前の用法を確認。#grammar/175 の前置詞を短母音 fi に修正。nuṣṣ-a-ha の -ha が受ける女性単数名詞を明示し、kull-a-ha と比較。ww・ṣṣ・tt、ḥ と h と ḫ、語末の l と r を発音とカナで解説。
+- 旧索引1件を差し替え、新規分と合わせ9件・二声18ファイルを生成。共通2,968件の音声対応不変。現行2,977件・5,948クリップ。未参照分を含む5,984 MP3、10 WAV を復号確認。標準語への自動切替なし。
+- build、フォント再生成、JS構文、validate、check-dialogues（5,360件整列）、check-course、check-voice、check-arrows、check_audio、git diff --check 合格。全12場面の分岐、両声の文と語、語別四段・矢印、再試行・初回点・リセットを検査。旧章の順、語彙・場面・カードの一致、模擬学習記録の保持を確認。masri.so.v1 は維持。プレビューで B → A の二番目、語中、母音か子音かは未確認のメモまで操作。本人端末での聴取、母語話者による合成音声の自然さは未確認。
+
+### 2026年12月14日　同じ速さでもう一度
+
+- 第25版から発音ラボ第27項（#sounds/26）を追加し、#sounds/25 と #grammar/176 から接続。語末という返答から、同じ文を同じ速さでお願いする。男女の聞き手に応じて tiʔulha / tiʔulīha を切り替え、承諾なら発話を待ち、今は難しければ礼を言って終了する。全12発話は調査に使うカイロ口語。ノビーン語の語形・発音・語末の分析を補わない。
+- h・ḥ・ḫ と語末 l・r・f の6問、速さ・間・翻訳の条件と依頼相手を聞く6問、四択、録音練習を追加。音響測定と依頼条件を分離。Hinds & Badawi, A Dictionary of Egyptian Arabic (1986) p. 635 の min ġēr / min ġēr ma と ġayyar、p. 952 の wiʔif の未完了形と二人称の実例を照合。#grammar/176 の tiʔaf を辞書の tuʔaf に合わせて文・語・語順問題・グロス・音声を校訂。東京外国語大学 [子音一覧](https://www.coelang.tufs.ac.jp/mt/ar/pmod2/1-8-1/1.html) と [074 依頼](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html) を参照。
+- 旧索引2件を外し9件を登録。共通2,975件の音声対応は不変。カイロ口語の合成音声2声で18ファイル新規生成。現行2,984件・5,962クリップ。未参照分を含む6,002 MP3 と10 WAV を復号確認。標準語への自動切替なし。
+- build、フォント再生成、JS構文、validate、check-dialogues（5,410件整列）、check-course、check-voice、check-arrows、check_audio、git diff --check 合格。両方の聞き手と両返事、12問の初回点・再試行・リセット、文と語の二声、語別四段・矢印・前後移動、模擬学習記録の保持を検証。既存の章・カード順、masri.so.v1 を維持。プレビューで女性への依頼、返事の再生操作、辞退とお礼まで確認。本人端末での聴取と母語話者による合成音声の自然さは未確認。
+
+### 2026年12月14日　ゆっくり？　ご自分のペースで？
+
+- 第26版を起点に発音ラボ第28項（#sounds/27）を追加。#sounds/26 と #grammar/177 から接続。相手を切り替え、速度を落としてもらう依頼と考える時間を相手にゆだねる表現を対照。8場面で「考えたい」「判断保留」「差を聞き取れない」「回答辞退」を分け、返答の記録と次の一言を選ぶ16問。さらに単語の ʔ / ʕ を聞き分ける6問、四択と録音練習。16発話は調査用のカイロ口語。ノビーン語の発話や音韻判断は作成しない。沈黙を「差がない」と記録しない。
+- Hinds & Badawi, A Dictionary of Egyptian Arabic (1986) p. 357 の bi-raḥt-ak と bir-raaḥa の母音長を紙面で照合。#grammar/177 と middleVocab の bi-rāḥtak / bi-rāḥtik を bi-raḥtak / bi-raḥtik に修正。bir-rāḥa の長母音は維持。同書 pp. 10, 180, 608, 666, 950 で命令形・回答・普通・考える・時間を確認。東京外国語大学 [子音一覧](https://www.coelang.tufs.ac.jp/mt/ar/pmod2/1-8-1/1.html)、[女性形](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/026.html)、[会話の 9arfa](https://coelang.tufs.ac.jp/mt/ar-eg/dmod/class/en_14_p.html) を参照。後二者は検索結果の該当部分で確認。#grammar/79 も女性形 ʕarfa に統一。
+- 音声索引の旧6件を外し17件を登録。共通2,978件の対応は不変。カイロ口語の合成音声2声、34ファイル生成。現行2,995件・5,984クリップ。未参照分を含むMP3 6,036件とWAV 10件を復号検査。標準語への自動切替なし。
+- build、フォント再生成、JS構文、validate、check-dialogues（5,456件整列）、check-course、check-voice、check-arrows、check_audio、git diff --check 合格。全8場面と6語の正誤判定、候補順、初回点・再試行・リセット、話し相手切替、語別四段、カナの長短と子音、矢印・前後移動を自動検証。章・語彙見出し・カード順と模擬学習記録の保持を確認。masri.so.v1 は維持。今回は実機表示・聴取と母語話者による合成音声の自然さは未確認。
+
+### 2026年12月14日　録音の状態と聞き手の判断
+
+- 第27版を起点に発音ラボ第29項（#sounds/28）を追加。#sounds/24・27 と #grammar/178 から接続。16発話はノビーン語調査で使うカイロ口語の作例。ノビーン語そのものの音声や判断は含めない。8場面で録音・違いの知覚・意味・訳の欄とメモを選び、2場面では再生の提案への返事に応じて行動を選ぶ。計18問に加え四択と自分の声の録音。録音機と耳を指す覚え方を添えた。#grammar/187 の再生提案も質問にして返事を待つ。
+- Hinds & Badawi, A Dictionary of Egyptian Arabic (1986) pp. 437, 859 の bin-nisba li-、p. 601 の一人称 bin-nisbaa-li、pp. 522, 944 の ḍaʕīf、wāḍiḥ を参照。#grammar/178 の一人称を bin-nisbā li と表記し、合成時の強勢を ā に指定。東京外国語大学 [エジプトのアラビア語・定冠詞](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/031.html) と [強勢音の調音](https://www.coelang.tufs.ac.jp/mt/ar/pmod2/1-8-3/1.html) を照合。後者は調音の参考に限った。
+- カイロ口語2声で20ファイル追加。音声索引は旧2件を外し10件登録、共通2,993件の対応は維持。現行3,003件・6,000クリップ。未参照分を含む MP3 6,056件と WAV 10件を復号。標準アラビア語への自動切替なし。合成の ṣ・ḍ は近似。実機表示・実聴、母語話者による自然さの確認は未実施。
+- build、フォント再生成、JS構文、validate、check-dialogues（5,505件整列）、check-course、check-voice、check-arrows、check_audio、git diff --check 合格。各語の文字・翻字・カナ・グロス、子音記号、矢印、語の前後移動、再試行・初回点・リセットと両分岐を自動検証。既存の発音項目、文法見出し、語彙・カードの順序と模擬記録を照合。masri.so.v1 を維持。
+
+### 2026年12月14日　写真は鮮明、筆跡は不明瞭
+
+- 第28版の続き。発音ラボ第30項（#sounds/29）を #sounds/28、#grammar/11・179 と接続。ノビーン語調査で確認する録音・写真・筆跡・書き起こしの本文を切り替え、名詞句と肯定文・否定文を比較。8場面で amma の次の話題と否定の対象を選ぶ16問、四択、録音練習。各対照文を同じ内容の短い二文でも再生できる。20例はカイロ口語の作例で、ノビーン語の語例は作成していない。naṣṣ は「本文」であり、ここでは書き起こしたテキストを指す。
+- Hinds & Badawi, A Dictionary of Egyptian Arabic (1986) p. 37 の amma 第2義と fa- の用例、pp. 256, 400, 514, 866, 944 の筆跡・録音・写真・本文・明瞭を照合。#grammar/179 で fa- だけの省略を一般化する説明を改め、話題を対照しない短文と比較。[Lisaan Masry](https://www.lisaanmasry.org/online/dictionary.php?coll=1&language=EN&rowid=6745&ui=) の男女両形に基づき、#grammar/179 と advancedVocab の wāḍḥa を初級と同じ wāḍiḥa に統一。短い形の使用条件は未確定で、母音脱落や短縮を規則として教えない。
+- カイロ口語2声42ファイル追加。音声索引は旧2件を外し21件登録、共通3,001件は対応不変。現行3,022件・6,038クリップ。未参照分込みの MP3 6,098件と WAV 10件を復号。標準語への自動切替なし。実機の表示と実聴、母語話者による強調音や自然さの確認は未実施。
+- build、フォント再生成、JS構文、validate、check-dialogues（5,581件整列）、check-course、check-voice、check-arrows、check_audio、git diff --check 合格。語別四段とカナの子音記号、矢印、前後移動、4資料切替、8場面の両段階と短文の対応、誤答・採点・リセット、模擬記録の保持を検証。既存の発音項目とカード順、語彙・文法の見出し順、masri.so.v1 は維持。
+
+### 2026年12月14日　直したのは訳？　それとも本文？
+
+- 第29版の続き。発音ラボ第31項（#sounds/30）を #sounds/29・#grammar/7・45・180 に接続。ノビーン語の書き起こしと訳を照合するカイロ口語の作例16件。ノビーン語自体の発話は含めない。8場面で訳と本文を別々に「修正済み・変更なし・未確認」に分類し、未確認の欄だけを尋ねるか、お礼で閉じる。音声候補つき計24問、最後の四択と録音練習。ʕ と dd、語末 lt と否定形の ltiš を比較。#grammar/180 の説明・グロスを改め、miš の後の候補を退ける場合と、動詞を否定して他方は保留する場合を明示。
+- Hinds & Badawi, A Dictionary of Egyptian Arabic (1986) pp. 125, 567, 866 の targama、ʕaddil 第2義、naṣṣ、p. 918 の miš の対照例、p. 956 の walla を照合。[Egyptian Colloquial Arabic Verbs](https://media.lingualism.com/wp-content/uploads/SAMPLE-Egyptian-Colloquial-Arabic-Verbs-Lingualism.pdf) の完了形の Negation と ma-katábtiš を参照。ma ʕaddiltiš は同じ型に基づく教材用の活用例。
+- カイロ口語2声34ファイル追加。既存の音声索引3,022件はすべて対応不変。17件追加し現行3,039件・6,072クリップ。未参照分を含む MP3 6,132件・WAV 10件を復号検査。標準語への自動切替なし。実機の表示と聴取、特に ʕ・dd・lt の自然さと連続発話の母語話者評価は未確認。
+- build、フォント再生成、JS構文、validate、check-dialogues（5,622件整列）、check-course、check-voice、check-arrows、check_audio、git diff --check 合格。男女双方で全8返答の記入・次の一言・誤答処理・初回点と再挑戦、語別四段、カナの子音表示、矢印と前後移動を検証。既存の教材順、語彙・カードと模擬記録を照合し、masri.so.v1 は維持。
+
+### 2026年12月15日　全員ではない？　一人もいない？
+
+- 第30版の続きとして発音ラボ第32項（#sounds/31）を追加し、#sounds/30 と #grammar/181 に接続。ノビーン語調査の協力者について、集計発言の意味の範囲と記録できる範囲を別々に選ぶ6場面12問を実装した。miš kull は全員への一般化だけを退け、wala wāḥid は該当者ゼロを表す。集計発言の発言者・時刻は記録しても、個人別の回答欄は本人ごとの記録を確認するまで空白にする。ノビーン語の発話・個人名・回答は作成していない。
+- Hinds & Badawi, <i>A Dictionary of Egyptian Arabic</i>（1986）p. 927 の <i>walla tneen</i>「それとも二つ」と <i>wala wāḥid</i>「一つもない」の対照、p. 954 の wala「極小量すら否定」を照合。Lina Gomaa, <i>From MSA to CA</i> p. 67 のエジプト口語の miš の説明、補助的に Elon.io の否定の作用域も確認した。#grammar/181 に複数の wāfiʔu・ʔālu と単数の wāfiʔ、否定の wala と選択の walla の l の長さを追記。輪に斜線・丸をゼロ・二本の l の橋という記憶法を加えた。
+- 新規例は既存の検証済み4読みを再利用し、音声IDと二声のファイルを保持。現行3,039読み・6,072クリップ。未参照分を含むMP3 6,132件とWAV 10件を復号確認。端末の標準アラビア語への切替なし。
+- build、全JS構文、validate、check-dialogues、check-course、check-voice、check-arrows、check_audio、git diff --check 合格。発音32項、文法198項、語彙1,520件、整列5,637件。全6場面の意味・記録の12判断、誤答後の再試行、初回点・リセット、両声、語別の文字・翻字・カナ・グロス、矢印と前後移動、模擬学習記録の保持を検証。保存キー masri.so.v1 は維持。本人端末での音出しと母語話者による合成音声の自然さは未確認。
+
+### 2026年12月15日　どんな条件でも？　一つの条件でも？
+
+- 第31版の続きとして発音ラボ第33項（#sounds/32）を追加し、#sounds/31、#grammar/168・182 に接続した。ノビーン語調査の中止・確認手順を想定したカイロ口語6発話について、mahma が文中で指定した条件の幅を開く場合と、ḥatta law が一つの条件を極端な例として挙げる場合を聞き分ける。条件の示し方と調査ノートに記録できる範囲を別々に選ぶ6場面12問、四択、録音練習を実装した。ノビーン語の発話や判断は作成していない。
+- Hinds & Badawi, <i>A Dictionary of Egyptian Arabic</i>（1986）p. 839 の mahma、p. 189 の ḥatta、p. 803 の law の譲歩条件用法を照合。Bentley, <i>Conditional Sentences in Egyptian Colloquial and Modern Standard Arabic: A Corpus Study</i>（BYU, 2015）と Lingualism の ḥatta law の口語例も確認した。#grammar/168・182 の説明と記憶法を校訂し、mahma でも文に示された変数の範囲だけを一般化し、ḥatta law の一条件から他の条件を補わないことを明示した。例文は調査場面用の作例。
+- 6発話は既存の検証済み音声を再利用し、音声IDとカイロ口語2声のファイルを保持。現行3,039読み・6,072クリップ、未参照分を含むMP3 6,132件・WAV 10件を復号確認。端末の標準アラビア語への自動切替なし。
+- build、全JS構文、validate、check-dialogues、check-course、check-voice、check-arrows、check_audio、git diff --check 合格。発音33項、文法198項、語彙1,520件、整列5,666件。6場面の条件分類・記録範囲12判断、誤答後の再試行、初回点・リセット、両声、各語のアラビア文字・翻字・カタカナ・グロス、翻字上の矢印と前後移動、模擬学習記録の保持を検証。保存キー masri.so.v1 は維持。本人端末での音出しと母語話者による合成音声の自然さは未確認。
+
+### 2026年12月15日　自分で聞いた？　人から聞いた？
+
+- 第32版の続きとして発音ラボ第34項（#sounds/33）を追加し、#sounds/32 と #grammar/183 に接続した。ノビーン語調査の記録を想定し、simiʕt＋名詞「自分で聞いた対象」、simiʕt inn＋命題「出所未提示の伝聞」、biyʔūlu inn「発信者不明の流布情報」を分ける。6場面で情報へのアクセスと記録可能な出所欄を別々に選ぶ12問、四択、録音練習を実装した。録音を自分で聞いたことと、録音内の主張の真偽を直接確認したことも区別した。ノビーン語の内容や真偽は作成していない。
+- Hinds & Badawi, <i>A Dictionary of Egyptian Arabic</i>（1986）p. 431 の simiʕ「聞く」、p. 723 の bi-yʔūlu の伝聞例を照合。Lisaan Masry の simiʕ 活用表と Grammar p. 53 の inn 内容節も確認した。Chelliah & de Reuse, <i>Linguistic Fieldwork: A Practical Guide</i> の Data Organization に従い、録音の固有番号、話者、日付、相互参照を残す説明を追加。#grammar/183 と advancedVocab の biyʔūlu・simiʕt の注記を校訂した。三例と出所場面は教材用の作例。
+- 3発話は既存の検証済み音声を再利用し、音声IDとカイロ口語2声のファイルを保持。現行3,039読み・6,072クリップ、未参照分を含むMP3 6,132件・WAV 10件を復号確認。端末の標準アラビア語への自動切替なし。
+- build、全JS構文、validate、check-dialogues、check-course、check-voice、check-arrows、check_audio、git diff --check 合格。発音34項、文法198項、語彙1,520件、整列5,678件。6場面の出所分類・記録範囲12判断、誤答後の再試行、初回点・リセット、両声、各語のアラビア文字・翻字・カタカナ・グロス、翻字上の矢印と前後移動、模擬学習記録の保持を検証。保存キー masri.so.v1 は維持。本人端末での音出しと母語話者による合成音声の自然さは未確認。
+
+### 2026年12月15日　人の証言？　文書の記述？
+
+- 第33版の続きとして発音ラボ第35項（#sounds/34）を追加し、#sounds/33 と #grammar/184 に接続した。ノビーン語資料の確認を想定し、ʕala ḥasab kalām … の人物証言、ḥasab il-fihris の資料目録、ḥasab it-taʔrīr の調査報告書を分ける。6場面で出所の種類と、人物出所・文書出所・確認日の安全な記入を別々に選ぶ12問、四択、録音練習を実装した。固有ID・版・頁・確認日がない場面では未特定のまま残し、出所を示した内容を本人証言・文書照合済み・調査者実見済みの事実へ格上げしない。ノビーン語の語形や判断は作成していない。
+- [Lisaan Masry・Prepositions](https://www.lisaanmasry.org/grammar/prepositions.html) の ḥasab kalām il-būlīs / ḥasab kalām Aḥmad と、[Zaza-Gain & Cabon・Lexique d’arabe dialectal du Caire](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=46) の、ḥasab が ʕala を伴う場合と名詞を後置する記述を照合した。#grammar/184 は、ʕala ḥasab kalām … を可能な形として保ちつつ、裸の ḥasab kalām … も用いられ、ʕala は必須でないと校訂した。Chelliah & de Reuse, [Linguistic Fieldwork: A Practical Guide, Data Organization](https://www.linguisticsnetwork.org/wp-content/uploads/Linguistic-Fieldwork-A-Practical-Guide.pdf#page=71) の item metadata（固有ID・話者・記録日・相互参照）に沿って三欄を設計した。三文と六場面は教材用の作例である。
+- 3発話は既存の検証済み音声を再利用し、音声IDとカイロ口語2声のファイルを保持した。現行3,039読み・6,072クリップ、未参照分を含むMP3 6,132件・WAV 10件を復号確認。taʔrīr の ق はカイロ口語の ʔ のままとし、標準アラビア語への自動切替はない。
+- build、全JS構文、validate、check-dialogues、check-course、check-voice、check-arrows、check_audio、git diff --check 合格。発音35項、文法198項、語彙1,520件、整列5,692件。6場面の出所分類・三欄記録12判断、未確認値の保留、誤答後の再試行、初回点・リセット、両声、各語のアラビア文字・翻字・特殊カタカナ・グロス、翻字上の矢印と前後移動、模擬学習記録の保持を検証した。保存キー masri.so.v1 は維持。本人端末での音出し、母語話者による合成音声と ʕala の有無の自然さは未確認。
+
+### 2026年12月15日　コプト正教会・修道院訪問編1：教会を探す・入口で挨拶
+
+- 第34版の続き。独立した訪問編を開始（1/20課、#coptic、#lesson/11/0、#talk/5）。10表現・3往復、3問の音声聞き取り、日本語からの発話練習と復習。fīh + 不定名詞 + hina? と、既知の入口の場所を問う fēn を区別。kinīsa「教会」、dēr「修道院」、law samaḥt、š-šimāl の聞き取り。既存フレーズも場面別に再利用。4段表示、翻字上の矢印、前後移動と既存学習IDを保持。ノビーン語・コプト語の発話や実在の教会関係者の発言は含まない。
+- 東京外国語大学 [存在文](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/006.html)、[丁寧な依頼・場所の疑問](https://coelang.tufs.ac.jp/modules/ar-eg/dmod/class/ja_33.html)、[挨拶と itfaḍḍal](https://coelang.tufs.ac.jp/modules/ar-eg/dmod/lp/04_1_1.html)、[Lisaan Masry：kinīsa](https://eu.lisaanmasry.org/online/dictionary.php/word.php?cn=321&id=2964&ui=)、[カイロ方言仏語辞書 p.59：dēr](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=66)、[コプト正教会公式：教会名](https://copticorthodox.church/dioceses/old-cairo-manial/)を照合。施設の場所・入場・撮影・典礼参加などの実際の規則は確認していない。
+- 新規4文について既存カイロ口語2声の語・句クリップを分かち読みとして接続し8 MP3を追加。全文の自然な連続発話を生成したものではなく、教材にも区別を明示。通常/0.68倍再生、既存6,072音声IDの対応を維持し現行6,080クリップ、3,043読み。標準アラビア語への切替なし。母語話者による自然さと利用者端末の再生は未確認。
+- node build.mjs、validate、check-dialogues（5,729語整列）、check-course（訪問編の分離・導線・既存学習記録）、check-voice、check-arrows、全音声復号（6,140 MP3・10 WAV）、git diff --check 合格。
+- 次回は訪問編第2課「初対面の信徒と自己紹介」、その後司祭・修道士への挨拶、訪問許可を追加。並行してノビーン語 #sounds/34 の次の課題も保持。
+
+## 次の続き
+
+各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
+1. コプト正教会・修道院訪問編の第2課を次に優先。既存ノビーン語編の次は #sounds/34 の出所カードから #grammar/185 の 名詞＋šakl-u／šakl-aha＋述語へ。ノビーン語録音・写真・調査票で直接観察した手がかりと、そこからの推量を別欄にし、「〜らしい」を確認済みの事実にしない。対象に応じた接尾辞とカイロ口語の自然な使用域を辞書・口語文法・大学教材で確認する。
+2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
+3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
+

@@ -13,7 +13,10 @@ const Talk=(()=>{
  const pron=c=>`<div class="listenbar">${sound(c,false,true)}${sound(c,true,true)}</div>`;
  const nav=()=>`<div class="talkNav">${pool.map((s,i)=>link('talk/'+i,ic(state.talks?.includes(i)?'check':['chat','mic','map','sound','phones'][i]||'chat',18)+s.title,i===at?'now':'')).join('')}</div>`;
  const length=()=>{const last=pool[at].turns.findIndex(r=>branch&&r.alternative?.end);return last<0?pool[at].turns.length:last+1};
+ const church=()=>pool[at].series==='coptic';
+ const person=()=>church()?'教会の案内役':'ハサンさん';
  function portrait(){
+  if(church())return '<div class="partner"><div><b>教会の案内役</b><small>教材用の架空の人物</small></div></div>';
   return `<div class="partner"><img src="assets/hassan.webp" width="74" height="74" alt="協力者役のイラスト"><div><b>ハサンさん</b><small>ノビーン語話者役・架空の人物</small></div></div>`
  }
  function start(i){
@@ -23,7 +26,7 @@ const Talk=(()=>{
  }
  function render(){
   const s=pool[at],t=turn(),c=data(t.ask),r=data(t.reply);
-  return `<div class="voicetop"><div><div class="over">${ic('pin',17)} ASWAN　/　ノビーン語調査</div><h1>音声ロールプレイ</h1></div>${link('nubia','調査編に戻る','outline')}</div>
+  return `<div class="voicetop"><div><div class="over">${ic('pin',17)} ${church()?'CAIRO　/　教会・修道院訪問':'ASWAN　/　ノビーン語調査'}</div><h1>音声ロールプレイ</h1></div>${link(church()?'coptic':'nubia',church()?'訪問編に戻る':'調査編に戻る','outline')}</div>
   ${nav()}
   ${done?summary():`<div class="columns speakGrid">
   <div class="panel session" id="askPane">
@@ -44,7 +47,7 @@ const Talk=(()=>{
   <div class="panel talkNotes"><h3>${ic('book',19)} この場面の目標</h3><p>${s.goal}。</p>
   <div class="line">${link('lesson/'+s.lesson+'/0','関連カードを確認','textbtn')}${at===4?link('sounds/13','録音と写真を聞き分ける','textbtn')+link('sounds/12','残す・消すと保存条件を聞く','textbtn')+link('sounds/11','削除を頼まれたら　h・ḥ・ḫ','textbtn')+link('sounds/10','「あなたの・あなたに」を練習','textbtn'):''}</div>
   ${history.length?`<details class="detail"><summary>これまでのやりとり（${history.length}）</summary>${historyHtml()}</details>`:''}</div></aside></div>`}
-  <p class="talkNotice">協力者の返答は練習用に作成したエジプト・アラビア語の会話例です。ノビーン語の実録音声ではありません。<button data-act="profile" class="textbtn voiceStatus">${voiceLabel()}</button>　発音は${link('listen','大学の録音教材','textbtn')}でも確認できます。</p>`
+  <p class="talkNotice">協力者の返答は練習用に作成したエジプト・アラビア語の会話例です。${church()?'実在する教会関係者の発言ではありません。新規4文の音声はカイロ口語の分かち読みです。':'ノビーン語の実録音声ではありません。'}<button data-act="profile" class="textbtn voiceStatus">${voiceLabel()}</button>　発音は${link('listen','大学の録音教材','textbtn')}でも確認できます。</p>`
  }
  function micro(){
   if(method==='voice')return Recognition?`<div class="micAction">${btn('speak',ic('mic',21)+'話しかける','primary','id="speak"')}<small>アラビア語（エジプト）・最長15秒</small></div>
@@ -58,10 +61,10 @@ const Talk=(()=>{
    <div id="takeaway" ${caption?'':'hidden'}>${memory(t.tip,'ここに注目')}</div>
    <div class="line">${btn('continue',end()?'会話を振り返る':'次の質問へ','primary')}${(pool[at].turns[pos].alternative&&!pool[at].turns[pos].alternative.ask)?btn('variant','別の返答を試す','outline'):''}</div></div>`
  }
- function historyHtml(){return history.map(({ask,reply},i)=>`<div class="past"><div class="over">${pad(i+1)}　あなた</div>${script(ask)}${pron(ask)}<div class="over">ハサンさん</div>${script(reply)}${pron(reply)}</div>`).join('')}
+ function historyHtml(){return history.map(({ask,reply},i)=>`<div class="past"><div class="over">${pad(i+1)}　宮川先生</div>${script(ask)}${pron(ask)}<div class="over">${person()}</div>${script(reply)}${pron(reply)}</div>`).join('')}
  function summary(){
-  return `<div class="panel session recap"><div class="over">会話の振り返り</div><h2>「${pool[at].title}」の${history.length}往復を練習しました</h2><p>今度は例文を隠し、ハサンさんの返答だけを聞いてみましょう。</p>
-  <div class="line">${at===3?link('sounds/24','六つの返事を聞き分ける','outline'):''}${btn('retryTalk','例文を隠して再挑戦','primary')}${at<pool.length-1?link('talk/'+(at+1),'次の場面','outline'):link('nubia','調査編へ','outline')}</div>
+  return `<div class="panel session recap"><div class="over">会話の振り返り</div><h2>「${pool[at].title}」の${history.length}往復を練習しました</h2><p>今度は例文を隠し、${person()}の返答だけを聞いてみましょう。</p>
+  <div class="line">${at===3?link('sounds/24','六つの返事を聞き分ける','outline'):''}${btn('retryTalk','例文を隠して再挑戦','primary')}${at<pool.length-1?link('talk/'+(at+1),'次の場面','outline'):link(church()?'coptic':'nubia',church()?'訪問編へ':'調査編へ','outline')}</div>
   ${historyHtml()}</div>`
  }
  function leave(){
