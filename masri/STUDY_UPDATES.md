@@ -287,10 +287,17 @@
 - 22読み・44音声クリップを新規生成。全3,245読み・6,482クリップと話者録音10点。男女2声・通常／低速0.68倍のカイロ口語のみ、標準語への自動切替なし。6,521逐語項の整合性、全6,542 MP3・10 WAV の復号成功、会話・聞き取り・学習記録・矢印・音声を検証。旧21課・15会話・その他の全教材及び旧3,223読みの音声索引を維持。母語話者の実聴、本人端末での再生、各施設の現行規則は未確認。
 - 累積22課・198カード、訪問編8課／20課、発掘編3課。次は第9課（聖堂内部の名称、イコン・祭具）。ノビーン語編の観察根拠と発掘編の文字種判別・異読の申し送りも継続。
 
+## 2026-12-15 23:00 JST — コプト正教会・修道院訪問編 第9課
+
+- 聖所・祭壇、イコノスタシス、イコン、朗読台、香炉とその名称・位置・用途を尋ねる5往復・10表現を追加（#lesson/22/0、#talk/16、#copticlisten/22）。聞き取り3問、発話、記憶術、逐語4段表示、通常・低速の音声、復習導線。指示詞 da/di、fēn、ism〜ʔēh、女性単数を受ける -ha、目的の ʕašān ＋ b-なし未完了形を練習。教会で許可された場所から案内を受ける架空の教材用作例であり、聖所への立入や祭具への接触の許可を意味しない。
+- [米国南部コプト正教会教区の教会建築教材（2009年）](https://cdn.suscopts.org/files/servantsprep/pdf/rit/rit102-churcharchitecturepriestsvestments.pdf) の聖所・祭壇・イコノスタシス・朗読台、[聖タクラ教会のイコノスタシス](https://st-takla.org/Coptic-Faith-Creed-Dogma/Coptic-Rite-n-Ritual-Taks-Al-Kanisa/Dictionary-of-Coptic-Ritual-Terms/3-Coptic-Terminology_Hah-Khah-Dal-Thal/Hamel-El-Iconat__Iconostasis.html)・[朗読台](https://st-takla.org/Coptic-Faith-Creed-Dogma/Coptic-Rite-n-Ritual-Taks-Al-Kanisa/Dictionary-of-Coptic-Ritual-Terms/8-Coptic-Terminology_Meem-Noun/Mangalia-Mangalya.html)・[香炉と شورية のコプト語由来についての説明](https://st-takla.org/Coptic-Faith-Creed-Dogma/Coptic-Rite-n-Ritual-Taks-Al-Kanisa/02-Coptic-Rituals-Theology__Fr-Asheia/Orthodox-Church-Rite_038-Al-Magmara.html)、[東京外国語大学：指示詞](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/021.html)・[コピュラ文と疑問詞](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/001.html)、[Lisaan Masry: guwwa](https://www.lisaanmasry.org/online/word.php?cn=2&id=5249&ui=)・[ḥaṭṭ](https://www.lisaanmasry.org/online/verb.php?cn=3&id=7704&ui=en)、[Spiro のエジプト口語辞書（歴史資料）](https://upload.wikimedia.org/wikipedia/commons/d/d7/An_English-Arabic_vocabulary_of_the_modern_and_colloquial_Arabic_of_Egypt_%28IA_cu31924068919723%29.pdf#page=44) を照合。教会資料が示す名称・機能と、カイロ式の練習用読みを区別し、専門語の実際の発音（特に mazbaḥ、ayʔūna、mangaliyya、baḫūr）は現地確認事項とした。コプト語借用語・典礼本文・ノビーン語と教会アラビア語を区別。
+- 25読み・50音声クリップを追加。全3,270読み・6,532クリップと話者録音10点。男女2声・通常／低速0.68倍のカイロ口語合成のみ、標準語への自動切替なし。6,593逐語項の整合性、全6,592 MP3・10 WAV の復号成功、会話・聞き取り・学習記録・矢印・音声を検証。旧22課・16会話、その他の全教材及び旧3,245読みの音声索引を維持。母語話者の実聴、本人端末での再生、各施設の現行規則は未確認。
+- 累積23課・208カード、訪問編9課／20課、発掘編3課。次は第10課（聖人・教会名・修道院名と由緒）。ノビーン語編の観察根拠と発掘編の文字種判別・異読の申し送りも継続。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. コプト正教会・修道院訪問編の第9課（聖堂内部の名称やイコン・祭具）を次に優先。聖堂内の物の名前、位置、機能を丁寧に尋ねる。正教会の公式資料で名称を確かめ、口語発音とコプト語・典礼語を区別し、立ち入りや接触には個別許可が必要な場合があることを示す。既存ノビーン語編の次は #sounds/34 の出所カードから #grammar/185 の 名詞＋šakl-u／šakl-aha＋述語へ。ノビーン語録音・写真・調査票で直接観察した手がかりと、そこからの推量を別欄にし、「〜らしい」を確認済みの事実にしない。対象に応じた接尾辞とカイロ口語の自然な使用域を辞書・口語文法・大学教材で確認する。
+1. コプト正教会・修道院訪問編の第10課（聖人・教会名・修道院名と由緒）を次に優先。どの聖人に献堂されたか、名前の由来、史料や年代の根拠、伝承と確認済みの歴史を区別して尋ねる。固有名と敬称の教会用法を公式資料・辞書と照合し、実在施設の由緒を作例で断定しない。既存ノビーン語編の次は #sounds/34 の出所カードから #grammar/185 の 名詞＋šakl-u／šakl-aha＋述語へ。ノビーン語録音・写真・調査票で直接観察した手がかりと、そこからの推量を別欄にし、「〜らしい」を確認済みの事実にしない。対象に応じた接尾辞とカイロ口語の自然な使用域を辞書・口語文法・大学教材で確認する。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
 
