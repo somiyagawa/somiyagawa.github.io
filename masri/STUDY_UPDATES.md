@@ -324,10 +324,18 @@
 - 19読み・38音声クリップを追加。全3,363読み・6,718クリップと話者録音10点。男女2声・通常／低速0.68倍のカイロ口語合成、標準語への自動切替なし。6,981逐語項の整合性、全6,778 MP3・10 WAV の復号成功。旧26課・20会話、その他の全教材、学習記録のキー、旧3,344読みを維持。新旧の会話・聞き取り・4段表示・矢印・音声・記録保持を検証。
 - 累積27課・248カード、訪問編13課／20課、発掘編3課。次は第14課（写本の年代・来歴・書体・目録）。ノビーン語編と発掘編の既存の続きも維持。
 
+
+### 2026-12-16 03:04 JST — 訪問編第14課：写本の年代・来歴・書体・目録
+
+- 世紀、書写年代と本文成立年代の違い、年代推定の根拠、末尾の日付の有無、書写者の手、旧所蔵地、目録番号を確認する6往復・12表現を追加（#lesson/27/0、#talk/21、#copticlisten/27）。聞き取り3問、能動的発話、記憶術、逐語4段表示、通常・低速音声、復習導線。min anhi、序数 il-ʕāšer、ġāliban、walla、fīh / mafīš、受動分詞 maktūb/maktūba、kānit、ḫallīni を練習。字形の相違と筆跡・書写者の同定を混同せず、推定を確定にしない。奥書の記載日付・紀年法、来歴と作製地を区別。架空の教材会話で、具体的な所蔵写本の年代・所在、許可、館員の発言を述べたものではない。
+- [Oxford Handbook: Issues and Methodologies in Coptic Palaeography](https://academic.oup.com/edited-volume/28284/chapter-abstract/214469855)、[PAThs：コプト文献の地理と奥書](https://rivista.museoegizio.it/article/tracking-papyrus-and-parchment-paths-an-archaeological-atlas-of-coptic-literature-literary-texts-in-their-geographical-context-production-copying-usage-dissemination-and-storage/)、[HMML：奥書・紀年・書写地・所蔵者](https://hmml.org/stories/series-travel-cairo-to-mardin/)、[エジプト観光考古省：コプト博物館写本](https://egymonuments.gov.eg/ar/subportals-group/coptic-museum/coptic-museum/manuscripts/)、[NYU：歴史的コプト語・アラビア語写本目録](https://sites.dlib.nyu.edu/viewer/books/nyu_aco001879/display?lang=ar)、[キリスト教写本の奥書に関する研究（حرد المتن）](https://ijlis.journals.ekb.eg/article_74299_5513f1c56556458df8226b9770697a54.pdf#page=1) で写本学用語と区別を確認。口語は [Abdel-Massih ほか：語彙集 Vol. IV, p.59](https://guidetoarabic.net/assets/media/abdel-massih-et-egyptian-arabic-a-comprehensive-study-v4-lexicon3561.pdf#page=79)、[東京外国語大学：anhi](https://www.coelang.tufs.ac.jp/modules/ar-eg/dmod/class/en_24.html)・[序数詞](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/095.html)・[受動分詞](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/058.html)・[非動詞文の過去](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/card/065.html)・[存在文の否定](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/card/009.html)、[Lisaan Masry：発音](https://www.lisaanmasry.org/help/online/en/pronunciation.html) と照合。研究専門語 ʔarn / qarn、taʔdīr / taqdīr の話者・使用域による発音差、fihris の母音は未確認。حرد المتن は書き言葉の専門語として注記し、その標準語読み・コプト語本文やノビーン語をカイロ口語で代用しない。
+- 26読み・52音声クリップを追加。全3,389読み・6,770クリップと話者録音10点。男女2声・通常／低速0.68倍のカイロ口語合成、標準語への自動切替なし。7,117逐語項の整合性、全6,830 MP3・10 WAV の復号成功。旧27課・21会話、その他の全教材、学習記録のキー、旧3,363読みを維持。新旧会話・聞き取り・4段表示・矢印・音声・記録保持を検証。専門語の母語話者による実聴、本人端末での再生、実在の写本の個別来歴や施設規則は未確認。
+- 累積28課・260カード、訪問編14課／20課、発掘編3課。次は第15課（碑文・落書き・壁画の調査）。ノビーン語編と発掘編の既存の続きも維持。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. コプト正教会・修道院訪問編の第14課（写本の年代・来歴・書体・目録）を次に優先。書写年代を写本の内容の年代から区別し、来歴・書体・目録番号・奥書および年代根拠を尋ねる。推定と確定を区別し、資料にアクセスできることや撮影を認められることを断定しない。既存ノビーン語編の次は #sounds/34 の出所カードから #grammar/185 の 名詞＋šakl-u／šakl-aha＋述語へ。ノビーン語録音・写真・調査票で直接観察した手がかりと、そこからの推量を別欄にし、「〜らしい」を確認済みの事実にしない。対象に応じた接尾辞とカイロ口語の自然な使用域を辞書・口語文法・大学教材で確認する。
+1. コプト正教会・修道院訪問編の第15課（碑文・落書き・壁画の調査）を次に優先。碑文・巡礼者の書き込み・壁画の語彙、所在・文字／言語、読みの候補、損傷・不明箇所の報告を練習する。対象を触る・拓本・照明・撮影を行うことは個別の許可が必要か確認し、規則を断定しない。既存ノビーン語編の次は #sounds/34 の出所カードから #grammar/185 の 名詞＋šakl-u／šakl-aha＋述語へ。ノビーン語録音・写真・調査票で直接観察した手がかりと、そこからの推量を別欄にし、「〜らしい」を確認済みの事実にしない。対象に応じた接尾辞とカイロ口語の自然な使用域を辞書・口語文法・大学教材で確認する。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
 
