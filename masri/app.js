@@ -62,14 +62,14 @@ let page='',idx=0,sub=0,session=null,query='',category=-1,starOnly=false,dailyIn
 const nav=[['home','home','ホーム'],['talk','mic','会話'],['sounds','sound','発音'],['grammar','book','文法'],['words','cards','単語帳'],['review','review','復習']];
 const logo=`<a class="logo" href="#home" aria-label="Masri ホーム"><img src="assets/mark.svg" width="47" height="47" alt="">Masri<span dir="rtl" lang="ar">مصري</span></a>`;
 function header(){
- const a=({lesson:'home',nubia:'talk',sim:'talk',listen:'sounds',train:'review',forms:'grammar',levels:'grammar',letters:'sounds'})[page]||page;
+ const a=({lesson:'home',dig:'home',diglisten:'sounds',coptic:'home',nubia:'talk',sim:'talk',listen:'sounds',train:'review',forms:'grammar',levels:'grammar',letters:'sounds'})[page]||page;
  $('#header').innerHTML=`<div class="wrap head">${logo}<nav>${nav.map(([key,id,title])=>`<a href="#${key}" ${a===key?'aria-current="page"':''}>${ic(id,20)}${title}${key==='review'&&due().length?`<span class="count">${due().length}</span>`:''}</a>`).join('')}</nav><div class="tools"><a class="fieldLink ${page==='field'?'active':''}" href="#field">${ic('map')}現地フレーズ</a><a href="#saved" aria-label="保存したカード" class="icon ${page==='saved'?'active':''}" title="保存したカード">${ic('mark',22,page==='saved')}</a><button class="avatar" data-act="profile" title="学習記録・音声設定" aria-label="宮川先生の学習記録と音声設定">SM</button></div></div>`;
  $('#footer').innerHTML=`<div class="wrap foot"><span>Masri　/　宮川創のフィールドノート</span><div class="line"><button data-act="guide">使い方と参考資料</button><button data-act="profile">学習記録・音声設定</button></div></div>`
 }
 const btn=(action,label,style='primary',other='')=>`<button class="${style}" data-act="${action}" ${other}>${label}</button>`;
 const link=(to,label,style='primary')=>`<a class="${style}" href="#${to}">${label}</a>`;
 const tab=(to,label,yes)=>link(to,label,'chip '+(yes?'on':''));
-const pic=i=>`<img class="spot" src="assets/${i>=11?"cairo":"spot"+i}.webp" alt="">`;
+const pic=i=>less[i]?.series==='dig'?'<img class="spot digSpot" src="assets/met-09.184.707-b.jpg" alt="">':`<img class="spot" src="assets/${i>=11?"cairo":"spot"+i}.webp" alt="">`;
 const bar=(a,b)=>`<div class="meter" role="progressbar" aria-label="進捗" aria-valuenow="${a}" aria-valuemin="0" aria-valuemax="${b}"><i style="width:${100*a/b}%"></i></div>`;
 const ar=(text,cls='')=>`<bdi class="arab ${cls}" lang="ar-EG" dir="rtl">${text}</bdi>`;
 const mark=c=>`<button class="icon star ${state.stars.includes(c.id)?'saved':''}" data-act="star" data-id="${c.id}" aria-pressed="${state.stars.includes(c.id)}" title="保存・解除" aria-label="カードを保存">${ic('mark',22,state.stars.includes(c.id))}</button>`;
@@ -88,7 +88,7 @@ function listLessons(nubia){
  const set=nubia==='coptic'?less.map((l,i)=>i).filter(i=>less[i].series==='coptic'):nubia?[8,9,10]:[0,1,2,3,4,5,6,7],n=set.filter(i=>state.done.includes(i)).length;
  return `<section id="lessons"><div class="sectionrow">${lead(nubia==='coptic'?'コプト正教会・修道院訪問編':nubia?'ノビーン語調査編':'場面別レッスン','book')}<div class="line progress">${bar(n,set.length)}<b>${n} / ${set.length}</b> 完了</div></div><div class="stack">${set.map(i=>{
  let l=less[i],done=state.done.includes(i),j=state.seen[i]||0;
- return `<a class="lesson panel" href="#lesson/${i}/${done?0:j}">${pic(i)}<div class="lessoninfo"><div class="metadata"><span class="over">${i>=11?'COPTIC':i>=8?'FIELD':'LESSON'} ${pad(i>=11?i-10:i>=8?i-7:i+1)}</span><span>${done?'学習済み':j?'続きから ・ '+(j+1)+' / '+l.cards.length:l.cards.length+'フレーズ'}</span></div><h3>${l.title}</h3><p>${l.goal.replace(/。$/,'')}</p></div><span class="start ${done?'checked':''}">${ic(done?'check':'play',done?20:15)}</span></a>`}).join('')}</div></section>`
+ return `<a class="lesson panel" href="#lesson/${i}/${done?0:j}">${pic(i)}<div class="lessoninfo"><div class="metadata"><span class="over">${sceneName(i)}</span><span>${done?'学習済み':j?'続きから ・ '+(j+1)+' / '+l.cards.length:l.cards.length+'フレーズ'}</span></div><h3>${l.title}</h3><p>${l.goal.replace(/。$/,'')}</p></div><span class="start ${done?'checked':''}">${ic(done?'check':'play',done?20:15)}</span></a>`}).join('')}</div></section>`
 }
 function daily(nubia=false){
  const cards=(nubia?[phrase(8,0),phrase(9,0),phrase(10,0)]:[phrase(0,0),phrase(4,4),phrase(2,0),phrase(5,0),phrase(3,3)]);
@@ -109,7 +109,7 @@ function home(nubia=false){
  let top=nubia?`${ic('pin',18)} アスワン　/　フィールドワーク実習`:`<span class="welcome" lang="ar" dir="rtl">أهلاً وسهلاً</span><span class="dash"></span>宮川先生、ようこそ`;
  return `<section class="hero ${nubia?'aswan':''}"><div class="heroText"><div class="kicker">${top}</div><h1>${nubia?'ノビーン語の聞き取り':'エジプト・アラビア語'}</h1><p>${nubia?'アラビア語で問いかけ、呼び名・語形・声調を記録する。':'入門から上級まで。言語調査の現場で使うカイロ方言。'}</p>
  <div class="line">${link(nubia?'talk':`lesson/${i}/${j}`,ic(nubia?'mic':'play',17)+(nubia?'音声で会話する':again?'続きから学ぶ':'レッスンを始める'))}${link(nubia?'home':'nubia',ic(nubia?'book':'compass',21)+(nubia?'入門会話に戻る':'ノビーン語調査編'),'secondary')}</div></div></section>
- ${nubia?'':homeStages()}<div class="panel sidebox"><h2>コプト正教会・修道院訪問編</h2><p>教会での会話、修道院訪問とコプト語・写本の調査に向けたカイロ口語。</p>${link('coptic','訪問編を学ぶ','primary')}</div>
+ ${nubia?'':homeStages()}<div class="fieldSeries"><a href="#dig" class="panel digStart"><img src="assets/met-09.184.707-b.jpg" alt=""><div><h2>発掘・文字資料判読編</h2><p>出土層の確認から暫定読みの報告まで</p><span class="textbtn">${ic('play',16)}発掘編を学ぶ</span></div></a><a class="panel digStart" href="#coptic"><div><h2>コプト正教会・修道院訪問編</h2><p>教会を探し、入口で挨拶する</p><span class="textbtn">${ic('play',16)}訪問編を学ぶ</span></div></a></div>
  <div class="columns homecols"><div>${listLessons(nubia)}
  ${nubia?`<div class="space"></div>${lead('調査のリハーサル','chat')}${simLinks()}<div class="space"></div>${noteBox('この実習ではカイロ口語を調査の媒介語として使います。ヌビア諸語を一括りにせず、ノビーン語とケンジ語（マットキ）を区別します。アスワンの現地アラビア語には、ここで学ぶ発音や語形と異なるものもあります。')}`:`<a class="trip" href="#nubia"><span class="over">ASWAN</span><h3>ノビーン語調査編</h3><p>聞き取りの実習へ</p></a>`}</div>
  <aside class="stack"><section id="daily" class="panel">${daily(nubia)}</section>
@@ -126,7 +126,61 @@ function recorder(){
 }
 function note(c){return `<details class="detail"><summary>${ic('note',18)} 自分の覚え方${state.notes[c.id]?'・メモあり':''}</summary><textarea aria-label="自分の覚え方" maxlength="600" data-note="${c.id}" placeholder="例：出土品のラベルを指して ēh。自分だけの連想を残す。">${esc(state.notes[c.id])}</textarea><small>このブラウザに自動保存。協力者の個人情報は入力しないでください。</small></details>`}
 function phoneticNotice(){return `<small class="audiohint"><button data-act="profile">${ic('speaker',15)}<span class="voiceStatus">${voiceLabel()}</span></button>　${link('listen','教材の録音を聞く','textbtn')}</small>`}
-const endlink=(i)=>i>=11?'coptic':i>=8?'nubia':'home';
+const endlink=i=>less[i]?.series||(i>=8?'nubia':'home');
+
+const digList=()=>less.flatMap((l,i)=>l.series==='dig'?[i]:[]);
+const seriesNo=i=>less.slice(0,i+1).filter(l=>l.series===less[i].series).length;
+function sceneName(i){return less[i].series==='dig'?'発掘 '+pad(seriesNo(i)):less[i].series==='coptic'?'COPTIC '+pad(seriesNo(i)):i>=8?'FIELD '+pad(i-7):'LESSON '+pad(i+1)}
+const digTalk=i=>DATA.dialogues.findIndex(t=>t.lesson===i);
+function digLinks(i){return `<div class="line digActions">${link('talk/'+digTalk(i),ic('mic',17)+'会話練習','primary')}${link('diglisten/'+i,ic('phones',17)+'聞き取り','outline')}${btn('practice','復習','outline',`data-set="lesson" data-i="${i}"`)}</div>`}
+function digHome(){
+ const ids=digList(),complete=ids.filter(i=>state.done.includes(i)).length;
+ return head('FIELDWORK　/　文字資料担当','発掘現場で文字資料を読む','出土品の受け取りから暫定読みの報告まで、発掘チームとカイロ口語でやりとりします。',link('home','ホーム','outline'))+
+ `<div class="columns digGrid"><section class="stack">
+ <div class="sectionrow">${lead('発掘実習','book')}<div class="line progress">${bar(complete,ids.length)}${complete} / ${ids.length} 完了</div></div>
+ ${ids.map((i,n)=>{const l=less[i],j=state.done.includes(i)?0:state.seen[i]||0;return `<article class="panel digUnit"><a class="digMain" href="#lesson/${i}/${j}"><div class="line"><span class="over">${sceneName(i)}　/　${DATA.dialogues[digTalk(i)].partner}</span>${state.done.includes(i)?ic('check'):''}</div><h2>${l.title}</h2><p>${l.goal}</p><span class="textbtn">${ic('play',16)}${j?'続きから学ぶ（'+(j+1)+'枚目）':l.cards.length+'枚のカードで学ぶ'}</span></a>${digLinks(i)}</article>`}).join('')}
+ <p class="notebox">会話は教材用の作例です。資料番号・層番号・出土状況は架空です。音声は現代のエジプト・アラビア語です。古代エジプト語の復元音やノビーン語の発話は含みません。</p>
+ <details class="detail"><summary>会話と記録の参考資料</summary><ul>
+ <li>${ext('https://sea.lisaanmasry.org/online/verb.php?cn=4&id=4037','Lisaan Masry・「見つける」の完了形')} ／ ${ext('https://www.lisaanmasry.org/online/verb.php?id=7814&ui=','「読む」の活用')} ／ ${ext('https://www.lisaanmasry.org/online/word.php?cn=2&id=11749&ui=','「確信している」')}</li>
+ <li>${ext('https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html','東京外国語大学・可能と依頼')} ／ ${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/004.html','形容詞の否定')}</li>
+ <li>${ext('https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=411','Lexique d’arabe dialectal du Caire・saṭr')}</li>
+ <li>${ext('https://egymonuments.gov.eg/ar/news/archaeological-site-of-atribis/','エジプト観光考古省・アトリビスのオストラカ')} ／ ${ext('https://cipl-cloud51.segi.ulg.ac.be/wp-content/uploads/2024/03/NKHD_1_Book-Lt2.pdf#page=21','New Kingdom Hieratic Texts in the Egyptian Museum in Cairo')}</li>
+ <li>${ext('https://archaeologydataservice.ac.uk/archiveDS/archiveDownload?t=arch-404-1%2Fdissemination%2Ffield_reports%2Fpdf%2Ffr10_site_procedures_nov04.pdf#page=36','Sutton Hoo の出土品ラベル例')}。記録欄を比較するための参考です。実地では所属調査団の台帳に合わせてください。</li></ul></details></section>
+ <aside class="panel sidebox digGallery"><h2>実物資料で目を慣らす</h2><p>メトロポリタン美術館所蔵の2点。会話の架空の資料とは別です。A・B は写真の表示順です。</p><div id="digStudy">${digGallery(0,0)}</div></aside></div>`;
+}
+function digGallery(which,side){
+ const art=[['09.184.707','石灰岩片','561349','王家の谷出土、第20王朝。どちらの面にも筆画が見えますか。ひびと墨の線を別々に追ってみましょう。','館の解説によれば、ヒエラティックで王名や作業員の名、欠勤の記録などが記されています。文字のある面を確かめてから、読む順番を検討します。'],['09.184.205','土器片','550344','王家の谷出土、第18王朝。墨書の見える側と、反対側を比べてください。書かれたのは器が割れる前でしょうか。','館は碑文にアメン神の名を認めています。器が完形だった時のラベルという説明には推定が含まれます。神名の判読と、何のために書いたかを区別しましょう。']][which];
+ const [id,title,url,task,finding]=art,src=`assets/met-${id}-${side?'b':'a'}.jpg`;
+ const pick=(action,k,label,on)=>btn(action,label,'chip '+(on?'on':''),`data-i="${k}" aria-pressed="${on}"`);
+ return `<div class="chips">${pick('digObject',0,'石灰岩片',!which)}${pick('digObject',1,'土器片',!!which)}</div><div class="digViewer" data-object="${which}" data-side="${side}"><a href="${src}" target="_blank" rel="noopener" aria-label="${title}の写真を原寸で開く"><img src="${src}" alt="${title} ${id} 写真${side?'B':'A'}"></a></div><div class="line">${pick('digFace',0,'写真 A',!side)}${pick('digFace',1,'写真 B',!!side)}<a class="textbtn" target="_blank" rel="noopener" href="${src}">原寸で見る</a></div>
+ <p>${task}</p><details class="detail"><summary>所蔵館の解説と照合</summary><p>${finding}</p></details><small>${ext('https://www.metmuseum.org/art/collection/search/'+url,'The Met · '+id)}<br>Gift of Theodore M. Davis, 1909 · Public Domain</small>`
+}
+let digRun;
+function startDigListen(i){
+ const l=less[i];digRun={lesson:i,order:mix(l.listen),at:0,right:0,miss:new Set(),passed:false};
+ return head('聞き取り　/　'+sceneName(i),l.title,l.focus,link('dig','発掘編に戻る','outline'))+`<section class="panel study digHear" id="digHear">${digQuestion()}</section>`
+}
+function digQuestion(){
+ const r=digRun,i=r.lesson,n=r.order.length;
+ if(r.at===n)return `<h2>最初の回答で ${r.right} / ${n} 問正解</h2><p>次は文字資料の担当として、同じ内容を声に出して伝えてみましょう。</p><div class="line">${link('talk/'+digTalk(i),'会話に進む')}${btn('digRetry','もう一度聞く','outline')}${link('dig','発掘編の一覧','textbtn')}</div>`;
+ const q=r.order[r.at],c=phrase(i,q.n);
+ return `<div class="over">第${r.at+1}問 / 全${n}問</div><h2>${q.question}</h2><div class="line">${[1,.68].map(rate=>btn('play',ic(rate===1?'speaker':'turtle')+(rate===1?'音声を聞く':'ゆっくり'),'voice soft',`data-rate="${rate}" data-lat="${esc(c.lat)}"`)).join('')}</div>
+ <div class="choices">${q.answers.map((x,k)=>btn('digAnswer',x,'choice '+(r.miss.has(k)?'no':r.passed&&k===q.correct?'ok':''),`data-i="${k}" ${r.passed||r.miss.has(k)?'disabled':''}`)).join('')}</div>
+ <div aria-live="polite">${r.passed?`<div class="result ok"><b>正解</b><p>${q.why}</p></div>${lineWords(c,'exwords',true)}<p>${c.ja}</p><div class="line">${btn('digNext',r.at===n-1?'結果を見る':'次の問題')}${link('lesson/'+i+'/'+q.n,'表現を確認','textbtn')}</div>`:r.miss.size?'<p class="error">もう一度、低速で聞いてみましょう。</p>':''}</div>`
+}
+function digAction(act,k){
+ const r=digRun;
+ if(page!=='diglisten'||!r)return;
+ if(act==='digRetry'){startDigListen(r.lesson)}
+ else if(act==='digNext'&&r.passed&&r.at<r.order.length){r.at++;r.miss.clear();r.passed=false}
+ else if(act==='digAnswer'&&!r.passed&&r.at<r.order.length){
+  const q=r.order[r.at];if(!q.answers[k])return;
+  if(k===q.correct){r.passed=true;if(!r.miss.size)r.right++}else r.miss.add(k)
+ }else return;
+ stop();$('#digHear').innerHTML=digQuestion();applyKana()
+}
+
+
 function copticHome(){
  return head('CAIRO / COPTIC ORTHODOX','コプト正教会・修道院訪問','カイロ口語で教会・修道院の訪問と調査に備えます。',link('home','ホーム','outline'))+
  listLessons('coptic')+
@@ -136,7 +190,7 @@ function lesson(i,j){
  const l=less[i],c=phrase(i,j),last=j===l.cards.length-1;
  state.current=i;state.seen[i]=j;save(true);
  return `<div class="topline">${link(endlink(i),ic('list',19)+'レッスン一覧','textbtn')}${btn('syllables','翻字とカナの見方','textbtn')}</div>
- <div class="columns"><section class="panel study"><div class="sectionrow"><div class="over">${i>=11?'COPTIC '+pad(i-10):i>=8?'FIELD '+pad(i-7):'LESSON '+pad(i+1)}　·　${j+1} / ${l.cards.length}</div>${mark(c)}</div><h1>${l.title}</h1>${bar(j+1,l.cards.length)}
+ <div class="columns"><section class="panel study"><div class="sectionrow"><div class="over">${sceneName(i)}　·　${j+1} / ${l.cards.length}</div>${mark(c)}</div><h1>${l.title}</h1>${bar(j+1,l.cards.length)}
  ${viewCard(c)}<details class="detail morph"><summary>文全体の読みと形態素の分解</summary><p class="latin">${c.lat}</p><div class="gloss">${c.gloss}</div></details>${memory(c.memo,'宮川先生の記憶のヒント')}<p class="tip">${c.note}</p>
  <div class="sectionrow actions">${j?link(`lesson/${i}/${j-1}`,'前のカード','outline'):btn('listcards',ic('list',18)+'全カード','outline')}${last?btn('finish',ic('check',19)+'この課を終える'):link(`lesson/${i}/${j+1}`,'次のカード')}</div>
  ${phoneticNotice()}</section>
@@ -151,7 +205,7 @@ function lesson(i,j){
  ${i===7&&j===6?link('sounds/19','どの入口かを聞く','textbtn'):''}
  ${i===7?link('sounds/16','再訪の返事を聞き分ける','textbtn'):''}
  ${i===9?btn('photos','島の写真を見る','outline'):''}
- ${i>=11?link('talk/'+DATA.dialogues.findIndex(d=>d.lesson===i),'会話を練習','textbtn'):''}${realClip(c)}
+ ${l.series==='dig'?digLinks(i):l.series==='coptic'&&digTalk(i)>=0?link('talk/'+digTalk(i),'会話を練習','textbtn'):''}${realClip(c)}
  </div><div class="panel sidebox"><h3>声に出して練習</h3>${recorder()}${note(c)}</div>
  <div class="panel sidebox"><h3>この課のカード</h3><div class="tiles">${l.cards.map((a,k)=>link(`lesson/${i}/${k}`,k+1,'smalltile '+(k===j?'selected':''))).join('')}</div>
  ${btn('practice',ic('cards',18)+'日本語から思い出す','outline wide',`data-set="lesson" data-i="${i}"`)}</div></aside></div>`;
@@ -160,7 +214,7 @@ function finish(){
  if(!state.done.includes(idx))state.done.push(idx);
  for(let c of phrases.filter(c=>c.group===idx))state.levels[c.id]??={stage:0,due:day()};
  state.current=null;save(true);header();
- main.innerHTML=`<section class="panel complete">${pic(idx)}<div class="over">LESSON COMPLETE</div><h1>「${less[idx].title}」を学びました</h1><p>今の${less[idx].cards.length}枚を、今度は日本語だけで言ってみましょう。</p><div class="line middle">${btn('practice',less[idx].cards.length+'枚を復習する','primary',`data-set="lesson" data-i="${idx}"`)}${idx>=11?link('coptic','訪問編へ戻る','outline'):idx===10?link('sim/0','調査を体験する','outline'):link(idx===7?'nubia':`lesson/${idx+1}/0`,idx===7?'ノビーン語調査編':'次のレッスン','outline')}</div>${link(endlink(idx),'一覧に戻る','textbtn')}</section>`;
+ main.innerHTML=`<section class="panel complete">${pic(idx)}<div class="over">LESSON COMPLETE</div><h1>「${less[idx].title}」を学びました</h1><p>今の${less[idx].cards.length}枚を、今度は日本語だけで言ってみましょう。</p><div class="line middle">${btn('practice',less[idx].cards.length+'枚を復習する','primary',`data-set="lesson" data-i="${idx}"`)}${less[idx].series==='dig'?link('diglisten/'+idx,'聞き取りに進む','outline'):less[idx].series==='coptic'?link('coptic','訪問編へ戻る','outline'):idx===10?link('sim/0','調査を体験する','outline'):link(idx===7?'nubia':`lesson/${idx+1}/0`,idx===7?'ノビーン語調査編':'次のレッスン','outline')}</div>${link(endlink(idx),'一覧に戻る','textbtn')}</section>`;
  window.scrollTo(0,0)
 }
 
@@ -1763,7 +1817,7 @@ function focusChapter(){
 }
 function filtered(){
  const pool=page==='words'?vocab:page==='saved'?all.filter(c=>state.stars.includes(c.id)):phrases;
- const matched=pool.filter(c=>(page!=='words'||range<0||c.group>=collections[range].start&&c.group<collections[range].start+collections[range].size)&&(!starOnly||state.stars.includes(c.id))&&(category===-1||category===c.group||category===-2&&c.group>=8&&c.group<11||category===-3&&c.group>=11)&&(!query||matchKana(c,query)||[c.ar,c.ja,c.lat,c.tag,c.memo].some(v=>(normalize(query)?normalize(v).includes(normalize(query)):v.includes(query.trim())))))
+ const matched=pool.filter(c=>(page!=='words'||range<0||c.group>=collections[range].start&&c.group<collections[range].start+collections[range].size)&&(!starOnly||state.stars.includes(c.id))&&(category===-1||category===c.group||category===-2&&c.group>=8&&c.group<11||category===-3&&less[c.group]?.series==='coptic'||category===-4&&less[c.group]?.series==='dig')&&(!query||matchKana(c,query)||[c.ar,c.ja,c.lat,c.tag,c.memo].some(v=>(normalize(query)?normalize(v).includes(normalize(query)):v.includes(query.trim())))))
  if(!query)return matched;
  return matched.map(c=>({c,rank:rankTerm(c,query.trim())})).sort((a,b)=>a.rank-b.rank).map(x=>x.c)
 }
@@ -1771,8 +1825,8 @@ function finder(){
  const word=page==='words',saved=page==='saved';
  return head(saved?'BOOKMARKS':word?'VOCABULARY':'FIELD GUIDE',saved?'保存したカード':word?'単語帳':'現地フレーズ',saved?'持ち歩きたい表現を、まとめて復習できます。':word?groups.length+'分野・'+vocab.length+'語。分野を絞って、まずは10語ずつ思い出しましょう。':'調査中に探して、聞いて、大きな文字で相手に見せられます。',word?btn('practice',ic('cards')+'この範囲から10語','primary practiceButton','data-set="ten"'):saved?'':btn('offline',ic('download',19)+'持ち出し用に保存','outline'))+
  `${word?'<div id="wordBack">'+wordBack()+'</div>'+lexMenu():''}<div class="filters"><label class="search">${ic('search')}<input type="search" id="search" placeholder="日本語・アラビア語・翻字・カナで検索" aria-label="検索" value="${esc(query)}"></label>
- ${saved?'':`<select aria-label="分野を選択" id="category">${word?wordOptions():`<option value="-1">${word?'すべての分野':'すべての場面'}</option>${word?'':'<option value="-2">ノビーン語調査編・全3課</option><option value="-3">コプト正教会・修道院訪問編</option>'}${(word?groups:less.map(x=>x.title)).map((n,i)=>`<option value="${i}">${n}</option>`).join('')}`}</select>${btn('only',ic('mark',18)+'保存のみ','outline','aria-pressed="false"')}`}</div>
- ${page==='field'?`<div class="chips">${[[2,'録音と同意'],[3,'聞き返し'],[4,'意味の確認'],[-2,'ノビーン語調査'],[-3,'教会・修道院']].map(([k,n])=>btn('cat',n,'chip',`data-i="${k}"`)).join('')}${btn('photos','島の写真','chip')}</div>`:''}
+ ${saved?'':`<select aria-label="分野を選択" id="category">${word?wordOptions():`<option value="-1">${word?'すべての分野':'すべての場面'}</option>${word?'':'<option value="-2">ノビーン語調査編・全3課</option><option value="-3">コプト正教会・修道院訪問編</option><option value="-4">発掘・文字資料判読編</option>'}${(word?groups:less.map(x=>x.title)).map((n,i)=>`<option value="${i}">${n}</option>`).join('')}`}</select>${btn('only',ic('mark',18)+'保存のみ','outline','aria-pressed="false"')}`}</div>
+ ${page==='field'?`<div class="chips">${[[2,'録音と同意'],[3,'聞き返し'],[4,'意味の確認'],[-2,'ノビーン語調査'],[-3,'教会・修道院'],[-4,'発掘・文字資料']].map(([k,n])=>btn('cat',n,'chip',`data-i="${k}"`)).join('')}${btn('photos','島の写真','chip')}</div>`:''}
  <div id="found">${results()}</div>`
 }
 function results(){
@@ -1806,16 +1860,16 @@ function review(){
  const n=due().length,remaining=all.filter(c=>state.levels[c.id]?.due>day());
  return head('REVIEW','思い出す練習','日本語を見て先に声に出します。答えを開いたら、言えたかどうかで次回を決めます。')+`<div class="columns"><div class="stack"><div class="panel study"><div class="over">今日の復習</div><h2>${n?`${n} 枚のカード`:'今すぐ復習するカードはありません'}</h2><p>${n?'言えなかったカードは、今日のうちにもう一度。':remaining.length?`次の復習は ${Math.min(...remaining.map(c=>state.levels[c.id].due))-day()} 日後です。`:'まずは下のメニューで5枚だけ練習しましょう。'}</p>
  ${n?btn("practice","復習を始める","primary",'data-set="due"'):btn('practice','5枚で腕試し','primary','data-set="first"')}</div>
- <div class="panel sidebox">${lead('テーマを選ぶ','cards')}<div class="practices">${[['nub','ノビーン語調査から5枚'],['coptic','教会・修道院訪問から5枚'],['random','全フレーズから5枚'],['word','単語から10枚'],['syntax','文法の例文から5枚'],['paradigm','人称と活用から8枚'],['saved',`保存したカード（${state.stars.length}枚）`]].map(([key,n])=>btn('practice',ic('play',14)+n,'outline',`data-set="${key}" ${key==='saved'&&!state.stars.length?'disabled':''}`)).join('')}</div></div></div>
+ <div class="panel sidebox">${lead('テーマを選ぶ','cards')}<div class="practices">${[['nub','ノビーン語調査から5枚'],['coptic','教会・修道院訪問から5枚'],['dig','発掘・文字資料から5枚'],['random','全フレーズから5枚'],['word','単語から10枚'],['syntax','文法の例文から5枚'],['paradigm','人称と活用から8枚'],['saved',`保存したカード（${state.stars.length}枚）`]].map(([key,n])=>btn('practice',ic('play',14)+n,'outline',`data-set="${key}" ${key==='saved'&&!state.stars.length?'disabled':''}`)).join('')}</div></div></div>
  <aside class="stack"><div class="panel sidebox">${lead('復習の間隔','clock')}<p>「言えた」は翌日、3日後、7日後、14日後、30日後、60日後と間隔が伸びます。「もう一度」は今日、「迷った」は翌日です。</p></div>${simLinks()}</aside></div>`
 }
 function practice(b){
  let type=b.dataset.set;
- const sets={syntax:mix(usageCards).slice(0,5),paradigm:mix(formCards).slice(0,8),ten:mix(filtered()).slice(0,10),grammar:usageCards.filter(a=>a.grammarNo===+b.dataset.i),forms:formCards.filter(a=>+b.dataset.i<forms.length?a.form===+b.dataset.i:a.person===+b.dataset.i-forms.length),lesson:phrases.filter(c=>c.group===+b.dataset.i),one:[get(b.dataset.id)],search:filtered(),due:due(),first:phrases.slice(0,5),nub:mix(phrases.filter(c=>c.group>=8&&c.group<11)).slice(0,5),coptic:mix(phrases.filter(c=>c.group>=11)).slice(0,5),random:mix(phrases).slice(0,5),word:mix(vocab).slice(0,10),saved:all.filter(c=>state.stars.includes(c.id))};
+ const sets={syntax:mix(usageCards).slice(0,5),paradigm:mix(formCards).slice(0,8),ten:mix(filtered()).slice(0,10),grammar:usageCards.filter(a=>a.grammarNo===+b.dataset.i),forms:formCards.filter(a=>+b.dataset.i<forms.length?a.form===+b.dataset.i:a.person===+b.dataset.i-forms.length),lesson:phrases.filter(c=>c.group===+b.dataset.i),one:[get(b.dataset.id)],search:filtered(),due:due(),first:phrases.slice(0,5),nub:mix(phrases.filter(c=>c.group>=8&&c.group<11)).slice(0,5),coptic:mix(phrases.filter(c=>less[c.group].series==='coptic')).slice(0,5),dig:mix(phrases.filter(c=>less[c.group].series==='dig')).slice(0,5),random:mix(phrases).slice(0,5),word:mix(vocab).slice(0,10),saved:all.filter(c=>state.stars.includes(c.id))};
  const section=type==='unit'?chapters[+b.dataset.i]:null;
  const cards=section?usageCards.filter(c=>lessonList(section).includes(c.grammarNo)):sets[type];
  if(!cards?.length)return toast('練習するカードを選んでください。');
- session={cards:mix(cards),index:0,front:true,retry:[],success:0,returnTo:section?unitPath(section):null};
+ session={cards:mix(cards),index:0,front:true,retry:[],success:0,returnTo:section?unitPath(section):type==='dig'||(type==='lesson'&&less[+b.dataset.i]?.series==='dig')?'dig':null};
  if(modal.open)modal.close();
  if(page==='train')route();else location.hash='train';
 }
@@ -2110,6 +2164,8 @@ function route(){
   case 'lesson':return lesson(idx,sub);
   case 'nubia':return home(true);
   case 'coptic':return copticHome();
+  case 'dig':return digHome();
+  case 'diglisten':return startDigListen(less[idx]?.series==='dig'?idx:digList()[0]);
   case 'levels':return levelPage(pathways[idx]?idx:0,pathways[idx]?.units[sub]?sub:0);
   case 'letters':return letters();
   case 'words':
@@ -2158,6 +2214,12 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
  const i=+b.dataset.i,id=b.dataset.id;
  switch(b.dataset.act){
+ case 'digObject':case 'digFace':{
+  if(page!=='dig')break;
+  const o=b.dataset.act==='digObject'?i:+$('.digViewer').dataset.object;
+  $('#digStudy').innerHTML=digGallery(o,b.dataset.act==='digObject'?0:i);break
+ }
+ case 'digNext':case 'digAnswer':case 'digRetry':digAction(b.dataset.act,i);break;
  case 'pickVoice':stop();state.voice=id;save();updateVoice();if(Talk.ready())play(b,true);break;
  case 'play':if(Talk.ready())play(b);break;
  case 'syllables':openModal('翻字・カタカナ・グロスの見方',keyText());break;

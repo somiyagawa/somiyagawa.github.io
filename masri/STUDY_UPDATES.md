@@ -229,6 +229,15 @@
 - node build.mjs、validate、check-dialogues（5,729語整列）、check-course（訪問編の分離・導線・既存学習記録）、check-voice、check-arrows、全音声復号（6,140 MP3・10 WAV）、git diff --check 合格。
 - 次回は訪問編第2課「初対面の信徒と自己紹介」、その後司祭・修道士への挨拶、訪問許可を追加。並行してノビーン語 #sounds/34 の次の課題も保持。
 
+### 2026年12月15日　発掘・文字資料判読編を新設（3課）
+
+- 第35版に、古代エジプト語の文字資料を読む調査団員のための #dig を追加。資料番号と出土層の照合（#lesson/12/0）、写真で両面と墨書を確認（#lesson/13/0）、暫定読みと欠損の報告（#lesson/14/0）。計30枚、担当者別の音声会話3場面15往復（#talk/6〜8）、聞き取り9問（#diglisten/12〜14）。練習用の資料番号・出土位置・層・判読と実物の収蔵情報は別に表示。発話は現代のカイロ口語。神名 ʔāmūn も現代のアラビア語名で、古代エジプト語の復元音ではない。
+- [メトロポリタン美術館 09.184.707](https://www.metmuseum.org/art/collection/search/561349) はヒエラティックで王名・作業員名などを書いた石灰岩片。[同館 09.184.205](https://www.metmuseum.org/art/collection/search/550344) はアメン神の名のある土器片。2点各2面の写真（The Metropolitan Museum of Art, Gift of Theodore M. Davis, 1909, Public Domain）を切替・原寸表示。資料別の観察課題に所蔵館の記述を照合する解説を付けた。登録順の写真を A / B とし、文献学的な表・裏の指定はしない。
+- [Lisaan Masry の「見つける」](https://sea.lisaanmasry.org/online/verb.php?cn=4&id=4037)・[「読む」](https://www.lisaanmasry.org/online/verb.php?id=7814&ui=)・[「確信している」](https://www.lisaanmasry.org/online/word.php?cn=2&id=11749&ui=)、東外大の[可能・依頼](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html)と[否定](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/004.html)、[カイロ方言仏語辞書 saṭr](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=411)を参照。オストラカの用語・記述は[エジプト観光考古省のアトリビス紹介](https://egymonuments.gov.eg/ar/news/archaeological-site-of-atribis/)と[新王国ヒエラティック資料集](https://cipl-cloud51.segi.ulg.ac.be/wp-content/uploads/2024/03/NKHD_1_Book-Lt2.pdf#page=21)も参照。作例は特定の現場の記録や手続きの指定ではない。
+- 新規48読みをカイロ口語専用の合成モデルで男女2声、計96クリップ生成。追加文は文単位で合成。通常・低速0.68倍。標準語音声への自動切替なし。全3,091読み、6,176クリップ。話者による抑揚・強調音の自然さと本人の端末での実聴は未確認。
+- 旧12課、既存会話6場面の順序、音声対応と学習記録のキーを維持。全128枚、文法198項、語彙1,520件、発音35項。ビルド、構文、語別4段5,917項、会話、矢印、系列別検索、9問の誤答・再試行・採点、2声の音声索引、全6,236 MP3と10 WAVの復号、模擬学習記録を検証。教会・修道院訪問編は1課、発掘編は3課。
+- 発掘編の次回候補は文字種の判別を保留する言い方と、釈文の現存字・補い・異読の申し送り。訪問編第2課の予定を保持。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
