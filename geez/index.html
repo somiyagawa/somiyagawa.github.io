@@ -119,6 +119,7 @@ label.tog input{width:20px;height:20px;accent-color:var(--red)}
 .syl:hover{border-color:var(--ink)}
 .syl.hl{background:color-mix(in srgb,var(--gold) 34%,var(--bg))}
 .syl.col{background:color-mix(in srgb,var(--blue) 12%,var(--bg))}
+.syl.hl.col{box-shadow:inset 0 0 0 2px var(--gold)}
 .syl.sel{outline:3px solid var(--red);outline-offset:0}
 .syl.nil{visibility:hidden}
 .fdet{position:sticky;top:124px;display:grid;gap:6px}
@@ -806,17 +807,18 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <button class="chip" type="button" data-g="" aria-pressed="true">強調なし</button>
 <button class="chip" type="button" data-g="gut" aria-pressed="false">喉音 h ḥ ḫ ʾ ʿ</button>
 <button class="chip" type="button" data-g="emp" aria-pressed="false">放出音（強勢音）</button>
-<button class="chip" type="button" data-g="mrg" aria-pressed="false">伝統発音で他と合流</button>
+<button class="chip" type="button" data-g="mrg" aria-pressed="false">伝統発音で同じ音になる行</button>
 <button class="chip" type="button" data-g="loan" aria-pressed="false">主に借用語用</button>
 </div>
 <label class="tog"><input type="checkbox" id="fShowT" checked> ローマ字を表示</label>
-<span class="small mut">段の見出しを押すと、同じ段の字に色が付きます。</span>
+<span class="small mut">段の見出しを押すと、同じ段の字に色が付きます。第6段は表に母音付きの翻字を示し、字を押すと子音だけの読みも表示します。</span>
 <p class="note small">ここで扱う伝統的な読み方では、喉音の5行（<span class="eth">ሀ ሐ ኀ አ ዐ</span>）の第1段と第4段は、どちらも母音が [a] です。たとえば <span class="eth">ሐ</span> <span class="tr">ḥa</span> と <span class="eth">ሓ</span> <span class="tr">ḥā</span> は、ともに [ha] と読みます。<span data-fixed>教材式では ḥa と ḥā を区別しますが、Aethiopica 式ではどちらも ḥa です</span>（Shelemay・Jeffery・Monson 1993, p. 55）。</p>
+<p class="small mut">同じ段で比べると、<span class="eth">ሀ・ሐ・ኀ</span>、<span class="eth">ሰ・ሠ</span>、<span class="eth">አ・ዐ</span>、<span class="eth">ጸ・ፀ</span> の各組は同じ音になります。<span class="eth">አ・ዐ</span> の子音は語中では [ʔ]、語頭では発音しない読み方があります（Lambdin 1978, pp. 3–4）。</p>
 <div class="fgrid">
 <div>
 <div class="scroll" id="fTab"></div>
 <h3>唇軟口蓋音（ラビオヴェラー）</h3>
-<p class="small">軟口蓋音 q, ḫ, k, g に唇の丸め（ʷ）が加わった音。第2段と第7段に専用の字形はありません。</p>
+<p class="small">軟口蓋音 q, ḫ, k, g に唇の丸め（ʷ）が加わった音。第2段と第7段に専用の字形はありません。<span class="eth">ኈ</span> <span class="tr">ḫʷa</span> と <span class="eth">ኋ</span> <span class="tr">ḫʷā</span> は、どちらの方式でも第1段と第4段を書き分けます（<a href="https://journals.sub.uni-hamburg.de/toc-aethiopica/Miscellaneous/Aethiopica_Transliteration.pdf#page=3" target="_blank" rel="noopener noreferrer" data-fixed>Aethiopica 翻字表</a>）。</p>
 <div class="scroll" id="fLab"></div>
 <p class="small mut">重子音の翻字では <span class="tr">ʷ</span> を後ろに一度だけ付けます。たとえば <span class="tr">kkʷ</span>、<span class="tr">ggʷ</span> と書きます（Lambdin 1978, p. 4）。</p>
 </div>
@@ -1497,6 +1499,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <p><b>参考文献</b>　T. O. Lambdin, <i>Introduction to Classical Ethiopic (Geʿez)</i>, Harvard Semitic Studies 24, 1978／A. Dillmann, <i>Ethiopic Grammar</i>, 2nd ed. by C. Bezold, tr. J. A. Crichton, 1907／W. Leslau, <i>Comparative Dictionary of Geʿez</i>, 1987／Beta maṣāḥǝft（オンライン版 Dillmann 辞書）／J. Tropper &amp; R. Hasselbach-Andee, <a href="https://www.eisenbrauns.org/books/titles/978-1-57506-841-1.html" target="_blank" rel="noopener noreferrer"><i>Classical Ethiopic</i></a>, 2021, §2.3.2／K. K. Shelemay, P. Jeffery &amp; I. Monson, <a href="https://doi.org/10.1017/S0261127900000140" target="_blank" rel="noopener noreferrer">“Oral and Written Transmission in Ethiopian Christian Chant”</a>, <i>Early Music History</i> 12, 1993, pp. 55–117。</p>
 <p>聖書本文はエチオピア教会で伝承される本文に拠ります。版・写本により異同があります。進み具合、メモ、カードの記録、書き込みは、お使いのブラウザに保存されます。別の端末や別のサイトとは同期されません。</p>
 <details id="changelog"><summary>更新履歴</summary><ul>
+<li>2026-12-17　「文字表」を再点検。伝統発音で同じ音になる4組9行をすべて強調し、同じ段の対応字と第6段の子音だけの読みを表示。唇軟口蓋音などの確認問題を3問追加。</li>
 <li>2026-12-17　「文字のしくみ」を再点検。第2段の名 ካዕብ も「2番目」を表すことと、重子音の表記を補足。文字を押すと翻字と発音が分かるようにし、確認問題を3問追加。</li>
 <li>2026-12-17　「総合テスト」を点検。完了形の正解が設問に出る不具合を修正し、同じ語形で表せる主語を一つの選択肢にまとめました。マタイ 8:9 の命令形を翻字する記述式3問を追加。</li>
 <li>2026-12-17　「変換ツール」を点検。፥・፦・፨ を区別して相互変換できるようにし、第6段の仮の母音を点線で表示。唇軟口蓋音の変換時の注意、初期例の出典、確認問題3問を追加。</li>
@@ -1508,7 +1511,6 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <li>2026-12-16　「関係節」を点検。直接目的語の受け直しは任意と明記し、<span class="eth">ቦቱ</span> を読解欄も含めて <span class="tr">bottu</span> に統一。作例に2段グロスを付け、主語と目的語を見分ける確認3問を追加。</li>
 <li>2026-12-16　「動詞 3」を点検。<span class="eth">ሖረ</span> の未完了形を <span class="eth">የሐውር</span> <span class="tr">yaḥawwər</span> に訂正。「来い」の性・数を区別し、マタイ 8:9 の命令と応答を読む練習と確認3問を追加。</li>
 <li>2026-12-16　「動詞 2」を点検。3人称女性単数と2人称男性単数の共通形を未完了形と接続法に分け、選んだ動詞に合わせて表示。命令形の母音を説明し、主の祈りの2段グロスと確認問題3問を追加。</li>
-<li>2026-12-16　「動詞 1：完了形」を点検。<span class="eth">ነገረኒ</span> の重子音と強勢を訂正し、<span class="eth">ነገሩኒ</span> と2段グロスで比較。完了形の用法と詩編の版を明記し、記述式で <span class="tr">-kkəmu</span> も正解に。確認問題を3問追加。</li>
 </ul></details>
 </div></footer>
 
@@ -1826,7 +1828,10 @@ l3:{prompt:`ト書き（作例） ${E('ይበል ፡ ካህን')} の ${E('ይ�
 w1:{prompt:`${E('ይኩን')} ${stressed('yəkun',2)} はどの動詞の接続法？`,opts:[`${E('ኮነ')} 〜である`,`${E('ቆመ')} 立つ`,`${E('ሖረ')} 行く`,`${E('ሞተ')} 死ぬ`],ans:0,ex:'主の祈りの ወይኩን「成りますように」。<span data-fixed>マタイ 6:10（ゲエズ語新約、YouVersion 3177）。</span>'},
 fl1:{prompt:`唇軟口蓋音（${E('ቈ ኰ ጐ ኈ')}）の各行で専用の字形がないのはどの段？`,opts:['第2段 u と第7段 o','第1段 a と第4段 ā','第3段 i と第5段 e','第6段 ə だけ'],ans:0,ex:`唇軟口蓋音には第1・3・4・5・6段の5つの形だけがあります：${E('ቈ ቊ ቋ ቌ ቍ')} ${T('qʷa qʷi qʷā qʷe qʷə')}。`},
 fl2:{prompt:`伝統的な文字名が <span class="tr" data-fixed>ʾAlf</span>（ヘブライ文字の ʾālef に対応する名）の文字は？`,opts:[E('አ'),E('ዐ'),E('ሀ'),E('የ')],ans:0,ex:`${E('አ')} ${T('ʾ')} が ʾAlf。${E('ዐ')} ${T('ʿ')} は ʿAyn、${E('ሀ')} ${T('h')} は Hoy、${E('የ')} ${T('y')} は ${T(CONS[17].nm)}。`},
-fl3:{prompt:`${E('ቈ')} の読みは？`,opts:[T('qʷa'),T('kʷa'),T('qo'),T('qu')],ans:0,ex:`${E('ቀ')} ${T('q')} に唇の丸め ʷ が加わった第1段。${T('kʷa')} は ${E('ኰ')}、${T('qo')} は ${E('ቆ')}、${T('qu')} は ${E('ቁ')}。`}});
+fl3:{prompt:`${E('ቈ')} の翻字は？`,opts:[T('qʷa'),T('kʷa'),T('qo'),T('qu')],ans:0,ex:`${E('ቀ')} ${T('q')} に唇の丸め ʷ が加わった第1段。${T('kʷa')} は ${E('ኰ')}、${T('qo')} は ${E('ቆ')}、${T('qu')} は ${E('ቁ')}。`},
+flPair:{prompt:`${E('ሤ')} と同じ第5段で、伝統発音でも同じ音になる字はどれですか。`,opts:['ሴ','ሱ','ሰ','ስ'].map(E),ans:0,ex:`${E('ሤ')} ${T('śe')} と ${E('ሴ')} ${T('se')} はどちらも [se] です。翻字では ${T('ś')} と ${T('s')} を区別します。`},
+flLab:{prompt:`${E('ኈ')} と ${E('ኋ')} の翻字を順に並べたものはどれですか。`,opts:['ḫʷa・ḫʷā','ḫʷā・ḫʷa','ḫʷi・ḫʷe','ḫʷa・ḫʷa'].map(T),ans:0,ex:`${E('ኈ')} は第1段、${E('ኋ')} は第4段です。${T('ḫ')} の後に ${T('ʷ')} があるので、Aethiopica 式でも母音を区別します。`},
+flBare:{prompt:`${E('ሥ')} と ${E('ስ')} をどちらも母音なしで読むとき、翻字は順にどうなりますか。`,opts:['ś・s','s・ś','śə・sə','sə・śə'].map(T),ans:0,ex:`第6段の ${E('ሥ')} は ${E('ሠ')} の行、${E('ስ')} は ${E('ሰ')} の行です。母音がなければ ${T('ə')} を付けずに ${T('ś')} と ${T('s')} に書き分けます。`}});
 Object.assign(GQ,{
 relRole:{prompt:`${E('መጽሐፍ ፡ ዘጸሐፎ ፡ ንጉሥ')}「王が書いた書物」（作例）で、動詞「書いた」の主語は？`,opts:[E('ንጉሥ'),E('መጽሐፍ'),E('ዘ'),T('-o')],ans:0,ex:`書いたのは ${E('ንጉሥ')}「王」です。先行詞の ${E('መጽሐፍ')}「書物」は「書いた」の直接目的語です。`},
 relOmit:{prompt:`「王が書いた書物」（作例）で、書物を指す「それを」を付けずに「書いた」と言うと、${E('ዘ')} に続くのは？`,opts:[E('ጸሐፈ'),E('ጸሐፎ'),E('መጽአ'),E('ነበረ')],ans:0,ex:`${E('ዘጸሐፈ')} ${stressed('za-ṣaḥafa',2)} となります。直接目的語を受け直す -o を付けた形は ${E('ዘጸሐፎ')} です。`},
@@ -1882,7 +1887,7 @@ toolRead:{prompt:`創世記の ${E('ገብረ')}「造った」を機械的に�
 toolDouble:{prompt:`${E('ይትቀደስ')}「聖とされますように」の変換結果 ${T('yətəqadas')} を、祈りの中での読みに直すには？<br><span class="small mut" data-fixed>マタイ 6:9（YouVersion 3177）</span>`,opts:['t の後の母音を取り、d を重ねる','y の後の母音を取り、d を重ねる','t の後の母音を取り、q を重ねる','母音を二つとも残し、d を重ねる'],ans:0,ex:`読みは ${stressed('yətqaddas',2)} です。${E('ይ')} は ${T('yə')}、${E('ት')} は t だけで、${E('ደ')} の d は重ねて読みます。`},
 toolPunct:{prompt:`このツールで ${E('፥')}、${E('፦')}、${E('፨')} をこの順に入力するには、どの記号を使いますか。`,opts:[':　:-　¶',':-　:　¶',':　¶　:-','¶　:-　:'],ans:0,ex:`コロン ${E('፥')} は <code>:</code>、発話を導く ${E('፦')} は <code>:-</code>、段落を区切る ${E('፨')} は <code>¶</code> です。`}
 });
-const CHECKS={tools:['toolRead','toolDouble','toolPunct'],reading:['rdObjects','rdPersons','rdSpeech'],drill:['dr1','dr2','dr3'],memory:['mm1','mm2','mm3'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse'],abugida:['six','abug','gem','ordName','ordN','ordTwin'],fidel:['fl1','fl2','fl3'],sounds:['hm','ej','o4'],numbers:['hund','wsep','num','num11','numScale','numThree'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner'],pronouns:['pro','cop','suf','proCase','proThis','proClause'],preps:['wa','za','em','ppSpace','ppCase','ppTopic'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings'],questions:['q1','q2','q3','qWho','qStop','qWater'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow'],liturgy:['l1','l2','l3','l4','l5','l6','ltCall','ltVoc','ltSplit']};
+const CHECKS={tools:['toolRead','toolDouble','toolPunct'],reading:['rdObjects','rdPersons','rdSpeech'],drill:['dr1','dr2','dr3'],memory:['mm1','mm2','mm3'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse'],abugida:['six','abug','gem','ordName','ordN','ordTwin'],fidel:['fl1','fl2','fl3','flPair','flLab','flBare'],sounds:['hm','ej','o4'],numbers:['hund','wsep','num','num11','numScale','numThree'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner'],pronouns:['pro','cop','suf','proCase','proThis','proClause'],preps:['wa','za','em','ppSpace','ppCase','ppTopic'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings'],questions:['q1','q2','q3','qWho','qStop','qWater'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow'],liturgy:['l1','l2','l3','l4','l5','l6','ltCall','ltVoc','ltSplit']};
 
 /* ---------- lessons & routing ---------- */
 const LES=[['start','はじめに','このサイトの使い方と、ゲエズ語の基本'],['abugida','文字のしくみ','子音＋母音で1文字、7つの段'],['fidel','文字表','26子音×7段を押して確かめる'],['memory','文字の覚え方','8つのこつで182字を覚える'],['write','文字を書こう','なぞって・見て書いて手で覚える'],['drill','読みの練習','文字と単語を読む・書くクイズ'],['sounds','発音','伝統的発音と再建音'],['numbers','数字と句読点','፩ ፪ ፫ と ፡ ።、数字変換'],['nouns','名詞','性・数・格と「〜の」'],['adjectives','形容詞と一致','性と数をそろえる'],['pronouns','代名詞と名詞文','「私・あなた・彼」と「AはB」'],['preps','前置詞と接語','ወ ዘ ለ በ などくっつく語'],['questions','疑問・否定・接語','誰・何・なぜ、〜ではない'],['perfect','動詞 1 完了形','語根と10の人称形'],['imperfect','動詞 2 未完了形ほか','現在・未来、願い、命令'],['weak','動詞 3 いろいろな動詞','中空・弱子音・喉音の動詞'],['relative','関係節','ዘ・እንተ・እለ で名詞を説明する'],['roots','語根と派生','3子音から広がる語の家族'],['reading','読んでみよう','創世記・詩編・福音書・主の祈り'],['liturgy','典礼のことば','いまも唱えられる祈りの言葉'],['words','単語帳','基本語彙のフラッシュカード'],['tools','変換ツール','ローマ字 ⇄ ゲエズ文字'],['test','総合テスト','12問で力試し']];
@@ -1964,25 +1969,30 @@ vowRow();
 
 /* ---------- 2: fidel table ---------- */
 let fG='',fCol=-1,fSel={ci:19,o:0};
+/* 同じ音になる行は、代表の行からもほかの行を参照する。 */
+const fPeers=c=>CONS.filter(x=>x!==c&&(x.mg||ch(x.cp))===(c.mg||ch(c.cp)));
+const fMatch=c=>fG==='mrg'?fPeers(c).length>0:c.grp.includes(fG);
 function fRender(){const st=$('#fShowT').checked;
 const head='<thead><tr><th></th>'+ORD.map((o,k)=>`<th><button class="colh" type="button" data-col="${k}" aria-pressed="${k===fCol}">${k+1}<span class="tr">${VOW[k]}</span></button></th>`).join('')+'</tr></thead>';
-const cell=(g,lat,attrs,cls)=>`<td><button class="syl ${cls}" type="button" ${attrs} aria-label="${esc(lat)}">${g}${st?`<small>${esc(lat)}</small>`:''}</button></td>`;
-$('#fTab').innerHTML='<table class="ftab">'+head+'<tbody>'+CONS.map((c,i)=>`<tr><th class="rowh">${esc(c.t)}</th>`+VOW.map((v,o)=>cell(ch(c.cp+o),c.t+v,`data-ci="${i}" data-o="${o}"`,(fG&&c.grp.includes(fG)?'hl ':'')+(o===fCol?'col ':'')+(fSel.ci===i&&fSel.o===o?'sel':''))).join('')+'</tr>').join('')+'</tbody></table>';
-$('#fLab').innerHTML='<table class="ftab">'+head+'<tbody>'+LAB.map((c,i)=>`<tr><th class="rowh">${esc(c.t)}</th>`+VOW.map((v,o)=>LABO[v]===o?cell(ch(c.cp+o),c.t+v,`data-li="${i}" data-o="${o}"`,(fG==='gut'&&c.t==='ḫʷ'||fG==='emp'&&c.t==='qʷ'?'hl ':'')+(o===fCol?'col ':'')+(fSel.li===i&&fSel.o===o?'sel':'')):'<td><span class="syl nil"></span></td>').join('')+'</tr>').join('')+'</tbody></table>'}
+const cell=(g,lat,attrs,cls)=>`<td><button class="syl ${cls}" type="button" ${attrs} aria-pressed="${cls.includes('sel')}" aria-label="${esc(lat)}">${g}${st?`<small>${esc(lat)}</small>`:''}</button></td>`;
+$('#fTab').innerHTML='<table class="ftab">'+head+'<tbody>'+CONS.map((c,i)=>`<tr><th class="rowh">${esc(c.t)}</th>`+VOW.map((v,o)=>cell(ch(c.cp+o),c.t+v,`data-ci="${i}" data-o="${o}"`,(fMatch(c)?'hl ':'')+(o===fCol?'col ':'')+(fSel.ci===i&&fSel.o===o?'sel':''))).join('')+'</tr>').join('')+'</tbody></table>';
+$('#fLab').innerHTML='<table class="ftab">'+head+'<tbody>'+LAB.map((c,i)=>`<tr><th class="rowh">${esc(c.t)}</th>`+VOW.map((v,o)=>LABO[v]===o?cell(ch(c.cp+o),c.t+v,`data-li="${i}" data-o="${o}"`,(fG==='emp'&&c.t==='qʷ'?'hl ':'')+(o===fCol?'col ':'')+(fSel.li===i&&fSel.o===o?'sel':'')):'<td><span class="syl nil"></span></td>').join('')+'</tr>').join('')+'</tbody></table>'}
 function fDetail(){const o=fSel.o,v=VOW[o];let c,g,nm,rec,mg;
-if(fSel.li!==undefined){c=LAB[fSel.li];g=ch(c.cp+o);nm='—（唇軟口蓋音）';rec=c.rec}else{c=CONS[fSel.ci];g=ch(c.cp+o);nm=c.nm;rec=c.rec;mg=sameOrder(c,o)}
+if(fSel.li!==undefined){c=LAB[fSel.li];g=ch(c.cp+o);nm='—（唇軟口蓋音）';rec=c.rec}else{c=CONS[fSel.ci];g=ch(c.cp+o);nm=c.nm;rec=c.rec;mg=fPeers(c).map(x=>ch(x.cp+o)).join('・')}
 const phon=readIPA(c,v);
-$('#fDet').innerHTML=`<div class="fbig">${g}</div><div><div class="ftr">${esc(c.t+v)}${c.nm?`<span class="fmini fname">文字名 ${esc(c.nm)}</span>`:""}</div><div class="fmini fpron">第${o+1}段・${phon}<br>${kana(c.k,c.t,v)}${v==='ə'?'（または子音のみ）':''}${mg?`<br>伝統発音は ${E(mg)} と同じ`:''}</div></div><dl>
+$('#fDet').innerHTML=`<div class="fbig">${g}</div><div><div class="ftr">${esc(c.t+v)}${v==='ə'?' ／ '+esc(c.t):''}${c.nm?`<span class="fmini fname">文字名 ${esc(c.nm)}</span>`:""}</div><div class="fmini fpron">第${o+1}段・${phon}<br>${kana(c.k,c.t,v)}${v==='ə'?'（または子音のみ）':''}${mg?`<br>同じ段・同じ音　${E(mg)}`:''}</div></div><dl>
 <dt>段</dt><dd>第${o+1}段 ${E(ORD[o].g)}</dd>
 <dt>伝統発音</dt><dd>${phon}</dd>
 <dt>カナ目安</dt><dd>${kana(c.k,c.t,v)}${v==='ə'?'（または子音のみ）':''}</dd>
 ${rec?`<dt>再建音</dt><dd>${esc(rec)}</dd>`:''}
-${mg?`<dt>注意</dt><dd>伝統発音では ${E(mg)} と同じ音</dd>`:''}
+${mg?`<dt>同じ段・同じ音</dt><dd>${E(mg)}</dd>`:''}
 <dt>文字名</dt><dd>${T(nm)}</dd></dl><p class="small mut fnote" style="margin:0">文字名には異形があります。ここでは <span class="eth">ገምል</span> ${T(CONS[19].nm)}、<span class="eth">የመን</span> ${T(CONS[17].nm)} などの形を用います（<a href="https://www.geez.org/Entities/" target="_blank" rel="noopener noreferrer">Ethiopic Entity Names の文字名対照表</a>参照）。ヘブライ語の文字名と比べてみましょう。</p>`}
 $('#fTab').addEventListener('click',fClick);$('#fLab').addEventListener('click',fClick);
-function fClick(e){const col=e.target.closest('.colh');if(col){fCol=fCol===+col.dataset.col?-1:+col.dataset.col;fRender();return}
+function fClick(e){const col=e.target.closest('.colh');if(col){fCol=fCol===+col.dataset.col?-1:+col.dataset.col;$$('#L-fidel .colh').forEach(h=>h.setAttribute('aria-pressed',+h.dataset.col===fCol));$$('#L-fidel button.syl').forEach(x=>x.classList.toggle('col',+x.dataset.o===fCol));return}
 const b=e.target.closest('.syl');if(!b||b.classList.contains('nil'))return;
-fSel=b.dataset.li!==undefined?{li:+b.dataset.li,o:+b.dataset.o}:{ci:+b.dataset.ci,o:+b.dataset.o};fRender();fDetail()}
+fSel=b.dataset.li!==undefined?{li:+b.dataset.li,o:+b.dataset.o}:{ci:+b.dataset.ci,o:+b.dataset.o};const prev=$('#L-fidel .syl.sel');
+if(prev){prev.classList.remove('sel');prev.setAttribute('aria-pressed','false')}
+b.classList.add('sel');b.setAttribute('aria-pressed','true');fDetail()}
 $('#fFilter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fG=b.dataset.g;$$('#fFilter button').forEach(x=>x.setAttribute('aria-pressed',x===b));fRender()});
 $('#fShowT').addEventListener('change',fRender);
 fRender();fDetail();
