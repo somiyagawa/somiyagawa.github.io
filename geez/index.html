@@ -7,13 +7,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Gentium+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+<script>try{const m=localStorage.getItem('geez-theme-v1');if(m==='dark'||m==='light')document.documentElement.dataset.theme=m}catch(e){}</script>
 <style>
 /* VOICE everyday learning: calm, exact, encouraging
    IDEA an Ethiopian church manuscript: black text, red rubrics, a woven ḥarag band
    PICTURE the abugida itself: one consonant fanned into its seven vowel orders, large and touchable
    COLOUR white ground, near-black ink, manuscript red field, ḥarag gold, scribe-blue for transliteration
    TYPE Noto Serif Ethiopic for fidäl, Gentium Plus for transliteration, BIZ UDPGothic for Japanese
-   LAYOUT red title band + woven border, sticky lesson rail, one lesson per view; stacks to one column under 860px */
+   LAYOUT red title band + woven border, sticky course sidebar, one lesson per view; stacks to one column under 860px */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#141113);--ink:light-dark(#18120f,#f2ede7);--mut:light-dark(#3d332d,#e0d7cf);
 --red:light-dark(#b0121b,#ff7d75);--band:light-dark(#a3111a,#4b0b10);--gold:#f2b51c;
@@ -38,21 +39,6 @@ a{color:var(--blue)}
 .mut{color:var(--mut)}
 .small{font-size:14px}
 .amb{opacity:.45}
-.top{background:var(--band);color:#fff}
-.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding-top:clamp(24px,3.4vw,44px);padding-bottom:clamp(18px,2.6vw,30px)}
-.top p{font-size:17px;max-width:46ch;margin:0}
-.top .prog{margin-top:10px;font-size:14px;opacity:.9}
-.seal{text-align:center;color:var(--gold);line-height:1}
-.seal .eth{display:block;font-size:clamp(60px,10vw,116px);font-weight:700;line-height:1.1}
-.seal .tr{color:#fff;font-size:18px;opacity:.85}
-.harag{display:block;width:100%;height:24px}
-nav.rail{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
-nav.rail .row{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:thin}
-nav.rail a{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:4px 13px;border-radius:999px;text-decoration:none;color:var(--ink);font-size:15px;border:1px solid var(--line);white-space:nowrap;background:var(--bg)}
-nav.rail a .n{font-weight:700;color:var(--red)}
-nav.rail a.done::after{content:"✓";color:var(--blue);font-weight:700}
-nav.rail a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-nav.rail a[aria-current=page] .n{color:var(--gold)}
 nav.rail a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .lesson{display:none}
 .lesson.on{display:block}
@@ -224,7 +210,6 @@ body.annotating .anno-cv{pointer-events:auto;touch-action:none;cursor:crosshair}
 body.annotating .anote{pointer-events:auto}
 body.annotating .anote[contenteditable=true]{outline:2px dashed currentColor;cursor:text}
 body.anno-hide .anno-cv,body.anno-hide .anno-notes{display:none}
-.afab{position:fixed;right:16px;bottom:16px;z-index:60;font:inherit;font-size:16px;font-weight:700;min-height:48px;padding:8px 18px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
 .afab[hidden]{display:none}
 .abar{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:61;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;width:max-content;max-width:calc(100% - 16px);padding:8px 10px;border-radius:16px;background:var(--bg);border:1.5px solid var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .abar[hidden]{display:none}
@@ -359,8 +344,6 @@ details.teach summary{cursor:pointer;font-weight:700;font-size:18px;min-height:4
 .fgrid{grid-template-columns:minmax(0,1fr)}
 .fdet{position:sticky;top:auto;bottom:0;z-index:5;grid-template-columns:auto minmax(0,1fr);align-items:center;padding:10px 58px 10px 10px;box-shadow:0 -6px 18px rgba(0,0,0,.12)}
 .fdet .fbig{font-size:60px;padding:0 6px;border:0}
-body:has(#L-fidel.on,#L-write.on,#L-drill.on) .afab{width:48px;padding:0;font-size:23px}
-body:has(#L-fidel.on,#L-write.on,#L-drill.on) .afab span{display:none}
 .fdet .ftr{font-size:22px;text-align:left}
 .fdet dl,.fdet .fnote{display:none}
 .fdet .fbig{background:none}
@@ -370,10 +353,6 @@ body:has(#L-fidel.on,#L-write.on,#L-drill.on) .afab span{display:none}
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
 body{font-size:16px}
-.top .wrap{grid-template-columns:minmax(0,1fr) auto}
-.seal .tr{display:none}
-.seal .eth{font-size:50px}
-h1{font-size:34px}
 .picker.one{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
 .picker.one button{flex:none}
 .ftab{border-spacing:2px}
@@ -439,33 +418,258 @@ table.compare{font-size:15px}
 .switchbar button{padding-inline:4px}
 #stressOn{width:14px;height:14px}
 }
+/* 学習画面 */
+:root{
+--paper:light-dark(#f8f8f6,#16171a);--bg:light-dark(#fff,#212226);
+--ink:light-dark(#242329,#f6f3ef);--mut:light-dark(#555860,#c3c5ce);
+--line:light-dark(#e4e3e0,#404149);--pan:light-dark(#f5f5f4,#2b2c31);
+--red:light-dark(#a9232e,#ff918c);--band:light-dark(#ac2530,#a72d3a);--blush:light-dark(#fcecea,#46262d);
+--blue:light-dark(#2b5193,#a7c8ff);--shade:0 2px 5px #321a1005,0 7px 24px #34221d05;
+--bar:72px;--side:clamp(248px,20vw,290px);--gutter:clamp(26px,3.4vw,60px)}
+body{background:var(--paper);line-height:1.85}
+html{scroll-padding-top:calc(var(--bar) + 14px)}
+html:has(#courseMenu[open]){overflow:hidden}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button,a,input{touch-action:manipulation}
+.ui{flex:none;vertical-align:middle}
+.skip{position:fixed;top:-110px;left:16px;z-index:80;background:var(--bg);padding:10px}
+.skip:focus{top:10px}
+.mast{display:flex;align-items:center;position:sticky;top:0;z-index:50;height:var(--bar);background:var(--bg);border-bottom:1px solid var(--line);padding-right:24px;gap:18px}
+.brandRow,.brand,.actions,.action,#schemeHelp{display:flex;align-items:center}
+.brandRow{padding-left:26px;min-width:var(--side)}
+.brand{font-size:21px;font-weight:700;letter-spacing:.025em;color:var(--ink);text-decoration:none;gap:11px;white-space:nowrap}
+.actions{gap:12px}
+.action,#schemeHelp{justify-content:center;gap:7px;min-height:40px;border:0;background:none;color:var(--ink);font:700 14px/1.3 var(--ja);padding:0 10px;border-radius:10px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.action:hover,#schemeHelp:hover{background:var(--pan);color:var(--red)}
+#menuBtn,#menuClose,.action[hidden],#themeBtn[aria-pressed=true] .ui-moon,#themeBtn[aria-pressed=false] .ui-sun{display:none}
+.afab{position:static;border:1px solid var(--line);box-shadow:0 1px 2px #23140b08;padding-inline:14px}
+#themeBtn{width:40px}
+.switchbar{margin-left:auto;padding:0;gap:18px}
+.toolLabel{color:var(--mut);font-weight:700;margin-right:-8px}
+.schoice{padding:3px;border:0;border-radius:10px}
+.schoice button{font-weight:400;color:var(--mut);white-space:nowrap}
+.schoice button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 4px #0002;color:var(--red);font-weight:700}
+#schemeHelp{margin-left:0;font-weight:400}
+#schemeHelp .ui{width:17px}
+.accentToggle{gap:9px}
+#stressOn{appearance:none;flex:none;width:36px;height:21px;border:1px solid var(--mut);border-radius:15px;background:var(--mut);display:flex;align-items:center;padding:2px}
+#stressOn:checked{background:var(--band);border-color:var(--band);justify-content:flex-end}
+#stressOn:before{content:"";display:block;background:#fff;width:15px;height:15px;border-radius:100%}
+#wordSample{white-space:nowrap}
+#desktopMenu{position:fixed;inset:var(--bar) auto 0 0;width:var(--side);border-right:1px solid var(--line);z-index:31}
+#courseMenu{position:fixed;inset:0 auto 0 0;margin:0;width:min(315px,90vw);height:100dvh;max-height:100%;padding:0;border:0;background:var(--bg);color:var(--ink)}
+#courseMenu::backdrop{background:#19151b80}
+nav.rail{display:flex;flex-direction:column;height:100%;background:var(--bg)}
+.courseTop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:23px 24px 20px;gap:9px;font-size:14px}
+#progTxt{color:var(--mut);font:600 14px/1.3 var(--ja);font-variant-numeric:tabular-nums}
+.meter{width:100%;height:6px;border-radius:5px;background:var(--line);overflow:hidden}
+#progBar{height:100%;border-radius:inherit;background:var(--band)}
+#rail{position:relative;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:0 13px 36px;flex:1}
+#rail h3{margin:21px 12px 7px;display:flex;align-items:center;gap:9px;font-size:14px;color:var(--mut);line-height:24px;letter-spacing:.045em}
+#rail h3 .ui{color:var(--red);width:18px}
+#rail a{display:flex;gap:10px;align-items:center;padding:8px 9px;min-height:42px;border-radius:9px;color:var(--ink);font-size:15px;line-height:1.5;text-decoration:none}
+#rail a:hover{background:var(--pan)}
+#rail .n{font:bold 13px/1.5 var(--ja);text-align:center;flex:0 0 25px;color:var(--mut);font-variant-numeric:tabular-nums}
+#rail a[aria-current]{color:var(--red);background:var(--blush);font-weight:700}
+#rail a[aria-current] .n{color:inherit}
+#rail a.done::after{content:"✓";margin-left:auto;font-weight:700;color:var(--blue)}
+main,footer{margin-left:var(--side)}
+main:focus{outline:none}
+.wrap{max-width:calc(1100px + 2 * var(--gutter));padding-inline:var(--gutter)}
+.cover{display:none;padding-top:28px}
+main:has(#L-start.on) .cover{display:block}
+.top{border-radius:19px;position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;min-height:192px;background:linear-gradient(112deg,#891824,#b82d32 57%,#8c1824);color:#fff;box-shadow:var(--shade)}
+.texture{position:absolute;inset:0;opacity:.16;mask-image:linear-gradient(105deg,transparent 12%,#000 76%);z-index:-1}
+.coverText{padding:26px 35% 31px 4.5%}
+.kicker{display:flex;align-items:center;gap:11px;color:#ffe4a4;font-size:14px;font-weight:700;letter-spacing:.15em}
+.kicker::before{content:"";width:32px;height:2px;background:currentColor}
+h1{font-size:clamp(38px,3.6vw,52px);letter-spacing:.055em;line-height:1.3;margin:6px 0 11px}
+.top p{font-size:16px;line-height:1.7;max-width:none;margin:0;color:#fff6ee;text-wrap:balance}
+.harag{position:absolute;bottom:0;width:100%;height:13px;opacity:.9}
+.seal{position:absolute;right:19%;top:50%;transform:translate(50%,-50%);display:grid;place-items:center;color:#ffe1a0;line-height:1;gap:7px}
+.lace{position:absolute;width:clamp(278px,25vw,354px);max-width:none;z-index:-1;opacity:.86}
+.seal .eth{font-weight:600;font-size:clamp(43px,3.9vw,55px)}
+.seal .tr{color:#fff2d9;font-size:19px;letter-spacing:.07em}
+.lesson>.wrap{padding-block:34px 60px}
+h2{font-size:clamp(26px,2.4vw,35px);letter-spacing:.015em;line-height:1.5;margin:0 0 8px;text-wrap:pretty}
+h2 .no{display:inline-flex;align-items:center;vertical-align:middle;gap:3px;font:700 14px/1.4 var(--ja);background:var(--blush);padding:5px 10px;border-radius:7px;margin:0 14px 4px 0}
+h2 .no:before{content:"第"}h2 .no:after{content:"課"}
+#L-start h2{font-size:clamp(24px,2.05vw,30px)}
+#L-start h2 .no:before,#L-start h2 .no:after{content:none}
+.goal{font-size:17px;line-height:1.8;max-width:49em;margin-bottom:21px}
+h3{line-height:1.55}
+.lesson>.wrap>h3{position:relative;padding-left:15px}
+.lesson>.wrap>h3:before{content:"";height:.95em;position:absolute;left:0;top:.3em;width:4px;border-radius:4px;background:var(--red)}
+.card,.flash,.map a,.facts div{background:var(--bg);box-shadow:var(--shade);border:1px solid var(--line);border-radius:16px}
+.facts div{padding:17px}
+.facts b{color:var(--red);margin-bottom:7px}
+.map a{padding:16px}
+.tbl th{background:var(--pan);vertical-align:middle}
+@media(min-width:601px){.tbl td,.tbl th{padding-block:12px}}
+@media(max-width:600px){.stack td{padding-block:5px;overflow-wrap:anywhere}.stack td:before{flex-shrink:0}.fdet{padding-right:12px}}
+.tbl tr:hover td{background:color-mix(in srgb,var(--blue) 4%,transparent)}
+.w,.opt{background:var(--bg)}
+.w .t{font-size:20px}
+.w .gl{font-size:15px}
+.w .ja{font-size:15px}
+.btn{border:1px solid var(--line);font-weight:700}
+.btn.pri,.picker button[aria-pressed=true]{background:var(--band);border-color:var(--band)}
+.lnav a{white-space:normal;overflow-wrap:anywhere}
+.chip:not([aria-pressed=true]):hover,.picker button:not([aria-pressed=true]):hover,.exc:hover,button.w:hover,.map a:hover,.btn:not(.pri):hover{border-color:var(--red);background:var(--blush)}
+footer .wrap{padding-bottom:44px}
+footer summary:before{content:"＋";margin-right:8px}
+footer details[open] summary:before{content:"−"}
+.explore{padding:24px 26px 22px}
+.stepTitle{display:flex;align-items:center;gap:10px;margin:0 0 13px;font-size:17px;font-weight:700}
+.stepTitle span{color:var(--red);font:700 14px var(--ja);font-variant-numeric:tabular-nums}
+.stepTitle:after{content:"";height:1px;background:var(--line);flex:1;margin-left:5px}
+#exPick{display:grid;grid-template-columns:repeat(13,1fr);gap:7px;margin:0 0 23px;padding:0}
+#exPick button{width:100%;height:46px;font-size:25px;border-radius:9px;line-height:1.2}
+#exPick button:not([aria-pressed=true]):not(:hover){background:var(--pan);border-color:transparent}
+#exCards{margin:0 0 15px;gap:10px}
+.exc{padding:11px 0 12px;gap:1px;border-radius:12px;min-height:44px}
+.exc .eg{font-size:clamp(40px,4.5vw,66px);line-height:1.3}
+.exc .et{font-size:22px}
+.exc .en{font-size:14px}
+.exc[aria-pressed=true]{color:var(--red);background:var(--blush);box-shadow:inset 0 0 0 1px var(--red)}
+.explain{display:flex;align-items:baseline;gap:10px;border-radius:10px;padding:12px 16px;background:light-dark(#fff7e8,#372e23)}
+.explain .ui{color:light-dark(#88561a,#ffd891);align-self:flex-start;margin-top:4px}
+#exInfo{min-height:0;max-width:none;margin:0;font-size:16px;line-height:1.8}
+@media(min-width:901px){.fdet{top:calc(var(--bar) + 15px)}}
+@media(max-width:1220px){#wordSample,.toolLabel{display:none}.mast{gap:12px}.switchbar{gap:12px}.actions{gap:8px}}
+@media(max-width:1100px){.schoice button span{display:none}.coverText{padding-right:34%}.top p{font-size:15px}.explore{padding:20px}#exPick{gap:5px}.two{grid-template-columns:1fr}.tbl{font-size:15px}}
+@media(max-width:1030px){
+:root{--side:0px;--gutter:4vw;--bar:66px}
+#desktopMenu{display:none}
+#menuBtn,#menuClose{display:flex}
+#menuBtn{padding-left:0}
+.brandRow{gap:14px;padding-left:18px}
+.brand{font-size:19px}
+.brand svg{width:32px;height:32px}
+.mast{padding-right:14px}
+.actions{gap:4px}.switchbar{gap:8px}
+.afab span{display:none}#afab{padding:0;width:40px}
+.courseTop{padding:15px 16px 20px 22px}
+#rail a{min-height:46px}
+#rail{padding-inline:14px}
+}
+@media(max-width:820px){
+:root{--bar:106px}
+.mast{display:grid;grid-template-columns:1fr auto;grid-template-rows:56px 49px;gap:0;padding:0 15px}
+.brandRow{padding:0}
+.actions{grid-area:1/2}
+.switchbar{grid-area:2/1/3/3;margin:0;justify-content:space-between;padding:0 0 6px;gap:7px;font-size:14px}
+#schemeHelp{font-size:14px;padding-inline:0}
+.schoice button{min-height:35px;padding:4px 10px}
+.brand{gap:7px}
+.cover{padding-top:18px}
+.top{min-height:166px}
+.seal{right:18%}
+.lace{width:246px}
+.seal .eth{font-size:38px}
+.seal .tr{font-size:17px}
+.lesson>.wrap{padding-top:24px}
+#exCards{gap:6px}
+#exPick button{padding:0}
+}
+@media(max-width:650px){
+:root{--gutter:max(12px,4vw)}
+.brandRow{gap:9px}
+.brand{font-size:18px}
+#menuBtn{font-size:13px;gap:4px}
+#menuBtn .ui{width:19px}
+#schemeHelp .ui{display:none}
+#schemeHelp{font-size:13px}
+.switchbar{gap:4px;font-size:13px}
+.schoice button{padding-inline:8px}
+#stressOn{width:31px;height:19px}
+#stressOn:before{width:13px;height:13px}
+.accentToggle{gap:5px}
+.cover{padding-top:14px}
+.coverText{padding:16px 39% 21px 5%}
+.top{min-height:145px;border-radius:14px}
+.top p{font-size:13px;line-height:1.65}
+.kicker{font-size:11px;gap:6px}
+.kicker:before{width:19px}
+h1{font-size:clamp(23px,7.1vw,36px);margin:4px 0 6px}
+.seal{right:16.5%;gap:4px}
+.seal .eth{font-size:7vw}
+.seal .tr{font-size:14px;display:block}
+.lace{width:44vw}
+h2,#L-start h2{font-size:clamp(20px,5.1vw,25px)}
+h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
+.goal{font-size:15px;margin-bottom:16px}
+.lesson>.wrap>h3{font-size:19px}
+.explore{padding:15px 12px 13px}
+.stepTitle{font-size:15px;gap:7px;margin-bottom:10px}
+#exPick{grid-template-columns:repeat(7,1fr);margin-bottom:18px}
+#exPick button{height:44px;font-size:22px}
+#exCards{gap:3px;margin-bottom:12px}
+.exc{padding:8px 0;border-radius:8px}
+.exc .eg{font-size:7.7vw}
+.exc .et{font-size:18px}
+.exc .en{font-size:clamp(11px,2.8vw,14px)}
+.explain{gap:6px;padding:9px}
+.explain .ui{width:16px;height:16px}
+#exInfo{font-size:15px}
+.lnav{display:grid;grid-template-columns:1fr 1fr}
+.lnav button{grid-area:1/1/2/3}
+.lnav a{font-size:14px;justify-content:center;padding:6px}
+}
+@media(max-width:374px){
+.mast{padding-inline:8px}.switchbar,#schemeHelp{font-size:12px}
+.schoice button{padding-inline:5px}.brand{font-size:16px}.brand svg{width:28px}.brandRow{gap:3px}
+#menuBtn{padding-right:6px}
+#L-start h2{font-size:18px}
+#exCards{grid-template-columns:repeat(4,1fr);gap:5px}
+.exc .eg{font-size:33px}
+.top p{font-size:12px}
+}
+@media(forced-colors:active){#stressOn{appearance:auto}#rail [aria-current],button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}}
+
+@media(max-width:650px){.top p{max-width:15em;text-wrap:balance}}
+@media(min-width:651px) and (max-width:780px){.coverText{padding-right:39%}}
+@media(min-width:1031px) and (max-width:1100px){.coverText{padding-right:39%}}
+.abar .pri{background:var(--band);border-color:var(--band)}
+.anno-cv{max-width:100%}
+.anno-notes{overflow-x:clip}
+.anote{overflow-wrap:anywhere;max-width:min(22em,90%)}
+#rail{scroll-padding:16px}
+@media(min-width:1031px) and (max-width:1150px){#rail a{font-size:14px}}
+@media(max-width:374px){.syl{min-width:0}.ftab td{padding:0}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
-<header class="top">
-<div class="wrap">
-<div>
-<h1>ゲエズ語入門</h1>
-<p>古典エチオピア語 <span class="eth">ግዕዝ</span> を、文字の読み方から聖書テクストの読解まで、触りながら一歩ずつ。</p>
-<p class="prog" id="progTxt"></p>
+<a class="skip" href="#study">本文へ移動</a>
+<header class="mast">
+<div class="brandRow">
+<button class="action" id="menuBtn" aria-haspopup="dialog" aria-controls="courseMenu" type="button"><svg class="ui ui-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>目次</button>
+<a class="brand" href="#start"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#a4232b" rx="11"/><path d="M7 11Q14 10 20 14Q26 10 33 11V29Q26 28 20 32Q14 28 7 29Z" fill="#fff8ee"/><path d="M20 14v18" stroke="#a4232b" stroke-width="2"/><path d="M20 5l4 4-4 4-4-4Z" fill="#ffcd76"/><path d="M10 15l7 1.6M10 19l7 1.6M10 23l7 1.6M30 15l-7 1.6M30 19l-7 1.6M30 23l-7 1.6" stroke="#b8443f" stroke-width="1.3"/></svg>ゲエズ語入門</a>
 </div>
-<div class="seal" aria-hidden="true"><span class="eth">ግዕዝ</span><span class="tr">gəʿəz</span></div>
-</div>
-</header>
-<svg class="harag" aria-hidden="true" focusable="false"><defs><pattern id="hp" width="36" height="24" patternUnits="userSpaceOnUse"><rect width="36" height="24" fill="var(--band)"/><path d="M0 6C9 6 9 18 18 18S27 6 36 6" fill="none" stroke="#2a0709" stroke-width="6"/><path d="M0 6C9 6 9 18 18 18S27 6 36 6" fill="none" stroke="var(--gold)" stroke-width="3"/><path d="M0 18C9 18 9 6 18 6S27 18 36 18" fill="none" stroke="#2a0709" stroke-width="6"/><path d="M0 18C9 18 9 6 18 6S27 18 36 18" fill="none" stroke="#ffffff" stroke-width="3"/><circle cx="18" cy="12" r="2" fill="var(--gold)"/></pattern></defs><rect width="100%" height="24" fill="url(#hp)"/></svg>
-
-<nav class="rail" aria-label="レッスン"><div class="row" id="rail"></div>
-<div class="switchbar wrap" aria-label="翻字と発音の設定">
+<div class="switchbar" aria-label="翻字と発音の設定">
+<span class="toolLabel">翻字</span>
 <div class="schoice" role="group" aria-label="翻字方式">
 <button type="button" data-scheme="book" aria-pressed="false">教材式<span> a ā ə</span></button>
 <button type="button" data-scheme="aeth" aria-pressed="true">Aethiopica<span> ä a ǝ</span></button>
 </div>
 <label class="accentToggle"><input type="checkbox" id="stressOn" checked>アクセント</label>
 <span id="wordSample" aria-live="polite"><span class="eth">ነገረ</span> <span class="tr">nag<span class="stress">a</span>ra</span></span>
-<button type="button" id="schemeHelp" aria-haspopup="dialog" aria-controls="schemeGuide">対照表<span>と解説</span></button>
-</div></nav>
+<button type="button" id="schemeHelp" aria-haspopup="dialog" aria-controls="schemeGuide"><svg class="ui ui-guide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M10 4v16"/></svg>対照表</button>
+</div>
+<div class="actions">
+<button class="action" id="themeBtn" type="button" aria-label="ダークモード" aria-pressed="false"><svg class="ui ui-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9.1 9.1 0 1 0 11 11Z"/></svg><svg class="ui ui-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button>
+<button class="action afab" title="ページに書き込む" type="button" id="afab" aria-label="ページに書き込む"><svg class="ui ui-pen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 16-1 5 5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0zM14 6l4 4M3 21h8"/></svg><span>書き込む</span></button>
+</div></header>
+<dialog id="courseMenu" aria-label="目次"></dialog>
+<aside id="desktopMenu">
+<nav class="rail" aria-label="レッスン">
+<div class="courseTop"><strong>学習の進み具合</strong><span id="progTxt"></span><button type="button" id="menuClose" class="action" aria-label="目次を閉じる"><svg class="ui ui-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+<div class="meter" aria-hidden="true"><div id="progBar"></div></div></div>
+<div class="row" id="rail"></div>
+</nav>
+</aside>
 <dialog id="schemeGuide" aria-labelledby="schemeTitle">
 <div class="guideTop"><h2 id="schemeTitle">翻字とアクセント</h2><button type="button" id="guideClose" autofocus>閉じる</button></div>
 <p>初回は Aethiopica 式で開きます。画面上部のボタンで全課の翻字とローマ字入力を切り替えると、次回も同じブラウザでその方式が使えます。同じ音でも、文献によって母音の書き方が違います。</p>
@@ -484,16 +688,39 @@ table.compare{font-size:15px}
 <p class="small mut">教材式は Lambdin（1978）の第1・4段の表記を採り、第5・6段には原著の <span class="tr">ē e</span> に代えて <span class="tr">e ə</span> を用います（Tropper &amp; Hasselbach-Andee 2021、3.2.4節）。対照には <a href="https://journals.sub.uni-hamburg.de/toc-aethiopica/Miscellaneous/Aethiopica_Transliteration.pdf" target="_blank" rel="noopener noreferrer">『Aethiopica』翻字表（1〜3頁）</a>を参照しました。</p>
 </dialog>
 
-<main>
+<main id="study" tabindex="-1">
+<div class="cover wrap">
+<div class="top">
+<svg class="texture" width="100%" height="100%" aria-hidden="true"><defs><pattern id="tile" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M0 0 48 48M0 48 48 0M24 0 48 24 24 48 0 24Z M16 16h16v16H16Z" fill="none" stroke="#ffce8a" stroke-width=".8"/><path d="M24 19l5 5-5 5-5-5Z" fill="#ffce8a"/></pattern></defs><rect width="100%" height="100%" fill="url(#tile)"/></svg>
+<div class="coverText"><div class="kicker">古典エチオピア語</div>
+<h1>ゲエズ語入門</h1>
+<p>文字の読み方から、聖書テクストの読解まで。<wbr>触りながら一歩ずつ。</p></div>
+<div class="seal" aria-hidden="true"><svg class="lace" viewBox="-160 -160 320 320" aria-hidden="true" fill="none" stroke="currentColor">
+<defs>
+<g id="petal"><path d="M0-76 -24-100 0-137 24-100Z M0-84 -18-101 0-128 18-101Z" stroke-width="1.25"/>
+<path d="M0-91 -9-101 0-115 9-101Z" fill="currentColor" opacity=".7"/><path d="M0-141v-12m-4 6h8" stroke-width="1.5"/>
+<circle cy="-147" r="8" stroke-width=".7"/></g>
+<g id="petal4"><use href="#petal" transform="rotate(0)"/><use href="#petal" transform="rotate(22.5)"/><use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(67.5)"/></g>
+<g id="rose"><use href="#petal4" transform="rotate(0)"/><use href="#petal4" transform="rotate(90)"/><use href="#petal4" transform="rotate(180)"/><use href="#petal4" transform="rotate(270)"/></g>
+</defs>
+<circle r="158" opacity=".6"/><circle r="136" stroke-dasharray="1 5" stroke-width="3"/>
+<use href="#rose" opacity=".8"/><use href="#rose" transform="rotate(11.25) scale(.892)" opacity=".55"/>
+<circle r="78" stroke-width="1.5"/><circle r="73" stroke-dasharray="2 4" stroke-width="2"/><circle r="69"/>
+<path d="m-5-43 5-6 5 6-5 6Z M-28-43h18M10-43h18" fill="currentColor"/>
+</svg><span class="eth">ግዕዝ</span><span class="tr">gəʿəz</span></div>
+<svg class="harag" aria-hidden="true" focusable="false"><defs><pattern id="hp" width="36" height="24" patternTransform="scale(.52)" patternUnits="userSpaceOnUse"><rect width="36" height="24" fill="none"/><path d="M0 6C9 6 9 18 18 18S27 6 36 6" fill="none" stroke="#811925" stroke-width="6"/><path d="M0 6C9 6 9 18 18 18S27 6 36 6" fill="none" stroke="var(--gold)" stroke-width="3"/><path d="M0 18C9 18 9 6 18 6S27 18 36 18" fill="none" stroke="#811925" stroke-width="6"/><path d="M0 18C9 18 9 6 18 6S27 18 36 18" fill="none" stroke="#ffe4ac" stroke-width="3"/><circle cx="18" cy="12" r="2" fill="var(--gold)"/></pattern></defs><rect width="100%" height="24" fill="url(#hp)"/></svg>
+</div></div>
 
 <!-- 0 -->
 <section class="lesson" id="L-start" data-id="start"><div class="wrap">
-<h2><span class="no">0</span>はじめに：まず文字に触ってみよう</h2>
-<p class="goal">下の子音を選ぶと、その子音の7つの形（段）が並びます。形のどこが変わると母音が変わるのか、じっくり見比べてください。</p>
-<div class="card">
+<h2><span class="no">はじめに</span>まず文字に触ってみよう</h2>
+<p class="goal">子音を選ぶと、7つの形（段）が並びます。母音が変わると、字のどこが変わるでしょうか。</p>
+<div class="card explore">
+<h3 class="stepTitle"><span>01</span>子音を選ぶ</h3>
 <div class="picker one" id="exPick" role="group" aria-label="子音を選ぶ"></div>
+<h3 class="stepTitle"><span>02</span>7つの段を比べる</h3>
 <div class="ex7" id="exCards"></div>
-<p class="info" id="exInfo" aria-live="polite"></p>
+<div class="explain"><svg class="ui ui-info" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><p class="info" id="exInfo" aria-live="polite"></p></div>
 </div>
 
 <h3>ゲエズ語ってどんな言語？</h3>
@@ -512,7 +739,7 @@ table.compare{font-size:15px}
 </div>
 
 <h3>このサイトの進み方</h3>
-<p>上のバーか下の一覧から、順番に進むのがおすすめです。各課の最後で「この課を完了」を押すと、このブラウザに記録されます。</p>
+<p>目次か下の一覧から、順番に進むのがおすすめです。各課の最後で「この課を完了」を押すと、このブラウザに記録されます。</p>
 <div class="map" id="map"></div>
 <p class="note small" data-fixed>上のボタンで翻字を切り替えられます。<span data-mode-note="aeth" hidden>Aethiopica 式では、第1段の <span class="eth">ገ</span> は <span class="tr">gä</span>、第4段の <span class="eth">ጋ</span> は <span class="tr">ga</span> です。ただし <span class="eth">ሐ</span> などの喉音は第1段でも <span class="tr">ḥa</span> のように書きます。</span><span data-mode-note="book">教材式では、第1段の <span class="eth">ገ</span> は <span class="tr">ga</span>、第4段の <span class="eth">ጋ</span> は <span class="tr">gā</span> です。</span>「対照表」で違いを確認できます。下線は強く読む母音の目安です。詳しくは<a href="#sounds">「発音」</a>へ。「作例」と記した例文は学習用に作ったもので、文献からの引用には出典を付けています。</p>
 </div></section>
@@ -1222,7 +1449,6 @@ table.compare{font-size:15px}
 
 </main>
 
-<button class="afab" title="ページに書き込む" type="button" id="afab" aria-label="ページに書き込む">✎<span> 書き込む</span></button>
 <div class="abar" id="abar" hidden role="toolbar" aria-label="書き込みツール">
 <div class="agrp" id="aTools"><button type="button" data-t="pen" aria-pressed="true">ペン</button><button type="button" data-t="hl" aria-pressed="false">マーカー</button><button type="button" data-t="text" aria-pressed="false">文字</button><button type="button" data-t="eraser" aria-pressed="false">消しゴム</button></div>
 <div class="agrp" id="aCols"><button type="button" class="sw" data-c="#c8102e" style="background:#c8102e" aria-label="赤" aria-pressed="true"></button><button type="button" class="sw" data-c="#1f4fd6" style="background:#1f4fd6" aria-label="青" aria-pressed="false"></button><button type="button" class="sw" data-c="#e0a100" style="background:#e0a100" aria-label="金" aria-pressed="false"></button><button type="button" class="sw" data-c="#111111" style="background:#111111" aria-label="黒" aria-pressed="false"></button><button type="button" class="sw" data-c="#ffffff" style="background:#ffffff" aria-label="白" aria-pressed="false"></button></div>
@@ -1234,6 +1460,7 @@ table.compare{font-size:15px}
 <p><b>参考文献</b>　T. O. Lambdin, <i>Introduction to Classical Ethiopic (Geʿez)</i>, Harvard Semitic Studies 24, 1978／A. Dillmann, <i>Ethiopic Grammar</i>, 2nd ed. by C. Bezold, tr. J. A. Crichton, 1907／W. Leslau, <i>Comparative Dictionary of Geʿez</i>, 1987／Beta maṣāḥǝft（オンライン版 Dillmann 辞書）／J. Tropper &amp; R. Hasselbach-Andee, <a href="https://www.eisenbrauns.org/books/titles/978-1-57506-841-1.html" target="_blank" rel="noopener noreferrer"><i>Classical Ethiopic</i></a>, 2021, §2.3.2／K. K. Shelemay, P. Jeffery &amp; I. Monson, <a href="https://doi.org/10.1017/S0261127900000140" target="_blank" rel="noopener noreferrer">“Oral and Written Transmission in Ethiopian Christian Chant”</a>, <i>Early Music History</i> 12, 1993, pp. 55–117。</p>
 <p>聖書本文はエチオピア教会で伝承される本文に拠ります。版・写本により異同があります。進み具合、メモ、カードの記録、書き込みは、お使いのブラウザに保存されます。別の端末や別のサイトとは同期されません。</p>
 <details id="changelog"><summary>更新履歴</summary><ul>
+<li>2026-12-17　全課の画面を刷新。分野別の目次と進捗バーを設け、翻字・アクセント・配色・書き込みを上部にまとめました。「はじめに」で26子音と7つの段を見比べやすくしました。</li>
 <li>2026-12-17　「語根と派生」を点検。D・L・CGt の説明を訂正し、語根の d を重ねた dd を2文字とも赤字にしました。6つの語根に見分け方を添え、同化などを問う確認3問を追加。</li>
 <li>2026-12-16　「関係節」を点検。直接目的語の受け直しは任意と明記し、<span class="eth">ቦቱ</span> を読解欄も含めて <span class="tr">bottu</span> に統一。作例に2段グロスを付け、主語と目的語を見分ける確認3問を追加。</li>
 <li>2026-12-16　「動詞 3」を点検。<span class="eth">ሖረ</span> の未完了形を <span class="eth">የሐውር</span> <span class="tr">yaḥawwər</span> に訂正。「来い」の性・数を区別し、マタイ 8:9 の命令と応答を読む練習と確認3問を追加。</li>
@@ -1245,7 +1472,6 @@ table.compare{font-size:15px}
 <li>2026-12-16　「形容詞と一致」を点検。<span class="eth">ዐበይት</span> の翻字を <span class="tr">ʿabbayt</span> に訂正し、無生物の複数名詞に付く形容詞の説明を修正。「新しい」の複数形、主格と対格の比較、確認問題3問を追加。</li>
 <li>2026-12-16　「名詞」を点検。属格の <span class="eth">ዘ</span> の説明を訂正し、母音で終わる名詞の対格を補足。作例と詩編の2句に2段グロスを付け、版と節番号を明記。確認問題を3問追加。要確認：対格 <span class="eth">ብእሴ</span> の強勢は無印。</li>
 <li>2026-12-15　「数字と句読点」を点検。数詞の性による使い分けと「1」を省く条件を訂正し、数詞に強勢を表示。マタイ10章1節の <span class="eth">ለዐሠርቱ ወክልኤቱ</span> の語頭を復元し、語ごとの解説と確認問題3問を追加。</li>
-<li>2026-12-14　初回は Aethiopica 式で表示し、保存済みの設定を優先。文字表・覚え方・確認問題の文字名も翻字を切り替え、「動詞 3」・単語帳・派生形の表で長い語が枠に収まるよう調整。</li>
 </ul></details>
 </div></footer>
 
@@ -1594,21 +1820,50 @@ const CHECKS={drill:['dr1','dr2','dr3'],memory:['mm1','mm2','mm3'],weak:['w2','w
 /* ---------- lessons & routing ---------- */
 const LES=[['start','はじめに','このサイトの使い方と、ゲエズ語の基本'],['abugida','文字のしくみ','子音＋母音で1文字、7つの段'],['fidel','文字表','26子音×7段を押して確かめる'],['memory','文字の覚え方','8つのこつで182字を覚える'],['write','文字を書こう','なぞって・見て書いて手で覚える'],['drill','読みの練習','文字と単語を読む・書くクイズ'],['sounds','発音','伝統的発音と再建音'],['numbers','数字と句読点','፩ ፪ ፫ と ፡ ።、数字変換'],['nouns','名詞','性・数・格と「〜の」'],['adjectives','形容詞と一致','性と数をそろえる'],['pronouns','代名詞と名詞文','「私・あなた・彼」と「AはB」'],['preps','前置詞と接語','ወ ዘ ለ በ などくっつく語'],['questions','疑問・否定・接語','誰・何・なぜ、〜ではない'],['perfect','動詞 1 完了形','語根と10の人称形'],['imperfect','動詞 2 未完了形ほか','現在・未来、願い、命令'],['weak','動詞 3 いろいろな動詞','中空・弱子音・喉音の動詞'],['relative','関係節','ዘ・እንተ・እለ で名詞を説明する'],['roots','語根と派生','3子音から広がる語の家族'],['reading','読んでみよう','創世記・詩編・福音書・主の祈り'],['liturgy','典礼のことば','いまも唱えられる祈りの言葉'],['words','単語帳','基本語彙のフラッシュカード'],['tools','変換ツール','ローマ字 ⇄ ゲエズ文字'],['test','総合テスト','12問で力試し']];
 const rail=$('#rail');
-rail.innerHTML=LES.map((l,i)=>`<a href="#${l[0]}" data-id="${l[0]}"><span class="n">${i}</span>${l[1]}</a>`).join('');
+const chapters={abugida:['文字と発音','<svg class="ui ui-letters" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19 9 4l6 15M5 14h8M21 19v-8m0 4a3 4 0 1 0 0 .01"/></svg>'],nouns:['文法','<svg class="ui ui-grammar" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>'],reading:['読解と典礼','<svg class="ui ui-book" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>'],words:['復習とツール','<svg class="ui ui-tools" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M17.5 14v7M14 17.5h7"/></svg>']};
+rail.innerHTML=LES.map(([id,title],i)=>{
+const group=chapters[id];
+return (group?'<h3>'+group[1]+esc(group[0])+'</h3>':'')+'<a href="#'+id+'" data-id="'+id+'"><span class="n">'+(i?String(i).padStart(2,'0'):'<svg class="ui ui-home" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3zM10 20v-7h4v7"/></svg>')+'</span>'+esc(title)+'</a>'
+}).join('');
+const courseMenu=$('#courseMenu'),courseNav=$('nav.rail'),menuBtn=$('#menuBtn');
+function revealLesson(){
+const item=$('[aria-current]',rail);
+if(item&&(item.offsetTop<rail.scrollTop||item.offsetTop+item.offsetHeight>rail.scrollTop+rail.clientHeight))
+rail.scrollTo({top:Math.max(0,item.offsetTop-rail.clientHeight*.4)})}
+function closeMenu(){if(courseMenu.open)courseMenu.close();$('#desktopMenu').append(courseNav);revealLesson()}
+menuBtn.onclick=()=>{courseMenu.append(courseNav);courseMenu.showModal();$('#menuClose').focus();revealLesson()};
+$('#menuClose').onclick=closeMenu;
+courseMenu.oncancel=e=>{e.preventDefault();closeMenu()};
+courseMenu.onclick=e=>{if(e.target===courseMenu)closeMenu()};
+window.addEventListener('resize',()=>{if(courseMenu.open&&menuBtn.offsetWidth===0)closeMenu()});
+rail.onclick=e=>{const a=e.target.closest('a');if(!a)return;if(courseMenu.open)closeMenu();if(a.hasAttribute('aria-current'))window.scrollTo(0,0)};
+$('.brand').onclick=()=>window.scrollTo(0,0);
+$('.skip').onclick=e=>{e.preventDefault();$('main').focus();window.scrollTo(0,0)};
+const themeBtn=$('#themeBtn'),night=matchMedia('(prefers-color-scheme:dark)');
+function syncTheme(){
+const mode=document.documentElement.dataset.theme;
+const dark=mode?mode==='dark':night.matches;
+themeBtn.setAttribute('aria-pressed',String(dark));
+themeBtn.title=dark?'ライトモードに切り替える':'ダークモードに切り替える'}
+syncTheme();night.addEventListener?.('change',syncTheme);
+themeBtn.onclick=()=>{
+const mode=themeBtn.getAttribute('aria-pressed')==='true'?'light':'dark';
+document.documentElement.dataset.theme=mode;syncTheme();
+try{localStorage.setItem('geez-theme-v1',mode)}catch(e){}};
 $('#map').innerHTML=LES.slice(1).map((l,i)=>`<a href="#${l[0]}" data-id="${l[0]}"><b>${i+1}</b>${l[1]}<span>${l[2]}</span></a>`).join('');
 function paintDone(){const n=Object.keys(store.done).filter(k=>store.done[k]).length;
-$('#progTxt').textContent=`完了した課：${n} / ${LES.length}`;
+$('#progTxt').textContent=n+' / '+LES.length+' 課';$('#progBar').style.width=100*n/LES.length+'%';
 $$('a[data-id]').forEach(a=>a.classList.toggle('done',!!store.done[a.dataset.id]));
 $$('.lnav [data-done]').forEach(b=>{b.textContent=store.done[b.dataset.done]?'完了済み ✓（取り消す）':'この課を完了'})}
-$$('.lesson').forEach(sec=>{const id=sec.dataset.id,i=LES.findIndex(l=>l[0]===id);const no=$('h2 .no',sec);if(no)no.textContent=i;const nav=document.createElement('div');nav.className='lnav';
+$$('.lesson').forEach(sec=>{const id=sec.dataset.id,i=LES.findIndex(l=>l[0]===id);const no=$('h2 .no',sec);if(no&&i>0)no.textContent=i;const nav=document.createElement('div');nav.className='lnav';
 nav.innerHTML=`${i>0?`<a class="btn" href="#${LES[i-1][0]}">← ${LES[i-1][1]}</a>`:'<span></span>'}<button class="btn" type="button" data-done="${id}">この課を完了</button>${i<LES.length-1?`<a class="btn pri" href="#${LES[i+1][0]}">${LES[i+1][1]} →</a>`:'<span></span>'}`;
 $('.wrap',sec).appendChild(nav)});
 $$('.lnav a.btn').forEach(a=>{a.style.display='inline-flex';a.style.alignItems='center';a.style.textDecoration='none'});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-done]');if(!b)return;const id=b.dataset.done;store.done[id]=!store.done[id];save();paintDone()});
 function route(){let id=location.hash.slice(1);if(!LES.some(l=>l[0]===id))id='start';
 $$('.lesson').forEach(s=>s.classList.toggle('on',s.dataset.id===id));
-$$('#rail a').forEach(a=>{if(a.dataset.id===id){a.setAttribute('aria-current','page');rail.scrollTo({left:a.offsetLeft-rail.clientWidth/2+a.clientWidth/2,behavior:'smooth'})}else a.removeAttribute('aria-current')});
-const navTop=$('nav.rail').offsetTop;if(window.scrollY>navTop)window.scrollTo(0,navTop)}
+$$('#rail a').forEach(a=>{if(a.dataset.id===id){a.setAttribute('aria-current','page');revealLesson()}else a.removeAttribute('aria-current')});
+if(courseMenu.open)closeMenu();if(window.scrollY)window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 
 /* ---------- 0: explorer ---------- */
@@ -2129,7 +2384,7 @@ if(W!==L.W||H!==L.H){L.W=W;L.H=H;L.cv.width=Math.round(W*d);L.cv.height=Math.rou
 function anDraw(L){if(!L.W)return;const d=devicePixelRatio||1,g=anGeo(L),c=L.ctx;c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,L.W,L.H);
 anD(L.id).s.forEach(s=>{c.save();c.globalAlpha=s.t==='hl'?.35:1;c.strokeStyle=s.c;c.lineWidth=s.w;c.lineCap='round';c.lineJoin='round';drawPath(c,s.p.map(([fx,y])=>[g.x0+fx*g.ww,y]));c.restore()})}
 function anNotes(L){const g=anGeo(L),D=anD(L.id),ed=A.on&&A.tool==='text';L.nl.innerHTML='';
-D.n.forEach(n=>{const el=document.createElement('div');el.className='anote';el.style.left=(g.x0+n.fx*g.ww)+'px';el.style.top=n.y+'px';el.style.color=n.c==='#ffffff'?'#111':n.c;el.textContent=n.t;el.contentEditable=ed?'true':'false';
+D.n.forEach(n=>{const el=document.createElement('div');el.className='anote';el.style.left='clamp(0px,'+(g.x0+n.fx*g.ww)+'px,100% - 5em)';el.style.maxWidth='min(22em, 100% - '+el.style.left+')';el.style.top=n.y+'px';el.style.color=n.c==='#ffffff'?'#111':n.c;el.textContent=n.t;el.contentEditable=ed?'true':'false';
 el.addEventListener('input',()=>{n.t=el.innerText;anSave()});
 el.addEventListener('blur',()=>{if(!el.innerText.trim()){D.n=D.n.filter(x=>x!==n);el.remove();anSave()}});
 el.addEventListener('pointerdown',e=>{if(A.on&&A.tool==='eraser'){e.preventDefault();anPush(L.id);D.n=D.n.filter(x=>x!==n);el.remove();anSave()}});
