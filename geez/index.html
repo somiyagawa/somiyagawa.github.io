@@ -132,6 +132,7 @@ label.tog input{width:20px;height:20px;accent-color:var(--red)}
 .qp.big .eth{font-size:clamp(80px,13vw,128px);line-height:1.15}
 .qp.big .tr{font-size:clamp(40px,7vw,64px)}
 .qp .eth.mid{font-size:clamp(34px,6vw,52px)}
+.qp.big .small .eth{font-size:1.4em;vertical-align:middle}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .opt{font:inherit;display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;text-align:left;font-size:18px}
 .opt .k{flex:none;width:26px;height:26px;border-radius:50%;background:var(--pan);border:1px solid var(--line);font-size:13px;display:grid;place-items:center;color:var(--mut)}
@@ -1180,8 +1181,12 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <!-- 14 -->
 <section class="lesson" id="L-test" data-id="test"><div class="wrap">
 <h2><span class="no">14</span>総合テスト</h2>
-<p class="goal">文字・数字・文法・語彙から12問。書いて答える問題も含みます。毎回ちがう問題が出ます。</p>
+<p class="goal">文字・数字・文法・語彙などから、選択式11問と記述式1問を出します。「もう一度」を押すと、新たに12問を抽選します。</p>
 <div class="card" id="testBox"></div>
+<h3>書いて復習　命令形を読む</h3>
+<p>百人隊長が「行け」「来い」「このようにせよ」と命じる場面です。男性一人に向けた命令形を、選んでいる方式で翻字してください。答え合わせの後に、相手の行動を表す未完了形と比べてみましょう。</p>
+<p class="small mut" data-fixed>出典　<a href="https://www.bible.com/bible/3177/MAT.8.9" target="_blank" rel="noopener noreferrer">マタイ 8:9</a>（ゲエズ語新約、YouVersion 3177）から3か所を抜粋。総合テストの12問とは別に採点します。</p>
+<div class="card" id="testWrite"></div>
 </div></section>
 
 <!-- memory -->
@@ -1486,6 +1491,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <p><b>参考文献</b>　T. O. Lambdin, <i>Introduction to Classical Ethiopic (Geʿez)</i>, Harvard Semitic Studies 24, 1978／A. Dillmann, <i>Ethiopic Grammar</i>, 2nd ed. by C. Bezold, tr. J. A. Crichton, 1907／W. Leslau, <i>Comparative Dictionary of Geʿez</i>, 1987／Beta maṣāḥǝft（オンライン版 Dillmann 辞書）／J. Tropper &amp; R. Hasselbach-Andee, <a href="https://www.eisenbrauns.org/books/titles/978-1-57506-841-1.html" target="_blank" rel="noopener noreferrer"><i>Classical Ethiopic</i></a>, 2021, §2.3.2／K. K. Shelemay, P. Jeffery &amp; I. Monson, <a href="https://doi.org/10.1017/S0261127900000140" target="_blank" rel="noopener noreferrer">“Oral and Written Transmission in Ethiopian Christian Chant”</a>, <i>Early Music History</i> 12, 1993, pp. 55–117。</p>
 <p>聖書本文はエチオピア教会で伝承される本文に拠ります。版・写本により異同があります。進み具合、メモ、カードの記録、書き込みは、お使いのブラウザに保存されます。別の端末や別のサイトとは同期されません。</p>
 <details id="changelog"><summary>更新履歴</summary><ul>
+<li>2026-12-17　「総合テスト」を点検。完了形の正解が設問に出る不具合を修正し、同じ語形で表せる主語を一つの選択肢にまとめました。マタイ 8:9 の命令形を翻字する記述式3問を追加。</li>
 <li>2026-12-17　「変換ツール」を点検。፥・፦・፨ を区別して相互変換できるようにし、第6段の仮の母音を点線で表示。唇軟口蓋音の変換時の注意、初期例の出典、確認問題3問を追加。</li>
 <li>2026-12-17　「単語帳」を点検。「兄弟」の見出しを እኅው に直し、「パン」の第6段の母音をヨハネ 6:48 の連語形にも反映。動物5語を複数形付きで追加し、「未習のみ」の絞り込みと狭い画面でのボタン配置を修正。</li>
 <li>2026-12-17　「典礼のことば」を点検。司祭のト書きを作例と明記し、祈りの出典と ንዑ の性・数を補いました。አሰሮ・አግዐዞ の語末に強勢を示し、確認問題を3問追加。</li>
@@ -1497,7 +1503,6 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <li>2026-12-16　「動詞 2」を点検。3人称女性単数と2人称男性単数の共通形を未完了形と接続法に分け、選んだ動詞に合わせて表示。命令形の母音を説明し、主の祈りの2段グロスと確認問題3問を追加。</li>
 <li>2026-12-16　「動詞 1：完了形」を点検。<span class="eth">ነገረኒ</span> の重子音と強勢を訂正し、<span class="eth">ነገሩኒ</span> と2段グロスで比較。完了形の用法と詩編の版を明記し、記述式で <span class="tr">-kkəmu</span> も正解に。確認問題を3問追加。</li>
 <li>2026-12-16　「疑問・否定・接語」を点検。<span class="eth">ማእዜ</span> の第6段の母音を明示し、疑問の接語の位置と禁止の作り方を補足。詩編の版と引用範囲を明記し、強勢表示、詩編4:2の2段グロス、確認問題3問を追加。</li>
-<li>2026-12-16　「前置詞と接語」を点検。ヨハネ3章31節の <span class="eth">ወዘእምድርሰ</span> に、つなぎ母音を補う読みと語末の強勢を明示。前置詞に続く名詞の形を説明し、選択中の翻字を読みやすく調整。聖書の2例に2段グロスと出典を付け、確認問題を3問追加。</li>
 </ul></details>
 </div></footer>
 
@@ -1547,7 +1552,7 @@ const headT=w=>stressed(w.t,w.c==='機能語'?0:w.c==='動詞'?2:1);
 const pronBack=s=>['ʾantən','ʾəmuntu','ʾəmāntu','wəʾəton'].includes(s)?1:2;
 /* 読解の中で扱った語形だけを指定する。連語形、目的語・所有接尾辞などには一律に規則を当てない。 */
 const lastStress=new Set(('ʾasaro ʾagʿazo ʾafqaro bəʾəsit ʿədaw bottu yəʾəze māʾəze-nu wa-za-ʾəm-mədrə-ssa betu zəntu kəbur la-ṣādəqān mədr la-ʿaśartu wa-kəlʾetu nəguś ʿabiy ḥəywat maṣḥaf bet ba-qadāmi ʾƎgziʾabḥer qāl wa-ʾƎgziʾabḥer za-ba-samāyāt ba-samāy ba-mədr bəṣ́uʿ bəʾəsi rasiʿān ḫāṭəʾān mastaśāləqān yom la-ʿālam bezā za-la-ʿālam bəṣ́uʿān nadāyān ba-manfas samāyāt yawwāhān ʾəmuntu la-mədr ʾƎgziʾ ṣədq wa-ḥəywat ʾab la-mənt ʾaḥzāb wa-ḥəzbə-ni zə ḫāṭəʾānə-ssa kāhən ʾaḥadu qəddus wald manfas ʾəm-mutān ba-ʿabiy ḫāyl wa-śəlṭān ʾanta-ssa maḥāri wa-mastaśāhəl maʿāt məḥrat wa-ṣādəq').split(' '));
-const penStress=new Set(('ḫəbəsta waladkuka za-maṣʾa maṣʾat maṣʾu yəlāḥəwu za-ṣaḥafa nagara-nni nagaru-ni waldəya səməka kəbura rəʾya nəguśa za-nabara wa-za-yəmaṣṣəʾ gabra samāya wa-mədra wəʾətu wa-wəʾətu yətqaddas təmṣāʾ wa-yəkun za-ʾi-ḥora wa-za-ʾi-qoma wa-za-ʾi-nabara ʾanta wa-ʾana wāḥəda maṭṭawa wa-wahaba za-yaʾammən ʾi-yətḫaggʷal yərakkəb ḥəywata yəʾəti ʾana za-yəmaṣṣəʾ ʾangalagu nababu yəbal tanśəʾa nəʿu nəsgəd yətbārak ḥur wa-yaḥawwər naʿā wa-yəmaṣṣəʾ').split(' '));
+const penStress=new Set(('gəbar wa-yəgabbər ḫəbəsta waladkuka za-maṣʾa maṣʾat maṣʾu yəlāḥəwu za-ṣaḥafa nagara-nni nagaru-ni waldəya səməka kəbura rəʾya nəguśa za-nabara wa-za-yəmaṣṣəʾ gabra samāya wa-mədra wəʾətu wa-wəʾətu yətqaddas təmṣāʾ wa-yəkun za-ʾi-ḥora wa-za-ʾi-qoma wa-za-ʾi-nabara ʾanta wa-ʾana wāḥəda maṭṭawa wa-wahaba za-yaʾammən ʾi-yətḫaggʷal yərakkəb ḥəywata yəʾəti ʾana za-yəmaṣṣəʾ ʾangalagu nababu yəbal tanśəʾa nəʿu nəsgəd yətbārak ḥur wa-yaḥawwər naʿā wa-yəmaṣṣəʾ').split(' '));
 const readBack=t=>lastStress.has(t)?1:penStress.has(t)?2:0;
 
 const rnd=n=>Math.floor(Math.random()*n);
@@ -1703,7 +1708,7 @@ const inp=$('.ain',box),btn=$('.inrow button',box);typingAnswers.set(inp,q.answe
 $('.vkeys',box).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||ans)return;const k=b.dataset.k,a=inp.selectionStart??inp.value.length,z=inp.selectionEnd??a;inp.value=inp.value.slice(0,a)+k+inp.value.slice(z);inp.focus();inp.setSelectionRange(a+k.length,a+k.length)});
 const check=()=>{if(ans)return;const v=inp.value.trim();if(!v){inp.focus();return}ans=true;inp.disabled=true;btn.disabled=true;$$('.vkeys button',box).forEach(b=>b.disabled=true);
 const ok=q.answers.some(a=>quizMatch(v,a)),near=!ok&&q.answers.some(a=>looseT(a)===looseT(inputBase(v)));
-$('.fb',box).innerHTML=`<b class="${ok?'okt':'ngt'}">${ok?'正解！':near?'おしい！ ʾ ʿ ā ə や点などの記号を確かめよう。':'残念'}</b> 正解：${q.show} ${q.ex||''}`;done&&done(ok)};
+$('.fb',box).innerHTML=`<b class="${ok?'okt':'ngt'}">${ok?'正解！':near?'おしい！ ʾ ʿ ā ə や点などの記号を確かめよう。':'残念'}</b> ${ok?'':'正解は '}${q.show} ${q.ex||''}`;done&&done(ok)};
 btn.addEventListener('click',check);
 inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();check();if(ans)box.parentElement.querySelector('.qnext button')?.focus({preventScroll:true})}});
 if(q.focus)setTimeout(()=>inp.focus({preventScroll:true}),0)}
@@ -1738,10 +1743,15 @@ function verbQ(f,vs){
 const v=pick(vs);const idxs=PERS.map((_,i)=>i).filter(i=>form(v,f,i));const i=pick(idxs);const fm=form(v,f,i);
 const fname={pf:'完了形',impf:'未完了形',sbj:'接続法',imp:'命令形'}[f];
 if(Math.random()<0.5){
-const cand=shuffle(idxs.filter(k=>k!==i&&form(v,f,k).lat!==fm.lat)).slice(0,3);const o=shuffle([i,...cand]);
-/* 同形の人称（未完了形・接続法の 3SG.F と 2SG.M）は選択肢から除き、解説で知らせる */
-const twin=idxs.filter(k=>k!==i&&form(v,f,k).lat===fm.lat);
-return{prompt:`<span class="eth mid">${toFidel(fm.lat)}</span> ${stressed(fm.lat,f==='pf'&&PERS[i].k==='2fp'?1:2)}<br><span class="small mut">${E(v.g)}「${esc(v.ja)}」の${fname}。主語は？</span>`,big:true,opts:o.map(k=>esc(PERS[k].ja)),ans:o.indexOf(i),ex:`<span class="seg tr">${markStress(fm.lat,f==='pf'&&PERS[i].k==='2fp'?1:2,fm.seg)}</span>（${PERS[i].ja}・${PERS[i].gl}）${twin.length?`。同じ形で「${twin.map(k=>esc(PERS[k].ja)).join('・')}」（${twin.map(k=>PERS[k].gl).join('・')}）も表し、どちらかは文脈で決まる`:''}`}}
+/* 同形の人称は一つの選択肢にまとめる。未完了形・接続法では 3SG.F と 2SG.M が同形。 */
+const groups=new Map();
+for(const k of idxs){
+const t=form(v,f,k).lat;
+if(!groups.has(t))groups.set(t,[]);
+groups.get(t).push(PERS[k])}
+const right=groups.get(fm.lat),o=shuffle([right,...shuffle([...groups.values()].filter(g=>g!==right)).slice(0,3)]);
+const subjects=g=>g.map(p=>esc(p.ja)).join('／');
+return{prompt:`<span class="eth mid">${toFidel(fm.lat)}</span> ${stressed(fm.lat,f==='pf'&&PERS[i].k==='2fp'?1:2)}<br><span class="small mut">${E(v.g)}「${esc(v.ja)}」の${fname}。この形が表せる主語をすべて含む選択肢は？</span>`,big:true,opts:o.map(subjects),ans:o.indexOf(right),ex:`<span class="seg tr">${markStress(fm.lat,f==='pf'&&PERS[i].k==='2fp'?1:2,fm.seg)}</span>（${right.map(p=>esc(p.ja)+'・'+esc(p.gl)).join('／')}）${right.length>1?'。この二つの人称は同じ形なので、どちらを指すかは文脈で判断します。<br><span class="small mut" data-fixed>Tropper &amp; Hasselbach-Andee 2021, p. 378</span>':''}`}}
 /* 選択肢の形が重ならないようにする（3SG.F と 2SG.M が同形のため、同じ形が2つ並ぶことがあった） */
 const seen=new Set([fm.lat]);const cand=shuffle(idxs.filter(k=>k!==i)).filter(k=>{const l=form(v,f,k).lat;if(seen.has(l))return false;seen.add(l);return true}).slice(0,3);const o=shuffle([i,...cand]);
 return{prompt:`<span class="mid">「${esc(PERS[i].ja)}」が主語の${fname}は？</span><br><span class="small mut">${E(v.g)} ${stressed(v.t,2)}「${esc(v.ja)}」</span>`,opts:o.map(k=>{const x=form(v,f,k);return `${E(toFidel(x.lat))} ${stressed(x.lat,f==='pf'&&PERS[k].k==='2fp'?1:2)}`}),ans:o.indexOf(i),ex:`<span class="seg tr">${markStress(fm.lat,f==='pf'&&PERS[i].k==='2fp'?1:2,fm.seg)}</span>（${PERS[i].gl}）`}}
@@ -2364,10 +2374,12 @@ $('#ngPick').addEventListener('click',e=>{const b=e.target.closest('button');if(
 $('#ngTog').addEventListener('click',()=>{ngN=!ngN;ngShow()});ngShow();
 
 /* ---------- weak verbs ---------- */
-$('#wkPair').innerHTML=[
+const mtCommands=[
 {w:[['ሑር','ḥur','行け','go.IMP.2SG.M'],['ወየሐውር','wa-yaḥawwər','すると彼は行く','and-go.IPFV.3SG.M']],ja:'「行け」と言うと、彼は行きます。',n:`${E('ሖረ')} は第1語根が喉音 ḥ です。未完了形では接頭辞の母音が ${T('ə')} から ${T('a')} に変わり、${E('የ')} ${T('ya-')} で始まります。`},
-{w:[['ነዓ','naʿā','来い','come.IMP.2SG.M'],['ወይመጽእ','wa-yəmaṣṣəʾ','すると彼は来る','and-come.IPFV.3SG.M']],ja:'「来い」と言うと、彼は来ます。',n:`こちらも命令に続くのは未完了形です。${E('ይመጽእ')} では ṣ を重ねて読みます。`}
-].map(ilEx).join('');
+{w:[['ነዓ','naʿā','来い','come.IMP.2SG.M'],['ወይመጽእ','wa-yəmaṣṣəʾ','すると彼は来る','and-come.IPFV.3SG.M']],ja:'「来い」と言うと、彼は来ます。',n:`こちらも命令に続くのは未完了形です。${E('ይመጽእ')} では ṣ を重ねて読みます。`},
+{w:[['ግበር','gəbar','せよ','do.IMP.2SG.M'],['ከመዝ','kama-zə','このように','as-this'],['ወይገብር','wa-yəgabbər','すると彼は行う','and-do.IPFV.3SG.M']],ja:'「このようにせよ」と言うと、彼はそのとおりにします。',n:`${E('ግበር')} の最初の ${E('ግ')} は ${T('gə')}、最後の ${E('ር')} は子音 r だけです。${E('ወይገብር')} では b を重ねて読みます。`}
+];
+$('#wkPair').innerHTML=mtCommands.slice(0,2).map(ilEx).join('');
 const wkCall=(g,t)=>E(g)+' '+stressed(t,2);
 $('#wkCome tbody').innerHTML=[['単数',wkCall('ነዓ','naʿā'),wkCall('ንዒ','nəʿi')],['複数',wkCall('ንዑ','nəʿu'),wkCall('ነዓ','naʿā')]].map(([n,m,f])=>`<tr><th scope="row">${n}</th><td>${m}</td><td>${f}</td></tr>`).join('');
 const WK=[['ነገረ','nagara','話す','ይነግር','yənaggər','ይንግር','yəngər','ንግር','nəgər','規則動詞','比べるための基準の形。'],['ኮነ','kona','〜である・成る','ይከውን','yəkawwən','ይኩን','yəkun','ኩን','kun','中空動詞（w）','詩編 1:3 に ወይከውን「そして〜となる」、主の祈りに ወይኩን「成りますように」。'],['ሖረ','ḥora','行く','የሐውር','yaḥawwər','ይሑር','yəḥur','ሑር','ḥur','中空動詞（w）','詩編 1:1 の ዘኢሖረ「行かなかった者」。未完了形の最初の字は የ、接続法では ይ。'],['ቆመ','qoma','立つ','ይቀውም','yəqawwəm','ይቁም','yəqum','ቁም','qum','中空動詞（w）','詩編 1:1 の ወዘኢቆመ「そして立たなかった者」。'],['ሞተ','mota','死ぬ','ይመውት','yəmawwət','ይሙት','yəmut','ሙት','mut','中空動詞（w）','名詞 ሞት mot「死」、ሙታን mutān「死者たち」（復活の讃歌の እሙታን）と同じ語根 m-w-t。'],['ሤመ','śema','任命する・置く','ይሠይም','yəśayyəm','ይሢም','yəśim','ሢም','śim','中空動詞（y）','第2語根が y の型。ኮነ などの o が e に、u が i になる。接続法 ይሢም は A. Dillmann, Lexicon linguae Aethiopicae（Beta maṣāḥǝft のオンライン版）s.v. ሤመ による。'],['ወረደ','warada','降りる','ይወርድ','yəwarrəd','ይረድ','yərad','ረድ','rad','第1語根 w','接続法・命令で w が落ちる。未完了では残る。'],['ወለደ','walada','生む','ይወልድ','yəwalləd','ይለድ','yəlad','ለድ','lad','第1語根 w','詩編 2:7 の ወለድኩከ「私はあなたを生んだ」。接続法・命令の ለ は第1段で、ወረደ の ይረድ yərad と同じく語幹母音は a（Dillmann の辞書でも接続法は ይለድ、命令は ለድ。eotcmk.org の「ዝርዝር ርባታ」でも ይለድ）。'],['ሰምዐ','samʿa','聞く','ይሰምዕ','yəsamməʿ','ይስማዕ','yəsmāʿ','ስማዕ','səmāʿ','喉音を含む','接続法・命令は a 型（yəqtal）。音節を閉じる ʿ の前で a が ā になる。'],['መጽአ','maṣʾa','来る','ይመጽእ','yəmaṣṣəʾ','ይምጻእ','yəmṣāʾ','ነዓ','naʿā','喉音を含む','主の祈りの ትምጻእ は接続法。「来い」の男性複数は ንዑ、女性複数は男性単数と同じ ነዓ。'],['ጸለየ','ṣallaya','祈る','ይጼሊ','yəṣelli','ይጸሊ','yəṣalli','ጸሊ','ṣalli','第3語根 y','語末の y が i として現れる。強意語幹（D）。']];
@@ -2379,7 +2391,9 @@ const wkShow=()=>{const w=WK[wkI];$('#wkBig').innerHTML=[['完了',w[0],w[1]],['
 $('#wkPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;wkI=+b.dataset.i;$$('#wkPick button').forEach(x=>x.setAttribute('aria-pressed',x===b));wkShow()});wkShow();
 $('#wkTab tbody').innerHTML=WK.map(w=>`<tr><td>${E(w[0])} ${stressed(w[1],2)}<br><span class="small mut">${esc(w[2])}</span></td><td>${E(w[3])} ${stressed(w[4],2)}</td><td>${E(w[5])} ${stressed(w[6],2)}</td><td>${E(w[7])} ${stressed(w[8],2)}</td><td class="small">${esc(w[9])}</td></tr>`).join('');
 const weakQ=()=>{const w=pick(WK.slice(1));const k=pick([['未完了形',3],['接続法',5],['命令形',7],['完了形',0]]);const all=[[w[0],w[1]],[w[3],w[4]],[w[5],w[6]],[w[7],w[8]]];const o=shuffle(all);
-return{prompt:`<span class="mid">${E(w[0])} ${stressed(w[1],2)}「${esc(w[2])}」の<b>${k[0]}</b>は？</span>`,opts:o.map(x=>`${E(x[0])} ${stressed(x[1],2)}`),ans:o.findIndex(x=>x[1]===w[k[1]+1]),ex:`${esc(w[9])}。${wkExplain(w)}`}};
+/* 完了形を問うときは未完了形を手がかりにする。 */
+const hint=k[1]===0?3:0;
+return{prompt:`<span class="mid">${hint?'未完了形':'完了形'} ${E(w[hint])} ${stressed(w[hint+1],2)}「${esc(w[2])}」に対応する<b>${k[0]}（${k[1]===7?'男性単数':'3人称男性単数'}）</b>はどれですか。</span>`,opts:o.map(x=>`${E(x[0])} ${stressed(x[1],2)}`),ans:o.findIndex(x=>x[1]===w[k[1]+1]),ex:`${esc(w[9])}。${wkExplain(w)}`}};
 runner($('#wkDrill'),weakQ,0);
 
 /* ---------- relative clauses ---------- */
@@ -2477,8 +2491,11 @@ const GKEYS=Object.keys(GQ);
 let testSet=[];
 const buildTest=()=>{const g=shuffle(GKEYS).slice(0,3).map(k=>()=>sq(GQ[k]));
 testSet=shuffle([()=>letterQ('g2t','7'),()=>letterTQ('7'),()=>wordQ(),numQ,()=>verbQ('pf',VERBS),()=>verbQ(pick(['impf','sbj']),IV),meanQ,weakQ,nameQ,...g])};
-buildTest();
 runner($('#testBox'),i=>{if(i===0)buildTest();return testSet[i]()},12);
+runner($('#testWrite'),i=>{
+const x=mtCommands[i],[g,t,j]=x.w[0];
+return{input:true,big:true,prompt:`${E(g)}<br><span class="small mut">「${esc(j)}」の読みをローマ字で書きましょう。</span>`,answers:[t],show:stressed(t,readBack(t)),ex:ilEx(x),ph:'翻字を入力'}
+},mtCommands.length);
 
 /* ---------- keyboard ---------- */
 /* 同じ課に複数の問題があるときは、画面の中央に近い問題を操作する。 */
@@ -2541,6 +2558,7 @@ if(changed)for(const el of $$('#tIn,input.ain')){
 const start=el.selectionStart,end=el.selectionEnd;
 let converted=switchInput(el.value,el!==tIn||$('#tCap').checked);
 /* 喉音の第1・4段が同じ a になる場合も、入力済みの正答を保つ。 */
+if(!aeth&&typingAnswers.get(el)?.includes(el.value))converted=altForm(el.value);
 const match=aeth&&typingAnswers.get(el)?.find(t=>altForm(t)===el.value);
 if(match&&normT(converted)!==normT(match))converted=match;
 el.value=converted;
