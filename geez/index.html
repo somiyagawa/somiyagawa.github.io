@@ -388,7 +388,7 @@ h1{font-size:34px}
 #stTab td:nth-child(3){display:block}
 #stTab td:nth-child(3)::before{display:block}
 .stack td::before{content:attr(data-l);color:var(--mut);font-size:13px}
-#geTab td::before,#adjTab td::before{white-space:nowrap}
+#geTab td::before,#adjTab td::before,#proTab td::before,#sufTab td::before{white-space:nowrap}
 }
 /* interlinear examples (pronouns, relative clauses) */
 .ilx{padding:12px 0;border-bottom:1px dashed var(--line)}
@@ -736,7 +736,7 @@ table.compare{font-size:15px}
 
 <!-- 7 -->
 <section class="lesson" id="L-pronouns" data-id="pronouns"><div class="wrap">
-<h2><span class="no">7</span>代名詞と名詞文</h2>
+<h2><span class="no">10</span>代名詞と名詞文</h2>
 <p class="goal">「私・あなた・彼」と、動詞を使わない「A は B である」の文。</p>
 <div class="two">
 <div>
@@ -750,17 +750,22 @@ table.compare{font-size:15px}
 <div class="scroll"><table class="tbl stack">
 <thead><tr><th>意味</th><th>主格</th><th>対格</th></tr></thead>
 <tbody id="sufTab"></tbody></table></div>
-<p class="src">例は <span class="eth">ቤት</span> <span class="tr">bet</span>「家」。対格では、<span class="tr">-ka -ki -na -kəmu -kən</span> の前に対格の <span class="tr">-a-</span> が入ります（<span class="eth">ቤተከ</span> <span class="tr">betaka</span>）。3人称男性単数は <span class="tr">-a-hu</span> が縮まって <span class="tr">-o</span> になり（<span class="eth">ቤቶ</span> <span class="tr">beto</span>）、<span class="tr">-ya -ā -omu -on</span> は主格と同じ形です。</p>
+<p class="small">表では単数の <span class="eth">ቤት</span> <span class="tr">b<span class="stress">e</span>t</span>「家」に接尾辞を付けています。<span class="tr">-ka -ki -na -kəmu -kən</span> の前では、主格の <span class="tr">-ə-</span> が対格で <span class="tr">-a-</span> に変わります。たとえば「あなた（男）の家が」は <span class="eth">ቤትከ</span> <span class="tr">bet<span class="stress">ə</span>ka</span>、「あなた（男）の家を」は <span class="eth">ቤተከ</span> <span class="tr">bet<span class="stress">a</span>ka</span> です。</p>
+<p class="small">3人称男性単数は <span class="tr">-a-hu</span> が縮まって <span class="tr">-o</span> になります（<span class="eth">ቤቶ</span> <span class="tr">bet<span class="stress">o</span></span>）。「私の・彼女の・彼らの・彼女らの」では、表の主格と対格が同じ形です。</p>
 </div>
 </div>
 <h3>名詞文：A は B である</h3>
-<p>「A は B である」と言うのに動詞は要りません。3人称の代名詞 <span class="eth">ውእቱ</span>（女性単数なら <span class="eth">ይእቲ</span>、男性複数なら <span class="eth">እሙንቱ</span>）が繋辞（主語と述語をつなぐ語）の役をします。主語が1人称・2人称でも <span class="eth">ውእቱ</span> を使うことがあり、繋辞を置かない文もあります。名詞文には時制がなく、「だった」か「である」かは文脈で決まります。</p>
-<p class="small mut">時や願いをはっきり示したいときは、動詞 <span class="eth">ኮነ</span> <span class="tr">kona</span>「〜である・〜になる」を使います（主の祈りの <span class="eth">ወይኩን</span>「成りますように」）。</p>
+<p>「A は B である」は、動詞を使わずに表せます。主語と述語だけの文では、<b>述語 → 主語</b>の順がよく見られます。たとえば「彼は王だ」は「王・彼」の順です。</p>
+<p>主語と述語をつなぐ語を<b>繋辞</b>といいます。3人称の代名詞 <span class="eth">ውእቱ</span>「彼」、<span class="eth">ይእቲ</span>「彼女」、<span class="eth">እሙንቱ</span>「彼ら」などがこの役をします。特に <span class="eth">ውእቱ</span> は主語の性・数にかかわらず使われ、主語が「私」や「あなた」でも現れます。名詞文には時制がなく、「だった」か「である」かは文脈で決まります。</p>
+<p class="small mut">時や願いをはっきり示したいときは、動詞 <span class="eth">ኮነ</span> <span class="tr">kona</span>「〜である・〜になる」を使います（主の祈りの <span class="eth">ወይኩን</span>「成りますように」。マタイ 6:10、YouVersion ゲエズ語新約 3177）。</p>
 <div id="nsEx"></div>
 <h3>指示詞と存在</h3>
-<div class="ex"><span class="eth">ዝንቱ ፡ ብእሲ</span><span class="tr">zəntu bəʾəsi</span><span>この男（作例）</span><span class="mut small">男性 ዝ zə／ዝንቱ zəntu</span></div>
-<div class="ex"><span class="eth">ዛቲ ፡ ብእሲት</span><span class="tr">zāti bəʾəsit</span><span>この女（作例）</span><span class="mut small">女性 ዛ zā／ዛቲ zāti</span></div>
-<div class="ex"><span class="eth">ቦ ፡ ማይ</span><span class="tr">bo māy</span><span>水がある</span><span class="eth">አልቦ ፡ ማይ</span><span class="tr">ʾalbo māy</span><span>水がない（作例）</span></div>
+<div class="ex"><span class="eth">ዝንቱ ፡ ብእሲ</span><span class="tr">zənt<span class="stress">u</span> bəʾəs<span class="stress">i</span></span><span>この男（作例）</span><span class="mut small">男性単数 ዝ <span class="tr">zə-</span>／ዝንቱ <span class="tr">zənt<span class="stress">u</span></span></span></div>
+<div class="ex"><span class="eth">ዛቲ ፡ ብእሲት</span><span class="tr">zātt<span class="stress">i</span> bəʾəs<span class="stress">i</span>t</span><span>この女（作例）</span><span class="mut small">女性単数 ዛ <span class="tr">zā-</span>／ዛቲ <span class="tr">zātt<span class="stress">i</span></span></span></div>
+<p class="small">短い形はふつう次の語と続けて書きます。例は <span class="eth">ዝብእሲ</span> <span class="tr">zə-bəʾəs<span class="stress">i</span></span>「この男」。長い形の <span class="eth">ዛቲ</span> は <span class="tr">t</span> が重なることに注意しましょう。</p>
+<div id="proCompare"></div>
+<div class="ex"><span class="eth">ቦ ፡ ማይ</span><span class="tr">bo māy</span><span>水がある（作例）</span><span class="eth">አልቦ ፡ ማይ</span><span class="tr">ʾalbo māy</span><span>水がない（作例）</span></div>
+<p class="src" data-fixed>代名詞・接尾辞と名詞文の分析は Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）, 38、51–53、55–56、281–284頁を参照。</p>
 <h3>確認問題</h3>
 <div class="card" data-check="pronouns"></div>
 </div></section>
@@ -1190,6 +1195,7 @@ table.compare{font-size:15px}
 <p><b>参考文献</b>　T. O. Lambdin, <i>Introduction to Classical Ethiopic (Geʿez)</i>, Harvard Semitic Studies 24, 1978／A. Dillmann, <i>Ethiopic Grammar</i>, 2nd ed. by C. Bezold, tr. J. A. Crichton, 1907／W. Leslau, <i>Comparative Dictionary of Geʿez</i>, 1987／Beta maṣāḥǝft（オンライン版 Dillmann 辞書）／J. Tropper &amp; R. Hasselbach-Andee, <a href="https://www.eisenbrauns.org/books/titles/978-1-57506-841-1.html" target="_blank" rel="noopener noreferrer"><i>Classical Ethiopic</i></a>, 2021, §2.3.2／K. K. Shelemay, P. Jeffery &amp; I. Monson, <a href="https://doi.org/10.1017/S0261127900000140" target="_blank" rel="noopener noreferrer">“Oral and Written Transmission in Ethiopian Christian Chant”</a>, <i>Early Music History</i> 12, 1993, pp. 55–117。</p>
 <p>聖書本文はエチオピア教会で伝承される本文に拠ります。版・写本により異同があります。進み具合、メモ、カードの記録、書き込みは、お使いのブラウザに保存されます。別の端末や別のサイトとは同期されません。</p>
 <details id="changelog"><summary>更新履歴</summary><ul>
+<li>2026-12-16　「代名詞と名詞文」を点検。<span class="eth">ዛቲ</span> の翻字を <span class="tr">zātti</span> に訂正し、主語と繋辞の区別、所有接尾辞の強勢、引用の版を明示。「この王」と「この人は王だ」の比較と確認問題3問を追加。</li>
 <li>2026-12-16　「形容詞と一致」を点検。<span class="eth">ዐበይት</span> の翻字を <span class="tr">ʿabbayt</span> に訂正し、無生物の複数名詞に付く形容詞の説明を修正。「新しい」の複数形、主格と対格の比較、確認問題3問を追加。</li>
 <li>2026-12-16　「名詞」を点検。属格の <span class="eth">ዘ</span> の説明を訂正し、母音で終わる名詞の対格を補足。作例と詩編の2句に2段グロスを付け、版と節番号を明記。確認問題を3問追加。要確認：対格 <span class="eth">ብእሴ</span> の強勢は無印。</li>
 <li>2026-12-15　「数字と句読点」を点検。数詞の性による使い分けと「1」を省く条件を訂正し、数詞に強勢を表示。マタイ10章1節の <span class="eth">ለዐሠርቱ ወክልኤቱ</span> の語頭を復元し、語ごとの解説と確認問題3問を追加。</li>
@@ -1201,7 +1207,6 @@ table.compare{font-size:15px}
 <li>2026-12-13：「はじめに」「文字のしくみ」を点検。第4段の字の翻字を訂正（段の名前 <span class="eth">ካዕብ</span> kaʿəb → kāʿəb、アブギダの唱え方 <span class="eth">አ ቡ ጊ ዳ</span> ʾa bu gi da → ʾa bu gi dā。Beta maṣāḥǝft の項目名も ʾAbugidā）。用語の綴り abugida は第4段を a と書く方式によることを補足。「はじめに」は誤りなし。</li>
 <li>2026-12-13：「読んでみよう」にヨハネ 14:6「私は真理と命の道である」を追加（本文は YouVersion 所収のゲエズ語新約で確認。<span class="eth">ወይቤሎ</span>、<span class="eth">አልቦ</span> ＋ <span class="eth">ዘ</span>「〜する者はいない」、<span class="eth">ዘእንበለ</span>「〜でなければ」、前置詞 <span class="eth">እንተ</span>「〜を通って」。語義は Dillmann の辞書で確認）。要確認：他の校訂本でも連語形 <span class="eth">ፍኖተ</span> と読むか（ギリシア語本文は「道であり、真理であり、命」）。</li>
 <li>2026-12-12：「変換ツール」「総合テスト」を点検。サイト全体の翻字を変換ツールで文字と機械的に照合し、ずれを訂正（名前クイズの <span class="eth">ኢትዮጵያ</span> ʾItyop̣ya → ʾItyop̣yā、<span class="eth">ጳውሎስ</span> P̣awlos → P̣āwlos、<span class="eth">ወለደ</span> の接続法・命令 <span class="eth">ይለድ</span>・<span class="eth">ለድ</span> の翻字 yələd・ləd → yəlad・lad。綴り <span class="eth">ይለድ</span> は eotcmk.org の活用練習「<span class="eth">ዝርዝር ርባታ</span>」でも同じ）。変換ツールの不具合を修正（P̣ など発音記号付きの大文字で点が二重になる、<span class="tr">ggʷ</span> の重なりが1字にまとまらない）、固有名詞の大文字（ʾAdām など）を代用キーと区別するチェックを追加。総合テストと「動詞 2」のドリルで、同じ形の選択肢が2つ並ぶことがあった不具合を修正。補助の説明文の色を濃くして読みやすく。要確認：唇軟口蓋音の重子音の翻字（ggʷ と gʷgʷ のどちらに統一するか）。</li>
-<li>2026-12-12：「単語帳」に、「読んでみよう」「典礼のことば」などのテクストに出てくる10語を追加（<span class="eth">ፈቃድ</span>・<span class="eth">ምሕረት</span>・<span class="eth">መዓት</span>・<span class="eth">ምክር</span>・<span class="eth">ሥልጣን</span>・<span class="eth">ኪዳን</span>・<span class="eth">ቤዛ</span>・<span class="eth">ጾም</span>、形容詞 <span class="eth">ነዳይ</span>〔複数 <span class="eth">ነዳያን</span>〕・<span class="eth">ብዙኅ</span>）。複数形は本文で確かめられた <span class="eth">ነዳያን</span> だけを載せた。</li>
 </ul></details>
 </div></footer>
 
@@ -1250,8 +1255,8 @@ const stressed=(s,back)=>'<span class="tr">'+markStress(s,back)+'</span>';
 const headT=w=>stressed(w.t,w.c==='機能語'?0:w.c==='動詞'?2:1);
 const pronBack=s=>['ʾantən','ʾəmuntu','ʾəmāntu','wəʾəton'].includes(s)?1:2;
 /* 読解の中で扱った語形だけを指定する。連語形、目的語・所有接尾辞などには一律に規則を当てない。 */
-const lastStress=new Set(('kəbur la-ṣādəqān mədr la-ʿaśartu wa-kəlʾetu nəguś ʿabiy ḥəywat maṣḥaf bet ba-qadāmi ʾƎgziʾabḥer qāl wa-ʾƎgziʾabḥer za-ba-samāyāt ba-samāy ba-mədr bəṣ́uʿ bəʾəsi rasiʿān ḫāṭəʾān mastaśāləqān yom la-ʿālam bezā za-la-ʿālam bəṣ́uʿān nadāyān ba-manfas samāyāt yawwāhān ʾəmuntu la-mədr ʾƎgziʾ ṣədq wa-ḥəywat ʾab la-mənt ʾaḥzāb wa-ḥəzbə-ni zə ḫāṭəʾānə-ssa kāhən ʾaḥadu qəddus wald manfas ʾəm-mutān ba-ʿabiy ḫāyl wa-śəlṭān ʾanta-ssa maḥāri wa-mastaśāhəl maʿāt məḥrat wa-ṣādəq').split(' '));
-const penStress=new Set(('kəbura rəʾya nəguśa za-nabara wa-za-yəmaṣṣəʾ gabra samāya wa-mədra wəʾətu wa-wəʾətu yətqaddas təmṣāʾ wa-yəkun za-ʾi-ḥora wa-za-ʾi-qoma wa-za-ʾi-nabara ʾanta wa-ʾana wāḥəda maṭṭawa wa-wahaba za-yaʾammən ʾi-yətḫaggʷal yərakkəb ḥəywata yəʾəti ʾana za-yəmaṣṣəʾ ʾangalagu nababu yəbal tanśəʾa nəʿu nəsgəd yətbārak').split(' '));
+const lastStress=new Set(('betu zəntu kəbur la-ṣādəqān mədr la-ʿaśartu wa-kəlʾetu nəguś ʿabiy ḥəywat maṣḥaf bet ba-qadāmi ʾƎgziʾabḥer qāl wa-ʾƎgziʾabḥer za-ba-samāyāt ba-samāy ba-mədr bəṣ́uʿ bəʾəsi rasiʿān ḫāṭəʾān mastaśāləqān yom la-ʿālam bezā za-la-ʿālam bəṣ́uʿān nadāyān ba-manfas samāyāt yawwāhān ʾəmuntu la-mədr ʾƎgziʾ ṣədq wa-ḥəywat ʾab la-mənt ʾaḥzāb wa-ḥəzbə-ni zə ḫāṭəʾānə-ssa kāhən ʾaḥadu qəddus wald manfas ʾəm-mutān ba-ʿabiy ḫāyl wa-śəlṭān ʾanta-ssa maḥāri wa-mastaśāhəl maʿāt məḥrat wa-ṣādəq').split(' '));
+const penStress=new Set(('waldəya səməka kəbura rəʾya nəguśa za-nabara wa-za-yəmaṣṣəʾ gabra samāya wa-mədra wəʾətu wa-wəʾətu yətqaddas təmṣāʾ wa-yəkun za-ʾi-ḥora wa-za-ʾi-qoma wa-za-ʾi-nabara ʾanta wa-ʾana wāḥəda maṭṭawa wa-wahaba za-yaʾammən ʾi-yətḫaggʷal yərakkəb ḥəywata yəʾəti ʾana za-yəmaṣṣəʾ ʾangalagu nababu yəbal tanśəʾa nəʿu nəsgəd yətbārak').split(' '));
 const readBack=t=>lastStress.has(t)?1:penStress.has(t)?2:0;
 
 const rnd=n=>Math.floor(Math.random()*n);
@@ -1465,9 +1470,12 @@ nounOwner:{prompt:`${E('ቤታ ፡ ለንግሥት')}「女王の家」（作例
 acc:{prompt:'子音で終わる名詞の対格（目的語）を表す基本の語尾は？',opts:['-a','-u','-i','-t'],ans:0,ex:`${E('ንጉሥ')} → ${E('ንጉሠ')} ${stressed('nəguśa',2)}「王を」`},
 cst:{prompt:`${E('ቤተ ፡ ንጉሥ')} ${T('beta')} ${stressed('nəguś',1)}（作例）の意味は？`,opts:['王の家','家の王','王と家','家にいる王'],ans:0,ex:'前の名詞に -a を付けて後ろの名詞につなぐ「連語形」の構文です。'},
 pl:{prompt:`${E('ቤት')}「家」の複数形 ${E('አብያት')} ${stressed('ʾabyāt',1)} は？`,opts:['内部複数（語の形が変わる）','外部複数（語尾 -ān）','外部複数（語尾 -āt）','双数'],ans:0,ex:'語尾を足すのではなく、語の形そのものが変わっています。'},
-pro:{prompt:'「私たち」を表す独立代名詞は？',opts:[`${E('ንሕነ')} ${T('nəḥna')}`,`${E('አነ')} ${T('ʾana')}`,`${E('አንትሙ')} ${T('ʾantəmu')}`,`${E('እሙንቱ')} ${T('ʾəmuntu')}`],ans:0,ex:'ʾana は「私」、ʾantəmu は「あなたたち（男）」、ʾəmuntu は「彼ら」。'},
-cop:{prompt:`${E('ንጉሥ ፡ ውእቱ')} ${T('nəguś wəʾətu')} の ${E('ውእቱ')} の役割は？`,opts:['繋辞「〜である」','否定','疑問','複数'],ans:0,ex:'「彼は王である」。3人称代名詞が繋辞を兼ねます。'},
-suf:{prompt:`${E('ስምከ')} ${T('səməka')} の -ka が表すのは？`,opts:['あなた（男）の','私の','彼の','私たちの'],ans:0,ex:'「あなたの名」。主の祈りに出てきます。'},
+pro:{prompt:'「私たち」を表す独立代名詞は？',opts:[`${E('ንሕነ')} ${stressed('nəḥna',pronBack('nəḥna'))}`,`${E('አነ')} ${stressed('ʾana',pronBack('ʾana'))}`,`${E('አንትሙ')} ${stressed('ʾantəmu',pronBack('ʾantəmu'))}`,`${E('እሙንቱ')} ${stressed('ʾəmuntu',pronBack('ʾəmuntu'))}`],ans:0,ex:'ʾana は「私」、ʾantəmu は「あなたたち（男）」、ʾəmuntu は「彼ら」。'},
+cop:{prompt:`${E('ንጉሥ ፡ ውእቱ')} ${stressed('nəguś',1)} ${stressed('wəʾətu',2)}「彼は王だ」（作例）を「述語＋主語」と読むと、${E('ውእቱ')} の役割は？`,opts:['主語「彼は」','繋辞「〜である」','述語「王だ」','否定「〜でない」'],ans:0,ex:'「王だ」が述語、「彼は」が主語です。この2語で文が成り立ちます。'},
+proCase:{prompt:`「あなた（男性一人）の家を」と、家を対格で示す形は？`,opts:[E('ቤተከ'),E('ቤትከ'),E('ቤተኪ'),E('ቤትኪ')],ans:0,ex:`男性単数の相手には ${T('-ka')} を使います。主格の ${stressed('betəka',2)} に対し、対格は ${stressed('betaka',2)}。2文字目が ${E('ት')} から ${E('ተ')} に変わります。`},
+proThis:{prompt:`女性単数の「この」を表す長い形 ${E('ዛቲ')} の翻字は？`,opts:[T('zātti'),T('zāti'),T('zātta'),T('zəntu')],ans:0,ex:`${E('ዛቲ')} は ${stressed('zātti',1)}。文字では区別しませんが、翻字では重子音を tt と書きます。`},
+proClause:{prompt:`「この王」という名詞句を選びましょう（作例）。`,opts:[E('ዝንቱ ፡ ንጉሥ'),E('ዝንቱ ፡ ውእቱ ፡ ንጉሥ'),E('ንጉሥ ፡ ውእቱ'),E('አነ ፡ ውእቱ ፡ ንጉሥ')],ans:0,ex:`${E('ዝንቱ')} が直接「王」を修飾します。間に繋辞 ${E('ውእቱ')} を入れると「この人は王だ」という文になります。`},
+suf:{prompt:`${E('ስምከ')} ${stressed('səməka',2)} の -ka が表すのは？`,opts:['あなた（男）の','私の','彼の','私たちの'],ans:0,ex:'「あなたの名」。主の祈り（マタイ 6:9、YouVersion ゲエズ語新約 3177）に出てきます。'},
 wa:{prompt:`接語 ${E('ወ')} ${T('wa-')} の意味は？`,opts:['そして','〜から','〜の中へ','〜ではない'],ans:0,ex:`${E('ወምድረ')} ${T('wa-mədra')}「そして地を」`},
 za:{prompt:`${E('ዘበሰማያት')} ${T('za-ba-samāyāt')} の ${E('ዘ')} のはたらきは？`,opts:['関係詞「〜である（者）」','否定「〜ない」','接続詞「そして」','前置詞「〜から」'],ans:0,ex:'ここでは関係詞です。性・数に一致する形は女性単数が እንተ、複数が እለ。名詞同士を「〜の」でつなぐときは、女性単数や複数でも ዘ がよく使われます。'},
 em:{prompt:`「町から」を正しく書いたものは？`,opts:[`${E('እምሀገር')} ${T('ʾəm-hagar')}`,`${E('ለሀገር')} ${T('la-hagar')}`,`${E('ዘሀገር')} ${T('za-hagar')}`,`${E('ወሀገር')} ${T('wa-hagar')}`],ans:0,ex:'እም ʾəm-「〜から」は次の語にくっつけて書きます。'},
@@ -1521,7 +1529,7 @@ Object.assign(GQ,{
 dr1:{prompt:`${E('ሰማይ')}「天」の最初の2字 ${E('ሰ')} と ${E('ማ')} は、順に何段ですか？`,opts:['第1段 → 第4段','第4段 → 第1段','第1段 → 第1段','第4段 → 第4段'],ans:0,ex:`${E('ሰ')} ${T('sa')} ＋ ${E('ማ')} ${T('mā')} ＋ ${E('ይ')} ${T('y')} で ${stressed('samāy',1)}。最後の ${E('ይ')} は子音だけです。`},
 dr2:{prompt:`${E('ንጉሥ')}「王」には第6段の字が2つあります。この語で母音 ${T('ə')} を伴うのはどれですか？`,opts:[`${E('ን')} だけ`,`${E('ሥ')} だけ`,'両方','どちらも伴わない'],ans:0,ex:`${E('ን')} ${T('nə')} ＋ ${E('ጉ')} ${T('gu')} ＋ ${E('ሥ')} ${T('ś')} で ${stressed('nəguś',1)}。最初の字にだけ第6段の母音があります。`},
 dr3:{prompt:`${E('ልብ')}「心」の翻字はどれですか？`,opts:[T('ləbb'),T('ləb'),T('ləbə'),T('libb')],ans:0,ex:`${E('ል')} は ${T('lə')}。語末の ${E('ብ')} は1字ですが、この語では重子音 ${T('bb')} を表します。合わせて ${stressed('ləbb',1)} と読みます。`}});
-const CHECKS={drill:['dr1','dr2','dr3'],memory:['mm1','mm2','mm3'],weak:['w2','w3','w4'],imperfect:['ip1','ip2','ip3'],perfect:['pf2','pf3','pf4'],relative:['rel1','rel2','rel3'],abugida:['six','abug','gem'],fidel:['fl1','fl2','fl3'],sounds:['hm','ej','o4'],numbers:['hund','wsep','num','num11','numScale','numThree'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner'],pronouns:['pro','cop','suf'],preps:['wa','za','em'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings'],questions:['q1','q2','q3'],roots:['r1','r2','r3'],liturgy:['l1','l2','l3','l4','l5','l6']};
+const CHECKS={drill:['dr1','dr2','dr3'],memory:['mm1','mm2','mm3'],weak:['w2','w3','w4'],imperfect:['ip1','ip2','ip3'],perfect:['pf2','pf3','pf4'],relative:['rel1','rel2','rel3'],abugida:['six','abug','gem'],fidel:['fl1','fl2','fl3'],sounds:['hm','ej','o4'],numbers:['hund','wsep','num','num11','numScale','numThree'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner'],pronouns:['pro','cop','suf','proCase','proThis','proClause'],preps:['wa','za','em'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings'],questions:['q1','q2','q3'],roots:['r1','r2','r3'],liturgy:['l1','l2','l3','l4','l5','l6']};
 
 /* ---------- lessons & routing ---------- */
 const LES=[['start','はじめに','このサイトの使い方と、ゲエズ語の基本'],['abugida','文字のしくみ','子音＋母音で1文字、7つの段'],['fidel','文字表','26子音×7段を押して確かめる'],['memory','文字の覚え方','8つのこつで182字を覚える'],['write','文字を書こう','なぞって・見て書いて手で覚える'],['drill','読みの練習','文字と単語を読む・書くクイズ'],['sounds','発音','伝統的発音と再建音'],['numbers','数字と句読点','፩ ፪ ፫ と ፡ ።、数字変換'],['nouns','名詞','性・数・格と「〜の」'],['adjectives','形容詞と一致','性と数をそろえる'],['pronouns','代名詞と名詞文','「私・あなた・彼」と「AはB」'],['preps','前置詞と接語','ወ ዘ ለ በ などくっつく語'],['questions','疑問・否定・接語','誰・何・なぜ、〜ではない'],['perfect','動詞 1 完了形','語根と10の人称形'],['imperfect','動詞 2 未完了形ほか','現在・未来、願い、命令'],['weak','動詞 3 いろいろな動詞','中空・弱子音・喉音の動詞'],['relative','関係節','ዘ・እንተ・እለ で名詞を説明する'],['roots','語根と派生','3子音から広がる語の家族'],['reading','読んでみよう','創世記・詩編・福音書・主の祈り'],['liturgy','典礼のことば','いまも唱えられる祈りの言葉'],['words','単語帳','基本語彙のフラッシュカード'],['tools','変換ツール','ローマ字 ⇄ ゲエズ文字'],['test','総合テスト','12問で力試し']];
@@ -1639,10 +1647,13 @@ $('#gePick').addEventListener('click',e=>{const b=e.target.closest('button');if(
 geShow();
 
 /* ---------- 7: pronouns ---------- */
-const PRO=[['1人称','አነ','ʾana','私','ንሕነ','nəḥna','私たち'],['2人称 男','አንተ','ʾanta','あなた','አንትሙ','ʾantəmu','あなたたち'],['2人称 女','አንቲ','ʾanti','あなた','አንትን','ʾantən','あなたたち'],['3人称 男','ውእቱ','wəʾətu','彼','እሙንቱ','ʾəmuntu','彼ら（ውእቶሙ wəʾətomu とも）'],['3人称 女','ይእቲ','yəʾəti','彼女','እማንቱ','ʾəmāntu','彼女ら（ውእቶን wəʾəton とも）']];
-$('#proTab').innerHTML=PRO.map(p=>`<tr><td>${p[0]}</td><td>${E(p[1])} ${stressed(p[2],pronBack(p[2]))}<br><span class="small mut">${p[3]}</span></td><td>${E(p[4])} ${stressed(p[5],pronBack(p[5]))}<br><span class="small mut">${p[6]}</span></td></tr>`).join('');
+const PRO=[['1人称','አነ','ʾana','私','ንሕነ','nəḥna','私たち'],['2人称 男','አንተ','ʾanta','あなた','አንትሙ','ʾantəmu','あなたたち'],['2人称 女','አንቲ','ʾanti','あなた','አንትን','ʾantən','あなたたち'],['3人称 男','ውእቱ','wəʾətu','彼','እሙንቱ','ʾəmuntu','彼ら','ውእቶሙ','wəʾətomu'],['3人称 女','ይእቲ','yəʾəti','彼女','እማንቱ','ʾəmāntu','彼女ら','ውእቶን','wəʾəton']];
+const proForm=(g,t)=>E(g)+' '+stressed(t,pronBack(t));
+$('#proTab').innerHTML=PRO.map(p=>`<tr><td>${esc(p[0])}</td><td><span>${proForm(p[1],p[2])}<br><span class="small mut">${esc(p[3])}</span></span></td><td><span>${proForm(p[4],p[5])}<br><span class="small mut">${esc(p[6])}${p[7]?`<br>（${proForm(p[7],p[8])} とも）`:''}</span></span></td></tr>`).join('');
 const SUF=[['私の','ቤትየ','betəya','ቤትየ','betəya'],['あなた（男）の','ቤትከ','betəka','ቤተከ','betaka'],['あなた（女）の','ቤትኪ','betəki','ቤተኪ','betaki'],['彼の','ቤቱ','betu','ቤቶ','beto'],['彼女の','ቤታ','betā','ቤታ','betā'],['私たちの','ቤትነ','betəna','ቤተነ','betana'],['あなたたち（男）の','ቤትክሙ','betəkəmu','ቤተክሙ','betakəmu'],['あなたたち（女）の','ቤትክን','betəkən','ቤተክን','betakən'],['彼らの','ቤቶሙ','betomu','ቤቶሙ','betomu'],['彼女らの','ቤቶን','beton','ቤቶን','beton']];
-$('#sufTab').innerHTML=SUF.map(s=>`<tr><td>${s[0]}</td><td>${E(s[1])} ${T(s[2])}</td><td>${E(s[3])} ${T(s[4])}</td></tr>`).join('');
+/* 単数「家」の接尾辞付きの形に限る。Tropper & Hasselbach-Andee 2021, 52–53頁。 */
+const houseForm=(g,t)=>`<span>${E(g)} ${stressed(t,/(?:ka|ki|na|ya|mu)$/.test(t)?2:1)}</span>`;
+$('#sufTab').innerHTML=SUF.map(s=>`<tr><td>${esc(s[0])}</td><td>${houseForm(s[1],s[2])}</td><td>${houseForm(s[3],s[4])}</td></tr>`).join('');
 /* interlinear example: w = [[ゲエズ文字, 翻字, 日本語, 略号グロス]], ja = 訳, n = 解説（HTML） */
 const ilEx=x=>`<div class="ilx"><div class="il">${x.w.map(w=>`<span class="w"><span class="g">${w[0]}</span><span class="t">${markStress(w[1],readBack(w[1]))}</span><span class="gl">${esc(w[3])}</span><span class="ja">${esc(w[2])}</span></span>`).join('')}</div><p class="trans">${esc(x.ja)}</p><p class="small mut n">${x.n}</p></div>`;
 $('#numTwelve').innerHTML=ilEx({w:[['ለዐሠርቱ','la-ʿaśartu','目的語の印＋十','OBJ-ten'],['ወክልኤቱ','wa-kəlʾetu','そして＋二','and-two']],ja:'十二人の［弟子］を',n:`直前の動詞には「彼らを」という接尾辞が付いています。続く ${E("ለ")} ${T("la-")} で目的語を示し、数詞の直後に「彼の弟子たち」という語が来ます。数を表す部分は ${E("ዐሠርቱ")}「10」と ${E("ክልኤቱ")}「2」です。「2」の前に ${E("ወ")} ${T("wa-")}「そして」が付きます。`});
@@ -1652,13 +1663,17 @@ $('#nounPs').innerHTML=[
 {w:[['ነገሥተ','nagaśta','王たち','king.PL.CST'],['ምድር','mədr','地の','earth']],ja:'地の王たち',n:`① ${E('ነገሥተ ፡ ምድር')}。「王たち」は複数形 ${E('ነገሥት')} ${stressed('nagaśt',1)} の連語形です。<span class="src"><a href="https://theotweb.github.io/theot/reports/type2/psa/Psalms%20-%20dot,%20draft%2024%20cleaned.pdf#page=1" target="_blank" rel="noopener noreferrer">詩編 2:2a</a>（THEOT, <i>Ethiopic Psalms, High Resolution Analysis</i>, draft 24, W35）。</span>`}
 ].map(ilEx).join('');
 const NS=[
-{w:[['ወልድየ','waldəya','わが子','son-1SG'],['አንተ','ʾanta','あなたは','2SG.M']],ja:'あなたはわが子だ。',n:'繋辞を置かない名詞文。詩編 2:7（ゲエズ語訳詩編、THEOT プロジェクトの翻刻稿による）。'},
-{w:[['አነ','ʾana','私','1SG'],['ውእቱ','wəʾətu','である','COP']],ja:'私だ。',n:'湖の上を歩いて来たイエスが弟子たちに名乗る句（ヨハネ 6:20。ギリシア語 ἐγώ εἰμι の訳）。主語が1人称でも繋辞は ውእቱ。ゲエズ語新約（ሐዲስ ኪዳን በልሳነ ግእዝ）による。'},
-{w:[['አነ','ʾana','私は','1SG'],['ውእቱ','wəʾətu','である','COP'],['ኅብስተ','ḫəbsta','パン','bread.CST'],['ሕይወት','ḥəywat','命の','life']],ja:'私は命のパンである。',n:'ヨハネ 6:48（同上）。ここでは繋辞 ውእቱ が述語の前に来ている。ኅብስተ は ኅብስት ḫəbst「パン」の連語形（名詞の課の①）。'},
-{w:[['ንጉሥ','nəguś','王','king'],['ውእቱ','wəʾətu','である','COP']],ja:'彼は王だ。',n:'作例'},
+{w:[['ወልድየ','waldəya','わが子','son-1SG'],['አንተ','ʾanta','あなたは','2SG.M']],ja:'あなたはわが子だ。',n:'繋辞を置かない名詞文。<span class="src" data-fixed>詩編 2:7（THEOT, Psalms in IES77, Draft 4）。</span>'},
+{w:[['አነ','ʾana','私','1SG'],['ውእቱ','wəʾətu','である','COP']],ja:'私だ。',n:'湖の上を歩いて来たイエスが弟子たちに名乗る句。ギリシア語の ἐγώ εἰμι に当たります。ここでは ውእቱ を繋辞と解釈しています。<span class="src" data-fixed>ヨハネ 6:20（ሐዲስ ኪዳን በልሳነ ግእዝ、YouVersion 3177）。</span>'},
+{w:[['አነ','ʾana','私は','1SG'],['ውእቱ','wəʾətu','である','COP'],['ኅብስተ','ḫəbsta','パン','bread.CST'],['ሕይወት','ḥəywat','命の','life']],ja:'私は命のパンである。',n:'<span class="src" data-fixed>ヨハネ 6:48（YouVersion ゲエズ語新約 3177）。</span>繋辞 ውእቱ が主語「私」と述語「命のパン」をつなぎます。ኅብስተ は ኅብስት ḫəbst「パン」の連語形（名詞の課の①）。'},
+{w:[['ንጉሥ','nəguś','王だ','king'],['ውእቱ','wəʾətu','彼は','3SG.M']],ja:'彼は王だ。',n:'作例。ここでは ውእቱ 自体が主語です。次の文では、別に主語があり、ውእቱ は繋辞です。'},
 {w:[['ቤቱ','betu','彼の家は','house-3SG.M'],['ዐቢይ','ʿabiy','大きい','big'],['ውእቱ','wəʾətu','である','COP']],ja:'彼の家は大きい。',n:'作例'},
 {w:[['እግዚአብሔር','ʾƎgziʾabḥer','神は','God'],['ቅዱስ','qəddus','聖なる','holy'],['ውእቱ','wəʾətu','である','COP']],ja:'神は聖である。',n:'作例'}];
 $('#nsEx').innerHTML=NS.map(ilEx).join('');
+$('#proCompare').innerHTML=[
+{w:[['ዝንቱ','zəntu','この','DEM.M.SG'],['ንጉሥ','nəguś','王','king']],ja:'この王',n:'指示詞が「王」を修飾する名詞句です。'},
+{w:[['ዝንቱ','zəntu','この人は','DEM.M.SG'],['ውእቱ','wəʾətu','である','COP'],['ንጉሥ','nəguś','王','king']],ja:'この人は王だ。',n:'指示詞が主語になり、繋辞が主語と述語をつなぎます。'}
+].map(ilEx).join('')+'<p class="src" data-fixed>上の2例は Tropper &amp; Hasselbach-Andee（2021）, §6.1.2, 284頁。</p>';
 
 /* ---------- 8: preps ---------- */
 const PP=[['ወ','wa-',1,n=>`そして${n}`],['ዘ','za-',1,n=>`${n}の／${n}である（もの）`],['ለ','la-',1,n=>`${n}に・${n}のために`],['በ','ba-',1,n=>`${n}で・${n}によって`],['እም','ʾəm-',1,n=>`${n}から`],['ኀበ','ḫaba',0,n=>`${n}のもとへ・もとで`],['ውስተ','wəsta',0,n=>`${n}の中へ・中で`],['ምስለ','məsla',0,n=>`${n}と共に`],['ዲበ','diba',0,n=>`${n}の上に`]];
