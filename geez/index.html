@@ -69,7 +69,7 @@ nav.rail a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
 .chip{font:inherit;font-size:15px;min-height:44px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-#wOrd .chip[aria-pressed=true] .tr{color:inherit}
+#wOrd .chip[aria-pressed=true] .tr,#ppPick .chip[aria-pressed=true] .tr{color:inherit}
 .chip .eth{font-size:22px}
 label.tog{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-right:16px;cursor:pointer;font-size:15px}
 label.tog input{width:20px;height:20px;accent-color:var(--red)}
@@ -773,9 +773,9 @@ table.compare{font-size:15px}
 <!-- 8 -->
 <section class="lesson" id="L-preps" data-id="preps"><div class="wrap">
 <h2><span class="no">8</span>前置詞と接語</h2>
-<p class="goal">短い語の多くは次の語にくっついて書かれます。組み合わせて形を確かめましょう。</p>
+<p class="goal">「家で」と「家の中で」を書き分けてみましょう。まず「家」を選んだまま、前置詞を <span class="eth">በ</span> から <span class="eth">ውስተ</span> に替えてみてください。</p>
 <div class="card">
-<p style="margin:0">前置詞・接語を選ぶ</p>
+<p style="margin:0">前置詞・接語を選ぶ（作例）</p>
 <div class="chips" id="ppPick" role="group" aria-label="前置詞"></div>
 <p style="margin:0">名詞を選ぶ</p>
 <div class="chips" id="pnPick" role="group" aria-label="名詞"></div>
@@ -785,14 +785,17 @@ table.compare{font-size:15px}
 <div class="two" style="margin-top:20px">
 <div>
 <h3 style="margin-top:0">くっつく語（接語）</h3>
-<p><span class="eth">ወ</span> <span class="tr">wa-</span>「そして」、<span class="eth">ዘ</span> <span class="tr">za-</span>「〜である（もの）・〜の」、<span class="eth">ለ</span> <span class="tr">la-</span>「〜に・〜のために」、<span class="eth">በ</span> <span class="tr">ba-</span>「〜で・〜によって」、<span class="eth">እም</span> <span class="tr">ʾəm-</span>「〜から」は、次の語に続けて1語のように書きます。重ねることもできます：<span class="eth">ዘበሰማያት</span> <span class="tr">za-ba-samāyāt</span>「天におられる（方）」。</p>
-<p class="small mut"><span class="eth">እም</span> の後ろに m で始まる語が来ると、m が重なって重子音になるので、文字には <span class="eth">ም</span> を1つしか書きません：<span class="eth">እምድር</span> <span class="tr">ʾəm-mədr</span>「地から」（ヨハネ 3:31 の <span class="eth">ወዘእምድርሰ</span> <span class="tr">wa-za-ʾəm-mədr-ssa</span>「そして地から（出た）者は」。ゲエズ語新約 ሐዲስ ኪዳን በልሳነ ግእዝ）。</p>
+<p><span class="eth">ወ</span> <span class="tr">wa-</span>「そして」、<span class="eth">ዘ</span> <span class="tr">za-</span>「〜である（もの）・〜の」、<span class="eth">ለ</span> <span class="tr">la-</span>「〜に・〜のために」、<span class="eth">በ</span> <span class="tr">ba-</span>「〜で・〜によって」、<span class="eth">እም</span> <span class="tr">ʾəm-</span>「〜から」は、次の語に続けて書きます。このうち前置詞は <span class="eth">ለ</span>、<span class="eth">በ</span>、<span class="eth">እም</span> の3つです。</p>
 </div>
 <div>
 <h3 style="margin-top:0">独立して書く前置詞</h3>
-<p><span class="eth">ኀበ</span> <span class="tr">ḫaba</span>「〜のもとへ」、<span class="eth">ውስተ</span> <span class="tr">wəsta</span>「〜の中へ」、<span class="eth">ምስለ</span> <span class="tr">məsla</span>「〜と共に」、<span class="eth">ዲበ</span> <span class="tr">diba</span>「〜の上に」などは、多く <span class="tr">-a</span> で終わります。前置詞の後ろの名詞は格語尾をとりません。</p>
+<p><span class="eth">ኀበ</span> <span class="tr">ḫaba</span>「〜のもとへ・もとで」、<span class="eth">ውስተ</span> <span class="tr">wəsta</span>「〜の中へ・中で」、<span class="eth">ምስለ</span> <span class="tr">məsla</span>「〜と共に」、<span class="eth">ዲበ</span> <span class="tr">diba</span>「〜の上に」など、多くは <span class="tr">-a</span> で終わります。</p>
 </div>
 </div>
+<p>どちらの書き方でも、前置詞に続く名詞に対格の <span class="tr">-a</span> は付けません。たとえば「王と共に」は <span class="eth">ምስለ፡ንጉሥ</span> <span class="tr">məsla nəg<span class="stress">u</span>ś</span>（作例）。最初の語の末尾の <span class="tr">-a</span> は前置詞の一部です。</p>
+<h3>一語にいくつの要素がある？</h3>
+<div id="ppRead"></div>
+<p class="src" data-fixed>本文は順に <a href="https://www.bible.com/bible/3177/MAT.6.9" target="_blank" rel="noopener noreferrer">マタイ6章9節</a>、<a href="https://www.bible.com/bible/3177/JHN.3.31" target="_blank" rel="noopener noreferrer">ヨハネ3章31節</a>（YouVersion 所収『ሐዲስ ኪዳን በልሳነ ግእዝ』、版番号3177）。文法と強勢は Tropper &amp; Hasselbach-Andee（2021）38–39、97、182–184、199頁。</p>
 <h3>確認問題</h3>
 <div class="card" data-check="preps"></div>
 </div></section>
@@ -1195,6 +1198,7 @@ table.compare{font-size:15px}
 <p><b>参考文献</b>　T. O. Lambdin, <i>Introduction to Classical Ethiopic (Geʿez)</i>, Harvard Semitic Studies 24, 1978／A. Dillmann, <i>Ethiopic Grammar</i>, 2nd ed. by C. Bezold, tr. J. A. Crichton, 1907／W. Leslau, <i>Comparative Dictionary of Geʿez</i>, 1987／Beta maṣāḥǝft（オンライン版 Dillmann 辞書）／J. Tropper &amp; R. Hasselbach-Andee, <a href="https://www.eisenbrauns.org/books/titles/978-1-57506-841-1.html" target="_blank" rel="noopener noreferrer"><i>Classical Ethiopic</i></a>, 2021, §2.3.2／K. K. Shelemay, P. Jeffery &amp; I. Monson, <a href="https://doi.org/10.1017/S0261127900000140" target="_blank" rel="noopener noreferrer">“Oral and Written Transmission in Ethiopian Christian Chant”</a>, <i>Early Music History</i> 12, 1993, pp. 55–117。</p>
 <p>聖書本文はエチオピア教会で伝承される本文に拠ります。版・写本により異同があります。進み具合、メモ、カードの記録、書き込みは、お使いのブラウザに保存されます。別の端末や別のサイトとは同期されません。</p>
 <details id="changelog"><summary>更新履歴</summary><ul>
+<li>2026-12-16　「前置詞と接語」を点検。ヨハネ3章31節の <span class="eth">ወዘእምድርሰ</span> に、つなぎ母音を補う読みと語末の強勢を明示。前置詞に続く名詞の形を説明し、選択中の翻字を読みやすく調整。聖書の2例に2段グロスと出典を付け、確認問題を3問追加。</li>
 <li>2026-12-16　「代名詞と名詞文」を点検。<span class="eth">ዛቲ</span> の翻字を <span class="tr">zātti</span> に訂正し、主語と繋辞の区別、所有接尾辞の強勢、引用の版を明示。「この王」と「この人は王だ」の比較と確認問題3問を追加。</li>
 <li>2026-12-16　「形容詞と一致」を点検。<span class="eth">ዐበይት</span> の翻字を <span class="tr">ʿabbayt</span> に訂正し、無生物の複数名詞に付く形容詞の説明を修正。「新しい」の複数形、主格と対格の比較、確認問題3問を追加。</li>
 <li>2026-12-16　「名詞」を点検。属格の <span class="eth">ዘ</span> の説明を訂正し、母音で終わる名詞の対格を補足。作例と詩編の2句に2段グロスを付け、版と節番号を明記。確認問題を3問追加。要確認：対格 <span class="eth">ብእሴ</span> の強勢は無印。</li>
@@ -1206,7 +1210,6 @@ table.compare{font-size:15px}
 <li>2026-12-13：唇軟口蓋音の重子音は <span class="tr">ggʷ</span> の形で統一（Lambdin 1978, p. 4）。ヨハネ 14:6 にアスマラ刊本（1920年頃、209頁）の並列形 <span class="eth">ፍኖት ወጽድቅ ወሕይወት</span> を併記。要確認：Wechsler 校訂本の同節の読み。</li>
 <li>2026-12-13：「はじめに」「文字のしくみ」を点検。第4段の字の翻字を訂正（段の名前 <span class="eth">ካዕብ</span> kaʿəb → kāʿəb、アブギダの唱え方 <span class="eth">አ ቡ ጊ ዳ</span> ʾa bu gi da → ʾa bu gi dā。Beta maṣāḥǝft の項目名も ʾAbugidā）。用語の綴り abugida は第4段を a と書く方式によることを補足。「はじめに」は誤りなし。</li>
 <li>2026-12-13：「読んでみよう」にヨハネ 14:6「私は真理と命の道である」を追加（本文は YouVersion 所収のゲエズ語新約で確認。<span class="eth">ወይቤሎ</span>、<span class="eth">አልቦ</span> ＋ <span class="eth">ዘ</span>「〜する者はいない」、<span class="eth">ዘእንበለ</span>「〜でなければ」、前置詞 <span class="eth">እንተ</span>「〜を通って」。語義は Dillmann の辞書で確認）。要確認：他の校訂本でも連語形 <span class="eth">ፍኖተ</span> と読むか（ギリシア語本文は「道であり、真理であり、命」）。</li>
-<li>2026-12-12：「変換ツール」「総合テスト」を点検。サイト全体の翻字を変換ツールで文字と機械的に照合し、ずれを訂正（名前クイズの <span class="eth">ኢትዮጵያ</span> ʾItyop̣ya → ʾItyop̣yā、<span class="eth">ጳውሎስ</span> P̣awlos → P̣āwlos、<span class="eth">ወለደ</span> の接続法・命令 <span class="eth">ይለድ</span>・<span class="eth">ለድ</span> の翻字 yələd・ləd → yəlad・lad。綴り <span class="eth">ይለድ</span> は eotcmk.org の活用練習「<span class="eth">ዝርዝር ርባታ</span>」でも同じ）。変換ツールの不具合を修正（P̣ など発音記号付きの大文字で点が二重になる、<span class="tr">ggʷ</span> の重なりが1字にまとまらない）、固有名詞の大文字（ʾAdām など）を代用キーと区別するチェックを追加。総合テストと「動詞 2」のドリルで、同じ形の選択肢が2つ並ぶことがあった不具合を修正。補助の説明文の色を濃くして読みやすく。要確認：唇軟口蓋音の重子音の翻字（ggʷ と gʷgʷ のどちらに統一するか）。</li>
 </ul></details>
 </div></footer>
 
@@ -1255,7 +1258,7 @@ const stressed=(s,back)=>'<span class="tr">'+markStress(s,back)+'</span>';
 const headT=w=>stressed(w.t,w.c==='機能語'?0:w.c==='動詞'?2:1);
 const pronBack=s=>['ʾantən','ʾəmuntu','ʾəmāntu','wəʾəton'].includes(s)?1:2;
 /* 読解の中で扱った語形だけを指定する。連語形、目的語・所有接尾辞などには一律に規則を当てない。 */
-const lastStress=new Set(('betu zəntu kəbur la-ṣādəqān mədr la-ʿaśartu wa-kəlʾetu nəguś ʿabiy ḥəywat maṣḥaf bet ba-qadāmi ʾƎgziʾabḥer qāl wa-ʾƎgziʾabḥer za-ba-samāyāt ba-samāy ba-mədr bəṣ́uʿ bəʾəsi rasiʿān ḫāṭəʾān mastaśāləqān yom la-ʿālam bezā za-la-ʿālam bəṣ́uʿān nadāyān ba-manfas samāyāt yawwāhān ʾəmuntu la-mədr ʾƎgziʾ ṣədq wa-ḥəywat ʾab la-mənt ʾaḥzāb wa-ḥəzbə-ni zə ḫāṭəʾānə-ssa kāhən ʾaḥadu qəddus wald manfas ʾəm-mutān ba-ʿabiy ḫāyl wa-śəlṭān ʾanta-ssa maḥāri wa-mastaśāhəl maʿāt məḥrat wa-ṣādəq').split(' '));
+const lastStress=new Set(('wa-za-ʾəm-mədrə-ssa betu zəntu kəbur la-ṣādəqān mədr la-ʿaśartu wa-kəlʾetu nəguś ʿabiy ḥəywat maṣḥaf bet ba-qadāmi ʾƎgziʾabḥer qāl wa-ʾƎgziʾabḥer za-ba-samāyāt ba-samāy ba-mədr bəṣ́uʿ bəʾəsi rasiʿān ḫāṭəʾān mastaśāləqān yom la-ʿālam bezā za-la-ʿālam bəṣ́uʿān nadāyān ba-manfas samāyāt yawwāhān ʾəmuntu la-mədr ʾƎgziʾ ṣədq wa-ḥəywat ʾab la-mənt ʾaḥzāb wa-ḥəzbə-ni zə ḫāṭəʾānə-ssa kāhən ʾaḥadu qəddus wald manfas ʾəm-mutān ba-ʿabiy ḫāyl wa-śəlṭān ʾanta-ssa maḥāri wa-mastaśāhəl maʿāt məḥrat wa-ṣādəq').split(' '));
 const penStress=new Set(('waldəya səməka kəbura rəʾya nəguśa za-nabara wa-za-yəmaṣṣəʾ gabra samāya wa-mədra wəʾətu wa-wəʾətu yətqaddas təmṣāʾ wa-yəkun za-ʾi-ḥora wa-za-ʾi-qoma wa-za-ʾi-nabara ʾanta wa-ʾana wāḥəda maṭṭawa wa-wahaba za-yaʾammən ʾi-yətḫaggʷal yərakkəb ḥəywata yəʾəti ʾana za-yəmaṣṣəʾ ʾangalagu nababu yəbal tanśəʾa nəʿu nəsgəd yətbārak').split(' '));
 const readBack=t=>lastStress.has(t)?1:penStress.has(t)?2:0;
 
@@ -1476,9 +1479,12 @@ proCase:{prompt:`「あなた（男性一人）の家を」と、家を対格で
 proThis:{prompt:`女性単数の「この」を表す長い形 ${E('ዛቲ')} の翻字は？`,opts:[T('zātti'),T('zāti'),T('zātta'),T('zəntu')],ans:0,ex:`${E('ዛቲ')} は ${stressed('zātti',1)}。文字では区別しませんが、翻字では重子音を tt と書きます。`},
 proClause:{prompt:`「この王」という名詞句を選びましょう（作例）。`,opts:[E('ዝንቱ ፡ ንጉሥ'),E('ዝንቱ ፡ ውእቱ ፡ ንጉሥ'),E('ንጉሥ ፡ ውእቱ'),E('አነ ፡ ውእቱ ፡ ንጉሥ')],ans:0,ex:`${E('ዝንቱ')} が直接「王」を修飾します。間に繋辞 ${E('ውእቱ')} を入れると「この人は王だ」という文になります。`},
 suf:{prompt:`${E('ስምከ')} ${stressed('səməka',2)} の -ka が表すのは？`,opts:['あなた（男）の','私の','彼の','私たちの'],ans:0,ex:'「あなたの名」。主の祈り（マタイ 6:9、YouVersion ゲエズ語新約 3177）に出てきます。'},
-wa:{prompt:`接語 ${E('ወ')} ${T('wa-')} の意味は？`,opts:['そして','〜から','〜の中へ','〜ではない'],ans:0,ex:`${E('ወምድረ')} ${T('wa-mədra')}「そして地を」`},
-za:{prompt:`${E('ዘበሰማያት')} ${T('za-ba-samāyāt')} の ${E('ዘ')} のはたらきは？`,opts:['関係詞「〜である（者）」','否定「〜ない」','接続詞「そして」','前置詞「〜から」'],ans:0,ex:'ここでは関係詞です。性・数に一致する形は女性単数が እንተ、複数が እለ。名詞同士を「〜の」でつなぐときは、女性単数や複数でも ዘ がよく使われます。'},
-em:{prompt:`「町から」を正しく書いたものは？`,opts:[`${E('እምሀገር')} ${T('ʾəm-hagar')}`,`${E('ለሀገር')} ${T('la-hagar')}`,`${E('ዘሀገር')} ${T('za-hagar')}`,`${E('ወሀገር')} ${T('wa-hagar')}`],ans:0,ex:'እም ʾəm-「〜から」は次の語にくっつけて書きます。'},
+wa:{prompt:`接語 ${E('ወ')} ${T('wa-')} の意味は？`,opts:['そして','〜から','〜の中へ','〜ではない'],ans:0,ex:`${E('ወምድረ')} ${stressed('wa-mədra',2)}「そして地を」<span data-fixed>（創世記1章1節、R. HaCohen 電子版）</span>`},
+za:{prompt:`${E('ዘበሰማያት')} ${stressed('za-ba-samāyāt',1)}<span data-fixed>（マタイ6章9節、YouVersion 3177）</span> の ${E('ዘ')} のはたらきは？`,opts:['関係詞「〜である（者）」','否定「〜ない」','接続詞「そして」','前置詞「〜から」'],ans:0,ex:'ここでは関係詞です。性・数に一致する形は女性単数が እንተ、複数が እለ。名詞同士を「〜の」でつなぐときは、女性単数や複数でも ዘ がよく使われます。'},
+em:{prompt:`「町から」（作例）を正しく書いたものは？`,opts:[`${E('እምሀገር')} ${stressed('ʾəm-hagar',1)}`,`${E('ለሀገር')} ${stressed('la-hagar',1)}`,`${E('ዘሀገር')} ${stressed('za-hagar',1)}`,`${E('ወሀገር')} ${stressed('wa-hagar',1)}`],ans:0,ex:'እም ʾəm-「〜から」は次の語にくっつけて書きます。'},
+ppSpace:{prompt:`「王と共に」（作例）で、${E('ንጉሥ')}「王」の前に独立して書く語は？`,opts:[E('ምስለ'),E('ውስተ'),E('ዲበ'),E('ኀበ')],ans:0,ex:`${E('ምስለ')} ${T('məsla')} は「〜と共に」。語の区切りを入れると ${E('ምስለ፡ንጉሥ')} です。`},
+ppCase:{prompt:`「地で」（作例）を ${E('በ')} と ${E('ምድር')} で書くと？`,opts:[E('በምድር'),E('በምድረ'),E('በ፡ምድር'),E('በ፡ምድረ')],ans:0,ex:`${E('በ')} は続けて書き、名詞に対格語尾は付けません。最後は ${E('ረ')} ${T('ra')} ではなく、第6段の ${E('ር')} です。全体で ${stressed('ba-mədr',1)} と読みます。`},
+ppTopic:{prompt:`${E('ወዘእምድርሰ')}<span data-fixed>（ヨハネ3章31節、YouVersion 3177）</span> で、直前の「上から来た者」との対比を示す部分は？`,opts:[E('-ሰ'),E('ወ-'),E('ዘ-'),E('እም-')],ans:0,ex:`最後の ${E('-ሰ')} ${T('-ssa')} が「一方、〜は」を表します。${E('ወ')} は「そして」、${E('ዘ')} は関係詞、${E('እም')} は「〜から」です。`},
 pf1:{prompt:`完了形 ${E('ነገርኩ')} ${T('nagarku')} の主語は？`,opts:['私','あなた（男）','彼','私たち'],ans:0,ex:'-ku は1人称単数の語尾です。'},
 tf:{prompt:`主の祈りの ${E('ትምጻእ')} ${T('təmṣāʾ')}「来ますように」が t- で始まる理由は？`,opts:[`主語 ${E('መንግሥት')} が女性名詞だから`,'2人称だから','否定文だから','過去の出来事だから'],ans:0,ex:'接続法 3人称女性単数の接頭辞は t- です。'}};
 Object.assign(GQ,{
@@ -1529,7 +1535,7 @@ Object.assign(GQ,{
 dr1:{prompt:`${E('ሰማይ')}「天」の最初の2字 ${E('ሰ')} と ${E('ማ')} は、順に何段ですか？`,opts:['第1段 → 第4段','第4段 → 第1段','第1段 → 第1段','第4段 → 第4段'],ans:0,ex:`${E('ሰ')} ${T('sa')} ＋ ${E('ማ')} ${T('mā')} ＋ ${E('ይ')} ${T('y')} で ${stressed('samāy',1)}。最後の ${E('ይ')} は子音だけです。`},
 dr2:{prompt:`${E('ንጉሥ')}「王」には第6段の字が2つあります。この語で母音 ${T('ə')} を伴うのはどれですか？`,opts:[`${E('ን')} だけ`,`${E('ሥ')} だけ`,'両方','どちらも伴わない'],ans:0,ex:`${E('ን')} ${T('nə')} ＋ ${E('ጉ')} ${T('gu')} ＋ ${E('ሥ')} ${T('ś')} で ${stressed('nəguś',1)}。最初の字にだけ第6段の母音があります。`},
 dr3:{prompt:`${E('ልብ')}「心」の翻字はどれですか？`,opts:[T('ləbb'),T('ləb'),T('ləbə'),T('libb')],ans:0,ex:`${E('ል')} は ${T('lə')}。語末の ${E('ብ')} は1字ですが、この語では重子音 ${T('bb')} を表します。合わせて ${stressed('ləbb',1)} と読みます。`}});
-const CHECKS={drill:['dr1','dr2','dr3'],memory:['mm1','mm2','mm3'],weak:['w2','w3','w4'],imperfect:['ip1','ip2','ip3'],perfect:['pf2','pf3','pf4'],relative:['rel1','rel2','rel3'],abugida:['six','abug','gem'],fidel:['fl1','fl2','fl3'],sounds:['hm','ej','o4'],numbers:['hund','wsep','num','num11','numScale','numThree'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner'],pronouns:['pro','cop','suf','proCase','proThis','proClause'],preps:['wa','za','em'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings'],questions:['q1','q2','q3'],roots:['r1','r2','r3'],liturgy:['l1','l2','l3','l4','l5','l6']};
+const CHECKS={drill:['dr1','dr2','dr3'],memory:['mm1','mm2','mm3'],weak:['w2','w3','w4'],imperfect:['ip1','ip2','ip3'],perfect:['pf2','pf3','pf4'],relative:['rel1','rel2','rel3'],abugida:['six','abug','gem'],fidel:['fl1','fl2','fl3'],sounds:['hm','ej','o4'],numbers:['hund','wsep','num','num11','numScale','numThree'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner'],pronouns:['pro','cop','suf','proCase','proThis','proClause'],preps:['wa','za','em','ppSpace','ppCase','ppTopic'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings'],questions:['q1','q2','q3'],roots:['r1','r2','r3'],liturgy:['l1','l2','l3','l4','l5','l6']};
 
 /* ---------- lessons & routing ---------- */
 const LES=[['start','はじめに','このサイトの使い方と、ゲエズ語の基本'],['abugida','文字のしくみ','子音＋母音で1文字、7つの段'],['fidel','文字表','26子音×7段を押して確かめる'],['memory','文字の覚え方','8つのこつで182字を覚える'],['write','文字を書こう','なぞって・見て書いて手で覚える'],['drill','読みの練習','文字と単語を読む・書くクイズ'],['sounds','発音','伝統的発音と再建音'],['numbers','数字と句読点','፩ ፪ ፫ と ፡ ።、数字変換'],['nouns','名詞','性・数・格と「〜の」'],['adjectives','形容詞と一致','性と数をそろえる'],['pronouns','代名詞と名詞文','「私・あなた・彼」と「AはB」'],['preps','前置詞と接語','ወ ዘ ለ በ などくっつく語'],['questions','疑問・否定・接語','誰・何・なぜ、〜ではない'],['perfect','動詞 1 完了形','語根と10の人称形'],['imperfect','動詞 2 未完了形ほか','現在・未来、願い、命令'],['weak','動詞 3 いろいろな動詞','中空・弱子音・喉音の動詞'],['relative','関係節','ዘ・እንተ・እለ で名詞を説明する'],['roots','語根と派生','3子音から広がる語の家族'],['reading','読んでみよう','創世記・詩編・福音書・主の祈り'],['liturgy','典礼のことば','いまも唱えられる祈りの言葉'],['words','単語帳','基本語彙のフラッシュカード'],['tools','変換ツール','ローマ字 ⇄ ゲエズ文字'],['test','総合テスト','12問で力試し']];
@@ -1676,6 +1682,10 @@ $('#proCompare').innerHTML=[
 ].map(ilEx).join('')+'<p class="src" data-fixed>上の2例は Tropper &amp; Hasselbach-Andee（2021）, §6.1.2, 284頁。</p>';
 
 /* ---------- 8: preps ---------- */
+$('#ppRead').innerHTML=[
+{w:[['ዘበሰማያት','za-ba-samāyāt','〜である方＋〜に＋天（複数）','REL-in-heaven.PL']],ja:'天におられる方',n:`前から ${E('ዘ')}（関係詞）、${E('በ')}（前置詞）、${E('ሰማያት')}「天」の順です。文中では直前の ${E('አቡነ')}「私たちの父よ」を説明しています。`},
+{w:[['ወዘእምድርሰ','wa-za-ʾəm-mədrə-ssa','そして＋〜である者＋〜から＋地＋は','and-REL-from-earth-TOP']],ja:'一方、地から出た者は',n:`${E('እም')}「〜から」と ${E('ምድር')}「地」を合わせると、重子音 mm は ${E('ም')} 1字で書きます。${E('እምድር')} ${stressed('ʾəm-mədr',1)}「地から」では最後の ${E('ር')} は r だけです。対比を示す ${E('-ሰ')} ${T('-ssa')} が付くと、その前に ${T('ə')} を補って ${T('rə')} と読み、強勢は接語に移ります。つなぎ母音を省く ${stressed('wa-za-ʾəm-mədr-ssa',1)} という読み方もあります。`}
+].map(ilEx).join('');
 const PP=[['ወ','wa-',1,n=>`そして${n}`],['ዘ','za-',1,n=>`${n}の／${n}である（もの）`],['ለ','la-',1,n=>`${n}に・${n}のために`],['በ','ba-',1,n=>`${n}で・${n}によって`],['እም','ʾəm-',1,n=>`${n}から`],['ኀበ','ḫaba',0,n=>`${n}のもとへ・もとで`],['ውስተ','wəsta',0,n=>`${n}の中へ・中で`],['ምስለ','məsla',0,n=>`${n}と共に`],['ዲበ','diba',0,n=>`${n}の上に`]];
 const PN=[['ቤት','bet','家'],['ሀገር','hagar','町'],['ንጉሥ','nəguś','王'],['ሰማይ','samāy','天'],['ምድር','mədr','地'],['ባሕር','bāḥr','海']];
 let ppI=3,pnI=0;
@@ -1684,8 +1694,8 @@ $('#pnPick').innerHTML=PN.map((p,i)=>`<button class="chip" type="button" data-i=
 function ppShow(){const p=PP[ppI],n=PN[pnI];
 /* እም ʾəm- + m で始まる語：mm は重子音なので ም を1つだけ書く（እምድር ʾəm-mədr） */
 const mm=p[0]==='እም'&&n[1][0]==='m';
-$('#ppG').textContent=mm?'እ'+n[0]:p[2]?p[0]+n[0]:`${p[0]} ፡ ${n[0]}`;$('#ppT').innerHTML=esc(p[1])+(p[2]?'':' ')+markStress(n[1],1);$('#ppJ').textContent=`「${p[3](n[2])}」`;
-$('#ppNote').textContent=mm?'接語なので次の語にくっつけて書きます。ここでは m が重なって重子音 mm になるため、文字には ም を1つだけ書きます（ヨハネ 3:31 の ወዘእምድርሰ と同じ綴り）。':p[2]?'接語なので、次の語にくっつけて1語として書きます。':'独立した語として書きます（伝統的には語の間に ፡ を置きます）。'}
+$('#ppG').textContent=mm?'እ'+n[0]:p[2]?p[0]+n[0]:`${p[0]}፡${n[0]}`;$('#ppT').innerHTML=esc(p[1])+(p[2]?'':' ')+markStress(n[1],1);$('#ppJ').textContent=`「${p[3](n[2])}」`;
+$('#ppNote').textContent=mm?'接語なので次の語にくっつけて書きます。ここでは m が重なって重子音 mm になるため、文字には ም を1つだけ書きます（下のヨハネ3章31節も参照）。':p[2]?'接語なので、次の語にくっつけて1語として書きます。':'独立した語として書きます（伝統的には語の間に ፡ を置きます）。'}
 $('#ppPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ppI=+b.dataset.i;$$('#ppPick button').forEach(x=>x.setAttribute('aria-pressed',x===b));ppShow()});
 $('#pnPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pnI=+b.dataset.i;$$('#pnPick button').forEach(x=>x.setAttribute('aria-pressed',x===b));ppShow()});
 ppShow();
