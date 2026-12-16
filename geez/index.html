@@ -280,6 +280,18 @@ body.anno-hide .anno-cv,body.anno-hide .anno-notes{display:none}
 .srs .eth.big{font-size:clamp(84px,12vw,124px);line-height:1.15;display:block}
 .srs .tr{font-size:28px}
 /* write lesson */
+#wPick{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr))}
+#wPick button{width:100%}
+@media(min-width:1050px){#wPick{grid-template-columns:repeat(13,minmax(0,1fr))}}
+#wOrd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+#wOrd .chip{padding:6px 2px;border-radius:12px;line-height:1.4;font-size:13px}
+#wOrd .eth{display:block;font-size:30px;color:inherit}
+#wOrd .tr{display:block;font-size:18px;white-space:nowrap}
+@media(max-width:680px){#wOrd{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#L-write .opt .eth{font-size:38px}
+#L-write .qp .eth,#L-write .fb .eth{font-size:1.55em;vertical-align:middle}
+:root[data-theme=dark] #pCv,:root[data-theme=dark] #pStrip img{filter:invert(1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme]) #pCv,:root:not([data-theme]) #pStrip img{filter:invert(1)}}
 .wgrid{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:24px;align-items:start;margin-top:8px}
 .pad{position:relative;aspect-ratio:1;width:100%;border:2px solid var(--ink);border-radius:14px;background:var(--bg);overflow:hidden;color:var(--ink)}
 .pad::before,.pad::after{content:"";position:absolute;background:var(--line);z-index:1;pointer-events:none}
@@ -295,7 +307,7 @@ body.anno-hide .anno-cv,body.anno-hide .anno-notes{display:none}
 .pmodel .tr{font-size:32px;display:block}
 .strip{display:flex;flex-wrap:wrap;gap:8px}
 .strip figure{margin:0;border:1px solid var(--line);border-radius:10px;padding:4px;text-align:center;background:var(--bg)}
-.strip img{width:76px;height:76px;display:block}
+.strip img{width:76px;height:76px;display:block;margin:auto}
 .strip figcaption{font-size:13px;font-family:var(--lat);color:var(--blue)}
 input[type=range]{accent-color:var(--red);width:10em;flex:none;min-width:8em}
 /* roots */
@@ -1310,8 +1322,8 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <!-- write -->
 <section class="lesson" id="L-write" data-id="write"><div class="wrap">
 <h2><span class="no"></span>文字を書こう</h2>
-<p class="goal">お手本をなぞったり、見ながら書いたりして、手で形を覚えます。指・ペン・マウスで書けます。</p>
-<div class="picker one" id="wPick" role="group" aria-label="子音を選ぶ"></div>
+<p class="goal">お手本をなぞったり、見ながら書いたりして、手で形を覚えます。指・ペン・マウスで書けます。まず子音の行を選び、次に書きたい字の段を選びましょう。</p>
+<div class="picker" id="wPick" role="group" aria-label="子音を選ぶ"></div>
 <div class="chips" id="wOrd" role="group" aria-label="段を選ぶ"></div>
 <div class="wgrid">
 <div class="pad" id="pad"><span class="pguide" id="pGuide"></span><canvas id="pCv" aria-label="書く場所"></canvas></div>
@@ -1324,7 +1336,11 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 </div>
 </div>
 <h3>今日書いた文字</h3>
-<div class="strip" id="pStrip"><span class="small mut">「書けた！次へ」を押すと、ここに並びます（ページを閉じると消えます）。</span></div>
+<div class="strip" id="pStrip"><span class="small mut">書いてから「書けた！次へ」を押すと、新しいものから順に並びます。ページを再読み込みするか閉じると消えます。</span></div>
+<h3>確認問題　字形の見分け方</h3>
+<p>答えを選ぶ前に、紙に一度書いてみましょう。第6段は母音を伴う場合も、子音だけの場合も同じ字形です。</p>
+<div class="card" data-check="write"></div>
+<p class="small mut" data-fixed>参照　<a href="https://journals.sub.uni-hamburg.de/toc-aethiopica/Miscellaneous/Aethiopica_Transliteration.pdf" target="_blank" rel="noopener noreferrer"><i>Aethiopica</i> 翻字表（PDF）</a> 1–2頁の文字表と3頁の第6段の注。</p>
 </div></section>
 
 <!-- adjectives -->
@@ -1506,6 +1522,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <p><b>参考文献</b>　T. O. Lambdin, <i>Introduction to Classical Ethiopic (Geʿez)</i>, Harvard Semitic Studies 24, 1978／A. Dillmann, <i>Ethiopic Grammar</i>, 2nd ed. by C. Bezold, tr. J. A. Crichton, 1907／W. Leslau, <i>Comparative Dictionary of Geʿez</i>, 1987／Beta maṣāḥǝft（オンライン版 Dillmann 辞書）／J. Tropper &amp; R. Hasselbach-Andee, <a href="https://www.eisenbrauns.org/books/titles/978-1-57506-841-1.html" target="_blank" rel="noopener noreferrer"><i>Classical Ethiopic</i></a>, 2021, §2.3.2／K. K. Shelemay, P. Jeffery &amp; I. Monson, <a href="https://doi.org/10.1017/S0261127900000140" target="_blank" rel="noopener noreferrer">“Oral and Written Transmission in Ethiopian Christian Chant”</a>, <i>Early Music History</i> 12, 1993, pp. 55–117。</p>
 <p>聖書本文はエチオピア教会で伝承される本文に拠ります。版・写本により異同があります。進み具合、メモ、カードの記録、書き込みは、お使いのブラウザに保存されます。別の端末や別のサイトとは同期されません。</p>
 <details id="changelog"><summary>更新履歴</summary><ul>
+<li>2026-12-17　「文字を書こう」を再点検。子音を一覧にして各段のボタンに字形を添え、第6段は練習記録にも母音あり・なしの両方を表示。配色を切り替えても筆跡が読めるようにし、字形の確認問題を3問追加。</li>
 <li>2026-12-17　「文字の覚え方」を再点検。名前クイズ20語の第6段と重子音を一字ずつ示し、国名「エチオピア」の異なる翻字を併記。確認問題を3問追加し、ペンの案内を修正。</li>
 <li>2026-12-17　「文字表」を再点検。伝統発音で同じ音になる4組9行をすべて強調し、同じ段の対応字と第6段の子音だけの読みを表示。唇軟口蓋音などの確認問題を3問追加。</li>
 <li>2026-12-17　「文字のしくみ」を再点検。第2段の名 ካዕብ も「2番目」を表すことと、重子音の表記を補足。文字を押すと翻字と発音が分かるようにし、確認問題を3問追加。</li>
@@ -1517,7 +1534,6 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <li>2026-12-17　全課の画面を刷新。分野別の目次と進捗バーを設け、翻字・アクセント・配色・書き込みを上部にまとめました。「はじめに」で26子音と7つの段を見比べやすくしました。</li>
 <li>2026-12-17　「語根と派生」を点検。D・L・CGt の説明を訂正し、語根の d を重ねた dd を2文字とも赤字にしました。6つの語根に見分け方を添え、同化などを問う確認3問を追加。</li>
 <li>2026-12-16　「関係節」を点検。直接目的語の受け直しは任意と明記し、<span class="eth">ቦቱ</span> を読解欄も含めて <span class="tr">bottu</span> に統一。作例に2段グロスを付け、主語と目的語を見分ける確認3問を追加。</li>
-<li>2026-12-16　「動詞 3」を点検。<span class="eth">ሖረ</span> の未完了形を <span class="eth">የሐውር</span> <span class="tr">yaḥawwər</span> に訂正。「来い」の性・数を区別し、マタイ 8:9 の命令と応答を読む練習と確認3問を追加。</li>
 </ul></details>
 </div></footer>
 
@@ -1897,7 +1913,11 @@ toolRead:{prompt:`創世記の ${E('ገብረ')}「造った」を機械的に�
 toolDouble:{prompt:`${E('ይትቀደስ')}「聖とされますように」の変換結果 ${T('yətəqadas')} を、祈りの中での読みに直すには？<br><span class="small mut" data-fixed>マタイ 6:9（YouVersion 3177）</span>`,opts:['t の後の母音を取り、d を重ねる','y の後の母音を取り、d を重ねる','t の後の母音を取り、q を重ねる','母音を二つとも残し、d を重ねる'],ans:0,ex:`読みは ${stressed('yətqaddas',2)} です。${E('ይ')} は ${T('yə')}、${E('ት')} は t だけで、${E('ደ')} の d は重ねて読みます。`},
 toolPunct:{prompt:`このツールで ${E('፥')}、${E('፦')}、${E('፨')} をこの順に入力するには、どの記号を使いますか。`,opts:[':　:-　¶',':-　:　¶',':　¶　:-','¶　:-　:'],ans:0,ex:`コロン ${E('፥')} は <code>:</code>、発話を導く ${E('፦')} は <code>:-</code>、段落を区切る ${E('፨')} は <code>¶</code> です。`}
 });
-const CHECKS={tools:['toolRead','toolDouble','toolPunct'],reading:['rdObjects','rdPersons','rdSpeech'],drill:['dr1','dr2','dr3'],memory:['mm1','mm2','mm3','mmJohn','mmPeter','mmPaul'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse'],abugida:['six','abug','gem','ordName','ordN','ordTwin'],fidel:['fl1','fl2','fl3','flPair','flLab','flBare'],sounds:['hm','ej','o4'],numbers:['hund','wsep','num','num11','numScale','numThree'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner'],pronouns:['pro','cop','suf','proCase','proThis','proClause'],preps:['wa','za','em','ppSpace','ppCase','ppTopic'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings'],questions:['q1','q2','q3','qWho','qStop','qWater'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow'],liturgy:['l1','l2','l3','l4','l5','l6','ltCall','ltVoc','ltSplit']};
+Object.assign(GQ,{
+wrG:{prompt:`第1段の ${E('ገ')} を、同じ行の第4段に書き換えるとどれですか。`,opts:['ጋ','ገ','ጌ','ጎ'].map(E),ans:0,ex:`第1段は ${E('ገ')} ${T('ga')}、第4段は ${E('ጋ')} ${T('gā')} です。第5段の ${E('ጌ')} ${T('ge')}、第7段の ${E('ጎ')} ${T('go')} とも比べてみましょう。`},
+wrH:{prompt:`${E('ሐ')} の行の第4段はどれですか。行と段の両方に注目しましょう。`,opts:['ሓ','ሐ','ሃ','ኃ'].map(E),ans:0,ex:`<span data-fixed>第1段の ${E('ሐ')} と第4段の ${E('ሓ')} は、Aethiopica 式ではどちらも ḥa です。教材式では ḥa と ḥā に書き分けます。</span> ${E('ሃ')} は ${E('ሀ')} の行、${E('ኃ')} は ${E('ኀ')} の行です。`},
+wrM:{prompt:`母音を付けずに子音 ${T('m')} だけを書きたいとき、どの字を使いますか。`,opts:['ም','መ','ሙ','ሞ'].map(E),ans:0,ex:`第6段の ${E('ም')} です。${T('mə')} と読む場合も ${T('m')} だけの場合も、同じ字を書きます。${E('መ')} は ${T('ma')}、${E('ሙ')} は ${T('mu')}、${E('ሞ')} は ${T('mo')} です。`}});
+const CHECKS={write:['wrG','wrH','wrM'],tools:['toolRead','toolDouble','toolPunct'],reading:['rdObjects','rdPersons','rdSpeech'],drill:['dr1','dr2','dr3'],memory:['mm1','mm2','mm3','mmJohn','mmPeter','mmPaul'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse'],abugida:['six','abug','gem','ordName','ordN','ordTwin'],fidel:['fl1','fl2','fl3','flPair','flLab','flBare'],sounds:['hm','ej','o4'],numbers:['hund','wsep','num','num11','numScale','numThree'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner'],pronouns:['pro','cop','suf','proCase','proThis','proClause'],preps:['wa','za','em','ppSpace','ppCase','ppTopic'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings'],questions:['q1','q2','q3','qWho','qStop','qWater'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow'],liturgy:['l1','l2','l3','l4','l5','l6','ltCall','ltVoc','ltSplit']};
 
 /* ---------- lessons & routing ---------- */
 const LES=[['start','はじめに','このサイトの使い方と、ゲエズ語の基本'],['abugida','文字のしくみ','子音＋母音で1文字、7つの段'],['fidel','文字表','26子音×7段を押して確かめる'],['memory','文字の覚え方','8つのこつで182字を覚える'],['write','文字を書こう','なぞって・見て書いて手で覚える'],['drill','読みの練習','文字と単語を読む・書くクイズ'],['sounds','発音','伝統的発音と再建音'],['numbers','数字と句読点','፩ ፪ ፫ と ፡ ።、数字変換'],['nouns','名詞','性・数・格と「〜の」'],['adjectives','形容詞と一致','性と数をそろえる'],['pronouns','代名詞と名詞文','「私・あなた・彼」と「AはB」'],['preps','前置詞と接語','ወ ዘ ለ በ などくっつく語'],['questions','疑問・否定・接語','誰・何・なぜ、〜ではない'],['perfect','動詞 1 完了形','語根と10の人称形'],['imperfect','動詞 2 未完了形ほか','現在・未来、願い、命令'],['weak','動詞 3 いろいろな動詞','中空・弱子音・喉音の動詞'],['relative','関係節','ዘ・እንተ・እለ で名詞を説明する'],['roots','語根と派生','3子音から広がる語の家族'],['reading','読んでみよう','創世記・詩編・福音書・主の祈り'],['liturgy','典礼のことば','いまも唱えられる祈りの言葉'],['words','単語帳','基本語彙のフラッシュカード'],['tools','変換ツール','ローマ字 ⇄ ゲエズ文字'],['test','総合テスト','12問で力試し']];
@@ -2384,12 +2404,14 @@ function drawPath(c,p){if(!p.length)return;c.beginPath();c.moveTo(p[0][0],p[0][1
 let wC=19,wO=0,wM='trace',pS=[],pCur=null;
 const pad=$('#pad'),pcv=$('#pCv'),pctx=pcv.getContext('2d');
 $('#wPick').innerHTML=CONS.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===wC}" aria-label="${esc(c.t)}">${ch(c.cp)}</button>`).join('');
-$('#wOrd').innerHTML=VOW.map((v,o)=>`<button class="chip" type="button" data-o="${o}" aria-pressed="${o===wO}">第${o+1}段 ${T(v)}</button>`).join('');
-function pDraw(){const r=pad.clientWidth,d=devicePixelRatio||1;pctx.setTransform(d,0,0,d,0,0);pctx.clearRect(0,0,r,r);pctx.lineCap='round';pctx.lineJoin='round';pctx.strokeStyle=getComputedStyle(pad).color;pS.forEach(s=>{pctx.lineWidth=s.w*r;drawPath(pctx,s.p.map(([x,y])=>[x*r,y*r]))})}
+$('#wOrd').innerHTML=VOW.map((v,o)=>`<button class="chip" type="button" data-o="${o}" aria-pressed="${o===wO}">第${o+1}段 ${E('')}${T(v)}</button>`).join('');
+const wReading=(t,o)=>t+VOW[o]+(o===5?' / '+t:'');
+function pDraw(){const r=pad.clientWidth,d=devicePixelRatio||1;pctx.setTransform(d,0,0,d,0,0);pctx.clearRect(0,0,r,r);pctx.lineCap='round';pctx.lineJoin='round';pctx.strokeStyle='#18120f';pS.forEach(s=>{pctx.lineWidth=s.w*r;drawPath(pctx,s.p.map(([x,y])=>[x*r,y*r]))})}
 function pFit(){const r=pad.clientWidth;if(!r)return;const d=devicePixelRatio||1;pad.style.setProperty('--ps',r+'px');const n=Math.round(r*d);if(pcv.width!==n){pcv.width=n;pcv.height=n}pDraw()}
 const pRO=new ResizeObserver(pFit);pRO.observe(pad);
-function wShow(){const c=CONS[wC],g=ch(c.cp+wO),v=VOW[wO];$('#pGuide').textContent=g;$('#pGuide').className='pguide'+(wM==='copy'?' off':'');$('#pModel').textContent=g;$('#pTr').textContent=c.t+v+(wO===5?' / '+c.t:'');
-$$('#wOrd .tr').forEach((el,o)=>el.textContent=c.t+VOW[o]);$('#pInfo').innerHTML=`第${wO+1}段 ${E(ORD[wO].g)}・${esc(MN[c.t]&&wO===0?MN[c.t]:ORD[wO].hint)}`;
+function wShow(){const c=CONS[wC],g=ch(c.cp+wO);$('#pGuide').textContent=g;$('#pGuide').className='pguide'+(wM==='copy'?' off':'');$('#pModel').textContent=g;$('#pTr').textContent=wReading(c.t,wO);
+$$('#wOrd .eth').forEach((el,o)=>el.textContent=ch(c.cp+o));
+$$('#wOrd .tr').forEach((el,o)=>el.textContent=wReading(c.t,o));$('#pInfo').innerHTML=`第${wO+1}段 ${E(ORD[wO].g)}・${esc(MN[c.t]&&wO===0?MN[c.t]:ORD[wO].hint)}`;
 $$('#wPick button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===wC));$$('#wOrd button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.o===wO));pS=[];pDraw()}
 const pPt=e=>{const r=pcv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
 let pRaf=0;const pReq=()=>{if(!pRaf)pRaf=requestAnimationFrame(()=>{pRaf=0;pDraw()})};
@@ -2399,8 +2421,8 @@ pcv.addEventListener('pointermove',e=>{if(!pCur)return;(e.getCoalescedEvents?e.g
 $('#pUndo').addEventListener('click',()=>{pS.pop();pDraw()});
 $('#pClear').addEventListener('click',()=>{pS=[];pDraw()});
 let pChk=0;$('#pCheck').addEventListener('click',()=>{const g=$('#pGuide');g.classList.add('check');clearTimeout(pChk);pChk=setTimeout(()=>{g.classList.remove('check')},2600)});
-$('#pNext').addEventListener('click',()=>{if(pS.length){const c=document.createElement('canvas');c.width=c.height=152;const x=c.getContext('2d');x.lineCap='round';x.lineJoin='round';x.strokeStyle=getComputedStyle(pad).color;pS.forEach(s=>{x.lineWidth=Math.max(1.5,s.w*152);drawPath(x,s.p.map(([a,b])=>[a*152,b*152]))});
-const st=$('#pStrip');if(!st.querySelector('figure'))st.innerHTML='';const f=document.createElement('figure');const im=document.createElement('img');im.src=c.toDataURL();im.alt=CONS[wC].t+VOW[wO];const cap=document.createElement('figcaption');cap.textContent=`${ch(CONS[wC].cp+wO)} ${CONS[wC].t+VOW[wO]}`;f.append(im,cap);st.prepend(f)}
+$('#pNext').addEventListener('click',()=>{if(pS.length){const c=document.createElement('canvas');c.width=c.height=152;const x=c.getContext('2d');x.lineCap='round';x.lineJoin='round';x.strokeStyle='#18120f';pS.forEach(s=>{x.lineWidth=Math.max(1.5,s.w*152);drawPath(x,s.p.map(([a,b])=>[a*152,b*152]))});
+const st=$('#pStrip');if(!st.querySelector('figure'))st.innerHTML='';const f=document.createElement('figure');const im=document.createElement('img');im.src=c.toDataURL();im.alt="手書きの"+ch(CONS[wC].cp+wO);const cap=document.createElement('figcaption');cap.textContent=`${ch(CONS[wC].cp+wO)} 第${wO+1}段 ${wReading(CONS[wC].t,wO)}`;f.append(im,cap);st.prepend(f)}
 wO++;if(wO>6){wO=0;wC=(wC+1)%CONS.length}wShow()});
 $('#wPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||wC===+b.dataset.i)return;wC=+b.dataset.i;wShow()});
 $('#wOrd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||wO===+b.dataset.o)return;wO=+b.dataset.o;wShow()});
