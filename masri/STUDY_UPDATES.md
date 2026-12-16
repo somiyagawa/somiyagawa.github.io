@@ -553,9 +553,16 @@
 - 新規30読み・60固有カイロ口語合成音声、累計4,181読み・8,348固有クリップ（男女2声、通常・低速0.68倍）、実録音10点、11,055逐語項。既存54課・48会話・音声キーとの完全一致、4段表示・単語クリック・前後移動、聞き取り採点、旅行編11課の導線と分類、既存各編・ゲーム・学習記録の回帰検証、全8,404 MP3（旧未参照分を含む）とWAV10点の復号、JS構文・日本語フォントを検証。標準アラビア語へ自動切替しない。本人端末の再生・現地施設への問い合わせは未確認。
 - 累積55課・578表現・49会話・発音ラボ39、訪問編27課、旅行編11課、発掘編6課、ゲーム5拠点。次回は訪問編第28課：写本の材質・綴じ・欠葉・破損や支持台の確認と、資料担当者への安全な閲覧方法の相談。次いで旅行編第12課（タンタ：デルタの研究旅行と駅での移動案内）。
 
+### 2026-12-17 07:10 JST — 訪問編第28課：写本の材質・製本・欠葉・破損と安全な閲覧
+
+- #lesson/55/0、#talk/49、#copticlisten/55 を末尾に追加。紙・パピルス・羊皮紙、製本の変更、欠葉と番号付け、破れた葉、担当者への相談、支持台、現物が開けない場合の代替画像と閲覧許可を尋ねる12表現・架空の6往復・聞き取り3問・能動発話・6欄記憶術・復習導線。mumkin＋b-なし未完了形、walla、ma…-š、ḫallīna、liḥadd ma、law を応用する。専門語はアラビア語でありコプト語・ノビーン語ではない。riqq（パーチメント）は文献確認した書誌専門語の q を保つ読みを採用したが、現代の専門家の実際の口語音は未確認。羊皮紙の動物種は断定しない。
+- [観光考古省：コプト博物館の写本・パピルス](https://egymonuments.gov.eg/ar/subportals-group/coptic-museum/coptic-museum/manuscripts/)、[Simaika・Abd al-Masih の写本目録：筆記材と葉番号](https://mc.dlib.nyu.edu/files/books/cornell_aco000572/cornell_aco000572_hi.pdf#page=53)、[エジプト国立図書館：修復・製本・複製](https://www.darelkotob.gov.eg/ar-eg/Pages/Restoration.aspx) を参照。[Zaza-Gain & Cabon：紙](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=187)、[パピルス](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=22)、[欠ける](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=177)、[破る](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=146)、[触れる](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=162)、[複製](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=174)、[Badawi & Hinds：gilda（装丁）](https://guidetoarabic.net/ar/media/download/dictionary-of-egyptian-arabic3578.pdf#page=184)、[東京外国語大学：可能・許可](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html)・[否定命令](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/071.html) を照合。[ケンブリッジ大学図書館](https://www.lib.cam.ac.uk/collections/handling-guidelines) と [南カリフォルニア大学図書館](https://libraries.usc.edu/locations/special-collections/books-care-handling-guidelines) の取扱いの説明は場面設計に参照し、個別修道院の規則とはしない。現物は担当者の許可・判断を優先し、閲覧と撮影・引用・公開の許可を混同しない。
+- 新規29読み・58固有カイロ口語合成クリップ、合計4,210読み・8,406固有クリップ（男女2声、通常・低速0.68倍）、実録音10点、11,201逐語項。build、validate、check-dialogues、check-course、check-arrows、check-voice、check-quest、既存教材・音声キーの完全一致、学習記録と復習導線、逐語4段・単語クリック、全8,462 MP3（旧未参照分を含む）・WAV10点の復号、JS構文・日本語フォントを検証。標準アラビア語への自動切替なし。合成音声の母語話者による実聴校訂・個別施設での閲覧の許可は未確認。
+- 累積56課・590表現・50会話・発音ラボ39、訪問編28課、旅行編11課、発掘編6課、ゲーム5拠点。次回は旅行編第12課（タンタ：デルタの研究旅行と駅での移動案内）。続いて発掘編またはノビーン語調査用の復習を挟む。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編11課、訪問編27課（指定20場面＋補足7課）、発掘編6課、ノビーン語調査用カイロ口語の発音ラボ39項目を作成済み。次回は訪問編第28課（写本の材質・綴じ・欠葉・破損と支持台、安全な閲覧方法の相談）。次いで旅行編第12課（タンタ：デルタの研究旅行と駅での移動案内）。旅行編20課以上を目指し、訪問・発掘・ノビーン語調査を維持し交互に進める。
+1. 旅行編11課、訪問編28課（指定20場面＋補足8課）、発掘編6課、ノビーン語調査用カイロ口語の発音ラボ39項目を作成済み。次回は旅行編第12課（タンタ：デルタの研究旅行と駅での移動案内）。実際の交通便・運賃・時刻・施設規則は断定しない。旅行編20課以上を目指し、訪問・発掘・ノビーン語調査を維持し交互に進める。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
