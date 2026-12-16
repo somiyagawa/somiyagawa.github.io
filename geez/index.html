@@ -295,11 +295,11 @@ body.anno-hide .anno-cv,body.anno-hide .anno-notes{display:none}
 input[type=range]{accent-color:var(--red);width:10em;flex:none;min-width:8em}
 /* roots */
 .rootc{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr);gap:20px;align-items:stretch;margin-top:6px}
-.rcore{display:grid;place-items:center;text-align:center;border-radius:18px;background:var(--band);color:#fff;padding:18px}
-.rcore .eth{font-size:clamp(46px,7vw,70px);line-height:1.2;color:var(--gold);display:block;letter-spacing:.08em}
+.rcore{container-type:inline-size;display:grid;place-items:center;text-align:center;border-radius:18px;background:var(--band);color:#fff;padding:18px}
+.rcore .eth{font-size:46px;font-size:min(60px,20cqi);line-height:1.2;color:var(--gold);display:block;letter-spacing:.08em}
 .rcore .tr{color:#fff;font-size:22px}
 .rcore span.m{display:block;font-size:20px;margin-top:4px}
-.rwords{display:grid;grid-template-columns:repeat(auto-fill,minmax(13.5em,1fr));gap:10px;align-content:start}
+.rwords{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,13.5em),1fr));gap:10px;align-content:start}
 .rw{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg)}
 .rw .eth{font-size:28px;display:block}
 .rw .tr b{color:var(--red)}
@@ -1190,13 +1190,17 @@ table.compare{font-size:15px}
 <!-- roots -->
 <section class="lesson" id="L-roots" data-id="roots"><div class="wrap">
 <h2><span class="no"></span>語根と派生</h2>
-<p class="goal">3つの子音（語根）に母音と接辞を組み合わせて、意味の家族ができます。語根を選ぶと、その家族が並びます。</p>
+<p class="goal">ゲエズ語の語根の多くは、3つの子音からなります。語根を選んで、母音の違いや子音の重なり、接頭辞に注目しながら、意味のつながる語を比べましょう。</p>
 <div class="chips" id="rtPick" role="group" aria-label="語根を選ぶ"></div>
 <div class="rootc"><div class="rcore" id="rtCore"></div><div class="rwords" id="rtWords"></div></div>
-<p class="small mut">翻字の赤い文字が語根の子音です。</p>
+<p class="small mut">翻字の赤い文字は、語根の子音がそのまま現れる部分です。たとえば語根の d を重ねた dd は、2文字とも赤く示します。赤い下線は強く読む母音です。</p>
+<p id="rtTip" class="note" aria-live="polite"></p>
 <h3>動詞の派生語幹</h3>
-<p>同じ語根の動詞でも、子音を重ねたり接頭辞を付けたりして「〜させる」「〜される」などの意味を作ります。</p>
-<div class="scroll"><table class="tbl stack" id="stTab"><thead><tr><th>語幹</th><th>しるし</th><th>例</th><th>意味</th></tr></thead><tbody></tbody></table></div>
+<p>同じ語根から、接頭辞を付けて「〜させる」「〜される」などの意味の動詞を作れます。まずは<b>完了形の3人称男性単数</b>で形を比べましょう。D と L は形の違いを表す記号です。意味は動詞ごとに覚えましょう。</p>
+<div class="scroll"><table class="tbl stack" id="stTab"><thead><tr><th>語幹</th><th>見分け方</th><th>例</th><th>意味</th></tr></thead><tbody></tbody></table></div>
+<p class="small">L はドイツ語の <i data-fixed>Längungsstamm</i> の略で、第1子音の後の母音を延ばす型を指します。この表では第4段の字が目印です。伝統的な読みでは、母音を長く伸ばす必要はありません。</p>
+<p class="small mut" data-fixed>参照　Tropper &amp; Hasselbach-Andee（2021）『Classical Ethiopic』pp. 33, 42, 130, 133–137, 146–148。表では同書の Gt・Dt・Lt を tG・tD・tL と表記。語義は Dillmann『Lexicon linguae Aethiopicae』（Beta maṣāḥǝft 版）の各見出しも参照。</p>
+<p class="small mut" data-fixed>用例　<span class="eth">ይትቀደስ</span> は<a href="https://www.bible.com/bible/3177/MAT.6.9" target="_blank" rel="noopener noreferrer">マタイ 6:9</a>（ゲエズ語新約、YouVersion 3177）。<span class="eth">እሙታን</span> は<a href="https://eotcmk.org/a/%E1%8A%AD%E1%88%AD%E1%88%B5%E1%89%B6%E1%88%B5-%E1%89%B0%E1%8A%95%E1%88%A5%E1%8A%A0-%E1%8A%A5%E1%88%99%E1%89%B3%E1%8A%95/" target="_blank" rel="noopener noreferrer">復活の讃歌</a>冒頭（マヒベレ・キドゥサン版）。<span class="eth">ይትባረክ</span> は<a href="https://opensiddur.org/prayers/lunisolar/pilgrimage/sigd/yitbarek-egziabher-blessed-be-yhvh-in-geez-with-vocalized-hebrew-and-english-translation/" target="_blank" rel="noopener noreferrer">スィグド祭の朝の祈り</a>冒頭（Ben-Dor 編、Open Siddur Project）。</p>
 <h3>確認問題</h3>
 <div class="card" data-check="roots"></div>
 </div></section>
@@ -1230,6 +1234,7 @@ table.compare{font-size:15px}
 <p><b>参考文献</b>　T. O. Lambdin, <i>Introduction to Classical Ethiopic (Geʿez)</i>, Harvard Semitic Studies 24, 1978／A. Dillmann, <i>Ethiopic Grammar</i>, 2nd ed. by C. Bezold, tr. J. A. Crichton, 1907／W. Leslau, <i>Comparative Dictionary of Geʿez</i>, 1987／Beta maṣāḥǝft（オンライン版 Dillmann 辞書）／J. Tropper &amp; R. Hasselbach-Andee, <a href="https://www.eisenbrauns.org/books/titles/978-1-57506-841-1.html" target="_blank" rel="noopener noreferrer"><i>Classical Ethiopic</i></a>, 2021, §2.3.2／K. K. Shelemay, P. Jeffery &amp; I. Monson, <a href="https://doi.org/10.1017/S0261127900000140" target="_blank" rel="noopener noreferrer">“Oral and Written Transmission in Ethiopian Christian Chant”</a>, <i>Early Music History</i> 12, 1993, pp. 55–117。</p>
 <p>聖書本文はエチオピア教会で伝承される本文に拠ります。版・写本により異同があります。進み具合、メモ、カードの記録、書き込みは、お使いのブラウザに保存されます。別の端末や別のサイトとは同期されません。</p>
 <details id="changelog"><summary>更新履歴</summary><ul>
+<li>2026-12-17　「語根と派生」を点検。D・L・CGt の説明を訂正し、語根の d を重ねた dd を2文字とも赤字にしました。6つの語根に見分け方を添え、同化などを問う確認3問を追加。</li>
 <li>2026-12-16　「関係節」を点検。直接目的語の受け直しは任意と明記し、<span class="eth">ቦቱ</span> を読解欄も含めて <span class="tr">bottu</span> に統一。作例に2段グロスを付け、主語と目的語を見分ける確認3問を追加。</li>
 <li>2026-12-16　「動詞 3」を点検。<span class="eth">ሖረ</span> の未完了形を <span class="eth">የሐውር</span> <span class="tr">yaḥawwər</span> に訂正。「来い」の性・数を区別し、マタイ 8:9 の命令と応答を読む練習と確認3問を追加。</li>
 <li>2026-12-16　「動詞 2」を点検。3人称女性単数と2人称男性単数の共通形を未完了形と接続法に分け、選んだ動詞に合わせて表示。命令形の母音を説明し、主の祈りの2段グロスと確認問題3問を追加。</li>
@@ -1241,7 +1246,6 @@ table.compare{font-size:15px}
 <li>2026-12-16　「名詞」を点検。属格の <span class="eth">ዘ</span> の説明を訂正し、母音で終わる名詞の対格を補足。作例と詩編の2句に2段グロスを付け、版と節番号を明記。確認問題を3問追加。要確認：対格 <span class="eth">ብእሴ</span> の強勢は無印。</li>
 <li>2026-12-15　「数字と句読点」を点検。数詞の性による使い分けと「1」を省く条件を訂正し、数詞に強勢を表示。マタイ10章1節の <span class="eth">ለዐሠርቱ ወክልኤቱ</span> の語頭を復元し、語ごとの解説と確認問題3問を追加。</li>
 <li>2026-12-14　初回は Aethiopica 式で表示し、保存済みの設定を優先。文字表・覚え方・確認問題の文字名も翻字を切り替え、「動詞 3」・単語帳・派生形の表で長い語が枠に収まるよう調整。</li>
-<li>2026-12-14　「文字を書こう」「読みの練習」を点検。同じ字で書き方を替えても筆跡を保持。選択中の段の翻字を読みやすくし、第6段の単字の正解に子音だけの形も明示。単語問題では文字の範囲指定を非表示にし、段・母音の有無・重子音を見分ける確認問題を3問追加。</li>
 </ul></details>
 </div></footer>
 
@@ -1532,9 +1536,12 @@ q3:{prompt:`${E('ወሕዝብኒ')} ${stressed('wa-ḥəzbə-ni',1)}（詩編 2:
 qWho:{prompt:`すでに疑問の要素を含むため、さらに ${E('-ኑ')} を付けない疑問詞は？`,opts:[E('መኑ'),E('ምንት'),E('ማእዜ'),E('አይቴ')],ans:0,ex:`${E('መኑ')} ${stressed('mannu',1)}「誰」はこのまま使います。${E('ማእዜ')}「いつ」には、詩編4:2（THEOT IES77 第4稿）のように ${E('-ኑ')} を付けられます。`},
 qStop:{prompt:`男性1人に「話すな」と言うには？（作例）`,opts:[E('ኢትንግር'),E('ንግር'),E('ኢነገረ'),E('ኢይነግር')],ans:0,ex:`${E('ኢትንግር')} ${stressed('ʾi-təngər',2)} は否定辞と2人称男性単数の接続法を組み合わせた形です。${E('ንግር')} だけなら「話せ」です。`},
 qWater:{prompt:`「水がない」（作例）の空欄に入る語は？　（　）${E('ማይ')}`,opts:[E('አልቦ'),E('ቦ'),E('አኮ'),E('ኢ')],ans:0,ex:`存在を否定するので ${E('አልቦ')} ${T('ʾalbo')} を使います。${E('ቦ')} ${T('bo')} なら「水がある」です。`},
-r1:{prompt:`${E('መቅደስ')} ${T('maqdas')}「聖所」と同じ語根の語は？`,opts:[`${E('ቅዱስ')} 聖なる`,`${E('መጽሐፍ')} 書物`,`${E('መንግሥት')} 王国`,`${E('ሞት')} 死`],ans:0,ex:'語根 q-d-s「聖」。ma- は場所を表す名詞を作る。'},
-r2:{prompt:`${E('ተወልደ')} ${T('tawalda')}「生まれる」の ta- が表すのは？`,opts:['受動・再帰','使役','否定','過去'],ans:0,ex:'ወለደ walada「生む」→ ተወልደ「生まれる」。'},
-r3:{prompt:'「〜させる」を表す使役語幹の目印は？',opts:[`頭の ʾa-（${E('አምጽአ')}「連れて来る」）`,'頭の ta-','頭の ʾi-','頭の za-'],ans:0,ex:'መጽአ maṣʾa「来る」→ አምጽአ ʾamṣəʾa「来させる＝連れて来る」。'},
+r1:{prompt:`${E('መቅደስ')} ${stressed('maqdas',1)}「聖所」と同じ語根の語は？`,opts:[`${E('ቅዱስ')} 聖なる`,`${E('መጽሐፍ')} 書物`,`${E('መንግሥት')} 王国`,`${E('ሞት')} 死`],ans:0,ex:`語根は q-d-s です。${E('መቅደስ')} の ${T('ma-')} は場所を表す名詞を作る接頭辞です。${E('ቅዱስ')} ${stressed('qəddus',1)} では d を重ねます。`},
+r2:{prompt:`${E('ተወልደ')} ${stressed('tawalda',2)}「生まれる」の ${T('ta-')} がここで表すのは？`,opts:['受動','使役','否定','過去'],ans:0,ex:`${E('ወለደ')} ${stressed('walada',2)}「生む」に対する受動形です。生まれる子が主語になります。`},
+r3:{prompt:'この表で、使役語幹（CG）の完了形の目印は？',opts:[`頭の ${T('ʾa-')}（${E('አምጽአ')}「連れて来る」）`,`頭の ${T('ta-')}`,`頭の ${T('ʾi-')}`,`頭の ${T('za-')}`],ans:0,ex:`${E('መጽአ')} ${stressed('maṣʾa',2)}「来る」に対して、${E('አምጽአ')} ${stressed('ʾamṣəʾa',2)} は「来させる、連れて来る」です。`},
+rtD:{prompt:`${E('ቀደሰ')}「聖別する」の完了形（3人称男性単数）で、D 語幹の特徴を示すのはどこですか。`,opts:['第2子音 d を重ねる','第1子音 q を重ねる','第3子音 s を重ねる','第1字を第4段にする'],ans:0,ex:`${stressed('qaddasa',2)} の dd に注目しましょう。ゲエズ文字では ${E('ደ')} を一度だけ書きます。`},
+rtDaughter:{prompt:`${E('ወለት')} ${stressed('walatt',1)}「娘」で、語根 w-l-d の d が見えないのはなぜですか。`,opts:['後ろの t に同化した','母音の間で脱落した','語頭の w に変わった','語根が w-l-t だから'],ans:0,ex:`${T('*waladt')} の dt が tt になりました。${E('ወልድ')} ${stressed('wald',1)}「息子」には d が残っています。`},
+rtHollow:{prompt:`${E('ሞተ')} ${stressed('mota',2)}「死ぬ」の語根 m-w-t のうち、未完了形 ${E('ይመውት')} で再び子音として現れるのは？`,opts:['w','m','t','y'],ans:0,ex:`${stressed('yəmawwət',2)} と読みます。完了形の o に対応する部分で w が重なります。語頭の ${T('yə-')} は人称を表す接頭辞です。`},
 l1:{prompt:`${E('እሙታን')} ${T('ʾəm-mutān')} で m が1つしか書かれないのはなぜ？`,opts:['重子音は書かないから','m が発音されないから','第6段だから','写本の誤りだから'],ans:0,ex:'እም ʾəm- と ሙታን mutān が続いて mm になるが、文字は1つ。'},
 l2:{prompt:`${E('ንዑ ፡ ንስግድ')}「来なさい、ひれ伏そう」の ${E('ንስግድ')} は？`,opts:['接続法1人称複数「〜しよう」','完了形「〜した」','未完了形3人称','命令形単数'],ans:0,ex:'接頭辞 n- は1人称複数。'},
 l3:{prompt:`ト書き ${E('ይበል ፡ ካህን')} の ${E('ይበል')} は？`,opts:['3人称への命令（接続法）「言え」','完了形「言った」','2人称の命令形','名詞「声」'],ans:0,ex:'「司祭は言え」。接続法は3人称への命令にも使う。'},
@@ -1582,7 +1589,7 @@ Object.assign(GQ,{
 dr1:{prompt:`${E('ሰማይ')}「天」の最初の2字 ${E('ሰ')} と ${E('ማ')} は、順に何段ですか？`,opts:['第1段 → 第4段','第4段 → 第1段','第1段 → 第1段','第4段 → 第4段'],ans:0,ex:`${E('ሰ')} ${T('sa')} ＋ ${E('ማ')} ${T('mā')} ＋ ${E('ይ')} ${T('y')} で ${stressed('samāy',1)}。最後の ${E('ይ')} は子音だけです。`},
 dr2:{prompt:`${E('ንጉሥ')}「王」には第6段の字が2つあります。この語で母音 ${T('ə')} を伴うのはどれですか？`,opts:[`${E('ን')} だけ`,`${E('ሥ')} だけ`,'両方','どちらも伴わない'],ans:0,ex:`${E('ን')} ${T('nə')} ＋ ${E('ጉ')} ${T('gu')} ＋ ${E('ሥ')} ${T('ś')} で ${stressed('nəguś',1)}。最初の字にだけ第6段の母音があります。`},
 dr3:{prompt:`${E('ልብ')}「心」の翻字はどれですか？`,opts:[T('ləbb'),T('ləb'),T('ləbə'),T('libb')],ans:0,ex:`${E('ል')} は ${T('lə')}。語末の ${E('ብ')} は1字ですが、この語では重子音 ${T('bb')} を表します。合わせて ${stressed('ləbb',1)} と読みます。`}});
-const CHECKS={drill:['dr1','dr2','dr3'],memory:['mm1','mm2','mm3'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse'],abugida:['six','abug','gem'],fidel:['fl1','fl2','fl3'],sounds:['hm','ej','o4'],numbers:['hund','wsep','num','num11','numScale','numThree'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner'],pronouns:['pro','cop','suf','proCase','proThis','proClause'],preps:['wa','za','em','ppSpace','ppCase','ppTopic'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings'],questions:['q1','q2','q3','qWho','qStop','qWater'],roots:['r1','r2','r3'],liturgy:['l1','l2','l3','l4','l5','l6']};
+const CHECKS={drill:['dr1','dr2','dr3'],memory:['mm1','mm2','mm3'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse'],abugida:['six','abug','gem'],fidel:['fl1','fl2','fl3'],sounds:['hm','ej','o4'],numbers:['hund','wsep','num','num11','numScale','numThree'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner'],pronouns:['pro','cop','suf','proCase','proThis','proClause'],preps:['wa','za','em','ppSpace','ppCase','ppTopic'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings'],questions:['q1','q2','q3','qWho','qStop','qWater'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow'],liturgy:['l1','l2','l3','l4','l5','l6']};
 
 /* ---------- lessons & routing ---------- */
 const LES=[['start','はじめに','このサイトの使い方と、ゲエズ語の基本'],['abugida','文字のしくみ','子音＋母音で1文字、7つの段'],['fidel','文字表','26子音×7段を押して確かめる'],['memory','文字の覚え方','8つのこつで182字を覚える'],['write','文字を書こう','なぞって・見て書いて手で覚える'],['drill','読みの練習','文字と単語を読む・書くクイズ'],['sounds','発音','伝統的発音と再建音'],['numbers','数字と句読点','፩ ፪ ፫ と ፡ ።、数字変換'],['nouns','名詞','性・数・格と「〜の」'],['adjectives','形容詞と一致','性と数をそろえる'],['pronouns','代名詞と名詞文','「私・あなた・彼」と「AはB」'],['preps','前置詞と接語','ወ ዘ ለ በ などくっつく語'],['questions','疑問・否定・接語','誰・何・なぜ、〜ではない'],['perfect','動詞 1 完了形','語根と10の人称形'],['imperfect','動詞 2 未完了形ほか','現在・未来、願い、命令'],['weak','動詞 3 いろいろな動詞','中空・弱子音・喉音の動詞'],['relative','関係節','ዘ・እንተ・እለ で名詞を説明する'],['roots','語根と派生','3子音から広がる語の家族'],['reading','読んでみよう','創世記・詩編・福音書・主の祈り'],['liturgy','典礼のことば','いまも唱えられる祈りの言葉'],['words','単語帳','基本語彙のフラッシュカード'],['tools','変換ツール','ローマ字 ⇄ ゲエズ文字'],['test','総合テスト','12問で力試し']];
@@ -2085,18 +2092,26 @@ $('#relEx3').innerHTML=[
 {w:[['ሕይወተ','ḥəywata','命を','life-ACC'],['ዘለዓለም','za-la-ʿālam','永遠の','REL-to-eternity']],ja:'永遠の命を',n:`${E('ዘ')} ＋ ${E('ለ')} la- ＋ 名詞で「永遠に属する」。${relSource('ヨハネ 3:16','JHN.3.16')} の結び。`}].map(ilEx).join('');
 
 /* ---------- roots ---------- */
-const RT=[{r:['q','d','s'],g:'ቅ ድ ስ',m:'聖',w:[['ቅዱስ','qəddus','聖なる','形容詞'],['ቀደሰ','qaddasa','聖別する','動詞・強意語幹（D）'],['ተቀደሰ','taqaddasa','聖とされる','動詞・受動（tD）'],['ይትቀደስ','yətqaddas','聖とされますように','tD の接続法（主の祈り）'],['መቅደስ','maqdas','聖所','名詞（場所の ma-）'],['ቅዳሴ','qəddāse','典礼（聖体礼儀）','名詞']]},
-{r:['w','l','d'],g:'ው ል ድ',m:'生む',w:[['ወለደ','walada','生む','動詞・基本語幹'],['ተወልደ','tawalda','生まれる','動詞・受動（tG）'],['ወልድ','wald','息子','名詞'],['ወለት','walatt','娘','名詞'],['ልደት','lədat','誕生・降誕祭','名詞（w が落ちる）'],['ወላዲተ ፡ አምላክ','walādita ʾamlāk','神を生んだ方（神の母）','分詞の連語形 ＋ 名詞']]},
+const RT=[{r:['q','d','s'],g:'ቅ ድ ስ',m:'聖',w:[['ቅዱስ','qəddus','聖なる','形容詞'],['ቀደሰ','qaddasa','聖別する','動詞・D 語幹（第2子音を重ねる）'],['ተቀደሰ','taqaddasa','聖とされる','動詞・受動（tD）'],['ይትቀደስ','yətqaddas','聖とされますように','tD の接続法（主の祈り）'],['መቅደስ','maqdas','聖所','名詞（場所の ma-）'],['ቅዳሴ','qəddāse','聖別・典礼（聖体礼儀）','名詞']]},
+{r:['w','l','d'],g:'ው ል ድ',m:'生む',w:[['ወለደ','walada','生む','動詞・基本語幹'],['ተወልደ','tawalda','生まれる','動詞・受動（tG）'],['ወልድ','wald','息子','名詞'],['ወለት','walatt','娘','名詞'],['ልደት','lədat','誕生・降誕祭','名詞（w が落ちる）'],['ወላዲተ ፡ አምላክ','walādita ʾamlāk','神を生んだ方（神の母）','行為者名詞（女性・連語形）＋ 名詞']]},
 {r:['n','g','ś'],g:'ን ግ ሥ',m:'王',w:[['ነግሠ','nagśa','王として治める','動詞・基本語幹'],['ንጉሥ','nəguś','王','名詞'],['ነገሥት','nagaśt','王たち','内部複数'],['ንግሥት','nəgəśt','女王','名詞（女性 -t）'],['መንግሥት','mangəśt','王国','名詞（ma-）'],['አንገሠ','ʾangaśa','王に立てる','動詞・使役（ʾa-）']]},
 {r:['ṣ','ḥ','f'],g:'ጽ ሕ ፍ',m:'書く',w:[['ጸሐፈ','ṣaḥafa','書く','動詞・基本語幹'],['መጽሐፍ','maṣḥaf','書物','名詞（ma-）'],['መጻሕፍት','maṣāḥəft','書物（複）','内部複数'],['ጸሓፊ','ṣaḥāfi','書記','名詞（する人）'],['ጽሑፍ','ṣəḥuf','書かれた','形容詞']]},
-{r:['r','ʾ','y'],g:'ር እ ይ',m:'見る',w:[['ርእየ','rəʾya','見る','動詞・基本語幹'],['ራእይ','rāʾəy','幻・啓示','名詞'],['አስተርአየ','ʾastarʾaya','現れる','動詞・ʾast- 語幹']]},
+{r:['r','ʾ','y'],g:'ር እ ይ',m:'見る',w:[['ርእየ','rəʾya','見る','動詞・基本語幹'],['ራእይ','rāʾəy','幻・啓示','名詞'],['አስተርአየ','ʾastarʾaya','現れる','動詞・CGt 語幹（ʾasta-）']]},
 {r:['m','w','t'],g:'ም ው ት',m:'死',w:[['ሞተ','mota','死ぬ','中空動詞'],['ሞት','mot','死','名詞'],['ሙታን','mutān','死者たち','名詞（複）'],['እሙታን','ʾəm-mutān','死者のうちから','ʾəm- ＋ 名詞（復活の讃歌）']]}];
 const hlRoot=(t0,r)=>{const cut=t0.lastIndexOf('-')+1,pre=t0.slice(0,cut),t=t0.slice(cut);const cs=[...t.normalize('NFC')];let out='',k=0;for(let i=0;i<cs.length;i++){let c=cs[i],j=i+1;while(j<cs.length&&/[̀-ͯʷ]/.test(cs[j])){c+=cs[j];j++}i=j-1;
-if(k<r.length&&c===r[k]){out+=`<b>${esc(c)}</b>`;k++}else if(k+1<r.length&&/^[wy]$/.test(r[k])&&c===r[k+1]){out+=`<b>${esc(c)}</b>`;k+=2}else out+=esc(c)}return esc(pre)+out};
+if(k>0&&c===r[k-1]&&cs[i-1]===c){out+='<b>'+esc(c)+'</b>'}else if(k<r.length&&c===r[k]){out+=`<b>${esc(c)}</b>`;k++}else if(k+1<r.length&&/^[wy]$/.test(r[k])&&c===r[k+1]){out+=`<b>${esc(c)}</b>`;k+=2}else out+=esc(c)}return esc(pre)+out};
+const rtTips={
+'q-d-s':`${E('ቀደሰ')} ${stressed('qaddasa',2)}「聖別する」の dd は重子音です。${E('ተቀደሰ')} ${stressed('taqaddasa',2)}「聖とされる」では、前に ${T('ta-')} が付いても dd は残ります。`,
+'w-l-d':`${E('ወልድ')} ${stressed('wald',1)}「息子」では d が見えます。${E('ወለት')} ${stressed('walatt',1)}「娘」では、d が女性を表す -t に同化しました（${T('*waladt')} → ${stressed('walatt',1)}）。* は推定した形を示します。${E('ልደት')}「誕生」では語頭の w が現れません。`,
+'n-g-ś':`${E('ነገሥት')}「王たち」と ${E('ንግሥት')}「女王」はどちらも末尾が ${E('ሥት')} です。最初の2字が第1段か第6段かを見分けましょう。`,
+'ṣ-ḥ-f':`${E('መጽሐፍ')}「書物」の ${E('መ')} は接頭辞です。${E('ጸሐፈ')}「書く」と ${E('ጸሓፊ')}「書記」も、語根の子音は同じ ṣ-ḥ-f です。「書記」の2字目は第4段の ${E('ሓ')} です。<span data-fixed>変換ツールでは、どちらの方式でも <span class="tr">ḥā</span> と入力して第4段を指定できます。</span>`,
+'r-ʾ-y':`${E('አስተርአየ')}「現れる」には ʾ が2回出てきます。最初の ʾ は接頭辞 ${T('ʾasta-')} の一部で、r の後の ʾ が語根の第2子音です。`,
+'m-w-t':`${E('ሞተ')} ${stressed('mota',2)}「死ぬ」は中空動詞です。未完了形 ${E('ይመውት')} ${stressed('yəmawwət',2)} では w が子音として現れ、重なります。<a href="#weak">「動詞 3」で活用を見る</a>`
+};
 let rtI=0;$('#rtPick').innerHTML=RT.map((r,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i===rtI}">${esc(r.r.join('-'))}「${r.m}」</button>`).join('');
-const rtShow=()=>{const R=RT[rtI];$('#rtCore').innerHTML=`<div><span class="eth">${R.g}</span><span class="tr">${esc(R.r.join(' - '))}</span><span class="m">「${R.m}」</span></div>`;$('#rtWords').innerHTML=R.w.map(w=>`<div class="rw"><span class="eth">${w[0]}</span><span class="tr">${markStress(w[1],w[1].includes(' ')?0:/動詞|接続法/.test(w[3])?2:1,hlRoot(w[1],R.r))}</span> ${esc(w[2])}<small>${esc(w[3])}</small></div>`).join('')};
+const rtShow=()=>{const R=RT[rtI];$('#rtTip').innerHTML=rtTips[R.r.join('-')]||'';$('#rtCore').innerHTML=`<div><span class="eth">${R.g}</span><span class="tr">${esc(R.r.join(' - '))}</span><span class="m">「${R.m}」</span></div>`;$('#rtWords').innerHTML=R.w.map(w=>`<div class="rw"><span class="eth">${w[0]}</span><span class="tr">${w[1].split(' ').map((t,i)=>markStress(t,w[1].includes(' ')?(i?1:0):/動詞|接続法/.test(w[3])?2:1,i?esc(t):hlRoot(t,R.r))).join(' ')}</span> ${esc(w[2])}<small>${esc(w[3])}</small></div>`).join('')};
 $('#rtPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rtI=+b.dataset.i;$$('#rtPick button').forEach(x=>x.setAttribute('aria-pressed',x===b));rtShow()});rtShow();
-$('#stTab tbody').innerHTML=[['基本（G）','そのまま','ገብረ gabra／ነገረ nagara','する／話す'],['強意（D）','第2語根が重なる（文字には出ない）','ቀደሰ qaddasa','聖別する'],['接触（L）','第1語根の後が長い ā','ባረከ bāraka','祝福する'],['使役（CG）','頭に ʾa-','አምጽአ ʾamṣəʾa／አንገሠ ʾangaśa','連れて来る（← 来る）／王に立てる'],['受動・再帰（tG・tD・tL）','頭に ta-（未完了・接続法では -t-）','ተወልደ tawalda／ተቀደሰ taqaddasa／ይትባረክ yətbārak','生まれる／聖とされる／ほめたたえられよ'],['使役再帰（ʾast-）','頭に ʾasta-','አስተርአየ ʾastarʾaya','現れる（← 見る）']].map(s=>`<tr><td>${s[0]}</td><td>${s[1]}</td><td>${s[2].split('／').map(x=>{const [g,...t]=x.split(' ');return `${E(g)} ${T(t.join(' '))}`}).join('<br>')}</td><td>${s[3]}</td></tr>`).join('');
+$('#stTab tbody').innerHTML=[['基本（G）','派生の接頭辞なし。ここでは2つの型を示す','ገብረ gabra／ነገረ nagara','する／話す'],['重子音型（D）','第2子音を重ねる（通常は書き分けない）','ቀደሰ qaddasa','聖別する'],['母音延長型（L）','第1子音の後は第4段の母音 ā','ባረከ bāraka','祝福する'],['使役（CG）','頭に ʾa-','አምጽአ ʾamṣəʾa／አንገሠ ʾangaśa','連れて来る（← 来る）／王に立てる'],['受動・再帰など（tG・tD・tL）','頭に ta-（未完了・接続法では -t-）','ተወልደ tawalda／ተቀደሰ taqaddasa／ይትባረክ yətbārak','生まれる／聖とされる／ほめたたえられよ（接続法）'],['使役など（CGt）','頭に ʾasta-','አስተርአየ ʾastarʾaya','姿を現す（この語は再帰の意味）']].map(s=>`<tr><td>${esc(s[0])}</td><td>${esc(s[1])}</td><td>${s[2].split('／').map(x=>{const [g,...t]=x.split(' ');return `${E(g)} ${stressed(t.join(' '),2)}`}).join('<br>')}</td><td>${esc(s[3])}</td></tr>`).join('');
 
 /* ---------- annotation ---------- */
 const AKEY='geez-anno-v1';
