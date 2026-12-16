@@ -45,7 +45,10 @@ dialog #toast{bottom:12vh}
 /* The orthographic word is the indivisible unit when lines wrap. */
 .inter{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;direction:rtl;gap:12px 10px;max-width:100%;line-height:1.45;font-weight:400;--word:2.04rem;--roman:1.09rem;--kata:.99rem;--meaning:.9rem;--row:1.4}
 .iw{display:grid;align-content:start;justify-items:center;grid-template-columns:minmax(0,auto);text-align:center;max-width:100%;padding:3px 5px 6px;border-radius:9px;break-inside:avoid;direction:ltr;border:none;row-gap:3px;line-height:1.4;flex:0 0 auto}
+button.iw{cursor:pointer}
 button.iw:hover,button.iw:focus-visible{background:#f1f7f4;box-shadow:0 0 0 1px #bed8cf}
+button.iw.playing{background:#e3f3ec;box-shadow:inset 0 0 0 2px #3b947b}
+.wordAudioHint{color:#536562;font-size:.85rem}
 .ia{font:700 var(--word)/var(--row) Naskh,serif;white-space:nowrap;color:var(--dark);letter-spacing:0;padding-top:4px}
 .ir{font:400 var(--roman)/1.48 Serif,serif;color:var(--teal);white-space:nowrap}
 .ik{font:400 var(--kata,1rem)/1.9 Sans,JP,sans-serif;letter-spacing:.015em;color:#3b4a49;display:inline-block;white-space:nowrap;direction:ltr}

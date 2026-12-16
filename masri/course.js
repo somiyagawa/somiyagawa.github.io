@@ -53,7 +53,7 @@ function cardConnections(c){
   const roman=x.lat.toLowerCase();
   return roman===key||roman.replace(/^i[lnšstdzrẓḍṭṣ]-/u,'')===key
  })).slice(0,2);
- return used.length?`<div class="vocabLines"><h3>この語を含む例文</h3>${used.map(x=>`<div>${lineWords(x,'exwords')}<p>${x.ja}</p><div class="line">${sound(x)}${sound(x,true)}${x.grammarNo!=null?link('grammar/'+x.grammarNo,x.tag,'textbtn'):link('lesson/'+x.group+'/'+x.id.split('-')[1],x.tag,'textbtn')}</div></div>`).join('')}</div>`:''
+ return used.length?`<div class="vocabLines"><h3>この語を含む例文</h3>${used.map(x=>`<div>${lineWords(x,'exwords','audio')}<p>${x.ja}</p><div class="line">${sound(x)}${sound(x,true)}${x.grammarNo!=null?link('grammar/'+x.grammarNo,x.tag,'textbtn'):link('lesson/'+x.group+'/'+x.id.split('-')[1],x.tag,'textbtn')}</div></div>`).join('')}</div>`:''
 }
 
 
@@ -132,13 +132,13 @@ function renderRound(){
  const c=pool[index];
  if(!c){
   save(true);
-  const recap=missed.map(v=>`<div class="reviewWord">${lineWords(v,'exwords')}${sound(v)}${mark(v)}</div>`).join('');
+  const recap=missed.map(v=>`<div class="reviewWord">${lineWords(v,'exwords','audio')}${sound(v)}${mark(v)}</div>`).join('');
   openModal('単語テストの結果',`<div class="roundTop"><h3>${pool.length}問中 ${pool.length-missed.length}問正解</h3>${bar(pool.length-missed.length,pool.length)}<p>${missed.length?'もう一度、意味を確認しましょう。':'全問正解です。次は日本語から言ってみましょう。'}</p></div>${recap}<div class="line middle">${missed.length?btn('redoWords','間違えた語だけ再挑戦'):btn('roundRecall','今の語を日本語から復習')}${btn('close',page==='levels'?'この章に戻る':'単語帳に戻る','outline')}</div>`);return
  }
  const options=distractors(c);
  wordRound.answered=false;
  openModal('単語テスト',`<div class="sectionrow"><span class="over">${index+1} / ${pool.length}　${c.tag}</span>${mark(c)}</div>${bar(index+1,pool.length)}
- <div class="roundTop">${lineWords(c,'major',false,true)}${controls(c)}<small class="voiceStatus">${voiceLabel()}</small></div>
+ <div class="roundTop">${lineWords(c,'major','audio',true)}${controls(c)}<small class="voiceStatus">${voiceLabel()}</small></div>
  <h3>この語の意味は？</h3><div class="choices quizGrid">${options.map(v=>btn('quizChoice',v.ja,'choice',`data-id="${v.id}"`)).join('')}</div><div id="quizAnswer" aria-live="polite"></div>`)
 }
 function rankTerm(c,q){

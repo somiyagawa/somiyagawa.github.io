@@ -119,8 +119,8 @@ function home(nubia=false){
 }
 
 
-function viewCard(c,showJa=true){return `<div class="cardtext">${lineWords(c,'major',!modal.open&&page!=='field'&&page!=='words'&&page!=='saved')}${c.ipa?`<div class="ipa">${c.ipa}</div>`:''}${c.wg&&showJa?`<h3>${c.ja}</h3>`:''}${controls(c)}${!modal.open&&page!=='field'&&page!=='words'&&page!=='saved'?readingButtons():''}</div>`}
-function examples(arr){return `<div class="exlist">${arr.map(c=>`<div class="example"><div class="grow">${lineWords(c,'exwords',page==='grammar'||page==='sounds')}${c.ipa?`<div class="ipa">${c.ipa}</div>`:''}${c.wg?`<p>${c.ja}</p>`:''}</div><div class="line">${sound(c)}${sound(c,true)}</div></div>`).join('')}</div>`}
+function viewCard(c,showJa=true){return `<div class="cardtext">${lineWords(c,'major',!modal.open&&page!=='field'&&page!=='words'&&page!=='saved'?true:'audio')}${c.ipa?`<div class="ipa">${c.ipa}</div>`:''}${c.wg&&showJa?`<h3>${c.ja}</h3>`:''}${controls(c)}${!modal.open&&page!=='field'&&page!=='words'&&page!=='saved'?readingButtons():''}</div>`}
+function examples(arr){return `<div class="exlist">${arr.map(c=>`<div class="example"><div class="grow">${lineWords(c,'exwords',page==='grammar'||page==='sounds'?true:'audio')}${c.ipa?`<div class="ipa">${c.ipa}</div>`:''}${c.wg?`<p>${c.ja}</p>`:''}</div><div class="line">${sound(c)}${sound(c,true)}</div></div>`).join('')}</div>`}
 function recorder(){
  return `<div class="recorder">${btn("record",ic("mic",18)+"自分の発音を録る","outline")}<small>最長15秒。この画面を離れると消えます。</small><div class="recorded"></div></div>`
 }
@@ -1941,8 +1941,8 @@ function results(){
  const arr=paged?full.slice(wordPage*pageSize,(wordPage+1)*pageSize):full;
  const total=paged&&full.length>pageSize?(wordPage*pageSize+1)+'〜'+(wordPage*pageSize+arr.length)+' / '+full.length:full.length;
  return (page==='words'&&(collections[range]?.file==='academic'||collections[range]?.file==='advancedVocab')?'<p class="notebox">研究用語には大学や資料館で使う改まった語も含みます。特に ق は語や話者、改まりの程度で q と ʔ の間に揺れがあります。</p>':'')+`<div class="sectionrow totals"><span aria-live="polite">${total} 件</span>${readingButtons()}${arr.length&&page==='words'?btn('quizWords',ic('target',17)+'単語テスト','textbtn')+btn('practice','全'+full.length+'語を練習','textbtn','data-set="search"'):arr.length?btn('practice',ic('cards',18)+'この範囲を練習','textbtn','data-set="search"'):''}</div>`+(!arr.length?`<div class="panel empty">${page==='saved'?'カードのしおりを押すと、ここに集まります。':'一致するカードがありません。'}<div>${page==='saved'?link('field','フレーズを探す','outline'):btn('reset','条件をクリア','outline')}</div></div>`:`<div class="resultgrid">${arr.map(c=>`<article class="panel mini"><div class="sectionrow"><span class="muted">${c.tag}</span>${mark(c)}</div>
- ${btn('show',`${lineWords(c,'gridwords')}${c.wg?`<b>${c.ja}</b>`:''}`,'openCard',`data-id="${c.id}"`)}
- <div class="sectionrow"><div class="line">${sound(c)}${sound(c,true)}</div>${btn('show',page==='field'?'大きく表示':'覚え方を見る','textbtn',`data-id="${c.id}"`)}</div></article>`).join('')}</div>${paged?turnPage(full.length):''}`)
+ <div class="openCard">${lineWords(c,'gridwords','audio')}${c.wg?`<b>${c.ja}</b>`:''}</div>
+ <div class="sectionrow"><div class="line">${sound(c)}${sound(c,true)}</div>${btn('show',page==='field'?'大きく表示':'覚え方を見る','textbtn cardOpenDetails',`data-id="${c.id}"`)}</div></article>`).join('')}</div>${paged?turnPage(full.length):''}`)
 }
 function updateResults(resetPage=true){
  syncWordPath();
@@ -2037,7 +2037,7 @@ function stepDetail(step){
  if(!next)return;
  stop();
  if(nav.cards)cardModal(next,page==='saved'||starOnly?filtered():nav.items);
- else wordDetails(next);
+ else wordDetails(next,true);
  const same=$(`[data-act="stepDetail"][data-i="${step}"]:not(:disabled)`,modal);
  (same||$('[data-act="stepDetail"]:not(:disabled)',modal)||$('[data-act="close"]',modal))?.focus({preventScroll:true})
 }
@@ -2052,7 +2052,7 @@ function returnToDetail(nav){
   if(index<0)return;
   const leaf=Math.floor(index/pageSize);
   if(page!=='field'&&wordPage!==leaf){wordPage=leaf;updateResults(false)}
-  target=$(`#found .openCard[data-id="${current.id}"]`)
+  target=$(`#found .cardOpenDetails[data-id="${current.id}"]`)
  }
  if(!target?.isConnected)return;
  target.focus({preventScroll:true});
@@ -2191,7 +2191,7 @@ function play(b,preview=false){
  const recordingRef=localRecordings[lat],id=window.CairoAudio?.[lat]?.[currentVoice()==='cairo-f'?1:0];
  const url=recorded?(recordingRef?'recordings/'+recordingRef[0]+'.wav':''):window.MasriAudioFile.cached(id);
  playing=b;b.original=b.innerHTML;
- if(!preview)b.innerHTML=ic('stop',17)+(b.classList.contains('soft')||recorded?'停止':'');
+ if(!preview&&b.dataset.act!=='wordAudio')b.innerHTML=ic('stop',17)+(b.classList.contains('soft')||recorded?'停止':'');
  b.classList.add('playing');
  const done=()=>{if(key===seq)stop()};
  let used=false;
@@ -2335,7 +2335,8 @@ document.addEventListener('click',e=>{
  case 'play':if(Talk.ready())play(b);break;
  case 'syllables':openModal('翻字・カタカナ・グロスの見方',keyText());break;
  case 'kana':state.hideKana=!state.hideKana;save();applyKana();break;
- case 'wordInfo':if(Talk.ready())wordDetails(b);break;
+ case 'wordInfo':if(Talk.ready()){stop();wordDetails(b,true)}break;
+ case 'wordAudio':if(Talk.ready())play(b);break;
  case 'record':record(b);break;
  case 'deleteAudio':release();b.parentElement.innerHTML='';break;
  case 'close':modal.close();break;
