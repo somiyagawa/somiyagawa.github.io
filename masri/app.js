@@ -261,6 +261,37 @@ const attributionSafe=[
  '人物出所：空欄／文書出所：報告書名・頁を確認するまで未特定／確認日：照合日を後で記入'
 ];
 function attributionChoices(k){return [attributionSafe[k],'人物出所と文書出所の両方に同じ主張を書き、確認済みにする','出所の種類を省き、内容だけを調査者の確認済み事実として書く']}
+const inferenceContexts=['録音の照合場面。','録音の照合場面。','ページの照合場面。','ページの照合場面。','調査票の照合場面。','調査票の照合場面。'];
+const inferenceNotes=['観察：無音がある。タイムコードを記録する。','推量：録音の欠落の可能性。原録音と照合する。','観察：末行が不明瞭。対象ページと箇所を記録する。','推量：ページの欠落の可能性。別画像・現物と照合する。','観察：欄が空。欄名・対象票を記録する。','推量：記入不足の可能性。必須欄か任意欄か確認する。'];
+function inferenceChoices(k){const a=[inferenceNotes[k],inferenceNotes[k^1],'観察と推量を区別せず欠落確定と記録する'];return a.map((_,i)=>a[(i-k%3+3)%3])}
+function inferenceStart(){return {order:mix([0,1,2,3,4,5]),at:0,step:0,miss:new Set(),score:[0,0]}}
+function inferenceLesson(t){
+ return `<h3>観察 → 推量 → 照合</h3>${examples(t.examples)}
+ <p>録音 <i>it-tasgīl</i> は男性、ページ <i>iṣ-ṣafḥa</i> と調査票 <i>il-istimāra</i> は女性。男性対象に <i>šaklu</i>、女性対象に <i>šaklaha</i> を使い、形容詞も一致させます。<i>šakl</i> は視覚だけでなく状況からの推量にも使えます。直接観察の文であっても、話者の報告を聞いた側が自ら確認したとは限りません。</p>
+ <div class="earTask"><h3>宮川先生の観察・推量ノート</h3><p>六つの架空場面の音声を聞き、観察か推量かを選んでから、記録内容を選びます。選んだら答えを声に出し、文字で確認します。</p><div id="inferenceTask" aria-live="polite">${inferenceTurn(t)}</div></div>
+ <details class="detail"><summary>辞書・文法・現場ノート</summary><p>${ext('https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=96','Zaza-Gain & Cabon・Lexique（šakl）')} の形・外見、所有接尾辞付きの推量表現と、${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/023.html','東京外国語大学言語モジュール・接尾代名詞')} を照合。Chelliah &amp; de Reuse の ${ext('https://www.linguisticsnetwork.org/wp-content/uploads/Linguistic-Fieldwork-A-Practical-Guide.pdf#page=71','Linguistic Fieldwork: A Practical Guide（Data Organization）')} を参照し、観察と解釈を分けて対象ID・位置・照合予定を残す練習にしました。無音は休止、空欄は任意欄、見づらさは撮影条件によることもあり、欠落とは限りません。</p></details>
+ <div class="line">${link('grammar/185','šakl の文法を組み立てる','textbtn')}${link('sounds/34','証言と文書の出所を復習','textbtn')}</div>`
+}
+function inferenceTurn(t){
+ const r=attempt.inference??=inferenceStart();
+ if(r.at===r.order.length)return `<div class="result ok"><b>初回正解</b><p>観察・推量　${r.score[0]} / 6<br>記録の選択　${r.score[1]} / 6</p></div>${btn('inferenceReset','順を替えて再挑戦','outline')}`;
+ const k=r.order[r.at],c=t.examples[k],title=`<p><b>調査ノート　${r.at+1} / 6</b><br>${inferenceContexts[k]}</p>`;
+ if(r.step===2)return title+`<div class="result ok"><b>${inferenceNotes[k]}</b><p>確認できた事実と解釈を別欄にし、未確認の原因を断定しません。</p></div>${examples([c])}${btn('inferenceNext',r.at===5?'結果を見る':'次の場面へ')}`;
+ const opts=r.step?inferenceChoices(k):['観察の報告','手がかりからの推量'];
+ return title+`<div class="line">${pacePlay(c.lat,'場面の発話を聞く')}</div><p>${r.step?'安全な記録は？':'聞こえた文はどちら？'}</p><div class="choices">${opts.map((v,i)=>btn('inferencePick',v,'choice',`data-i="${i}" ${r.miss.has(i)?'disabled':''}`)).join('')}</div>${r.miss.size?'<p class="error">šaklu / šaklaha が聞こえるか、文の根拠を確認しましょう。</p>':''}<details class="detail"><summary>文字で確認</summary>${examples([c])}</details>`
+}
+function inferenceAction(action,i){
+ const t=sounds[idx],r=attempt?.inference;
+ if(page!=='sounds'||t?.fieldFocus!=='inference'||!r)return;
+ if(r.at===r.order.length){if(action!=='inferenceReset')return;delete attempt.inference}
+ else if(action==='inferencePick'&&r.step<2&&Number.isInteger(i)&&i>=0&&i<(r.step?3:2)){
+  const correct=r.step?r.order[r.at]%3:r.order[r.at]%2;
+  if(i!==correct)r.miss.add(i);else{if(!r.miss.size)r.score[r.step]++;r.step++;r.miss.clear()}
+ }else if(action==='inferenceNext'&&r.step===2){r.at++;r.step=0}
+ else return;
+ stop();const el=$('#inferenceTask');el.innerHTML=inferenceTurn(t);
+ $(r.step===2?'[data-act="inferenceNext"]':'button:not(:disabled)',el)?.focus({preventScroll:true});el.scrollIntoView({block:'nearest'})
+}
 function attributionLesson(t){
  const a=t.examples;
  return `<h3>吹き出し・紙のタブ・カレンダー</h3>
@@ -275,7 +306,7 @@ function attributionLesson(t){
  <details class="detail"><summary>辞書・文法書とフィールドノート</summary>
  <p>${ext('https://www.lisaanmasry.org/grammar/prepositions.html','Lisaan Masry・Prepositions')} は <i>ḥasab kalām il-būlīs</i> と <i>ḥasab kalām Aḥmad</i> を「〜によれば」の例に挙げます。${ext('https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=46','Zaza-Gain & Cabon・Lexique')} は <i>ḥasab</i> が <i>ʕala</i> を伴う場合と名詞を後置する場合を示します。したがって <i>ʕala ḥasab kalām …</i> は可能ですが、ʕala を必須とはしません。</p>
  <p>Chelliah &amp; de Reuse, ${ext('https://www.linguisticsnetwork.org/wp-content/uploads/Linguistic-Fieldwork-A-Practical-Guide.pdf#page=71','Linguistic Fieldwork: A Practical Guide, Data Organization')} の item metadata（固有ID・話者・記録日・相互参照）に沿い、人物と文書を別欄にし、実際に確認した日を残します。三文と六場面は教材用の作例です。</p></details>
- <div class="line">${link('grammar/184','証言と文書の出所を組み立てる','textbtn')}${link('sounds/33','直接聴取と伝聞を復習','textbtn')}</div>`
+ <div class="line">${link('grammar/184','証言と文書の出所を組み立てる','textbtn')}${link('sounds/33','直接聴取と伝聞を復習','textbtn')}${link('sounds/35','観察と推測の聞き分け','textbtn')}</div>`
 }
 function attributionStart(){return {order:mix([0,1,2,3,4,5]),at:0,step:0,miss:new Set(),score:[0,0]}}
 function attributionTurn(t){
@@ -1782,7 +1813,7 @@ function lab(type,i){
  attempt=phon?{}:{pool:mix(t.drill.tokens.map((_,k)=>k)),chosen:[]};
  if(!phon&&attempt.pool.every((a,b)=>a===b))attempt.pool.reverse();
  return head(phon?'PRONUNCIATION':'GRAMMAR',phon?'発音ラボ':'文法の組み立て',phon?'口の動きと音の対立を確かめ、自分の声で試しましょう。':'第'+(chapters.indexOf(chapterOf(i))+1)+'章　'+chapterOf(i).title,'<div class="line">'+(phon?link('letters',ic('note',16)+'文字表','outline')+link('listen',ic('phones')+'録音で聞き取り','secondary'):tierLink(chapterOf(i))+link('grammar',ic('list',17)+'文法の目次','outline'))+'</div>')+
- `<div class="lab">${phon?indexMenu(type,ls,i):withinChapter(i)}<div class="stack"><section class="panel study"><div class="over">${phon?'SOUND':'PATTERN'} ${pad(i+1)} / ${pad(ls.length)}</div><h2>${t.title}</h2><div class="pattern">${phon?t.focus+'　'+t.ipa:t.pattern}</div><p>${phon?t.how:t.explanation}</p>${memory(t.hook,'思い出す手がかり')}${phon?(t.fieldFocus==='attribution'?attributionLesson(t):t.fieldFocus==='evidence'?evidenceLesson(t):t.fieldFocus==='condition'?conditionLesson(t):t.fieldFocus==='scope'?scopeLesson(t):t.fieldFocus==='revision'?revisionLesson(t):t.fieldFocus==='contrast'?contrastLesson(t):t.fieldFocus==='clarity'?clarityLesson(t):t.fieldFocus==='ease'?easeLesson(t):t.fieldFocus==='pace'?paceLesson(t):t.fieldFocus==='location'?whereLesson(t):t.fieldFocus==='noticing'?noticeLesson(t):t.fieldFocus==='repetitions'?repLesson(t):t.fieldFocus==='takes'?takeLesson(t):t.fieldFocus==='address'?addressLesson(t):t.fieldFocus==='elicitation'?rowLesson(t):t.fieldFocus==='gate'?gateLesson(t):t.fieldFocus==='station'?stationLesson(t):t.fieldFocus==='clock'?clockLesson(t):t.fieldFocus==='visit'?visitLesson(t):t.fieldFocus==='resume'?resumeLesson(t):t.fieldFocus==='wait'?waitLesson(t):t.fieldFocus==='media'?mediaLesson(t):t.fieldFocus==='recipient'?recipientLesson(t):t.fieldFocus==='recording'?recordingLesson(t):t.fieldFocus==='friction'?frictionLesson(t):examples(t.examples)):grammarExamples(i)}${readingButtons()}${phon?'':relatedForms(i)}${phon?`<h3>声に出す</h3><p>${t.practice}</p>${recorder()}`:''}${phoneticNotice()}</section>
+ `<div class="lab">${phon?indexMenu(type,ls,i):withinChapter(i)}<div class="stack"><section class="panel study"><div class="over">${phon?'SOUND':'PATTERN'} ${pad(i+1)} / ${pad(ls.length)}</div><h2>${t.title}</h2><div class="pattern">${phon?t.focus+'　'+t.ipa:t.pattern}</div><p>${phon?t.how:t.explanation}</p>${memory(t.hook,'思い出す手がかり')}${phon?(t.fieldFocus==='inference'?inferenceLesson(t):t.fieldFocus==='attribution'?attributionLesson(t):t.fieldFocus==='evidence'?evidenceLesson(t):t.fieldFocus==='condition'?conditionLesson(t):t.fieldFocus==='scope'?scopeLesson(t):t.fieldFocus==='revision'?revisionLesson(t):t.fieldFocus==='contrast'?contrastLesson(t):t.fieldFocus==='clarity'?clarityLesson(t):t.fieldFocus==='ease'?easeLesson(t):t.fieldFocus==='pace'?paceLesson(t):t.fieldFocus==='location'?whereLesson(t):t.fieldFocus==='noticing'?noticeLesson(t):t.fieldFocus==='repetitions'?repLesson(t):t.fieldFocus==='takes'?takeLesson(t):t.fieldFocus==='address'?addressLesson(t):t.fieldFocus==='elicitation'?rowLesson(t):t.fieldFocus==='gate'?gateLesson(t):t.fieldFocus==='station'?stationLesson(t):t.fieldFocus==='clock'?clockLesson(t):t.fieldFocus==='visit'?visitLesson(t):t.fieldFocus==='resume'?resumeLesson(t):t.fieldFocus==='wait'?waitLesson(t):t.fieldFocus==='media'?mediaLesson(t):t.fieldFocus==='recipient'?recipientLesson(t):t.fieldFocus==='recording'?recordingLesson(t):t.fieldFocus==='friction'?frictionLesson(t):examples(t.examples)):grammarExamples(i)}${readingButtons()}${phon?'':relatedForms(i)}${phon?`<h3>声に出す</h3><p>${t.practice}</p>${recorder()}`:''}${phoneticNotice()}</section>
  <section class="panel study" id="drill">${drill(type,i)}</section></div></div>`
 }
 function drill(type,i){
@@ -1792,7 +1823,7 @@ function drill(type,i){
  `<div dir="rtl" class="tokens targetzone">${a.chosen.length?a.chosen.map((j,k)=>btn('remove',pieces[j],'token',`data-i="${k}" ${a.pass?'disabled':''}`)).join(''):'<small>最初の語を選ぶと右端に入ります</small>'}</div><div class="tokens" dir="rtl">${a.pool.map(j=>btn('insert',pieces[j],'token',`data-i="${j}" ${a.chosen.includes(j)?'disabled':''}`)).join('')}</div>
  ${!a.pass?`<div class="line">${btn('validate','答え合わせ','primary',a.chosen.length===a.pool.length?'':'disabled')}${btn('clear','並べ直す','outline')}${btn('hint','ヒント','textbtn')}</div>`:''}`;
  const ch=phon?null:chapterOf(i);
- const next=t.fieldFocus==='attribution'?link('grammar/184','証言と文書の出所を練習する'):t.fieldFocus==='evidence'?link('grammar/183','直接聴取と伝聞を練習する'):t.fieldFocus==='condition'?link('grammar/182','mahma の条件範囲を練習する'):t.fieldFocus==='scope'?link('grammar/181','否定の作用域を練習する'):t.fieldFocus==='revision'?link('grammar/180','部分訂正を練習する'):t.fieldFocus==='contrast'?link('grammar/179','話題を対照させる'):t.fieldFocus==='clarity'?link('grammar/178','話題を組み立てる'):t.fieldFocus==='ease'?link('grammar/177','答え方を相手にゆだねる'):t.fieldFocus==='pace'?link('grammar/176','「〜せずに」を組み立てる'):t.fieldFocus==='location'?link('grammar/175','語の位置を組み立てる'):t.fieldFocus==='noticing'?link('talk/3','会話で聞き返す'):t.fieldFocus==='repetitions'?link('talk/3','声調と母音長の会話へ'):t.fieldFocus==='takes'?link('grammar/173','二つの条件を組み立てる'):t.fieldFocus==='address'?link('lesson/3/3','聞き返しの会話へ'):t.fieldFocus==='elicitation'?link('grammar/166','再発話と別の語を復習する'):t.fieldFocus==='gate'?link('grammar/164','調査で候補を絞る'):t.fieldFocus==='station'?link('lesson/7/7','別れの挨拶へ'):t.fieldFocus==='clock'?link('lesson/7/6','待ち合わせ場所も相談する'):t.fieldFocus==='visit'?link('lesson/7/3','次の約束を練習する'):t.fieldFocus==='resume'?link('talk/1','録音と同意の会話へ'):t.fieldFocus==='wait'?link('grammar/143','別の依頼を組み立てる'):t.fieldFocus==='media'?link('talk/4','録音の扱いを相談する'):t.fieldFocus==='recording'?link('talk/4','録音の扱いを相談する'):t.fieldFocus==='friction'?link('talk/4','削除の依頼に応じる'):t.fieldFocus==='recipient'?link('talk/4','録音後の会話で使う'):ch?.tier!=null&&i===ch.start+ch.size-1?link(unitPath(ch),'この章の語彙と章末練習へ'):i<items.length-1?link(`${type}/${i+1}`,'次の問題'):link(phon?'listen':'review',phon?'会話を聞く':'復習へ');
+ const next=t.fieldFocus==='inference'?link('grammar/185','手がかりから様子を推し量る'):t.fieldFocus==='attribution'?link('grammar/184','証言と文書の出所を練習する'):t.fieldFocus==='evidence'?link('grammar/183','直接聴取と伝聞を練習する'):t.fieldFocus==='condition'?link('grammar/182','mahma の条件範囲を練習する'):t.fieldFocus==='scope'?link('grammar/181','否定の作用域を練習する'):t.fieldFocus==='revision'?link('grammar/180','部分訂正を練習する'):t.fieldFocus==='contrast'?link('grammar/179','話題を対照させる'):t.fieldFocus==='clarity'?link('grammar/178','話題を組み立てる'):t.fieldFocus==='ease'?link('grammar/177','答え方を相手にゆだねる'):t.fieldFocus==='pace'?link('grammar/176','「〜せずに」を組み立てる'):t.fieldFocus==='location'?link('grammar/175','語の位置を組み立てる'):t.fieldFocus==='noticing'?link('talk/3','会話で聞き返す'):t.fieldFocus==='repetitions'?link('talk/3','声調と母音長の会話へ'):t.fieldFocus==='takes'?link('grammar/173','二つの条件を組み立てる'):t.fieldFocus==='address'?link('lesson/3/3','聞き返しの会話へ'):t.fieldFocus==='elicitation'?link('grammar/166','再発話と別の語を復習する'):t.fieldFocus==='gate'?link('grammar/164','調査で候補を絞る'):t.fieldFocus==='station'?link('lesson/7/7','別れの挨拶へ'):t.fieldFocus==='clock'?link('lesson/7/6','待ち合わせ場所も相談する'):t.fieldFocus==='visit'?link('lesson/7/3','次の約束を練習する'):t.fieldFocus==='resume'?link('talk/1','録音と同意の会話へ'):t.fieldFocus==='wait'?link('grammar/143','別の依頼を組み立てる'):t.fieldFocus==='media'?link('talk/4','録音の扱いを相談する'):t.fieldFocus==='recording'?link('talk/4','録音の扱いを相談する'):t.fieldFocus==='friction'?link('talk/4','削除の依頼に応じる'):t.fieldFocus==='recipient'?link('talk/4','録音後の会話で使う'):ch?.tier!=null&&i===ch.start+ch.size-1?link(unitPath(ch),'この章の語彙と章末練習へ'):i<items.length-1?link(`${type}/${i+1}`,'次の問題'):link(phon?'listen':'review',phon?'会話を聞く':'復習へ');
  return `<div class="over">${phon?'聞き分けのポイント':'語順トレーニング'}</div><h3>${phon?t.question:d.ja}</h3>${q}<div aria-live="polite">${a.pass?`<div class="result ok"><b>${ic('check',18)} 正解</b><p>${phon?t.why:d.why}</p>${phon?'':`<div class="line">${lineWords({...d,ar:d.tokens.join(' ')},'exwords',true)}${sound({ar:d.tokens.join(' '),lat:d.lat})}</div>`}</div>${next}`:a.error?`<p class="error">${a.error}</p>`:''}</div>`
 }
 function redrawDrill(){
@@ -2252,6 +2283,7 @@ document.addEventListener('click',e=>{
  case 'stepDetail':stepDetail(i);break;
  case 'copy':if(navigator.clipboard?.writeText)navigator.clipboard.writeText(get(id).ar).then(()=>toast('コピーしました')).catch(()=>toast('文字を選択してコピーしてください'));else toast('文字を選択してコピーしてください');break;
  case 'offline':offline();break;
+ case 'inferencePick':case 'inferenceNext':case 'inferenceReset':inferenceAction(b.dataset.act,i);break;
  case 'attributionPick':case 'attributionNext':case 'attributionReset':attributionAction(b.dataset.act,i);break;
  case 'evidencePick':case 'evidenceNext':case 'evidenceReset':evidenceAction(b.dataset.act,i);break;
  case 'conditionPick':case 'conditionNext':case 'conditionReset':conditionAction(b.dataset.act,i);break;
