@@ -67,6 +67,8 @@ label.tog input{width:20px;height:20px;accent-color:var(--red)}
 .tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 .tbl th{font-size:14px;color:var(--mut);font-weight:700}
 .tbl td .eth{font-size:24px}
+#ordTab td:first-child,#sixRead .unit{white-space:nowrap}
+#vowInfo .fpron{display:inline-block;font-family:var(--lat)}
 #adjTab td{padding-inline:5px}
 #adjTab .tr,#adjTab .eth{white-space:nowrap}
 #adjTab td>span>span{display:block}
@@ -377,6 +379,7 @@ body{font-size:16px}
 .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
 .stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}
 #stTab td:nth-child(3){display:block}
+#sixRead td:last-child,#sixRead td:last-child::before{display:block}
 #stTab td:nth-child(3)::before{display:block}
 .stack td::before{content:attr(data-l);color:var(--mut);font-size:13px}
 #geTab td::before,#adjTab td::before,#proTab td::before,#sufTab td::before{white-space:nowrap}
@@ -759,11 +762,12 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <!-- 1 -->
 <section class="lesson" id="L-abugida" data-id="abugida"><div class="wrap">
 <h2><span class="no">1</span>文字のしくみ</h2>
-<p class="goal">ゲエズ文字は「子音＋母音」で1文字。子音の形に印を足して母音を表します。</p>
+<p class="goal">子音字の形を変えて母音を表します。第6段では、母音を付けずに子音だけを読むこともあります。</p>
 <div class="two">
 <div>
-<p>ゲエズ文字（<span class="eth">ፊደል</span> <span class="tr">fidal</span>「文字」）は、もともと南アラビア文字と同じく子音だけを書く文字でした。4世紀ごろ、子音字の形を少し変えて母音を示すしくみが生まれます。1つの子音について7つの形があり、これを<b>段（オーダー）</b>と呼びます。</p>
-<p>各段には伝統的な名前があります。第3段から第7段の名前は、ゲエズ語の序数そのもの（<span class="eth">ሣልስ</span>「3番目」… <span class="eth">ሳብዕ</span>「7番目」）です。第2段の <span class="eth">ካዕብ</span> は、副詞 <span class="eth">ካዕበ</span> <span class="tr">kāʿəba</span>「2度・再び」と同じ語根 k-ʿ-b（「重ねる・繰り返す」）の語で、序数の「2番目」（<span class="eth">ካልእ</span> <span class="tr">kāləʾ</span>）とは別の語です。第1段だけは言語と同じ <span class="eth">ግዕዝ</span> と呼ばれます。</p>
+<p>ゲエズ文字（<span class="eth">ፊደል</span> <span class="tr">fidal</span>「文字」）は、もともと南アラビア文字と同じく子音だけを書く文字でした。4世紀ごろ、子音字の形を少し変えて母音を示すしくみが生まれます。基本の26子音にはそれぞれ7つの形があり、これを<b>段（オーダー）</b>と呼びます。</p>
+<p>各段には伝統的な名前があります。第1段は言語と同じ <span class="eth">ግዕዝ</span> です。第2段の <span class="eth">ካዕብ</span> <span class="tr">kāʿəb</span> は「2番目」を意味し、副詞 <span class="eth">ካዕበ</span> <span class="tr">kāʿəba</span>「2度・再び」と同じ語根 <span class="tr">k-ʿ-b</span> をもつ語です。「2番目」には <span class="eth">ካልእ</span> <span class="tr">kāləʾ</span> という別の語もあります。第3段から第7段の名前も、<span class="eth">ሣልስ</span>「3番目」から <span class="eth">ሳብዕ</span>「7番目」までの序数です。</p>
+<p class="small mut" data-fixed>序数については Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）104–105頁を参照。</p>
 <p class="note">言語学の用語「アブギダ（abugida）」は、エチオピア文字のもう一つの唱え方 <span class="eth">አ ቡ ጊ ዳ</span> <span class="tr">ʾa bu gi dā</span> から、文字研究者 P. T. Daniels が採ったものです。この唱え方では、子音をヘブライ文字やギリシア文字と同じ ʾ・b・g・d の順に並べ、母音を第1・2・3・4段と1つずつ進めます（ふつうの並び順は <span class="eth">ሀ ለ ሐ መ</span> …）。4つ目の <span class="eth">ዳ</span> は第4段なので、<span data-fixed>教材式で <span class="tr">dā</span>、Aethiopica 式で <span class="tr">da</span> と書きます。用語の綴り abugida も、第4段を a と書く方式に対応します。</span></p>
 </div>
 <div class="scroll"><table class="tbl stack">
@@ -773,21 +777,23 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <p class="src">形の目安はおおまかな傾向です。例外も多いので、最後は1文字ずつ覚えます。</p></div>
 </div>
 
-<h3>同じ母音を横に並べると、印が見えてくる</h3>
-<p>段を選ぶと、26の子音すべてをその段で並べます。第3段の「右下の足」、第5段の「右下の輪」などを探してみましょう。</p>
+<h3>同じ段の文字を並べて、形を比べよう</h3>
+<p>段を選ぶと、26の子音すべてをその段で並べます。第3段の「右下の足」、第5段の「右下の輪」などを探してみましょう。文字を押すと、翻字と発音が下に出ます。</p>
 <div class="chips" id="vowPick" role="group" aria-label="段を選ぶ"></div>
 <div class="picker" id="vowRow"></div>
+<p class="note" id="vowInfo" aria-live="polite"></p>
 
 <h3>いちばん大事な注意：第6段は「ə」か「母音なし」</h3>
 <p>第6段（<span class="eth">ሳድስ</span>）の文字は、あいまい母音 <span class="tr">ə</span> を表すことも、母音がない子音だけを表すこともあります。文字だけでは区別できないので、単語ごとに読み方を覚えます。</p>
 <div class="scroll"><table class="tbl stack">
 <thead><tr><th>語</th><th>読み</th><th>第6段の読まれ方</th></tr></thead>
-<tbody>
-<tr><td><span class="eth">ንጉሥ</span></td><td><span class="tr">nəguś</span>「王」</td><td><span class="eth">ን</span> = nə（母音あり）、<span class="eth">ሥ</span> = ś（母音なし）</td></tr>
-<tr><td><span class="eth">መንግሥት</span></td><td><span class="tr">mangəśt</span>「王国」</td><td><span class="eth">ን</span> = n、<span class="eth">ግ</span> = gə、<span class="eth">ሥ</span> = ś、<span class="eth">ት</span> = t</td></tr>
-<tr><td><span class="eth">ስምከ</span></td><td><span class="tr">səməka</span>「あなたの名」</td><td><span class="eth">ስ</span> = sə、<span class="eth">ም</span> = mə</td></tr>
+<tbody id="sixRead">
+<tr><td><span class="eth">ንጉሥ</span></td><td><span><span class="tr">nəg<span class="stress">u</span>ś</span>「王」</span></td><td><span class="unit"><span class="eth">ን</span> = nə（母音あり）</span>、<span class="unit"><span class="eth">ሥ</span> = ś（母音なし）</span></td></tr>
+<tr><td><span class="eth">መንግሥት</span></td><td><span><span class="tr">mang<span class="stress">ə</span>śt</span>「王国」</span></td><td><span class="unit"><span class="eth">ን</span> = n</span>、<span class="unit"><span class="eth">ግ</span> = gə</span>、<span class="unit"><span class="eth">ሥ</span> = ś</span>、<span class="unit"><span class="eth">ት</span> = t</span></td></tr>
+<tr><td><span class="eth">ስምከ</span></td><td><span><span class="tr">səm<span class="stress">ə</span>ka</span>「あなた（男性）の名」</span></td><td><span class="unit"><span class="eth">ስ</span> = sə</span>、<span class="unit"><span class="eth">ም</span> = mə</span></td></tr>
 </tbody></table></div>
-<p>もうひとつ、<b>子音の重なり（重子音）は書かれません</b>。<span class="eth">ቀደሰ</span> は <span class="tr">qaddasa</span>「聖別した」、<span class="eth">ይነግር</span> は <span class="tr">yənaggər</span>「彼は話す」と読みますが、文字には <span class="tr">dd</span> や <span class="tr">gg</span> が現れません。</p>
+<p>もうひとつ、<b>子音の重なり（重子音）は普通の綴りでは区別しません</b>。<span class="eth">ቀደሰ</span> は <span class="tr">qadd<span class="stress">a</span>sa</span>「聖別した」、<span class="eth">ይነግር</span> は <span class="tr">yən<span class="stress">a</span>ggər</span>「彼は話す」と読みますが、<span class="tr">dd</span> に当たる <span class="eth">ደ</span> も、<span class="tr">gg</span> に当たる <span class="eth">ግ</span> も、書くのは1回だけです。</p>
+<p class="small mut" data-fixed>教育・研究用の表記では、重子音を示すために文字の上に点を二つ付けることがあります（<a href="https://unicode.org/versions/Unicode17.0.0/core-spec/chapter-19/" target="_blank" rel="noopener noreferrer">Unicode 17.0</a> §19.1.1、U+135F）。</p>
 <h3>確認問題</h3>
 <div class="card" data-check="abugida"></div>
 </div></section>
@@ -1491,6 +1497,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <p><b>参考文献</b>　T. O. Lambdin, <i>Introduction to Classical Ethiopic (Geʿez)</i>, Harvard Semitic Studies 24, 1978／A. Dillmann, <i>Ethiopic Grammar</i>, 2nd ed. by C. Bezold, tr. J. A. Crichton, 1907／W. Leslau, <i>Comparative Dictionary of Geʿez</i>, 1987／Beta maṣāḥǝft（オンライン版 Dillmann 辞書）／J. Tropper &amp; R. Hasselbach-Andee, <a href="https://www.eisenbrauns.org/books/titles/978-1-57506-841-1.html" target="_blank" rel="noopener noreferrer"><i>Classical Ethiopic</i></a>, 2021, §2.3.2／K. K. Shelemay, P. Jeffery &amp; I. Monson, <a href="https://doi.org/10.1017/S0261127900000140" target="_blank" rel="noopener noreferrer">“Oral and Written Transmission in Ethiopian Christian Chant”</a>, <i>Early Music History</i> 12, 1993, pp. 55–117。</p>
 <p>聖書本文はエチオピア教会で伝承される本文に拠ります。版・写本により異同があります。進み具合、メモ、カードの記録、書き込みは、お使いのブラウザに保存されます。別の端末や別のサイトとは同期されません。</p>
 <details id="changelog"><summary>更新履歴</summary><ul>
+<li>2026-12-17　「文字のしくみ」を再点検。第2段の名 ካዕብ も「2番目」を表すことと、重子音の表記を補足。文字を押すと翻字と発音が分かるようにし、確認問題を3問追加。</li>
 <li>2026-12-17　「総合テスト」を点検。完了形の正解が設問に出る不具合を修正し、同じ語形で表せる主語を一つの選択肢にまとめました。マタイ 8:9 の命令形を翻字する記述式3問を追加。</li>
 <li>2026-12-17　「変換ツール」を点検。፥・፦・፨ を区別して相互変換できるようにし、第6段の仮の母音を点線で表示。唇軟口蓋音の変換時の注意、初期例の出典、確認問題3問を追加。</li>
 <li>2026-12-17　「単語帳」を点検。「兄弟」の見出しを እኅው に直し、「パン」の第6段の母音をヨハネ 6:48 の連語形にも反映。動物5語を複数形付きで追加し、「未習のみ」の絞り込みと狭い画面でのボタン配置を修正。</li>
@@ -1502,7 +1509,6 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <li>2026-12-16　「動詞 3」を点検。<span class="eth">ሖረ</span> の未完了形を <span class="eth">የሐውር</span> <span class="tr">yaḥawwər</span> に訂正。「来い」の性・数を区別し、マタイ 8:9 の命令と応答を読む練習と確認3問を追加。</li>
 <li>2026-12-16　「動詞 2」を点検。3人称女性単数と2人称男性単数の共通形を未完了形と接続法に分け、選んだ動詞に合わせて表示。命令形の母音を説明し、主の祈りの2段グロスと確認問題3問を追加。</li>
 <li>2026-12-16　「動詞 1：完了形」を点検。<span class="eth">ነገረኒ</span> の重子音と強勢を訂正し、<span class="eth">ነገሩኒ</span> と2段グロスで比較。完了形の用法と詩編の版を明記し、記述式で <span class="tr">-kkəmu</span> も正解に。確認問題を3問追加。</li>
-<li>2026-12-16　「疑問・否定・接語」を点検。<span class="eth">ማእዜ</span> の第6段の母音を明示し、疑問の接語の位置と禁止の作り方を補足。詩編の版と引用範囲を明記し、強勢表示、詩編4:2の2段グロス、確認問題3問を追加。</li>
 </ul></details>
 </div></footer>
 
@@ -1575,7 +1581,7 @@ const ORD=[
 {g:'ሣልስ',t:'śāləs',ipa:'i',hint:'右下に短い「足」（ሂ ሊ ቢ）'},
 {g:'ራብዕ',t:'rābəʿ',ipa:'a',hint:'脚の長さや向きが変わる（ሃ ላ ባ）'},
 {g:'ኃምስ',t:'ḫāməs',ipa:'e',hint:'右下に小さな輪（ሄ ሌ ቤ）'},
-{g:'ሳድስ',t:'sādəs',ipa:'ɨ または母音なし',hint:'変化が不規則（ህ ል ብ）'},
+{g:'ሳድስ',t:'sādəs',ipa:'ɨ',hint:'変化が不規則（ህ ል ብ）'},
 {g:'ሳብዕ',t:'sābəʿ',ipa:'o',hint:'右上（ሆ）や右の中ほど（ሎ）に輪。脚の長さが変わる字（ቦ ሞ）もある'}];
 const VJA={a:'アとエの中間の弱いア',u:'ウ',i:'イ',ā:'はっきりしたア',e:'エ',ə:'あいまいなウ（または母音なし）',o:'オ'};
 const K5={t:['タ','ティ','トゥ','テ','ト'],d:['ダ','ディ','ドゥ','デ','ド'],s:['サ','スィ','ス','セ','ソ'],z:['ザ','ズィ','ズ','ゼ','ゾ'],ts:['ツァ','ツィ','ツ','ツェ','ツォ'],w:['ワ','ウィ','ウ','ウェ','ウォ'],y:['ヤ','イ','ユ','イェ','ヨ'],a:['ア','イ','ウ','エ','オ'],f:['ファ','フィ','フ','フェ','フォ'],p:['パ','ピ','プ','ペ','ポ'],h:['ハ','ヒ','フ','ヘ','ホ'],l:['ラ','リ','ル','レ','ロ'],m:['マ','ミ','ム','メ','モ'],n:['ナ','ニ','ヌ','ネ','ノ'],k:['カ','キ','ク','ケ','コ'],b:['バ','ビ','ブ','ベ','ボ'],g:['ガ','ギ','グ','ゲ','ゴ'],kw:['クァ','クィ','ク','クェ','クォ'],gw:['グァ','グィ','グ','グェ','グォ'],hw:['ホァ','ホィ','ホゥ','ホェ','ホ']};
@@ -1761,9 +1767,12 @@ const o=shuffle([...set]);return{prompt:`<span class="mid">${n}</span><br><span 
 
 const GQ={
 dir:{prompt:'ゲエズ文字の書字方向は？',opts:['左から右','右から左','上から下','行ごとに折り返す（牛耕式）'],ans:0,ex:'セム系の文字としては珍しく、左から右へ書きます。'},
-six:{prompt:`第6段（${E('ሳድስ')}）の文字が表すのは？`,opts:['ə または母音なし','第4段の母音 ā','重子音','必ず母音 o'],ans:0,ex:`${E('መንግሥት')} ${T('mangəśt')} のように、同じ第6段でも ə と母音なしの両方があります。`},
+six:{prompt:`第6段（${E('ሳድስ')}）の文字が表すのは？`,opts:['ə または母音なし','第4段の母音 ā','重子音','必ず母音 o'],ans:0,ex:`${E('መንግሥት')} ${stressed('mangəśt',1)} のように、同じ第6段でも ə と母音なしの両方があります。`},
 abug:{prompt:'用語「アブギダ」の由来は？',opts:[`エチオピア文字の唱え方 ${E('አ ቡ ጊ ዳ')}`,'ギリシア語の alpha beta','ヘブライ語の aleph bet','ラテン語の abecedarium'],ans:0,ex:'第1〜4段を順に使って唱える ʾa bu gi dā（ዳ は第4段）から、P. T. Daniels が採りました。'},
-gem:{prompt:`${E('ቀደሰ')} が ${T('qaddasa')} と読まれるのに、文字に dd が見えないのはなぜ？`,opts:['重子音は書かない習慣だから','第6段だから','d が無声化するから','写本の誤りだから'],ans:0,ex:'ゲエズ文字は子音の重なりを表しません。'},
+gem:{prompt:`${E('ቀደሰ')} が ${stressed('qaddasa',2)} と読まれるのに、文字に dd が見えないのはなぜ？`,opts:['重子音でも子音字を一つだけ書くから','第6段だから','d が無声化するから','写本の誤りだから'],ans:0,ex:`普通の綴りでは、${T('dda')} の部分を ${E('ደ')} 1字で書きます。`},
+ordName:{prompt:`第2段の名前 ${E('ካዕብ')} の最初の文字 ${E('ካ')} は何段ですか。`,opts:['第4段','第2段','第1段','第6段'],ans:0,ex:`段の名前と、その名前を書く文字の段は別です。${E('ካ')} は ${T('kā')}、第2段なら ${E('ኩ')} ${T('ku')} です。`},
+ordN:{prompt:`${E('ንጉሥ')}「王」と ${E('መንግሥት')}「王国」のうち、${E('ን')} に母音が付くのはどちらですか。`,opts:[E('ንጉሥ')+' だけ',E('መንግሥት')+' だけ','両方','どちらにも付かない'],ans:0,ex:`${stressed('nəguś',1)} の冒頭では ${T('nə')}、${stressed('mangəśt',1)} の中では ${T('n')} と読みます。`},
+ordTwin:{prompt:`${E('ይነግር')}「彼は話す」で、重ねて読む子音を含む文字はどれですか。`,opts:['ግ','ይ','ነ','ር'].map(E),ans:0,ex:`${stressed('yənaggər',2)} の ${E('ግ')} は ${T('ggə')} に当たります。最後の ${E('ር')} は ${T('r')} だけです。`},
 hm:{prompt:`伝統的発音で ${E('ሐ')} ḥ と同じ [h] で読まれる文字の組は？`,opts:[`${E('ሀ')} と ${E('ኀ')}`,`${E('ቀ')} と ${E('ከ')}`,`${E('ገ')} と ${E('ጠ')}`,`${E('ነ')} と ${E('መ')}`],ans:0,ex:'ሀ・ሐ・ኀ はどれも [h] と読みます。'},
 ej:{prompt:'次のうち放出音（強勢音）を表す文字は？',opts:[`${E('ቀ')} q`,`${E('ከ')} k`,`${E('ገ')} g`,`${E('ሀ')} h`],ans:0,ex:'ቀ ጠ ጰ ጸ ፀ が放出音です。'},
 o4:{prompt:`${E('ጋ')}（第4段 ${E('ራብዕ')}）の母音の翻字は？`,opts:['ā','u','o','ə'],ans:0,ex:'ገ の行で比べると、第1段は ga [gä]、第4段は gā [ga]。'},
@@ -1873,7 +1882,7 @@ toolRead:{prompt:`創世記の ${E('ገብረ')}「造った」を機械的に�
 toolDouble:{prompt:`${E('ይትቀደስ')}「聖とされますように」の変換結果 ${T('yətəqadas')} を、祈りの中での読みに直すには？<br><span class="small mut" data-fixed>マタイ 6:9（YouVersion 3177）</span>`,opts:['t の後の母音を取り、d を重ねる','y の後の母音を取り、d を重ねる','t の後の母音を取り、q を重ねる','母音を二つとも残し、d を重ねる'],ans:0,ex:`読みは ${stressed('yətqaddas',2)} です。${E('ይ')} は ${T('yə')}、${E('ት')} は t だけで、${E('ደ')} の d は重ねて読みます。`},
 toolPunct:{prompt:`このツールで ${E('፥')}、${E('፦')}、${E('፨')} をこの順に入力するには、どの記号を使いますか。`,opts:[':　:-　¶',':-　:　¶',':　¶　:-','¶　:-　:'],ans:0,ex:`コロン ${E('፥')} は <code>:</code>、発話を導く ${E('፦')} は <code>:-</code>、段落を区切る ${E('፨')} は <code>¶</code> です。`}
 });
-const CHECKS={tools:['toolRead','toolDouble','toolPunct'],reading:['rdObjects','rdPersons','rdSpeech'],drill:['dr1','dr2','dr3'],memory:['mm1','mm2','mm3'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse'],abugida:['six','abug','gem'],fidel:['fl1','fl2','fl3'],sounds:['hm','ej','o4'],numbers:['hund','wsep','num','num11','numScale','numThree'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner'],pronouns:['pro','cop','suf','proCase','proThis','proClause'],preps:['wa','za','em','ppSpace','ppCase','ppTopic'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings'],questions:['q1','q2','q3','qWho','qStop','qWater'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow'],liturgy:['l1','l2','l3','l4','l5','l6','ltCall','ltVoc','ltSplit']};
+const CHECKS={tools:['toolRead','toolDouble','toolPunct'],reading:['rdObjects','rdPersons','rdSpeech'],drill:['dr1','dr2','dr3'],memory:['mm1','mm2','mm3'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse'],abugida:['six','abug','gem','ordName','ordN','ordTwin'],fidel:['fl1','fl2','fl3'],sounds:['hm','ej','o4'],numbers:['hund','wsep','num','num11','numScale','numThree'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner'],pronouns:['pro','cop','suf','proCase','proThis','proClause'],preps:['wa','za','em','ppSpace','ppCase','ppTopic'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings'],questions:['q1','q2','q3','qWho','qStop','qWater'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow'],liturgy:['l1','l2','l3','l4','l5','l6','ltCall','ltVoc','ltSplit']};
 
 /* ---------- lessons & routing ---------- */
 const LES=[['start','はじめに','このサイトの使い方と、ゲエズ語の基本'],['abugida','文字のしくみ','子音＋母音で1文字、7つの段'],['fidel','文字表','26子音×7段を押して確かめる'],['memory','文字の覚え方','8つのこつで182字を覚える'],['write','文字を書こう','なぞって・見て書いて手で覚える'],['drill','読みの練習','文字と単語を読む・書くクイズ'],['sounds','発音','伝統的発音と再建音'],['numbers','数字と句読点','፩ ፪ ፫ と ፡ ።、数字変換'],['nouns','名詞','性・数・格と「〜の」'],['adjectives','形容詞と一致','性と数をそろえる'],['pronouns','代名詞と名詞文','「私・あなた・彼」と「AはB」'],['preps','前置詞と接語','ወ ዘ ለ በ などくっつく語'],['questions','疑問・否定・接語','誰・何・なぜ、〜ではない'],['perfect','動詞 1 完了形','語根と10の人称形'],['imperfect','動詞 2 未完了形ほか','現在・未来、願い、命令'],['weak','動詞 3 いろいろな動詞','中空・弱子音・喉音の動詞'],['relative','関係節','ዘ・እንተ・እለ で名詞を説明する'],['roots','語根と派生','3子音から広がる語の家族'],['reading','読んでみよう','創世記・詩編・福音書・主の祈り'],['liturgy','典礼のことば','いまも唱えられる祈りの言葉'],['words','単語帳','基本語彙のフラッシュカード'],['tools','変換ツール','ローマ字 ⇄ ゲエズ文字'],['test','総合テスト','12問で力試し']];
@@ -1938,11 +1947,18 @@ $('#exCards').addEventListener('click',e=>{const b=e.target.closest('.exc');if(!
 exRender();
 
 /* ---------- 1: abugida ---------- */
-$('#ordTab').innerHTML=ORD.map((o,i)=>`<tr><td>第${i+1}段</td><td>${E(o.g)} ${T(o.t)}</td><td>${T(VOW[i])} <span class="mut small">[${o.ipa}]</span></td><td>${o.hint}</td></tr>`).join('');
+$('#ordTab').innerHTML=ORD.map((o,i)=>`<tr><td>第${i+1}段</td><td><span>${E(o.g)} ${T(o.t)}</span></td><td><span>${T(VOW[i])} <span class="mut small">[${esc(o.ipa)}]${i===5?' または母音なし':''}</span></span></td><td>${esc(o.hint)}</td></tr>`).join('');
 let vo=2;
 const vowPick=$('#vowPick');
 vowPick.innerHTML=ORD.map((o,i)=>`<button class="chip" type="button" data-o="${i}" aria-pressed="${i===vo}">第${i+1}段 ${T(VOW[i])}</button>`).join('');
-const vowRow=()=>{$('#vowRow').innerHTML=CONS.map(c=>`<button type="button" title="${esc(c.t+VOW[vo])}" aria-label="${esc(c.t+VOW[vo])}">${ch(c.cp+vo)}</button>`).join('')};
+let vowC=19;
+function vowInfo(){
+const c=CONS[vowC],v=VOW[vo];
+$('#vowInfo').innerHTML=E(ch(c.cp+vo))+'　'+T(c.t+v)+(vo===5?' または '+T(c.t)+'（母音なし）':'')+'　<span class="fpron">'+readIPA(c,v)+'</span>'}
+function vowRow(){
+$('#vowRow').innerHTML=CONS.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===vowC}" title="${esc(c.t+VOW[vo])}" aria-label="${esc(c.t+VOW[vo]+(vo===5?' または '+c.t:''))}">${ch(c.cp+vo)}</button>`).join('');
+vowInfo()}
+$('#vowRow').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vowC=+b.dataset.i;$$('button',$('#vowRow')).forEach(x=>x.setAttribute('aria-pressed',x===b));vowInfo()});
 vowPick.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vo=+b.dataset.o;$$('button',vowPick).forEach(x=>x.setAttribute('aria-pressed',x===b));vowRow()});
 vowRow();
 
