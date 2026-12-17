@@ -167,8 +167,19 @@ label.tog input{width:20px;height:20px;accent-color:var(--red)}
 .vowchart .eth{font-size:30px;display:block;line-height:1.2}
 .vowchart small{display:block;color:var(--mut);font-size:13px}
 .cc td,.cc th{text-align:center}
-.cc td span{display:inline-block;margin:2px 4px;padding:2px 6px;border-radius:8px;border:1px solid transparent}
+.cc td>span{display:inline-block;margin:2px 4px;padding:2px 6px;border-radius:8px;border:1px solid transparent}
 .cc td span.mg{border:1.5px dashed var(--red)}
+.cc td .tr{display:block;line-height:1.3}
+#ccTab td,#ccTab th{padding:6px 2px;text-align:center;vertical-align:middle}
+@media(max-width:1000px){
+#ccTab,#ccTab tbody{display:block}
+#ccTab thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#ccTab tr{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px}
+#ccTab th{width:100%;border-radius:7px}
+#ccTab td{flex:1 0 auto;border:0}
+#ccTab td:empty{display:none}
+#ccTab td::before{content:attr(data-place);display:block;color:var(--mut);font-size:13px}
+}
 .cc td .eth{font-size:24px;display:block;line-height:1.2}
 .numgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.4em,1fr));gap:8px}
 .numgrid div{border:1px solid var(--line);border-radius:10px;text-align:center;padding:6px;background:var(--bg)}
@@ -870,15 +881,15 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 
 <!-- 4 -->
 <section class="lesson" id="L-sounds" data-id="sounds"><div class="wrap">
-<h2><span class="no">4</span>発音</h2>
-<p class="goal">教会で伝えられた伝統的発音と、比較言語学による再建音の両方を知っておきましょう。</p>
+<h2><span class="no">6</span>発音</h2>
+<p class="goal">同じ音に聞こえても、綴りが違うことがあります。教会で伝えられた読み方の一つと、比較言語学から推定した古い発音を比べましょう。</p>
 <h3>子音</h3>
 <div class="scroll"><table class="tbl cc" id="ccTab"></table></div>
-<p class="small mut">表の位置は、比較言語学による再建音価に基づきます（たとえば <span class="eth">ሠ</span> ś を側面音、<span class="eth">ኀ</span> ḫ を軟口蓋音の列に置く）。点線の枠：伝統的発音では他の文字と同じ音で読む文字。</p>
+<p class="small mut">表では、再建音をもとに <span class="eth">ሠ</span> ś を側面音、<span class="eth">ኀ</span> ḫ を軟口蓋音に分類しました。赤い点線は、下に示す4組のどれかに属する字です。</p>
 <div class="two">
 <div>
-<p><b>伝統的発音で合流する文字。</b><span class="eth">ሀ ሐ ኀ</span> はどれも [h]、<span class="eth">አ ዐ</span> は [ʔ]（声門閉鎖）、<span class="eth">ሰ ሠ</span> は [s]、<span class="eth">ጸ ፀ</span> は [tsʼ] と読みます。綴りの上では区別するので、単語ごとに正しい文字を覚えます。</p>
-<p><b>再建される古い音価（諸説あり）。</b><span class="eth">ሐ</span> [ħ]、<span class="eth">ኀ</span> [x]、<span class="eth">ዐ</span> [ʕ]、<span class="eth">ሠ</span> [ɬ]（側面摩擦音）、<span class="eth">ፀ</span> 側面の放出音。アラビア語やヘブライ語の同源語と比べるときに効いてきます。</p>
+<p><b>伝統的発音で合流する子音</b>　ここで扱う読み方では、<span class="eth">ሀ ሐ ኀ</span> はどれも [h]、<span class="eth">አ ዐ</span> は [ʔ]（声門閉鎖）、<span class="eth">ሰ ሠ</span> は [s]、<span class="eth">ጸ ፀ</span> は [tsʼ] と読みます。綴りの上では区別するので、単語ごとに正しい文字を覚えます。</p>
+<p><b>再建される古い音価（諸説あり）。</b><span class="eth">ሐ</span> [ħ]、<span class="eth">ኀ</span> [x]、<span class="eth">ዐ</span> [ʕ]、<span class="eth">ሠ</span> [ɬ]（側面摩擦音）、<span class="eth">ፀ</span> 側面の放出音。アラビア語やヘブライ語の同源語と比べるときの手がかりになります。</p>
 </div>
 <div>
 <p><b>放出音（強勢音）。</b><span class="eth">ቀ ጠ ጰ ጸ ፀ</span>（q ṭ p̣ ṣ ṣ́）は、声門を閉じたまま喉頭を押し上げ、口の中にためた空気だけで出す音です（肺からの息を使わないので、鋭く詰まった響きになります）。現代のアムハラ語やティグリニャ語でも生きています。</p>
@@ -889,10 +900,13 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <div class="two">
 <div class="vowchart" id="vowChart"></div>
 <div>
-<p>ふつう、第1段 <span class="tr">a</span> は [ä]（アとエの中間の弱い音）、第4段 <span class="tr">ā</span> は [a] と読みます。古くは長短の対立だったと考えられ、教材式の第4段には長音記号が付きます。喉音の5行では第1段も [a] と読みます。</p>
-<p>第6段 <span class="tr">ə</span> は [ɨ]（唇を丸めずに言う「ウ」に近い）か、母音なし。前後の音によっては「イ」に近く響くこともあります（<span class="eth">እግዚአብሔር</span> <span class="tr">ʾƎgziʾabḥer</span> の語頭 <span class="eth">እ</span> <span class="tr">ʾə</span> は、しばしば「イグズィアブヘル」の「イ」と聞こえる）。</p>
+<p><b>第1段と第4段</b>　教材式の <span data-fixed class="tr">a・ā</span> は古い長短の対立を反映した表記です。ここで扱う伝統的発音では、長さだけで読み分けるわけではありません。</p>
+<p>第1段の母音は、ふつうアとエの中間の [æ] に近い音です。<span class="tr">k・g・q</span> の後では [a] に近づき、喉音の5行では第4段と同じ [a] になります。<span class="eth">ወ</span> のように <span class="tr">w</span> の後では [ɔ] に近くなります。</p>
+<p><b>第6段</b>　<span class="tr">ə</span> は [ɨ]（唇を丸めずに言う「ウ」に近い）か、母音なし。前後の音によっては「イ」に近く響くこともあります（<span class="eth">እግዚአብሔር</span> <span class="tr">ʾƎgziʾabḥer</span> の語頭 <span class="eth">እ</span> <span class="tr">ʾə</span> は、しばしば「イグズィアブヘル」の「イ」と聞こえる）。逆に、<span class="eth">ውስተ</span> <span class="tr">wəsta</span>「〜の中へ」の <span class="eth">ው</span> は、<span class="tr">w</span> の影響で母音が [u] に近くなります。</p>
 </div>
 </div>
+<p class="note"><b>母音の数と朗読の音節</b>　<span class="eth">ምድር</span> <span class="tr">m<span class="stress">ə</span>dr</span>「地」で、翻字に母音があるのは最初の <span class="eth">ም</span> だけです。ところが、伝統的な朗読では語末の <span class="eth">ር</span> がそれ自体で音節を作ることがあります。この発音を [r̩] と表します。翻字に母音を足す必要はありません。</p>
+<p class="small mut" data-fixed>子音と母音の参照先　Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）26–27頁（語末の音節を作る子音は26頁）、31頁（第1・6段の母音）。本教材の文字表で使う [ä] は第1段の代表表記で、厳密な音声記号ではありません。</p>
 <div class="card" id="stressGuide">
 <h3 style="margin-top:0">アクセントはどこに置く？</h3>
 <p>下線が付いた母音を含む音節を、少し強く読みましょう。上の「アクセント」で下線を隠して、自分で読んでから確かめることもできます。</p>
@@ -900,7 +914,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <li><b>名詞と形容詞</b>　単独で読む見出し形では、原則として最後の音節に強勢があります。<span class="eth">ንጉሥ</span> <span class="tr">nəg<span class="stress">u</span>ś</span>「王」に対格の <span class="tr">-a</span> を付けた <span class="eth">ንጉሠ</span> <span class="tr">nəg<span class="stress">u</span>śa</span>「王を」でも、強く読む母音は <span class="tr">u</span> のままです。</li>
 <li><b>動詞</b>　目的語の接尾辞が付かない定形では、原則として後ろから2音節目を強く読みます。たとえば <span class="eth">ነገረ</span> <span class="tr">nag<span class="stress">a</span>ra</span>「彼は話した」と <span class="eth">ይነግር</span> <span class="tr">yən<span class="stress">a</span>ggər</span>「彼は話す」です。完了形の2人称女性複数は例外で、<span class="eth">ነገርክን</span> <span class="tr">nagark<span class="stress">ə</span>n</span>「あなたたち（女性）は話した」の最後の音節に強勢があります。</li>
 </ul>
-<p class="small">数えるのは母音のある音節です。第6段が子音だけを表すときは数えません。子音の分類でいう「強勢音」（放出音）と、語の中でどの音節を強く読むかは別の話です。</p>
+<p class="small">上の例では、文字の数ではなく、翻字に書かれた母音を手がかりに音節を数えます。子音の分類でいう「強勢音」（放出音）と、語の中でどの音節を強く読むかは別の話です。</p>
 <p class="small mut">ゲエズ文字にはアクセントの印がなく、古代の強勢位置は確定していません。ここでは Mittwoch（1926）が記録した伝統的な読み方の一つを採り、語ごとに主強勢の目安を示します。短い前置詞や連語形では強勢が弱まったり失われたりします。無印には、接尾辞が付いた語など、位置の判断を保留したものも含みます。</p>
 <p class="small mut">参照　Lambdin（1978）p. 5, C. Stress、<a href="https://doi.org/10.4324/9780429025563-6" target="_blank" rel="noopener noreferrer">Butts（2019）p. 123・注3</a>、Tropper &amp; Hasselbach-Andee（2021）<a href="https://doi.org/10.5325/jj.22136020.6" target="_blank" rel="noopener noreferrer">3.5節、pp. 37–39</a>、4.1.1節。</p>
 </div>
@@ -1522,6 +1536,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <p><b>参考文献</b>　T. O. Lambdin, <i>Introduction to Classical Ethiopic (Geʿez)</i>, Harvard Semitic Studies 24, 1978／A. Dillmann, <i>Ethiopic Grammar</i>, 2nd ed. by C. Bezold, tr. J. A. Crichton, 1907／W. Leslau, <i>Comparative Dictionary of Geʿez</i>, 1987／Beta maṣāḥǝft（オンライン版 Dillmann 辞書）／J. Tropper &amp; R. Hasselbach-Andee, <a href="https://www.eisenbrauns.org/books/titles/978-1-57506-841-1.html" target="_blank" rel="noopener noreferrer"><i>Classical Ethiopic</i></a>, 2021, §2.3.2／K. K. Shelemay, P. Jeffery &amp; I. Monson, <a href="https://doi.org/10.1017/S0261127900000140" target="_blank" rel="noopener noreferrer">“Oral and Written Transmission in Ethiopian Christian Chant”</a>, <i>Early Music History</i> 12, 1993, pp. 55–117。</p>
 <p>聖書本文はエチオピア教会で伝承される本文に拠ります。版・写本により異同があります。進み具合、メモ、カードの記録、書き込みは、お使いのブラウザに保存されます。別の端末や別のサイトとは同期されません。</p>
 <details id="changelog"><summary>更新履歴</summary><ul>
+<li>2026-12-17　「発音」と「読みの練習」を点検。第1・6段の母音の変化を補い、ምድር の語末の r が朗読で音節を作る場合を明記。子音表の合流4組を点線で示し、確認問題を3問追加。要確認　እግዚአብሔር の語頭を「イ」とするカナの目安はゲエズ語の朗読資料で再確認が必要。</li>
 <li>2026-12-17　「読みの練習」を再点検。記述式の入力例が答えを示す問題と、数字キーで画面外の問題にも解答できてしまう不具合を修正し、採点時に解答数を更新。第6段の読み分け・重子音・主強勢の確認問題を3問追加。</li>
 <li>2026-12-17　「文字を書こう」を再点検。子音を一覧にして各段のボタンに字形を添え、第6段は練習記録にも母音あり・なしの両方を表示。配色を切り替えても筆跡が読めるようにし、字形の確認問題を3問追加。</li>
 <li>2026-12-17　「文字の覚え方」を再点検。名前クイズ20語の第6段と重子音を一字ずつ示し、国名「エチオピア」の異なる翻字を併記。確認問題を3問追加し、ペンの案内を修正。</li>
@@ -1533,7 +1548,6 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <li>2026-12-17　「典礼のことば」を点検。司祭のト書きを作例と明記し、祈りの出典と ንዑ の性・数を補いました。አሰሮ・አግዐዞ の語末に強勢を示し、確認問題を3問追加。</li>
 <li>2026-12-17　「読んでみよう」を点検。詩編 2:7 の引用範囲、主の祈りの句点と接尾辞の説明、ይቤ の分析を修正。ወለድኩከ と አፍቀሮ に強勢を示し、確認問題を3問追加。</li>
 <li>2026-12-17　全課の画面を刷新。分野別の目次と進捗バーを設け、翻字・アクセント・配色・書き込みを上部にまとめました。「はじめに」で26子音と7つの段を見比べやすくしました。</li>
-<li>2026-12-17　「語根と派生」を点検。D・L・CGt の説明を訂正し、語根の d を重ねた dd を2文字とも赤字にしました。6つの語根に見分け方を添え、同化などを問う確認3問を追加。</li>
 </ul></details>
 </div></footer>
 
@@ -1800,7 +1814,10 @@ ordN:{prompt:`${E('ንጉሥ')}「王」と ${E('መንግሥት')}「王国」�
 ordTwin:{prompt:`${E('ይነግር')}「彼は話す」で、重ねて読む子音を含む文字はどれですか。`,opts:['ግ','ይ','ነ','ር'].map(E),ans:0,ex:`${stressed('yənaggər',2)} の ${E('ግ')} は ${T('ggə')} に当たります。最後の ${E('ር')} は ${T('r')} だけです。`},
 hm:{prompt:`伝統的発音で ${E('ሐ')} ḥ と同じ [h] で読まれる文字の組は？`,opts:[`${E('ሀ')} と ${E('ኀ')}`,`${E('ቀ')} と ${E('ከ')}`,`${E('ገ')} と ${E('ጠ')}`,`${E('ነ')} と ${E('መ')}`],ans:0,ex:'ሀ・ሐ・ኀ はどれも [h] と読みます。'},
 ej:{prompt:'次のうち放出音（強勢音）を表す文字は？',opts:[`${E('ቀ')} q`,`${E('ከ')} k`,`${E('ገ')} g`,`${E('ሀ')} h`],ans:0,ex:'ቀ ጠ ጰ ጸ ፀ が放出音です。'},
-o4:{prompt:`${E('ጋ')}（第4段 ${E('ራብዕ')}）の母音の翻字は？`,opts:['ā','u','o','ə'],ans:0,ex:'ገ の行で比べると、第1段は ga [gä]、第4段は gā [ga]。'},
+o4:{prompt:`${E('ጋ')}（第4段 ${E('ራብዕ')}）の母音の翻字は？`,opts:['ā','u','o','ə'],ans:0,ex:`第1段は ${E('ገ')} ${T('ga')}、第4段は ${E('ጋ')} ${T('gā')} です。発音が近くても翻字では区別します。`},
+sndW:{prompt:`${E('ውስተ')} ${T('wəsta')}「〜の中へ」の最初の母音は、この課で扱う伝統的発音ではどの音に近づきますか。`,opts:['[u]','[i]','[a]','[e]'],ans:0,ex:`${E('ው')} は第6段です。${T('w')} の影響で [u] に近く聞こえても、翻字では ${T('wə')} と書きます。`},
+sndR:{prompt:`${E('ምድር')}「地」の語末を [r̩] と表す場合、下の小さな縦線は何を示しますか。`,opts:['r 自体が音節を作る','r を重ねる','r を発音しない','r の後に [i] を付ける'],ans:0,ex:`この読み方では、最後の ${E('ር')} が音節を作ります。単語の翻字は ${stressed('mədr',1)} のままです。`},
+sndAcc:{prompt:`${E('ንጉሥ')}「王」と ${E('ንጉሠ')}「王を」で、主強勢を置く字は順にどれですか。`,opts:['ጉ・ጉ','ጉ・ሠ','ን・ጉ','ን・ን'].map(E),ans:0,ex:`${stressed('nəguś',1)} に対格の ${T('-a')} が付いて ${stressed('nəguśa',2)} になっても、主強勢は ${E('ጉ')} の ${T('u')} に残ります。`},
 num11:{prompt:`数字 ${E('፲፩፻')} はいくつですか。`,opts:['1,100','1,001','110','101'],ans:0,ex:`${E('፻')} の左の ${E('፲፩')} をまとめて「11」と読みます。11 × 100 で 1,100 です。`},
 numScale:{prompt:`${E('፻፼')} の値を求める式はどれですか。`,opts:['100 × 10,000','100 ＋ 10,000','100 × 100','10 × 10,000'],ans:0,ex:`${E('፼')} は、その左のまとまりを一万倍します。${E('፻፼')} は 100万です。`},
 numThree:{prompt:`「3」を表す ${E('ሠለስቱ')} と ${E('ሠላስ')} の使い分けについて、正しい説明はどれですか。`,opts:['女性名詞にも両方の形が使われる','前者は女性名詞にしか使えない','後者は「3番目」を表す','前者は後者の対格形である'],ans:0,ex:`女性名詞と組み合わせる基本形は ${E('ሠላስ')} ${stressed('śalās',1)} ですが、${E('ሠለስቱ')} ${stressed('śalastu',1)} も使われます。`},
@@ -1897,7 +1914,7 @@ mmPaul:{prompt:`${E('ጳውሎስ')}「パウロ」の第6段の2字を、出て
 Object.assign(GQ,{
 dr1:{prompt:`${E('ሰማይ')}「天」の最初の2字 ${E('ሰ')} と ${E('ማ')} は、順に何段ですか？`,opts:['第1段 → 第4段','第4段 → 第1段','第1段 → 第1段','第4段 → 第4段'],ans:0,ex:`${E('ሰ')} ${T('sa')} ＋ ${E('ማ')} ${T('mā')} ＋ ${E('ይ')} ${T('y')} で ${stressed('samāy',1)}。最後の ${E('ይ')} は子音だけです。`},
 dr2:{prompt:`${E('ንጉሥ')}「王」には第6段の字が2つあります。この語で母音 ${T('ə')} を伴うのはどれですか？`,opts:[`${E('ን')} だけ`,`${E('ሥ')} だけ`,'両方','どちらも伴わない'],ans:0,ex:`${E('ን')} ${T('nə')} ＋ ${E('ጉ')} ${T('gu')} ＋ ${E('ሥ')} ${T('ś')} で ${stressed('nəguś',1)}。最初の字にだけ第6段の母音があります。`},
-drEarth:{prompt:`${E('ምድር')}「地」は3字とも第6段です。この語で母音を伴う字はどれですか。`,opts:[`${E('ም')} だけ`,`${E('ድ')} だけ`,`${E('ም')} と ${E('ድ')}`,'3字すべて'],ans:0,ex:`${E('ም')} ${T('mə')} ＋ ${E('ድ')} ${T('d')} ＋ ${E('ር')} ${T('r')} で ${stressed('mədr',1)}。後ろの2字は子音だけなので、3字で1音節です。`},
+drEarth:{prompt:`${E('ምድር')}「地」は3字とも第6段です。この語の翻字で母音を伴う字はどれですか。`,opts:[`${E('ም')} だけ`,`${E('ድ')} だけ`,`${E('ም')} と ${E('ድ')}`,'3字すべて'],ans:0,ex:`${E('ም')} ${T('mə')} ＋ ${E('ድ')} ${T('d')} ＋ ${E('ር')} ${T('r')} で ${stressed('mədr',1)}。翻字では後ろの2字に母音を付けません。朗読で語末の ${T('r')} が音節を作る例は、<a href="#sounds">「発音」の課</a>で扱います。`},
 drHoly:{prompt:`${E('ቅዱስ')}「聖なる」の真ん中の字 ${E('ዱ')} は、この語ではどう読みますか。`,opts:['ddu','du','ddə','də'].map(T),ans:0,ex:`${E('ቅ')} ${T('qə')} ＋ ${E('ዱ')} ${T('ddu')} ＋ ${E('ስ')} ${T('s')} で ${stressed('qəddus',1)}。第2段の母音 ${T('u')} の前で ${T('d')} を重ねます。文字は1字のままです。`},
 drStress:{prompt:`${E('ነገረ')}「彼は話した」の主強勢は、「発音」の課で扱う読み方ではどこに置きますか。`,opts:[`2字目の ${E('ገ')}`,`1字目の ${E('ነ')}`,`3字目の ${E('ረ')}`,'3字を同じ強さで読む'],ans:0,ex:`${stressed('nagara',2)} は ${T('na')}・${T('ga')}・${T('ra')} の3音節です。この完了形では後ろから2音節目の ${E('ገ')} ${T('ga')} を強く読みます。`},
 dr3:{prompt:`${E('ልብ')}「心」の翻字はどれですか？`,opts:[T('ləbb'),T('ləb'),T('ləbə'),T('libb')],ans:0,ex:`${E('ል')} は ${T('lə')}。語末の ${E('ብ')} は1字ですが、この語では重子音 ${T('bb')} を表します。合わせて ${stressed('ləbb',1)} と読みます。`}});
@@ -1920,7 +1937,7 @@ Object.assign(GQ,{
 wrG:{prompt:`第1段の ${E('ገ')} を、同じ行の第4段に書き換えるとどれですか。`,opts:['ጋ','ገ','ጌ','ጎ'].map(E),ans:0,ex:`第1段は ${E('ገ')} ${T('ga')}、第4段は ${E('ጋ')} ${T('gā')} です。第5段の ${E('ጌ')} ${T('ge')}、第7段の ${E('ጎ')} ${T('go')} とも比べてみましょう。`},
 wrH:{prompt:`${E('ሐ')} の行の第4段はどれですか。行と段の両方に注目しましょう。`,opts:['ሓ','ሐ','ሃ','ኃ'].map(E),ans:0,ex:`<span data-fixed>第1段の ${E('ሐ')} と第4段の ${E('ሓ')} は、Aethiopica 式ではどちらも ḥa です。教材式では ḥa と ḥā に書き分けます。</span> ${E('ሃ')} は ${E('ሀ')} の行、${E('ኃ')} は ${E('ኀ')} の行です。`},
 wrM:{prompt:`母音を付けずに子音 ${T('m')} だけを書きたいとき、どの字を使いますか。`,opts:['ም','መ','ሙ','ሞ'].map(E),ans:0,ex:`第6段の ${E('ም')} です。${T('mə')} と読む場合も ${T('m')} だけの場合も、同じ字を書きます。${E('መ')} は ${T('ma')}、${E('ሙ')} は ${T('mu')}、${E('ሞ')} は ${T('mo')} です。`}});
-const CHECKS={write:['wrG','wrH','wrM'],tools:['toolRead','toolDouble','toolPunct'],reading:['rdObjects','rdPersons','rdSpeech'],drill:['dr1','dr2','dr3','drEarth','drHoly','drStress'],memory:['mm1','mm2','mm3','mmJohn','mmPeter','mmPaul'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse'],abugida:['six','abug','gem','ordName','ordN','ordTwin'],fidel:['fl1','fl2','fl3','flPair','flLab','flBare'],sounds:['hm','ej','o4'],numbers:['hund','wsep','num','num11','numScale','numThree'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner'],pronouns:['pro','cop','suf','proCase','proThis','proClause'],preps:['wa','za','em','ppSpace','ppCase','ppTopic'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings'],questions:['q1','q2','q3','qWho','qStop','qWater'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow'],liturgy:['l1','l2','l3','l4','l5','l6','ltCall','ltVoc','ltSplit']};
+const CHECKS={write:['wrG','wrH','wrM'],tools:['toolRead','toolDouble','toolPunct'],reading:['rdObjects','rdPersons','rdSpeech'],drill:['dr1','dr2','dr3','drEarth','drHoly','drStress'],memory:['mm1','mm2','mm3','mmJohn','mmPeter','mmPaul'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse'],abugida:['six','abug','gem','ordName','ordN','ordTwin'],fidel:['fl1','fl2','fl3','flPair','flLab','flBare'],sounds:['hm','ej','o4','sndW','sndR','sndAcc'],numbers:['hund','wsep','num','num11','numScale','numThree'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner'],pronouns:['pro','cop','suf','proCase','proThis','proClause'],preps:['wa','za','em','ppSpace','ppCase','ppTopic'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings'],questions:['q1','q2','q3','qWho','qStop','qWater'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow'],liturgy:['l1','l2','l3','l4','l5','l6','ltCall','ltVoc','ltSplit']};
 
 /* ---------- lessons & routing ---------- */
 const LES=[['start','はじめに','このサイトの使い方と、ゲエズ語の基本'],['abugida','文字のしくみ','子音＋母音で1文字、7つの段'],['fidel','文字表','26子音×7段を押して確かめる'],['memory','文字の覚え方','8つのこつで182字を覚える'],['write','文字を書こう','なぞって・見て書いて手で覚える'],['drill','読みの練習','文字と単語を読む・書くクイズ'],['sounds','発音','伝統的発音と再建音'],['numbers','数字と句読点','፩ ፪ ፫ と ፡ ።、数字変換'],['nouns','名詞','性・数・格と「〜の」'],['adjectives','形容詞と一致','性と数をそろえる'],['pronouns','代名詞と名詞文','「私・あなた・彼」と「AはB」'],['preps','前置詞と接語','ወ ዘ ለ በ などくっつく語'],['questions','疑問・否定・接語','誰・何・なぜ、〜ではない'],['perfect','動詞 1 完了形','語根と10の人称形'],['imperfect','動詞 2 未完了形ほか','現在・未来、願い、命令'],['weak','動詞 3 いろいろな動詞','中空・弱子音・喉音の動詞'],['relative','関係節','ዘ・እንተ・እለ で名詞を説明する'],['roots','語根と派生','3子音から広がる語の家族'],['reading','読んでみよう','創世記・詩編・福音書・主の祈り'],['liturgy','典礼のことば','いまも唱えられる祈りの言葉'],['words','単語帳','基本語彙のフラッシュカード'],['tools','変換ツール','ローマ字 ⇄ ゲエズ文字'],['test','総合テスト','12問で力試し']];
@@ -2044,10 +2061,10 @@ $('#dRange').addEventListener('click',e=>{const b=e.target.closest('button');if(
 /* ---------- 4: sounds ---------- */
 const CCOL=['唇','歯・歯茎','側面','硬口蓋','軟口蓋','唇軟口蓋','咽頭','声門'];
 const CROW=[['無声閉鎖音',['p'],['t'],[],[],['k'],['kʷ'],[],['ʾ']],['有声閉鎖音',['b'],['d'],[],[],['g'],['gʷ'],[],[]],['放出音',['p̣'],['ṭ','ṣ'],['ṣ́'],[],['q'],['qʷ'],[],[]],['摩擦音',['f'],['s','z'],['ś'],[],['ḫ'],['ḫʷ'],['ḥ','ʿ'],['h']],['鼻音',['m'],['n'],[],[],[],[],[],[]],['流音',[],['r'],['l'],[],[],[],[],[]],['半母音',['w'],[],[],['y'],[],[],[],[]]];
-const MG=new Set(['ḥ','ḫ','ʿ','ś','ṣ́']);
-$('#ccTab').innerHTML=`<thead><tr><th></th>${CCOL.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${CROW.map(r=>`<tr><th>${r[0]}</th>${r.slice(1).map(cs=>`<td>${cs.map(t=>`<span class="${MG.has(t)?'mg':''}"><span class="eth">${ch(T2C[t].cp)}</span>${T(t)}</span>`).join('')}</td>`).join('')}</tr>`).join('')}</tbody>`;
-const VC=[['i',2,'前舌・高'],['ə',5,'中舌・高'],['u',1,'後舌・高'],['e',4,'前舌・中'],['a',0,'中舌・中'],['o',6,'後舌・中'],null,['ā',3,'低'],null];
-$('#vowChart').innerHTML=VC.map(x=>x?`<div><span class="eth">${ch(0x1308+x[1])}</span>${T('g'+x[0])}<small>${x[2]} [${VIPA[x[0]]}]</small></div>`:'<div class="e"></div>').join('');
+const MG=new Set(CONS.filter(c=>fPeers(c).length).map(c=>c.t));
+$('#ccTab').innerHTML=`<thead><tr><th>種類</th>${CCOL.map(c=>`<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${CROW.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((cs,i)=>`<td data-place="${esc(CCOL[i])}">${cs.map(t=>`<span class="${MG.has(t)?'mg':''}"><span class="eth">${ch(T2C[t].cp)}</span>${T(t)}</span>`).join('')}</td>`).join('')}</tr>`).join('')}</tbody>`;
+const VC=[['i',2,'前舌・高'],['ə',5,'中舌・高'],['u',1,'後舌・高'],['e',4,'前舌・中'],['a',0,'第1段'],['o',6,'後舌・中'],null,['ā',3,'低'],null];
+$('#vowChart').innerHTML=VC.map(x=>x?`<div><span class="eth">${ch(0x1308+x[1])}</span>${T('g'+x[0]+(x[1]===5?' / g':''))}<small class="fpron">${x[1]===0?'第1段・[a] 寄り':esc(x[2])+' ['+VIPA[x[0]]+']'}</small></div>`:'<div class="e"></div>').join('');
 
 /* ---------- 5: numbers ---------- */
 const NUMS=[1,2,3,4,5,6,7,8,9,10,20,30,40,50,60,70,80,90,100,10000];
