@@ -218,7 +218,7 @@ textarea{min-height:96px;resize:vertical}
 .w .gl{font-size:13px;color:var(--mut);font-family:var(--lat)}
 .w .ja{font-size:14px}
 .w[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 -4px 0 var(--red)}
-#rdBox [data-t="jn13"] .line{text-wrap:balance}
+#rdBox [data-t="jn13"] .line,#rdBox [data-t="mt53"] .line{text-wrap:balance}
 .hide-t .w .t,.hide-gl .w .gl,.hide-ja .w .ja,.hide-tr .trans{display:none}
 .wd{min-height:2.6em;margin:12px 0;font-size:16px}
 .trans{font-size:18px;border-left:4px solid var(--gold);padding-left:14px}
@@ -1210,12 +1210,20 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 
 <!-- 12 -->
 <section class="lesson" id="L-words" data-id="words"><div class="wrap">
-<h2><span class="no">12</span>単語帳</h2>
+<h2><span class="no">20</span>単語帳</h2>
 <p class="goal">基本語彙をカードで覚えます。カードを押すと裏返ります。「覚えた」はこのブラウザに記録されます。赤い下線は強く読む母音の目安です。機能語では省いています。複数形がいくつかある語は、代表的な形を一つ示します。</p>
-<details class="small" id="vNotes"><summary>「兄弟」の形と「パン」「羊」の読み方</summary>
+<details class="small" id="vBody"><summary>「耳」と「足」で覚える単数と複数</summary>
+<p>真ん中の字に注目しましょう。単数では第6段で子音だけを読み、複数では第1段で母音も読みます。どちらも字数は変わりません。</p>
+<ul id="vPairs"></ul>
+<p>一方、<span class="eth">ልሳን</span>「舌、言語」の複数形には <span class="tr">-āt</span> が付きます。最後の <span class="eth">ን</span> を <span class="eth">ና</span> に変えて <span class="eth">ት</span> を添え、<span class="eth">ልሳናት</span> となります。単数でも複数でも <span class="eth">ሳ</span> の子音は <span class="tr">ss</span> です。</p>
+<p class="mut" data-fixed>出典　Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）の内部複数の表と巻末語彙集、Dillmann, <i>Lexicon linguae Aethiopicae</i>（<a href="https://github.com/BetaMasaheft/DillmannData">Beta maṣāḥǝft 版</a>）の እዝን・እግር・ከንፈር・ልሳን・ስን・አፍ の各項。</p>
+</details>
+<details class="small" id="vNotes"><summary>「兄弟」の形と「パン」「羊」などの読み方</summary>
 <p><span class="eth">እኅው</span> <span class="tr">ʾəḫ<span class="stress">ə</span>w</span>「兄弟」は、単独では <span class="eth">እኍ</span> <span class="tr">ʾ<span class="stress">ə</span>ḫw</span> とも書きます。所有者を示す代名詞接尾辞が付くと、対格以外では <span class="eth">እኁ</span> <span class="tr">ʾəḫu-</span> になります。例えば <span class="eth">እኁከ</span> <span class="tr">ʾəḫu-ka</span> は「あなた（男性単数）の兄弟」です。</p>
 <p><span class="eth">ኅብስት</span> <span class="tr">ḫəb<span class="stress">ə</span>st</span>「パン」と <span class="eth">በግዕ</span> <span class="tr">bagg<span class="stress">ə</span>ʿ</span>「羊」は、どちらも2字目に第6段の母音 <span class="tr">ə</span> を入れて読みます。「羊」の <span class="eth">ግ</span> は1字ですが、翻字では <span class="tr">gg</span> と重ねます。</p>
-<p class="mut" data-fixed>出典　Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）, pp. 91–93, 97 および巻末語彙集。動物名の複数形は <a href="https://github.com/BetaMasaheft/DillmannData">Dillmann 辞書（Beta maṣāḥǝft 版）</a>の各見出しでも確認できます。</p>
+<p>「姉妹」<span class="eth">እኅት</span> と「使徒」<span class="eth">ሐዋርያ</span> には、第6段の母音を入れた <span class="tr">ʾəḫət</span>、<span class="tr">ḥawārəyā</span> という読みもあります。単語の翻字を入力する問題では、この読みも正解です。</p>
+<p>「貧しい」<span class="eth">ነዳይ</span> の <span class="eth">ዳ</span> は、単数でも複数でも子音を <span class="tr">dd</span> と重ねて読みます。<a href="#reading">「読んでみよう」</a>のマタイ5章3節で複数形を探してみましょう。</p>
+<p class="mut" data-fixed>出典　Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）, pp. 91–93, 97、巻末語彙集およびマタイ5章3節の翻字。動物名の複数形は <a href="https://github.com/BetaMasaheft/DillmannData">Dillmann 辞書（Beta maṣāḥǝft 版）</a>の各見出しでも確認できます。</p>
 </details>
 <div class="chips" id="vCat" role="group" aria-label="分類"></div>
 <div class="two">
@@ -1627,6 +1635,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <p><b>参考文献</b>　T. O. Lambdin, <i>Introduction to Classical Ethiopic (Geʿez)</i>, Harvard Semitic Studies 24, 1978／A. Dillmann, <i>Ethiopic Grammar</i>, 2nd ed. by C. Bezold, tr. J. A. Crichton, 1907／W. Leslau, <i>Comparative Dictionary of Geʿez</i>, 1987／Beta maṣāḥǝft（オンライン版 Dillmann 辞書）／J. Tropper &amp; R. Hasselbach-Andee, <a href="https://www.eisenbrauns.org/books/titles/978-1-57506-841-1.html" target="_blank" rel="noopener noreferrer"><i>Classical Ethiopic</i></a>, 2021, §2.3.2／K. K. Shelemay, P. Jeffery &amp; I. Monson, <a href="https://doi.org/10.1017/S0261127900000140" target="_blank" rel="noopener noreferrer">“Oral and Written Transmission in Ethiopian Christian Chant”</a>, <i>Early Music History</i> 12, 1993, pp. 55–117。</p>
 <p>聖書本文はエチオピア教会で伝承される本文に拠ります。版・写本により異同があります。進み具合、メモ、カードの記録、書き込みは、お使いのブラウザに保存されます。別の端末や別のサイトとは同期されません。</p>
 <details id="changelog"><summary>更新履歴</summary><ul>
+<li>2026-12-18　「単語帳」を再点検。「貧しい」の重子音を単語帳とマタイ5章3節で修正。「体」に耳・足・唇・舌・歯と各複数形を追加し、口の複数形も補足。「姉妹」「使徒」の別読みにも検索と採点が対応。</li>
 <li>2026-12-17　「典礼のことば」を再点検。復活の讃歌の目的語と聖体礼儀の繋辞のグロスを修正。司祭の句と読み比べられるように会衆の応答3句と確認問題3問を追加。</li>
 <li>2026-12-17　「読んでみよう」を再点検。ヨハネ1章1節の繋辞と、ヨハネ3章16節・マタイ5章5節の目的語のグロスを修正。ヨハネ1章3節の読解と確認3問を追加。要確認　ወኵሉ と አልቦ の主強勢は無印。</li>
 <li>2026-12-17　「語根と派生」を再点検。完了形の表から接続法の用例を分け、ተወልደ「生まれる」と ተዋለደ「子をもうける」の比較、確認問題3問を追加。</li>
@@ -1638,7 +1647,6 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <li>2026-12-17　「前置詞と接語」を再点検。作例に品詞を示し、前置詞の後の非対格を明記。ለ に人称接尾辞を付けた10形と確認問題3問を追加し、マタイ5章3節の ሎሙ に強勢を表示。要確認　ヨハネ3章31節の ወዘእምድርሰ でつなぎ母音を省く朗読の実例。</li>
 <li>2026-12-17　「代名詞と名詞文」を再点検。所有接尾辞の表で非対格の用法を明記し、「彼を・彼女を」の対格と2人称複数の伝統的な読みを補足。確認問題を3問追加。</li>
 <li>2026-12-17　「形容詞と一致」を再点検。詩編1編1節の「幸いだ」を述語として説明し、マタイ5章5節の複数形と対照。「誉れ高い」の4形と「聖典」の両語順を示し、確認問題を3問追加。</li>
-<li>2026-12-17　「名詞」を再点検。非対格と連語形の説明、詩編1編7節の所有表現の訳と強勢を修正。複数形の表に「女王」「手」「男」を補い、確認問題を3問追加。</li>
 </ul></details>
 </div></footer>
 
@@ -1687,7 +1695,7 @@ const stressed=(s,back)=>'<span class="tr">'+markStress(s,back)+'</span>';
 const headT=w=>stressed(w.t,w.c==='機能語'?0:w.c==='動詞'?2:1);
 const pronBack=s=>['ʾantən','ʾəmuntu','ʾəmāntu','wəʾəton'].includes(s)?1:2;
 /* 読解の中で扱った語形だけを指定する。連語形、目的語・所有接尾辞などには一律に規則を当てない。 */
-const lastStress=new Set(('ba-ʾamān wa-za-ʾənbalehu-ssa wa-ʾi-məntə-ni za-ba-mədr Noḫ Gəbṣ Fāsikā ʾasaro ʾagʿazo ʾafqaro bəʾəsit ʿədaw bottu yəʾəze māʾəze-nu wa-za-ʾəm-mədrə-ssa betu zəntu kəbur la-ṣādəqān mədr la-ʿaśartu wa-kəlʾetu nəguś ʿabiy ḥəywat maṣḥaf bet ba-qadāmi ʾƎgziʾabḥer qāl wa-ʾƎgziʾabḥer za-ba-samāyāt ba-samāy ba-mədr bəṣ́uʿ bəʾəsi rasiʿān ḫāṭəʾān mastaśāləqān yom la-ʿālam bezā za-la-ʿālam bəṣ́uʿān nadāyān ba-manfas samāyāt yawwāhān ʾəmuntu la-mədr ʾƎgziʾ ṣədq wa-ḥəywat ʾab la-mənt ʾaḥzāb wa-ḥəzbə-ni zə ḫāṭəʾānə-ssa kāhən ʾaḥadu qəddus wald manfas ʾəm-mutān ba-ʿabiy ḫāyl wa-śəlṭān ʾanta-ssa maḥāri wa-mastaśāhəl maʿāt məḥrat wa-ṣādəq').split(' '));
+const lastStress=new Set(('ba-ʾamān wa-za-ʾənbalehu-ssa wa-ʾi-məntə-ni za-ba-mədr Noḫ Gəbṣ Fāsikā ʾasaro ʾagʿazo ʾafqaro bəʾəsit ʿədaw bottu yəʾəze māʾəze-nu wa-za-ʾəm-mədrə-ssa betu zəntu kəbur la-ṣādəqān mədr la-ʿaśartu wa-kəlʾetu nəguś ʿabiy ḥəywat maṣḥaf bet ba-qadāmi ʾƎgziʾabḥer qāl wa-ʾƎgziʾabḥer za-ba-samāyāt ba-samāy ba-mədr bəṣ́uʿ bəʾəsi rasiʿān ḫāṭəʾān mastaśāləqān yom la-ʿālam bezā za-la-ʿālam bəṣ́uʿān naddāyān ba-manfas samāyāt yawwāhān ʾəmuntu la-mədr ʾƎgziʾ ṣədq wa-ḥəywat ʾab la-mənt ʾaḥzāb wa-ḥəzbə-ni zə ḫāṭəʾānə-ssa kāhən ʾaḥadu qəddus wald manfas ʾəm-mutān ba-ʿabiy ḫāyl wa-śəlṭān ʾanta-ssa maḥāri wa-mastaśāhəl maʿāt məḥrat wa-ṣādəq').split(' '));
 const penStress=new Set(('kona za-kona ʾəm-za-kona tawalda tawālada tabāraka za-mota təṣelləyu təṣelli wa-ṣalli mənta rakaba lomu fənotomu gəbar wa-yəgabbər ḫəbəsta waladkuka za-maṣʾa maṣʾat maṣʾu yəlāḥəwu za-ṣaḥafa nagara-nni nagaru-ni waldəya səməka kəbura rəʾya nəguśa za-nabara wa-za-yəmaṣṣəʾ gabra samāya wa-mədra wəʾətu wa-wəʾətu yətqaddas təmṣāʾ wa-yəkun za-ʾi-ḥora wa-za-ʾi-qoma wa-za-ʾi-nabara ʾanta wa-ʾana wāḥəda maṭṭawa wa-wahaba za-yaʾammən ʾi-yətḫaggʷal yərakkəb ḥəywata yəʾəti ʾana za-yəmaṣṣəʾ ʾangalagu nababu yəbal tanśəʾa nəʿu nəsgəd yətbārak ḥur wa-yaḥawwər naʿā wa-yəmaṣṣəʾ').split(' '));
 const readBack=t=>lastStress.has(t)?1:penStress.has(t)?2:0;
 
@@ -1806,14 +1814,16 @@ return out}
 /* ---------- data ---------- */
 const VOC=[
 ['ብእሲ','bəʾəsi','男、人','人','ዕደው','ʿədaw'],['ብእሲት','bəʾəsit','女、妻','人','አንስት','ʾanəst'],['ንጉሥ','nəguś','王','人','ነገሥት','nagaśt'],['ንግሥት','nəgəśt','女王','人','ንግሥታት','nəgəśtāt'],['አብ','ʾab','父','人','አበው','ʾabaw'],['ወልድ','wald','息子','人','ውሉድ','wəlud'],['ወለት','walatt','娘','人','አዋልድ','ʾawāləd'],['እኅው','ʾəḫəw','兄弟','人','አኀው','ʾaḫaw'],['እኅት','ʾəḫt','姉妹','人','አኃት','ʾaḫāt'],['ገብር','gabr','しもべ、奴隷','人','አግብርት','ʾagbərt'],['መምህር','mamhər','教師','人','መምህራን','mamhərān'],['ሕዝብ','ḥəzb','民','人','አሕዛብ','ʾaḥzāb'],['ሰብእ','sabʾ','人々、人類','人'],['ካህን','kāhən','司祭','人','ካህናት','kāhənāt'],['ሐዋርያ','ḥawāryā','使徒','人','ሐዋርያት','ḥawāryāt'],
-['ርእስ','rəʾs','頭','体','አርእስት','ʾarʾəst'],['ዐይን','ʿayn','目','体','አዕይንት','ʾaʿyənt'],['እድ','ʾəd','手','体','እደው','ʾədaw'],['ልብ','ləbb','心','体','አልባብ','ʾalbāb'],['አፍ','ʾaf','口','体'],
+['ርእስ','rəʾs','頭','体','አርእስት','ʾarʾəst'],['ዐይን','ʿayn','目','体','አዕይንት','ʾaʿyənt'],['እድ','ʾəd','手','体','እደው','ʾədaw'],['ልብ','ləbb','心','体','አልባብ','ʾalbāb'],['አፍ','ʾaf','口','体','አፈው','ʾafaw'],
+['እዝን','ʾəzn','耳','体','እዘን','ʾəzan'],['እግር','ʾəgr','足','体','እገር','ʾəgar'],['ከንፈር','kanfar','唇','体','ከናፍር','kanāfər'],['ልሳን','ləssān','舌、言語','体','ልሳናት','ləssānāt'],['ስን','sənn','歯','体','አስናን','ʾasnān'],
 ['ሰማይ','samāy','天、空','自然','ሰማያት','samāyāt'],['ምድር','mədr','地、大地','自然'],['ፀሐይ','ṣ́aḥay','太陽','自然'],['ወርኅ','warḫ','月','自然'],['ኮከብ','kokab','星','自然','ከዋክብት','kawākəbt'],['ማይ','māy','水','自然'],['እሳት','ʾəsāt','火','自然'],['ብርሃን','bərhān','光','自然'],['ጽልመት','ṣəlmat','闇','自然'],['ዕለት','ʿəlat','日','自然'],['ሌሊት','lelit','夜','自然'],['ባሕር','bāḥr','海','自然'],['ደብር','dabr','山、修道院','自然'],['ፍኖት','fənot','道','自然','ፍናው','fənāw'],['ዓለም','ʿālam','世界、永遠','自然'],
 ['ፈረስ','faras','馬','動物','አፍራስ','ʾafrās'],['ገመል','gamal','ラクダ','動物','አግማል','ʾagmāl'],['ከልብ','kalb','犬','動物','አክላብ','ʾaklāb'],['አድግ','ʾadg','ロバ','動物','አእዱግ','ʾaʾdug'],['በግዕ','baggəʿ','羊','動物','አባግዕ','ʾabāgəʿ'],
 ['ቤት','bet','家','社会・宗教','አብያት','ʾabyāt'],['ሀገር','hagar','町、国','社会・宗教','አህጉር','ʾahgur'],['መጽሐፍ','maṣḥaf','書物','社会・宗教','መጻሕፍት','maṣāḥəft'],['ቃል','qāl','言葉、声','社会・宗教','ቃላት','qālāt'],['ስም','səm','名前','社会・宗教','አስማት','ʾasmāt'],['እግዚአብሔር','ʾƎgziʾabḥer','神、主','社会・宗教'],['መልአክ','malʾak','天使','社会・宗教','መላእክት','malāʾəkt'],['መንግሥት','mangəśt','王国','社会・宗教'],['ሰላም','salām','平和、平安','社会・宗教'],['ፍቅር','fəqr','愛','社会・宗教'],['ሕይወት','ḥəywat','命','社会・宗教'],['ሞት','mot','死','社会・宗教'],['ኅብስት','ḫəbəst','パン','社会・宗教','ኀባውዝ','ḫabāwəz'],['መንፈስ','manfas','霊、息','社会・宗教','መናፍስት','manāfəst'],['ኀጢአት','ḫaṭiʾat','罪','社会・宗教','ኀጣውእ','ḫaṭāwəʾ'],['መንበር','manbar','座、玉座','社会・宗教','መናብርት','manābərt'],['ወንጌል','wangel','福音','社会・宗教'],['ፈቃድ','faqād','意志、御心','社会・宗教'],['ምሕረት','məḥrat','憐れみ','社会・宗教'],['መዓት','maʿāt','怒り','社会・宗教'],['ምክር','məkr','はかりごと、助言','社会・宗教'],['ሥልጣን','śəlṭān','権威、支配','社会・宗教'],['ኪዳን','kidān','契約','社会・宗教'],['ቤዛ','bezā','贖い、身代金','社会・宗教'],['ጾም','ṣom','断食','社会・宗教'],
-['ዐቢይ','ʿabiy','大きい、偉大な','形容詞'],['ንኡስ','nəʾus','小さい','形容詞'],['ሠናይ','śannāy','良い、美しい','形容詞'],['ቅዱስ','qəddus','聖なる','形容詞'],['ሐዲስ','ḥaddis','新しい','形容詞'],['ብሉይ','bəluy','古い','形容詞'],['ጻድቅ','ṣādəq','正しい','形容詞','ጻድቃን','ṣādəqān'],['ኵሉ','kʷəllu','すべて','形容詞'],['ነዳይ','nadāy','貧しい（人）','形容詞','ነዳያን','nadāyān'],['ብዙኅ','bəzuḫ','多い','形容詞'],
+['ዐቢይ','ʿabiy','大きい、偉大な','形容詞'],['ንኡስ','nəʾus','小さい','形容詞'],['ሠናይ','śannāy','良い、美しい','形容詞'],['ቅዱስ','qəddus','聖なる','形容詞'],['ሐዲስ','ḥaddis','新しい','形容詞'],['ብሉይ','bəluy','古い','形容詞'],['ጻድቅ','ṣādəq','正しい','形容詞','ጻድቃን','ṣādəqān'],['ኵሉ','kʷəllu','すべて','形容詞'],['ነዳይ','naddāy','貧しい（人）','形容詞','ነዳያን','naddāyān'],['ብዙኅ','bəzuḫ','多い','形容詞'],
 ['ነገረ','nagara','話す、告げる','動詞'],['ገብረ','gabra','作る、行う','動詞'],['ሖረ','ḥora','行く','動詞'],['መጽአ','maṣʾa','来る','動詞'],['ነበረ','nabara','座る、住む','動詞'],['ሰምዐ','samʿa','聞く','動詞'],['ርእየ','rəʾya','見る','動詞'],['ጸሐፈ','ṣaḥafa','書く','動詞'],['ኮነ','kona','〜である、〜になる','動詞'],['ሞተ','mota','死ぬ','動詞'],['አፍቀረ','ʾafqara','愛する','動詞'],['ቀተለ','qatala','殺す','動詞'],['ፈጠረ','faṭara','創造する','動詞'],['ጸለየ','ṣallaya','祈る','動詞'],
 ['ወ','wa-','そして','機能語'],['ዘ','za-','〜するところの、〜の','機能語'],['ለ','la-','〜に、〜のために','機能語'],['በ','ba-','〜で、〜によって','機能語'],['እም','ʾəm-','〜から','機能語'],['ኀበ','ḫaba','〜のもとへ','機能語'],['ውስተ','wəsta','〜の中へ','機能語'],['ምስለ','məsla','〜と共に','機能語'],['ዲበ','diba','〜の上に','機能語'],['እስመ','ʾəsma','なぜなら','機能語'],['ኢ','ʾi-','〜ない（否定）','機能語'],['ቦ','bo','〜がある','機能語'],['አልቦ','ʾalbo','〜がない','機能語'],['ዮም','yom','今日','機能語']
 ].map(a=>({g:a[0],t:a[1],j:a[2],c:a[3],pg:a[4]||'',pt:a[5]||''}));
+const vReadings=w=>[w.t,...(w.g==='እኅት'?['ʾəḫət']:w.g==='ሐዋርያ'?['ḥawārəyā']:[])];
 const CONTENT=VOC.filter(w=>w.c!=='機能語');
 
 const PERS=[['3ms','彼','3SG.M'],['3fs','彼女','3SG.F'],['2ms','あなた（男）','2SG.M'],['2fs','あなた（女）','2SG.F'],['1s','私','1SG'],['3mp','彼ら','3PL.M'],['3fp','彼女ら','3PL.F'],['2mp','あなたたち（男）','2PL.M'],['2fp','あなたたち（女）','2PL.F'],['1p','私たち','1PL']].map(a=>({k:a[0],ja:a[1],gl:a[2]}));
@@ -2391,7 +2401,7 @@ pts:['ይቤ は直接話法を導くとき、過去の「言った」と訳せ�
 ['እስመ','ʾəsma','なぜなら','because',''],['ከመዝ','kama-zə','このように','as-this','ከመ kama「〜のように」＋ ዝ zə「これ」'],['አፍቀሮ','ʾafqaro','愛した','love.PF.3SG.M-3SG.M','አፍቀረ ʾafqara ＋ 目的語の接尾辞。語末の -o を強く読みます。後ろの ለዓለም「世を」を先に指しています'],['እግዚአብሔር','ʾƎgziʾabḥer','神は','God',''],['ለዓለም','la-ʿālam','世を','OBJ-world','ここでの ለ は、動詞の接尾辞が先に指した目的語を示します'],['እስከ','ʾəska','〜するほどに','until',''],['ወልዶ','waldo','彼の子を','son-ACC.3SG.M','ወልድ ＋ 対格 -a ＋ -hu → -o（ቤቶ と同じ）'],['ዋሕደ','wāḥəda','ただ一人の','only-ACC','対格 -a で ወልዶ と一致'],['መጠወ','maṭṭawa','渡した','hand.over.PF.3SG.M',''],['ወወሀበ','wa-wahaba','そして与えた','and-give.PF.3SG.M',''],['ቤዛ','bezā','贖いとして','ransom','ギリシア語本文にはない句'],['ለኵሉ','la-kʷəllu','すべての人のために','for-all',''],['ከመ','kama','〜するように','so.that',''],['ኵሉ','kʷəllu','みな','all',''],['ዘየአምን','za-yaʾammən','信じる（者）','REL-believe.IPFV.3SG.M','አምነ ʾamna の未完了形。ʾ で始まる語根では接頭辞が ya- になる'],['ቦቱ','bottu','彼を','in-3SG.M','前置詞 በ ba- の3人称男性単数形「彼に」。ここでは「彼を信じる」。関係節の課も参照'],['ኢይትኀጐል','ʾi-yətḫaggʷal','滅びず','NEG-perish.IPFV.3SG.M','唇軟口蓋音 ጐ gʷa を含む'],['አላ','ʾallā','むしろ','but',''],['ይረክብ','yərakkəb','得る','find.IPFV.3SG.M','ረከበ rakaba「見つける・得る」の未完了形'],['ሕይወተ','ḥəywata','命を','life-ACC',''],['ዘለዓለም','za-la-ʿālam','永遠の','REL-to-eternity','直訳「永遠に属する」']],
 pts:['目的語の予告：አፍቀሮ … ለዓለም（名詞の課の「予告の接尾辞」の動詞版）','ወልዶ ዋሕደ：名詞と形容詞がそろって対格','このゲエズ語訳には「すべての人の贖いとして与えた」が加わっている','አፍቀሮ のように、完了形の3人称男性単数に「彼を・それを」が付いて -o で終わる形では、最後の母音に強勢を置く（<span data-fixed>Tropper &amp; Hasselbach-Andee 2021, p. 116</span>）']},
 {id:'mt53',title:'マタイによる福音書 5:3（山上の説教）',src:'ゲエズ語新約（ሐዲስ ኪዳን በልሳነ ግእዝ、<a href="https://www.bible.com/bible/3177/MAT.5.3" target="_blank" rel="noopener noreferrer">YouVersion 3177</a>）。',line:'ብፁዓን ፡ ነዳያን ፡ በመንፈስ ፡ እስመ ፡ ሎሙ ፡ ይእቲ ፡ መንግሥተ ፡ ሰማያት ።',ja:'霊において貧しい人々は幸いである。天の国は彼らのものだからである。',w:[
-['ብፁዓን','bəṣ́uʿān','幸いだ','blessed.PL.M','形容詞 ብፁዕ bəṣ́uʿ の男性複数。述語として文頭に置かれ、主語 ነዳያን と数が一致する（詩編 1:1 の ብፁዕ ብእሲ と比べよう）'],['ነዳያን','nadāyān','貧しい者たちは','poor.PL','ነዳይ nadāy「貧しい（人）」の外部複数 -ān'],['በመንፈስ','ba-manfas','霊において','in-spirit','በ ba-「〜で・〜において」＋ መንፈስ manfas「霊」'],['እስመ','ʾəsma','なぜなら','because','理由を述べる接続詞'],['ሎሙ','lomu','彼らのもの','to-3PL.M','ለ la-「〜に」＋ 3人称男性複数の接尾辞。「彼らに（属する）」で所有を表す'],['ይእቲ','yəʾəti','〜である','COP.3SG.F','3人称女性単数の代名詞が繋辞としてはたらく。女性形なのは主語 መንግሥት が女性名詞として扱われるから'],['መንግሥተ','mangəśta','国が','kingdom.CST','መንግሥት mangəśt の連語形（-a）。次の語につながる'],['ሰማያት','samāyāt','天の','heaven.PL','ሰማይ samāy の外部複数 -āt。መንግሥተ ሰማያት で「天の国」']],
+['ብፁዓን','bəṣ́uʿān','幸いだ','blessed.PL.M','形容詞 ብፁዕ bəṣ́uʿ の男性複数。述語として文頭に置かれ、主語 ነዳያን と数が一致する（詩編 1:1 の ብፁዕ ብእሲ と比べよう）'],['ነዳያን','naddāyān','貧しい者たちは','poor.PL.M','ነዳይ naddāy「貧しい」に男性複数の -ān が付いた形。単数でも複数でも、ዳ の子音は dd と重ねます。'],['በመንፈስ','ba-manfas','霊において','in-spirit','በ ba-「〜で・〜において」＋ መንፈስ manfas「霊」'],['እስመ','ʾəsma','なぜなら','because','理由を述べる接続詞'],['ሎሙ','lomu','彼らのもの','to-3PL.M','ለ la-「〜に」＋ 3人称男性複数の接尾辞。「彼らに（属する）」で所有を表す'],['ይእቲ','yəʾəti','〜である','COP.3SG.F','3人称女性単数の代名詞が繋辞としてはたらく。女性形なのは主語 መንግሥት が女性名詞として扱われるから'],['መንግሥተ','mangəśta','国が','kingdom.CST','መንግሥት mangəśt の連語形（-a）。次の語につながる'],['ሰማያት','samāyāt','天の','heaven.PL','ሰማይ samāy の外部複数 -āt。መንግሥተ ሰማያት で「天の国」']],
 pts:['述語の形容詞 ብፁዓን が文頭に来て、主語 ነዳያን と同じ男性複数の形をとる','所有は「ለ ＋ 接尾辞」で表す：ሎሙ ይእቲ「それは彼らのものだ」','繋辞 ይእቲ が女性形なのは、主の祈りの ትምጻእ が t- で始まるのと同じ理由（መንግሥት は女性名詞）','連語形 መንግሥተ ሰማያት「天の国」（名詞の課の①の構文）']},
 {id:'mt55',title:'マタイによる福音書 5:5（山上の説教）',src:'ゲエズ語新約（ሐዲስ ኪዳን በልሳነ ግእዝ、<a href="https://www.bible.com/bible/3177/MAT.5.5" target="_blank" rel="noopener noreferrer">YouVersion 3177</a>）。',line:'ብፁዓን ፡ የዋሃን ፡ እስመ ፡ እሙንቱ ፡ ይወርስዋ ፡ ለምድር ።',ja:'柔和な人々は幸いである。彼らこそが地を受け継ぐからである。',w:[
 ['ብፁዓን','bəṣ́uʿān','幸いだ','blessed.PL.M','5:3 と同じく、述語の形容詞が文頭に来て、主語 የዋሃን と同じ男性複数の形をとる'],['የዋሃን','yawwāhān','柔和な者たちは','meek.PL','የዋህ yawwāh「柔和な・素直な」の外部複数 -ān（A. Dillmann, Lexicon linguae Aethiopicae, s.v. የዋህ に複数 የዋሃን。Beta maṣāḥǝft のオンライン版による）'],['እስመ','ʾəsma','なぜなら','because',''],['እሙንቱ','ʾəmuntu','彼らこそが','3PL.M','独立代名詞「彼ら」。主語は動詞の形でわかるので、ここでは強調のはたらき（ギリシア語本文の αὐτοί に当たる）'],['ይወርስዋ','yəwarrəsəwwā','それを受け継ぐ','inherit.IPFV.3PL.M-3SG.F','ወረሰ warasa「受け継ぐ」の未完了形 ይወርሱ yəwarrəsu に目的語 -ā「それ（女性）を」。-u で終わる形に接尾辞が付くと -əww- が現れる（-u ＋ -ā → -əwwā。文字では ስ ＋ ዋ）'],['ለምድር','la-mədr','地を','OBJ-earth','ここでの ለ は、動詞の接尾辞が先に指した目的語を示します。接尾辞が女性の -ā なので、ምድር はここで女性名詞として扱われている']],
@@ -2431,10 +2441,11 @@ txMount($('#rdBox'),TX);txMount($('#qsBox'),QS);txMount($('#ltBox'),LT);
 [['rdT','hide-t'],['rdG','hide-gl'],['rdJ','hide-ja'],['rdTr','hide-tr']].forEach(([id,c])=>$$('#L-liturgy .'+id).forEach(cb=>cb.addEventListener('change',e=>$('#ltBox').classList.toggle(c,!e.target.checked))));
 [['rdT','hide-t'],['rdG','hide-gl'],['rdJ','hide-ja'],['rdTr','hide-tr']].forEach(([id,c])=>$('#'+id).addEventListener('change',e=>$('#rdBox').classList.toggle(c,!e.target.checked)));
 
-/* ---------- 12: words ---------- */
+/* ---------- 20: words ---------- */
 const CATS=['すべて','人','体','自然','動物','社会・宗教','形容詞','動詞','機能語','未習のみ'];
 /* 見出しを訂正しても保存済みの「覚えた」を引き継ぐ */
-const vKey=w=>w.g==='እኅው'?'እኁʾəḫu':w.g==='ኅብስት'?'ኅብስትḫəbst':w.g+w.t;
+const vKey=w=>w.g==='ነዳይ'?'ነዳይnadāy':w.g==='እኅው'?'እኁʾəḫu':w.g==='ኅብስት'?'ኅብስትḫəbst':w.g+w.t;
+$('#vPairs').innerHTML=VOC.filter(w=>w.g==='እዝን'||w.g==='እግር').map(w=>`<li>${esc(w.j)}　${E(w.g)} ${headT(w)} → ${E(w.pg)} ${stressed(w.pt,1)}</li>`).join('');
 let vC='すべて',vList=VOC.slice(),vI=0,vFlip=false;
 $('#vCat').innerHTML=CATS.map(c=>`<button class="chip" type="button" data-c="${c}" aria-pressed="${c===vC}">${c}</button>`).join('');
 function vFilter(){vList=VOC.filter(w=>vC==='すべて'||(vC==='未習のみ'?!store.learned[vKey(w)]:w.c===vC));vI=0;vFlip=false;vShow()}
@@ -2452,7 +2463,7 @@ $('#vShuf').addEventListener('click',()=>{vList=shuffle(vList);vI=0;vFlip=false;
 $('#vLearn').addEventListener('click',()=>{const w=vList[vI],k=vKey(w);store.learned[k]=!store.learned[k];if(!store.learned[k])delete store.learned[k];save();if(vC==='未習のみ'){vList.splice(vI,1);if(vI>=vList.length)vI=0;vFlip=false}vShow();vTable()});
 $('#vCat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vC=b.dataset.c;$$('#vCat button').forEach(x=>x.setAttribute('aria-pressed',x===b));vFilter()});
 function vTable(){const q=$('#vSearch').value.trim().normalize('NFC').toLowerCase();
-const rows=VOC.filter(w=>!q||w.g.includes(q)||w.pg.includes(q)||(w.g==='እኅው'&&(q==='እኁ'||q==='እኍ'))||[w.t,w.pt,...(w.g==='እኅው'?['ʾəḫu','ʾəḫw']:[])].some(t=>[t,altForm(t)].some(s=>s.toLowerCase().replace(/ǝ/g,'ə').includes(q.replace(/ǝ/g,'ə'))))||w.j.includes(q));
+const rows=VOC.filter(w=>!q||w.g.includes(q)||w.pg.includes(q)||(w.g==='እኅው'&&(q==='እኁ'||q==='እኍ'))||[...vReadings(w),w.pt,...(w.g==='እኅው'?['ʾəḫu','ʾəḫw']:[])].some(t=>[t,altForm(t)].some(s=>s.toLowerCase().replace(/ǝ/g,'ə').includes(q.replace(/ǝ/g,'ə'))))||w.j.includes(q));
 $('#vList tbody').innerHTML=rows.length?rows.map(w=>`<tr><td>${E(w.g)}${store.learned[vKey(w)]?' <span class="okt small">✓</span>':''}</td><td>${headT(w)}</td><td>${esc(w.j)}</td><td>${w.pg?`${E(w.pg)} ${stressed(w.pt,1)}`:''}</td></tr>`).join(''):'<tr><td colspan="4" class="mut">見つかりませんでした。別の書き方で探してみてください。</td></tr>'}
 $('#vSearch').addEventListener('input',vTable);
 vShow();vTable();
@@ -2480,7 +2491,7 @@ tUpd();rUpd();
 const normT=s=>{let x=String(s).normalize('NFC');AL.forEach(([a,b])=>{x=x.split(a).join(b)});return x.toLowerCase().replace(/aa/g,'ā').replace(/[-‐\s]+/g,'').normalize('NFC')};
 const looseT=s=>normT(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[ʾʿʷ]/g,'').replace(/ə/g,'e');
 function letterTQ(r){const s=pick(sylPool(r));return{input:true,big:true,prompt:`${E(s.ch)}<br><span class="small mut">読みをローマ字で書こう</span>`,answers:s.v==='ə'?[s.t+'ə',s.t]:[s.t+s.v],show:s.v==='ə'?`${T(s.t+'ə')} または ${T(s.t)}`:T(s.t+s.v),ex:`第${s.o+1}段（${E(ORD[s.o].g)}）`,ph:'1文字の翻字を入力'}}
-function wordTQ(){const w=pick(CONTENT);return{input:true,big:true,prompt:`<span class="eth mid">${w.g}</span><br><span class="small mut">読みをローマ字で書こう</span>`,answers:[w.t],show:`${headT(w)}「${esc(w.j)}」`,ph:'単語の翻字を入力'}}
+function wordTQ(){const w=pick(CONTENT);return{input:true,big:true,prompt:`<span class="eth mid">${w.g}</span><br><span class="small mut">読みをローマ字で書こう</span>`,answers:vReadings(w),show:`${vReadings(w).map(t=>stressed(t,w.c==='動詞'?2:1)).join(' ／ ')}「${esc(w.j)}」`,ph:'単語の翻字を入力'}}
 function verbTQ(f,vs){const v=pick(vs);const idxs=PERS.map((_,i)=>i).filter(i=>form(v,f,i));const i=pick(idxs);const fm=form(v,f,i);const fname={pf:'完了形',impf:'未完了形',sbj:'接続法',imp:'命令形'}[f];
 const alt=f==='pf'&&PERS[i].k==='2mp'?v.pf+'kkəmu':'';
 return{input:true,prompt:`<span class="mid">「${esc(PERS[i].ja)}」が主語の${fname}を書こう</span><br><span class="small mut">${E(v.g)} ${stressed(v.t,2)}「${esc(v.ja)}」</span>`,answers:alt?[fm.lat,alt]:[fm.lat],show:`${E(toFidel(fm.lat))} <span class="seg tr">${markStress(fm.lat,f==='pf'&&PERS[i].k==='2fp'?1:2,fm.seg)}</span>${alt?' ／ '+stressed(alt,2):''}`,ph:'選んだ方式で翻字を入力'}}
