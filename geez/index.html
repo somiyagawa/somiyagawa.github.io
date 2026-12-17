@@ -184,7 +184,9 @@ label.tog input{width:20px;height:20px;accent-color:var(--red)}
 .numgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.4em,1fr));gap:8px}
 .numgrid div{border:1px solid var(--line);border-radius:10px;text-align:center;padding:6px;background:var(--bg)}
 .numgrid .eth{font-size:30px;display:block}
-.numout{font-family:var(--eth);font-size:clamp(44px,8vw,80px);line-height:1.2;color:var(--red);word-break:break-all}
+#L-numbers .two>.card{container-type:inline-size}
+.numout{font-family:var(--eth);font-size:clamp(44px,8vw,80px);font-size:min(72px,calc(91cqi / var(--digits,5)));line-height:1.4;color:var(--red);overflow-wrap:anywhere}
+[data-check="numbers"] .qp .eth,[data-check="numbers"] .fb .eth{font-size:1.55em;vertical-align:middle}
 input[type=number],input[type=search],textarea{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 textarea{min-height:96px;resize:vertical}
 .vkeys{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
@@ -924,10 +926,10 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 
 <!-- 5 -->
 <section class="lesson" id="L-numbers" data-id="numbers"><div class="wrap">
-<h2><span class="no">5</span>数字と句読点</h2>
+<h2><span class="no">7</span>数字と句読点</h2>
 <p class="goal">ギリシア文字に由来する数字と、語・文を区切る記号を覚えます。</p>
 <div class="numgrid" id="numGrid"></div>
-<p class="small mut" style="margin-top:8px">ゼロを表す記号はありません。百は <span class="eth">፻</span>、一万は <span class="eth">፼</span> で、大きな数は2桁ずつ組み合わせて書きます。</p>
+<p class="small mut" style="margin-top:8px">ゼロを表す記号はありません。百は <span class="eth">፻</span>、一万は <span class="eth">፼</span> で、この変換欄では、右から4桁ずつ区切り、その中をさらに2桁ずつに分けます。</p>
 <h3>数字変換</h3>
 <div class="two">
 <div class="card">
@@ -939,10 +941,11 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 </div>
 <div>
 <p><b>書き方のこつ。</b>右から4桁ずつに分け、万のまとまりの後ろに <span class="eth">፼</span> を置きます。各まとまりでは、百がいくつあるかを <span class="eth">፻</span> の前に、残りを後ろに書きます。百が一つもなければ <span class="eth">፻</span> は不要です。</p>
-<p>百や万がちょうど一つのときだけ、その「1」を省きます。たとえば 100 は <span class="eth">፻</span> ですが、1,100 は百が11個なので、<span class="eth">፲፩</span>（11）の <span class="eth">፩</span> を残します。</p>
+<p><span class="eth">፻</span> や <span class="eth">፼</span> に掛ける数が1なら、その「1」を省きます。たとえば 100 は <span class="eth">፻</span> ですが、1,100 は百が11個なので、<span class="eth">፲፩</span>（11）の <span class="eth">፩</span> を残します。</p>
 <p class="ex"><span>1,100 = 11 × 100</span><span class="eth">፲፩፻</span></p>
 <p class="ex"><span>1,985 = 19 × 100 + 85</span><span class="eth">፲፱፻፹፭</span></p>
 <p class="ex"><span>10,000</span><span class="eth">፼</span></p>
+<p class="ex"><span>10,100 = 10,000 ＋ 100</span><span class="eth">፼፻</span></p>
 <p class="ex"><span>1,000,000 = 100 × 10,000</span><span class="eth">፻፼</span></p>
 <p class="small mut">表記例は <a href="https://www.geez.org/Numerals/NumberSamples.html" target="_blank" rel="noopener noreferrer">Geʾez Number Samples</a> を参照。</p>
 <p id="ecYear"></p>
@@ -952,21 +955,28 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <p>数字は数を表す記号、数詞は数を表すことばです。表には男性名詞を数えるときの代表的な形（対格以外）を挙げます。ここでは最後の音節を強く読みます。</p>
 <div class="scroll"><table class="tbl stack" id="numWords"><thead><tr><th>数字</th><th>数詞</th><th>読み</th><th>数値</th></tr></thead><tbody></tbody></table></div>
 <p><b>「1」と「2」</b>　女性名詞を数える「1」は <span class="eth">አሐቲ</span> <span class="tr">ʾaḥatt<span class="stress">i</span></span> です。「2」には女性形 <span class="eth">ክልኤቲ</span> <span class="tr">kəlʾet<span class="stress">i</span></span> がありますが、<span class="eth">ክልኤ</span> と <span class="eth">ክልኤቱ</span> <span class="tr">kəlʾet<span class="stress">u</span></span> は男性名詞にも女性名詞にも使えます。</p>
-<p><b>「3」から「10」</b>　男性名詞には <span class="tr">-tu</span> の付く形、女性名詞にはそれが付かない形を使い分けるのが基本です（性の極性）。「3」なら順に <span class="eth">ሠለስቱ</span> <span class="tr">śalast<span class="stress">u</span></span> と <span class="eth">ሠላስ</span> <span class="tr">śal<span class="stress">ā</span>s</span> です。ただし実際の文献では、女性名詞にも <span class="tr">-tu</span> の付く形をよく使います。</p>
+<p><b>「3」から「10」</b>　表と同じく対格以外では、男性名詞には <span class="tr">-tu</span> の付く形、女性名詞にはそれが付かない形を使い分けるのが基本です（性の極性）。「3」なら順に <span class="eth">ሠለስቱ</span> <span class="tr">śalast<span class="stress">u</span></span> と <span class="eth">ሠላስ</span> <span class="tr">śal<span class="stress">ā</span>s</span> です。ただし実際の文献では、女性名詞にも <span class="tr">-tu</span> の付く形をよく使います。</p>
 <p class="small mut" data-fixed>数詞の形と強勢は Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）§4.3.1、100–102頁を参照。</p>
 <h3>「12」を「10 と 2」に分けて読む</h3>
+<p>11〜19は、十の後に一の位を置きます。多くの場合、その間に <span class="eth">ወ</span> <span class="tr">wa-</span>「そして」が入ります。次の二つの「十二人」で、十と二の最後の字を見比べてください。</p>
+<p><b>マタイ 10章1節</b>　どちらも <span class="eth">ቱ</span> <span class="tr">tu</span> で終わります。</p>
 <div id="numTwelve"></div>
-<p class="src" data-fixed>マタイによる福音書 10章1節より抜粋（<a href="https://www.bible.com/bible/3177/MAT.10" target="_blank" rel="noopener noreferrer">YouVersion 版 ሐዲስ ኪዳን በልሳነ ግእዝ</a>）。</p>
+<p><b>マタイ 10章5節</b>　対格では、どちらも <span class="eth">ተ</span> <span class="tr">ta</span> で終わります。</p>
+<div id="numTwelveAcc"></div>
+<p class="small mut" data-fixed>対格の数詞の強勢には異説があるので、5節では下線を付けていません。Tropper &amp; Hasselbach-Andee（2021）§4.3.1.1（101頁、注110）、§4.3.1.3、§5.2.3.2.1 参照。</p>
+<p class="src" data-fixed>マタイによる福音書 10章1節・5節より抜粋（<a href="https://www.bible.com/bible/3177/MAT.10" target="_blank" rel="noopener noreferrer">YouVersion 版 ሐዲስ ኪዳን በልሳነ ግእዝ</a>）。</p>
 <h3>句読点</h3>
-<p class="small mut" data-fixed>記号と名称は <a href="https://unicode.org/Public/18.0.0/charts/nameslist/1200/" target="_blank" rel="noopener noreferrer">Unicode のエチオピア文字表</a>（U+1361〜U+1368）を参照。</p>
+<p class="small mut" data-fixed>記号と名称は <a href="https://unicode.org/Public/18.0.0/charts/nameslist/1200/" target="_blank" rel="noopener noreferrer">Unicode のエチオピア文字表</a>（U+1360〜U+1368）を参照。</p>
 <div class="scroll"><table class="tbl stack">
 <thead><tr><th>記号</th><th>名称・用法</th></tr></thead>
 <tbody>
+<tr><td><span class="eth">፠</span></td><td>節の区切り（セクション記号）</td></tr>
 <tr><td><span class="eth">፡</span></td><td>伝統的な語の区切り。現代では空白も使う</td></tr>
 <tr><td><span class="eth">።</span></td><td>文の終わり（句点）</td></tr>
 <tr><td><span class="eth">፣</span></td><td>読点</td></tr>
 <tr><td><span class="eth">፤</span></td><td>セミコロン（文中の大きな切れ目）</td></tr>
-<tr><td><span class="eth">፥</span> <span class="eth">፦</span></td><td>コロン類。<span class="eth">፦</span> は直接話法の導入などに使う</td></tr>
+<tr><td><span class="eth">፥</span></td><td>コロン</td></tr>
+<tr><td><span class="eth">፦</span></td><td>直接話法の導入などに使うコロン</td></tr>
 <tr><td><span class="eth">፧</span></td><td>疑問符</td></tr>
 <tr><td><span class="eth">፨</span></td><td>段落の区切り</td></tr>
 </tbody></table></div>
@@ -1536,6 +1546,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <p><b>参考文献</b>　T. O. Lambdin, <i>Introduction to Classical Ethiopic (Geʿez)</i>, Harvard Semitic Studies 24, 1978／A. Dillmann, <i>Ethiopic Grammar</i>, 2nd ed. by C. Bezold, tr. J. A. Crichton, 1907／W. Leslau, <i>Comparative Dictionary of Geʿez</i>, 1987／Beta maṣāḥǝft（オンライン版 Dillmann 辞書）／J. Tropper &amp; R. Hasselbach-Andee, <a href="https://www.eisenbrauns.org/books/titles/978-1-57506-841-1.html" target="_blank" rel="noopener noreferrer"><i>Classical Ethiopic</i></a>, 2021, §2.3.2／K. K. Shelemay, P. Jeffery &amp; I. Monson, <a href="https://doi.org/10.1017/S0261127900000140" target="_blank" rel="noopener noreferrer">“Oral and Written Transmission in Ethiopian Christian Chant”</a>, <i>Early Music History</i> 12, 1993, pp. 55–117。</p>
 <p>聖書本文はエチオピア教会で伝承される本文に拠ります。版・写本により異同があります。進み具合、メモ、カードの記録、書き込みは、お使いのブラウザに保存されます。別の端末や別のサイトとは同期されません。</p>
 <details id="changelog"><summary>更新履歴</summary><ul>
+<li>2026-12-17　「数字と句読点」を再点検。万と百の順序、数詞の格と訳を明確にし、マタイ10章1節と5節の「十二人」を対照。句読点表に ፠ を補い、確認問題を3問追加。要確認　対格の数詞の強勢は異説があり、5節では無印。</li>
 <li>2026-12-17　「発音」と「読みの練習」を点検。第1・6段の母音の変化を補い、ምድር の語末の r が朗読で音節を作る場合を明記。子音表の合流4組を点線で示し、確認問題を3問追加。要確認　እግዚአብሔር の語頭を「イ」とするカナの目安はゲエズ語の朗読資料で再確認が必要。</li>
 <li>2026-12-17　「読みの練習」を再点検。記述式の入力例が答えを示す問題と、数字キーで画面外の問題にも解答できてしまう不具合を修正し、採点時に解答数を更新。第6段の読み分け・重子音・主強勢の確認問題を3問追加。</li>
 <li>2026-12-17　「文字を書こう」を再点検。子音を一覧にして各段のボタンに字形を添え、第6段は練習記録にも母音あり・なしの両方を表示。配色を切り替えても筆跡が読めるようにし、字形の確認問題を3問追加。</li>
@@ -1547,7 +1558,6 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <li>2026-12-17　「単語帳」を点検。「兄弟」の見出しを እኅው に直し、「パン」の第6段の母音をヨハネ 6:48 の連語形にも反映。動物5語を複数形付きで追加し、「未習のみ」の絞り込みと狭い画面でのボタン配置を修正。</li>
 <li>2026-12-17　「典礼のことば」を点検。司祭のト書きを作例と明記し、祈りの出典と ንዑ の性・数を補いました。አሰሮ・አግዐዞ の語末に強勢を示し、確認問題を3問追加。</li>
 <li>2026-12-17　「読んでみよう」を点検。詩編 2:7 の引用範囲、主の祈りの句点と接尾辞の説明、ይቤ の分析を修正。ወለድኩከ と አፍቀሮ に強勢を示し、確認問題を3問追加。</li>
-<li>2026-12-17　全課の画面を刷新。分野別の目次と進捗バーを設け、翻字・アクセント・配色・書き込みを上部にまとめました。「はじめに」で26子音と7つの段を見比べやすくしました。</li>
 </ul></details>
 </div></footer>
 
@@ -1818,6 +1828,9 @@ o4:{prompt:`${E('ጋ')}（第4段 ${E('ራብዕ')}）の母音の翻字は？`,
 sndW:{prompt:`${E('ውስተ')} ${T('wəsta')}「〜の中へ」の最初の母音は、この課で扱う伝統的発音ではどの音に近づきますか。`,opts:['[u]','[i]','[a]','[e]'],ans:0,ex:`${E('ው')} は第6段です。${T('w')} の影響で [u] に近く聞こえても、翻字では ${T('wə')} と書きます。`},
 sndR:{prompt:`${E('ምድር')}「地」の語末を [r̩] と表す場合、下の小さな縦線は何を示しますか。`,opts:['r 自体が音節を作る','r を重ねる','r を発音しない','r の後に [i] を付ける'],ans:0,ex:`この読み方では、最後の ${E('ር')} が音節を作ります。単語の翻字は ${stressed('mədr',1)} のままです。`},
 sndAcc:{prompt:`${E('ንጉሥ')}「王」と ${E('ንጉሠ')}「王を」で、主強勢を置く字は順にどれですか。`,opts:['ጉ・ጉ','ጉ・ሠ','ን・ጉ','ን・ን'].map(E),ans:0,ex:`${stressed('nəguś',1)} に対格の ${T('-a')} が付いて ${stressed('nəguśa',2)} になっても、主強勢は ${E('ጉ')} の ${T('u')} に残ります。`},
+numOrder:{prompt:`${E('፼፻')} と ${E('፻፼')} の値は、順にいくつですか。`,opts:['10,100 と 1,000,000','1,000,000 と 10,100','10,100 と 10,100','1,000,000 と 1,000,000'],ans:0,ex:`${E('፼')} の右にある ${E('፻')} は足すので 10,000 ＋ 100、左にある ${E('፻')} は掛けるので 100 × 10,000 です。`},
+numCase:{prompt:`マタイ10章5節の「十二人を」で、対格の「十」と「二」に共通する最後の字はどれですか。`,opts:['ተ','ቱ','ቲ','ት'].map(E),ans:0,ex:`${E('ዐሠርተ')} と ${E('ወክልኤተ')} は、どちらも ${E('ተ')} ${T('ta')} で終わります（マタイ10章5節、YouVersion 版 ሐዲስ ኪዳን በልሳነ ግእዝ）。`},
+numPara:{prompt:`Unicode の名称で「段落の区切り」に当たる記号はどれですか。`,opts:['፨','፠','፡','።'].map(E),ans:0,ex:`段落は ${E('፨')}、節は ${E('፠')}、語は ${E('፡')} で区切ります。${E('።')} は句点です。`},
 num11:{prompt:`数字 ${E('፲፩፻')} はいくつですか。`,opts:['1,100','1,001','110','101'],ans:0,ex:`${E('፻')} の左の ${E('፲፩')} をまとめて「11」と読みます。11 × 100 で 1,100 です。`},
 numScale:{prompt:`${E('፻፼')} の値を求める式はどれですか。`,opts:['100 × 10,000','100 ＋ 10,000','100 × 100','10 × 10,000'],ans:0,ex:`${E('፼')} は、その左のまとまりを一万倍します。${E('፻፼')} は 100万です。`},
 numThree:{prompt:`「3」を表す ${E('ሠለስቱ')} と ${E('ሠላስ')} の使い分けについて、正しい説明はどれですか。`,opts:['女性名詞にも両方の形が使われる','前者は女性名詞にしか使えない','後者は「3番目」を表す','前者は後者の対格形である'],ans:0,ex:`女性名詞と組み合わせる基本形は ${E('ሠላስ')} ${stressed('śalās',1)} ですが、${E('ሠለስቱ')} ${stressed('śalastu',1)} も使われます。`},
@@ -1937,7 +1950,7 @@ Object.assign(GQ,{
 wrG:{prompt:`第1段の ${E('ገ')} を、同じ行の第4段に書き換えるとどれですか。`,opts:['ጋ','ገ','ጌ','ጎ'].map(E),ans:0,ex:`第1段は ${E('ገ')} ${T('ga')}、第4段は ${E('ጋ')} ${T('gā')} です。第5段の ${E('ጌ')} ${T('ge')}、第7段の ${E('ጎ')} ${T('go')} とも比べてみましょう。`},
 wrH:{prompt:`${E('ሐ')} の行の第4段はどれですか。行と段の両方に注目しましょう。`,opts:['ሓ','ሐ','ሃ','ኃ'].map(E),ans:0,ex:`<span data-fixed>第1段の ${E('ሐ')} と第4段の ${E('ሓ')} は、Aethiopica 式ではどちらも ḥa です。教材式では ḥa と ḥā に書き分けます。</span> ${E('ሃ')} は ${E('ሀ')} の行、${E('ኃ')} は ${E('ኀ')} の行です。`},
 wrM:{prompt:`母音を付けずに子音 ${T('m')} だけを書きたいとき、どの字を使いますか。`,opts:['ም','መ','ሙ','ሞ'].map(E),ans:0,ex:`第6段の ${E('ም')} です。${T('mə')} と読む場合も ${T('m')} だけの場合も、同じ字を書きます。${E('መ')} は ${T('ma')}、${E('ሙ')} は ${T('mu')}、${E('ሞ')} は ${T('mo')} です。`}});
-const CHECKS={write:['wrG','wrH','wrM'],tools:['toolRead','toolDouble','toolPunct'],reading:['rdObjects','rdPersons','rdSpeech'],drill:['dr1','dr2','dr3','drEarth','drHoly','drStress'],memory:['mm1','mm2','mm3','mmJohn','mmPeter','mmPaul'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse'],abugida:['six','abug','gem','ordName','ordN','ordTwin'],fidel:['fl1','fl2','fl3','flPair','flLab','flBare'],sounds:['hm','ej','o4','sndW','sndR','sndAcc'],numbers:['hund','wsep','num','num11','numScale','numThree'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner'],pronouns:['pro','cop','suf','proCase','proThis','proClause'],preps:['wa','za','em','ppSpace','ppCase','ppTopic'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings'],questions:['q1','q2','q3','qWho','qStop','qWater'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow'],liturgy:['l1','l2','l3','l4','l5','l6','ltCall','ltVoc','ltSplit']};
+const CHECKS={write:['wrG','wrH','wrM'],tools:['toolRead','toolDouble','toolPunct'],reading:['rdObjects','rdPersons','rdSpeech'],drill:['dr1','dr2','dr3','drEarth','drHoly','drStress'],memory:['mm1','mm2','mm3','mmJohn','mmPeter','mmPaul'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse'],abugida:['six','abug','gem','ordName','ordN','ordTwin'],fidel:['fl1','fl2','fl3','flPair','flLab','flBare'],sounds:['hm','ej','o4','sndW','sndR','sndAcc'],numbers:['hund','wsep','num','num11','numScale','numThree','numOrder','numCase','numPara'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner'],pronouns:['pro','cop','suf','proCase','proThis','proClause'],preps:['wa','za','em','ppSpace','ppCase','ppTopic'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings'],questions:['q1','q2','q3','qWho','qStop','qWater'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow'],liturgy:['l1','l2','l3','l4','l5','l6','ltCall','ltVoc','ltSplit']};
 
 /* ---------- lessons & routing ---------- */
 const LES=[['start','はじめに','このサイトの使い方と、ゲエズ語の基本'],['abugida','文字のしくみ','子音＋母音で1文字、7つの段'],['fidel','文字表','26子音×7段を押して確かめる'],['memory','文字の覚え方','8つのこつで182字を覚える'],['write','文字を書こう','なぞって・見て書いて手で覚える'],['drill','読みの練習','文字と単語を読む・書くクイズ'],['sounds','発音','伝統的発音と再建音'],['numbers','数字と句読点','፩ ፪ ፫ と ፡ ።、数字変換'],['nouns','名詞','性・数・格と「〜の」'],['adjectives','形容詞と一致','性と数をそろえる'],['pronouns','代名詞と名詞文','「私・あなた・彼」と「AはB」'],['preps','前置詞と接語','ወ ዘ ለ በ などくっつく語'],['questions','疑問・否定・接語','誰・何・なぜ、〜ではない'],['perfect','動詞 1 完了形','語根と10の人称形'],['imperfect','動詞 2 未完了形ほか','現在・未来、願い、命令'],['weak','動詞 3 いろいろな動詞','中空・弱子音・喉音の動詞'],['relative','関係節','ዘ・እንተ・እለ で名詞を説明する'],['roots','語根と派生','3子音から広がる語の家族'],['reading','読んでみよう','創世記・詩編・福音書・主の祈り'],['liturgy','典礼のことば','いまも唱えられる祈りの言葉'],['words','単語帳','基本語彙のフラッシュカード'],['tools','変換ツール','ローマ字 ⇄ ゲエズ文字'],['test','総合テスト','12問で力試し']];
@@ -2071,10 +2084,10 @@ const NUMS=[1,2,3,4,5,6,7,8,9,10,20,30,40,50,60,70,80,90,100,10000];
 $('#numGrid').innerHTML=NUMS.map(n=>`<div><span class="eth">${ethNum(n)}</span>${n}</div>`).join('');
 const NW=[['አሐዱ','ʾaḥadu'],['ክልኤ','kəlʾe'],['ሠለስቱ','śalastu'],['አርባዕቱ','ʾarbāʿtu'],['ኀምስቱ','ḫaməstu'],['ስድስቱ','sədəstu'],['ሰብዐቱ','sabʿatu'],['ሰማኒቱ','samānitu'],['ትስዐቱ','təsʿatu'],['ዐሠርቱ','ʿaśartu']];
 $('#numWords tbody').innerHTML=NW.map((w,i)=>`<tr><td>${E(ethNum(i+1))}</td><td>${E(w[0])}</td><td>${stressed(w[1],1)}</td><td>${i+1}</td></tr>`).join('');
-$('#numPre').innerHTML=[1,11,100,1100,1985,2026,10000,1000000].map(n=>`<button class="chip" type="button" data-n="${n}">${n.toLocaleString()}</button>`).join('');
+$('#numPre').innerHTML=[1,11,100,1100,1985,2026,10000,10100,1000000].map(n=>`<button class="chip" type="button" data-n="${n}">${n.toLocaleString()}</button>`).join('');
 function numShow(){const n=+$('#numIn').value;const r=ethNum(n);
 if(!r){$('#numOut').textContent='—';$('#numHow').textContent='1 から 99,999,999 までの整数を入れてください。';return}
-$('#numOut').textContent=r;
+$('#numOut').style.setProperty('--digits',r.length);$('#numOut').textContent=r;
 const ck=[];let m=n;while(m>0){ck.push(m%10000);m=Math.floor(m/10000)}
 const unit=['','万','億'];
 $('#numHow').innerHTML=ck.length<2?`${n} = ${E(r)}`:'4桁ずつ区切ると：'+ck.map((c,j)=>({c,j})).reverse().filter(x=>x.c).map(x=>`${x.c}${unit[x.j]} → ${E((x.j&&x.c===1?'':ethNum(x.c))+'፼'.repeat(x.j))}`).join('　＋　')}
@@ -2105,7 +2118,8 @@ const houseForm=(g,t)=>`<span>${E(g)} ${stressed(t,/(?:ka|ki|na|ya|mu)$/.test(t)
 $('#sufTab').innerHTML=SUF.map(s=>`<tr><td>${esc(s[0])}</td><td>${houseForm(s[1],s[2])}</td><td>${houseForm(s[3],s[4])}</td></tr>`).join('');
 /* interlinear example: w = [[ゲエズ文字, 翻字, 日本語, 略号グロス]], ja = 訳, n = 解説（HTML） */
 const ilEx=x=>`<div class="ilx"><div class="il">${x.w.map(w=>`<span class="w"><span class="g">${w[0]}</span><span class="t">${markStress(w[1],readBack(w[1]))}</span><span class="gl">${esc(w[3])}</span><span class="ja">${esc(w[2])}</span></span>`).join('')}</div><p class="trans">${esc(x.ja)}</p><p class="small mut n">${x.n}</p></div>`;
-$('#numTwelve').innerHTML=ilEx({w:[['ለዐሠርቱ','la-ʿaśartu','目的語の印＋十','OBJ-ten'],['ወክልኤቱ','wa-kəlʾetu','そして＋二','and-two']],ja:'十二人の［弟子］を',n:`直前の動詞には「彼らを」という接尾辞が付いています。続く ${E("ለ")} ${T("la-")} で目的語を示し、数詞の直後に「彼の弟子たち」という語が来ます。数を表す部分は ${E("ዐሠርቱ")}「10」と ${E("ክልኤቱ")}「2」です。「2」の前に ${E("ወ")} ${T("wa-")}「そして」が付きます。`});
+$('#numTwelve').innerHTML=ilEx({w:[['ለዐሠርቱ','la-ʿaśartu','目的語の印＋十','OBJ-ten'],['ወክልኤቱ','wa-kəlʾetu','そして＋二','and-two']],ja:'［彼の］十二人の［弟子］を',n:`直前の動詞には「彼らを」という接尾辞が付いています。続く ${E("ለ")} ${T("la-")} で目的語を示し、数詞の直後に「彼の弟子たち」という語が来ます。数を表す部分は ${E("ዐሠርቱ")}「10」と ${E("ክልኤቱ")}「2」です。「2」の前に ${E("ወ")} ${T("wa-")}「そして」が付きます。`});
+$('#numTwelveAcc').innerHTML=ilEx({w:[['ዐሠርተ','ʿaśarta','十（対格）','ten.ACC'],['ወክልኤተ','wa-kəlʾeta','そして＋二（対格）','and-two.ACC']],ja:'［この］十二人を',n:`ここでは「十」と「二」がともに対格です。直前の「この」に当たる語は抜粋に含めていません。訳の［　］は、前後の語から補った部分です。`});
 $('#nounCase').innerHTML=ilEx({w:[['ርእየ','rəʾya','見た','see.PF.3SG.M'],['ብእሲ','bəʾəsi','男が','man.NOM'],['ንጉሠ','nəguśa','王を','king.ACC']],ja:'男は王を見た。',n:`${E('ርእየ ፡ ብእሲ ፡ ንጉሠ ።')}（作例）`});
 $('#nounPs').innerHTML=[
 {w:[['ፍኖቶሙ','fənotomu','彼らの道','way-3PL.M'],['ለጻድቃን','la-ṣādəqān','正しい者たちの','GEN-righteous.PL']],ja:'正しい者たちの道',n:`③ ${E('ፍኖቶሙ ፡ ለጻድቃን')}。直訳すると「彼らの道、正しい者たちに」。<span class="src"><a href="https://www.tau.ac.il/~hacohen/Psalm/Psalm%201.html" target="_blank" rel="noopener noreferrer">詩編 1:7</a>（Ludolf 1701年版、テルアビブ大学電子版。ヘブライ語聖書では 1:6）。</span>`},
