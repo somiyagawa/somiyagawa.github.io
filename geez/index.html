@@ -70,6 +70,13 @@ label.tog input{width:20px;height:20px;accent-color:var(--red)}
 #ordTab td:first-child,#sixRead .unit{white-space:nowrap}
 #vowInfo .fpron{display:inline-block;font-family:var(--lat)}
 #adjTab td{padding-inline:5px}
+#agG{font-size:clamp(28px,3.1vw,38px);line-height:1.5}
+#agT{font-size:22px}
+#agForms .ex{display:grid;gap:2px;justify-items:start}
+#agForms span{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#adjPred .ilx{padding-top:0}
+#adjEx .small{flex-basis:100%}
+[data-check="adjectives"] .qp .eth,[data-check="adjectives"] .fb .eth{font-size:1.5em;vertical-align:middle}
 #adjTab .tr,#adjTab .eth{white-space:nowrap}
 #adjTab td>span>span{display:block}
 @media(max-width:600px){#adjTab td>span>span{display:inline}#adjTab td>span{text-align:right}}
@@ -1374,27 +1381,33 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 
 <!-- adjectives -->
 <section class="lesson" id="L-adjectives" data-id="adjectives"><div class="wrap">
-<h2><span class="no"></span>形容詞と一致</h2>
+<h2><span class="no">9</span>形容詞と一致</h2>
 <p class="goal">形容詞の形を手がかりに、どの名詞を修飾しているかを読み取ります。</p>
 <div class="two">
 <div>
-<p>形容詞はふつう名詞の後ろに置き、性・数・格を名詞に合わせます。名詞の前に置くこともあります。たとえば「新約」では「新しい」が「契約」の前に来ます。</p>
+<p>名詞を修飾する形容詞は、ふつう名詞の後ろに置き、性・数・格を名詞に合わせます。形容詞が名詞の前に来ることもあります。たとえば「新約」では「新しい」が「契約」の前に来ます。</p>
 <div class="scroll"><table class="tbl stack" id="adjTab"><thead><tr><th>意味</th><th>男性単数</th><th>女性単数</th><th>複数</th></tr></thead><tbody></tbody></table></div>
-<p class="small mut">男性単数が <span class="tr">qəttul</span> 型の形容詞は、女性単数がふつう <span class="tr">qəttəlt</span> 型に（<span class="eth">ቅዱስ</span> → <span class="eth">ቅድስት</span>）、男性単数が <span class="tr">qattil</span> 型のものは、女性単数が <span class="tr">qattāl</span> 型に（<span class="eth">ሐዲስ</span> → <span class="eth">ሐዳስ</span>）なることが多いです。「—」はこの表で省いた形です。</p>
+<p class="small mut">表は非対格の形です。男性単数が <span class="tr">qəttul</span> 型の形容詞は、女性単数がふつう <span class="tr">qəttəlt</span> 型に（<span class="eth">ቅዱስ</span> → <span class="eth">ቅድስት</span>）、男性単数が <span class="tr">qattil</span> 型のものは、女性単数が <span class="tr">qattāl</span> 型に（<span class="eth">ሐዲስ</span> → <span class="eth">ሐዳስ</span>）なることが多いです。「—」はこの表で省いた形です。</p>
 </div>
 <div class="card">
-<p style="margin:0"><b>一致させてみよう</b>：名詞を選ぶと <span class="eth">ቅዱስ</span>「聖なる」が形を変えます（作例）。</p>
+<p style="margin:0"><b>一致させてみよう</b>　名詞を選ぶと <span class="eth">ቅዱስ</span>「聖なる」が形を変えます（作例）。</p>
 <div class="chips" id="agPick" role="group" aria-label="名詞を選ぶ"></div>
-<div class="ex" style="border:0"><span class="eth" id="agG" style="font-size:42px"></span><span class="tr" id="agT" style="font-size:22px"></span></div>
+<div id="agForms" aria-live="polite" aria-atomic="true">
+<div class="ex" style="border:0"><span class="eth" id="agG"></span><span class="tr" id="agT"></span></div>
 <p id="agJ" style="margin:0"></p>
-<p class="small">「使徒たち」のように人を指す複数名詞には、複数の形容詞を使います。「書物」のような<b>無生物の複数名詞</b>には、単数の形容詞も複数の形容詞も使えます。</p>
+</div>
+<p class="small">「使徒たち」のように人を指す複数名詞には、複数の形容詞を使います。「書物」のような<b>無生物の複数名詞</b>には、単数の形容詞も複数の形容詞も使えます。たとえば <span class="eth">አህጉር</span>「町々」には、表の「誉れ高い」の4つの形がどれも使えます。</p>
 <h3>「王が」と「王を」を比べよう</h3>
 <div id="adjCase"></div>
 </div>
 </div>
 <h3>よく出る言い回し</h3>
 <div id="adjEx"></div>
-<p class="src" data-fixed>語形と一致の参考文献　Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）, 70–71、91、93–94、228–229頁。</p>
+<h3>「幸いな」と「幸いだ」</h3>
+<p>形容詞が名詞の前にあっても、名詞を修飾しているとは限りません。次の二つの文では、最初の語が「幸いだ」という<b>述語</b>で、誰が幸いなのかを示す<b>主語</b>が後に続きます。</p>
+<div class="two" id="adjPred"></div>
+<p class="small">詩編では「人」に合わせて男性単数の <span class="eth">ብፁዕ</span>、マタイでは「柔和な人々」に合わせて男性複数の <span class="eth">ብፁዓን</span> を使っています。<a href="#reading">「読んでみよう」</a>で両方の節を最後まで読めます。</p>
+<p class="src" data-fixed>語形と一致の参考文献　Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）, §4.2.3.9、§5.2.6.1–2、§5.2.6.5、70–71、91、93–94、228–230頁。</p>
 <h3>確認問題</h3>
 <div class="card" data-check="adjectives"></div>
 </div></section>
@@ -1551,6 +1564,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <p><b>参考文献</b>　T. O. Lambdin, <i>Introduction to Classical Ethiopic (Geʿez)</i>, Harvard Semitic Studies 24, 1978／A. Dillmann, <i>Ethiopic Grammar</i>, 2nd ed. by C. Bezold, tr. J. A. Crichton, 1907／W. Leslau, <i>Comparative Dictionary of Geʿez</i>, 1987／Beta maṣāḥǝft（オンライン版 Dillmann 辞書）／J. Tropper &amp; R. Hasselbach-Andee, <a href="https://www.eisenbrauns.org/books/titles/978-1-57506-841-1.html" target="_blank" rel="noopener noreferrer"><i>Classical Ethiopic</i></a>, 2021, §2.3.2／K. K. Shelemay, P. Jeffery &amp; I. Monson, <a href="https://doi.org/10.1017/S0261127900000140" target="_blank" rel="noopener noreferrer">“Oral and Written Transmission in Ethiopian Christian Chant”</a>, <i>Early Music History</i> 12, 1993, pp. 55–117。</p>
 <p>聖書本文はエチオピア教会で伝承される本文に拠ります。版・写本により異同があります。進み具合、メモ、カードの記録、書き込みは、お使いのブラウザに保存されます。別の端末や別のサイトとは同期されません。</p>
 <details id="changelog"><summary>更新履歴</summary><ul>
+<li>2026-12-17　「形容詞と一致」を再点検。詩編1編1節の「幸いだ」を述語として説明し、マタイ5章5節の複数形と対照。「誉れ高い」の4形と「聖典」の両語順を示し、確認問題を3問追加。</li>
 <li>2026-12-17　「名詞」を再点検。非対格と連語形の説明、詩編1編7節の所有表現の訳と強勢を修正。複数形の表に「女王」「手」「男」を補い、確認問題を3問追加。</li>
 <li>2026-12-17　「数字と句読点」を再点検。万と百の順序、数詞の格と訳を明確にし、マタイ10章1節と5節の「十二人」を対照。句読点表に ፠ を補い、確認問題を3問追加。要確認　対格の数詞の強勢は異説があり、5節では無印。</li>
 <li>2026-12-17　「発音」と「読みの練習」を点検。第1・6段の母音の変化を補い、ምድር の語末の r が朗読で音節を作る場合を明記。子音表の合流4組を点線で示し、確認問題を3問追加。要確認　እግዚአብሔር の語頭を「イ」とするカナの目安はゲエズ語の朗読資料で再確認が必要。</li>
@@ -1562,7 +1576,6 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <li>2026-12-17　「総合テスト」を点検。完了形の正解が設問に出る不具合を修正し、同じ語形で表せる主語を一つの選択肢にまとめました。マタイ 8:9 の命令形を翻字する記述式3問を追加。</li>
 <li>2026-12-17　「変換ツール」を点検。፥・፦・፨ を区別して相互変換できるようにし、第6段の仮の母音を点線で表示。唇軟口蓋音の変換時の注意、初期例の出典、確認問題3問を追加。</li>
 <li>2026-12-17　「単語帳」を点検。「兄弟」の見出しを እኅው に直し、「パン」の第6段の母音をヨハネ 6:48 の連語形にも反映。動物5語を複数形付きで追加し、「未習のみ」の絞り込みと狭い画面でのボタン配置を修正。</li>
-<li>2026-12-17　「典礼のことば」を点検。司祭のト書きを作例と明記し、祈りの出典と ንዑ の性・数を補いました。አሰሮ・አግዐዞ の語末に強勢を示し、確認問題を3問追加。</li>
 </ul></details>
 </div></footer>
 
@@ -1865,11 +1878,14 @@ ppTopic:{prompt:`${E('ወዘእምድርሰ')}<span data-fixed>（ヨハネ3章3
 pf1:{prompt:`完了形 ${E('ነገርኩ')} ${stressed('nagarku',2)} の主語は？`,opts:['私','あなた（男）','彼','私たち'],ans:0,ex:'-ku は1人称単数の語尾です。'},
 tf:{prompt:`主の祈りの ${E('ትምጻእ')} ${T('təmṣāʾ')}「来ますように」が t- で始まる理由は？`,opts:[`主語 ${E('መንግሥት')} が女性名詞だから`,'2人称だから','否定文だから','過去の出来事だから'],ans:0,ex:'接続法 3人称女性単数の接頭辞は t- です。'}};
 Object.assign(GQ,{
-adjCaseQ:{prompt:`${E('ንጉሥ ፡ ክቡር')}「誉れ高い王」を、名詞も形容詞も対格にすると？（作例）`,opts:[E('ንጉሠ ፡ ክቡረ'),E('ንጉሠ ፡ ክቡር'),E('ንጉሥ ፡ ክቡረ'),E('ንጉሥ ፡ ክቡር')],ans:0,ex:`両方に ${T('-a')} が付き、${stressed('nəguśa',2)} ${stressed('kəbura',2)} になります。どちらも強く読む母音は u のままです。`},
+adjQueen:{prompt:`「誉れ高い女王たち」の ${E('ንግሥታት')} に続く形容詞はどれですか。表の非対格の形から選びましょう。<span data-fixed class="small mut">（Tropper &amp; Hasselbach-Andee 2021、229頁）</span>`,opts:['ክቡራት','ክቡራን','ክብርት','ክቡር'].map(E),ans:0,ex:`「女王たち」は女性複数なので ${E('ክቡራት')} ${stressed('kəburāt',1)} を使います。「王たち」なら男性複数の ${E('ክቡራን')} ${stressed('kəburān',1)} です。`},
+adjOrder:{prompt:`「聖典」を表す ${E('ቅዱሳት ፡ መጻሕፍት')} で、語形を変えずに名詞を先に置くと？<span data-fixed class="small mut">（Tropper &amp; Hasselbach-Andee 2021、229頁）</span>`,opts:['መጻሕፍት ፡ ቅዱሳት','መጻሕፍት ፡ ቅድስት','ቅዱሳት ፡ መጻሕፍት','ቅድስት ፡ መጻሕፍት'].map(E),ans:0,ex:`名詞は ${E('መጻሕፍት')}「書物（複数）」です。語順だけを変えるので、形容詞は女性複数の ${E('ቅዱሳት')} のままです。`},
+adjPredQ:{prompt:`詩編1編1節<span data-fixed>（Ludolf 1701年版）</span>の冒頭 ${E('ብፁዕ ፡ ብእሲ')} で、この課では ${E('ብፁዕ')} をどう読み取りますか。`,opts:['「幸いだ」という述語','名詞を修飾する「幸いな」','「人は」という主語','「人を」という目的語'],ans:0,ex:`${E('ብፁዕ')} ${stressed('bəṣ́uʿ',1)} が述語で、${E('ብእሲ')} ${stressed('bəʾəsi',1)} が主語です。続く関係節がどんな人かを説明します。`},
+adjCaseQ:{prompt:`${E('ንጉሥ ፡ ክቡር')}「誉れ高い王」の名詞と形容詞を両方とも対格にすると、どうなりますか。<span data-fixed class="small mut">（Tropper &amp; Hasselbach-Andee 2021、229頁）</span>`,opts:[E('ንጉሠ ፡ ክቡረ'),E('ንጉሠ ፡ ክቡር'),E('ንጉሥ ፡ ክቡረ'),E('ንጉሥ ፡ ክቡር')],ans:0,ex:`両方に ${T('-a')} が付き、${stressed('nəguśa',2)} ${stressed('kəbura',2)} になります。どちらも強く読む母音は u のままです。`},
 adjNew:{prompt:`${E('ሐዲስ')}「新しい」の複数形はどれですか。`,opts:[E('ሐደስት'),E('ሐዳስ'),E('ሐዲስ'),E('ዐበይት')],ans:0,ex:`複数形は ${E('ሐደስት')} ${stressed('ḥaddast',1)}。女性単数の ${E('ሐዳስ')} ${stressed('ḥaddās',1)} と、2文字目と語末を比べましょう。`},
 adjThings:{prompt:`${E('አህጉር')}「町々」のように無生物を表す複数名詞を修飾するとき、形容詞の数は？`,opts:['単数も複数も使える','必ず単数になる','必ず複数になる','名詞の前なら必ず単数になる'],ans:0,ex:`「町々」には単数の ${E('ክቡር')} も複数の ${E('ክቡራን')} も使えます。人を指す「王たち」なら複数形を選びます。`},
-adjF:{prompt:`${E('ቅድስት ፡ ቤተ ፡ ክርስቲያን')}「聖なる教会」で形容詞が ${E('ቅድስት')} の形なのはなぜ？`,opts:['修飾する名詞が女性として扱われるから','複数だから','対格だから','否定文だから'],ans:0,ex:'男性 ቅዱስ qəddus → 女性 ቅድስት qəddəst。'},
-adjPl:{prompt:`${E('ቅዱሳት ፡ መጻሕፍት')}「聖典」の ${E('ቅዱሳት')} は何の形？`,opts:['女性複数','男性複数','女性単数','男性単数'],ans:0,ex:'この句の ቅዱሳት は女性複数です。無生物の複数名詞に付く形容詞がいつも女性複数になるわけではありません。'},
+adjF:{prompt:`${E('ቅድስት ፡ ቤተ ፡ ክርስቲያን')}「聖なる教会」（作例）で形容詞が ${E('ቅድስት')} の形なのはなぜ？`,opts:['修飾する名詞が女性として扱われるから','複数だから','対格だから','否定文だから'],ans:0,ex:`男性単数の ${E('ቅዱስ')} ${stressed('qəddus',1)} に対し、女性単数は ${E('ቅድስት')} ${stressed('qəddəst',1)} です。`},
+adjPl:{prompt:`${E('ቅዱሳት ፡ መጻሕፍት')}「聖典」の ${E('ቅዱሳት')} は何の形？`,opts:['女性複数','男性複数','女性単数','男性単数'],ans:0,ex:'この句の ቅዱሳት は女性複数です。無生物の複数名詞に付く形容詞がいつも女性複数になるわけではありません。（Tropper &amp; Hasselbach-Andee 2021、229頁）'},
 adjNT:{prompt:`${E('ሐዲስ ፡ ኪዳን')} ${stressed('ḥaddis',1)} ${stressed('kidān',1)} の意味は？`,opts:['新約（新しい契約）','旧約（古い契約）','聖霊','大斎'],ans:0,ex:`旧約は ${E('ብሉይ ፡ ኪዳን')}。`},
 q1:{prompt:`${E('ለምንት')} ${stressed('la-mənt',1)} の意味は？`,opts:['なぜ','誰','どこ','いつ'],ans:0,ex:'直訳は「何のために」。詩編 2:1 の書き出し。'},
 q2:{prompt:'「〜ではない」と名詞や句を否定する語は？',opts:[`${E('አኮ')} ${T('ʾakko')}`,`${E('ኢ')} ${T('ʾi-')}`,`${E('ቦ')} ${T('bo')}`,`${E('ዘ')} ${T('za-')}`],ans:0,ex:'動詞の通常の否定には ʾi- を使います。詩編 1:4 の ʾakko は「このように」という句を否定します。'},
@@ -1958,7 +1974,7 @@ Object.assign(GQ,{
 wrG:{prompt:`第1段の ${E('ገ')} を、同じ行の第4段に書き換えるとどれですか。`,opts:['ጋ','ገ','ጌ','ጎ'].map(E),ans:0,ex:`第1段は ${E('ገ')} ${T('ga')}、第4段は ${E('ጋ')} ${T('gā')} です。第5段の ${E('ጌ')} ${T('ge')}、第7段の ${E('ጎ')} ${T('go')} とも比べてみましょう。`},
 wrH:{prompt:`${E('ሐ')} の行の第4段はどれですか。行と段の両方に注目しましょう。`,opts:['ሓ','ሐ','ሃ','ኃ'].map(E),ans:0,ex:`<span data-fixed>第1段の ${E('ሐ')} と第4段の ${E('ሓ')} は、Aethiopica 式ではどちらも ḥa です。教材式では ḥa と ḥā に書き分けます。</span> ${E('ሃ')} は ${E('ሀ')} の行、${E('ኃ')} は ${E('ኀ')} の行です。`},
 wrM:{prompt:`母音を付けずに子音 ${T('m')} だけを書きたいとき、どの字を使いますか。`,opts:['ም','መ','ሙ','ሞ'].map(E),ans:0,ex:`第6段の ${E('ም')} です。${T('mə')} と読む場合も ${T('m')} だけの場合も、同じ字を書きます。${E('መ')} は ${T('ma')}、${E('ሙ')} は ${T('mu')}、${E('ሞ')} は ${T('mo')} です。`}});
-const CHECKS={write:['wrG','wrH','wrM'],tools:['toolRead','toolDouble','toolPunct'],reading:['rdObjects','rdPersons','rdSpeech'],drill:['dr1','dr2','dr3','drEarth','drHoly','drStress'],memory:['mm1','mm2','mm3','mmJohn','mmPeter','mmPaul'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse'],abugida:['six','abug','gem','ordName','ordN','ordTwin'],fidel:['fl1','fl2','fl3','flPair','flLab','flBare'],sounds:['hm','ej','o4','sndW','sndR','sndAcc'],numbers:['hund','wsep','num','num11','numScale','numThree','numOrder','numCase','numPara'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner','nounHands','nounQueens','nounRoad'],pronouns:['pro','cop','suf','proCase','proThis','proClause'],preps:['wa','za','em','ppSpace','ppCase','ppTopic'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings'],questions:['q1','q2','q3','qWho','qStop','qWater'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow'],liturgy:['l1','l2','l3','l4','l5','l6','ltCall','ltVoc','ltSplit']};
+const CHECKS={write:['wrG','wrH','wrM'],tools:['toolRead','toolDouble','toolPunct'],reading:['rdObjects','rdPersons','rdSpeech'],drill:['dr1','dr2','dr3','drEarth','drHoly','drStress'],memory:['mm1','mm2','mm3','mmJohn','mmPeter','mmPaul'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse'],abugida:['six','abug','gem','ordName','ordN','ordTwin'],fidel:['fl1','fl2','fl3','flPair','flLab','flBare'],sounds:['hm','ej','o4','sndW','sndR','sndAcc'],numbers:['hund','wsep','num','num11','numScale','numThree','numOrder','numCase','numPara'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner','nounHands','nounQueens','nounRoad'],pronouns:['pro','cop','suf','proCase','proThis','proClause'],preps:['wa','za','em','ppSpace','ppCase','ppTopic'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings','adjQueen','adjOrder','adjPredQ'],questions:['q1','q2','q3','qWho','qStop','qWater'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow'],liturgy:['l1','l2','l3','l4','l5','l6','ltCall','ltVoc','ltSplit']};
 
 /* ---------- lessons & routing ---------- */
 const LES=[['start','はじめに','このサイトの使い方と、ゲエズ語の基本'],['abugida','文字のしくみ','子音＋母音で1文字、7つの段'],['fidel','文字表','26子音×7段を押して確かめる'],['memory','文字の覚え方','8つのこつで182字を覚える'],['write','文字を書こう','なぞって・見て書いて手で覚える'],['drill','読みの練習','文字と単語を読む・書くクイズ'],['sounds','発音','伝統的発音と再建音'],['numbers','数字と句読点','፩ ፪ ፫ と ፡ ።、数字変換'],['nouns','名詞','性・数・格と「〜の」'],['adjectives','形容詞と一致','性と数をそろえる'],['pronouns','代名詞と名詞文','「私・あなた・彼」と「AはB」'],['preps','前置詞と接語','ወ ዘ ለ በ などくっつく語'],['questions','疑問・否定・接語','誰・何・なぜ、〜ではない'],['perfect','動詞 1 完了形','語根と10の人称形'],['imperfect','動詞 2 未完了形ほか','現在・未来、願い、命令'],['weak','動詞 3 いろいろな動詞','中空・弱子音・喉音の動詞'],['relative','関係節','ዘ・እንተ・እለ で名詞を説明する'],['roots','語根と派生','3子音から広がる語の家族'],['reading','読んでみよう','創世記・詩編・福音書・主の祈り'],['liturgy','典礼のことば','いまも唱えられる祈りの言葉'],['words','単語帳','基本語彙のフラッシュカード'],['tools','変換ツール','ローマ字 ⇄ ゲエズ文字'],['test','総合テスト','12問で力試し']];
@@ -2472,7 +2488,7 @@ $('#pMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 wShow();
 
 /* ---------- adjectives ---------- */
-const ADJ=[['聖なる','ቅዱስ','qəddus','ቅድስት','qəddəst','ቅዱሳን／ቅዱሳት','qəddusān（男）／qəddusāt（女）'],['大きい・偉大な','ዐቢይ','ʿabiy','ዐባይ','ʿabbāy','ዐበይት','ʿabbayt'],['新しい','ሐዲስ','ḥaddis','ሐዳስ','ḥaddās','ሐደስት','ḥaddast'],['良い・美しい','ሠናይ','śannāy','ሠናይት','śannāyt','',''],['小さい','ንኡስ','nəʾus','ንእስት','nəʾəst','',''],['幸いな','ብፁዕ','bəṣ́uʿ','','','ብፁዓን','bəṣ́uʿān']];
+const ADJ=[['聖なる','ቅዱስ','qəddus','ቅድስት','qəddəst','ቅዱሳን／ቅዱሳት','qəddusān（男）／qəddusāt（女）'],['誉れ高い','ክቡር','kəbur','ክብርት','kəbərt','ክቡራን／ክቡራት','kəburān（男）／kəburāt（女）'],['大きい・偉大な','ዐቢይ','ʿabiy','ዐባይ','ʿabbāy','ዐበይት','ʿabbayt'],['新しい','ሐዲስ','ḥaddis','ሐዳስ','ḥaddās','ሐደስት','ḥaddast'],['良い・美しい','ሠናይ','śannāy','ሠናይት','śannāyt','',''],['小さい','ንኡስ','nəʾus','ንእስት','nəʾəst','',''],['幸いな','ብፁዕ','bəṣ́uʿ','','','ብፁዓን','bəṣ́uʿān']];
 const adjCell=(g,t)=>g?'<span>'+g.split('／').map((word,i)=>E(word)+' '+stressed(t.split('／')[i],1)).join('<br>')+'</span>':'—';
 $('#adjTab tbody').innerHTML=ADJ.map(a=>`<tr><td>${esc(a[0])}</td><td>${adjCell(a[1],a[2])}</td><td>${adjCell(a[3],a[4])}</td><td>${adjCell(a[5],a[6])}</td></tr>`).join('');
 $('#adjCase').innerHTML=[
@@ -2484,7 +2500,11 @@ const AG=[['መንፈስ','manfas','霊','男性単数','መንፈስ ቅዱስ'
 let agI=0;$('#agPick').innerHTML=AG.map((a,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i===agI}">${E(a[0])} ${esc(a[2])}</button>`).join('');
 const agShow=()=>{const a=AG[agI];$('#agG').textContent=a[4];$('#agT').innerHTML=adjReading(a[5]);$('#agJ').innerHTML=`「${esc(a[6])}」── ${E(a[0])} は<b>${esc(a[3])}</b>`};
 $('#agPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;agI=+b.dataset.i;$$('#agPick button').forEach(x=>x.setAttribute('aria-pressed',x===b));agShow()});agShow();
-$('#adjEx').innerHTML=[['መንፈስ ፡ ቅዱስ','manfas qəddus','聖霊','『使徒たちの聖体礼儀』司祭の句「聖なる霊はひとり」（esubalew.et 版。「典礼のことば」参照）'],['ሐዲስ ፡ ኪዳን','ḥaddis kidān','新約（新しい契約）','ゲエズ語新約聖書の書名「ሐዲስ ኪዳን በልሳነ ግእዝ」（YouVersion 3177）'],['ብሉይ ፡ ኪዳን','bəluy kidān','旧約（古い契約）',''],['ዐቢይ ፡ ጾም','ʿabiy ṣom','大斎','復活祭前の大きな断食'],['ቅዱሳት ፡ መጻሕፍት','qəddusāt maṣāḥəft','聖典','この例では形容詞が女性複数。名詞を先に置く語順もある'],['ብፁዕ ፡ ብእሲ','bəṣ́uʿ bəʾəsi','幸いな人','詩編 1:1 の冒頭（Ludolf 1701年版、テルアビブ大学電子版）。形容詞が前']].map(x=>`<div class="ex"><span class="eth">${x[0]}</span><span class="tr">${adjReading(x[1])}</span><span>${esc(x[2])}</span><span class="small mut" data-fixed>${esc(x[3])}</span></div>`).join('');
+$('#adjPred').innerHTML=[
+{w:[['ብፁዕ','bəṣ́uʿ','幸いだ','blessed.M.SG'],['ብእሲ','bəʾəsi','人は','man.M.SG']],ja:'…しなかった人は幸いだ。',n:'この後に続く三つの関係節が「人」を説明します。訳ではその部分を「…しなかった」とまとめました。<br><span class="src" data-fixed><a href="https://www.tau.ac.il/~hacohen/Psalm/Psalm%201.html" target="_blank" rel="noopener noreferrer">詩編 1編1節</a>冒頭（Ludolf 1701年版、テルアビブ大学電子版）。</span>'},
+{w:[['ብፁዓን','bəṣ́uʿān','幸いだ','blessed.M.PL'],['የዋሃን','yawwāhān','柔和な人々は','meek.M.PL']],ja:'柔和な人々は幸いだ。',n:'「柔和な」という形容詞の複数形が、ここでは「柔和な人々」を表します。<br><span class="src" data-fixed><a href="https://www.bible.com/bible/3177/MAT.5.5" target="_blank" rel="noopener noreferrer">マタイによる福音書 5章5節</a>前半（YouVersion 3177、ሐዲስ ኪዳን በልሳነ ግእዝ）。</span>'}
+].map(ilEx).join('');
+$('#adjEx').innerHTML=[['መንፈስ ፡ ቅዱስ','manfas qəddus','聖霊','『使徒たちの聖体礼儀』司祭の句「聖なる霊はひとり」（esubalew.et 版。「典礼のことば」参照）'],['ሐዲስ ፡ ኪዳን','ḥaddis kidān','新約（新しい契約）','ゲエズ語新約聖書の書名「ሐዲስ ኪዳን በልሳነ ግእዝ」（YouVersion 3177）'],['ብሉይ ፡ ኪዳን','bəluy kidān','旧約（古い契約）','「新約」と同じく形容詞が先に来ます（Tropper & Hasselbach-Andee 2021、229頁）'],['ዐቢይ ፡ ጾም','ʿabiy ṣom','大斎','復活祭前の大きな断食'],['ቅዱሳት ፡ መጻሕፍት','qəddusāt maṣāḥəft','聖典','形容詞を先に置いた形（Tropper & Hasselbach-Andee 2021、229頁）'],['መጻሕፍት ፡ ቅዱሳት','maṣāḥəft qəddusāt','聖典','名詞を先に置いた形。上の例と同じ女性複数形を使います（Tropper & Hasselbach-Andee 2021、229頁）']].map(x=>`<div class="ex"><span class="eth">${x[0]}</span><span class="tr">${adjReading(x[1])}</span><span>${esc(x[2])}</span><span class="small mut" data-fixed>${esc(x[3])}</span></div>`).join('');
 
 /* ---------- questions ---------- */
 $('#qwTab tbody').innerHTML=[['መኑ','mannu','誰'],['ምንት','mənt','何'],['አይቴ','ʾayte','どこ'],['ማእዜ','māʾəze','いつ'],['እፎ','ʾəfo','どのように'],['ለምንት','la-mənt','なぜ（直訳「何のために」）'],['ስፍን','səfn','いくつ・何回']].map(q=>`<tr><td>${E(q[0])}</td><td>${stressed(q[1],['mannu','mənt','la-mənt','səfn'].includes(q[1])?1:0)}</td><td>${esc(q[2])}</td></tr>`).join('');
