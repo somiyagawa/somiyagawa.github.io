@@ -679,9 +679,16 @@
 - 新規24読み・48固有カイロ口語合成音声、合計4,626読み・9,230固有クリップ（男女2声、通常／低速0.68倍）、話者実録音10点、13,543逐語項。旧71課・65会話・全音声キー完全一致。build、validate、check-dialogues、check-course、check-arrows、check-voice、check-quest、4段表示・単語クリック・聞き取り採点・復習・メニュー・学習記録・ゲーム回帰、全9,286 MP3（旧未参照分を含む）とWAV10点の復号、JS構文・日本語フォント検査に合格。標準アラビア語への自動切替なし。母語話者による音声実聴校訂、本人端末での再生、現地個別規則は未確認。
 - 累積72課・782表現・66会話・発音ラボ40、訪問編32課、旅行編20課、発掘編9課、ゲーム5拠点。旅行編の20課目標達成。次回はノビーン語調査用カイロ口語の発話練習（協力者の発音を聞き分け、語末子音が聞き取れない時に自然に確認する）を拡充する。
 
+### 2026-12-18 01:04 JST — 発音ラボ41：語末子音を聞き分け、自然に確認する
+
+- #sounds/40 を末尾に追加。カイロ口語の単独語3例（bint・šams・maṣr）と調査用8表現、11問の音声聞き分け・依頼理解・能動発話、語単位4段表示とクリック音声、通常／低速、五欄ノートの記憶術、再挑戦・既習項目への復習導線。語末の2子音、文中の挿入母音、単独発話と文中発話、間を置く場合を区別する。聞き取れない音と音の不在を混同せず、研究者が予想音を示さず再発話をお願いする。収録の同意と再生・筆記・公開の同意を分ける。全例はカイロ口語の教材用作例で、ノビーン語の語形・録音や実際の協力者の発言ではない。
+- [Ragheb & Davis 2014, On the L1 development of final consonant clusters in Cairene Arabic, §2.2：bint・šams・maṣr の語末子音](https://cl.indiana.edu/davis/ragheb-and-davis2014.pdf#page=3)、[Watson, Word Stress in Arabic, §2：カイロ口語の連続発話での挿入母音](https://salford-repository.worktribe.com/preview/1499797/135_watson.pdf#page=2)、[東京外国語大学：mumkin（可能・許可）](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html)、[Zaza-Gain & Cabon：āḫir（末尾）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=11)、[Zaza-Gain & Cabon：samaʕ（聞く）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=87)、[Zaza-Gain & Cabon：ʔāl（言う）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=150)、[Zaza-Gain & Cabon：liwaḥd-（単独で）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=186)、[Zaza-Gain & Cabon：gumla（文）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=38)、[Zaza-Gain & Cabon：istanna（待つ）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=19)、[Zaza-Gain & Cabon：tasgīl（録音）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=81)、[Zaza-Gain & Cabon：mitʔakkid（確信している）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=14) を照合。カイロ口語の語末二子音と連続発話の挿入母音を扱う研究、口語辞書、東外大の可能・許可の説明に基づく独自例文。ノビーン語へカイロ口語の音韻規則をそのまま適用しない。
+- 新規8読み・16固有クリップ、計4,634読み・9,246固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、話者実録音10点、13,586逐語項。旧72課・66会話・40ラボと全既存音声キーは保持。build、validate、check-dialogues、check-course（両版のコード）、check-arrows、check-voice、check-quest、逐語4段・単語クリック・採点・再挑戦・学習記録・ゲーム回帰、全9,302 MP3（既存未参照分を含む）とWAV10点の復号、JS構文・日本語フォント検査に合格。標準アラビア語への自動切替なし。母語話者の音声実聴校訂、本人端末での再生、ノビーン語自体の音声は未確認。
+- 累積72課・782表現・66会話・発音ラボ41、訪問編32課、旅行編20課、発掘編9課、ゲーム5拠点。次回は訪問編の補足第33課（訪問資料の照合・説明を聞き返す場面）を拡充し、ḫ・ḥ・h、ʔ・ʕ 等の対立も実例で復習する。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編20課、訪問編32課（指定20場面＋補足12課）、発掘編9課、ノビーン語調査用カイロ口語の発音ラボ40項目を作成済み。次回はノビーン語調査用カイロ口語発話練習（語末子音が聞き取れない時の自然な確認）を拡充する。実際の交通便や施設規則は断定しない。
+1. 旅行編20課、訪問編32課（指定20場面＋補足12課）、発掘編9課、ノビーン語調査用カイロ口語の発音ラボ41項目を作成済み。次回は訪問編の補足第33課（訪問資料の照合・説明を聞き返す場面）で発話練習を拡充する。実際の交通便や施設規則は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
