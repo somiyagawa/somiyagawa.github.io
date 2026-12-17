@@ -567,9 +567,16 @@
 - 新規25読み・50固有カイロ口語合成クリップ、合計4,235読み・8,456固有クリップ（男女2声、通常／低速0.68倍）、実録音10点、11,355逐語項。build、validate、check-dialogues、check-course、check-arrows、check-voice、check-quest、旧教材・旧音声キー完全一致、4段表示・単語クリック・聞き取り採点・学習記録の回帰、全8,512 MP3（旧未参照分を含む）とWAV10点の復号、JS構文・日本語フォントを検証。標準アラビア語への自動切替なし。合成音声の母語話者による実聴校訂、本人端末の再生、現地の実際の運行・入場条件は未確認。
 - 累積57課・602表現・51会話・発音ラボ39、訪問編28課、旅行編12課、発掘編6課、ゲーム5拠点。次回は発掘編第7課：資料の書体・使用言語・推定年代を互いに区別し、判定の根拠を調査団に伝える。既存の資料番号・向き・欠損・接合の課と重複させない。次いで旅行編第13課（ベニ・スエフ）を候補とする。
 
+### 2026-12-17 09:02 JST — 発掘編第7課：出土文字資料の書体・使用言語・推定年代と判定根拠
+
+- #lesson/57/0、#talk/51、#diglisten/57 を末尾に追加。ヒエラティック／デモティックの候補、使用言語の同定、比較資料、出土層の年代との区別、推定根拠を報告する12表現・架空の6往復・聞き取り3問・能動発話・6欄記憶術・復習導線。逐語4段表示、各語クリックで発音、通常／低速カイロ口語音声。aẓunn innu、miḥtāg＋b-なし未完了形、ma…-š、ʕašān、mumkin、miš＋ha-、比較級 aʔdam min を活用。書記体系・使用言語・年代は別欄に記載し、比較例の来歴・年代根拠や古い遺物の再堆積にも注意。実在の資料の判定や調査者の発言ではなく、カイロ口語の架空の作例。古代エジプト語・コプト語・ノビーン語の音声ではない。
+- [Zaza-Gain & Cabon, Lexique d’arabe dialectal du Caire：hīrāṭīqi（ヒエラティック）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=184)、[dīmūṭīqi（デモティック）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=67)、[ḫaṭṭ（筆跡・書体）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=57)、[ʔārin（比較）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=144)、[luġa（言語）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=161)、[ʕaṣr（時代）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=118)、[tārīḫ（歴史・日付）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=13)、[ẓann（思う）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=112)、[taʔrīr（報告書）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=143)、[東外大：目的節・意見など](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/instances/017.html)、[現在形の用法](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/050.html) を参照。[UCL Digital Egypt：デモティックの書体と言語史](https://www.ucl.ac.uk/museums-static/digitalegypt/writing/demotic.html)、[UCL：エジプトの書記体系](https://blogs.ucl.ac.uk/museums/2018/01/23/egyptian-languages-explained/)、[Duke University：書体と言語](https://library.duke.edu/papyrus/texts/language.html)、[CIfA：年代推定と再堆積](https://www.archaeologists.net/work/toolkits/ag2gp/dating-overview) を研究上の背景に参照。専門語 hīrāṭīqi/dīmūṭīqi は辞書の q を残す近似で、現地の専門家の発音・文体差は未校訂。
+- 32読み・64固有合成カイロ口語音声を追加。全4,267読み・8,520固有クリップ（男女2声、通常／低速0.68倍）、話者実録音10点、11,511逐語項。旧教材ID・旧音声キー完全一致、学習記録保持、4段表示、語クリック・聞き取りの採点と復習、発掘編メニュー・ゲームの回帰検証。build、validate、check-dialogues、check-course、check-arrows、check-voice、check-quest、JS構文・フォント検査・全8,576 MP3（旧未参照分を含む）とWAV10点の復号に合格。標準アラビア語への自動切替なし。母語話者による音声の実聴校訂、本人端末での再生は未確認。
+- 累積58課・614表現・52会話・発音ラボ39、訪問編28課、旅行編12課、発掘編7課、ゲーム5拠点。次回は旅行編第13課（ベニ・スエフ：地方都市での移動、現地の資料調査先への連絡と帰路の手配）。既存のノビーン語調査・訪問・発掘編を維持して進める。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編12課、訪問編28課（指定20場面＋補足8課）、発掘編6課、ノビーン語調査用カイロ口語の発音ラボ39項目を作成済み。次回は発掘編第7課（資料の書体・使用言語・推定年代の区別と根拠の説明）。次いで旅行編第13課（ベニ・スエフ）を候補とする。実際の交通便・運賃・時刻・施設規則は断定しない。旅行編20課以上を目指し、訪問・発掘・ノビーン語調査を維持し交互に進める。
+1. 旅行編12課、訪問編28課（指定20場面＋補足8課）、発掘編7課、ノビーン語調査用カイロ口語の発音ラボ39項目を作成済み。次回は旅行編第13課（ベニ・スエフ：地方都市の移動と調査先への連絡、帰路の手配）。次いで訪問編またはノビーン語調査の復習を挟む。実際の交通便・運賃・時刻・施設規則は断定しない。旅行編20課以上を目指し、訪問・発掘・ノビーン語調査を維持し交互に進める。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
