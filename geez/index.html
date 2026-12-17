@@ -82,7 +82,7 @@ label.tog input{width:20px;height:20px;accent-color:var(--red)}
 #agForms span{min-width:0;max-width:100%;overflow-wrap:anywhere}
 #adjPred .ilx{padding-top:0}
 #adjEx .small{flex-basis:100%}
-[data-check="preps"] .qp .eth,[data-check="preps"] .fb .eth,[data-check="pronouns"] .qp .eth,[data-check="pronouns"] .fb .eth,[data-check="adjectives"] .qp .eth,[data-check="adjectives"] .fb .eth{font-size:1.5em;vertical-align:middle}
+[data-check="questions"] .qp .eth,[data-check="questions"] .fb .eth,[data-check="preps"] .qp .eth,[data-check="preps"] .fb .eth,[data-check="pronouns"] .qp .eth,[data-check="pronouns"] .fb .eth,[data-check="adjectives"] .qp .eth,[data-check="adjectives"] .fb .eth{font-size:1.5em;vertical-align:middle}
 #adjTab .tr,#adjTab .eth{white-space:nowrap}
 #adjTab td>span>span{display:block}
 @media(max-width:600px){#adjTab td>span>span{display:inline}#adjTab td>span{text-align:right}}
@@ -356,6 +356,10 @@ input[type=range]{accent-color:var(--red);width:10em;flex:none;min-width:8em}
 .big4 div{text-align:center;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 4px}
 .big4 .eth{font-size:28px;font-size:min(46px,24cqi);display:block;line-height:1.25}
 .big4 small{display:block;color:var(--mut);font-size:13px}
+#qwCases .eth{font-size:1.45em}
+#qwCases .tr{white-space:nowrap}
+#qwCases td>span{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+#ngT .tr{font-size:1.35em}
 .negbox{font-family:var(--eth);font-size:clamp(34px,6vw,54px);line-height:1.3;margin:10px 0 2px}
 .negbox b{color:var(--red);font-weight:400}
 @media(max-width:600px){.abar{gap:4px;padding:6px;bottom:6px}.agrp{gap:3px}.abar button{min-height:40px;min-width:40px;padding:2px 8px;font-size:13px}.abar .sw{width:36px;min-width:36px;min-height:36px}#aFull{display:none}}
@@ -1436,14 +1440,17 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 
 <!-- questions -->
 <section class="lesson" id="L-questions" data-id="questions"><div class="wrap">
-<h2><span class="no"></span>疑問・否定・接語</h2>
+<h2><span class="no">12</span>疑問・否定・接語</h2>
 <p class="goal">疑問の中心になる語を見つけ、動詞・名詞文・存在の否定を使い分けましょう。</p>
 <div class="two">
 <div>
 <h3 style="margin-top:0">疑問詞</h3>
 <div class="scroll"><table class="tbl stack" id="qwTab"><thead><tr><th>語</th><th>読み</th><th>意味</th></tr></thead><tbody></tbody></table></div>
+<p>数を尋ねる <span class="eth">ስፍን</span> の最後の字は第6段の <span class="eth">ን</span> です。ペトロが「何回まで兄弟を赦すのか」と尋ねる場面では、第1段の <span class="eth">ነ</span> で終わる <span class="eth">ስፍነ</span> が使われています。</p>
+<p class="src" data-fixed><a href="https://www.bible.com/bible/3177/MAT.18.21" target="_blank" rel="noopener noreferrer">マタイによる福音書18章21節</a>（YouVersion 3177、ሐዲስ ኪዳን በልሳነ ግእዝ）。Dillmann『Lexicon linguae Aethiopicae』<a href="https://github.com/BetaMasaheft/DillmannData/blob/main/6/Lbad2723acadc4209b8aaa5aac4de2c15.xml" target="_blank" rel="noopener noreferrer">ስፍን の項</a>（Beta maṣāḥǝft 版）。</p>
+<h3>どの語に疑問の印を付けるか</h3>
 <p>「はい・いいえ」で答える疑問文では、ふつう尋ねたい語句を文頭に置きます。その最初の語（前置詞・接続詞を除く）に <span class="eth">-ኑ</span> <span class="tr">-nu</span> を付けます。<span class="eth">-ሁ</span> <span class="tr">-hu</span> を使うこともあります。</p>
-<p>疑問詞にも <span class="tr">-nu</span> が付きます。ただし、<span class="eth">መኑ</span>「誰」はすでにこの要素を含むので、さらに付けません。</p>
+<p>疑問詞にも <span class="tr">-nu</span> が付くことがあります。ただし、<span class="eth">መኑ</span>「誰」はすでにこの要素を含むので、さらに付けません。</p>
 <p class="small mut"><span class="eth">ማእዜ</span> は第6段の <span class="eth">እ</span> の母音を示す読みを採りました。<span class="eth">እፎ</span> は <span class="tr">ʾəfo</span>（Lambdin）に対し、Tropper らは重子音で <span class="tr">ʾəffo</span> と読みます。</p>
 </div>
 <div class="card">
@@ -1455,6 +1462,13 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <p class="small mut" id="ngNote" style="margin:0"></p>
 </div>
 </div>
+<h3 id="qwCaseTitle">「誰が」と「誰を」を見分ける</h3>
+<p>疑問詞が文頭にあっても、主語とは限りません。まず語尾を見て、動作をする人を尋ねているのか、動作の対象を尋ねているのかを考えましょう。</p>
+<div class="scroll"><table class="tbl stack" id="qwCases" aria-labelledby="qwCaseTitle"><thead><tr><th>尋ねる対象</th><th>非対格（主語の例）</th><th>対格（目的語の例）</th></tr></thead><tbody></tbody></table></div>
+<p class="small">「誰」は対格になると、強勢が最後の音節から最初の音節に移ります。どちらも <span class="tr">nn</span> は重子音です。「何」は対格の語尾 <span class="tr">-a</span> が付いても、強勢は最初の音節に残ります。</p>
+<div id="qwExample"></div>
+<p class="small">ヨハネによる福音書18章4節で、イエスが「誰を捜しているのか」と尋ねるときにも、対格の <span class="eth">መነ</span> が出てきます。ただし、対格が予想される位置に <span class="eth">መኑ</span> が現れる例もあります。</p>
+<p class="src" data-fixed>語形・強勢と例文　Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）, §§3.5、4.1.7.1、5.1.7.1（38、59、211頁）。<a href="https://www.bible.com/bible/3177/JHN.18.4" target="_blank" rel="noopener noreferrer">ヨハネによる福音書18章4節</a>（YouVersion 3177、ሐዲስ ኪዳን በልሳነ ግእዝ）。</p>
 <h3>語の後ろに付く接語</h3>
 <p>次の3つの接語が付くと、主強勢は接語に移ります。<span class="eth">አንተ</span> <span class="tr">ʾ<span class="stress">a</span>nta</span>「あなた（男性）」に <span class="tr">-nu</span> を付けて、強く読む母音の違いを確かめましょう。</p>
 <div class="ex"><span class="eth">-ኑ</span><span class="tr">-nu</span><span>疑問「〜か？」</span><span class="eth">አንተኑ</span><span class="tr">ʾanta-n<span class="stress">u</span></span><span class="small mut">あなたなのか（作例）</span></div>
@@ -1462,7 +1476,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <div class="ex"><span class="eth">-ሰ</span><span class="tr">-ssa</span><span>「〜は（というと）」</span><span class="eth">ኃጥኣንሰ</span><span class="tr">ḫāṭəʾānə-ss<span class="stress">a</span></span><span class="small mut">罪人たちはというと（詩編 1:4）</span></div>
 <p class="src" data-fixed>文法・読み方　Lambdin（1978）§§8.2–8.3、Tropper &amp; Hasselbach-Andee（2021）37–39、59–60、181、194、198–200、253、288頁。</p>
 <h3>詩編で確かめる</h3>
-<p class="src" data-fixed>この課の詩編の本文と節番号は <a href="https://docs.google.com/document/d/1jPKhGykCceOcLPreJUQk8YQ4uG0UAneG/edit" target="_blank" rel="noopener noreferrer">THEOT Psalms in IES77</a>（第4稿、Ralph Lee）によります。語の区切りに ፡ を補いました。</p>
+<p class="src" data-fixed>この課の詩編の本文と節番号は <a href="https://theotweb.github.io/theot/reports/type2/psa/transcriptions/Psalms%20in%20IES%2077%20Draft%2004.docx" target="_blank" rel="noopener noreferrer">THEOT Psalms in IES77</a>（第4稿、Ralph Lee、Word）によります。語の区切りに ፡ を補いました。</p>
 <div id="qsWhen"></div>
 <div id="qsBox"></div>
 <h3>確認問題</h3>
@@ -1586,6 +1600,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <p><b>参考文献</b>　T. O. Lambdin, <i>Introduction to Classical Ethiopic (Geʿez)</i>, Harvard Semitic Studies 24, 1978／A. Dillmann, <i>Ethiopic Grammar</i>, 2nd ed. by C. Bezold, tr. J. A. Crichton, 1907／W. Leslau, <i>Comparative Dictionary of Geʿez</i>, 1987／Beta maṣāḥǝft（オンライン版 Dillmann 辞書）／J. Tropper &amp; R. Hasselbach-Andee, <a href="https://www.eisenbrauns.org/books/titles/978-1-57506-841-1.html" target="_blank" rel="noopener noreferrer"><i>Classical Ethiopic</i></a>, 2021, §2.3.2／K. K. Shelemay, P. Jeffery &amp; I. Monson, <a href="https://doi.org/10.1017/S0261127900000140" target="_blank" rel="noopener noreferrer">“Oral and Written Transmission in Ethiopian Christian Chant”</a>, <i>Early Music History</i> 12, 1993, pp. 55–117。</p>
 <p>聖書本文はエチオピア教会で伝承される本文に拠ります。版・写本により異同があります。進み具合、メモ、カードの記録、書き込みは、お使いのブラウザに保存されます。別の端末や別のサイトとは同期されません。</p>
 <details id="changelog"><summary>更新履歴</summary><ul>
+<li>2026-12-17　「疑問・否定・接語」を再点検。マタイ18章21節の「何回」ስፍነ を ስፍን と区別し、詩編2編1節の訳に「集まる」の語義を反映。「誰・何」の格と強勢の対照表、文法書の用例、確認問題3問を追加。要確認　ስፍነ の主強勢は位置を確認できるまで無印。</li>
 <li>2026-12-17　「前置詞と接語」を再点検。作例に品詞を示し、前置詞の後の非対格を明記。ለ に人称接尾辞を付けた10形と確認問題3問を追加し、マタイ5章3節の ሎሙ に強勢を表示。要確認　ヨハネ3章31節の ወዘእምድርሰ でつなぎ母音を省く朗読の実例。</li>
 <li>2026-12-17　「代名詞と名詞文」を再点検。所有接尾辞の表で非対格の用法を明記し、「彼を・彼女を」の対格と2人称複数の伝統的な読みを補足。確認問題を3問追加。</li>
 <li>2026-12-17　「形容詞と一致」を再点検。詩編1編1節の「幸いだ」を述語として説明し、マタイ5章5節の複数形と対照。「誉れ高い」の4形と「聖典」の両語順を示し、確認問題を3問追加。</li>
@@ -1597,7 +1612,6 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <li>2026-12-17　「文字の覚え方」を再点検。名前クイズ20語の第6段と重子音を一字ずつ示し、国名「エチオピア」の異なる翻字を併記。確認問題を3問追加し、ペンの案内を修正。</li>
 <li>2026-12-17　「文字表」を再点検。伝統発音で同じ音になる4組9行をすべて強調し、同じ段の対応字と第6段の子音だけの読みを表示。唇軟口蓋音などの確認問題を3問追加。</li>
 <li>2026-12-17　「文字のしくみ」を再点検。第2段の名 ካዕብ も「2番目」を表すことと、重子音の表記を補足。文字を押すと翻字と発音が分かるようにし、確認問題を3問追加。</li>
-<li>2026-12-17　「総合テスト」を点検。完了形の正解が設問に出る不具合を修正し、同じ語形で表せる主語を一つの選択肢にまとめました。マタイ 8:9 の命令形を翻字する記述式3問を追加。</li>
 </ul></details>
 </div></footer>
 
@@ -1647,7 +1661,7 @@ const headT=w=>stressed(w.t,w.c==='機能語'?0:w.c==='動詞'?2:1);
 const pronBack=s=>['ʾantən','ʾəmuntu','ʾəmāntu','wəʾəton'].includes(s)?1:2;
 /* 読解の中で扱った語形だけを指定する。連語形、目的語・所有接尾辞などには一律に規則を当てない。 */
 const lastStress=new Set(('Noḫ Gəbṣ Fāsikā ʾasaro ʾagʿazo ʾafqaro bəʾəsit ʿədaw bottu yəʾəze māʾəze-nu wa-za-ʾəm-mədrə-ssa betu zəntu kəbur la-ṣādəqān mədr la-ʿaśartu wa-kəlʾetu nəguś ʿabiy ḥəywat maṣḥaf bet ba-qadāmi ʾƎgziʾabḥer qāl wa-ʾƎgziʾabḥer za-ba-samāyāt ba-samāy ba-mədr bəṣ́uʿ bəʾəsi rasiʿān ḫāṭəʾān mastaśāləqān yom la-ʿālam bezā za-la-ʿālam bəṣ́uʿān nadāyān ba-manfas samāyāt yawwāhān ʾəmuntu la-mədr ʾƎgziʾ ṣədq wa-ḥəywat ʾab la-mənt ʾaḥzāb wa-ḥəzbə-ni zə ḫāṭəʾānə-ssa kāhən ʾaḥadu qəddus wald manfas ʾəm-mutān ba-ʿabiy ḫāyl wa-śəlṭān ʾanta-ssa maḥāri wa-mastaśāhəl maʿāt məḥrat wa-ṣādəq').split(' '));
-const penStress=new Set(('lomu fənotomu gəbar wa-yəgabbər ḫəbəsta waladkuka za-maṣʾa maṣʾat maṣʾu yəlāḥəwu za-ṣaḥafa nagara-nni nagaru-ni waldəya səməka kəbura rəʾya nəguśa za-nabara wa-za-yəmaṣṣəʾ gabra samāya wa-mədra wəʾətu wa-wəʾətu yətqaddas təmṣāʾ wa-yəkun za-ʾi-ḥora wa-za-ʾi-qoma wa-za-ʾi-nabara ʾanta wa-ʾana wāḥəda maṭṭawa wa-wahaba za-yaʾammən ʾi-yətḫaggʷal yərakkəb ḥəywata yəʾəti ʾana za-yəmaṣṣəʾ ʾangalagu nababu yəbal tanśəʾa nəʿu nəsgəd yətbārak ḥur wa-yaḥawwər naʿā wa-yəmaṣṣəʾ').split(' '));
+const penStress=new Set(('mənta rakaba lomu fənotomu gəbar wa-yəgabbər ḫəbəsta waladkuka za-maṣʾa maṣʾat maṣʾu yəlāḥəwu za-ṣaḥafa nagara-nni nagaru-ni waldəya səməka kəbura rəʾya nəguśa za-nabara wa-za-yəmaṣṣəʾ gabra samāya wa-mədra wəʾətu wa-wəʾətu yətqaddas təmṣāʾ wa-yəkun za-ʾi-ḥora wa-za-ʾi-qoma wa-za-ʾi-nabara ʾanta wa-ʾana wāḥəda maṭṭawa wa-wahaba za-yaʾammən ʾi-yətḫaggʷal yərakkəb ḥəywata yəʾəti ʾana za-yəmaṣṣəʾ ʾangalagu nababu yəbal tanśəʾa nəʿu nəsgəd yətbārak ḥur wa-yaḥawwər naʿā wa-yəmaṣṣəʾ').split(' '));
 const readBack=t=>lastStress.has(t)?1:penStress.has(t)?2:0;
 
 const rnd=n=>Math.floor(Math.random()*n);
@@ -1915,11 +1929,14 @@ adjThings:{prompt:`${E('አህጉር')}「町々」のように無生物を表�
 adjF:{prompt:`${E('ቅድስት ፡ ቤተ ፡ ክርስቲያን')}「聖なる教会」（作例）で形容詞が ${E('ቅድስት')} の形なのはなぜ？`,opts:['修飾する名詞が女性として扱われるから','複数だから','対格だから','否定文だから'],ans:0,ex:`男性単数の ${E('ቅዱስ')} ${stressed('qəddus',1)} に対し、女性単数は ${E('ቅድስት')} ${stressed('qəddəst',1)} です。`},
 adjPl:{prompt:`${E('ቅዱሳት ፡ መጻሕፍት')}「聖典」の ${E('ቅዱሳት')} は何の形？`,opts:['女性複数','男性複数','女性単数','男性単数'],ans:0,ex:'この句の ቅዱሳት は女性複数です。無生物の複数名詞に付く形容詞がいつも女性複数になるわけではありません。（Tropper &amp; Hasselbach-Andee 2021、229頁）'},
 adjNT:{prompt:`${E('ሐዲስ ፡ ኪዳን')} ${stressed('ḥaddis',1)} ${stressed('kidān',1)} の意味は？`,opts:['新約（新しい契約）','旧約（古い契約）','聖霊','大斎'],ans:0,ex:`旧約は ${E('ብሉይ ፡ ኪዳን')}。`},
-q1:{prompt:`${E('ለምንት')} ${stressed('la-mənt',1)} の意味は？`,opts:['なぜ','誰','どこ','いつ'],ans:0,ex:'直訳は「何のために」。詩編 2:1 の書き出し。'},
-q2:{prompt:'「〜ではない」と名詞や句を否定する語は？',opts:[`${E('አኮ')} ${T('ʾakko')}`,`${E('ኢ')} ${T('ʾi-')}`,`${E('ቦ')} ${T('bo')}`,`${E('ዘ')} ${T('za-')}`],ans:0,ex:'動詞の通常の否定には ʾi- を使います。詩編 1:4 の ʾakko は「このように」という句を否定します。'},
-q3:{prompt:`${E('ወሕዝብኒ')} ${stressed('wa-ḥəzbə-ni',1)}（詩編 2:1）の -ni の意味は？`,opts:['〜も','〜か？','〜ではない','〜の'],ans:0,ex:'「そして民も」。'},
+q1:{prompt:`${E('ለምንት')} ${stressed('la-mənt',1)} の意味は？`,opts:['なぜ','誰','どこ','いつ'],ans:0,ex:'直訳は「何のために」。詩編 2:1（THEOT IES77 第4稿）の書き出し。'},
+q2:{prompt:'「〜ではない」と名詞や句を否定する語は？',opts:[`${E('አኮ')} ${T('ʾakko')}`,`${E('ኢ')} ${T('ʾi-')}`,`${E('ቦ')} ${T('bo')}`,`${E('ዘ')} ${T('za-')}`],ans:0,ex:'動詞の通常の否定には ʾi- を使います。詩編 1:4（THEOT IES77 第4稿）の ʾakko は「このように」という句を否定します。'},
+q3:{prompt:`${E('ወሕዝብኒ')} ${stressed('wa-ḥəzbə-ni',1)}（詩編 2:1、THEOT IES77 第4稿）の -ni の意味は？`,opts:['〜も','〜か？','〜ではない','〜の'],ans:0,ex:'「そして民も」。'},
 qWho:{prompt:`すでに疑問の要素を含むため、さらに ${E('-ኑ')} を付けない疑問詞は？`,opts:[E('መኑ'),E('ምንት'),E('ማእዜ'),E('አይቴ')],ans:0,ex:`${E('መኑ')} ${stressed('mannu',1)}「誰」はこのまま使います。${E('ማእዜ')}「いつ」には、詩編4:2（THEOT IES77 第4稿）のように ${E('-ኑ')} を付けられます。`},
 qStop:{prompt:`男性1人に「話すな」と言うには？（作例）`,opts:[E('ኢትንግር'),E('ንግር'),E('ኢነገረ'),E('ኢይነግር')],ans:0,ex:`${E('ኢትንግር')} ${stressed('ʾi-təngər',2)} は否定辞と2人称男性単数の接続法を組み合わせた形です。${E('ንግር')} だけなら「話せ」です。`},
+qObject:{prompt:`「誰を」に当たる疑問代名詞の対格はどれですか。`,opts:['መነ','መኑ','ምንት','ምንተ'].map(E),ans:0,ex:`${E('መኑ')} ${stressed('mannu',1)}「誰が」に対し、対格は ${E('መነ')} ${stressed('manna',2)}「誰を」。最後の字と強勢の位置が変わります。`},
+qFind:{prompt:`${E('ምንተ ፡ ረከበ')} で、尋ねているのは何ですか。<br><span class="small mut" data-fixed>Tropper &amp; Hasselbach-Andee（2021）, §5.1.7.1(a)、211頁。</span>`,opts:['彼が見つけたもの','見つけた人の名前','彼が見つけた場所','彼が見つけた時刻'],ans:0,ex:`${E('ምንተ')} ${stressed('mənta',2)} は「何を」という対格です。${E('ረከበ')} ${stressed('rakaba',2)} は「彼は見つけた」。疑問詞は動詞の目的語です。`},
+qTimes:{prompt:`ペトロが兄弟を「何回」赦すのかと尋ねる箇所で、実際に使われている形はどれですか。<br><span class="small mut" data-fixed>マタイ18章21節（YouVersion 3177）</span>`,opts:['ስፍነ','ስፍን','ማእዜ','ለምንት'].map(E),ans:0,ex:`この節では ${E('ስፍነ')} ${T('səfna')} です。末尾は第1段の ${E('ነ')} ${T('na')}。数や量を尋ねる ${E('ስፍን')} との違いに注目しましょう。`},
 qWater:{prompt:`「水がない」（作例）の空欄に入る語は？　（　）${E('ማይ')}`,opts:[E('አልቦ'),E('ቦ'),E('አኮ'),E('ኢ')],ans:0,ex:`存在を否定するので ${E('አልቦ')} ${T('ʾalbo')} を使います。${E('ቦ')} ${T('bo')} なら「水がある」です。`},
 r1:{prompt:`${E('መቅደስ')} ${stressed('maqdas',1)}「聖所」と同じ語根の語は？`,opts:[`${E('ቅዱስ')} 聖なる`,`${E('መጽሐፍ')} 書物`,`${E('መንግሥት')} 王国`,`${E('ሞት')} 死`],ans:0,ex:`語根は q-d-s です。${E('መቅደስ')} の ${T('ma-')} は場所を表す名詞を作る接頭辞です。${E('ቅዱስ')} ${stressed('qəddus',1)} では d を重ねます。`},
 r2:{prompt:`${E('ተወልደ')} ${stressed('tawalda',2)}「生まれる」の ${T('ta-')} がここで表すのは？`,opts:['受動','使役','否定','過去'],ans:0,ex:`${E('ወለደ')} ${stressed('walada',2)}「生む」に対する受動形です。生まれる子が主語になります。`},
@@ -2002,7 +2019,7 @@ Object.assign(GQ,{
 wrG:{prompt:`第1段の ${E('ገ')} を、同じ行の第4段に書き換えるとどれですか。`,opts:['ጋ','ገ','ጌ','ጎ'].map(E),ans:0,ex:`第1段は ${E('ገ')} ${T('ga')}、第4段は ${E('ጋ')} ${T('gā')} です。第5段の ${E('ጌ')} ${T('ge')}、第7段の ${E('ጎ')} ${T('go')} とも比べてみましょう。`},
 wrH:{prompt:`${E('ሐ')} の行の第4段はどれですか。行と段の両方に注目しましょう。`,opts:['ሓ','ሐ','ሃ','ኃ'].map(E),ans:0,ex:`<span data-fixed>第1段の ${E('ሐ')} と第4段の ${E('ሓ')} は、Aethiopica 式ではどちらも ḥa です。教材式では ḥa と ḥā に書き分けます。</span> ${E('ሃ')} は ${E('ሀ')} の行、${E('ኃ')} は ${E('ኀ')} の行です。`},
 wrM:{prompt:`母音を付けずに子音 ${T('m')} だけを書きたいとき、どの字を使いますか。`,opts:['ም','መ','ሙ','ሞ'].map(E),ans:0,ex:`第6段の ${E('ም')} です。${T('mə')} と読む場合も ${T('m')} だけの場合も、同じ字を書きます。${E('መ')} は ${T('ma')}、${E('ሙ')} は ${T('mu')}、${E('ሞ')} は ${T('mo')} です。`}});
-const CHECKS={write:['wrG','wrH','wrM'],tools:['toolRead','toolDouble','toolPunct'],reading:['rdObjects','rdPersons','rdSpeech'],drill:['dr1','dr2','dr3','drEarth','drHoly','drStress'],memory:['mm1','mm2','mm3','mmJohn','mmPeter','mmPaul'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse'],abugida:['six','abug','gem','ordName','ordN','ordTwin'],fidel:['fl1','fl2','fl3','flPair','flLab','flBare'],sounds:['hm','ej','o4','sndW','sndR','sndAcc'],numbers:['hund','wsep','num','num11','numScale','numThree','numOrder','numCase','numPara'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner','nounHands','nounQueens','nounRoad'],pronouns:['pro','cop','suf','proCase','proThis','proClause','proAccM','proHouse','proPsalm'],preps:['wa','za','em','ppSpace','ppCase','ppTopic','ppMe','ppHim','ppPoss'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings','adjQueen','adjOrder','adjPredQ'],questions:['q1','q2','q3','qWho','qStop','qWater'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow'],liturgy:['l1','l2','l3','l4','l5','l6','ltCall','ltVoc','ltSplit']};
+const CHECKS={write:['wrG','wrH','wrM'],tools:['toolRead','toolDouble','toolPunct'],reading:['rdObjects','rdPersons','rdSpeech'],drill:['dr1','dr2','dr3','drEarth','drHoly','drStress'],memory:['mm1','mm2','mm3','mmJohn','mmPeter','mmPaul'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse'],abugida:['six','abug','gem','ordName','ordN','ordTwin'],fidel:['fl1','fl2','fl3','flPair','flLab','flBare'],sounds:['hm','ej','o4','sndW','sndR','sndAcc'],numbers:['hund','wsep','num','num11','numScale','numThree','numOrder','numCase','numPara'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner','nounHands','nounQueens','nounRoad'],pronouns:['pro','cop','suf','proCase','proThis','proClause','proAccM','proHouse','proPsalm'],preps:['wa','za','em','ppSpace','ppCase','ppTopic','ppMe','ppHim','ppPoss'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings','adjQueen','adjOrder','adjPredQ'],questions:['q1','q2','q3','qWho','qStop','qWater','qObject','qFind','qTimes'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow'],liturgy:['l1','l2','l3','l4','l5','l6','ltCall','ltVoc','ltSplit']};
 
 /* ---------- lessons & routing ---------- */
 const LES=[['start','はじめに','このサイトの使い方と、ゲエズ語の基本'],['abugida','文字のしくみ','子音＋母音で1文字、7つの段'],['fidel','文字表','26子音×7段を押して確かめる'],['memory','文字の覚え方','8つのこつで182字を覚える'],['write','文字を書こう','なぞって・見て書いて手で覚える'],['drill','読みの練習','文字と単語を読む・書くクイズ'],['sounds','発音','伝統的発音と再建音'],['numbers','数字と句読点','፩ ፪ ፫ と ፡ ።、数字変換'],['nouns','名詞','性・数・格と「〜の」'],['adjectives','形容詞と一致','性と数をそろえる'],['pronouns','代名詞と名詞文','「私・あなた・彼」と「AはB」'],['preps','前置詞と接語','ወ ዘ ለ በ などくっつく語'],['questions','疑問・否定・接語','誰・何・なぜ、〜ではない'],['perfect','動詞 1 完了形','語根と10の人称形'],['imperfect','動詞 2 未完了形ほか','現在・未来、願い、命令'],['weak','動詞 3 いろいろな動詞','中空・弱子音・喉音の動詞'],['relative','関係節','ዘ・እንተ・እለ で名詞を説明する'],['roots','語根と派生','3子音から広がる語の家族'],['reading','読んでみよう','創世記・詩編・福音書・主の祈り'],['liturgy','典礼のことば','いまも唱えられる祈りの言葉'],['words','単語帳','基本語彙のフラッシュカード'],['tools','変換ツール','ローマ字 ⇄ ゲエズ文字'],['test','総合テスト','12問で力試し']];
@@ -2313,8 +2330,8 @@ pts:['5:3 と同じ「ብፁዓን ＋ 複数名詞 ＋ እስመ …」の型',
 ['ወይቤሎ','wa-yəbelo','そして彼に言った','and-say.IPFV.3SG.M-3SG.M','ወ wa-「そして」に続く ይቤሎ yəbelo は「彼に言った」。話し手はイエスで、「彼」は直前に質問したトマスです。'],['እግዚእ','ʾƎgziʾ','主','lord','「主」。ここではイエスの称号。詩編 85:15 の呼びかけ形 እግዚኦ ʾƎgziʾo と同じ語'],['ኢየሱስ','ʾIyasus','イエスは','Jesus',''],['አነ','ʾana','私は','1SG',''],['ውእቱ','wəʾətu','である','COP','主語が1人称でも繋辞は ውእቱ（「代名詞と名詞文」の課のヨハネ 6:20・6:48 と同じ）'],['ፍኖተ','fənota','道','way.CST','ፍኖት fənot「道」の連語形（-a）。次の ጽድቅ と結んで「真理の道」'],['ጽድቅ','ṣədq','真理の','truth','「正しさ・真理」。ギリシア語本文の ἀλήθεια「真理」に当たる'],['ወሕይወት','wa-ḥəywat','そして命の','and-life','ሕይወት ḥəywat「命」。ጽድቅ と並んで ፍኖተ に続くと読めば「真理と命の道」'],['ወአልቦ','wa-ʾalbo','そして〜はいない','and-NEG.EXIST','አልቦ ʾalbo「〜がない・〜はいない」（存在の否定）。後ろの ዘይመጽእ と組んで「来る者はいない」'],['ዘይመጽእ','za-yəmaṣṣəʾ','来る者は','REL-come.IPFV.3SG.M','先行詞のない ዘ ＋ መጽአ maṣʾa「来る」の未完了形で「来る者」（関係節の課）'],['ኀበ','ḫaba','〜のもとに','to',''],['አብ','ʾab','父の','father',''],['ዘእንበለ','za-ʾənbala','〜でなければ','except','ዘ ＋ እንበለ ʾənbala「〜なしに・〜を除いて」。否定の文の後で「〜でなければ」（A. Dillmann, Lexicon linguae Aethiopicae, s.v. እንበለ。Beta maṣāḥǝft のオンライン版による）'],['እንተ','ʾənta','〜を通って','through','前置詞「〜を通って」。女性単数の関係代名詞 እንተ と同じ綴りだが、別のはたらき（Dillmann の辞書 s.v. እንተ は per「〜を通って」の意味と、組み合わせ እንተ ኀበ を挙げる）'],['ኀቤየ','ḫabeya','私（のもと）を','to-1SG','ኀበ ḫaba ＋ -ya「私」（関係節の課のヨハネ 6:35 にも出る形）']],
 pts:['ወይቤሎ の ወ「そして」を除くと、ይቤሎ「彼に言った」。詩編 2:7 の ይቤለኒ「私に言った」と比べよう','አነ ውእቱ「私は〜である」：主語が1人称でも繋辞は ውእቱ','連語形 ፍኖተ ጽድቅ「真理の道」：ギリシア語本文は「私は道であり、真理であり、命である」だが、この本文では ፍኖት が連語形 ፍኖተ なので「真理と命の道」と読める（ወሕይወት を ፍኖተ ጽድቅ と並べて「真理の道であり、命である」と読むこともできる）','別の版と比べよう。アスマラ刊『ሐዲስ ኪዳን』（1920年頃、ヨハネ 14:6、<a href="https://digitale-sammlungen.ulb.uni-bonn.de/content/pageview/5456088" target="_blank" rel="noopener noreferrer">209頁右段</a>）では <span class="eth">ፍኖት ፡ ወጽድቅ ፡ ወሕይወት</span> とあります。「道」の末尾が <span class="eth">ት</span> で、<span class="eth">ጽድቅ</span> にも「そして」を表す <span class="eth">ወ</span> が付くため、「道であり、真理であり、命である」と三つが並びます。','አልቦ ＋ ዘ ＋ 未完了形「〜する者はいない」と ዘእንበለ「〜でなければ」で、「…でなければ、だれも〜しない」']}];
 const QS=[
-{id:'qs21',title:'詩編 2:1',src:'THEOT Psalms in IES77（第4稿）。',line:'ለምንት ፡ አንገለጉ ፡ አሕዛብ ። ወሕዝብኒ ፡ ነበቡ ፡ ከንቶ ።',ja:'なぜ国々は騒ぎ立ち、民もむなしく語ったのか。',w:[['ለምንት','la-mənt','なぜ','for-what','ለ la- ＋ ምንት mənt「何」'],['አንገለጉ','ʾangalagu','騒ぎ立った','rage.PF.3PL.M','完了形 3人称男性複数（-u）'],['አሕዛብ','ʾaḥzāb','国々は','nation.PL','ሕዝብ ḥəzb の内部複数'],['ወሕዝብኒ','wa-ḥəzbə-ni','そして民も','and-people-also','-ni「〜も」'],['ነበቡ','nababu','語った','speak.PF.3PL.M',''],['ከንቶ','kanto','むなしく','in.vain','']],pts:['疑問詞はふつう文頭に置く','-ni は「〜も」']},
-{id:'qs14',title:'詩編 1:4（前半）',src:'THEOT Psalms in IES77（第4稿）。',line:'አኮ ፡ ከመ ፡ ዝ ፡ ኃጥኣንሰ ፡ አኮ ፡ ከመ ፡ ዝ ።',ja:'罪人たちはそうではない。そうではない。',w:[['አኮ','ʾakko','〜ではない','NEG','名詞や句の否定'],['ከመ','kama','〜のように','as',''],['ዝ','zə','これ','this',''],['ኃጥኣንሰ','ḫāṭəʾānə-ssa','罪人たちは','sinner.PL-TOP','-ssa「〜は（というと）」で前の節の「正しい人」と対比'],['አኮ','ʾakko','〜ではない','NEG',''],['ከመ','kama','〜のように','as',''],['ዝ','zə','これ','this','']],pts:['ここでは አኮ が ከመ ዝ「このように」を否定する','-ssa は対比の「〜は」']}];
+{id:'qs21',title:'詩編 2:1',src:'THEOT Psalms in IES77（第4稿）。第2語の語義は Dillmann『Lexicon linguae Aethiopicae』<a href="https://github.com/BetaMasaheft/DillmannData/blob/main/9/L0949a00166d14909b430e75a17ec4cdc.xml" target="_blank" rel="noopener noreferrer">አንገለገ の項</a>（Beta maṣāḥǝft 版）を参照。',line:'ለምንት ፡ አንገለጉ ፡ አሕዛብ ። ወሕዝብኒ ፡ ነበቡ ፡ ከንቶ ።',ja:'なぜ国々はこぞって集まり、民もむなしく語ったのか。',w:[['ለምንት','la-mənt','なぜ','for-what','ለ la- ＋ ምንት mənt「何」'],['አንገለጉ','ʾangalagu','集まった','gather.PF.3PL.M','完了形3人称男性複数。ここでは「群がり集まる」の意味で訳しました。ギリシア語に即して「騒ぎ立つ」とも訳せます。'],['አሕዛብ','ʾaḥzāb','国々は','nation.PL','ሕዝብ ḥəzb の内部複数'],['ወሕዝብኒ','wa-ḥəzbə-ni','そして民も','and-people-also','-ni「〜も」'],['ነበቡ','nababu','語った','speak.PF.3PL.M',''],['ከንቶ','kanto','むなしく','in.vain','']],pts:['疑問詞はふつう文頭に置く','-ni は「〜も」']},
+{id:'qs14',title:'詩編 1:4（前半）',src:'THEOT Psalms in IES77（第4稿）。',line:'አኮ ፡ ከመ ፡ ዝ ፡ ኃጥኣንሰ ፡ አኮ ፡ ከመ ፡ ዝ ።',ja:'罪人たちはそうではない。そうではない。',w:[['አኮ','ʾakko','〜ではない','NEG','名詞や句の否定'],['ከመ','kama','〜のように','as',''],['ዝ','zə','これ','this',''],['ኃጥኣንሰ','ḫāṭəʾānə-ssa','罪人たちは','sinner.PL-TOP','-ssa「〜は（というと）」で詩編1編1〜3節に描かれた人と対比'],['አኮ','ʾakko','〜ではない','NEG',''],['ከመ','kama','〜のように','as',''],['ዝ','zə','これ','this','']],pts:['ここでは አኮ が ከመ ዝ「このように」を否定する','-ssa は対比の「〜は」']}];
 const LT=[
 {id:'hl',title:'ハレルヤとアーメン',src:'ヘブライ語に由来し、典礼で何度も唱えられる語。二つの語を練習用に並べた。綴りは <span data-fixed>A. Dillmann, <i>Lexicon linguae Aethiopicae</i>（Beta maṣāḥǝft 版）、<span class="eth">ሃሌሉያ</span>・<span class="eth">አሜን</span> の項</span>による。',line:'ሃሌ ፡ ሉያ ። አሜን ።',ja:'ハレルヤ（主をほめたたえよ）。アーメン。',w:[['ሃሌ','hāle','ハレ','halle-','ヘブライ語 hallelū-yāh「ヤハ（主）をほめたたえよ」（ギリシア語 allēlouia）を写した語の前半。Dillmann の辞書の見出しは1語の ሃሌሉያ で、ሃሌ ፡ ሉያ と2語に分ける綴りも挙げる'],['ሉያ','luyā','ルヤ','-luia','後半。区切りの位置は、ヘブライ語の語の境目（hallelū「ほめたたえよ」＋ yāh「ヤハ」）とは一致しない'],['አሜን','ʾamen','アーメン','amen','「まことに・そうなりますように」']],pts:['外来語もゲエズ文字でそのまま写す','ሃሌሉያ は1語でも、ሃሌ ፡ ሉያ と2語でも書かれる。2語に分けても「ほめよ＋主を」という区切りにはならない']},
 {id:'tri',title:'聖体礼儀の一節',src:'エチオピア正教会の聖体礼儀（ቅዳሴ）で司祭が唱える句。本文は「使徒たちの聖体礼儀」（<span class="eth">ቅዳሴ ፡ ሐዋርያት</span>。<a data-fixed href="https://esubalew.et/kidase/kedase-hawaryat/">esubalew.et 版</a>）の司祭と会衆の応答から。句読点は教材用に整えた。原文では <span class="eth">አሐዱ</span> を <span class="eth">፩ዱ</span>（数字 <span class="eth">፩</span> に読みの末尾 <span class="eth">ዱ</span> を添えた書き方）と書き、話者を <span class="eth">ካህን</span> とだけ示す。冒頭の <span class="eth">ይበል ፡ ካህን</span> は、典礼書のト書きにならって補った<strong>作例</strong>。会衆は <span class="eth">በአማን ፡ አብ ፡ ቅዱስ …</span>「まことに父は聖なる方…」と応える。',line:'ይበል ፡ ካህን ፦ አሐዱ ፡ አብ ፡ ቅዱስ ፤ አሐዱ ፡ ወልድ ፡ ቅዱስ ፤ አሐዱ ፡ ውእቱ ፡ መንፈስ ፡ ቅዱስ ።',ja:'司祭は唱えよ。「聖なる父はひとり、聖なる子はひとり、聖なる霊はひとり」。',w:[['ይበል','yəbal','言え','say.SBJV.3SG.M','典礼書のト書き「〜は言え」。ብህለ bəhla「言う」の接続法'],['ካህን','kāhən','司祭は','priest',''],['አሐዱ','ʾaḥadu','ひとり','one','数詞「1」'],['አብ','ʾab','父','father',''],['ቅዱስ','qəddus','聖なる','holy','形容詞が後ろから修飾'],['አሐዱ','ʾaḥadu','ひとり','one',''],['ወልድ','wald','子','son',''],['ቅዱስ','qəddus','聖なる','holy',''],['አሐዱ','ʾaḥadu','ひとり','one',''],['ውእቱ','wəʾətu','である','3SG.M.COP','ここでは独立人称代名詞が主語と述語を結ぶ。最初の二つの句にはない'],['መንፈስ','manfas','霊','spirit',''],['ቅዱስ','qəddus','聖なる','holy','']],pts:['ト書き（作例）の ይበል は3人称への命令（接続法）','会衆の応答は次のように始まる。 <span class="tr">ba-ʾamān ʾab qəddus</span>','句読点 ፦ はせりふの導入、፤ は文中の区切り']},
@@ -2546,7 +2563,10 @@ $('#adjPred').innerHTML=[
 $('#adjEx').innerHTML=[['መንፈስ ፡ ቅዱስ','manfas qəddus','聖霊','『使徒たちの聖体礼儀』司祭の句「聖なる霊はひとり」（esubalew.et 版。「典礼のことば」参照）'],['ሐዲስ ፡ ኪዳን','ḥaddis kidān','新約（新しい契約）','ゲエズ語新約聖書の書名「ሐዲስ ኪዳን በልሳነ ግእዝ」（YouVersion 3177）'],['ብሉይ ፡ ኪዳን','bəluy kidān','旧約（古い契約）','「新約」と同じく形容詞が先に来ます（Tropper & Hasselbach-Andee 2021、229頁）'],['ዐቢይ ፡ ጾም','ʿabiy ṣom','大斎','復活祭前の大きな断食'],['ቅዱሳት ፡ መጻሕፍት','qəddusāt maṣāḥəft','聖典','形容詞を先に置いた形（Tropper & Hasselbach-Andee 2021、229頁）'],['መጻሕፍት ፡ ቅዱሳት','maṣāḥəft qəddusāt','聖典','名詞を先に置いた形。上の例と同じ女性複数形を使います（Tropper & Hasselbach-Andee 2021、229頁）']].map(x=>`<div class="ex"><span class="eth">${x[0]}</span><span class="tr">${adjReading(x[1])}</span><span>${esc(x[2])}</span><span class="small mut" data-fixed>${esc(x[3])}</span></div>`).join('');
 
 /* ---------- questions ---------- */
-$('#qwTab tbody').innerHTML=[['መኑ','mannu','誰'],['ምንት','mənt','何'],['አይቴ','ʾayte','どこ'],['ማእዜ','māʾəze','いつ'],['እፎ','ʾəfo','どのように'],['ለምንት','la-mənt','なぜ（直訳「何のために」）'],['ስፍን','səfn','いくつ・何回']].map(q=>`<tr><td>${E(q[0])}</td><td>${stressed(q[1],['mannu','mənt','la-mənt','səfn'].includes(q[1])?1:0)}</td><td>${esc(q[2])}</td></tr>`).join('');
+$('#qwTab tbody').innerHTML=[['መኑ','mannu','誰'],['ምንት','mənt','何'],['አይቴ','ʾayte','どこ・どこへ'],['ማእዜ','māʾəze','いつ'],['እፎ','ʾəfo','どのように'],['ለምንት','la-mənt','なぜ（直訳「何のために」）'],['ስፍን','səfn','いくつ・どれほど'],['ስፍነ','səfna','何回（マタイ18章21節）']].map(q=>`<tr><td>${E(q[0])}</td><td>${stressed(q[1],['mannu','mənt','la-mənt','səfn'].includes(q[1])?1:0)}</td><td>${esc(q[2])}</td></tr>`).join('');
+const QCASE=[['人',['መኑ','mannu','誰が'],['መነ','manna','誰を']],['物事',['ምንት','mənt','何が'],['ምንተ','mənta','何を']]];
+$('#qwCases tbody').innerHTML=QCASE.map(([label,...forms])=>`<tr><td>${esc(label)}</td>${forms.map(([g,t,j],i)=>`<td><span>${E(g)} ${stressed(t,i+1)} ${esc(j)}</span></td>`).join('')}</tr>`).join('');
+$('#qwExample').innerHTML=ilEx({w:[['ምንተ','mənta','何を','what.ACC'],['ረከበ','rakaba','彼は見つけた','find.PF.3SG.M']],ja:'彼は何を見つけたのか。',n:`「見つけた」の主語「彼」は動詞の形から分かります。最初の語の末尾は ${E('ት')} ではなく ${E('ተ')} で、見つけたものを尋ねています。<br><span class="src" data-fixed>Tropper &amp; Hasselbach-Andee（2021）, §5.1.7.1(a)、211頁。</span>`});
 $('#qsWhen').innerHTML=ilEx({w:[['እስከ','ʾəska','〜まで','until'],['ማእዜኑ','māʾəze-nu','いつ＋疑問','when-Q']],ja:'いつまで（詩編4:2より）',n:`${E('እስከ ፡ ማእዜኑ')} では、前置詞 ${E('እስከ')} に続く疑問詞 ${E('ማእዜ')} に ${E('-ኑ')} が付きます。<span data-fixed>Dillmann『Lexicon linguae Aethiopicae』の <a href="https://github.com/BetaMasaheft/DillmannData/blob/main/5/Lc9ff986eee384bb6a9ccf3fa7d3d151d.xml" target="_blank" rel="noopener noreferrer">ማእዜ の項（XML）</a>にも ማእዜኑ の形があります。</span>`});
 const NG=[['完了形','ነገረ','nagara','彼は話した','<b>ኢ</b>ነገረ','ʾi-nagara','彼は話さなかった','動詞の否定は ኢ ʾi- を前に付ける'],['未完了形','ይነግር','yənaggər','彼は話す','<b>ኢ</b>ይነግር','ʾi-yənaggər','彼は話さない','未完了形も ኢ ʾi- で否定'],['命令','ንግር','nəgər','話せ','<b>ኢ</b>ትንግር','ʾi-təngər','話すな','男性1人への禁止には、命令形 ንግር を2人称男性単数の接続法 ትንግር に替え、前に ኢ を付けます。'],['名詞文','ንጉሥ ውእቱ','nəguś wəʾətu','彼は王だ','<b>አኮ</b> ንጉሥ','ʾakko nəguś','王ではない','ここでは አኮ ʾakko で名詞を否定します。主語は文脈から分かるので省きました。'],['存在','ቦ ማይ','bo māy','水がある','<b>አልቦ</b> ማይ','ʾalbo māy','水がない','「ある」の ቦ bo を「ない」の አልቦ ʾalbo に替えます。']];
 let ngI=0,ngN=false;$('#ngPick').innerHTML=NG.map((n,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i===ngI}">${n[0]}</button>`).join('');
