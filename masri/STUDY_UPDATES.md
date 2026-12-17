@@ -595,9 +595,16 @@
 - 新規20読み・40固有カイロ口語合成クリップ、合計4,332読み・8,648固有クリップ（男女2声、通常／低速0.68倍）、話者実録音10点、11,913逐語項。build、validate、check-dialogues、check-course、check-arrows、check-voice、check-quest、旧教材ID・既存データ・音声キー完全一致、単語クリック・4段表示・採点・復習導線・学習記録の回帰・日本語フォント・JS構文・全8,704 MP3（旧未参照分を含む）とWAV10点の復号を検証。標準アラビア語への自動切替なし。母語話者による読みの実聴校訂、本人端末の再生、実際の交通・施設条件は未確認。
 - 累積61課・650表現・55会話・発音ラボ39、訪問編29課、旅行編14課、発掘編7課、ゲーム5拠点。次回は訪問編第30課（筆写者・所蔵印・旧蔵者の記録を区別する）。次いで旅行編第15課（アシュート：訪問日・交通手段を相談）。
 
+### 2026-12-17 13:09 JST — 訪問編第30課：写本の筆写者・寄進者・所蔵印・旧蔵者を区別する
+
+- #lesson/61/0、#talk/55、#copticlisten/61 を末尾に追加。筆写者と寄進者、氏名のある文脈、所蔵印の比較、以前の所有者、写本台帳と記載の出典を尋ねる12表現・架空の6往復・聞き取り3問・能動発話・6欄の記憶術・復習導線。mīn illi、walla、bitāʕ anhi、kān＋名詞句、mumkin＋b-なし未完了形、ʔabl ma を応用。筆写者・寄進者・受領者・所蔵者の役割を区別し、印のみで所有時期・権利を断定しない。現物の閲覧・記録・撮影・引用・公開を担当者に個別確認する。カイロ口語の架空作例で、コプト語・ノビーン語・典礼文の実発話ではない。
+- [コプト正教会公式：写本センターの目録・研究記録（背景、訪問・閲覧許可の保証ではない）](https://copticorthodox.church/en/entities/papal-manuscript-center/)、[COMSt, Comparative Oriental Manuscript Studies：Codicology §5.6.2（筆写者・寄進者・受領者・所蔵者・日付の区別）](https://art.torvergata.it/retrieve/eb81ef32-8ed3-445a-a55e-046d2560ebf4/COMSt%20%28Codicology%29.pdf#page=173)、[Zaza-Gain & Cabon：nasaḫ（筆写する）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=540)、[同：ḫitm（印）と aḫtām（複数）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=535)、[同：milk（所有物・所有）、minēn（どこから）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=169)、[同：ṣāḥib（所有者）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=100)、[同：dalīl（根拠）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=64)、[同：maṣdar（出典）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=101)、[Abdel-Massih et al., Egyptian Arabic: A Comprehensive Study IV：itbarraʕ（寄進・寄付する）](https://guidetoarabic.net/assets/media/abdel-massih-et-egyptian-arabic-a-comprehensive-study-v4-lexicon3561.pdf#page=194)、[Spiro (1895)：sigill（記録・台帳、歴史的口語辞書）](https://www.fivesuper.com/support/downloads/Arabic-English-Vocabulary-of-the-Colloquial-Arabic-of-Egypt-by-Socrates-Spiro-%281895%29.pdf#page=289)、[東京外国語大学：疑問文・walla](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/005.html)、[同：mīn、bitāʕ、anhi の会話例](https://coelang.tufs.ac.jp/modules/ar-eg/dmod/class/en_17_p.html) を参照。写本学上の区分はCOMSt、図書館資料の背景はコプト正教会公式資料、語義・文法は口語辞書と大学教材で照合。nāsiḫ（筆写者）、sigill（台帳）などは書誌用語として用い、後者の語義は歴史的口語辞書も参照。専門家の現代の実際の口語音は未確認。
+- 新規29読み・58固有カイロ口語合成クリップ、合計4,361読み・8,706固有クリップ（男女2声、通常／低速0.68倍）、話者実録音10点、12,057逐語項。build、validate、check-dialogues、check-course、check-arrows、check-voice、check-quest、旧教材・音声キー完全一致、単語クリック・4段表示・聞き取り採点・メニュー・復習・ゲーム・学習記録の回帰検証、日本語フォント・JS構文、全8,762 MP3（旧未参照分を含む）とWAV10点の復号に合格。標準アラビア語への自動切替なし。母語話者の実聴校訂、本人端末の再生、施設固有の許可条件は未確認。
+- 累積62課・662表現・56会話・発音ラボ39、訪問編30課、旅行編14課、発掘編7課、ゲーム5拠点。次回は旅行編第15課（アシュート：訪問日・交通手段を相談）。続いてノビーン語調査用カイロ口語の発話復習を挟む。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編14課、訪問編29課（指定20場面＋補足9課）、発掘編7課、ノビーン語調査用カイロ口語の発音ラボ39項目を作成済み。次回は訪問編第30課（筆写者・所蔵印・旧蔵者の記録を区別する）。次いで旅行編第15課（アシュート：訪問日・交通手段を相談）。旅行編20課以上を目指し、既存各編を維持し交互に進める。実際の交通便や施設規則は断定しない。
+1. 旅行編14課、訪問編30課（指定20場面＋補足10課）、発掘編7課、ノビーン語調査用カイロ口語の発音ラボ39項目を作成済み。次回は旅行編第15課（アシュート：訪問日・交通手段を相談）。続いてノビーン語調査用カイロ口語の発話復習を挟む。旅行編20課以上を目指し、既存各編を維持し交互に進める。実際の交通便や施設規則は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
