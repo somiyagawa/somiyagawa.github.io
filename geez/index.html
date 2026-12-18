@@ -447,6 +447,7 @@ body{font-size:16px}
 #geTab td::before,#adjTab td::before,#proTab td::before,#proAcc td::before,#sufTab td::before{white-space:nowrap}
 }
 /* interlinear examples (pronouns, relative clauses) */
+#ipNun{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px 22px}
 .ilx{padding:12px 0;border-bottom:1px dashed var(--line)}
 .ilx .il .w{cursor:default}
 .ilx .trans{font-size:17px;margin:10px 0 4px}
@@ -1257,6 +1258,11 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 </div>
 </div>
 <p class="src" data-fixed>活用・強勢・用法　Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）, §§4.4.1.3–5（112–114頁）、§§5.4.2–5.4.3。男性単数の命令形は同書の表に従い、最初の音節に強勢を示します（異説は114頁注119）。命令形の作り方は Lambdin（1978）§34.1。</p>
+<h3 id="ipNunTitle">「私たちは話す」「話そう」「話せ」の見分け方</h3>
+<p>どれも最初の字は <span class="eth">ን</span> です。「私たち」を表す接頭辞 <span class="tr">nə-</span> と、語根 <span class="tr">n-g-r</span> の最初の子音 <span class="tr">n</span> を区別してみましょう。</p>
+<div id="ipNun"></div>
+<p class="small">接続法の <span class="eth">ንን</span> は、同じ字が二つ続いても重子音ではありません。最初の <span class="eth">ን</span> は <span class="tr">nə</span>、次の <span class="eth">ን</span> は子音だけの <span class="tr">n</span> です。</p>
+<p class="src" data-fixed>語形・強勢・用法　Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）, 112–114、253–254頁。男性単数の命令形の強勢は同書114頁の表に従います（異説は注119）。</p>
 <h3>活用ドリル</h3>
 <p class="small mut">上の表の3動詞と3種類の活用から出題します。問題ごとに動詞と活用の種類を確認しましょう。</p>
 <div class="chips" id="ipQM" role="group" aria-label="答え方"><button class="chip" type="button" data-q="mc" aria-pressed="true">選んで答える</button><button class="chip" type="button" data-q="in" aria-pressed="false">書いて答える</button></div>
@@ -1732,6 +1738,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <p><b>参考文献</b>　T. O. Lambdin, <i>Introduction to Classical Ethiopic (Geʿez)</i>, Harvard Semitic Studies 24, 1978／A. Dillmann, <i>Ethiopic Grammar</i>, 2nd ed. by C. Bezold, tr. J. A. Crichton, 1907／W. Leslau, <i>Comparative Dictionary of Geʿez</i>, 1987／Beta maṣāḥǝft（オンライン版 Dillmann 辞書）／J. Tropper &amp; R. Hasselbach-Andee, <a href="https://www.eisenbrauns.org/books/titles/978-1-57506-841-1.html" target="_blank" rel="noopener noreferrer"><i>Classical Ethiopic</i></a>, 2021, §2.3.2／K. K. Shelemay, P. Jeffery &amp; I. Monson, <a href="https://doi.org/10.1017/S0261127900000140" target="_blank" rel="noopener noreferrer">“Oral and Written Transmission in Ethiopian Christian Chant”</a>, <i>Early Music History</i> 12, 1993, pp. 55–117。</p>
 <p>聖書本文はエチオピア教会で伝承される本文に拠ります。版・写本により異同があります。進み具合、メモ、カードの記録、書き込みは、お使いのブラウザに保存されます。別の端末や別のサイトとは同期されません。</p>
 <details id="changelog"><summary>更新履歴</summary><ul>
+<li>2026-12-18　「動詞 2」で接続法の人称と未完了形の重子音の説明を修正。ንነግር・ንንግር・ንግር の読みと語頭の ን の役割を比べる作例と確認問題3問を追加。</li>
 <li>2026-12-18　「動詞 1：完了形」で活用ドリルの出題条件と禁止形の作り方を明確にしました。ነገራ の二通りの読みを強勢とグロスで比較し、確認問題を3問追加しました。</li>
 <li>2026-12-18　「疑問・否定・接語」で否定辞の設問を詩編1編4節に限定。詩編38編7節とマルコ2章25節の否定疑問を対照し、語の組み立てと強勢を確かめる3問を追加。</li>
 <li>2026-12-18　「前置詞と接語」で名詞に付く ዘ の訳を修正。በ の人称接尾辞付き10形、「家で」と「私は家を持っている」の比較、確認問題3問を追加。要確認　ሀገር「町」の強勢は異説があり、単語帳・名詞の表・練習で下線を保留。</li>
@@ -1743,7 +1750,6 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <li>2026-12-18　「読みの練習」で、第4段を明示した入力が喉音の第1段でも正解になる不具合を修正。喉音5行の第1・4段に絞った練習と、翻字・語末の母音・重子音の確認問題3問を追加。メモ入力直後の再読み込みでも保存されるように修正。</li>
 <li>2026-12-18　「文字を書こう」で、別の指が触れると筆跡がつながる不具合と、手本と説明文の重なりを修正。唇軟口蓋音4行20字の手本と確認問題3問を追加。</li>
 <li>2026-12-18　「文字の覚え方」で ነ の横線と ፈ の輪の説明を修正。ረ と ፈ、የ と ደ、ወ と መ の重ね比べと確認問題3問を追加。復習カードは直前の字を除いてから出題の優先順を判定。</li>
-<li>2026-12-18　「文字表」を再点検。ቀ の翻字と子音の区別を解説し、第6段の読み上げ用ラベルに子音だけの読みを補足。唇の丸めの有無を同じ段で比べる表示と確認問題3問を追加。</li>
 </ul></details>
 </div></footer>
 
@@ -1797,7 +1803,7 @@ const headT=w=>stressed(w.t,w.c==='機能語'?0:w.c==='動詞'?2:1);
 const pronBack=s=>['ʾantən','ʾəmuntu','ʾəmāntu','wəʾəton'].includes(s)?1:2;
 /* 読解の中で扱った語形だけを指定する。連語形、目的語・所有接尾辞などには一律に規則を当てない。 */
 const lastStress=new Set(('ʾakko-nu ʾi-yānbabkəmu-nu ba-ʾamān wa-za-ʾənbalehu-ssa wa-ʾi-məntə-ni za-ba-mədr Noḫ Gəbṣ Fāsikā ʾasaro ʾagʿazo ʾafqaro bəʾəsit ʿədaw bottu yəʾəze māʾəze-nu wa-za-ʾəm-mədrə-ssa betu ba-bet zəntu kəbur ʾahgur kəbərt kəburān kəbərtāt kəburāt la-ṣādəqān mədr la-ʿaśartu wa-kəlʾetu nəguś nəguśə-ssa ʿabiy ḥəywat maṣḥaf bet ba-qadāmi ʾƎgziʾabḥer qāl wa-ʾƎgziʾabḥer za-ba-samāyāt ba-samāy ba-mədr bəṣ́uʿ bəʾəsi rasiʿān ḫāṭəʾān mastaśāləqān yom la-ʿālam bezā za-la-ʿālam bəṣ́uʿān naddāyān ba-manfas samāyāt yawwāhān ʾəmuntu la-mədr ʾƎgziʾ ṣədq wa-ḥəywat ʾab la-mənt ʾaḥzāb wa-ḥəzbə-ni zə ḫāṭəʾānə-ssa kāhən ʾaḥadu qəddus wald manfas ʾəm-mutān ba-ʿabiy ḫāyl wa-śəlṭān ʾanta-ssa maḥāri wa-mastaśāhəl maʿāt məḥrat wa-ṣādəq').split(' '));
-const penStress=new Set(('bəya kona za-kona ʾəm-za-kona tawalda tawālada tabāraka za-mota təṣelləyu təṣelli wa-ṣalli mənta rakaba lomu fənotomu gəbar wa-yəgabbər ʾəllonta waladkuka za-maṣʾa maṣʾat maṣʾu yəlāḥəwu za-ṣaḥafa nagara-nni nagaru-ni waldəya səməka kəbura rəʾya nəguśa za-nabara wa-za-yəmaṣṣəʾ gabra samāya wa-mədra wəʾətu wa-wəʾətu yətqaddas təmṣāʾ wa-yəkun za-ʾi-ḥora wa-za-ʾi-qoma wa-za-ʾi-nabara ʾanta wa-ʾana wāḥəda maṭṭawa wa-wahaba za-yaʾammən ʾi-yətḫaggʷal yərakkəb ḥəywata yəʾəti ʾana za-yəmaṣṣəʾ ʾangalagu nababu yəbal tanśəʾa nəʿu nəsgəd yətbārak ḥur wa-yaḥawwər naʿā wa-yəmaṣṣəʾ').split(' '));
+const penStress=new Set(('nənaggər nəngər nəgər bəya kona za-kona ʾəm-za-kona tawalda tawālada tabāraka za-mota təṣelləyu təṣelli wa-ṣalli mənta rakaba lomu fənotomu gəbar wa-yəgabbər ʾəllonta waladkuka za-maṣʾa maṣʾat maṣʾu yəlāḥəwu za-ṣaḥafa nagara-nni nagaru-ni waldəya səməka kəbura rəʾya nəguśa za-nabara wa-za-yəmaṣṣəʾ gabra samāya wa-mədra wəʾətu wa-wəʾətu yətqaddas təmṣāʾ wa-yəkun za-ʾi-ḥora wa-za-ʾi-qoma wa-za-ʾi-nabara ʾanta wa-ʾana wāḥəda maṭṭawa wa-wahaba za-yaʾammən ʾi-yətḫaggʷal yərakkəb ḥəywata yəʾəti ʾana za-yəmaṣṣəʾ ʾangalagu nababu yəbal tanśəʾa nəʿu nəsgəd yətbārak ḥur wa-yaḥawwər naʿā wa-yəmaṣṣəʾ').split(' '));
 const readBack=(t,gl)=>{
 if(t==='nagarā')return gl==='speak.PF.3PL.F'?2:gl==='tell.PF.3SG.M-3SG.F'?1:0;
 if(t==='beta')return gl==='house.ACC'?2:0;
@@ -2160,13 +2166,16 @@ pf2:{prompt:`<span data-fixed>詩編 2:1（THEOT Psalms in IES77 第4稿）</spa
 pf3:{prompt:`${E('ነገርኩ')} ${stressed('nagarku',2)}「私は話した」（作例）で、語幹の最後の字が第6段の ${E('ር')} になっているのはなぜ？`,opts:['人称語尾 -ku が子音で始まり、r の後に母音が来ないから','r が重子音だから','過去を表す印だから','否定を表す印だから'],ans:0,ex:`語尾が母音で始まる ${E('ነገሩ')} ${stressed('nagaru',2)} では ${E('ሩ')}（第2段 ru）、子音で始まる ${E('ነገርኩ')} では ${E('ር')}（第6段・母音なし）。`},
 pf4:{prompt:`${E('ኢነገረ')} ${stressed('ʾi-nagara',2)}（作例）の意味は？`,opts:['彼は話さなかった','彼は話した','彼は話さない','話すな'],ans:0,ex:`完了形の否定は前に ${E('ኢ')} ${T('ʾi-')} を付ける。「彼は話さない」は未完了形の否定 ${E('ኢይነግር')}、「話すな」は接続法の ${E('ትንግር')} の前に ${E('ኢ')} を付けた ${E('ኢትንግር')}（「疑問・否定・接語」の課）。`}});
 Object.assign(GQ,{
+ipInvite:{prompt:`「一緒に話そう」と相手を誘うとき、「話す」の1人称複数の接続法はどれですか。（作例）`,opts:['ንንግር','ንነግር','ንግር','ነገርነ'].map(E),ans:0,ex:`${E('ንንግር')} ${stressed('nəngər',2)} です。最初の ${E('ን')} は「私たち」の接頭辞、2字目の ${E('ን')} は語根の最初の子音を表します。`},
+ipNunSound:{prompt:`${E('ንንግር')}「話そう」（作例）の最初の2字を、1字ずつ順に読むとどうなりますか。`,opts:['nə → n','n → nə','nə → nə','n → n'].map(T),ans:0,ex:`どちらも第6段です。最初の字だけが母音を伴い、${stressed('nəngər',2)} の最初の音節に強勢が来ます。`},
+ipNunRoot:{prompt:`「話す」と「作る」の次の活用形のうち、最初の ${E('ን')} の n が語根の一部なのはどれですか。`,opts:['ንግር','ንንግር','ንነግር','ንግበር'].map(E),ans:0,ex:`${E('ንግር')} ${stressed('nəgər',2)} は男性1人への命令形です。${E('ንግበር')} ${stressed('nəgbar',2)}「作ろう」（作例）の語根は ${T('g-b-r')} なので、こちらの ${E('ን')} は接頭辞です。`},
 ipDo:{prompt:`「作る・行う」の接続法で「私たちが」を表す形はどれですか。`,opts:['ንግበር','ንገብር','እግበር','ግበሩ'].map(E),ans:0,ex:`${E('ንግበር')} ${stressed('nəgbar',2)}「作ろう」（作例）。接頭辞 ${T('nə-')} は1人称複数です。未完了形 ${E('ንገብር')} ${stressed('nəgabbər',2)} と比べてみましょう。`},
 ipBanQ:{prompt:`男性1人に「作るな」（作例）と命じるとき、${E('ኢ')} の後に置く形はどれですか。`,opts:['ትግበር','ግበር','ትገብር','ትግበሪ'].map(E),ans:0,ex:`禁止には2人称の接続法を使うので、${E('ኢትግበር')} ${stressed('ʾi-təgbar',2)} です。肯定の命令「作れ」（作例）は ${E('ግበር')} ${stressed('gəbar',2)} です。`},
 ipDoubleB:{prompt:`${E('ግበር ከመዝ ወይገብር')}「このようにせよ」と言うと、彼はそのとおりにします。最後の語で、文字には一度だけ書き、重ねて読む子音はどれですか。<br><span class="small mut" data-fixed>マタイによる福音書8章9節（YouVersion 3177）</span>`,opts:['b','g','r','y'],ans:0,ex:`${E('ወይገብር')} ${stressed('wa-yəgabbər',2)} は ${E('ወ')}「そして」と未完了形 ${E('ይገብር')} ${stressed('yəgabbər',2)} の組み合わせです。命令形 ${E('ግበር')} ${stressed('gəbar',2)} の ${T('b')} は重ねません。`},
 ipTwinQ:{prompt:`接続法 ${E('ትንግር')} ${stressed('təngər',2)} が表せる主語の組み合わせは？`,opts:['彼女／あなた（男）','彼／あなた（女）','私／私たち','彼ら／彼女たち'],ans:0,ex:`3人称女性単数と2人称男性単数が同形です。未完了形では、どちらも ${E('ትነግር')} ${stressed('tənaggər',2)} になります。`},
 ipVowel:{prompt:`${E('ትንግሪ')}（2人称女性単数の接続法）から作る、女性1人への命令形は？`,opts:[E('ንግሪ'),E('ንግር'),E('ትነግሪ'),E('ንግራ')],ans:0,ex:`${stressed('təngəri',2)} の接頭辞 ${T('tə-')} を取り、n と g の間に ${T('ə')} を入れて ${stressed('nəgəri',2)} と読みます。語尾 ${T('-i')} は残ります。`},
 ipWish:{prompt:`「御名が聖とされますように」の ${E('ይትቀደስ')} は何を表しますか。<span data-fixed>（マタイ6:9、YouVersion 3177）</span>`,opts:['接続法で表す願い','未完了形で表す習慣','完了形で表す過去の出来事','2人称への命令形'],ans:0,ex:`${stressed('yətqaddas',2)} は「御名」を主語とする3人称男性単数の接続法です。`},
-ip1:{prompt:`${E('ይነግር')} ${stressed('yənaggər',2)} と ${E('ይንግር')} ${stressed('yəngər',2)} の違いは？（作例）`,opts:['未完了形「彼は話す」と接続法「彼が話しますように」','男性「彼は話す」と女性「彼女は話す」','単数「彼は話す」と複数「彼らは話す」','肯定「彼は話す」と否定「彼は話さない」'],ans:0,ex:`2字目が第1段 ${E('ነ')} ${T('na')}（未完了形 ${stressed('yənaggər',2)}。gg は文字に出ない）か、第6段 ${E('ን')} ${T('n')}（接続法 ${stressed('yəngər',2)}）かで区別する。`},
+ip1:{prompt:`${E('ይነግር')} ${stressed('yənaggər',2)} と ${E('ይንግር')} ${stressed('yəngər',2)} の違いは？（作例）`,opts:['未完了形「彼は話す」と接続法「彼が話しますように」','男性「彼は話す」と女性「彼女は話す」','単数「彼は話す」と複数「彼らは話す」','肯定「彼は話す」と否定「彼は話さない」'],ans:0,ex:`2字目が第1段 ${E('ነ')} ${T('na')}（未完了形 ${stressed('yənaggər',2)}）か、第6段 ${E('ን')} ${T('n')}（接続法 ${stressed('yəngər',2)}）かで見分けます。3字目はどちらも ${E('ግ')} ですが、未完了形では g を重ね、接続法では重ねません。`},
 ip2:{prompt:'「彼らは話す」（未完了形・3人称男性複数、作例）を正しく書いたものは？',opts:[`${E('ይነግሩ')} ${stressed('yənaggəru',2)}`,`${E('ነገሩ')} ${stressed('nagaru',2)}`,`${E('ይንግሩ')} ${stressed('yəngəru',2)}`,`${E('ንግሩ')} ${stressed('nəgəru',2)}`],ans:0,ex:`接頭辞 ${T('yə-')} ＋ 語幹 ${T('naggər')} ＋ 語尾 ${T('-u')}。${E('ነገሩ')} は完了形「彼らは話した」、${E('ይንግሩ')} は接続法「彼らが話しますように」、${E('ንግሩ')} は命令形「（あなたたち）話せ」。`},
 ip3:{prompt:`命令形 ${E('ንግሩ')} ${stressed('nəgəru',2)}「話せ」（作例）は、だれに向けた命令？`,opts:['あなたたち（男）','あなた（男）','あなた（女）','あなたたち（女）'],ans:0,ex:`命令形は2人称の4形です。${E('ንግር')} ${stressed('nəgər',2)}（男単）、${E('ንግሪ')} ${stressed('nəgəri',2)}（女単）、${E('ንግሩ')} ${stressed('nəgəru',2)}（男複）、${E('ንግራ')} ${stressed('nəgərā',2)}（女複）。男性単数には語尾がなく、ほかの3形には順に ${T('-i')}・${T('-u')}・${T('-ā')} が付きます。`}});
 Object.assign(GQ,{
@@ -2234,7 +2243,7 @@ wrG6:{prompt:`母音を伴わない ${T('gʷ')} を書くには、どの字を�
 wrG:{prompt:`第1段の ${E('ገ')} を、同じ行の第4段に書き換えるとどれですか。`,opts:['ጋ','ገ','ጌ','ጎ'].map(E),ans:0,ex:`第1段は ${E('ገ')} ${T('ga')}、第4段は ${E('ጋ')} ${T('gā')} です。第5段の ${E('ጌ')} ${T('ge')}、第7段の ${E('ጎ')} ${T('go')} とも比べてみましょう。`},
 wrH:{prompt:`${E('ሐ')} の行の第4段はどれですか。行と段の両方に注目しましょう。`,opts:['ሓ','ሐ','ሃ','ኃ'].map(E),ans:0,ex:`<span data-fixed>第1段の ${E('ሐ')} と第4段の ${E('ሓ')} は、Aethiopica 式ではどちらも ḥa です。教材式では ḥa と ḥā に書き分けます。</span> ${E('ሃ')} は ${E('ሀ')} の行、${E('ኃ')} は ${E('ኀ')} の行です。`},
 wrM:{prompt:`母音を付けずに子音 ${T('m')} だけを書きたいとき、どの字を使いますか。`,opts:['ም','መ','ሙ','ሞ'].map(E),ans:0,ex:`第6段の ${E('ም')} です。${T('mə')} と読む場合も ${T('m')} だけの場合も、同じ字を書きます。${E('መ')} は ${T('ma')}、${E('ሙ')} は ${T('mu')}、${E('ሞ')} は ${T('mo')} です。`}});
-const CHECKS={start:['startG','startAyn','startZ'],write:['wrG','wrH','wrM','wrQe','wrXi','wrG6'],tools:['toolRead','toolDouble','toolPunct','toolFourth','toolLab','toolEar'],reading:['rdObjects','rdPersons','rdSpeech','rdThrough','rdPart','rdNone'],drill:['dr1','dr2','dr3','drEarth','drHoly','drStress','drGut','drEnd','drDouble'],memory:['mm1','mm2','mm3','mmJohn','mmPeter','mmPaul','mmLoop','mmFoot','mmStroke'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ','wkPrayNum','wkPrayPerson','wkPrayImp'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish','ipDo','ipBanQ','ipDoubleB'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj','pfMake','pfPair','pfBeat','pfTwin','pfTwinStress','pfHim'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse','relFront','relEarth','relSky'],abugida:['six','abug','gem','ordName','ordN','ordTwin','ordBase','ordB','ordM'],fidel:['fl1','fl2','fl3','flPair','flLab','flBare','flKi','flGa','flQ6'],sounds:['hm','ej','o4','sndW','sndR','sndAcc','sndPlace','sndFinal','sndTopic'],numbers:['hund','wsep','num','num11','numScale','numThree','numOrder','numCase','numPara','numOneAcc','numFive','numObj'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner','nounHands','nounQueens','nounRoad','nounRoyal','nounKantu','nounContext'],pronouns:['pro','cop','suf','proCase','proThis','proClause','proAccM','proHouse','proPsalm','proNearM','proNearF','proNearStress'],preps:['wa','za','em','ppSpace','ppCase','ppTopic','ppMe','ppHim','ppPoss','ppBaMe','ppBaHouse','ppBaHer'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings','adjQueen','adjOrder','adjPredQ','adjCityQ','adjGreatQ','adjMeekQ'],questions:['q1','q2','q3','qWho','qStop','qWater','qObject','qFind','qTimes','qNegJoin','qNegRead','qNegStress'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow','rtBirthQ','rtLamed','rtBlessQ'],liturgy:['l1','l2','l3','l4','l5','l6','ltCall','ltVoc','ltSplit','ltReply','ltHoly','ltPair']};
+const CHECKS={start:['startG','startAyn','startZ'],write:['wrG','wrH','wrM','wrQe','wrXi','wrG6'],tools:['toolRead','toolDouble','toolPunct','toolFourth','toolLab','toolEar'],reading:['rdObjects','rdPersons','rdSpeech','rdThrough','rdPart','rdNone'],drill:['dr1','dr2','dr3','drEarth','drHoly','drStress','drGut','drEnd','drDouble'],memory:['mm1','mm2','mm3','mmJohn','mmPeter','mmPaul','mmLoop','mmFoot','mmStroke'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ','wkPrayNum','wkPrayPerson','wkPrayImp'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish','ipDo','ipBanQ','ipDoubleB','ipInvite','ipNunSound','ipNunRoot'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj','pfMake','pfPair','pfBeat','pfTwin','pfTwinStress','pfHim'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse','relFront','relEarth','relSky'],abugida:['six','abug','gem','ordName','ordN','ordTwin','ordBase','ordB','ordM'],fidel:['fl1','fl2','fl3','flPair','flLab','flBare','flKi','flGa','flQ6'],sounds:['hm','ej','o4','sndW','sndR','sndAcc','sndPlace','sndFinal','sndTopic'],numbers:['hund','wsep','num','num11','numScale','numThree','numOrder','numCase','numPara','numOneAcc','numFive','numObj'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner','nounHands','nounQueens','nounRoad','nounRoyal','nounKantu','nounContext'],pronouns:['pro','cop','suf','proCase','proThis','proClause','proAccM','proHouse','proPsalm','proNearM','proNearF','proNearStress'],preps:['wa','za','em','ppSpace','ppCase','ppTopic','ppMe','ppHim','ppPoss','ppBaMe','ppBaHouse','ppBaHer'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings','adjQueen','adjOrder','adjPredQ','adjCityQ','adjGreatQ','adjMeekQ'],questions:['q1','q2','q3','qWho','qStop','qWater','qObject','qFind','qTimes','qNegJoin','qNegRead','qNegStress'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow','rtBirthQ','rtLamed','rtBlessQ'],liturgy:['l1','l2','l3','l4','l5','l6','ltCall','ltVoc','ltSplit','ltReply','ltHoly','ltPair']};
 
 /* ---------- lessons & routing ---------- */
 const LES=[['start','はじめに','このサイトの使い方と、ゲエズ語の基本'],['abugida','文字のしくみ','子音＋母音で1文字、7つの段'],['fidel','文字表','26子音×7段を押して確かめる'],['memory','文字の覚え方','8つのこつで182字を覚える'],['write','文字を書こう','なぞって・見て書いて手で覚える'],['drill','読みの練習','文字と単語を読む・書くクイズ'],['sounds','発音','伝統的発音と再建音'],['numbers','数字と句読点','፩ ፪ ፫ と ፡ ።、数字変換'],['nouns','名詞','性・数・格と「〜の」'],['adjectives','形容詞と一致','性と数をそろえる'],['pronouns','代名詞と名詞文','「私・あなた・彼」と「AはB」'],['preps','前置詞と接語','ወ ዘ ለ በ などくっつく語'],['questions','疑問・否定・接語','誰・何・なぜ、〜ではない'],['perfect','動詞 1 完了形','語根と10の人称形'],['imperfect','動詞 2 未完了形ほか','現在・未来、願い、命令'],['weak','動詞 3 いろいろな動詞','中空・弱子音・喉音の動詞'],['relative','関係節','ዘ・እንተ・እለ で名詞を説明する'],['roots','語根と派生','3子音から広がる語の家族'],['reading','読んでみよう','創世記・詩編・福音書・主の祈り'],['liturgy','典礼のことば','いまも唱えられる祈りの言葉'],['words','単語帳','基本語彙のフラッシュカード'],['tools','変換ツール','ローマ字 ⇄ ゲエズ文字'],['test','総合テスト','12問で力試し']];
@@ -2515,7 +2524,7 @@ const IV=VERBS.filter(v=>v.impf&&v.sbj&&v.imp);let ipV=0,ipF='impf';
 $('#ipVerb').innerHTML=IV.map((v,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i===ipV}">${E(v.g)} ${esc(v.ja)}</button>`).join('');
 const USE={
 impf:verb=>`<b>未完了形</b>は「彼は${verb}」「彼は${verb}だろう」（作例）のように現在や未来のことを表します。過去の習慣や繰り返しにも使えます。人称を示す接頭辞は ${T('yə-')}・${T('tə-')}・${T('ʾə-')}・${T('nə-')} です。`,
-sbj:`<b>接続法</b>は願い「〜しますように」、3人称への命令、1人称の誘いかけ「〜しよう」を表します。${E('ከመ')} ${T('kama')} と組み合わせると「〜するために」と目的も表せます。誘いかけの例に、${E('ንስግድ')} ${stressed('nəsgəd',2)}「ひれ伏そう」（1人称複数）があります。<span data-fixed>（<a href="https://opensiddur.org/prayers/lunisolar/pilgrimage/sigd/neu-nesegede-come-let-us-bow-in-geez-with-vocalized-hebrew-and-english-translation/" target="_blank" rel="noopener noreferrer">スィグド祭の朝の祈り「ንዑ ፡ ንስግድ」冒頭</a>、Open Siddur Project 版）</span>`,
+sbj:`<b>接続法</b>は、主節では「〜しますように」という願いを表します。2・3人称では命令を、1人称複数では「〜しよう」という誘いを表すこともあります。${E('ከመ')} ${T('kama')} と組み合わせると「〜するために」と目的も表せます。誘いかけの例に、${E('ንስግድ')} ${stressed('nəsgəd',2)}「ひれ伏そう」（1人称複数）があります。<span data-fixed>（<a href="https://opensiddur.org/prayers/lunisolar/pilgrimage/sigd/neu-nesegede-come-let-us-bow-in-geez-with-vocalized-hebrew-and-english-translation/" target="_blank" rel="noopener noreferrer">スィグド祭の朝の祈り「ንዑ ፡ ንስግድ」冒頭</a>、Open Siddur Project 版）</span>`,
 imp:`<b>命令形</b>は相手に直接命じる形で、2人称の4形があります。この表の規則動詞では、接続法の接頭辞 ${T('tə-')} を取り、語根の最初の子音と次の子音の間に ${T('ə')} を入れます。`};
 const ipShow=()=>{
 const v=IV[ipV],sample=(f,i)=>{const t=form(v,f,i).lat;return E(toFidel(t))+' '+stressed(t,2)};
@@ -2588,6 +2597,11 @@ pts:['まず ኮነ を探しましょう。単独の ኮነ「生じた」、�
 ['ከማሁ','kamāhu','同じように','as-3SG.M','ከመ kama ＋ -hu「そのように」'],
 ['በምድር','ba-mədr','地でも','in-earth','']],
 pts:['祈りの動詞はすべて接続法（願い）','「私たちの父」አቡነ の -na は1回。「あなたの」を表す -ka は、ስምከ「御名」、መንግሥትከ「御国」、ፈቃድከ「御心」の3語に付く','በሰማይ「天で」と በምድር「地で」では、前置詞 በ の後に基本形が来る。創世記 1:1 の対格 ሰማየ・ወምድረ と比べよう']}];
+$('#ipNun').innerHTML=[
+{w:[['ንነግር','nənaggər','私たちは話す','speak.IPFV.1PL']],ja:'私たちは話す。（作例）',n:`未完了形。2字目の ${E('ነ')} は第1段で、${T('na')} の母音を強く読みます。次の ${E('ግ')} の g は重ねます。`},
+{w:[['ንንግር','nəngər','私たちが話そう','speak.SBJV.1PL']],ja:'話そう。（作例）',n:`接続法。2字目が第6段の ${E('ን')} に変わり、強勢は最初の ${E('ን')} に移ります。ここでは相手を誘っています。`},
+{w:[['ንግር','nəgər','話せ（男性1人に）','speak.IMP.2SG.M']],ja:'話せ。（作例）',n:`命令形。「私たち」の接頭辞はありません。最初の ${E('ን')} の n は語根の一部です。`}
+].map(ilEx).join('');
 const ipMt=TX.find(x=>x.id==='mt').w;
 $('#ipPrayer').innerHTML=ilEx({w:ipMt.slice(2,4),ja:'御名が聖とされますように。',n:`${E('ይትቀደስ')} は受動形の接続法で、主語は3人称男性単数の「御名」です。続く節でも、${E('ትምጻእ')} ${stressed('təmṣāʾ',2)}「来ますように」、${E('ወይኩን')} ${stressed('wa-yəkun',2)}「そして成りますように」と、接続法で願いを述べます。`});
 const TX2=[
