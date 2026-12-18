@@ -20,7 +20,7 @@ const Quest=(()=>{
  const pool=(z='mixed')=>phrases.filter(c=>c.wg?.length&&c.ar&&c.ja&&c.lat&&window.CairoAudio?.[c.lat]?.length===2&&(z==='mixed'||(z==='basic'?c.group<8:z==='nubia'?c.group>=8&&c.group<=10:less[c.group]?.series===z)));
  function unique(arr){const seenAr=new Set(),seenJa=new Set();return arr.filter(c=>{const a=norm(c.ar),j=norm(c.ja);if(seenAr.has(a)||seenJa.has(j))return false;seenAr.add(a);seenJa.add(j);return true})}
  function questions(z,n=8,retry=null,kind='mixed',adventure=false){
-  const all=pool(z),base=adventure&&z==='dig'?all.filter(c=>book.protagonist==='female'?c.protagonist==='female':!c.protagonist):all, priority=c=>Math.min(20,Math.max(0,Number(book.weak[c.id])||0));
+  const all=pool(z),base=adventure&&['dig','coptic'].includes(z)?all.filter(c=>book.protagonist==='female'?c.protagonist==='female':!c.protagonist):all, priority=c=>Math.min(20,Math.max(0,Number(book.weak[c.id])||0));
   const list=retry?retry.map(id=>base.find(c=>c.id===id)).filter(Boolean):mix(base).sort((a,b)=>priority(b)-priority(a));
   return unique(list).slice(0,n).map((c,i)=>{
    const local=base.filter(x=>x.group===c.group&&x.id!==c.id);
@@ -52,7 +52,7 @@ const Quest=(()=>{
   safeStore();screen='result';
  }
  function next(){if(!round||round.qs[round.at].choice===null)return;if(round.at+1>=round.qs.length)finish();else round.at++}
- function characterChoice(){return `<div class="qHeading"><h2>主人公を選ぶ</h2><div class="qModes" aria-label="主人公">${[['male','男性調査者'],['female','女性調査者']].map(([p,l])=>action('protagonist',l,'qMode '+(book.protagonist===p?'current':''),`data-protagonist="${p}" aria-pressed="${book.protagonist===p}"`)).join('')}</div></div><p>一人称視点の調査者役です。学習記録は共通。女性調査者を選ぶと発掘区の冒険で女性の自己表現と女性に向けた発話を練習します。他の区の既存の表現は元の文法上の性を保ちます。${book.protagonist==='female'?' <a class="textbtn" href="#talk/78">女性調査者の発掘会話へ</a>':''}</p>`}
+ function characterChoice(){return `<div class="qHeading"><h2>主人公を選ぶ</h2><div class="qModes" aria-label="主人公">${[['male','男性調査者'],['female','女性調査者']].map(([p,l])=>action('protagonist',l,'qMode '+(book.protagonist===p?'current':''),`data-protagonist="${p}" aria-pressed="${book.protagonist===p}"`)).join('')}</div></div><p>一人称視点の調査者役です。学習記録は共通。女性調査者を選ぶと発掘区と教会・修道院の冒険で女性の自己表現と女性に向けた発話を練習します。他の3区の既存表現は元の文法上の性を保ちます。${book.protagonist==='female'?' <a class="textbtn" href="#talk/78">女性調査者の発掘会話へ</a> <a class="textbtn" href="#talk/80">女性調査者の修道院会話へ</a>':''}</p>`}
  function menu(){
   return `<div class="questShell"><section class="qHero"><div><span class="qTiny">MASRI / FIELD MISSIONS</span><h1>言葉でエジプトを旅する</h1><p>1回8問。聞く、声に出す、選ぶ。苦手な表現が次の冒険に戻ってきます。</p><div class="qFlex">${action('start','今すぐ8問','qBtn gold','data-z="mixed"')}${action('adventure','3D アドベンチャー','qBtn glass')}</div></div><div class="qMedal"><small>探索スタンプ</small><strong>${zones.filter(z=>book.stamps[z.id]).length}<span> / 5</span></strong><small>完了ラウンド ${book.rounds}</small></div></section>
    ${characterChoice()}<div class="qHeading"><h2>トレーニングを選ぶ</h2><div class="qModes" aria-label="出題形式">${[['mixed','ミックス'],['listen','聞き取り'],['recall','発話・想起']].map(([m,l])=>action('mode',l,'qMode '+(mode===m?'current':''),`data-mode="${m}" aria-pressed="${mode===m}"`)).join('')}</div></div>
