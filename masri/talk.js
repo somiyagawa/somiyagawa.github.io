@@ -20,7 +20,7 @@ const Talk=(()=>{
  }
  const end=()=>!!turn().end||pos===pool[at].turns.length-1;
  const script=(c)=>`<div class="talkLine">${typeof genderTag==='function'?genderTag(c):''}${lineWords(c,'spoken',true)}<div class="tFull latin">${c.lat}</div><p class="translation">${c.ja}</p></div>`;
- const pron=c=>`<div class="listenbar">${sound(c,false,true)}${sound(c,true,true)}</div>`;
+ const pron=(c,history=false)=>`<div class="listenbar">${sound(c,false,true)}${sound(c,true,true)}${typeof inlineVoicePicker==='function'?inlineVoicePicker(c,history):''}</div>`;
  const nav=()=>`<div class="talkNav">${pool.map((s,i)=>link('talk/'+i,ic(state.talks?.includes(i)?'check':['chat','mic','map','sound','phones'][i]||'chat',18)+s.title,i===at?'now':'')).join('')}</div>`;
  const length=()=>{const last=pool[at].turns.findIndex(r=>branch&&r.alternative?.end);return last<0?pool[at].turns.length:last+1};
  const church=()=>pool[at].series==='coptic';
@@ -48,7 +48,7 @@ const Talk=(()=>{
   <h2>${t.cue}</h2>
   ${t.photo!=null?`<div class="talkpic">${photo(t.photo)}</div>`:''}
   <div id="promptScript" ${cued?'':'hidden'}>${script(c)}${pron(c)}</div>
-  <div class="sourceHint">${typeof voicePicker==='function'?voicePicker():voiceLabel()}</div>
+  <div class="sourceHint voiceStatus" ${cued?'hidden':''}>${voiceLabel()}</div>
   <div class="method" aria-label="練習方法">${[['voice','音声認識'],['local','録音のみ'],['type','手入力']].map(([k,label])=>btn('method',label,method===k?'sel':'',`data-method="${k}" aria-pressed="${method===k}"`)).join('')}</div>
   <div id="micro">${micro()}</div>
   <div id="response" role="status">${via==='voice'||via==='type'?`<span>${via==='type'?'入力した文':'認識した文'}</span>${ar(esc(heard))}`:''}</div>
@@ -74,7 +74,7 @@ const Talk=(()=>{
    <div id="takeaway" ${caption?'':'hidden'}>${memory(t.tip,'ここに注目')}</div>
    <div class="line">${btn('continue',end()?'会話を振り返る':digging()?'次の発話へ':'次の質問へ','primary')}${(pool[at].turns[pos].alternative&&!pool[at].turns[pos].alternative.ask)?btn('variant','別の返答を試す','outline'):''}</div></div>`
  }
- function historyHtml(){return history.map(({ask,reply},i)=>`<div class="past"><div class="over">${pad(i+1)}　宮川先生</div>${script(ask)}${pron(ask)}<div class="over">${person()}</div>${script(reply)}${pron(reply)}</div>`).join('')}
+ function historyHtml(){return history.map(({ask,reply},i)=>`<div class="past"><div class="over">${pad(i+1)}　宮川先生</div>${script(ask)}${pron(ask,true)}<div class="over">${person()}</div>${script(reply)}${pron(reply,true)}</div>`).join('')}
  function summary(){
   return `<div class="panel session recap"><div class="over">会話の振り返り</div><h2>「${pool[at].title}」の${history.length}往復を練習しました</h2><p>今度は例文を隠し、${person()}の返答だけを聞いてみましょう。</p>
   <div class="line">${at===3?link('sounds/24','六つの返事を聞き分ける','outline'):''}${btn('retryTalk','例文を隠して再挑戦','primary')}${pool.findIndex((v,j)=>j>at&&v.series===pool[at].series)>=0?link('talk/'+pool.findIndex((v,j)=>j>at&&v.series===pool[at].series),'次の場面','outline'):digging()?link('dig','発掘編へ','outline'):travelling()?link('travel','旅行編へ','outline'):link(church()?'coptic':'nubia',church()?'訪問編へ':'調査編へ','outline')}</div>
@@ -184,7 +184,8 @@ const Talk=(()=>{
    case 'againTurn':phase='ask';refresh();break;
    case 'continue':
     if(phase!=='answer')return;
-    history.push({ask:data(turn().ask),reply:replyFor(turn().reply)});
+    const remember=c=>({...c,voice:typeof genderVoice==='function'?(genderVoice(c)||currentVoice()):c.voice});
+    history.push({ask:remember(data(turn().ask)),reply:remember(replyFor(turn().reply))});
     if(end()){done=true;state.talks??=[];if(!state.talks.includes(at))state.talks.push(at);save(true)}
     else{pos++;phase='ask'}
     refresh();if(done)window.scrollTo(0,0);break;

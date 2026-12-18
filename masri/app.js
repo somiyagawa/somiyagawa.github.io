@@ -105,7 +105,20 @@ const bar=(a,b)=>`<div class="meter" role="progressbar" aria-label="進捗" aria
 const ar=(text,cls='')=>`<bdi class="arab ${cls}" lang="ar-EG" dir="rtl">${text}</bdi>`;
 const mark=c=>`<button class="icon star ${state.stars.includes(c.id)?'saved':''}" data-act="star" data-id="${c.id}" aria-pressed="${state.stars.includes(c.id)}" title="保存・解除" aria-label="カードを保存">${ic('mark',22,state.stars.includes(c.id))}</button>`;
 const sound=(c,slow=false,full=false)=>btn('play',ic(slow?'turtle':'speaker',full?20:22)+(full?(slow?'ゆっくり':'発音を聞く'):''),`voice ${full?'soft':'icon'} ${slow?'slow':''}`,`data-ar="${esc(c.ar)}" data-lat="${esc(c.lat)}" data-voice="${genderVoice(c)}" data-rate="${slow?0.68:1}" aria-label="${esc(c.lat)} を${slow?'ゆっくり':''}再生" title="${slow?'ゆっくり・0.68倍':'通常速度'}"`);
-const controls=c=>`<div class="line middle">${sound(c,false,true)}${sound(c,true,true)}</div>`;
+// Local two-button selector next to playback; the same state drives the current lesson.
+function inlineVoicePicker(c,history=false){
+ const reviewed=c?.genderLabel&&!c.genderLabel.startsWith('固定')&&GenderData[c.id];
+ const fixed=genderVoice(c);
+ const glyph=id=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${id==='cairo-f'?'<circle cx="12" cy="8" r="5.5"/><path d="M12 13.5v9M8 19h8"/>':'<circle cx="9" cy="15" r="5.5"/><path d="m13 11 8-8m-7 0h7v7"/>'}</svg>`;
+ const name=id=>id==='cairo-f'?'女声':'男声';
+ if(history||(!reviewed&&fixed)||(reviewed?.kind==='recipient'&&c.voice)||c?.genderLabel?.startsWith('固定')){
+  return fixed?`<span class="nearVoiceFixed" title="この例文の役・語形に合わせた固定音声">${glyph(fixed)}${name(fixed)}・固定</span>`:'';
+ }
+ const kind=reviewed?.kind==='recipient'?'聞き手の男女形':reviewed?'話者の男女形':'音声のみ';
+ const hint=reviewed?.kind==='recipient'?'聞き手の性に合わせた語形と選択した合成音声を切り替えます。話者と聞き手の性は独立です。':reviewed?'例文・逐語4段・音声の男女を一緒に切り替えます。':'この例文は音声のみ切替。語形が共通、または男女の対照形は未校訂です。';
+ return `<div class="nearVoice" role="group" aria-label="女声・男声の切替：${kind}" title="${hint}"><span class="nearVoiceLabel">${kind}</span><div class="nearVoiceButtons">${['cairo-f','cairo-m'].map(id=>btn('pickVoice',glyph(id)+`<span>${name(id)}</span>`,'nearVoiceBtn '+(id===currentVoice()?'sel':''),`data-id="${id}" aria-label="${name(id)}に切替" aria-pressed="${id===currentVoice()}"`)).join('')}</div></div>`;
+}
+const controls=c=>`<div class="line middle">${sound(c,false,true)}${sound(c,true,true)}${inlineVoicePicker(c)}</div>`;
 const memory=(s,label='覚え方')=>`<div class="memory"><h4>${ic('bulb',19)}${label}</h4>${s}</div>`;
 const noteBox=(s)=>`<div class="notebox">${s}</div>`;
 const ext=(url,txt)=>`<a href="${url}" target="_blank" rel="noreferrer noopener">${txt}</a>`;
@@ -151,7 +164,7 @@ function home(nubia=false){
 
 
 function viewCard(c,showJa=true){return `<div class="cardtext">${genderTag(c)}${lineWords(c,'major',!modal.open&&page!=='field'&&page!=='words'&&page!=='saved'?true:'audio')}${c.ipa?`<div class="ipa">${c.ipa}</div>`:''}${c.wg&&showJa?`<h3>${c.ja}</h3>`:''}${controls(c)}${!modal.open&&page!=='field'&&page!=='words'&&page!=='saved'?readingButtons():''}</div>`}
-function examples(arr){return `<div class="exlist">${arr.map(c=>`<div class="example"><div class="grow">${lineWords(c,'exwords',page==='grammar'||page==='sounds'?true:'audio')}${c.ipa?`<div class="ipa">${c.ipa}</div>`:''}${c.wg?`<p>${c.ja}</p>`:''}</div><div class="line">${sound(c)}${sound(c,true)}</div></div>`).join('')}</div>`}
+function examples(arr){return `<div class="exlist">${arr.map(c=>`<div class="example"><div class="grow">${lineWords(c,'exwords',page==='grammar'||page==='sounds'?true:'audio')}${c.ipa?`<div class="ipa">${c.ipa}</div>`:''}${c.wg?`<p>${c.ja}</p>`:''}</div><div class="line">${sound(c)}${sound(c,true)}${inlineVoicePicker(c)}</div></div>`).join('')}</div>`}
 function recorder(){
  return `<div class="recorder">${btn("record",ic("mic",18)+"自分の発音を録る","outline")}<small>最長15秒。この画面を離れると消えます。</small><div class="recorded"></div></div>`
 }
@@ -199,7 +212,7 @@ function digQuestion(){
  const r=digRun,i=r.lesson,n=r.order.length;
  if(r.at===n)return `<h2>最初の回答で ${r.right} / ${n} 問正解</h2><p>${less[i].series==='dig'?'次は文字資料の担当として、同じ内容を声に出して伝えてみましょう。':'次は同じ場面で、聞き取った表現を声に出して使ってみましょう。'}</p><div class="line">${link('talk/'+digTalk(i),'会話に進む')}${btn('digRetry','もう一度聞く','outline')}${link(endlink(i),seriesBack(i)+'の一覧','textbtn')}</div>`;
  const q=r.order[r.at],c=phrase(i,q.n);
- return `<div class="over">第${r.at+1}問 / 全${n}問</div><h2>${q.question}</h2><div class="line">${[1,.68].map(rate=>btn('play',ic(rate===1?'speaker':'turtle')+(rate===1?'音声を聞く':'ゆっくり'),'voice soft',`data-rate="${rate}" data-lat="${esc(c.lat)}" data-voice="${genderVoice(c)}"`)).join('')}</div>
+ return `<div class="over">第${r.at+1}問 / 全${n}問</div><h2>${q.question}</h2><div class="line">${[1,.68].map(rate=>btn('play',ic(rate===1?'speaker':'turtle')+(rate===1?'音声を聞く':'ゆっくり'),'voice soft',`data-rate="${rate}" data-lat="${esc(c.lat)}" data-voice="${genderVoice(c)}"`)).join('')}${inlineVoicePicker(c)}</div>
  <div class="choices">${q.answers.map((x,k)=>btn('digAnswer',x,'choice '+(r.miss.has(k)?'no':r.passed&&k===q.correct?'ok':''),`data-i="${k}" ${r.passed||r.miss.has(k)?'disabled':''}`)).join('')}</div>
  <div aria-live="polite">${r.passed?`<div class="result ok"><b>正解</b><p>${q.why}</p></div>${lineWords(c,'exwords',true)}<p>${c.ja}</p><div class="line">${btn('digNext',r.at===n-1?'結果を見る':'次の問題')}${link('lesson/'+i+'/'+q.n,'表現を確認','textbtn')}</div>`:r.miss.size?'<p class="error">もう一度、低速で聞いてみましょう。</p>':''}</div>`
 }
@@ -272,7 +285,7 @@ function frictionLesson(t){
  const line=a=>({ar:a[0],lat:a[1],wg:a[2].split('|'),ja:a[3]});
  const request=line(scene[0].alternative.reply),reply=line(scene[1].alternative.ask);
  return `<h3>同じ ā で比べる</h3><p class="fine">三つとも発音練習用の音節です。下の日本語は発音のコツです。無印のハは h、上付きの ḥ と ḫ はそれぞれ別の子音を示します。</p>
- <div class="hSounds">${t.examples.slice(0,3).map(c=>`<div>${lineWords(c,'exwords',true)}<div class="line middle">${sound(c)}${sound(c,true)}</div></div>`).join('')}</div>
+ <div class="hSounds">${t.examples.slice(0,3).map(c=>`<div>${lineWords(c,'exwords',true)}<div class="line middle">${sound(c)}${sound(c,true)}${inlineVoicePicker(c)}</div></div>`).join('')}</div>
  <div class="earTask"><h3>音だけで選ぶ</h3><p class="fine">最初の3問は音節、後半は調査で使う単語です。合成音で迷ったら、ゆっくり再生してみましょう。</p><div id="frictionTrial" aria-live="polite">${frictionTurn(t)}</div></div>
  <h3>協力者からの依頼</h3>${examples([request])}
  <p>imsaḥ-u は男性一人への命令形に「それを」を付けた形。min faḍlak で「お願いします」と添えます。</p>
@@ -1775,7 +1788,7 @@ function mediaLesson(t){
  ${examples(t.examples.slice(2,4))}
  <p>law samaḥt は男性一人に、law samaḥti は女性一人に「すみませんが」。小さい ㇳ は母音を付けずに止める t、ティは ti です。後ろの aḫallī-ha は変わりません。</p>
  <h3>写真を「消す」ときの ḥ と h</h3>
- <div class="mediaPair">${pair.map((c,i)=>`<div><b>${i?'同化した読み':'形を確かめる読み'}</b>${lineWords(c,'exwords',true)}<div class="line middle">${sound(c)}${sound(c,true)}</div></div>`).join('')}</div>
+ <div class="mediaPair">${pair.map((c,i)=>`<div><b>${i?'同化した読み':'形を確かめる読み'}</b>${lineWords(c,'exwords',true)}<div class="line middle">${sound(c)}${sound(c,true)}${inlineVoicePicker(c)}</div></div>`).join('')}</div>
  <p>amsaḥ-ha は「私が消す」と「それを」の境目で ḥ と h が接します。上付きの ḥ が付く ㇵ は咽頭の摩擦だけ。次のハまで ḥ にそろうと、摩擦を長く保つ amsaḥḥa になります。間に母音を入れません。どちらの読みでも写真を指します。</p>
  <div class="earTask"><h3>耳で調査票を埋める</h3>
  <p>録音と写真が一つずつある場面です。質問を聞き、相手と資料を一つずつ選びます。各欄の初答を別々に採点します。</p>
@@ -1821,7 +1834,7 @@ function recordingLesson(t){
  ${examples([{ar:ask[0],lat:ask[1],wg:ask[2].split('|'),ja:ask[3]}])}
  <p>自分の動作を尋ねる aḫallī-h「私がそれを残す」と amsaḥ-u「私がそれを消す」。協力者の返事では、男性一人に向けた命令形になります。</p>
  <h3>同じ「それを」、違う語尾</h3>
- <div class="hSounds">${t.examples.slice(0,3).map((c,i)=>`<div><b>${['長母音の後に -h','同じ語で h が脱落','子音の後に -u'][i]}</b>${lineWords(c,'exwords',true)}<div class="line middle">${sound(c)}${sound(c,true)}</div></div>`).join('')}</div>
+ <div class="hSounds">${t.examples.slice(0,3).map((c,i)=>`<div><b>${['長母音の後に -h','同じ語で h が脱落','子音の後に -u'][i]}</b>${lineWords(c,'exwords',true)}<div class="line middle">${sound(c)}${sound(c,true)}${inlineVoicePicker(c)}</div></div>`).join('')}</div>
  <p>どれも最後の文字は同じです。男性名詞 tasgīl を受ける三人称男性単数の接尾代名詞です。ḫallī-h の h はゆっくり、または強調して言うときに現れやすく、落ちても最後の ī に強勢が残ります。ㇵ は息だけ。imsaḥ-u の ḥ は語根 m–s–ḥ の一部です。</p>
  <p class="fine">音声はカイロ口語の合成例です。最初の二つは h の有無を指定して合成しました。低速ボタンは同じ音声を引き伸ばします。</p>
  <div class="earTask"><h3>協力者の返事を聞く</h3><p>前半は動作、後半は発話全体の意味を選びます。後半の返事はそれぞれ別の設問です。</p><div id="frictionTrial" aria-live="polite">${frictionTurn(t)}</div></div>
@@ -1864,7 +1877,7 @@ function frictionAction(action,x){
 function recipientItem(c){
  const target=wordParts(c)[c.word];
  const row=lineWords(c,'exwords',true).replace('>'+target.lat+'</bdi>','>'+target.lat.slice(0,-c.ending.length+1)+'<strong class="heardEnd">'+c.ending.slice(1)+'</strong></bdi>');
- return `<div class="suffixItem"><div><b>${c.to}</b><span>${c.ending}</span></div><div class="grow">${row}</div><div class="line">${sound(c)}${sound(c,true)}</div></div>`
+ return `<div class="suffixItem"><div><b>${c.to}</b><span>${c.ending}</span></div><div class="grow">${row}</div><div class="line">${sound(c)}${sound(c,true)}${inlineVoicePicker(c)}</div></div>`
 }
 function recipientLesson(t){
  const a=t.examples;
@@ -1977,7 +1990,7 @@ function results(){
  const total=paged&&full.length>pageSize?(wordPage*pageSize+1)+'〜'+(wordPage*pageSize+arr.length)+' / '+full.length:full.length;
  return (page==='words'&&(collections[range]?.file==='academic'||collections[range]?.file==='advancedVocab')?'<p class="notebox">研究用語には大学や資料館で使う改まった語も含みます。特に ق は語や話者、改まりの程度で q と ʔ の間に揺れがあります。</p>':'')+`<div class="sectionrow totals"><span aria-live="polite">${total} 件</span>${readingButtons()}${arr.length&&page==='words'?btn('quizWords',ic('target',17)+'単語テスト','textbtn')+btn('practice','全'+full.length+'語を練習','textbtn','data-set="search"'):arr.length?btn('practice',ic('cards',18)+'この範囲を練習','textbtn','data-set="search"'):''}</div>`+(!arr.length?`<div class="panel empty">${page==='saved'?'カードのしおりを押すと、ここに集まります。':'一致するカードがありません。'}<div>${page==='saved'?link('field','フレーズを探す','outline'):btn('reset','条件をクリア','outline')}</div></div>`:`<div class="resultgrid">${arr.map(c=>`<article class="panel mini"><div class="sectionrow"><span class="muted">${c.tag}</span>${mark(c)}</div>
  <div class="openCard">${lineWords(c,'gridwords','audio')}${c.wg?`<b>${c.ja}</b>`:''}</div>
- <div class="sectionrow"><div class="line">${sound(c)}${sound(c,true)}</div>${btn('show',page==='field'?'大きく表示':'覚え方を見る','textbtn cardOpenDetails',`data-id="${c.id}"`)}</div></article>`).join('')}</div>${paged?turnPage(full.length):''}`)
+ <div class="sectionrow"><div class="line">${sound(c)}${sound(c,true)}${inlineVoicePicker(c)}</div>${btn('show',page==='field'?'大きく表示':'覚え方を見る','textbtn cardOpenDetails',`data-id="${c.id}"`)}</div></article>`).join('')}</div>${paged?turnPage(full.length):''}`)
 }
 function updateResults(resetPage=true){
  syncWordPath();
@@ -2191,7 +2204,7 @@ function voicePicker(){
  return `<div class="cairoPicker" role="group" aria-label="教材で使う声">${[['cairo-f','女性（女声）'],['cairo-m','男性（男声）']].map(([id,name])=>btn('pickVoice',`<span class="voiceChoiceName">${ic('speaker',17)}${name}</span><span class="voiceChoiceStatus">${id===currentVoice()?'選択中':'切替'}</span>`,id===currentVoice()?'sel':'',`data-id="${id}" aria-pressed="${id===currentVoice()}"`)).join('')}</div>`
 }
 function voiceDock(){
- return `<aside class="globalVoice voiceDock" aria-label="音声・話者の切替"><div class="voiceDockTitle"><strong>音声・話者の切替</strong><small>カイロ口語</small></div>${voicePicker()}<small class="voiceDockHint">校訂済みの男女形も切替。固定の役・実録音はそのまま。</small></aside>`
+ return `<aside class="globalVoice voiceDock" aria-label="音声・話者の切替"><div class="voiceDockTitle"><strong>音声・話者の切替</strong><small>カイロ口語</small></div>${voicePicker()}<small class="voiceDockHint">再生横の ♀・♂ でも切替。固定の役・実録音はそのまま。</small></aside>`
 }
 function switchVoice(id,b){
  if(!Talk.ready()||!['cairo-m','cairo-f'].includes(id)||id===currentVoice())return;
@@ -2216,7 +2229,8 @@ function switchVoice(id,b){
   modal.scrollTop=scroll;
  }
  applyKana();updateVoice();
- if(b&&!b.isConnected)$(`${modal.open?'#modal':'.voiceDock'} [data-act="pickVoice"][data-id="${id}"]`)?.focus({preventScroll:true});
+ if(b&&!b.isConnected&&page==='lesson'&&!modal.open&&b.closest?.('.nearVoice'))$('#lessonVoiceContent .nearVoice [data-id="'+id+'"]')?.focus({preventScroll:true});
+ else if(b&&!b.isConnected)$(`${modal.open?'#modal':'.voiceDock'} [data-act="pickVoice"][data-id="${id}"]`)?.focus({preventScroll:true});
 }
 const localRecordings={"ana": ["0", "LL-Q29919_(arz)-السيدة_بنجر-أَنَا.wav"], "inta": ["7", "LL-Q29919_(arz)-السيدة_بنجر-إِنْتَ.wav"], "inti": ["8", "LL-Q29919_(arz)-السيدة_بنجر-إِنْتِي.wav"], "iḥna": ["5", "LL-Q29919_(arz)-السيدة_بنجر-إِحْنَا.wav"], "aywa": ["4", "LL-Q29919_(arz)-السيدة_بنجر-أَيْوَه.wav"], "ʕāyiz": ["10", "LL-Q29919_(arz)-السيدة_بنجر-عَاْيِز.wav"], "aw": ["2", "LL-Q29919_(arz)-السيدة_بنجر-أَوْ.wav"], "ayy": ["3", "LL-Q29919_(arz)-السيدة_بنجر-أَيّ.wav"], "awwil": ["1", "LL-Q29919_(arz)-السيدة_بنجر-أَوِّل.wav"], "inn": ["6", "LL-Q29919_(arz)-السيدة_بنجر-إِنّ.wav"]};
 function nativeButton(c){
@@ -2225,7 +2239,7 @@ function nativeButton(c){
 }
 function voicePage(){
  const demo=[phrase(0,0),phrase(0,1),...sounds[0].examples.slice(0,2),phrase(2,0)];
- const row=(c,live=false)=>`<div class="cairoRow"><div class="grow">${lineWords(c,'exwords',true)}${wordParts(c).length>1?`<p>${c.ja}</p>`:''}</div><div class="line">${live?nativeButton(c):''}${sound(c)}${sound(c,true)}</div></div>`;
+ const row=(c,live=false)=>`<div class="cairoRow"><div class="grow">${lineWords(c,'exwords',true)}${wordParts(c).length>1?`<p>${c.ja}</p>`:''}</div><div class="line">${live?nativeButton(c):''}${sound(c)}${sound(c,true)}${inlineVoicePicker(c)}</div></div>`;
  const recorded=Object.keys(localRecordings).map(lat=>vocab.find(w=>w.lat===lat));
  return head('CAIRO','カイロ口語の音声','画面下の大きなボタンでいつでも男性・女性を切替できます。校訂済みの自称表現は文字・翻字・グロス・音声が一緒に変わります。',link('listen',ic('phones',18)+'会話の録音','outline'))+
  `<div class="columns cairoColumns"><section class="panel study"><h2>教材で使う声</h2>${voicePicker()}
