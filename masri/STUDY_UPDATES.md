@@ -850,9 +850,17 @@
 - 99読み・198固有クリップ追加。計5,130読み・10,236固有カイロ口語合成音声、男女2声・低速0.68倍。標準アラビア語への自動切替なし。逐語対応と音源、旧ID、設定保存・再生処理、会話とゲームの回帰テストを検証。実端末での男女切替と母語話者による全音声実聴は未確認（ローカルブラウザ実行ファイル不在）。全固定例の男女対照・通常会話での聞き手の性の再校訂は今後の課題。
 - 累積88課・974表現・82会話・発音ラボ47、訪問編39課、旅行編27課、発掘編11課。次回は発掘編12（寸法・厚さ・口径候補）、併せて未確認の性別表現を校訂。
 
+### 2026-12-18 23:03 JST — 発掘編12：土器片の寸法・厚さ・口径推定と未確定値の記録
+
+- 発掘編12（#lesson/88/0、#talk/82、#diglisten/88）を追加。12表現・6往復の架空会話、逐語4段と特殊カタカナ、全単語クリック、通常／低速音声、記憶術、聞き取り3問、能動発話・復習導線。長さ・幅・位置を明記した厚さ、容器口径の推定と実測、空欄の扱いを個別に確認する。kām、単独用数詞＋単位、taʔrīban／biẓ-ẓabṭ、mumkin＋未完了形を復習。数値は教材用架空例で、実物の取扱い・測定法・単位・記録方針を断定しない。カイロ口語の作例でありノビーン語・コプト語・地域方言と区別する。
+- [AERA Manual of Egyptian Pottery II, p.10（口径・壁厚の別欄、cm単位）](https://aeraweb.org/wp-content/uploads/2022/08/AERA_PotteryManual_vol2_revised.pdf#page=21)、[CIfA：土器記録（口径、測定位置と単位は記録目的により異なる）](https://archaeologists.net/work/toolkits/pottery/approaches-recording)、[東京外国語大学：男女への命令形](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/053.html)、[東京外国語大学：女性形](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/026.html)、[東京外国語大学：数詞＋単位](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/088.html)、[Zaza-Gain & Cabon：ʔās／yiʔīs（測る）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=151)、[Zaza-Gain & Cabon：ṭūl（長さ）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=111)、[Zaza-Gain & Cabon：ʕarḍ（幅）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=116)、[Zaza-Gain & Cabon：somk（厚さ）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=87)、[Zaza-Gain & Cabon：ʔoṭr（直径、辞書 [q]oṭr）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=146)、[Zaza-Gain & Cabon：taʔrīban（およそ）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=258)、[Zaza-Gain & Cabon：biẓ-ẓabṭ（正確に）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=105)、[Zaza-Gain & Cabon：mitʔakkid（確信する）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=14)、[Zaza-Gain & Cabon：maʔās（寸法）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=151)、[Zaza-Gain & Cabon：santīmetr（測定用のメートル・センチメートル関連語）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=88)、[Zaza-Gain & Cabon：noṣṣ（半分）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=175)、[Zaza-Gain & Cabon：taʔdīr（推定）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=142) を照合。AERAの記録項目に従い口径と器壁厚の欄を区別し、CIfAの比較資料から記録法・単位が調査ごとに異なることを説明。発話の専門的用語・略語の地域的な実際の読みは現地話者で追加確認が必要。
+- 既存の男性／女性ボイス切替を維持。miḥtāg／miḥtāga、mitʔakkid／mitʔakkida と男性／女性への呼びかけ4例の明示的対を追加（計95対）。性に依存しない一人称動詞、物の性の一致は変更しない。女性主人公の発掘区に12表現追加し、既存の男性主人公・学習記録IDを保つ。
+- 新規33読み・66固有クリップ、計5,163読み・10,302固有カイロ口語合成音声、男女2声・低速0.68倍、話者実録音10点、16,016逐語項。旧88課・82会話・47ラボ、旧音声キーと格納位置を保持。build、validate、check-dialogues、check-course、check-arrows、check-voice、check-gender、check-quest、JS構文、新規66 MP3の復号と日本語フォントの追加字形を検査。標準アラビア語への切替なし。母語話者の実聴校訂・本人端末の再生と3D表示は未確認。
+- 累積89課・986表現・83会話・発音ラボ47、訪問編39課、旅行編27課、発掘編12課、ゲーム5拠点。次回は訪問編40（資料のデジタル目録・画像番号と照会方法を確認する。既存課との重複を点検）。続いて旅行編28、発掘編13（実測・推定値と図面・写真の対応）を交互に拡充し、発掘編20課以上を目標にする。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編27課、訪問編39課（指定20場面＋補足19課）、発掘編11課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は発掘編12（土器片の寸法・厚さ・口径候補を記録する）。続いて訪問編40、旅行編28を交互に拡充し、発掘編20課以上を目標にする。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編27課、訪問編39課（指定20場面＋補足19課）、発掘編12課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は訪問編40（資料のデジタル目録・画像番号と照会方法を確認する。既存課との重複を点検）。続いて旅行編28、発掘編13（実測・推定値と図面・写真の対応）を交互に拡充し、発掘編20課以上を目標にする。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
