@@ -212,6 +212,14 @@ label.tog input{width:20px;height:20px;accent-color:var(--red)}
 #ccTab td::before{content:attr(data-place);display:block;color:var(--mut);font-size:13px}
 }
 .cc td .eth{font-size:24px;display:block;line-height:1.2}
+#numWords th,#numWords td{text-align:center;vertical-align:middle}
+#numWords td:first-child{color:var(--mut);width:16%}
+#numWords td:not(:first-child){width:42%}
+#numWords .eth{display:block;line-height:1.5}
+#numWords .tr{font-size:19px}
+#numWords .kana{font-size:15px;color:var(--ink)}
+#numWords .kana b{color:var(--red)}
+#numGender button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:white}
 .numgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.4em,1fr));gap:8px}
 .numgrid div{border:1px solid var(--line);border-radius:10px;text-align:center;padding:6px;background:var(--bg)}
 .numgrid .eth{font-size:30px;display:block}
@@ -1107,11 +1115,13 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 </div>
 </div>
 <h3>数詞 1〜10</h3>
-<p>数字は数を表す記号、数詞は数を表すことばです。表では男性名詞を数えるときの代表的な形を比べます。最後の字に注目しましょう。「1」では <span class="eth">ዱ</span> が対格で <span class="eth">ደ</span> に、「2」から「10」では <span class="eth">ቱ</span> が <span class="eth">ተ</span> に変わります。</p>
-<div class="scroll"><table class="tbl stack" id="numWords"><thead><tr><th>数字</th><th>対格以外</th><th>対格</th><th>数値</th></tr></thead><tbody></tbody></table></div>
-<p class="small mut">対格以外の形は最後の音節を強く読みます。対格の強勢位置には異説があるため、下線を付けていません。</p>
+<p>数字は数を表す記号、数詞は数を表すことばです。数える名詞の性を選び、対格になると最後の字がどう変わるか比べましょう。表には代表的な形を一つずつ示します。</p>
+<div class="chips" id="numGender" role="group" aria-label="数える名詞"><button class="chip" type="button" aria-controls="numWords" aria-pressed="true">男性名詞</button><button class="chip" type="button" aria-controls="numWords" aria-pressed="false">女性名詞</button></div>
+<p id="numChange" aria-live="polite">「1」では <span class="eth">ዱ</span> が対格で <span class="eth">ደ</span> に、「2」から「10」では <span class="eth">ቱ</span> が <span class="eth">ተ</span> に変わります。</p>
+<div class="scroll"><table class="tbl" id="numWords" aria-label="男性名詞を数える形"><thead><tr><th scope="col">数字</th><th scope="col">対格以外</th><th scope="col">対格</th></tr></thead><tbody></tbody></table></div>
+<p class="small mut"><a href="#sounds">「発音」</a>と同じく、基数詞は対格でも最後の音節を強く読む方式を採ります。対格で後ろから2音節目を強く読む説もあります。<span data-fixed>（Mittwoch 1926, 43頁に基づく Tropper &amp; Hasselbach-Andee 2021, §3.5.2（4）、§4.3.1.1、101頁と注110。）</span></p>
 <p><b>「1」と「2」</b>　女性名詞を数える「1」は <span class="eth">አሐቲ</span> <span class="tr">ʾaḥatt<span class="stress">i</span></span> です。「2」には女性形 <span class="eth">ክልኤቲ</span> <span class="tr">kəlʾet<span class="stress">i</span></span> がありますが、短い形 <span class="eth">ክልኤ</span> <span class="tr">kəlʾ<span class="stress">e</span></span> と <span class="eth">ክልኤቱ</span> <span class="tr">kəlʾet<span class="stress">u</span></span> は男性名詞にも女性名詞にも使えます。</p>
-<p><b>「3」から「10」</b>　対格以外では、男性名詞には <span class="tr">-tu</span> の付く形、女性名詞にはそれが付かない形を使い分けるのが基本です（性の極性）。「3」なら順に <span class="eth">ሠለስቱ</span> <span class="tr">śalast<span class="stress">u</span></span> と <span class="eth">ሠላስ</span> <span class="tr">śal<span class="stress">ā</span>s</span> です。ただし実際の文献では、女性名詞にも <span class="tr">-tu</span> の付く形をよく使います。</p>
+<p><b>「3」から「10」</b>　対格以外では、男性名詞には <span class="tr">-tu</span> の付く形、女性名詞にはそれが付かない形を使うのが基本です（性の極性）。「3」なら順に <span class="eth">ሠለስቱ</span> <span class="tr">śalast<span class="stress">u</span></span> と <span class="eth">ሠላስ</span> <span class="tr">śal<span class="stress">ā</span>s</span> です。ただし実際の文献では、女性名詞にも <span class="tr">-tu</span> の付く形をよく使います。</p>
 <p class="small mut" data-fixed>「2」「5」「6」「10」の重子音の有無には資料による違いがあります。この表では、ክልኤቱ の ቱ、ኀምስቱ の ም、ስድስቱ の ድ、ዐሠርቱ の ሠ の子音を重ねません。数詞の形と強勢は Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）§4.3.1、100–102頁を参照。</p>
 <h3>「12」を「10 と 2」に分けて読む</h3>
 <p>11〜19は、十の後に一の位を置きます。多くの場合、その間に <span class="eth">ወ</span> <span class="tr">wa-</span>「そして」が入ります。次の二つの「十二人」で、十と二の最後の字を見比べてください。</p>
@@ -1870,6 +1880,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <p><b>参考文献</b>　T. O. Lambdin, <i>Introduction to Classical Ethiopic (Geʿez)</i>, Harvard Semitic Studies 24, 1978／A. Dillmann, <i>Ethiopic Grammar</i>, 2nd ed. by C. Bezold, tr. J. A. Crichton, 1907／W. Leslau, <i>Comparative Dictionary of Geʿez</i>, 1987／Beta maṣāḥǝft（オンライン版 Dillmann 辞書）／J. Tropper &amp; R. Hasselbach-Andee, <a href="https://www.eisenbrauns.org/books/titles/978-1-57506-841-1.html" target="_blank" rel="noopener noreferrer"><i>Classical Ethiopic</i></a>, 2021, §2.3.2／K. K. Shelemay, P. Jeffery &amp; I. Monson, <a href="https://doi.org/10.1017/S0261127900000140" target="_blank" rel="noopener noreferrer">“Oral and Written Transmission in Ethiopian Christian Chant”</a>, <i>Early Music History</i> 12, 1993, pp. 55–117。</p>
 <p>聖書本文はエチオピア教会で伝承される本文に拠ります。版・写本により異同があります。進み具合、メモ、カードの記録、書き込みは、お使いのブラウザに保存されます。別の端末や別のサイトとは同期されません。</p>
 <details id="changelog"><summary>更新履歴</summary><ul>
+<li>2026-12-19　「数字と句読点」の数詞表に女性名詞を数える形とカナ、確認問題3問を追加。「発音」に合わせて対格の強勢を表示し、マタイ10章5節の同じ語形にも反映。異説を注記。</li>
 <li>2026-12-19　「発音」で名詞の強勢規則が当てはまる形を明記。「王」と「一つ」の対格を比べる例と確認問題3問を追加。カナの子音枠に色を付け、4語の読み方を音ごとに解説。</li>
 <li>2026-12-19　「読みの練習」で出題範囲に合わせて案内を修正。「第6段だけ」（30字）と、ገብር・ገብረ・ግበር の母音を比べる練習、確認問題3問を追加。</li>
 <li>2026-12-19　「文字を書こう」で手書きの記録が残る期間を明確にし、手本にカナを追加。第6段は母音ありと子音だけを併記。ሢ・ሲ、ጼ・ፄ、ት・ጥ の書き比べと確認問題3問を追加。</li>
@@ -1881,7 +1892,6 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <li>2026-12-19　文字表・単語帳・読解・活用表などにカナの切り替えを追加。「発音」で子音だけの枠や放出音の印を解説。「変換ツール」で重子音を1字にまとめる条件を明記し、第6段・大文字・重子音の確認問題3問を追加。</li>
 <li>2026-12-18　「単語帳」と読解などで እግዚአብሔር の語頭を教材式では ʾƏ、Aethiopica 式では ʾƎ と表示。「月・山・日」の複数形をカードと一覧に補い、内部複数と外部複数を見分ける確認問題3問を追加。</li>
 <li>2026-12-18　「典礼のことば」で詩編85編15節の接続辞 ወ と連語形の解説を修正。詩編144編8節の対照読解と確認問題3問を追加。要確認　連語形 ርሑቀ・ወብዙኀ の強勢は無印。</li>
-<li>2026-12-18　「読んでみよう」でマタイ5章5節の語尾変化の条件を修正し、主の祈りなど4語の強勢を補足。ヨハネ3章16節の語末の -o を比較し、確認問題を3問追加。要確認　連語形 ፍኖተ の強勢は無印。</li>
 </ul></details>
 </div></footer>
 
@@ -1935,7 +1945,7 @@ const headBack=w=>w.c==='機能語'?0:w.c==='動詞'?2:1;
 const headT=w=>stressed(w.t,headBack(w));
 const pronBack=s=>['ʾantən','ʾəmuntu','ʾəmāntu','wəʾəton'].includes(s)?1:2;
 /* 読解の中で扱った語形だけを指定する。連語形、目的語・所有接尾辞などには一律に規則を当てない。 */
-const lastStress=new Set(('ʾaḥada ʾaḥatti ʾaḥatta gabr waldo ʾanəst za-ṣaḥafo ʾakko-nu ʾi-yānbabkəmu-nu ba-ʾamān wa-za-ʾənbalehu-ssa wa-ʾi-məntə-ni za-ba-mədr Noḫ Gəbṣ Fāsikā ʾasaro ʾagʿazo ʾafqaro bəʾəsit ʿədaw bottu yəʾəze māʾəze-nu wa-za-ʾəm-mədrə-ssa betu ba-bet zəntu kəbur ʾahgur kəbərt kəburān kəbərtāt kəburāt la-ṣādəqān mədr la-ʿaśartu wa-kəlʾetu nəguś nəguśə-ssa ʿabiy ḥəywat maṣḥaf bet ba-qadāmi ʾƏgziʾabḥer qāl wa-ʾƏgziʾabḥer za-ba-samāyāt ba-samāy ba-mədr bəṣ́uʿ bəʾəsi rasiʿān ḫāṭəʾān mastaśāləqān yom la-ʿālam bezā za-la-ʿālam bəṣ́uʿān naddāyān ba-manfas samāyāt yawwāhān ʾəmuntu la-mədr ʾƎgziʾ ṣədq wa-ḥəywat ʾab la-mənt ʾaḥzāb wa-ḥəzbə-ni zə ḫāṭəʾānə-ssa kāhən ʾaḥadu qəddus wald manfas ʾəm-mutān ba-ʿabiy ḫāyl wa-śəlṭān ʾanta-ssa maḥāri wa-mastaśāhəl maʿāt məḥrat wa-ṣādəq').split(' '));
+const lastStress=new Set(('ʾaḥada ʾaḥatti ʾaḥatta gabr waldo ʾanəst za-ṣaḥafo ʾakko-nu ʾi-yānbabkəmu-nu ba-ʾamān wa-za-ʾənbalehu-ssa wa-ʾi-məntə-ni za-ba-mədr Noḫ Gəbṣ Fāsikā ʾasaro ʾagʿazo ʾafqaro bəʾəsit ʿədaw bottu yəʾəze māʾəze-nu wa-za-ʾəm-mədrə-ssa betu ba-bet zəntu kəbur ʾahgur kəbərt kəburān kəbərtāt kəburāt la-ṣādəqān mədr la-ʿaśartu wa-kəlʾetu ʿaśarta wa-kəlʾeta nəguś nəguśə-ssa ʿabiy ḥəywat maṣḥaf bet ba-qadāmi ʾƏgziʾabḥer qāl wa-ʾƏgziʾabḥer za-ba-samāyāt ba-samāy ba-mədr bəṣ́uʿ bəʾəsi rasiʿān ḫāṭəʾān mastaśāləqān yom la-ʿālam bezā za-la-ʿālam bəṣ́uʿān naddāyān ba-manfas samāyāt yawwāhān ʾəmuntu la-mədr ʾƎgziʾ ṣədq wa-ḥəywat ʾab la-mənt ʾaḥzāb wa-ḥəzbə-ni zə ḫāṭəʾānə-ssa kāhən ʾaḥadu qəddus wald manfas ʾəm-mutān ba-ʿabiy ḫāyl wa-śəlṭān ʾanta-ssa maḥāri wa-mastaśāhəl maʿāt məḥrat wa-ṣādəq').split(' '));
 const penStress=new Set(('mangəśtəka faqādəka yəwarrəsəwwā maṣʾā yəwarrəd ʾi-yərad rad nənaggər nəngər nəgər bəya kona za-kona ʾəm-za-kona tawalda tawālada tabāraka za-mota təṣelləyu təṣelli wa-ṣalli mənta rakaba lomu fənotomu gəbar wa-yəgabbər ʾəllonta waladkuka za-maṣʾa maṣʾat maṣʾu yəlāḥəwu za-ṣaḥafa nagara-nni nagaru-ni waldəya səməka kəbura rəʾya nəguśa za-nabara wa-za-yəmaṣṣəʾ gabra samāya wa-mədra wəʾətu wa-wəʾətu yətqaddas təmṣāʾ wa-yəkun za-ʾi-ḥora wa-za-ʾi-qoma wa-za-ʾi-nabara ʾanta wa-ʾana wāḥəda maṭṭawa wa-wahaba za-yaʾammən ʾi-yətḫaggʷal yərakkəb ḥəywata yəʾəti ʾana za-yəmaṣṣəʾ ʾangalagu nababu yəbal tanśəʾa nəʿu nəsgəd yətbārak ḥur wa-yaḥawwər naʿā wa-yəmaṣṣəʾ').split(' '));
 const readBack=(t,gl)=>{
 if(t==='nagarā')return gl==='speak.PF.3PL.F'?2:gl==='tell.PF.3SG.M-3SG.F'?1:0;
@@ -2274,8 +2284,11 @@ sndPlace:{prompt:`半母音 ${T('w')} を発音するとき、唇を丸めると
 sndFinal:{prompt:`${E('ሰብእ')}「人々」を朗読したとき、語末の [ʔ] が聞こえませんでした。この語の翻字はどれですか。`,opts:['sabʾ','sab','sabʿ','sabʾə'].map(T),ans:0,ex:`${stressed('sabʾ',1)} です。最後の ${E('እ')} はここでは母音を伴いません。朗読で声門閉鎖が聞こえなくても、綴りに従って ${T('ʾ')} を書きます。`},
 sndTopic:{prompt:`${E('ንጉሥሰ')}「王はというと」で、この課の読み方ではどの字に主強勢を置きますか。`,opts:['ሰ','ሥ','ጉ','ን'].map(E),ans:0,ex:`${stressed('nəguśə-ssa',1)} の最後の ${E('ሰ')} です。直前の ${E('ሥ')} は ${T('śə')}、接語の ${E('ሰ')} は ${T('ssa')} と読みます。<br><span data-fixed>Tropper &amp; Hasselbach-Andee（2021）§3.5.2, 38頁。</span>`},
 sndAcc:{prompt:`${E('ንጉሥ')}「王」と ${E('ንጉሠ')}「王を」で、主強勢を置く字は順にどれですか。`,opts:['ጉ・ጉ','ጉ・ሠ','ን・ጉ','ን・ን'].map(E),ans:0,ex:`${stressed('nəguś',1)} に対格の ${T('-a')} が付いて ${stressed('nəguśa',2)} になっても、主強勢は ${E('ጉ')} の ${T('u')} に残ります。`},
-numOneAcc:{prompt:`男性名詞を数える「1」${E('አሐዱ')} の対格はどれですか。`,opts:['አሐደ','አሐዱ','አሐቲ','አሐተ'].map(E),ans:0,ex:`${stressed('ʾaḥadu',1)} の最後の ${E('ዱ')} が ${E('ደ')} に変わり、${E('አሐደ')} ${T('ʾaḥada')} になります。女性形の対格は ${E('አሐተ')} ${T('ʾaḥatta')} です。`},
-numFive:{prompt:`表の読み方で「5」の対格 ${E('ኀምስተ')} のうち、第6段の母音を読む字はどれですか。`,opts:['ም','ስ','ም と ስ の両方','どちらも母音なし'],ans:0,ex:`${T('ḫaməsta')} の ${E('ም')} は ${T('mə')}、${E('ስ')} は子音 ${T('s')} だけです。`},
+numFThree:{prompt:`女性名詞を数える表で、${E('ሠላስ')}「3」を対格にするとどうなりますか。`,opts:['ሠላሰ','ሠላስ','ሠለስቱ','ሠለስተ'].map(E),ans:0,ex:`${stressed('śalās',1)} の最後の ${E('ስ')} は子音だけです。対格の ${E('ሠላሰ')} ${stressed('śalāsa',1)} では、最後の ${E('ሰ')} に母音があります。`},
+numFSix:{prompt:`女性名詞を数える表の ${E('ስሱ')}「6」で、重ねて読む子音を翻字に反映したものはどれですか。`,opts:['səssu','səsu','səssə','səstu'].map(T),ans:0,ex:`${stressed('səssu',1)} です。最初の ${E('ስ')} は ${T('sə')}、次の ${E('ሱ')} はここでは ${T('ssu')} と読みます。<span class="kanaOpt">カナの枠の中の「ス」ではウを入れず、歯の間から息を出し続けて次の「ス」につなげます。</span><br><span data-fixed>Tropper &amp; Hasselbach-Andee（2021）100頁、注108。</span>`},
+numFSame:{prompt:'女性名詞を数える表で、二つとも対格で形が変わらない組はどれですか。',opts:['7 と 9','3 と 7','4 と 9','3 と 5'],ans:0,ex:`「7」は ${E('ሰብዑ')} ${stressed('sabʿu',1)}、「9」は ${E('ትስዑ')} ${stressed('təsʿu',1)}。対格でも両方の語の最後は ${E('ዑ')} のままです。`},
+numOneAcc:{prompt:`男性名詞を数える「1」${E('አሐዱ')} の対格はどれですか。`,opts:['አሐደ','አሐዱ','አሐቲ','አሐተ'].map(E),ans:0,ex:`${stressed('ʾaḥadu',1)} の最後の ${E('ዱ')} が ${E('ደ')} に変わり、${E('አሐደ')} ${stressed('ʾaḥada',1)} になります。女性形の対格は ${E('አሐተ')} ${stressed('ʾaḥatta',1)} です。`},
+numFive:{prompt:`男性名詞を数える表で「5」の対格 ${E('ኀምስተ')} のうち、第6段の母音を読む字はどれですか。`,opts:['ም','ስ','ም と ስ の両方','どちらも母音なし'],ans:0,ex:`${stressed('ḫaməsta',1)} の ${E('ም')} は ${T('mə')}、${E('ስ')} は子音 ${T('s')} だけです。`},
 numObj:{prompt:`マタイ10章1節の「十二人の弟子を」で、数詞の先頭に付いて目的語を示す字はどれですか。`,opts:['ለ','ወ','ቱ','ተ'].map(E),ans:0,ex:`${E('ለዐሠርቱ')} の ${E('ለ')} ${T('la-')} です。${E('ወክልኤቱ')} の ${E('ወ')} は「そして」を表します。<br><span data-fixed>マタイ10章1節（YouVersion 版 ሐዲስ ኪዳን በልሳነ ግእዝ）。</span>`},
 numOrder:{prompt:`${E('፼፻')} と ${E('፻፼')} の値は、順にいくつですか。`,opts:['10,100 と 1,000,000','1,000,000 と 10,100','10,100 と 10,100','1,000,000 と 1,000,000'],ans:0,ex:`${E('፼')} の右にある ${E('፻')} は足すので 10,000 ＋ 100、左にある ${E('፻')} は掛けるので 100 × 10,000 です。`},
 numCase:{prompt:`マタイ10章5節の「十二人を」で、対格の「十」と「二」に共通する最後の字はどれですか。`,opts:['ተ','ቱ','ቲ','ት'].map(E),ans:0,ex:`${E('ዐሠርተ')} と ${E('ወክልኤተ')} は、どちらも ${E('ተ')} ${T('ta')} で終わります（マタイ10章5節、YouVersion 版 ሐዲስ ኪዳን በልሳነ ግእዝ）。`},
@@ -2501,7 +2514,7 @@ wrG6:{prompt:`母音を伴わない ${T('gʷ')} を書くには、どの字を�
 wrG:{prompt:`第1段の ${E('ገ')} を、同じ行の第4段に書き換えるとどれですか。`,opts:['ጋ','ገ','ጌ','ጎ'].map(E),ans:0,ex:`第1段は ${E('ገ')} ${T('ga')}、第4段は ${E('ጋ')} ${T('gā')} です。第5段の ${E('ጌ')} ${T('ge')}、第7段の ${E('ጎ')} ${T('go')} とも比べてみましょう。`},
 wrH:{prompt:`${E('ሐ')} の行の第4段はどれですか。行と段の両方に注目しましょう。`,opts:['ሓ','ሐ','ሃ','ኃ'].map(E),ans:0,ex:`<span data-fixed>第1段の ${E('ሐ')} と第4段の ${E('ሓ')} は、Aethiopica 式ではどちらも ḥa です。教材式では ḥa と ḥā に書き分けます。</span> ${E('ሃ')} は ${E('ሀ')} の行、${E('ኃ')} は ${E('ኀ')} の行です。`},
 wrM:{prompt:`母音を付けずに子音 ${T('m')} だけを書きたいとき、どの字を使いますか。`,opts:['ም','መ','ሙ','ሞ'].map(E),ans:0,ex:`第6段の ${E('ም')} です。${T('mə')} と読む場合も ${T('m')} だけの場合も、同じ字を書きます。${E('መ')} は ${T('ma')}、${E('ሙ')} は ${T('mu')}、${E('ሞ')} は ${T('mo')} です。`}});
-const CHECKS={test:['pairNi','pairCall','pairServant'],words:['vocMonth','vocMountain','vocDay'],start:['startG','startAyn','startZ','startBare','startSu','startCompare'],write:['wrG','wrH','wrM','wrQe','wrXi','wrG6','wrSi','wrTse','wrT6'],tools:['toolBare','toolCap','toolRepeat','toolRead','toolDouble','toolPunct','toolFourth','toolLab','toolEar'],reading:['rdObjects','rdPersons','rdSpeech','rdThrough','rdPart','rdNone','rdO','rdEarth','rdInherit'],drill:['dr1','dr2','dr3','drEarth','drHoly','drStress','drGut','drEnd','drDouble','drGbrLast','drGbrMid','drGbrFirst'],memory:['mm1','mm2','mm3','mmJohn','mmPeter','mmPaul','mmLoop','mmFoot','mmStroke','mmEgypt','mmChrist','mmCount'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ','wkPrayNum','wkPrayPerson','wkPrayImp','wkDownW','wkDownNeg','wkDownR'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish','ipDo','ipBanQ','ipDoubleB','ipInvite','ipNunSound','ipNunRoot'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj','pfMake','pfPair','pfBeat','pfTwin','pfTwinStress','pfHim'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse','relFront','relEarth','relSky','relPluralEnd','relPluralF','relPluralMatch'],abugida:['six','abug','gem','ordName','ordN','ordTwin','ordBase','ordB','ordM','ordKingForm','ordKingTail','ordKingBoth'],fidel:['fl1','fl2','fl3','flPair','flLab','flBare','flKi','flGa','flQ6','flMark','flPha','flDouble'],sounds:['hm','ej','o4','sndW','sndR','sndAcc','sndPlace','sndFinal','sndTopic','sndOneStress','sndOneFem','sndOneVowels'],numbers:['hund','wsep','num','num11','numScale','numThree','numOrder','numCase','numPara','numOneAcc','numFive','numObj'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner','nounHands','nounQueens','nounRoad','nounRoyal','nounKantu','nounContext'],pronouns:['pro','cop','suf','proCase','proThis','proClause','proAccM','proHouse','proPsalm','proNearM','proNearF','proNearStress'],preps:['wa','za','em','ppSpace','ppCase','ppTopic','ppMe','ppHim','ppPoss','ppBaMe','ppBaHouse','ppBaHer'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings','adjQueen','adjOrder','adjPredQ','adjCityQ','adjGreatQ','adjMeekQ'],questions:['q1','q2','q3','qWho','qStop','qWater','qObject','qFind','qTimes','qNegJoin','qNegRead','qNegStress'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow','rtBirthQ','rtLamed','rtBlessQ','rtShowQ','rtRootQ','rtMutual'],liturgy:['l1','l2','l3','l4','l5','l6','ltCall','ltVoc','ltSplit','ltReply','ltHoly','ltPair','ltSubject','ltAnd','ltShared']};
+const CHECKS={test:['pairNi','pairCall','pairServant'],words:['vocMonth','vocMountain','vocDay'],start:['startG','startAyn','startZ','startBare','startSu','startCompare'],write:['wrG','wrH','wrM','wrQe','wrXi','wrG6','wrSi','wrTse','wrT6'],tools:['toolBare','toolCap','toolRepeat','toolRead','toolDouble','toolPunct','toolFourth','toolLab','toolEar'],reading:['rdObjects','rdPersons','rdSpeech','rdThrough','rdPart','rdNone','rdO','rdEarth','rdInherit'],drill:['dr1','dr2','dr3','drEarth','drHoly','drStress','drGut','drEnd','drDouble','drGbrLast','drGbrMid','drGbrFirst'],memory:['mm1','mm2','mm3','mmJohn','mmPeter','mmPaul','mmLoop','mmFoot','mmStroke','mmEgypt','mmChrist','mmCount'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ','wkPrayNum','wkPrayPerson','wkPrayImp','wkDownW','wkDownNeg','wkDownR'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish','ipDo','ipBanQ','ipDoubleB','ipInvite','ipNunSound','ipNunRoot'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj','pfMake','pfPair','pfBeat','pfTwin','pfTwinStress','pfHim'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse','relFront','relEarth','relSky','relPluralEnd','relPluralF','relPluralMatch'],abugida:['six','abug','gem','ordName','ordN','ordTwin','ordBase','ordB','ordM','ordKingForm','ordKingTail','ordKingBoth'],fidel:['fl1','fl2','fl3','flPair','flLab','flBare','flKi','flGa','flQ6','flMark','flPha','flDouble'],sounds:['hm','ej','o4','sndW','sndR','sndAcc','sndPlace','sndFinal','sndTopic','sndOneStress','sndOneFem','sndOneVowels'],numbers:['hund','wsep','num','num11','numScale','numThree','numOrder','numCase','numPara','numOneAcc','numFive','numObj','numFThree','numFSix','numFSame'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner','nounHands','nounQueens','nounRoad','nounRoyal','nounKantu','nounContext'],pronouns:['pro','cop','suf','proCase','proThis','proClause','proAccM','proHouse','proPsalm','proNearM','proNearF','proNearStress'],preps:['wa','za','em','ppSpace','ppCase','ppTopic','ppMe','ppHim','ppPoss','ppBaMe','ppBaHouse','ppBaHer'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings','adjQueen','adjOrder','adjPredQ','adjCityQ','adjGreatQ','adjMeekQ'],questions:['q1','q2','q3','qWho','qStop','qWater','qObject','qFind','qTimes','qNegJoin','qNegRead','qNegStress'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow','rtBirthQ','rtLamed','rtBlessQ','rtShowQ','rtRootQ','rtMutual'],liturgy:['l1','l2','l3','l4','l5','l6','ltCall','ltVoc','ltSplit','ltReply','ltHoly','ltPair','ltSubject','ltAnd','ltShared']};
 
 /* ---------- lessons & routing ---------- */
 const LES=[['start','はじめに','このサイトの使い方と、ゲエズ語の基本'],['abugida','文字のしくみ','子音＋母音で1文字、7つの段'],['fidel','文字表','26子音×7段を押して確かめる'],['memory','文字の覚え方','8つのこつで182字を覚える'],['write','文字を書こう','なぞって・見て書いて手で覚える'],['drill','読みの練習','文字と単語を読む・書くクイズ'],['sounds','発音','伝統的発音と再建音'],['numbers','数字と句読点','፩ ፪ ፫ と ፡ ።、数字変換'],['nouns','名詞','性・数・格と「〜の」'],['adjectives','形容詞と一致','性と数をそろえる'],['pronouns','代名詞と名詞文','「私・あなた・彼」と「AはB」'],['preps','前置詞と接語','ወ ዘ ለ በ などくっつく語'],['questions','疑問・否定・接語','誰・何・なぜ、〜ではない'],['perfect','動詞 1 完了形','語根と10の人称形'],['imperfect','動詞 2 未完了形ほか','現在・未来、願い、命令'],['weak','動詞 3 いろいろな動詞','中空・弱子音・喉音の動詞'],['relative','関係節','ዘ・እንተ・እለ で名詞を説明する'],['roots','語根と派生','3子音から広がる語の家族'],['reading','読んでみよう','創世記・詩編・福音書・主の祈り'],['liturgy','典礼のことば','いまも唱えられる祈りの言葉'],['words','単語帳','基本語彙のフラッシュカード'],['tools','変換ツール','ローマ字 ⇄ ゲエズ文字'],['test','総合テスト','12問で力試し']];
@@ -2654,7 +2667,25 @@ const NUMS=[1,2,3,4,5,6,7,8,9,10,20,30,40,50,60,70,80,90,100,10000];
 $('#numGrid').innerHTML=NUMS.map(n=>`<div><span class="eth">${ethNum(n)}</span>${n}</div>`).join('');
 const NW=[['አሐዱ','ʾaḥadu'],['ክልኤቱ','kəlʾetu'],['ሠለስቱ','śalastu'],['አርባዕቱ','ʾarbāʿtu'],['ኀምስቱ','ḫaməstu'],['ስድስቱ','sədəstu'],['ሰብዐቱ','sabʿatu'],['ሰማኒቱ','samānitu'],['ትስዐቱ','təsʿatu'],['ዐሠርቱ','ʿaśartu']];
 const NWAcc=[['አሐደ','ʾaḥada'],['ክልኤተ','kəlʾeta'],['ሠለስተ','śalasta'],['አርባዕተ','ʾarbāʿta'],['ኀምስተ','ḫaməsta'],['ስድስተ','sədəsta'],['ሰብዐተ','sabʿata'],['ሰማኒተ','samānita'],['ትስዐተ','təsʿata'],['ዐሠርተ','ʿaśarta']];
-$('#numWords tbody').innerHTML=NW.map(([g,t],i)=>{const [ag,at]=NWAcc[i];return `<tr><td>${E(ethNum(i+1))}</td><td><span>${E(g)} ${stressed(t,1)}</span></td><td><span>${E(ag)} ${T(at)}</span></td><td>${i+1}</td></tr>`}).join('');
+const nwFem=[
+[['አሐቲ','ʾaḥatti'],['አሐተ','ʾaḥatta']],
+[['ክልኤቲ','kəlʾeti'],['ክልኤተ','kəlʾeta']],
+[['ሠላስ','śalās'],['ሠላሰ','śalāsa']],
+[['አርባዕ','ʾarbāʿ'],['አርባዐ','ʾarbāʿa']],
+[['ኀምስ','ḫams'],['ኀምሰ','ḫamsa']],
+[['ስሱ','səssu']],[['ሰብዑ','sabʿu']],[['ሰማኒ','samāni']],[['ትስዑ','təsʿu']],[['ዐሥሩ','ʿaśru']]];
+const nwHint=$('#numChange').innerHTML;
+function showNumbers(fem){
+const table=$('#numWords');
+const cell=([g,t])=>`<td>${E(g)}${withKana(t,1)}</td>`;
+$$('#numGender button').forEach((b,i)=>b.setAttribute('aria-pressed',String(fem===(i===1))));
+table.setAttribute('aria-label',(fem?'女性':'男性')+'名詞を数える形');
+$('#numChange').innerHTML=fem?`「3」では ${E('ስ')} が対格で ${E('ሰ')} に変わります。この表の「6」から「10」は対格でも同じ形です。`:nwHint;
+$('tbody',table).innerHTML=NW.map((pair,i)=>{
+const [base,acc=base]=fem?nwFem[i]:[pair,NWAcc[i]];
+return `<tr><td>${E(ethNum(i+1))}${i+1}</td>${cell(base)}${cell(acc)}</tr>`}).join('')}
+$$('#numGender button').forEach((b,i)=>b.addEventListener('click',()=>showNumbers(i===1)));
+showNumbers(false);
 $('#numPre').innerHTML=[1,11,100,1100,1985,2026,10000,10100,1000000].map(n=>`<button class="chip" type="button" data-n="${n}">${n.toLocaleString()}</button>`).join('');
 function numShow(){const n=+$('#numIn').value;const r=ethNum(n);
 if(!r){$('#numOut').textContent='—';$('#numHow').textContent='1 から 99,999,999 までの整数を入れてください。';return}
@@ -2721,7 +2752,7 @@ const NS=[
 $('#nsEx').innerHTML=NS.map(ilEx).join('');
 const nearForms=[['男性単数','ዝንቱ','zəntu','ዘንተ','zanta'],['女性単数','ዛቲ','zātti','ዛተ','zātta'],['男性複数','እሎንቱ','ʾəllontu','እሎንተ','ʾəllonta'],['女性複数','እላንቱ','ʾəllāntu','እላንተ','ʾəllānta']];
 $('#nearTab tbody').innerHTML=nearForms.map(([label,g,t,ga,ta])=>`<tr><td>${esc(label)}</td><td><span>${E(g)} ${withKana(t,1)}</span></td><td><span>${E(ga)} ${withKana(ta,2)}</span></td></tr>`).join('');
-$('#proTwelveEx').innerHTML=ilEx({w:[['እሎንተ','ʾəllonta','この','DEM.M.PL.ACC'],['ዐሠርተ','ʿaśarta','十','ten.ACC'],['ወክልኤተ','wa-kəlʾeta','そして＋二','and-two.ACC']],ja:'この十二人を',n:`3語とも対格で、最後の字は ${E('ተ')} です。最初の語が「この」です。非対格の ${E('እሎንቱ')} では ${E('ቱ')}、対格の ${E('እሎንተ')} では ${E('ሎ')} の母音を強く読みます。数詞の対格は強勢位置に異説があるため、下線を付けていません。<a href="#numbers">「数字と句読点」</a>では、同じ章の1節と5節で数詞の形を比べられます。`});
+$('#proTwelveEx').innerHTML=ilEx({w:[['እሎንተ','ʾəllonta','この','DEM.M.PL.ACC'],['ዐሠርተ','ʿaśarta','十','ten.ACC'],['ወክልኤተ','wa-kəlʾeta','そして＋二','and-two.ACC']],ja:'この十二人を',n:`3語とも対格で、最後の字は ${E('ተ')} です。最初の語が「この」です。非対格の ${E('እሎንቱ')} では ${E('ቱ')}、対格の ${E('እሎንተ')} では ${E('ሎ')} の母音を強く読みます。数詞の対格は「発音」で採用した読み方に従い、最後の音節に主強勢を示します。<a href="#numbers">「数字と句読点」</a>では、同じ章の1節と5節で数詞の形を比べられます。`});
 $('#proCompare').innerHTML=[
 {w:[['ዝንቱ','zəntu','この','DEM.M.SG'],['ንጉሥ','nəguś','王','king']],ja:'この王',n:'指示詞が「王」を修飾する名詞句です。'},
 {w:[['ዝንቱ','zəntu','この人は','DEM.M.SG'],['ውእቱ','wəʾətu','である','COP'],['ንጉሥ','nəguś','王','king']],ja:'この人は王だ。',n:'指示詞が主語になり、繋辞が主語と述語をつなぎます。'}
