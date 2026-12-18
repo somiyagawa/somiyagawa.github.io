@@ -101,7 +101,7 @@ function roleFlow(c,sex=recipientSex(c)){
  if(!sex)return '';
  const fixed=genderVoice(c),speaker=(fixed||currentVoice())==='cairo-f'?'f':'m';
  const label=(sex==='m'?'男性':'女性')+(/[?？]/.test(c.lat||'')?'に聞く':'に話す');
- return `<div class="roleFlow"><b class="roleCaption">${label}</b><div class="roleDirection" role="group" aria-label="話者から聞き手へ">${rolePerson(speaker,'話者',!fixed)}<span class="roleArrow" aria-hidden="true">→</span>${rolePerson(sex,'聞き手')}</div></div>`;
+ return `<div class="roleFlow"><b class="roleCaption">${label}</b><div class="roleDirection" dir="ltr" role="group" aria-label="左が聞き手、右が話者。右から左へ">${rolePerson(sex,'聞き手')}<span class="roleArrow" aria-hidden="true">←</span>${rolePerson(speaker,'話者',!fixed)}</div></div>`;
 }
 const genderTag=c=>recipientSex(c)?roleFlow(c):c.genderLabel?`<p class="genderTag">${esc(c.genderLabel)}${c.genderLabel.startsWith('固定')?'':'（切替対応）'}</p>`:'';
 function recipientForms(c){
@@ -110,7 +110,7 @@ function recipientForms(c){
 }
 function recipientComparison(c,mode='major',active=true,showJa=true){
  const forms=recipientForms(c);if(!forms.length)return '';
- return `<section class="recipientCompare" aria-label="聞き手の男女別例文"><p class="recipientHint">男性に対する形 → 女性に対する形。声の男女とは別に覚えましょう。</p>${forms.map((form, i)=>`<div class="recipientExample">${roleFlow(form,i?'f':'m')}${lineWords(form,mode,active)}${showJa?`<p class="recipientTranslation">${esc(form.ja)}</p>`:''}${controls(form)}</div>`).join('')}</section>`;
+ return `<section class="recipientCompare" aria-label="聞き手の男女別例文"><p class="recipientHint">右が話者、左が聞き手。男性向け・女性向けの順に比べましょう。</p>${forms.map((form, i)=>`<div class="recipientExample">${roleFlow(form,i?'f':'m')}${lineWords(form,mode,active)}${showJa?`<p class="recipientTranslation">${esc(form.ja)}</p>`:''}${controls(form)}</div>`).join('')}</section>`;
 }
 const due=()=>all.filter(c=>state.levels[c.id]?.due<=day());
 const phrase=(i,j)=>get(`p${i}-${j}`);

@@ -887,6 +887,13 @@
 - check-voice-ui を拡張し、男性向け→女性向けの順序、話者・聞き手の独立、4段表示・再生対象・ID保持を検証。check-gender、check-voice、check-dialogues、check-course、check-quest、check-arrows、validate とJS構文検査も通過。カイロ口語の5,195読み・10,364固有音声・実録音10点を維持。標準アラビア語への自動切替なし。実端末での表示と音声の実聴は未確認。
 - 新課・音源追加なし。累積90課・998表現・84会話・発音ラボ47、訪問編40課、旅行編27課、発掘編12課。次回は旅行編28、発掘編13、訪問編41の順で拡充し、男女聞き手対が未対応の質問も段階的に校訂する。
 
+### 2026-12-19 01:31 JST — 右から左の話者・聞き手表示、女性聞き手接尾辞 -ik の音声修正（v128）
+
+- アラビア語の右横書きに合わせ、聞き手を左、話者を右に配置し、矢印を「←」に統一（例：女性 ← 女性）。話者の男女と聞き手の男女は独立。男性向けの後に女性向けの例文を表示する順序は保持。
+- フィードバックに基づき ṣōt-ak（男性に）／ṣōt-ik（女性に）を再確認。[Watson, The Phonology and Morphology of Arabic, p. 190](https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/The%20Phonology%20and%20Morphology%20of%20Arabic%20%28The%20Phonology%20of%20the.pdf#page=205)、[The Semitic Languages: An International Handbook, Table 54.9](https://joverfelt.net/wp-content/uploads/2021/09/the-semitic-languages-an-international-handbook-handbucc88cher-zur-sprach-und-kommunikationswissenschaft-by-stefan-weninger-geoffrey-khan-michael-p.-streck-janet-c.-e.-watson-.pdf#page=960)、[東京外国語大学：接尾代名詞（女性を -ek と転写）](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/023.html) と照合。カイロ口語の女性単数の短母音 /i/ と男性の /a/ を区別する。ノビーン語の語形・音声は変更しない。
+- 既存のカイロ口語2声で短い i が不明瞭だったため、女性聞き手の接尾辞をもつ25読み（ṣōtik、録音許可の文全体、ismik、ʕandik、izzayyik、kitābik 等）の50クリップを明瞭な高前舌母音の条件で再合成し、元の短母音の時間長を保持するよう加工。新しいクリップIDを付け、古い音声のキャッシュを回避。男女の音声・通常／低速再生、個別単語のクリックも更新。男性用や語彙固有の -ik（malik 等）は機械的に変更せず、他の音源・教材・学習IDを保持。ṣōtik の単独・録音許可文の男女声で、実際のMP3の音響分析により母音第2フォルマントが概ね高くなったことを確認。母語話者の実聴と本人体験での聞こえ方は未確認。
+- check-voice-ui（4方向・役割・旧ID）、check-voice（男女両声、通常／低速、女性の音源が男性と別）、check-gender、check-dialogues、check-course、check-quest、check-arrows、validate、JS構文、全10,468 MP3と実録音10点の復号検査に合格。標準アラビア語への自動切替なし。累積90課・998表現・84会話・発音ラボ47、訪問40課、旅行27課、発掘12課。新課追加なし。次回は旅行編28、発掘編13、訪問編41と未校訂の属格・目的語接尾辞を継続。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
