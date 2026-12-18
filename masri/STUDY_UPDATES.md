@@ -941,9 +941,17 @@
 - 新規23読み・44固有クリップ、計5,344読み・10,658固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、話者実録音10点、16,832逐語項。旧94課・88会話・47ラボと旧音声キー・配置を保持。build、validate、check-dialogues、check-course、check-gender、check-voice-ui、check-voice、check-letter-map、check-quest、check-arrows、JS構文、フォント収録、MP3復号を検証。標準アラビア語への自動切替なし。母語話者による合成音実聴・本人端末での再生と表示は未確認。
 - 累積95課・1,058表現・89会話・発音ラボ47、訪問編41課、旅行編29課、発掘編14課、ゲーム5拠点。次回は訪問編42、旅行編30、発掘編15（既存14課と重複しない現地調査課題）の順で交互に拡充する。発掘編20課以上を目標にする。
 
+### 2026-12-19 08:01 JST — 訪問編42：女子修道院で修道女・院長・訪問担当者を区別して面会を頼む（v135）
+
+- 訪問編42（#lesson/95/0、#talk/89、#copticlisten/95）を追加。12表現・6往復の架空会話、逐語4段、特殊カタカナ、通常／低速カイロ口語音声、単語クリック、記憶術、聞き取り3問、能動発話と復習導線。修道女と女子修道院、院長と訪問担当者を区別し、呼称・面会の可否・再訪前の連絡を尋ねる。女性調査者と男性受付係の架空作例。実際の面会・立入条件・敬称・時刻は先方に確認。典礼コプト語やノビーン語を作らずカイロ口語として扱う。
+- [Zaza-Gain & Cabon：dēr（修道院）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=66)、[Zaza-Gain & Cabon：masʔūl（担当者）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=80)、[Zaza-Gain & Cabon：zār（訪問する）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=78)、[Zaza-Gain & Cabon：kallim・itkallim（話す）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=156)、[Zaza-Gain & Cabon：laʔab（称号）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=161)、[Zaza-Gain & Cabon：ʕāyiz（したい）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=125)、[Zaza-Gain & Cabon：rigiʕ（戻る）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=70)、[エジプト口語教材（NYU Arabic Collections Online）：rāhba, -āt（修道女）歴史資料](https://mc.dlib.nyu.edu/files/books/cornell_aco000125/cornell_aco000125_lo.pdf#page=20)、[Socrates Spiro (1895)：rāhba（修道女）歴史的口語辞書](https://www.fivesuper.com/support/downloads/Arabic-English-Vocabulary-of-the-Colloquial-Arabic-of-Egypt-by-Socrates-Spiro-%281895%29.pdf#page=257)、[コプト正教会公式：女子修道院・院長の用語（アラビア語）](https://copticorthodox.church/2025/02/19/%D9%82%D8%AF%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D8%A8%D8%A7%D8%A8%D8%A7-%D8%AA%D9%88%D8%A7%D8%B6%D8%B1%D9%88%D8%B3-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A-%D9%8A%D8%B3%D8%AA%D9%82%D8%A8%D9%84-%D8%B1%D8%A6-50/)、[東京外国語大学：mumkin ＋ 名詞・未完了形](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html)、[東京外国語大学：男女の命令形](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/053.html)、[東京外国語大学：女性形](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/026.html) と照合。歴史的エジプト口語辞書の rāhba、-āt と現在の教会公式アラビア語の用語 راهبة・راهبات・رئيسة الدير を区別して確認。現代の施設ごとの発音・敬称は未確認。作例は口語の可能／依頼・男女命令形を踏まえて独自に作成。
+- 男女対6カードを追加（計151対）。話者の ʕāyiz／ʕāyza、聞き手の bīk／bīki、tiḥibb／tiḥibbi、titkallim／titkallimi、isʔalha／isʔalīha、faḍlak／faḍlik、istanna／istanni、kallimna／kallimīna を区別。再生横の切替、右から左の矢印、文字↔翻字モード、既存学習IDを保持。日本語フォント収録確認済み（追加不要）。
+- 新規37読み・74固有クリップ、計5,381読み・10,732固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、話者実録音10点、16,946逐語項。旧95課・89会話・47ラボと旧音声キー・配置を保持。build、validate、check-dialogues、check-course、check-gender、check-voice-ui、check-voice、check-letter-map、check-quest、check-arrows、JS構文、フォント収録、MP3復号を検証。標準アラビア語への自動切替なし。母語話者による合成音実聴と本人端末での音声・表示は未確認。
+- 累積96課・1,070表現・90会話・発音ラボ47、訪問編42課、旅行編29課、発掘編14課、ゲーム5拠点。次回は旅行編30、発掘編15、訪問編43の順で重複のない場面を交互に拡充する。発掘編20課以上を目標にする。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編29課、訪問編41課（指定20場面＋補足21課）、発掘編14課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は訪問編42、旅行編30、発掘編15（既存14課と重複しない現地調査課題）の順で交互に拡充する。発掘編20課以上を目標にする。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編29課、訪問編42課（指定20場面＋補足22課）、発掘編14課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は旅行編30、発掘編15、訪問編43の順で重複のない場面を交互に拡充する。発掘編20課以上を目標にする。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
