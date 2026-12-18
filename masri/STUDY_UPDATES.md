@@ -925,9 +925,17 @@
 - 新規33読み・64固有クリップ、計5,289読み・10,550固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、話者実録音10点、16,590逐語項。旧92課・86会話・47ラボと旧音声キー・配置を保持。build、validate、check-dialogues、check-course、check-gender、check-voice-ui、check-voice、check-letter-map、check-quest、check-arrows、JS構文、フォント収録、MP3復号を検証。標準アラビア語への自動切替なし。母語話者による合成音実聴・本人端末での再生と表示は未確認。
 - 累積93課・1,034表現・87会話・発音ラボ47、訪問編41課、旅行編28課、発掘編13課、ゲーム5拠点。次回は旅行編29（既存の宿泊・遺跡・交通課と重複しない地域の実用場面）、続いて発掘編14（既存13課と重複しない現地記録・調査課題）、訪問編42の順で交互に拡充する。発掘編20課以上を目標にする。
 
+### 2026-12-19 06:03 JST — 旅行編29：アレクサンドリア、文具店で調査用ノートを買い、領収書とお釣りを確認する（v133）
+
+- 旅行編29（#lesson/93/0、#talk/87、#travellisten/93）を追加。12表現・6往復の架空会話、逐語4段・特殊カタカナ、通常／低速カイロ口語音声、単語クリック、記憶術、聞き取り3問、能動発話と復習導線。厚手のノートと鉛筆、数量・単価・合計、細かいお金とお釣り、請求書と支払いの受領証、日付・金額を確認する研究旅行の場面。女性調査者と男性店員の作例。現地の店・価格・販売条件・領収書発行の可否や大学の精算条件は断定しない。ノビーン語・アレクサンドリア固有方言を作らず、カイロ口語に統一。
+- [Zaza-Gain & Cabon：kaškūl（厚手のノート）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=155)、[Zaza-Gain & Cabon：ʔalam ruṣāṣ（鉛筆）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=148)、[Zaza-Gain & Cabon：siʕr（値段）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=83)、[Zaza-Gain & Cabon：fakka（細かいお金）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=138)、[Zaza-Gain & Cabon：bāʔi（お釣り）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=26)、[Zaza-Gain & Cabon：ḥesāb（会計）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=46)、[Zaza-Gain & Cabon：fātūra（請求書）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=132)、[Zaza-Gain & Cabon：waṣl（受領証）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=189)、[Zaza-Gain & Cabon：mablaġ（金額）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=27)、[Zaza-Gain & Cabon：raggaʕ（返す）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=70)、[Zaza-Gain & Cabon：ʕāyiz（欲しい）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=125)、[Zaza-Gain & Cabon：ḥabb（好む）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=42)、[東京外国語大学：価格と選択について尋ねる口語会話](https://coelang.tufs.ac.jp/modules/ar-eg/dmod/class/en_08.html)、[東京外国語大学：mumkin ＋ 名詞・未完了形](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html)、[東京外国語大学：命令形と男女の区別](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/053.html)、[東京外国語大学：女性形](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/026.html) と照合。カイロ口語辞書の語義、大学教材の価格疑問・可能／依頼・男女命令形を根拠に作例を独自に作成。fakka（細かいお金）と bāʔi（お釣り）、fātūra（請求書・明細）と waṣl（受領証）の区別を練習する。
+- 男女対9カードを追加（計141対）。話者と聞き手に依存する形を区別。再生横の男女切替、右から左の矢印、文字↔翻字モード、既存学習IDを保持。日本語フォントに「釣」など新規8字を補い、旧収録文字を全て保持。
+- 新規32読み・64固有クリップ、計5,321読み・10,614固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、話者実録音10点、16,694逐語項。既存93課・87会話・47ラボと旧音声キー・配置を保持。build、validate、check-dialogues、check-course、check-gender、check-voice-ui、check-voice、check-letter-map、check-quest、check-arrows、JS構文、フォント収録、MP3復号を検証。標準アラビア語への自動切替なし。母語話者による合成音実聴・本人端末での再生と表示は未確認。
+- 累積94課・1,046表現・88会話・発音ラボ47、訪問編41課、旅行編29課、発掘編13課、ゲーム5拠点。次回は発掘編14（既存13課と重複しない現地記録・調査課題）、訪問編42、旅行編30の順で交互に拡充する。発掘編20課以上を目標にする。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編28課、訪問編41課（指定20場面＋補足21課）、発掘編13課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は旅行編29（既存の宿泊・遺跡・交通課と重複しない地域の実用場面）、続いて発掘編14（既存13課と重複しない現地記録・調査課題）、訪問編42の順で交互に拡充する。発掘編20課以上を目標にする。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編29課、訪問編41課（指定20場面＋補足21課）、発掘編13課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は発掘編14（既存13課と重複しない現地記録・調査課題）、訪問編42、旅行編30の順で交互に拡充する。発掘編20課以上を目標にする。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
