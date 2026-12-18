@@ -48,7 +48,7 @@ const Talk=(()=>{
   <h2>${t.cue}</h2>
   ${t.photo!=null?`<div class="talkpic">${photo(t.photo)}</div>`:''}
   <div id="promptScript" ${cued?'':'hidden'}>${script(c)}${pron(c)}</div>
-  <div class="sourceHint"><button data-act="profile" class="textbtn voiceStatus">${voiceLabel()}</button>　音声設定</div>
+  <div class="sourceHint">${typeof voicePicker==='function'?voicePicker():voiceLabel()}</div>
   <div class="method" aria-label="練習方法">${[['voice','音声認識'],['local','録音のみ'],['type','手入力']].map(([k,label])=>btn('method',label,method===k?'sel':'',`data-method="${k}" aria-pressed="${method===k}"`)).join('')}</div>
   <div id="micro">${micro()}</div>
   <div id="response" role="status">${via==='voice'||via==='type'?`<span>${via==='type'?'入力した文':'認識した文'}</span>${ar(esc(heard))}`:''}</div>
@@ -194,6 +194,12 @@ const Talk=(()=>{
  document.addEventListener('click',handle);
  document.addEventListener('submit',e=>{if(e.target.id==='utterance'){e.preventDefault();if(ready())evaluate([$('#whatISaid').value.trim()],'type')}});
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&page==='talk'){if(rec){leave();micButton(false);$('#response').textContent='聞き取りを中止しました。'}stopRec();stop()}});
- return {start,leave,ready,closeTo,data,refreshGender:()=>refresh(false)}
+ return {start,leave,ready,closeTo,data,refreshGender:()=>{
+  if(done)return;
+  const t=turn(),prompt=$('#promptScript');
+  if(prompt)prompt.innerHTML=script(data(t.ask))+pron(data(t.ask));
+  if(phase==='answer'&&$('#theirSide'))$('#theirSide').innerHTML=replyBody(replyFor(t.reply),t);
+  applyKana();
+ }}
 })();
 

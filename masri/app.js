@@ -62,9 +62,12 @@ function genderCard(c,selected=state.voice==='cairo-f'?'f':'m'){
  const item=GenderData[c.id],fixed=GenderFixed[c.id];
  if(fixed)return {...c,voice:'cairo-'+fixed,genderLabel:'固定の男性役'};
  if(!item)return c;
+ // Always start from the original card, including when a modal or review holds a switched copy.
+ const [i,j]=c.id.slice(1).split('-'),base={...c,...DATA.lessons[i].cards[j]};
+ delete base.voice;delete base.genderLabel;
  const label=item.kind==='speaker'?(selected==='f'?'女性話者':'男性話者'):(selected==='f'?'女性への発話':'男性への発話');
- if(selected===item.base)return {...c,genderLabel:label,...(item.kind==='speaker'?{voice:'cairo-'+selected}:{})};
- return {...c,...item.variant,genderLabel:label,...(item.kind==='speaker'?{voice:'cairo-'+selected}:{})}
+ if(selected===item.base)return {...base,genderLabel:label,...(item.kind==='speaker'?{voice:'cairo-'+selected}:{})};
+ return {...base,...item.variant,genderLabel:label,...(item.kind==='speaker'?{voice:'cairo-'+selected}:{})}
 }
 function genderVoice(c){
  if(c?.voice)return c.voice;
@@ -91,7 +94,7 @@ const nav=[['home','home','ホーム'],['talk','mic','会話'],['sounds','sound'
 const logo=`<a class="logo" href="#home" aria-label="Masri ホーム"><img src="assets/mark.svg" width="47" height="47" alt="">Masri<span dir="rtl" lang="ar">مصري</span></a>`;
 function header(){
  const a=({lesson:'home',dig:'home',diglisten:'sounds',copticlisten:'sounds',coptic:'home',travel:'home',travellisten:'sounds',nubia:'talk',sim:'talk',listen:'sounds',train:'review',forms:'grammar',levels:'grammar',letters:'sounds'})[page]||page;
- $('#header').innerHTML=`<div class="wrap head">${logo}<nav>${nav.map(([key,id,title])=>`<a href="#${key}" ${a===key?'aria-current="page"':''}>${ic(id,20)}${title}${key==='review'&&due().length?`<span class="count">${due().length}</span>`:''}</a>`).join('')}</nav><div class="tools"><a class="fieldLink ${page==='field'?'active':''}" href="#field">${ic('map')}現地フレーズ</a><a href="#saved" aria-label="保存したカード" class="icon ${page==='saved'?'active':''}" title="保存したカード">${ic('mark',22,page==='saved')}</a><button class="avatar" data-act="profile" title="学習記録・音声設定" aria-label="宮川先生の学習記録と音声設定">SM</button></div></div><div class="wrap globalVoice"><span>音声・話者の形</span>${voicePicker()}<small>自称の男女形を切替（校訂済み表現）。相手への呼びかけ・固定例は別。</small></div>`;
+ $('#header').innerHTML=`<div class="wrap head">${logo}<nav>${nav.map(([key,id,title])=>`<a href="#${key}" ${a===key?'aria-current="page"':''}>${ic(id,20)}${title}${key==='review'&&due().length?`<span class="count">${due().length}</span>`:''}</a>`).join('')}</nav><div class="tools"><a class="fieldLink ${page==='field'?'active':''}" href="#field">${ic('map')}現地フレーズ</a><a href="#saved" aria-label="保存したカード" class="icon ${page==='saved'?'active':''}" title="保存したカード">${ic('mark',22,page==='saved')}</a><button class="avatar" data-act="profile" title="学習記録・音声設定" aria-label="宮川先生の学習記録と音声設定">SM</button></div></div>${voiceDock()}`;
  $('#footer').innerHTML=`<div class="wrap foot"><span>Masri　/　宮川創のフィールドノート</span><div class="line"><button data-act="guide">使い方と参考資料</button><button data-act="profile">学習記録・音声設定</button></div></div>`
 }
 const btn=(action,label,style='primary',other='')=>`<button class="${style}" data-act="${action}" ${other}>${label}</button>`;
@@ -196,7 +199,7 @@ function digQuestion(){
  const r=digRun,i=r.lesson,n=r.order.length;
  if(r.at===n)return `<h2>最初の回答で ${r.right} / ${n} 問正解</h2><p>${less[i].series==='dig'?'次は文字資料の担当として、同じ内容を声に出して伝えてみましょう。':'次は同じ場面で、聞き取った表現を声に出して使ってみましょう。'}</p><div class="line">${link('talk/'+digTalk(i),'会話に進む')}${btn('digRetry','もう一度聞く','outline')}${link(endlink(i),seriesBack(i)+'の一覧','textbtn')}</div>`;
  const q=r.order[r.at],c=phrase(i,q.n);
- return `<div class="over">第${r.at+1}問 / 全${n}問</div><h2>${q.question}</h2><div class="line">${[1,.68].map(rate=>btn('play',ic(rate===1?'speaker':'turtle')+(rate===1?'音声を聞く':'ゆっくり'),'voice soft',`data-rate="${rate}" data-lat="${esc(c.lat)}"`)).join('')}</div>
+ return `<div class="over">第${r.at+1}問 / 全${n}問</div><h2>${q.question}</h2><div class="line">${[1,.68].map(rate=>btn('play',ic(rate===1?'speaker':'turtle')+(rate===1?'音声を聞く':'ゆっくり'),'voice soft',`data-rate="${rate}" data-lat="${esc(c.lat)}" data-voice="${genderVoice(c)}"`)).join('')}</div>
  <div class="choices">${q.answers.map((x,k)=>btn('digAnswer',x,'choice '+(r.miss.has(k)?'no':r.passed&&k===q.correct?'ok':''),`data-i="${k}" ${r.passed||r.miss.has(k)?'disabled':''}`)).join('')}</div>
  <div aria-live="polite">${r.passed?`<div class="result ok"><b>正解</b><p>${q.why}</p></div>${lineWords(c,'exwords',true)}<p>${c.ja}</p><div class="line">${btn('digNext',r.at===n-1?'結果を見る':'次の問題')}${link('lesson/'+i+'/'+q.n,'表現を確認','textbtn')}</div>`:r.miss.size?'<p class="error">もう一度、低速で聞いてみましょう。</p>':''}</div>`
 }
@@ -226,12 +229,15 @@ function copticHome(){
  less.map((l,i)=>({l,i})).filter(({l})=>l.series==='coptic'&&l.listen).map(({l,i})=>`<section class="panel sidebox"><h3>${sceneName(i)}　${l.title}</h3><p>${l.focus}</p>${digLinks(i)}<details class="detail"><summary>照合した資料と注意</summary><p>${l.sources?l.sources.map(([url,label])=>ext(url,label)).join('／'):`${ext('https://coelang.tufs.ac.jp/modules/ar-eg/dmod/class/ja_04.html','東京外国語大学：自己紹介と丁寧な呼称')}／${ext('https://opentext.uoregon.edu/introarabic/open/download?type=print_pdf#page=327','オレゴン大学：b-による習慣表現')}／${ext('https://guidetoarabic.net/assets/media/abdel-massih-et-egyptian-arabic-a-comprehensive-study-v4-lexicon3561.pdf#page=67','Abdel-Massih ほか・エジプト口語辞書：研究、学ぶ、教える')}／${ext('https://sea.lisaanmasry.org/online/word.php?cn=3&id=4935&ui=','Lisaan Masry：初対面の挨拶')}／${ext('https://copticorthodox.church/en/coptic-church/coptic-language/','コプト正教会公式：コプト語')}`}。発話は全て架空のカイロ口語作例。質問への承諾は録音・公開の許可と区別します。</p></details></section>`).join('')+
  `<div class="panel sidebox"><h2>音声会話・復習</h2><p>教材用の架空の会話。コプト語やノビーン語の発話ではありません。第1課の質問と案内の4文はエジプト口語合成音声の分かち読み（語単位接続）です。通常・低速で再生できます。</p>${link('talk/5','入口で道を尋ねる','primary')} ${btn('practice','訪問編の復習','outline','data-set="coptic"')}<h3>聞き取り：教会？ 修道院？ 左？</h3><p>音声を聞き、日本語で答えてから答えを開きます。</p>${[2,3,5].map(i=>{const c=phrase(11,i);return `<div class="notebox">${btn('play',ic('speaker',20)+'聞く','voice soft',`data-lat="${esc(c.lat)}" data-rate="1" aria-label="問題の音声を聞く"`)} ${btn('play',ic('turtle',20)+'低速','voice soft',`data-lat="${esc(c.lat)}" data-rate="0.68" aria-label="問題の低速音声を聞く"`)}<details class="detail"><summary>答えを確認</summary>${lineWords(c,'exwords',true)}<p>${c.ja}</p></details></div>`}).join('')}<details class="detail"><summary>照合資料と訪問時の注意</summary><p>${ext('https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/006.html','東京外国語大学：存在文')}／${ext('https://coelang.tufs.ac.jp/modules/ar-eg/dmod/class/ja_33.html','東京外国語大学：場所の疑問と丁寧な依頼')}／${ext('https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=66','カイロ方言辞書：dēr')}／${ext('https://eu.lisaanmasry.org/online/dictionary.php/word.php?cn=321&id=2964&ui=','Lisaan Masry：kinīsa')}／${ext('https://copticorthodox.church/dioceses/old-cairo-manial/','コプト正教会公式：教会の名称')}。作例は施設の公式な訪問規則を示すものではありません。</p></details></div>`;
 }
+function lessonVoiceContent(c){
+ return `${viewCard(c)}<details class="detail morph"><summary>文全体の読みと形態素の分解</summary><p class="latin">${c.lat}</p><div class="gloss">${c.gloss}</div></details>${memory(c.memo,'宮川先生の記憶のヒント')}<p class="tip">${c.note}</p>`;
+}
 function lesson(i,j){
  const l=less[i],c=phrase(i,j),last=j===l.cards.length-1;
  state.current=i;state.seen[i]=j;save(true);
  return `<div class="topline">${link(endlink(i),ic('list',19)+'レッスン一覧','textbtn')}${btn('syllables','翻字とカナの見方','textbtn')}</div>
  <div class="columns"><section class="panel study"><div class="sectionrow"><div class="over">${sceneName(i)}　·　${j+1} / ${l.cards.length}</div>${mark(c)}</div><h1>${l.title}</h1>${bar(j+1,l.cards.length)}
- ${viewCard(c)}<details class="detail morph"><summary>文全体の読みと形態素の分解</summary><p class="latin">${c.lat}</p><div class="gloss">${c.gloss}</div></details>${memory(c.memo,'宮川先生の記憶のヒント')}<p class="tip">${c.note}</p>
+ <div id="lessonVoiceContent">${lessonVoiceContent(c)}</div>
  <div class="sectionrow actions">${j?link(`lesson/${i}/${j-1}`,'前のカード','outline'):btn('listcards',ic('list',18)+'全カード','outline')}${last?btn('finish',ic('check',19)+'この課を終える'):link(`lesson/${i}/${j+1}`,'次のカード')}</div>
  ${phoneticNotice()}</section>
  <aside class="stack"><div class="panel sidebox"><div class="asidepic">${pic(i)}<h3>この場面の型</h3></div><div class="pattern">${l.pattern}</div><p>${l.tip}</p>
@@ -245,7 +251,7 @@ function lesson(i,j){
  ${i===7&&j===6?link('sounds/19','どの入口かを聞く','textbtn'):''}
  ${i===7?link('sounds/16','再訪の返事を聞き分ける','textbtn'):''}
  ${i===9?btn('photos','島の写真を見る','outline'):''}
- ${(l.series==='dig'||l.series==='travel'||l.series==='coptic'&&l.listen)?digLinks(i):l.series==='coptic'&&digTalk(i)>=0?link('talk/'+digTalk(i),'会話を練習','textbtn'):''}${realClip(c)}
+ ${(l.series==='dig'||l.series==='travel'||l.series==='coptic'&&l.listen)?digLinks(i):l.series==='coptic'&&digTalk(i)>=0?link('talk/'+digTalk(i),'会話を練習','textbtn'):''}<div id="lessonVoiceRecording">${realClip(c)}</div>
  </div><div class="panel sidebox"><h3>声に出して練習</h3>${recorder()}${note(c)}</div>
  <div class="panel sidebox"><h3>この課のカード</h3><div class="tiles">${l.cards.map((a,k)=>link(`lesson/${i}/${k}`,k+1,'smalltile '+(k===j?'selected':''))).join('')}</div>
  ${btn('practice',ic('cards',18)+'日本語から思い出す','outline wide',`data-set="lesson" data-i="${i}"`)}</div></aside></div>`;
@@ -2098,15 +2104,16 @@ modal.addEventListener('keydown',e=>{
 function openModal(title,body,nav=null){
  detailNav=nav;
  const steps=nav?detailSteps(nav):'';
+ const modalVoice=nav?.cards||title==='宮川先生の学習記録';
  modal.classList.toggle('withSteps',!!steps);
  if($('#toast'))document.body.append($('#toast'));
- modal.innerHTML=`<div class="modHead"><h2 id="modal-title">${title}</h2>${btn("close",ic("close",23),"icon",'aria-label="閉じる"')}${steps}</div><div class="modbody">${body}</div>`;
+ modal.innerHTML=`<div class="modHead"><h2 id="modal-title">${title}</h2>${btn("close",ic("close",23),"icon",'aria-label="閉じる"')}${steps}${modalVoice?'<div class="modalVoice">'+voicePicker()+'</div>':''}</div><div class="modbody">${body}</div>`;
  if(!modal.open)modal.showModal();modal.scrollTop=0;applyKana()
 }
 function profile(){
 
  openModal("宮川先生の学習記録",`<div class="stats">${[['学習日',state.days.length+'日'],['レッスン',state.done.length+'/'+less.length],['発音',state.sounds.length+'/'+sounds.length],['文法',state.grammar.length+'/'+grammar.length]].map(([t,n])=>`<div><strong>${n}</strong>${t}</div>`).join('')}</div><p>${persistent?'進捗とメモは、このブラウザに保存されます。':'この環境では保存を利用できません。'} 音声ロールプレイは ${state.talks?.length||0} / ${DATA.dialogues.length} 場面を完了。復習に ${due().length} 枚、しおりに ${state.stars.length} 枚あります。</p>
- <h3>単語の下の表示</h3>${readingButtons()}<h3>カイロ口語の音声</h3>${voicePicker()}
+ <h3>単語の下の表示</h3>${readingButtons()}<h3>カイロ口語の音声</h3>
  <p class="fine">選んだ声で「元気？」を試聴できます。教材の翻字に合わせたエジプト・アラビア語の合成音声です。</p>
  ${lineWords(phrase(0,0),'exwords')}${controls(phrase(0,0))}
  <div class="line middle">${link('voices','話者の実録音と比べる','textbtn')}${link('listen','会話を聞く','textbtn')}${btn('guide','参考資料','textbtn')}</div>`)
@@ -2176,11 +2183,40 @@ function updateVoice(){
  $$('.voiceStatus').forEach(e=>e.textContent=voiceLabel());
  $$('[data-act="pickVoice"]').forEach(b=>{
   const active=b.dataset.id===currentVoice();
-  b.setAttribute('aria-pressed',String(active));b.classList.toggle('sel',active)
+  b.setAttribute('aria-pressed',String(active));b.classList.toggle('sel',active);
+  const status=$('.voiceChoiceStatus',b);if(status)status.textContent=active?'選択中':'切替'
  })
 }
 function voicePicker(){
- return `<div class="cairoPicker" role="group" aria-label="教材で使う声">${[['cairo-m','男性の声'],['cairo-f','女性の声']].map(([id,name])=>btn('pickVoice',ic('speaker',17)+name,id===currentVoice()?'sel':'',`data-id="${id}" aria-pressed="${id===currentVoice()}"`)).join('')}</div>`
+ return `<div class="cairoPicker" role="group" aria-label="教材で使う声">${[['cairo-f','女性（女声）'],['cairo-m','男性（男声）']].map(([id,name])=>btn('pickVoice',`<span class="voiceChoiceName">${ic('speaker',17)}${name}</span><span class="voiceChoiceStatus">${id===currentVoice()?'選択中':'切替'}</span>`,id===currentVoice()?'sel':'',`data-id="${id}" aria-pressed="${id===currentVoice()}"`)).join('')}</div>`
+}
+function voiceDock(){
+ return `<aside class="globalVoice voiceDock" aria-label="音声・話者の切替"><div class="voiceDockTitle"><strong>音声・話者の切替</strong><small>カイロ口語</small></div>${voicePicker()}<small class="voiceDockHint">校訂済みの男女形も切替。固定の役・実録音はそのまま。</small></aside>`
+}
+function switchVoice(id,b){
+ if(!Talk.ready()||!['cairo-m','cairo-f'].includes(id)||id===currentVoice())return;
+ if(recording?.state==='recording'){toast('録音を止めてから操作してください。');return}
+ stop();pauseMedia();state.voice=id;save();
+ // Refresh just the visible learning material, without resetting progress or routing.
+ if(page==='talk')Talk.refreshGender();
+ else if(page==='lesson'&&$('#lessonVoiceContent')){
+  const c=phrase(idx,sub),open=$('.morph')?.open;
+  $('#lessonVoiceContent').innerHTML=lessonVoiceContent(c);
+  if(open&&$('.morph'))$('.morph').open=true;
+  if($('#lessonVoiceRecording'))$('#lessonVoiceRecording').innerHTML=realClip(c);
+ }else if((page==='home'||page==='nubia')&&$('#daily'))$('#daily').innerHTML=daily(page==='nubia');
+ else if(page==='train')main.innerHTML=train();
+ else if(page==='voices')main.innerHTML=voicePage();
+ else if(['field','saved','words'].includes(page)&&$('#found'))updateResults(false);
+ else if(['diglisten','copticlisten','travellisten'].includes(page)&&$('#digHear'))$('#digHear').innerHTML=digQuestion();
+ if(modal.open){
+  const scroll=modal.scrollTop,nav=detailNav;
+  if(nav?.cards&&nav.items[nav.at])cardModal(get(nav.items[nav.at].id),nav.items);
+  else if($('#modal-title')?.textContent==='宮川先生の学習記録')profile();
+  modal.scrollTop=scroll;
+ }
+ applyKana();updateVoice();
+ if(b&&!b.isConnected)$(`${modal.open?'#modal':'.voiceDock'} [data-act="pickVoice"][data-id="${id}"]`)?.focus({preventScroll:true});
 }
 const localRecordings={"ana": ["0", "LL-Q29919_(arz)-السيدة_بنجر-أَنَا.wav"], "inta": ["7", "LL-Q29919_(arz)-السيدة_بنجر-إِنْتَ.wav"], "inti": ["8", "LL-Q29919_(arz)-السيدة_بنجر-إِنْتِي.wav"], "iḥna": ["5", "LL-Q29919_(arz)-السيدة_بنجر-إِحْنَا.wav"], "aywa": ["4", "LL-Q29919_(arz)-السيدة_بنجر-أَيْوَه.wav"], "ʕāyiz": ["10", "LL-Q29919_(arz)-السيدة_بنجر-عَاْيِز.wav"], "aw": ["2", "LL-Q29919_(arz)-السيدة_بنجر-أَوْ.wav"], "ayy": ["3", "LL-Q29919_(arz)-السيدة_بنجر-أَيّ.wav"], "awwil": ["1", "LL-Q29919_(arz)-السيدة_بنجر-أَوِّل.wav"], "inn": ["6", "LL-Q29919_(arz)-السيدة_بنجر-إِنّ.wav"]};
 function nativeButton(c){
@@ -2191,7 +2227,7 @@ function voicePage(){
  const demo=[phrase(0,0),phrase(0,1),...sounds[0].examples.slice(0,2),phrase(2,0)];
  const row=(c,live=false)=>`<div class="cairoRow"><div class="grow">${lineWords(c,'exwords',true)}${wordParts(c).length>1?`<p>${c.ja}</p>`:''}</div><div class="line">${live?nativeButton(c):''}${sound(c)}${sound(c,true)}</div></div>`;
  const recorded=Object.keys(localRecordings).map(lat=>vocab.find(w=>w.lat===lat));
- return head('CAIRO','カイロ口語の音声','画面上部で男性・女性を切替できます。校訂済みの自称表現は文字・翻字・グロス・音声が一緒に変わります。',link('listen',ic('phones',18)+'会話の録音','outline'))+
+ return head('CAIRO','カイロ口語の音声','画面下の大きなボタンでいつでも男性・女性を切替できます。校訂済みの自称表現は文字・翻字・グロス・音声が一緒に変わります。',link('listen',ic('phones',18)+'会話の録音','outline'))+
  `<div class="columns cairoColumns"><section class="panel study"><h2>教材で使う声</h2>${voicePicker()}
  <p class="fine">エジプト・アラビア語の合成音声です。性のある自称（分詞・職業名）を切替できます。一人称の動詞は共通。聞き手の性は本来、話し手とは独立しています。固定の役・文法対照例は元の形を保ちます。亀のボタンは低速再生です。</p>
  ${demo.map(c=>row(c)).join('')}
@@ -2361,13 +2397,7 @@ document.addEventListener('click',e=>{
   $('#digStudy').innerHTML=digGallery(o,b.dataset.act==='digObject'?0:i);break
  }
  case 'digNext':case 'digAnswer':case 'digRetry':digAction(b.dataset.act,i);break;
- case 'pickVoice':
-  if(!Talk.ready()||!['cairo-m','cairo-f'].includes(id)||id===currentVoice())break;
-  stop();state.voice=id;save();updateVoice();
-  if(modal.open)modal.close();
-  if(page==='talk')Talk.refreshGender();
-  else if(['lesson','home','nubia','voices','train','field','saved','words'].includes(page))route();
-  break;
+ case 'pickVoice':switchVoice(id,b);break;
  case 'play':if(Talk.ready())play(b);break;
  case 'syllables':openModal('翻字・カタカナ・グロスの見方',keyText());break;
  case 'kana':state.hideKana=!state.hideKana;save();applyKana();break;

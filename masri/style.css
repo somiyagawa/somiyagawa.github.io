@@ -394,11 +394,36 @@ dialog.withSteps{margin-block:6vh auto;scrollbar-gutter:stable;scroll-padding-to
 @media(max-width:860px){.digGrid,.fieldSeries{grid-template-columns:1fr}.digUnit,.digStart{padding:17px 18px}.digGallery{width:100%}.digStart{gap:14px}.digStart h2,.digUnit h2{font-size:1.15rem}.digStart img{max-width:110px}.digGallery .digViewer img{max-height:none}}
 @media(max-width:440px){.digGrid .meter{display:none}.digActions .primary,.digActions .outline{font-size:.9rem;padding:8px 10px}.digStart p{font-size:.95rem}.digStart img{width:26%}}
 
-/* Voice and grammatical self-reference are accessible from every page. */
-.globalVoice{display:flex;gap:.65rem;align-items:center;justify-content:flex-end;padding:0 0 8px;flex-wrap:wrap}
-.globalVoice>span{font-size:.86rem;font-weight:700;color:var(--teal)}
-.globalVoice .cairoPicker{margin:0;padding:.2rem;min-width:180px}
-.globalVoice .cairoPicker button{padding:.35rem .65rem;white-space:nowrap}
-.globalVoice small{font-size:.75rem;color:var(--dim)}
+
+/* Voice selector: always reachable; reserve the bottom of the page for the dock. */
+:root{--voice-dock-height:124px}
+html{scroll-padding-bottom:calc(var(--voice-dock-height) + env(safe-area-inset-bottom,0px))}
+body{padding-bottom:calc(var(--voice-dock-height) + env(safe-area-inset-bottom,0px))}
+.voiceDock{position:fixed;z-index:35;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(360px,calc(100vw - 24px));background:#fff;border:1px solid #9ab9af;border-radius:17px;padding:10px 12px;box-shadow:0 5px 28px #163d3640}
+.voiceDockTitle{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.87rem;color:var(--teal)}
+.voiceDockTitle small,.voiceDockHint{color:var(--dim);font-size:.72rem;font-weight:400}
+.voiceDockHint{display:block;margin-top:4px;line-height:1.4}
+.cairoPicker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0;max-width:480px;padding:3px;background:#edf3ef}
+.cairoPicker button{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;min-height:54px;padding:5px 4px;border:2px solid transparent;background:#fff;color:#24504b;line-height:1.25}
+.cairoPicker button.sel{background:#145c51;border-color:#145c51;color:#fff}
+.cairoPicker button:not(.sel):hover{border-color:#448b7a}
+.cairoPicker button:focus-visible{outline:3px solid #c58b3c;outline-offset:2px}
+.voiceChoiceName{font-size:.95rem;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+.voiceChoiceStatus{font-size:.72rem}
+.voiceChoiceStatus:before{content:"○ "}.cairoPicker .sel .voiceChoiceStatus:before{content:"✓ "}
+.voiceDock .cairoPicker{margin:5px 0 0;max-width:none}
 .genderTag{display:inline-block;border-radius:6px;padding:.2rem .55rem;color:var(--teal);background:var(--mint);font-size:.82rem;font-weight:700}
-@media(max-width:580px){.globalVoice{justify-content:center;gap:.35rem}.globalVoice small{width:100%;text-align:center}.globalVoice .cairoPicker{min-width:150px}.globalVoice .cairoPicker button{font-size:.78rem;padding:.4rem}}
+.modHead:has(.modalVoice){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.modalVoice{grid-column:1/-1;width:100%}.modalVoice .cairoPicker{margin:6px 0 0;max-width:none}
+dialog.withSteps:has(.modalVoice){scroll-padding-top:205px}
+#lessonVoiceContent .tip{margin-block:14px;color:#445958}
+.sourceHint .cairoPicker{margin:8px auto}
+@media(max-width:580px){
+ :root{--voice-dock-height:128px}
+ .voiceDock{left:max(8px,env(safe-area-inset-left,0px));right:max(8px,env(safe-area-inset-right,0px));bottom:calc(7px + env(safe-area-inset-bottom,0px));width:auto;padding:8px 10px}
+ .voiceDock .cairoPicker button{min-height:54px}
+ .voiceDockHint{font-size:.71rem}
+}
+@media(max-width:340px){.voiceChoiceName{font-size:.82rem}.voiceChoiceName svg{display:none}}
+@media(max-height:450px){:root{--voice-dock-height:90px}.voiceDockTitle,.voiceDockHint{display:none}.voiceDock .cairoPicker{margin:0}}
+body>#toast{bottom:calc(var(--voice-dock-height) + env(safe-area-inset-bottom,0px) + 8px)}
+@media print{.voiceDock{display:none}body{padding-bottom:0}}
