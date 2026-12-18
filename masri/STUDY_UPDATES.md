@@ -909,9 +909,17 @@
 - 新規29読み・58固有クリップ、計5,224読み・10,422固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、話者実録音10点、16,290逐語項。旧90課・84会話・47ラボと旧音声キー・配置を保持。build、validate、check-dialogues、check-course、check-gender、check-voice-ui、check-voice、check-letter-map、check-quest、check-arrows、JS構文、フォント収録、MP3の復号を検証。標準アラビア語への自動切替なし。母語話者による合成音実聴・本人端末での再生と表示は未確認。
 - 累積91課・1,010表現・85会話・発音ラボ47、訪問編40課、旅行編28課、発掘編12課、ゲーム5拠点。次回は発掘編13（実測・推定値と図面・写真の対応）。続いて訪問編41、旅行編29を交互に拡充し、発掘編20課以上を目標にする。旅行編29は既存の宿泊・遺跡・交通課と重複しない地域の実用場面を選ぶ。
 
+### 2026-12-19 04:03 JST — 発掘編13：実測と推定を区別し、図面・写真・台帳を照合する（v131）
+
+- 発掘編13（#lesson/91/0、#talk/85、#diglisten/91）を追加。12表現・6往復の架空会話、逐語4段・特殊カタカナ、通常／低速カイロ口語音声、単語クリック、記憶術、聞き取り3問、能動発話と復習導線。実測部分と推定復元、点線の凡例、遺物番号と写真番号の対応、原記録を変更せず番号の不一致を担当者に確認する方法、図面の縮尺を扱う。女性調査者と男性担当者の作例。線種の慣習は調査ごとに異なり、ここでは教材上の架空の班の取り決め。全てカイロ口語（技術語を含む）でノビーン語・地域方言ではない。
+- [Zaza-Gain & Cabon：rasma（図面）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=72)、[Zaza-Gain & Cabon：ṣūra（写真）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=104)、[Zaza-Gain & Cabon：ḫaṭṭ（線）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=57)、[Zaza-Gain & Cabon：ʔās（測る）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=151)、[Zaza-Gain & Cabon：taʔdīr（推定）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=142)、[Zaza-Gain & Cabon：mitʔakkid（確信する）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=14)、[Zaza-Gain & Cabon：ʕāyiz（望む）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=125)、[東京外国語大学：mumkin + 未完了形](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html)、[東京外国語大学：b-なしの未完了形](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/050.html)、[東京外国語大学：命令形の男女対](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/053.html)、[東京外国語大学：女性形](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/026.html)、[CIfA：Introduction to drawing archaeological pottery（縮尺と断面の表現）](https://www.archaeologists.net/sites/default/files/2017_CIfA-A5%20pottery%20paper_final_web.pdf#page=4)、[Orton & Hughes, Pottery in Archaeology（図面の慣習と地域差）](https://doi.org/10.1017/CBO9780511920066.010)、[The Archaeologist’s Laboratory（復元部分を示す線種は調査ごとの規則）](https://moodle-clone.jcu.cz/pluginfile.php/230261/mod_resource/content/0/archaeological-illustration.pdf#page=2)、[Institute of Nautical Archaeology（図面と写真の情報の違い）](https://nauticalarch.org/exploring-the-harbors-of-old-knidos/drawing-ceramics/) と照合。辞書・大学教材を語義と文法の根拠、考古学文献を記録の考え方の根拠とした。専門語の母音・口語での自然さは今後も母語話者による確認を続ける。
+- 男女の対照6カードを追加（計125対）。話者と聞き手に依存する形を区別。再生横の男女切替、右から左の矢印、文字↔翻字モード、既存学習IDを保持した。
+- 新規32読み・64固有クリップ、計5,256読み・10,486固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、話者実録音10点、16,444逐語項。旧91課・85会話・47ラボと旧音声キー・配置を保持。build、validate、check-dialogues、check-course、check-gender、check-voice-ui、check-voice、check-letter-map、check-quest、check-arrows、JS構文、フォント収録、MP3復号を検証。標準アラビア語への自動切替なし。母語話者による合成音実聴・本人端末での再生と表示は未確認。
+- 累積92課・1,022表現・86会話・発音ラボ47、訪問編40課、旅行編28課、発掘編13課、ゲーム5拠点。次回は訪問編41（既存40課と重複しない場面）、続いて旅行編29（既存の宿泊・遺跡・交通課と重複しない地域の実用場面）、発掘編14を交互に拡充する。発掘編20課以上を目標にする。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編28課、訪問編40課（指定20場面＋補足20課）、発掘編12課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は発掘編13（実測・推定値と図面・写真の対応）。続いて訪問編41、旅行編29を交互に拡充し、発掘編20課以上を目標にする。旅行編29は既存の宿泊・遺跡・交通課と重複しない地域の実用場面を選ぶ。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編28課、訪問編40課（指定20場面＋補足20課）、発掘編13課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は訪問編41（既存40課と重複しない場面）、続いて旅行編29（既存の宿泊・遺跡・交通課と重複しない地域の実用場面）、発掘編14を交互に拡充する。発掘編20課以上を目標にする。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
