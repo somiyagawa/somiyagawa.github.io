@@ -11,7 +11,7 @@ function lineWords(c,mode='',active=false,hideGloss=false){
  const csize=parts.length===1?'single':parts.length>=4?'several':'few';
  return `<span dir="rtl" class="inter ${mode} ${csize}">${parts.map(w=>{
   const tag=active?'button':'span';
-  return `<${tag} dir="ltr" class="iw"${active?` type="button" data-act="${active==='audio'?'wordAudio':'wordInfo'}" data-ar="${esc(w.ar)}" data-lat="${esc(w.lat)}" data-rate="1" data-gl="${esc(w.gloss)}" aria-label="${esc(w.ar)}、${esc(w.lat)} の発音を聞く${active==='audio'?'':'・詳細を見る'}" title="${active==='audio'?'この語だけを再生':'この語を再生して発音の詳細を見る'}"`:''}><bdi dir="rtl" class="ia" lang="ar-EG">${esc(w.ar)}</bdi><bdi class="ir" dir="ltr">${esc(w.lat)}</bdi><span class="ik" lang="ja">${Kana.html(w.lat)}</span>${hideGloss?'':`<span class="ig">${esc(w.gloss)}</span>`}</${tag}>`
+  return `<${tag} dir="ltr" class="iw"${active?` type="button" data-act="${active==='audio'?'wordAudio':'wordInfo'}" data-ar="${esc(w.ar)}" data-lat="${esc(w.lat)}" data-voice="${typeof genderVoice==='function'?genderVoice(c):''}" data-rate="1" data-gl="${esc(w.gloss)}" aria-label="${esc(w.ar)}、${esc(w.lat)} の発音を聞く${active==='audio'?'':'・詳細を見る'}" title="${active==='audio'?'この語だけを再生':'この語を再生して発音の詳細を見る'}"`:''}><bdi dir="rtl" class="ia" lang="ar-EG">${esc(w.ar)}</bdi><bdi class="ir" dir="ltr">${esc(w.lat)}</bdi><span class="ik" lang="ja">${Kana.html(w.lat)}</span>${hideGloss?'':`<span class="ig">${esc(w.gloss)}</span>`}</${tag}>`
  }).join('')}</span>`
 }
 function readingButtons(){return `<div class="readTools"><small class="wordAudioHint">単語をタップして発音を聞く</small>${btn('syllables',ic('info',16)+'記号の見方','textbtn')}${btn('kana','','textbtn kswitch')}</div>`}
@@ -39,7 +39,7 @@ function wordDetails(b,autoplay=false){
  }
  const nav={items,at:items.indexOf(b),rtl,page,noun:'単語'};
  const w=b.dataset,seq=Kana.parse(w.lat);
- const display={ar:w.ar,lat:w.lat,ja:w.gl};
+ const display={ar:w.ar,lat:w.lat,ja:w.gl,voice:w.voice};
  const marks=[...new Set(seq.map(s=>s.c).filter(c=>Kana.legend[c]))];
  openModal('一語ずつ、音を確認',`<div class="kaHelp">${lineWords(display,'focusword','audio')}<div class="phonbits">${seq.filter(s=>s.lat).map(s=>`<div><strong>${s.lat}</strong><span class="ik">${Kana.unit(s)}</span><small>${s.closed?'子音のみ':s.v&&'āīūēō'.includes(s.v)?'長母音':s.v?'短母音':'固有名'}</small></div>`).join('')}</div><p>左から順に音をつなぎます。小さい字で母音を足さず、重なる子音は長く保ちます。</p>
  ${marks.map(c=>`<div class="keyline"><strong>${c}</strong>${Kana.legend[c]}</div>`).join('')}${controls(display)}<div class="line middle">${nativeButton(display)}</div><p class="fine">スピーカーはカイロ口語の合成音声です。定冠詞などは文中での発音と変わることがあります。</p>

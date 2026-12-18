@@ -55,7 +55,35 @@ function toast(t){let e=$('#toast');if(modal.open)modal.append(e);else document.
 const groups=Object.keys(words);
 const phrases=less.flatMap((l,i)=>l.cards.map((c,j)=>({...c,id:'p'+i+'-'+j,group:i,tag:l.title})));
 const vocab=groups.flatMap((g,i)=>words[g].map(([ar,lat,ja,memo],j)=>({ar,lat,ja,memo,group:i,id:'w'+i+'-'+j,tag:g})));
-const all=[...phrases,...vocab,...usageCards,...formCards],get=id=>all.find(x=>x.id===id);
+const all=[...phrases,...vocab,...usageCards,...formCards],get=id=>{const c=all.find(x=>x.id===id);return page==="quest"?c:genderCard(c)};
+// GenderData contains reviewed, complete variants; no automatic inflection.
+function genderCard(c,selected=state.voice==='cairo-f'?'f':'m'){
+ if(!c||typeof GenderData==='undefined')return c;
+ const item=GenderData[c.id],fixed=GenderFixed[c.id];
+ if(fixed)return {...c,voice:'cairo-'+fixed,genderLabel:'固定の男性役'};
+ if(!item)return c;
+ const label=item.kind==='speaker'?(selected==='f'?'女性話者':'男性話者'):(selected==='f'?'女性への発話':'男性への発話');
+ if(selected===item.base)return {...c,genderLabel:label,...(item.kind==='speaker'?{voice:'cairo-'+selected}:{})};
+ return {...c,...item.variant,genderLabel:label,...(item.kind==='speaker'?{voice:'cairo-'+selected}:{})}
+}
+function genderVoice(c){
+ if(c?.voice)return c.voice;
+ if(typeof GenderData==='undefined'||!c?.lat)return '';
+ // Fixed examples and games retain their original grammatical gender, independently of the selector.
+ const entry=GenderData[c.id];
+ if(entry?.kind==='speaker')return 'cairo-'+(c.lat===entry.variant.lat?(entry.base==='m'?'f':'m'):entry.base);
+ if(GenderFixed[c.id])return 'cairo-'+GenderFixed[c.id];
+ if(c.lat==='ḥāsis inn fīh farʔ.'||c.lat==='aywa, ana rāhib hina.')return 'cairo-m';
+ // Other fixed full-sentence displays (such as listening questions) keep matching audio.
+ if(c.lat.includes(' '))for(const [id,v] of Object.entries(GenderData)){
+  if(v.kind!=='speaker')continue;
+  if(c.lat===v.variant.lat)return 'cairo-'+(v.base==='m'?'f':'m');
+  const [i,j]=id.slice(1).split('-');
+  if(c.lat===DATA.lessons[i].cards[j].lat)return 'cairo-'+v.base;
+ }
+ return '';
+}
+const genderTag=c=>c.genderLabel?`<p class="genderTag">${esc(c.genderLabel)}${c.genderLabel.startsWith('固定')?'':'（切替対応）'}</p>`:'';
 const due=()=>all.filter(c=>state.levels[c.id]?.due<=day());
 const phrase=(i,j)=>get(`p${i}-${j}`);
 let page='',idx=0,sub=0,session=null,query='',category=-1,starOnly=false,dailyIndex=0,attempt,simStep=0,simFails=0;
@@ -63,7 +91,7 @@ const nav=[['home','home','ホーム'],['talk','mic','会話'],['sounds','sound'
 const logo=`<a class="logo" href="#home" aria-label="Masri ホーム"><img src="assets/mark.svg" width="47" height="47" alt="">Masri<span dir="rtl" lang="ar">مصري</span></a>`;
 function header(){
  const a=({lesson:'home',dig:'home',diglisten:'sounds',copticlisten:'sounds',coptic:'home',travel:'home',travellisten:'sounds',nubia:'talk',sim:'talk',listen:'sounds',train:'review',forms:'grammar',levels:'grammar',letters:'sounds'})[page]||page;
- $('#header').innerHTML=`<div class="wrap head">${logo}<nav>${nav.map(([key,id,title])=>`<a href="#${key}" ${a===key?'aria-current="page"':''}>${ic(id,20)}${title}${key==='review'&&due().length?`<span class="count">${due().length}</span>`:''}</a>`).join('')}</nav><div class="tools"><a class="fieldLink ${page==='field'?'active':''}" href="#field">${ic('map')}現地フレーズ</a><a href="#saved" aria-label="保存したカード" class="icon ${page==='saved'?'active':''}" title="保存したカード">${ic('mark',22,page==='saved')}</a><button class="avatar" data-act="profile" title="学習記録・音声設定" aria-label="宮川先生の学習記録と音声設定">SM</button></div></div>`;
+ $('#header').innerHTML=`<div class="wrap head">${logo}<nav>${nav.map(([key,id,title])=>`<a href="#${key}" ${a===key?'aria-current="page"':''}>${ic(id,20)}${title}${key==='review'&&due().length?`<span class="count">${due().length}</span>`:''}</a>`).join('')}</nav><div class="tools"><a class="fieldLink ${page==='field'?'active':''}" href="#field">${ic('map')}現地フレーズ</a><a href="#saved" aria-label="保存したカード" class="icon ${page==='saved'?'active':''}" title="保存したカード">${ic('mark',22,page==='saved')}</a><button class="avatar" data-act="profile" title="学習記録・音声設定" aria-label="宮川先生の学習記録と音声設定">SM</button></div></div><div class="wrap globalVoice"><span>音声・話者の形</span>${voicePicker()}<small>自称の男女形を切替（校訂済み表現）。相手への呼びかけ・固定例は別。</small></div>`;
  $('#footer').innerHTML=`<div class="wrap foot"><span>Masri　/　宮川創のフィールドノート</span><div class="line"><button data-act="guide">使い方と参考資料</button><button data-act="profile">学習記録・音声設定</button></div></div>`
 }
 const btn=(action,label,style='primary',other='')=>`<button class="${style}" data-act="${action}" ${other}>${label}</button>`;
@@ -73,7 +101,7 @@ const pic=i=>less[i]?.series==='dig'?'<img class="spot digSpot" src="assets/met-
 const bar=(a,b)=>`<div class="meter" role="progressbar" aria-label="進捗" aria-valuenow="${a}" aria-valuemin="0" aria-valuemax="${b}"><i style="width:${100*a/b}%"></i></div>`;
 const ar=(text,cls='')=>`<bdi class="arab ${cls}" lang="ar-EG" dir="rtl">${text}</bdi>`;
 const mark=c=>`<button class="icon star ${state.stars.includes(c.id)?'saved':''}" data-act="star" data-id="${c.id}" aria-pressed="${state.stars.includes(c.id)}" title="保存・解除" aria-label="カードを保存">${ic('mark',22,state.stars.includes(c.id))}</button>`;
-const sound=(c,slow=false,full=false)=>btn('play',ic(slow?'turtle':'speaker',full?20:22)+(full?(slow?'ゆっくり':'発音を聞く'):''),`voice ${full?'soft':'icon'} ${slow?'slow':''}`,`data-ar="${esc(c.ar)}" data-lat="${esc(c.lat)}" data-rate="${slow?0.68:1}" aria-label="${esc(c.lat)} を${slow?'ゆっくり':''}再生" title="${slow?'ゆっくり・0.68倍':'通常速度'}"`);
+const sound=(c,slow=false,full=false)=>btn('play',ic(slow?'turtle':'speaker',full?20:22)+(full?(slow?'ゆっくり':'発音を聞く'):''),`voice ${full?'soft':'icon'} ${slow?'slow':''}`,`data-ar="${esc(c.ar)}" data-lat="${esc(c.lat)}" data-voice="${genderVoice(c)}" data-rate="${slow?0.68:1}" aria-label="${esc(c.lat)} を${slow?'ゆっくり':''}再生" title="${slow?'ゆっくり・0.68倍':'通常速度'}"`);
 const controls=c=>`<div class="line middle">${sound(c,false,true)}${sound(c,true,true)}</div>`;
 const memory=(s,label='覚え方')=>`<div class="memory"><h4>${ic('bulb',19)}${label}</h4>${s}</div>`;
 const noteBox=(s)=>`<div class="notebox">${s}</div>`;
@@ -119,7 +147,7 @@ function home(nubia=false){
 }
 
 
-function viewCard(c,showJa=true){return `<div class="cardtext">${lineWords(c,'major',!modal.open&&page!=='field'&&page!=='words'&&page!=='saved'?true:'audio')}${c.ipa?`<div class="ipa">${c.ipa}</div>`:''}${c.wg&&showJa?`<h3>${c.ja}</h3>`:''}${controls(c)}${!modal.open&&page!=='field'&&page!=='words'&&page!=='saved'?readingButtons():''}</div>`}
+function viewCard(c,showJa=true){return `<div class="cardtext">${genderTag(c)}${lineWords(c,'major',!modal.open&&page!=='field'&&page!=='words'&&page!=='saved'?true:'audio')}${c.ipa?`<div class="ipa">${c.ipa}</div>`:''}${c.wg&&showJa?`<h3>${c.ja}</h3>`:''}${controls(c)}${!modal.open&&page!=='field'&&page!=='words'&&page!=='saved'?readingButtons():''}</div>`}
 function examples(arr){return `<div class="exlist">${arr.map(c=>`<div class="example"><div class="grow">${lineWords(c,'exwords',page==='grammar'||page==='sounds'?true:'audio')}${c.ipa?`<div class="ipa">${c.ipa}</div>`:''}${c.wg?`<p>${c.ja}</p>`:''}</div><div class="line">${sound(c)}${sound(c,true)}</div></div>`).join('')}</div>`}
 function recorder(){
  return `<div class="recorder">${btn("record",ic("mic",18)+"自分の発音を録る","outline")}<small>最長15秒。この画面を離れると消えます。</small><div class="recorded"></div></div>`
@@ -1924,9 +1952,9 @@ function focusChapter(){
 }
 function filtered(){
  const pool=page==='words'?vocab:page==='saved'?all.filter(c=>state.stars.includes(c.id)):phrases;
- const matched=pool.filter(c=>(page!=='words'||range<0||c.group>=collections[range].start&&c.group<collections[range].start+collections[range].size)&&(!starOnly||state.stars.includes(c.id))&&(category===-1||category===c.group||category===-2&&c.group>=8&&c.group<11||category===-3&&less[c.group]?.series==='coptic'||category===-4&&less[c.group]?.series==='dig'||category===-5&&less[c.group]?.series==='travel')&&(!query||matchKana(c,query)||[c.ar,c.ja,c.lat,c.tag,c.memo].some(v=>(normalize(query)?normalize(v).includes(normalize(query)):v.includes(query.trim())))))
- if(!query)return matched;
- return matched.map(c=>({c,rank:rankTerm(c,query.trim())})).sort((a,b)=>a.rank-b.rank).map(x=>x.c)
+ const matched=pool.filter(c=>(page!=='words'||range<0||c.group>=collections[range].start&&c.group<collections[range].start+collections[range].size)&&(!starOnly||state.stars.includes(c.id))&&(category===-1||category===c.group||category===-2&&c.group>=8&&c.group<11||category===-3&&less[c.group]?.series==='coptic'||category===-4&&less[c.group]?.series==='dig'||category===-5&&less[c.group]?.series==='travel')&&(!query||matchKana(c,query)||[c.ar,c.ja,c.lat,c.tag,c.memo,genderCard(c).ar,genderCard(c).lat].some(v=>(normalize(query)?normalize(v).includes(normalize(query)):v.includes(query.trim())))))
+ if(!query)return matched.map(c=>genderCard(c));
+ return matched.map(c=>({c,rank:rankTerm(c,query.trim())})).sort((a,b)=>a.rank-b.rank).map(x=>genderCard(x.c))
 }
 function finder(){
  const word=page==='words',saved=page==='saved';
@@ -1959,7 +1987,8 @@ function updateResults(resetPage=true){
  if($('[data-act=only]'))$('[data-act=only]').setAttribute('aria-pressed',starOnly);
 }
 function cardModal(c,items=filtered()){
- const nav={cards:true,items,at:items.indexOf(c),rtl:false,page,noun:page==='words'?'単語':page==='field'?'フレーズ':'カード'};
+ c=genderCard(c);
+ const nav={cards:true,items,at:items.findIndex(x=>x.id===c.id),rtl:false,page,noun:page==='words'?'単語':page==='field'?'フレーズ':'カード'};
  openModal(c.tag,`<div class="sectionrow">${btn('copy',ic('copy',18)+'アラビア語をコピー','textbtn',`data-id="${c.id}"`)}${mark(c)}</div>${viewCard(c)}${c.gloss?`<div class="gloss">${c.gloss}</div>`:''}${memory(c.memo)}<p>${c.note||''}</p>${cardConnections(c)}${note(c)}<div class="line middle">${c.gloss&&c.id.startsWith('p')?link(`lesson/${c.group}/${c.id.split('-')[1]}`,'この場面を学ぶ','outline'):''}${btn('practice','復習する','primary',`data-set="one" data-id="${c.id}"`)}</div>${phoneticNotice()}`,nav)
 }
 const plans=[1,3,7,14,30,60];
@@ -1982,7 +2011,7 @@ function practice(b){
 }
 function train(){
  if(!session)return review();
- const {index:i,cards,front,retry,success}=session,c=cards[i];
+ const {index:i,cards,front,retry,success}=session,c=genderCard(cards[i]);
  if(!c)return `<section class="panel complete">${pic(7)}<div class="over">REVIEW</div><h1>${cards.length}枚を練習しました</h1><p>言えた ${success} 枚　・　迷った ${cards.length-success-retry.length} 枚　・　もう一度 ${retry.length} 枚</p><div class="line middle">${retry.length?btn('retry','もう一度のカードを再練習'):''}${session.returnTo?link(session.returnTo,'この章に戻る'):''}${link('review','復習メニュー','outline')}${link('home','ホーム','outline')}</div></section>`;
  return `<section class="panel study compact"><div class="sectionrow"><b>${c.tag}　${i+1} / ${cards.length}</b>${mark(c)}</div>${bar(i+1,cards.length)}
  <div class="center"><p>${front?'カイロのことばで、どう言いますか？':'声に出した形と比べてみましょう。'}</p><h2>${c.ja}</h2></div>${front?`<div class="recall">${btn('reveal','答えを見る')}</div><details class="detail"><summary>ヒントを開く</summary>${memory(c.memo)}</details>`:`${viewCard(c,false)}${memory(c.memo)}${state.notes[c.id]?`<p>${esc(state.notes[c.id])}</p>`:''}<div class="judge">${['もう一度','迷った','言えた'].map((n,k)=>btn('grade',`${n}<small>${k===0?'今日':k===1?'明日':plans[Math.min(state.levels[c.id]?.stage||0,5)]+'日後'}</small>`,k===2?'primary':'outline',`data-i="${k}"`)).join('')}</div>`}
@@ -2162,9 +2191,9 @@ function voicePage(){
  const demo=[phrase(0,0),phrase(0,1),...sounds[0].examples.slice(0,2),phrase(2,0)];
  const row=(c,live=false)=>`<div class="cairoRow"><div class="grow">${lineWords(c,'exwords',true)}${wordParts(c).length>1?`<p>${c.ja}</p>`:''}</div><div class="line">${live?nativeButton(c):''}${sound(c)}${sound(c,true)}</div></div>`;
  const recorded=Object.keys(localRecordings).map(lat=>vocab.find(w=>w.lat===lat));
- return head('CAIRO','カイロ口語の音声','声を選んで、同じ語を聞き比べましょう。',link('listen',ic('phones',18)+'会話の録音','outline'))+
+ return head('CAIRO','カイロ口語の音声','画面上部で男性・女性を切替できます。校訂済みの自称表現は文字・翻字・グロス・音声が一緒に変わります。',link('listen',ic('phones',18)+'会話の録音','outline'))+
  `<div class="columns cairoColumns"><section class="panel study"><h2>教材で使う声</h2>${voicePicker()}
- <p class="fine">エジプト・アラビア語の合成音声です。声を選ぶと「元気？」が流れ、教材全体に設定が反映されます。亀のボタンはゆっくり再生です。</p>
+ <p class="fine">エジプト・アラビア語の合成音声です。性のある自称（分詞・職業名）を切替できます。一人称の動詞は共通。聞き手の性は本来、話し手とは独立しています。固定の役・文法対照例は元の形を保ちます。亀のボタンは低速再生です。</p>
  ${demo.map(c=>row(c)).join('')}
  <div class="line">${link('sounds/0','ج と ق を練習','outline')}${link('talk/4','録音後の会話へ','outline')}</div>
  <details class="detail"><summary>音声の作り方と限界</summary><p>教材の翻字から、長母音、重子音、声門閉鎖音などを指定して音声を作りました。使ったモデルは ${ext('https://huggingface.co/oddadmix/tiny-voca-neural-egyptian-code-switching','Ahmed Wasfy / Tiny Voca Neural（エジプト口語）')} です。個々の強勢や抑揚、強調子音と普通の子音の区別には限界があります。</p><p>ノビーン語調査編の音声は、調査のためのエジプト・アラビア語です。ノビーン語の実録音は含みません。</p></details></section>
@@ -2189,7 +2218,7 @@ function play(b,preview=false){
  if(recording?.state==='recording'){toast('録音を止めてから再生できます。');return}
  const key=seq,lat=preview?phrase(0,0).lat:b.dataset.lat,rate=preview?1:Number(b.dataset.rate)||1;
  const recorded=b.dataset.source==='recorded';
- const recordingRef=localRecordings[lat],id=window.CairoAudio?.[lat]?.[currentVoice()==='cairo-f'?1:0];
+ const recordingRef=localRecordings[lat],id=window.CairoAudio?.[lat]?.[(b.dataset.voice||(typeof genderVoice==='function'?genderVoice({lat}):'')||currentVoice())==='cairo-f'?1:0];
  const url=recorded?(recordingRef?'recordings/'+recordingRef[0]+'.wav':''):window.MasriAudioFile.cached(id);
  playing=b;b.original=b.innerHTML;
  if(!preview&&b.dataset.act!=='wordAudio')b.innerHTML=ic('stop',17)+(b.classList.contains('soft')||recorded?'停止':'');
@@ -2332,7 +2361,13 @@ document.addEventListener('click',e=>{
   $('#digStudy').innerHTML=digGallery(o,b.dataset.act==='digObject'?0:i);break
  }
  case 'digNext':case 'digAnswer':case 'digRetry':digAction(b.dataset.act,i);break;
- case 'pickVoice':stop();state.voice=id;save();updateVoice();if(Talk.ready())play(b,true);break;
+ case 'pickVoice':
+  if(!Talk.ready()||!['cairo-m','cairo-f'].includes(id)||id===currentVoice())break;
+  stop();state.voice=id;save();updateVoice();
+  if(modal.open)modal.close();
+  if(page==='talk')Talk.refreshGender();
+  else if(['lesson','home','nubia','voices','train','field','saved','words'].includes(page))route();
+  break;
  case 'play':if(Talk.ready())play(b);break;
  case 'syllables':openModal('翻字・カタカナ・グロスの見方',keyText());break;
  case 'kana':state.hideKana=!state.hideKana;save();applyKana();break;

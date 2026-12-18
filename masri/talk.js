@@ -4,12 +4,22 @@ const Talk=(()=>{
  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
  let rec=null,recTimer=null,token=0,at=0,pos=0,branch=0,done=false,history=[],phase='ask',method=Recognition?'voice':'local',via='',heard='',cued=true,caption=true;
  const data=x=>Array.isArray(x)?{ar:x[0],lat:x[1],wg:x[2].split('|'),ja:x[3]}:get('p'+x);
+ // Named male interlocutors keep their role, even in practice with a female learner.
+ const replyFor=x=>{
+  const c=data(x),s=pool[at],fixed=!s.series||/（男性）|司祭|修道士/.test(s.partner||'');
+  if(!fixed||typeof genderCard!=='function')return c;
+  if(c.id&&typeof GenderData!=='undefined'&&GenderData[c.id]?.kind==='speaker'){
+   const [i,j]=c.id.slice(1).split('-');
+   return {...genderCard({...c,...DATA.lessons[i].cards[j]},'m'),voice:'cairo-m',genderLabel:'固定の男性役'};
+  }
+  return {...c,voice:'cairo-m'};
+ };
  function turn(){
   const base=pool[at].turns[pos];
   return branch&&base?.alternative?{...base,accept:[],...base.alternative}:base
  }
  const end=()=>!!turn().end||pos===pool[at].turns.length-1;
- const script=(c)=>`<div class="talkLine">${lineWords(c,'spoken',true)}<div class="tFull latin">${c.lat}</div><p class="translation">${c.ja}</p></div>`;
+ const script=(c)=>`<div class="talkLine">${typeof genderTag==='function'?genderTag(c):''}${lineWords(c,'spoken',true)}<div class="tFull latin">${c.lat}</div><p class="translation">${c.ja}</p></div>`;
  const pron=c=>`<div class="listenbar">${sound(c,false,true)}${sound(c,true,true)}</div>`;
  const nav=()=>`<div class="talkNav">${pool.map((s,i)=>link('talk/'+i,ic(state.talks?.includes(i)?'check':['chat','mic','map','sound','phones'][i]||'chat',18)+s.title,i===at?'now':'')).join('')}</div>`;
  const length=()=>{const last=pool[at].turns.findIndex(r=>branch&&r.alternative?.end);return last<0?pool[at].turns.length:last+1};
@@ -28,7 +38,7 @@ const Talk=(()=>{
   return render()
  }
  function render(){
-  const s=pool[at],t=turn(),c=data(t.ask),r=data(t.reply);
+  const s=pool[at],t=turn(),c=data(t.ask),r=replyFor(t.reply);
   return `<div class="voicetop"><div><div class="over">${ic('pin',17)} ${digging()?'発掘現場　/　文字資料担当':travelling()?'TRAVEL　/　エジプト各地':church()?'CAIRO　/　教会・修道院訪問':'ASWAN　/　ノビーン語調査'}</div><h1>音声ロールプレイ</h1></div>${digging()?link('dig','発掘編に戻る','outline'):travelling()?link('travel','旅行編に戻る','outline'):link(church()?'coptic':'nubia',church()?'訪問編に戻る':'調査編に戻る','outline')}</div>
   ${nav()}
   ${done?summary():`<div class="columns speakGrid">
@@ -86,7 +96,7 @@ const Talk=(()=>{
  }
  function answer(auto=true){
   if(!ready()||done)return;
-  const c=data(turn().reply),el=$('#theirSide');
+  const c=replyFor(turn().reply),el=$('#theirSide');
   phase='answer';el.innerHTML=replyBody(c,turn());
   $('[data-act=respond]').innerHTML=ic('phones',17)+'返答をもう一度聞く';
   if(auto)play($('.voice',el));
@@ -110,7 +120,7 @@ const Talk=(()=>{
   // Do not treat a positive identification as a match for a tentative reading.
   if(ask.lat.startsWith('yimkin yikūn ism ')&&!/^(يمكن|yimkin)/.test(x))return false;
   const neg=/^(مش|لا(?!حظ)|بلاش|ممنوع|mis|laʔ)/.test(x);
-  return [ask.ar,ask.lat,...(t.accept||[])].some(z=>{
+  return [ask.ar,ask.lat,...(ask.genderLabel?[]:(t.accept||[]))].some(z=>{
    const ref=clean(z);if(ref===x)return true;
    if(neg!==/^(مش|لا(?!حظ)|بلاش|ممنوع|mis|laʔ)/.test(ref))return false;
    if(x.includes('mis')!==ref.includes('mis')||x.includes('مش')!==ref.includes('مش')||x.includes('مختلف')!==ref.includes('مختلف'))return false;
@@ -174,7 +184,7 @@ const Talk=(()=>{
    case 'againTurn':phase='ask';refresh();break;
    case 'continue':
     if(phase!=='answer')return;
-    history.push({ask:data(turn().ask),reply:data(turn().reply)});
+    history.push({ask:data(turn().ask),reply:replyFor(turn().reply)});
     if(end()){done=true;state.talks??=[];if(!state.talks.includes(at))state.talks.push(at);save(true)}
     else{pos++;phase='ask'}
     refresh();if(done)window.scrollTo(0,0);break;
@@ -184,6 +194,6 @@ const Talk=(()=>{
  document.addEventListener('click',handle);
  document.addEventListener('submit',e=>{if(e.target.id==='utterance'){e.preventDefault();if(ready())evaluate([$('#whatISaid').value.trim()],'type')}});
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&page==='talk'){if(rec){leave();micButton(false);$('#response').textContent='聞き取りを中止しました。'}stopRec();stop()}});
- return {start,leave,ready,closeTo,data}
+ return {start,leave,ready,closeTo,data,refreshGender:()=>refresh(false)}
 })();
 
