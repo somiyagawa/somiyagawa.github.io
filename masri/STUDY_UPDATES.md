@@ -917,9 +917,17 @@
 - 新規32読み・64固有クリップ、計5,256読み・10,486固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、話者実録音10点、16,444逐語項。旧91課・85会話・47ラボと旧音声キー・配置を保持。build、validate、check-dialogues、check-course、check-gender、check-voice-ui、check-voice、check-letter-map、check-quest、check-arrows、JS構文、フォント収録、MP3復号を検証。標準アラビア語への自動切替なし。母語話者による合成音実聴・本人端末での再生と表示は未確認。
 - 累積92課・1,022表現・86会話・発音ラボ47、訪問編40課、旅行編28課、発掘編13課、ゲーム5拠点。次回は訪問編41（既存40課と重複しない場面）、続いて旅行編29（既存の宿泊・遺跡・交通課と重複しない地域の実用場面）、発掘編14を交互に拡充する。発掘編20課以上を目標にする。
 
+### 2026-12-19 05:08 JST — 訪問編41：洗礼・婚配礼儀の見学と招待・撮影の同意（v132）
+
+- 訪問編41（#lesson/92/0、#talk/86、#copticlisten/92）を追加。12表現・6往復の架空会話、逐語4段・特殊カタカナ、通常／低速カイロ口語音声、単語クリック、記憶術、聞き取り3問、能動発話と復習導線。洗礼・婚配礼儀の名称、招待、司祭・当事者への許可確認、祈りを妨げない見学、個人名を書かないメモ、撮影の別許可、同意しない場合の対応を練習する。女性調査者と男性教会関係者の作例。教会用語はアラビア語の名称として扱い、コプト語の典礼文・ノビーン語・地域方言と区別。実際の教会の予定、訪問可否や規則は断定しない。
+- [Zaza-Gain & Cabon：maʕzūm（招待された）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=399)、[Zaza-Gain & Cabon：ʕēla（家族）、ʕāyiz・ʕāyza（望む）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=125)、[Zaza-Gain & Cabon：izn（許可、辞書 ʔezn）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=12)、[Zaza-Gain & Cabon：itfarrag（見る）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=555)、[Zaza-Gain & Cabon：ʕaṭṭal（妨げる）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=119)、[Zaza-Gain & Cabon：ṣawwar（撮影する）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=459)、[Zaza-Gain & Cabon：sāb／yisīb（置いておく）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=90)、[東京外国語大学：可能・許可](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html)、[東京外国語大学：b-なしの未完了形](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/050.html)、[東京外国語大学：命令形の男女対](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/053.html)、[東京外国語大学：女性形](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/026.html)、[聖タクラ教会の公開資料：طقس المعمودية（洗礼の名称）](https://st-takla.org/Coptic-Faith-Creed-Dogma/Coptic-Rite-n-Ritual-Taks-Al-Kanisa/13-HolySacraments__Fr-Antonios-Fekry/Holy-Sacraments__56-Baptism-Ritual.html)、[聖タクラ教会の公開資料：طقس الإكليل（婚配礼儀の名称）](https://st-takla.org/books/victor-beshir/holy-matrimony/bible-readings.html)、[聖タクラ教会の公開資料：婚配礼儀と招待者に関する語彙。訪問者の一般的な参列規則の根拠とはしない](https://st-takla.org/books/fr-salaib-hakim/church-connection/engagements-and-matrimony.html) と照合。辞書・大学教材を語義と文法の根拠、教会資料を儀礼名称・招待関連語の補助根拠とした。個別の許可や同意は架空作例の中でも別々に尋ねる。宗教専門語の実際の口語発音は今後も母語話者による確認を続ける。
+- 男女の対照7カードを追加（計132対）。話者と聞き手に依存する形を区別。再生横の男女切替、右から左の矢印、文字↔翻字モード、既存学習IDを保持した。
+- 新規33読み・64固有クリップ、計5,289読み・10,550固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、話者実録音10点、16,590逐語項。旧92課・86会話・47ラボと旧音声キー・配置を保持。build、validate、check-dialogues、check-course、check-gender、check-voice-ui、check-voice、check-letter-map、check-quest、check-arrows、JS構文、フォント収録、MP3復号を検証。標準アラビア語への自動切替なし。母語話者による合成音実聴・本人端末での再生と表示は未確認。
+- 累積93課・1,034表現・87会話・発音ラボ47、訪問編41課、旅行編28課、発掘編13課、ゲーム5拠点。次回は旅行編29（既存の宿泊・遺跡・交通課と重複しない地域の実用場面）、続いて発掘編14（既存13課と重複しない現地記録・調査課題）、訪問編42の順で交互に拡充する。発掘編20課以上を目標にする。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編28課、訪問編40課（指定20場面＋補足20課）、発掘編13課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は訪問編41（既存40課と重複しない場面）、続いて旅行編29（既存の宿泊・遺跡・交通課と重複しない地域の実用場面）、発掘編14を交互に拡充する。発掘編20課以上を目標にする。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編28課、訪問編41課（指定20場面＋補足21課）、発掘編13課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は旅行編29（既存の宿泊・遺跡・交通課と重複しない地域の実用場面）、続いて発掘編14（既存13課と重複しない現地記録・調査課題）、訪問編42の順で交互に拡充する。発掘編20課以上を目標にする。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
