@@ -57,11 +57,12 @@ const phrases=less.flatMap((l,i)=>l.cards.map((c,j)=>({...c,id:'p'+i+'-'+j,group
 const vocab=groups.flatMap((g,i)=>words[g].map(([ar,lat,ja,memo],j)=>({ar,lat,ja,memo,group:i,id:'w'+i+'-'+j,tag:g})));
 const all=[...phrases,...vocab,...usageCards,...formCards],get=id=>{const c=all.find(x=>x.id===id);return page==="quest"?c:genderCard(c)};
 // GenderData contains reviewed, complete variants; no automatic inflection.
-function genderCard(c,selected=state.voice==='cairo-f'?'f':'m'){
+function genderCard(c,selected){
  if(!c||typeof GenderData==='undefined')return c;
  const item=GenderData[c.id],fixed=GenderFixed[c.id];
  if(fixed)return {...c,voice:'cairo-'+fixed,genderLabel:'固定の男性役'};
  if(!item)return c;
+ selected??=item.kind==='recipient'?item.base:state.voice==='cairo-f'?'f':'m';
  // Always start from the original card, including when a modal or review holds a switched copy.
  const [i,j]=c.id.slice(1).split('-'),base={...c,...DATA.lessons[i].cards[j]};
  delete base.voice;delete base.genderLabel;
@@ -71,6 +72,7 @@ function genderCard(c,selected=state.voice==='cairo-f'?'f':'m'){
 }
 function genderVoice(c){
  if(c?.voice)return c.voice;
+ if(c?.recipientExample)return '';
  if(typeof GenderData==='undefined'||!c?.lat)return '';
  // Fixed examples and games retain their original grammatical gender, independently of the selector.
  const entry=GenderData[c.id];
@@ -86,7 +88,30 @@ function genderVoice(c){
  }
  return '';
 }
-const genderTag=c=>c.genderLabel?`<p class="genderTag">${esc(c.genderLabel)}${c.genderLabel.startsWith('固定')?'':'（切替対応）'}</p>`:'';
+function recipientSex(c){
+ const label=c?.genderLabel||'',ja=c?.ja||'';
+ if(label==='女性への発話'||/（女性(?:に|へ)/.test(ja))return 'f';
+ if(label==='男性への発話'||/（男性(?:に|へ)/.test(ja))return 'm';
+ return '';
+}
+function rolePerson(sex,role,live=false){
+ return `<span class="rolePerson role-${sex}" ${live?'data-live-speaker="1"':''}><span class="roleSymbol" aria-hidden="true">${sex==='f'?'♀':'♂'}</span><span class="roleName">${sex==='f'?'女性':'男性'}</span><small>${role}</small></span>`;
+}
+function roleFlow(c,sex=recipientSex(c)){
+ if(!sex)return '';
+ const fixed=genderVoice(c),speaker=(fixed||currentVoice())==='cairo-f'?'f':'m';
+ const label=(sex==='m'?'男性':'女性')+(/[?？]/.test(c.lat||'')?'に聞く':'に話す');
+ return `<div class="roleFlow"><b class="roleCaption">${label}</b><div class="roleDirection" role="group" aria-label="話者から聞き手へ">${rolePerson(speaker,'話者',!fixed)}<span class="roleArrow" aria-hidden="true">→</span>${rolePerson(sex,'聞き手')}</div></div>`;
+}
+const genderTag=c=>recipientSex(c)?roleFlow(c):c.genderLabel?`<p class="genderTag">${esc(c.genderLabel)}${c.genderLabel.startsWith('固定')?'':'（切替対応）'}</p>`:'';
+function recipientForms(c){
+ if(typeof GenderData==='undefined'||GenderData[c?.id]?.kind!=='recipient')return [];
+ return ['m','f'].map(sex=>({...genderCard(c,sex),recipientExample:true}));
+}
+function recipientComparison(c,mode='major',active=true,showJa=true){
+ const forms=recipientForms(c);if(!forms.length)return '';
+ return `<section class="recipientCompare" aria-label="聞き手の男女別例文"><p class="recipientHint">男性に対する形 → 女性に対する形。声の男女とは別に覚えましょう。</p>${forms.map((form, i)=>`<div class="recipientExample">${roleFlow(form,i?'f':'m')}${lineWords(form,mode,active)}${showJa?`<p class="recipientTranslation">${esc(form.ja)}</p>`:''}${controls(form)}</div>`).join('')}</section>`;
+}
 const due=()=>all.filter(c=>state.levels[c.id]?.due<=day());
 const phrase=(i,j)=>get(`p${i}-${j}`);
 let page='',idx=0,sub=0,session=null,query='',category=-1,starOnly=false,dailyIndex=0,attempt,simStep=0,simFails=0;
@@ -114,8 +139,8 @@ function inlineVoicePicker(c,history=false){
  if(history||(!reviewed&&fixed)||(reviewed?.kind==='recipient'&&c.voice)||c?.genderLabel?.startsWith('固定')){
   return fixed?`<span class="nearVoiceFixed" title="この例文の役・語形に合わせた固定音声">${glyph(fixed)}${name(fixed)}・固定</span>`:'';
  }
- const kind=reviewed?.kind==='recipient'?'聞き手の男女形':reviewed?'話者の男女形':'音声のみ';
- const hint=reviewed?.kind==='recipient'?'聞き手の性に合わせた語形と選択した合成音声を切り替えます。話者と聞き手の性は独立です。':reviewed?'例文・逐語4段・音声の男女を一緒に切り替えます。':'この例文は音声のみ切替。語形が共通、または男女の対照形は未校訂です。';
+ const kind=reviewed?.kind==='recipient'||recipientSex(c)?'話者の声':reviewed?'話者の男女形':'音声のみ';
+ const hint=reviewed?.kind==='recipient'||recipientSex(c)?'話者の声だけ切り替えます。聞き手の男女形は独立しています。':reviewed?'例文・逐語4段・音声の男女を一緒に切り替えます。':'この例文は音声のみ切替。語形が共通、または男女の対照形は未校訂です。';
  return `<div class="nearVoice" role="group" aria-label="女声・男声の切替：${kind}" title="${hint}"><span class="nearVoiceLabel">${kind}</span><div class="nearVoiceButtons">${['cairo-f','cairo-m'].map(id=>btn('pickVoice',glyph(id)+`<span>${name(id)}</span>`,'nearVoiceBtn '+(id===currentVoice()?'sel':''),`data-id="${id}" aria-label="${name(id)}に切替" aria-pressed="${id===currentVoice()}"`)).join('')}</div></div>`;
 }
 const controls=c=>`<div class="line middle">${sound(c,false,true)}${sound(c,true,true)}${inlineVoicePicker(c)}</div>`;
@@ -143,7 +168,7 @@ function daily(nubia=false){
  }
  const c=cards[dailyIndex%cards.length];
  return `<div class="dailyhead">${lead(nubia?'調査のひとこと':'今日のフレーズ',nubia?'mic':'sun')}${mark(c)}</div>
- <div class="dailytext">${lineWords(c,"dailywords",true)}<div class="dailyja">${c.ja}</div>${controls(c)}${link('voices',ic('speaker',15)+'<span class="voiceStatus">'+voiceLabel()+'</span>','textbtn dailyVoice')}${realClip(c)}</div>
+ <div class="dailytext">${recipientComparison(c,"dailywords",true)||genderTag(c)+lineWords(c,"dailywords",true)+`<div class="dailyja">${c.ja}</div>`+controls(c)}${link('voices',ic('speaker',15)+'<span class="voiceStatus">'+voiceLabel()+'</span>','textbtn dailyVoice')}${realClip(c)}</div>
  ${memory(c.memo,'記憶のヒント')}<div class="dots">${cards.map((v,i)=>btn('today','',i===dailyIndex?'dot sel':'dot',`data-i="${i}" aria-label="${i+1}枚目のフレーズ" aria-pressed="${i===dailyIndex}"`)).join('')}</div>`
 }
 function home(nubia=false){
@@ -163,8 +188,12 @@ function home(nubia=false){
 }
 
 
-function viewCard(c,showJa=true){return `<div class="cardtext">${genderTag(c)}${lineWords(c,'major',!modal.open&&page!=='field'&&page!=='words'&&page!=='saved'?true:'audio')}${c.ipa?`<div class="ipa">${c.ipa}</div>`:''}${c.wg&&showJa?`<h3>${c.ja}</h3>`:''}${controls(c)}${!modal.open&&page!=='field'&&page!=='words'&&page!=='saved'?readingButtons():''}</div>`}
-function examples(arr){return `<div class="exlist">${arr.map(c=>`<div class="example"><div class="grow">${lineWords(c,'exwords',page==='grammar'||page==='sounds'?true:'audio')}${c.ipa?`<div class="ipa">${c.ipa}</div>`:''}${c.wg?`<p>${c.ja}</p>`:''}</div><div class="line">${sound(c)}${sound(c,true)}${inlineVoicePicker(c)}</div></div>`).join('')}</div>`}
+function viewCard(c,showJa=true){
+ const active=!modal.open&&page!=='field'&&page!=='words'&&page!=='saved'?true:'audio';
+ const pair=recipientComparison(c,'major',active,showJa);
+ if(pair)return `<div class="cardtext">${pair}${active===true?readingButtons():''}</div>`;
+ return `<div class="cardtext">${genderTag(c)}${lineWords(c,'major',!modal.open&&page!=='field'&&page!=='words'&&page!=='saved'?true:'audio')}${c.ipa?`<div class="ipa">${c.ipa}</div>`:''}${c.wg&&showJa?`<h3>${c.ja}</h3>`:''}${controls(c)}${!modal.open&&page!=='field'&&page!=='words'&&page!=='saved'?readingButtons():''}</div>`}
+function examples(arr){return `<div class="exlist">${arr.map(c=>`<div class="example"><div class="grow">${genderTag(c)}${lineWords(c,'exwords',page==='grammar'||page==='sounds'?true:'audio')}${c.ipa?`<div class="ipa">${c.ipa}</div>`:''}${c.wg?`<p>${c.ja}</p>`:''}</div><div class="line">${sound(c)}${sound(c,true)}${inlineVoicePicker(c)}</div></div>`).join('')}</div>`}
 function recorder(){
  return `<div class="recorder">${btn("record",ic("mic",18)+"自分の発音を録る","outline")}<small>最長15秒。この画面を離れると消えます。</small><div class="recorded"></div></div>`
 }
@@ -243,7 +272,7 @@ function copticHome(){
  `<div class="panel sidebox"><h2>音声会話・復習</h2><p>教材用の架空の会話。コプト語やノビーン語の発話ではありません。第1課の質問と案内の4文はエジプト口語合成音声の分かち読み（語単位接続）です。通常・低速で再生できます。</p>${link('talk/5','入口で道を尋ねる','primary')} ${btn('practice','訪問編の復習','outline','data-set="coptic"')}<h3>聞き取り：教会？ 修道院？ 左？</h3><p>音声を聞き、日本語で答えてから答えを開きます。</p>${[2,3,5].map(i=>{const c=phrase(11,i);return `<div class="notebox">${btn('play',ic('speaker',20)+'聞く','voice soft',`data-lat="${esc(c.lat)}" data-rate="1" aria-label="問題の音声を聞く"`)} ${btn('play',ic('turtle',20)+'低速','voice soft',`data-lat="${esc(c.lat)}" data-rate="0.68" aria-label="問題の低速音声を聞く"`)}<details class="detail"><summary>答えを確認</summary>${lineWords(c,'exwords',true)}<p>${c.ja}</p></details></div>`}).join('')}<details class="detail"><summary>照合資料と訪問時の注意</summary><p>${ext('https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/006.html','東京外国語大学：存在文')}／${ext('https://coelang.tufs.ac.jp/modules/ar-eg/dmod/class/ja_33.html','東京外国語大学：場所の疑問と丁寧な依頼')}／${ext('https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=66','カイロ方言辞書：dēr')}／${ext('https://eu.lisaanmasry.org/online/dictionary.php/word.php?cn=321&id=2964&ui=','Lisaan Masry：kinīsa')}／${ext('https://copticorthodox.church/dioceses/old-cairo-manial/','コプト正教会公式：教会の名称')}。作例は施設の公式な訪問規則を示すものではありません。</p></details></div>`;
 }
 function lessonVoiceContent(c){
- return `${viewCard(c)}<details class="detail morph"><summary>文全体の読みと形態素の分解</summary><p class="latin">${c.lat}</p><div class="gloss">${c.gloss}</div></details>${memory(c.memo,'宮川先生の記憶のヒント')}<p class="tip">${c.note}</p>`;
+ return `${viewCard(c)}<details class="detail morph"><summary>文全体の読みと形態素の分解</summary>${recipientForms(c).length?recipientForms(c).map((f,i)=>`<div class="recipientMorph"><b>${i?'女性への形':'男性への形'}</b><p class="latin">${f.lat}</p><div class="gloss">${f.gloss}</div></div>`).join(''):`<p class="latin">${c.lat}</p><div class="gloss">${c.gloss}</div>`}</details>${memory(c.memo,'宮川先生の記憶のヒント')}<p class="tip">${c.note}</p>`;
 }
 function lesson(i,j){
  const l=less[i],c=phrase(i,j),last=j===l.cards.length-1;
@@ -1989,7 +2018,7 @@ function results(){
  const arr=paged?full.slice(wordPage*pageSize,(wordPage+1)*pageSize):full;
  const total=paged&&full.length>pageSize?(wordPage*pageSize+1)+'〜'+(wordPage*pageSize+arr.length)+' / '+full.length:full.length;
  return (page==='words'&&(collections[range]?.file==='academic'||collections[range]?.file==='advancedVocab')?'<p class="notebox">研究用語には大学や資料館で使う改まった語も含みます。特に ق は語や話者、改まりの程度で q と ʔ の間に揺れがあります。</p>':'')+`<div class="sectionrow totals"><span aria-live="polite">${total} 件</span>${readingButtons()}${arr.length&&page==='words'?btn('quizWords',ic('target',17)+'単語テスト','textbtn')+btn('practice','全'+full.length+'語を練習','textbtn','data-set="search"'):arr.length?btn('practice',ic('cards',18)+'この範囲を練習','textbtn','data-set="search"'):''}</div>`+(!arr.length?`<div class="panel empty">${page==='saved'?'カードのしおりを押すと、ここに集まります。':'一致するカードがありません。'}<div>${page==='saved'?link('field','フレーズを探す','outline'):btn('reset','条件をクリア','outline')}</div></div>`:`<div class="resultgrid">${arr.map(c=>`<article class="panel mini"><div class="sectionrow"><span class="muted">${c.tag}</span>${mark(c)}</div>
- <div class="openCard">${lineWords(c,'gridwords','audio')}${c.wg?`<b>${c.ja}</b>`:''}</div>
+ <div class="openCard">${genderTag(c)}${lineWords(c,'gridwords','audio')}${c.wg?`<b>${c.ja}</b>`:''}</div>
  <div class="sectionrow"><div class="line">${sound(c)}${sound(c,true)}${inlineVoicePicker(c)}</div>${btn('show',page==='field'?'大きく表示':'覚え方を見る','textbtn cardOpenDetails',`data-id="${c.id}"`)}</div></article>`).join('')}</div>${paged?turnPage(full.length):''}`)
 }
 function updateResults(resetPage=true){
@@ -2194,6 +2223,7 @@ function currentVoice(){return state.voice==='cairo-f'?'cairo-f':'cairo-m'}
 function voiceLabel(){return 'エジプト口語・'+(currentVoice()==='cairo-f'?'女性':'男性')+'合成音声'}
 function updateVoice(){
  $$('.voiceStatus').forEach(e=>e.textContent=voiceLabel());
+ $$('[data-live-speaker]').forEach(el=>{const f=currentVoice()==='cairo-f';el.classList.toggle('role-f',f);el.classList.toggle('role-m',!f);const a=$('.roleSymbol',el),b=$('.roleName',el);if(a)a.textContent=f?'♀':'♂';if(b)b.textContent=f?'女性':'男性'});
  $$('[data-act="pickVoice"]').forEach(b=>{
   const active=b.dataset.id===currentVoice();
   b.setAttribute('aria-pressed',String(active));b.classList.toggle('sel',active);
@@ -2204,7 +2234,7 @@ function voicePicker(){
  return `<div class="cairoPicker" role="group" aria-label="教材で使う声">${[['cairo-f','女性（女声）'],['cairo-m','男性（男声）']].map(([id,name])=>btn('pickVoice',`<span class="voiceChoiceName">${ic('speaker',17)}${name}</span><span class="voiceChoiceStatus">${id===currentVoice()?'選択中':'切替'}</span>`,id===currentVoice()?'sel':'',`data-id="${id}" aria-pressed="${id===currentVoice()}"`)).join('')}</div>`
 }
 function voiceDock(){
- return `<aside class="globalVoice voiceDock" aria-label="音声・話者の切替"><div class="voiceDockTitle"><strong>音声・話者の切替</strong><small>カイロ口語</small></div>${voicePicker()}<small class="voiceDockHint">再生横の ♀・♂ でも切替。固定の役・実録音はそのまま。</small></aside>`
+ return `<aside class="globalVoice voiceDock" aria-label="音声・話者の切替"><div class="voiceDockTitle"><strong>音声・話者の切替</strong><small>カイロ口語</small></div>${voicePicker()}<small class="voiceDockHint">♀・♂ は話者の声。聞き手の男女形は別々に表示。</small></aside>`
 }
 function switchVoice(id,b){
  if(!Talk.ready()||!['cairo-m','cairo-f'].includes(id)||id===currentVoice())return;
@@ -2241,7 +2271,7 @@ function voicePage(){
  const demo=[phrase(0,0),phrase(0,1),...sounds[0].examples.slice(0,2),phrase(2,0)];
  const row=(c,live=false)=>`<div class="cairoRow"><div class="grow">${lineWords(c,'exwords',true)}${wordParts(c).length>1?`<p>${c.ja}</p>`:''}</div><div class="line">${live?nativeButton(c):''}${sound(c)}${sound(c,true)}${inlineVoicePicker(c)}</div></div>`;
  const recorded=Object.keys(localRecordings).map(lat=>vocab.find(w=>w.lat===lat));
- return head('CAIRO','カイロ口語の音声','画面下の大きなボタンでいつでも男性・女性を切替できます。校訂済みの自称表現は文字・翻字・グロス・音声が一緒に変わります。',link('listen',ic('phones',18)+'会話の録音','outline'))+
+ return head('CAIRO','カイロ口語の音声','画面下または再生横で話者の声を切替。校訂済みの自称表現は語形も変わります。聞き手による語形は男女別に並べます。',link('listen',ic('phones',18)+'会話の録音','outline'))+
  `<div class="columns cairoColumns"><section class="panel study"><h2>教材で使う声</h2>${voicePicker()}
  <p class="fine">エジプト・アラビア語の合成音声です。性のある自称（分詞・職業名）を切替できます。一人称の動詞は共通。聞き手の性は本来、話し手とは独立しています。固定の役・文法対照例は元の形を保ちます。亀のボタンは低速再生です。</p>
  ${demo.map(c=>row(c)).join('')}

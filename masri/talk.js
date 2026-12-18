@@ -6,7 +6,10 @@ const Talk=(()=>{
  const data=x=>Array.isArray(x)?{ar:x[0],lat:x[1],wg:x[2].split('|'),ja:x[3]}:get('p'+x);
  // Named male interlocutors keep their role, even in practice with a female learner.
  const replyFor=x=>{
-  const c=data(x),s=pool[at],fixed=!s.series||/（男性）|司祭|修道士/.test(s.partner||'');
+  let c=data(x);const s=pool[at],fixed=!s.series||/（男性）|司祭|修道士/.test(s.partner||'');
+  if(typeof genderCard==='function'&&typeof currentVoice==='function'&&typeof GenderData!=='undefined'&&GenderData[c.id]?.kind==='recipient'){
+   c=genderCard(c,currentVoice()==='cairo-f'?'f':'m'); // reply addresses learner, independent of partner voice
+  }
   if(!fixed||typeof genderCard!=='function')return c;
   if(c.id&&typeof GenderData!=='undefined'&&GenderData[c.id]?.kind==='speaker'){
    const [i,j]=c.id.slice(1).split('-');
@@ -20,6 +23,7 @@ const Talk=(()=>{
  }
  const end=()=>!!turn().end||pos===pool[at].turns.length-1;
  const script=(c)=>`<div class="talkLine">${typeof genderTag==='function'?genderTag(c):''}${lineWords(c,'spoken',true)}<div class="tFull latin">${c.lat}</div><p class="translation">${c.ja}</p></div>`;
+ const compare=c=>typeof recipientComparison==='function'&&typeof recipientForms==='function'&&recipientForms(c).length?`<details class="detail recipientTalkCompare"><summary>男性・女性に聞く形を比べる（練習用）</summary>${recipientComparison(c,'exwords',true)}<p class="fine">この会話では上の相手役に合う例文を使ってください。</p></details>`:'';
  const pron=(c,history=false)=>`<div class="listenbar">${sound(c,false,true)}${sound(c,true,true)}${typeof inlineVoicePicker==='function'?inlineVoicePicker(c,history):''}</div>`;
  const nav=()=>`<div class="talkNav">${pool.map((s,i)=>link('talk/'+i,ic(state.talks?.includes(i)?'check':['chat','mic','map','sound','phones'][i]||'chat',18)+s.title,i===at?'now':'')).join('')}</div>`;
  const length=()=>{const last=pool[at].turns.findIndex(r=>branch&&r.alternative?.end);return last<0?pool[at].turns.length:last+1};
@@ -47,7 +51,7 @@ const Talk=(()=>{
   ${bar(pos+1,length())}
   <h2>${t.cue}</h2>
   ${t.photo!=null?`<div class="talkpic">${photo(t.photo)}</div>`:''}
-  <div id="promptScript" ${cued?'':'hidden'}>${script(c)}${pron(c)}</div>
+  <div id="promptScript" ${cued?'':'hidden'}>${script(c)}${pron(c)}${compare(c)}</div>
   <div class="sourceHint voiceStatus" ${cued?'hidden':''}>${voiceLabel()}</div>
   <div class="method" aria-label="練習方法">${[['voice','音声認識'],['local','録音のみ'],['type','手入力']].map(([k,label])=>btn('method',label,method===k?'sel':'',`data-method="${k}" aria-pressed="${method===k}"`)).join('')}</div>
   <div id="micro">${micro()}</div>
@@ -198,7 +202,7 @@ const Talk=(()=>{
  return {start,leave,ready,closeTo,data,refreshGender:()=>{
   if(done)return;
   const t=turn(),prompt=$('#promptScript');
-  if(prompt)prompt.innerHTML=script(data(t.ask))+pron(data(t.ask));
+  if(prompt)prompt.innerHTML=script(data(t.ask))+pron(data(t.ask))+compare(data(t.ask));
   if(phase==='answer'&&$('#theirSide'))$('#theirSide').innerHTML=replyBody(replyFor(t.reply),t);
   applyKana();
  }}
