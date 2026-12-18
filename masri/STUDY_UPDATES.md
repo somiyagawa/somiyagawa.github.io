@@ -933,9 +933,17 @@
 - 新規32読み・64固有クリップ、計5,321読み・10,614固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、話者実録音10点、16,694逐語項。既存93課・87会話・47ラボと旧音声キー・配置を保持。build、validate、check-dialogues、check-course、check-gender、check-voice-ui、check-voice、check-letter-map、check-quest、check-arrows、JS構文、フォント収録、MP3復号を検証。標準アラビア語への自動切替なし。母語話者による合成音実聴・本人端末での再生と表示は未確認。
 - 累積94課・1,046表現・88会話・発音ラボ47、訪問編41課、旅行編29課、発掘編13課、ゲーム5拠点。次回は発掘編14（既存13課と重複しない現地記録・調査課題）、訪問編42、旅行編30の順で交互に拡充する。発掘編20課以上を目標にする。
 
+### 2026-12-19 07:06 JST — 発掘編14：土壌試料の種類・層番号・試料番号を確認する（v134）
+
+- 発掘編14（#lesson/94/0、#talk/88、#diglisten/94）を追加。12表現・6往復の架空会話、逐語4段・特殊カタカナ、通常／低速カイロ口語音声、単語クリック、記憶術、聞き取り3問、能動発話と復習導線。土壌試料と他の試料、層番号と試料番号、日付、台帳、混入の回避と開封許可を確認する。女性調査者と男性試料担当者の作例。実際の採取・保管・分析・開封手順は専門担当者の許可と指示に従う。ノビーン語や地域方言の語形は扱わない。
+- [Zaza-Gain & Cabon：ʕayyena（試料）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=127)、[Zaza-Gain & Cabon：turāb（土・ほこり）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=30)、[Zaza-Gain & Cabon：ḥallil（分析する）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=50)、[Zaza-Gain & Cabon：kīs（袋）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=158)、[Zaza-Gain & Cabon：saggil（記録する）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=81)、[Zaza-Gain & Cabon：mitʔakkid（確信している）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=14)、[Zaza-Gain & Cabon：fataḥ（開く）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=132)、[東京外国語大学：mumkin ＋ 名詞・未完了形](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html)、[東京外国語大学：男女の命令形](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/053.html)、[東京外国語大学：女性形](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/026.html)、[Surrey Archaeological Society：試料とコンテクストの記録・混入の記載](https://www.surreyarchaeology.org.uk/sites/default/files/Excavation%20Recording%20Manual.pdf#page=23)、[ASCSA Corinth Excavation Manual：コンテクストと試料の記録（調査場面の参考）](https://www.ascsa.edu.gr/uploads/media/CorinthExcavationManual2008.pdf#page=18) と照合。カイロ口語辞書の語義、大学教材の可能／依頼・男女命令形を根拠に作例を独自に作成。考古学の記録マニュアルは場面設定の根拠であり、エジプトの実際の施設の規則やアラビア語用例の出典ではない。
+- 男女対4カードを追加（計145対）。話者の miḥtāg／miḥtāga と聞き手への命令形 buṣṣ／buṣṣi、saggil／saggili、istanna／istanni を区別。再生横の男女切替、右から左の矢印、文字↔翻字モード、既存学習IDを保持。日本語フォントに「壌」など新規文字を補い旧収録文字を保持。
+- 新規23読み・44固有クリップ、計5,344読み・10,658固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、話者実録音10点、16,832逐語項。旧94課・88会話・47ラボと旧音声キー・配置を保持。build、validate、check-dialogues、check-course、check-gender、check-voice-ui、check-voice、check-letter-map、check-quest、check-arrows、JS構文、フォント収録、MP3復号を検証。標準アラビア語への自動切替なし。母語話者による合成音実聴・本人端末での再生と表示は未確認。
+- 累積95課・1,058表現・89会話・発音ラボ47、訪問編41課、旅行編29課、発掘編14課、ゲーム5拠点。次回は訪問編42、旅行編30、発掘編15（既存14課と重複しない現地調査課題）の順で交互に拡充する。発掘編20課以上を目標にする。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編29課、訪問編41課（指定20場面＋補足21課）、発掘編13課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は発掘編14（既存13課と重複しない現地記録・調査課題）、訪問編42、旅行編30の順で交互に拡充する。発掘編20課以上を目標にする。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編29課、訪問編41課（指定20場面＋補足21課）、発掘編14課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は訪問編42、旅行編30、発掘編15（既存14課と重複しない現地調査課題）の順で交互に拡充する。発掘編20課以上を目標にする。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
