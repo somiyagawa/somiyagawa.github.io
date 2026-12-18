@@ -743,6 +743,9 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 /* 発音の目安。子音の枠と右肩の記号は改行で分離しない。 */
 .kana{display:block;font:500 14px/1.8 var(--ja);color:var(--mut);letter-spacing:.015em;overflow-wrap:anywhere;max-width:100%}
 .kana>span,.kBare{display:inline-block;white-space:nowrap}
+.w .kana,.kana:not(.kInline):is(#vList *,#stressGuide *){color:var(--ink);font-size:16px;letter-spacing:.04em}
+.kBare{background:color-mix(in srgb,var(--gold) 19%,var(--bg));color:var(--ink)}
+:is(.kana,#kanaNotes,#kanaGuide) sup{color:var(--blue)}
 .kBare{font:600 .78em/1.2 var(--ja);padding:0 .1em;border:1px solid currentColor;border-radius:4px;margin:0 .06em;vertical-align:.08em}
 :is(.kana,#kanaNotes,#kanaGuide) sup{font:700 .7em/0 var(--ja);vertical-align:super}
 .kana b{font:700 1.18em/1 var(--lat);color:var(--red)}
@@ -753,7 +756,17 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 .hideKana .kana+br{display:revert}
 .hideKana main .kana:not(#kanaNotes .kana),.hide-t .w .kana,.hideKana main .kanaOpt{display:none}
 .kSamples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(128px,100%),1fr));gap:8px}
-.kSamples>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.kSamples>button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;cursor:pointer}
+.kSamples>button[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red);background:var(--blush)}
+.kSamples>button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.kSteps{padding:4px 12px;border-left:4px solid var(--gold);background:var(--pan);margin:12px 0}
+.kSteps>div{display:grid;grid-template-columns:4.1em 1fr;gap:8px;align-items:center;padding:8px 0;font-size:16px;line-height:1.65}
+.kSteps>div+div{border-top:1px solid var(--line)}
+.kSteps .kana{font-size:21px;color:var(--ink);text-align:center}
+.kSteps .tr{display:block;text-align:center;font-size:19px;line-height:1.2}
+.kHints{display:flex;flex-wrap:wrap;gap:5px 16px;margin:12px 0}
+.kHints>span{display:inline-flex;gap:6px;align-items:center;font-size:14px}
+.kHints .kana{font-size:18px;color:var(--ink)}
 .kSamples .kana,#vCard .kana{font-size:18px}
 #kanaBox h3{margin-top:0}
 :is(#kanaGuide,#kanaNotes) li{margin-block:.6em}
@@ -1857,7 +1870,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <p><b>参考文献</b>　T. O. Lambdin, <i>Introduction to Classical Ethiopic (Geʿez)</i>, Harvard Semitic Studies 24, 1978／A. Dillmann, <i>Ethiopic Grammar</i>, 2nd ed. by C. Bezold, tr. J. A. Crichton, 1907／W. Leslau, <i>Comparative Dictionary of Geʿez</i>, 1987／Beta maṣāḥǝft（オンライン版 Dillmann 辞書）／J. Tropper &amp; R. Hasselbach-Andee, <a href="https://www.eisenbrauns.org/books/titles/978-1-57506-841-1.html" target="_blank" rel="noopener noreferrer"><i>Classical Ethiopic</i></a>, 2021, §2.3.2／K. K. Shelemay, P. Jeffery &amp; I. Monson, <a href="https://doi.org/10.1017/S0261127900000140" target="_blank" rel="noopener noreferrer">“Oral and Written Transmission in Ethiopian Christian Chant”</a>, <i>Early Music History</i> 12, 1993, pp. 55–117。</p>
 <p>聖書本文はエチオピア教会で伝承される本文に拠ります。版・写本により異同があります。進み具合、メモ、カードの記録、書き込みは、お使いのブラウザに保存されます。別の端末や別のサイトとは同期されません。</p>
 <details id="changelog"><summary>更新履歴</summary><ul>
-<li>2026-12-19　「発音」で名詞の強勢規則が当てはまる形を明記。「王」と「一つ」の対格を読み比べる例と、強勢・重子音の確認問題3問を追加。</li>
+<li>2026-12-19　「発音」で名詞の強勢規則が当てはまる形を明記。「王」と「一つ」の対格を比べる例と確認問題3問を追加。カナの子音枠に色を付け、4語の読み方を音ごとに解説。</li>
 <li>2026-12-19　「読みの練習」で出題範囲に合わせて案内を修正。「第6段だけ」（30字）と、ገብር・ገብረ・ግበር の母音を比べる練習、確認問題3問を追加。</li>
 <li>2026-12-19　「文字を書こう」で手書きの記録が残る期間を明確にし、手本にカナを追加。第6段は母音ありと子音だけを併記。ሢ・ሲ、ጼ・ፄ、ት・ጥ の書き比べと確認問題3問を追加。</li>
 <li>2026-12-19　「文字の覚え方」で唱える速さを変えたときの表示と暗い画面での配色を修正。第6段のカードに子音だけのカナを補い、名前の字別カナ、ግብጽ と ክርስቶስ の読み比べ、確認問題3問を追加。要確認　ክርስቶስ の主強勢は無印。</li>
@@ -2001,11 +2014,12 @@ const VRE=/ā|a|u|i|e|ə|o/uy;
 /* 教材式の母音・重子音を保ったまま、伝統的な読みの目安を作る。
    文字からは第6段の母音も重子音も復元しない。 */
 const kanaMap=new Map([...CONS,...LAB].map(c=>[c.t,c]));
+const kanaKey={'ェ':'アとエの中間。エを別に読まない','6':'第6段の母音あり。数字は読まない',L:'舌先を付け、舌の両脇から息を通す',R:'舌先を弾くか震わせる',w:'唇を丸める',h:'喉から息を出す'};
 function kanaUnit(t,v){
 const c=kanaMap.get(t),base=c.base||t,glottal=base==='ʾ'||base==='ʿ';
 const eject=kanaMap.get(base).grp.includes('emp'),liquid=base==='l'||base==='r';
-const tag=s=>'<sup>'+s+'</sup>';
-const signs=(!v&&['h','ḥ','ḫ'].includes(base)?tag('h'):'')+(liquid?tag(base.toUpperCase()):'')+(eject?'<b>ʼ</b>':'');
+const tag=s=>'<sup title="'+esc(kanaKey[s])+'">'+s+'</sup>';
+const signs=(!v&&['h','ḥ','ḫ'].includes(base)?tag('h'):'')+(liquid?tag(base.toUpperCase()):'')+(eject?'<b title="喉を閉じ、口の中の空気を押し出す">ʼ</b>':'');
 if(!v){
 const bare=glottal?'ʔ':({t:'ト',ṭ:'ト',d:'ド',n:'ン',y:'イ',w:'ウ',kʷ:'ク',gʷ:'グ',qʷ:'ク',ḫʷ:'フ'}[t]||K5[c.k][2]);
 return '<span class="kBare" title="子音だけ。母音を足さない">'+bare+(c.base?tag('w'):'')+signs+'</span>'}
@@ -2040,8 +2054,22 @@ return h?'<span class="kana" lang="ja">'+h+'</span>':''}
 const kanaBoth=(c,v)=>'<span class="kana kInline">'+kanaUnit(c,v)+(v==='ə'?' ／ '+kanaUnit(c,''):'')+'</span>';
 const withKana=(t,back)=>stressed(t,back)+kanaLine(t.replace(/（[男女]）$/u,''),back);
 const kanaHead=w=>kanaLine(w.t,headBack(w));
-const kanaHelp=`<p>カナは伝統的な読み方の一例に近づけるための目安です。上部の「カナ」で切り替えられます。赤い下線は強く読むところです。</p>
-<div class="kSamples">${[['ቤት','bet','家',1],['ምድር','mədr','地',1],['ቀደሰ','qaddasa','聖別した',2],['አብ','ʾab','父',1]].map(([g,t,j,b])=>`<div>${E(g)} ${esc(j)}<br>${stressed(t,b)}${kanaLine(t,b)}</div>`).join('')}</div>
+const kanaExamples=[
+['ቤት','bet','家',1,[['be','「ベ」と言います。'],['t','舌先を上の歯の裏あたりに当てて止めます。「ト」のオは言いません。']]],
+['ምድር','mədr','地',1,[['mə','唇を閉じてから、丸めずに「ム」。右上の 6 は読みません。'],['d','「ド」の出だしだけ。オを入れずに次へ。'],['r','舌先を軽く弾くか震わせます。「ル」のウは付けません。']]],
+['ቀደሰ','qaddasa','聖別した',2,[['qa','喉を閉じ、口の中の空気を押し出して「カ」。'],['dda','「ッ」で舌先を当てたまま少し待ち、アとエの中間の母音で「ダ」。'],['sa','「サ」も同じ中間の母音です。エを別に言いません。']]],
+['አብ','ʾab','父',1,[['ʾa','喉で一瞬息を止めてから「ア」。'],['b','「ブ」のように両唇を閉じ、ウを足さずに終えます。']]]
+];
+function kanaSteps(i){
+const [,,,back,parts]=kanaExamples[i];
+return parts.map(([t,hint],j)=>{
+const strong=/[auieoāə]/.test(t)&&parts.slice(j).filter(([x])=>/[auieoāə]/.test(x)).length===back;
+return `<div><span>${kanaLine(t,strong?1:0)}${stressed(t,strong?1:0)}</span><span>${esc(hint)}</span></div>`}).join('')}
+const kanaHelp=`<p>カナは伝統的な読み方の一例です。赤い下線は強く読むところです。上部の「カナ」で本文の表示を切り替えられます。</p>
+<div class="kHints"><span>${kanaLine('t')}枠の中は子音だけ</span><span>${kanaLine('mə')}第6段の母音あり</span><span>${kanaLine('ma')}アとエの中間</span><span>${kanaLine('qa')}空気を押し出す</span></div>
+<p><b>単語を選んで、音を順にたどりましょう。</b></p>
+<div class="kSamples" role="group" aria-label="カナを分けて読む単語">${kanaExamples.map(([g,t,j,b],i)=>`<button type="button" aria-pressed="${i===0}">${E(g)} ${esc(j)}<br>${stressed(t,b)}${kanaLine(t,b)}</button>`).join('')}</div>
+<div class="kSteps" aria-live="polite" aria-atomic="true">${kanaSteps(0)}</div>
 <ul>
 <li><b>小さな枠</b>　${kanaUnit('t','')} は「ト」の最初の子音だけです。舌先を上の歯の裏あたりに当て、オを足しません。「地」の ${kanaUnit('d','')}${kanaUnit('r','')} も、ドとルの間に母音を入れません。</li>
 <li><b>右上のェと 6</b>　${kanaUnit('m','a')} の母音はアとエの中間、${kanaUnit('m','ə')} の 6 は第6段の母音を読む印です。ふつうは唇を丸めずにウと言ってみましょう。声門閉鎖の後などではイ、唇を丸める音の後ではウに近くなることがあります。右肩の印は別の音節として読みません。第4段も一律には伸ばしません。</li>
@@ -2049,8 +2077,15 @@ const kanaHelp=`<p>カナは伝統的な読み方の一例に近づけるため�
 <li><b>舌と唇</b>　${kanaUnit('l','ā')} は舌先を付けて脇から息を通し、${kanaUnit('r','ā')} は舌先を弾くか震わせます。小さな w は唇を丸める印です。${kanaUnit('h','u')} は喉から息を出す音、${kanaUnit('f','u')} は上の歯を下唇に近づける音です。枠の中の ${kanaUnit('m','')} は両唇を閉じ、${kanaUnit('n','')} は舌先を上の歯茎に付けて、鼻から息を出します。</li>
 </ul>
 <p class="small mut" data-fixed>記号は本教材独自のものです。母音の長さや前後の音による揺れは簡略化しています。例えば ቤት の「ベ」は「ビェ」に近く聞こえることもあります。音価の参照先　Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）、25–27、31–32頁。</p>`;
-$('#kanaNotes').innerHTML=kanaHelp;
-$('#kanaGuide').innerHTML=kanaHelp;
+for(const root of $$('#kanaNotes,#kanaGuide')){
+root.innerHTML=kanaHelp;
+const samples=$$('.kSamples button',root);
+samples.forEach((btn,i)=>btn.addEventListener('click',()=>{
+samples.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+const steps=$('.kSteps',root);steps.innerHTML=kanaSteps(i);
+if(root.id==='kanaGuide')showTree(steps)
+}))
+}
 
 const PUN={' ':' ','.':'።',',':'፣',';':'፤',':':'፥','?':'፧','¶':'፨'};
 /* 大文字の代用キー。cap=false のときは、大文字を固有名詞の大文字として小文字に直すだけ（ʾAdām → አዳም） */
