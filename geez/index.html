@@ -172,6 +172,11 @@ label.tog input{width:20px;height:20px;accent-color:var(--red)}
 .nameParts .eth{font-size:28px;line-height:1.4}
 .nameParts .tr{font-size:20px;line-height:1.4}
 .nameParts .sixth{border-bottom:3px solid var(--gold)}
+#kingParts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;max-width:420px}
+#kingParts>span{min-width:0;padding:6px 0;text-align:center}
+#kingParts>span:nth-child(5){border:2px solid var(--gold)}
+#kingParts .kana{font-size:13px}
+#kingRead .gl{font-family:var(--lat)}
 .okt{color:var(--blue)}
 .ngt{color:var(--red)}
 .qhead{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mut)}
@@ -890,7 +895,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <thead><tr><th>段</th><th>名前</th><th>母音</th><th>形の目安</th></tr></thead>
 <tbody id="ordTab"></tbody>
 </table>
-<p class="src">形の目安には例外があります。角括弧内は発音の目安で、第1段の [ä] は代表表記です。</p></div>
+<p class="src">字形には例外があります。角括弧内は発音の目安です。第1段は多くの行で [æ] に近く、子音によっては [a] や [ɔ] に近くなります。下で第1段の ለ・ገ・ወ を押して比べてみましょう。</p></div>
 </div>
 
 <h3>同じ段の文字を並べて、形を比べよう</h3>
@@ -912,6 +917,17 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 </tbody></table></div>
 <p class="note" id="sixName">最後の2語を比べましょう。<span class="eth">ስም</span>「名」に <span class="eth">ከ</span> <span class="tr">-ka</span>「あなた（男性）の」が付くと、<b>2字目の <span class="eth">ም</span> は同じ形のまま</b>、読みが <span class="tr">m</span> から <span class="tr">mə</span> に変わります。</p>
 <p class="small mut" data-fixed>例と読み　<span class="eth">ስምከ</span> は「主の祈り」<a href="https://www.bible.com/bible/3177/MAT.6.9" target="_blank" rel="noopener noreferrer">マタイ6章9節</a>（ゲエズ語新約、YouVersion 3177）。Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）§§4.2.1、5.4.8。</p>
+<div class="card" id="kingRead">
+<h3>「王国」の5字目を読み比べよう</h3>
+<p>ボタンを切り替えて、金枠の字とその下の翻字を見比べましょう。字の形が変わるのはどの場合でしょうか。</p>
+<div class="chips" role="group" aria-label="王国の形を選ぶ" id="kingPick">
+<button type="button" class="chip">王国</button>
+<button type="button" class="chip">天の国</button>
+<button type="button" class="chip">あなたの国</button>
+</div>
+<div id="kingResult" aria-live="polite" aria-atomic="true"></div>
+<p class="small mut" data-fixed>ゲエズ語新約（YouVersion 3177）「天の国」は<a href="https://www.bible.com/bible/3177/MAT.5.3" target="_blank" rel="noopener noreferrer">マタイ5章3節</a>、「あなたの国」は<a href="https://www.bible.com/bible/3177/MAT.6.10" target="_blank" rel="noopener noreferrer">マタイ6章10節</a>。連語形の強勢は未表示です。</p>
+</div>
 <h3>重ねて読む子音も1字で書く</h3>
 <p>もうひとつ、<b>子音の重なり（重子音）は普通の綴りでは区別しません</b>。<span class="eth">ቀደሰ</span> は <span class="tr">qadd<span class="stress">a</span>sa</span>「聖別した」、<span class="eth">ይነግር</span> は <span class="tr">yən<span class="stress">a</span>ggər</span>「彼は話す」（作例）と読みますが、<span class="tr">dd</span> に当たる <span class="eth">ደ</span> も、<span class="tr">gg</span> に当たる <span class="eth">ግ</span> も、書くのは1回だけです。</p>
 <p class="small mut" data-fixed>教育・研究用の表記では、重子音を示すために文字の上に点を二つ付けることがあります（<a href="https://unicode.org/versions/Unicode17.0.0/core-spec/chapter-19/" target="_blank" rel="noopener noreferrer">Unicode 17.0</a> §19.1.1、U+135F）。</p>
@@ -1006,7 +1022,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 </div>
 </div>
 <p class="note"><b>母音の数と朗読の音節</b>　<span class="eth">ምድር</span> <span class="tr">m<span class="stress">ə</span>dr</span>「地」で、翻字に母音があるのは最初の <span class="eth">ም</span> だけです。ところが、伝統的な朗読では語末の <span class="eth">ር</span> がそれ自体で音節を作ることがあります。この発音を [r̩] と表します。翻字に母音を足す必要はありません。</p>
-<p class="small mut" data-fixed>子音と母音の参照先　Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）25–27頁（子音の合流と語末の発音は26頁）、31頁（第1・6段の母音）。[w] の調音は国際音声学会の<a href="https://www.internationalphoneticassociation.org/IPAcharts/common_files/pdfs/pdfs_IPA_charts_E/IPA_Kiel.pdf" target="_blank" rel="noopener noreferrer">国際音声記号表（Other Symbols）</a>を参照。本教材の文字表で使う [ä] は第1段の代表表記で、厳密な音声記号ではありません。</p>
+<p class="small mut" data-fixed>子音と母音の参照先　Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）25–27頁（子音の合流と語末の発音は26頁）、31頁（第1・6段の母音）。[w] の調音は国際音声学会の<a href="https://www.internationalphoneticassociation.org/IPAcharts/common_files/pdfs/pdfs_IPA_charts_E/IPA_Kiel.pdf" target="_blank" rel="noopener noreferrer">国際音声記号表（Other Symbols）</a>を参照。Aethiopica 式の ä は第1段の翻字に使う記号です。実際の発音の目安は、文字ごとに角括弧で示しています。</p>
 <div class="card" id="stressGuide">
 <h3 style="margin-top:0">アクセントはどこに置く？</h3>
 <p>下線が付いた母音を含む音節を、少し強く読みましょう。上の「アクセント」で下線を隠して、自分で読んでから確かめることもできます。</p>
@@ -1806,6 +1822,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <p><b>参考文献</b>　T. O. Lambdin, <i>Introduction to Classical Ethiopic (Geʿez)</i>, Harvard Semitic Studies 24, 1978／A. Dillmann, <i>Ethiopic Grammar</i>, 2nd ed. by C. Bezold, tr. J. A. Crichton, 1907／W. Leslau, <i>Comparative Dictionary of Geʿez</i>, 1987／Beta maṣāḥǝft（オンライン版 Dillmann 辞書）／J. Tropper &amp; R. Hasselbach-Andee, <a href="https://www.eisenbrauns.org/books/titles/978-1-57506-841-1.html" target="_blank" rel="noopener noreferrer"><i>Classical Ethiopic</i></a>, 2021, §2.3.2／K. K. Shelemay, P. Jeffery &amp; I. Monson, <a href="https://doi.org/10.1017/S0261127900000140" target="_blank" rel="noopener noreferrer">“Oral and Written Transmission in Ethiopian Christian Chant”</a>, <i>Early Music History</i> 12, 1993, pp. 55–117。</p>
 <p>聖書本文はエチオピア教会で伝承される本文に拠ります。版・写本により異同があります。進み具合、メモ、カードの記録、書き込みは、お使いのブラウザに保存されます。別の端末や別のサイトとは同期されません。</p>
 <details id="changelog"><summary>更新履歴</summary><ul>
+<li>2026-12-19　「文字のしくみ」で第1段の発音表記を「発音」課とそろえ、第6段の設問を修正。「王国」の3語形を1字ずつ比べる練習と確認問題3問を追加。要確認　連語形 መንግሥተ の主強勢は無印。</li>
 <li>2026-12-19　「はじめに」で言語名と名詞の出典表記を区別。አክሱም を1字ずつ押して母音を探す練習と確認問題3問を追加。要確認　地名 አክሱም の主強勢は無印。</li>
 <li>2026-12-19　「総合テスト」で ሖረ の語根と ነዓ の命令の働きの説明を修正。マタイ8章9節とルカ7章8節を読み比べ、接語 ኒ、呼びかけと行動、ገብር と ግበር を見分ける3問を追加。</li>
 <li>2026-12-19　文字表・単語帳・読解・活用表などにカナの切り替えを追加。「発音」で子音だけの枠や放出音の印を解説。「変換ツール」で重子音を1字にまとめる条件を明記し、第6段・大文字・重子音の確認問題3問を追加。</li>
@@ -1817,7 +1834,6 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <li>2026-12-18　「動詞 3」で接続法と命令形の型を区別し、喉音の前の母音と重子音の説明を修正。マタイ福音書の「降りる」3例と確認問題3問を追加。</li>
 <li>2026-12-18　「動詞 2」で接続法の人称と未完了形の重子音の説明を修正。ንነግር・ንንግር・ንግር の読みと語頭の ን の役割を比べる作例と確認問題3問を追加。</li>
 <li>2026-12-18　「動詞 1：完了形」で活用ドリルの出題条件と禁止形の作り方を明確にしました。ነገራ の二通りの読みを強勢とグロスで比較し、確認問題を3問追加しました。</li>
-<li>2026-12-18　「疑問・否定・接語」で否定辞の設問を詩編1編4節に限定。詩編38編7節とマルコ2章25節の否定疑問を対照し、語の組み立てと強勢を確かめる3問を追加。</li>
 </ul></details>
 </div></footer>
 
@@ -1894,7 +1910,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
 /* ---------- letters ---------- */
 const VOW=['a','u','i','ā','e','ə','o'];
 const ORD=[
-{g:'ግዕዝ',t:'gəʿəz',ipa:'ä',hint:'基本の形'},
+{g:'ግዕዝ',t:'gəʿəz',ipa:'æ',hint:'基本の形'},
 {g:'ካዕብ',t:'kāʿəb',ipa:'u',hint:'右側の中ほどに短い横線（ሁ ሉ ቡ）'},
 {g:'ሣልስ',t:'śāləs',ipa:'i',hint:'右下に短い「足」（ሂ ሊ ቢ）'},
 {g:'ራብዕ',t:'rābəʿ',ipa:'a',hint:'脚の長さや向きが変わる（ሃ ላ ባ）'},
@@ -2149,7 +2165,11 @@ for(const a of shuffle(alts)){if(set.size>=4)break;set.add(ethNum(a))}
 const o=shuffle([...set]);return{prompt:`<span class="mid">${n}</span><br><span class="small mut">をゲエズ数字で書くと？</span>`,big:true,opts:o.map(E),ans:o.indexOf(right),ex:`${n} = ${E(right)}`}}
 
 const pairSource='<br><span class="small mut" data-fixed>マタイ 8:9・ルカ 7:8（ゲエズ語新約、YouVersion 3177）</span>';
+const kingRef='<br><span class="small mut" data-fixed>マタイ5章3節・6章10節（ゲエズ語新約、YouVersion 3177）</span>';
 const GQ={
+ordKingForm:{prompt:`「天の国」と「あなたの国」で「国」に当たる語の5字目は、順にどれですか。${kingRef}`,opts:['ተ → ት','ት → ተ','ት → ት','ተ → ተ'].map(E),ans:0,ex:`${E('መንግሥተ ሰማያት')} の最初の語は第1段の ${E('ተ')} で終わります。${E('መንግሥትከ')} では ${E('ከ')} の前に第6段の ${E('ት')} があります。`},
+ordKingTail:{prompt:`${E('መንግሥትከ')}「あなたの国」の末尾3字 ${E('ሥትከ')} をどう読みますか。${kingRef}`,opts:['śtəka','śətka','śtka','śətəka'].map(T),ans:0,ex:`${E('ሥ')} ${T('ś')} ＋ ${E('ት')} ${T('tə')} ＋ ${E('ከ')} ${T('ka')}。語全体では ${stressed('mangəśtəka',2)} です。`},
+ordKingBoth:{prompt:`${E('መንግሥተ')} と ${E('መንግሥትከ')} の両方で、母音 ${T('ə')} を伴う第6段の字はどれですか。${kingRef}`,opts:['ግ','ን','ሥ','ት'].map(E),ans:0,ex:`どちらも最初の4字は ${E('መንግሥ')} ${T('mangəś')} です。${E('ን')} と ${E('ሥ')} は子音だけ、${E('ግ')} は ${T('gə')} と読みます。`},
 pairNi:{prompt:`マタイ　${E('ወለካልኡኒ ነዓ')}<br>ルカ　${E('ወለካልኡ ነዓ')}<br>「別の人に」の部分で、マタイだけにある接語はどれですか。${pairSource}`,opts:['ኒ','ወ','ለ','ኡ'].map(E),ans:0,ex:`両方にある ${E('ወለካልኡ')} の後ろに、マタイでは ${E('ኒ')} ${T('-ni')} が付きます。「別の人にも」と、先に命じた人にもう一人を加えています。`},
 pairCall:{prompt:`${E('ነዓ ወይመጽእ')} のうち、百人隊長の命令を受けた人の行動を述べる部分はどれですか。${pairSource}`,opts:['ይመጽእ','ነዓ','ወ','ይ'].map(E),ans:0,ex:`${E('ነዓ')} は「来い」という呼びかけです。${E('ወ')}「そして」に続く ${E('ይመጽእ')} ${stressed('yəmaṣṣəʾ',2)} が「彼は来る」を表します。語頭の ${E('ይ')} だけでは動作の内容は分かりません。`},
 pairServant:{prompt:`${E('ወለገብርየኒ ግበር ከመዝ')}<br>最初の語に含まれる ${E('ገብር')} と、次の語 ${E('ግበር')} の意味を順に選びましょう。${pairSource}`,opts:['しもべ ／ せよ','せよ ／ しもべ','しもべ ／ 彼は行う','彼は行う ／ せよ'],ans:0,ex:`「私のしもべにも『このようにせよ』と言う」という場面です。名詞 ${E('ገብር')} ${stressed('gabr',1)} と命令形 ${E('ግበር')} ${stressed('gəbar',2)} では、最初の2字の段が第1・第6から第6・第1に入れ替わります。`},
@@ -2163,7 +2183,7 @@ startG:{prompt:`「ゲエズ」の最初の字 ${E('ግ')} と、同じ子音を
 startAyn:{prompt:`「ゲエズ」の真ん中の字 ${E('ዕ')} を、この語ではどう翻字しますか。`,opts:['ʿə','ʾə','ʿa','ʾa'].map(T),ans:0,ex:`${E('ዕ')} は ${E('ዐ')} の行の第6段です。${E('ዕ')} ${T('ʿə')} と ${E('እ')} ${T('ʾə')} は伝統的な読みでは同じ音ですが、翻字では子音を区別します。`},
 startZ:{prompt:`${E('ግዕዝ')} の3字のうち、この語で母音を伴わないのはどれですか。`,opts:[E('ዝ'),E('ግ'),E('ዕ'),'3字とも母音を伴う'],ans:0,ex:`${T('gə')} ＋ ${T('ʿə')} ＋ ${T('z')} で ${stressed('gəʿəz',1)}。最後の ${E('ዝ')} は ${T('z')} だけで、母音を足しません。`},
 dir:{prompt:'ゲエズ文字の書字方向は？',opts:['左から右','右から左','上から下','行ごとに折り返す（牛耕式）'],ans:0,ex:'セム系の文字としては珍しく、左から右へ書きます。'},
-six:{prompt:`第6段（${E('ሳድስ')}）の文字が表すのは？`,opts:['ə または母音なし','第4段の母音 ā','重子音','必ず母音 o'],ans:0,ex:`${E('መንግሥት')} ${stressed('mangəśt',1)} では、第6段の ${E('ግ')} は ${T('gə')}、${E('ን')} は ${T('n')} と読みます。`},
+six:{prompt:`第6段（${E('ሳድስ')}）の母音について、正しい説明はどれですか。`,opts:[T('ə')+' を読む場合と母音なしの場合がある','必ず第4段と同じ母音を読む','必ず子音だけを読む','必ず母音 '+T('o')+' を読む'],ans:0,ex:`${E('መንግሥት')} ${stressed('mangəśt',1)} では、第6段の ${E('ግ')} は ${T('gə')}、${E('ን')} は ${T('n')} と読みます。`},
 abug:{prompt:'用語「アブギダ」の由来は？',opts:[`エチオピア文字の唱え方 ${E('አ ቡ ጊ ዳ')}`,'ギリシア語の alpha beta','ヘブライ語の aleph bet','ラテン語の abecedarium'],ans:0,ex:'第1〜4段を順に使って唱える ʾa bu gi dā（ዳ は第4段）から、P. T. Daniels が採りました。'},
 gem:{prompt:`${E('ቀደሰ')} が ${stressed('qaddasa',2)} と読まれるのに、文字に dd が見えないのはなぜ？`,opts:['重子音でも子音字を一つだけ書くから','第6段だから','d が無声化するから','写本の誤りだから'],ans:0,ex:`普通の綴りでは、${T('dda')} の部分を ${E('ደ')} 1字で書きます。`},
 ordBase:{prompt:`唱え方 ${E('አ ቡ ጊ ዳ')} の子音の順を保って、すべて第1段にそろえるとどうなりますか。`,opts:['አ በ ገ ደ','አ ቡ ገ ደ','አ በ ጊ ዳ','ሀ ለ ሐ መ'].map(E),ans:0,ex:`${E('አ')} はすでに第1段です。${E('ቡ ጊ ዳ')} をそれぞれの行の第1段に戻すと ${E('በ ገ ደ')}。合わせて ${T('ʾa ba ga da')} です。`},
@@ -2396,7 +2416,7 @@ wrG6:{prompt:`母音を伴わない ${T('gʷ')} を書くには、どの字を�
 wrG:{prompt:`第1段の ${E('ገ')} を、同じ行の第4段に書き換えるとどれですか。`,opts:['ጋ','ገ','ጌ','ጎ'].map(E),ans:0,ex:`第1段は ${E('ገ')} ${T('ga')}、第4段は ${E('ጋ')} ${T('gā')} です。第5段の ${E('ጌ')} ${T('ge')}、第7段の ${E('ጎ')} ${T('go')} とも比べてみましょう。`},
 wrH:{prompt:`${E('ሐ')} の行の第4段はどれですか。行と段の両方に注目しましょう。`,opts:['ሓ','ሐ','ሃ','ኃ'].map(E),ans:0,ex:`<span data-fixed>第1段の ${E('ሐ')} と第4段の ${E('ሓ')} は、Aethiopica 式ではどちらも ḥa です。教材式では ḥa と ḥā に書き分けます。</span> ${E('ሃ')} は ${E('ሀ')} の行、${E('ኃ')} は ${E('ኀ')} の行です。`},
 wrM:{prompt:`母音を付けずに子音 ${T('m')} だけを書きたいとき、どの字を使いますか。`,opts:['ም','መ','ሙ','ሞ'].map(E),ans:0,ex:`第6段の ${E('ም')} です。${T('mə')} と読む場合も ${T('m')} だけの場合も、同じ字を書きます。${E('መ')} は ${T('ma')}、${E('ሙ')} は ${T('mu')}、${E('ሞ')} は ${T('mo')} です。`}});
-const CHECKS={test:['pairNi','pairCall','pairServant'],words:['vocMonth','vocMountain','vocDay'],start:['startG','startAyn','startZ','startBare','startSu','startCompare'],write:['wrG','wrH','wrM','wrQe','wrXi','wrG6'],tools:['toolBare','toolCap','toolRepeat','toolRead','toolDouble','toolPunct','toolFourth','toolLab','toolEar'],reading:['rdObjects','rdPersons','rdSpeech','rdThrough','rdPart','rdNone','rdO','rdEarth','rdInherit'],drill:['dr1','dr2','dr3','drEarth','drHoly','drStress','drGut','drEnd','drDouble'],memory:['mm1','mm2','mm3','mmJohn','mmPeter','mmPaul','mmLoop','mmFoot','mmStroke'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ','wkPrayNum','wkPrayPerson','wkPrayImp','wkDownW','wkDownNeg','wkDownR'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish','ipDo','ipBanQ','ipDoubleB','ipInvite','ipNunSound','ipNunRoot'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj','pfMake','pfPair','pfBeat','pfTwin','pfTwinStress','pfHim'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse','relFront','relEarth','relSky','relPluralEnd','relPluralF','relPluralMatch'],abugida:['six','abug','gem','ordName','ordN','ordTwin','ordBase','ordB','ordM'],fidel:['fl1','fl2','fl3','flPair','flLab','flBare','flKi','flGa','flQ6'],sounds:['hm','ej','o4','sndW','sndR','sndAcc','sndPlace','sndFinal','sndTopic'],numbers:['hund','wsep','num','num11','numScale','numThree','numOrder','numCase','numPara','numOneAcc','numFive','numObj'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner','nounHands','nounQueens','nounRoad','nounRoyal','nounKantu','nounContext'],pronouns:['pro','cop','suf','proCase','proThis','proClause','proAccM','proHouse','proPsalm','proNearM','proNearF','proNearStress'],preps:['wa','za','em','ppSpace','ppCase','ppTopic','ppMe','ppHim','ppPoss','ppBaMe','ppBaHouse','ppBaHer'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings','adjQueen','adjOrder','adjPredQ','adjCityQ','adjGreatQ','adjMeekQ'],questions:['q1','q2','q3','qWho','qStop','qWater','qObject','qFind','qTimes','qNegJoin','qNegRead','qNegStress'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow','rtBirthQ','rtLamed','rtBlessQ','rtShowQ','rtRootQ','rtMutual'],liturgy:['l1','l2','l3','l4','l5','l6','ltCall','ltVoc','ltSplit','ltReply','ltHoly','ltPair','ltSubject','ltAnd','ltShared']};
+const CHECKS={test:['pairNi','pairCall','pairServant'],words:['vocMonth','vocMountain','vocDay'],start:['startG','startAyn','startZ','startBare','startSu','startCompare'],write:['wrG','wrH','wrM','wrQe','wrXi','wrG6'],tools:['toolBare','toolCap','toolRepeat','toolRead','toolDouble','toolPunct','toolFourth','toolLab','toolEar'],reading:['rdObjects','rdPersons','rdSpeech','rdThrough','rdPart','rdNone','rdO','rdEarth','rdInherit'],drill:['dr1','dr2','dr3','drEarth','drHoly','drStress','drGut','drEnd','drDouble'],memory:['mm1','mm2','mm3','mmJohn','mmPeter','mmPaul','mmLoop','mmFoot','mmStroke'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ','wkPrayNum','wkPrayPerson','wkPrayImp','wkDownW','wkDownNeg','wkDownR'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish','ipDo','ipBanQ','ipDoubleB','ipInvite','ipNunSound','ipNunRoot'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj','pfMake','pfPair','pfBeat','pfTwin','pfTwinStress','pfHim'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse','relFront','relEarth','relSky','relPluralEnd','relPluralF','relPluralMatch'],abugida:['six','abug','gem','ordName','ordN','ordTwin','ordBase','ordB','ordM','ordKingForm','ordKingTail','ordKingBoth'],fidel:['fl1','fl2','fl3','flPair','flLab','flBare','flKi','flGa','flQ6'],sounds:['hm','ej','o4','sndW','sndR','sndAcc','sndPlace','sndFinal','sndTopic'],numbers:['hund','wsep','num','num11','numScale','numThree','numOrder','numCase','numPara','numOneAcc','numFive','numObj'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner','nounHands','nounQueens','nounRoad','nounRoyal','nounKantu','nounContext'],pronouns:['pro','cop','suf','proCase','proThis','proClause','proAccM','proHouse','proPsalm','proNearM','proNearF','proNearStress'],preps:['wa','za','em','ppSpace','ppCase','ppTopic','ppMe','ppHim','ppPoss','ppBaMe','ppBaHouse','ppBaHer'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings','adjQueen','adjOrder','adjPredQ','adjCityQ','adjGreatQ','adjMeekQ'],questions:['q1','q2','q3','qWho','qStop','qWater','qObject','qFind','qTimes','qNegJoin','qNegRead','qNegStress'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow','rtBirthQ','rtLamed','rtBlessQ','rtShowQ','rtRootQ','rtMutual'],liturgy:['l1','l2','l3','l4','l5','l6','ltCall','ltVoc','ltSplit','ltReply','ltHoly','ltPair','ltSubject','ltAnd','ltShared']};
 
 /* ---------- lessons & routing ---------- */
 const LES=[['start','はじめに','このサイトの使い方と、ゲエズ語の基本'],['abugida','文字のしくみ','子音＋母音で1文字、7つの段'],['fidel','文字表','26子音×7段を押して確かめる'],['memory','文字の覚え方','8つのこつで182字を覚える'],['write','文字を書こう','なぞって・見て書いて手で覚える'],['drill','読みの練習','文字と単語を読む・書くクイズ'],['sounds','発音','伝統的発音と再建音'],['numbers','数字と句読点','፩ ፪ ፫ と ፡ ።、数字変換'],['nouns','名詞','性・数・格と「〜の」'],['adjectives','形容詞と一致','性と数をそろえる'],['pronouns','代名詞と名詞文','「私・あなた・彼」と「AはB」'],['preps','前置詞と接語','ወ ዘ ለ በ などくっつく語'],['questions','疑問・否定・接語','誰・何・なぜ、〜ではない'],['perfect','動詞 1 完了形','語根と10の人称形'],['imperfect','動詞 2 未完了形ほか','現在・未来、願い、命令'],['weak','動詞 3 いろいろな動詞','中空・弱子音・喉音の動詞'],['relative','関係節','ዘ・እንተ・እለ で名詞を説明する'],['roots','語根と派生','3子音から広がる語の家族'],['reading','読んでみよう','創世記・詩編・福音書・主の祈り'],['liturgy','典礼のことば','いまも唱えられる祈りの言葉'],['words','単語帳','基本語彙のフラッシュカード'],['tools','変換ツール','ローマ字 ⇄ ゲエズ文字'],['test','総合テスト','12問で力試し']];
@@ -2468,7 +2488,7 @@ $('#exCards').addEventListener('click',e=>{const b=e.target.closest('.exc');if(!
 exRender();
 
 /* ---------- 1: abugida ---------- */
-$('#ordTab').innerHTML=ORD.map((o,i)=>`<tr><td>第${i+1}段</td><td><span>${E(o.g)} ${T(o.t)}</span></td><td><span>${T(VOW[i])} <span class="mut small">[${esc(o.ipa)}]${i===5?' または母音なし':''}</span></span></td><td>${esc(o.hint)}</td></tr>`).join('');
+$('#ordTab').innerHTML=ORD.map((o,i)=>`<tr><td>第${i+1}段</td><td><span>${E(o.g)} ${T(o.t)}</span></td><td><span>${T(VOW[i])} <span class="mut small fpron">[${esc(o.ipa)}]${i===5?' または母音なし':''}</span></span></td><td>${esc(o.hint)}</td></tr>`).join('');
 let vo=2;
 const vowPick=$('#vowPick');
 vowPick.innerHTML=ORD.map((o,i)=>`<button class="chip" type="button" data-o="${i}" aria-pressed="${i===vo}">第${i+1}段 ${T(VOW[i])}</button>`).join('');
@@ -2776,6 +2796,21 @@ pts:['5:3 と同じ「ብፁዓን ＋ 複数名詞 ＋ እስመ …」の型',
 {id:'jn146',title:'ヨハネによる福音書 14:6',src:'ゲエズ語新約（ሐዲስ ኪዳን በልሳነ ግእዝ、YouVersion 3177）。トマスの問い（14:5）に答える句。<a href="https://www.bible.com/bible/3177/JHN.14.6" target="_blank" rel="noopener noreferrer">採用本文を確認する</a>',line:'ወይቤሎ ፡ እግዚእ ፡ ኢየሱስ ፡ አነ ፡ ውእቱ ፡ ፍኖተ ፡ ጽድቅ ፡ ወሕይወት ፡ ወአልቦ ፡ ዘይመጽእ ፡ ኀበ ፡ አብ ፡ ዘእንበለ ፡ እንተ ፡ ኀቤየ ።',ja:'主イエスは彼に言った。「私は真理と命の道である。私を通らなければ、だれも父のもとに来ることはない」。',w:[
 ['ወይቤሎ','wa-yəbelo','そして彼に言った','and-say.IPFV.3SG.M-3SG.M','ወ wa-「そして」に続く ይቤሎ yəbelo は「彼に言った」。話し手はイエスで、「彼」は直前に質問したトマスです。'],['እግዚእ','ʾƎgziʾ','主','lord','「主」。ここではイエスの称号。詩編 85:15 の呼びかけ形 እግዚኦ ʾƎgziʾo と同じ語'],['ኢየሱስ','ʾIyasus','イエスは','Jesus',''],['አነ','ʾana','私は','1SG',''],['ውእቱ','wəʾətu','である','COP','主語が1人称でも繋辞は ውእቱ（「代名詞と名詞文」の課のヨハネ 6:20・6:48 と同じ）'],['ፍኖተ','fənota','道','way.CST','ፍኖት fənot「道」の連語形（-a）。次の ጽድቅ と結んで「真理の道」'],['ጽድቅ','ṣədq','真理の','truth','「正しさ・真理」。ギリシア語本文（ヨハネ 14:6、SBLGNT 版）の ἀλήθεια「真理」に当たる'],['ወሕይወት','wa-ḥəywat','そして命の','and-life','ሕይወት ḥəywat「命」。ጽድቅ と並んで ፍኖተ に続くと読めば「真理と命の道」'],['ወአልቦ','wa-ʾalbo','そして〜はいない','and-NEG.EXIST','አልቦ ʾalbo「〜がない・〜はいない」（存在の否定）。後ろの ዘይመጽእ と組んで「来る者はいない」'],['ዘይመጽእ','za-yəmaṣṣəʾ','来る者は','REL-come.IPFV.3SG.M','先行詞のない ዘ ＋ መጽአ maṣʾa「来る」の未完了形で「来る者」（関係節の課）'],['ኀበ','ḫaba','〜のもとに','to',''],['አብ','ʾab','父の','father',''],['ዘእንበለ','za-ʾənbala','〜でなければ','except','ዘ ＋ እንበለ ʾənbala「〜なしに・〜を除いて」。否定の文の後で「〜でなければ」（A. Dillmann, Lexicon linguae Aethiopicae, s.v. እንበለ。Beta maṣāḥǝft のオンライン版による）'],['እንተ','ʾənta','〜を通って','through','前置詞「〜を通って」。女性単数の関係代名詞 እንተ と同じ綴りだが、別のはたらき（Dillmann の辞書 s.v. እንተ は per「〜を通って」の意味と、組み合わせ እንተ ኀበ を挙げる）'],['ኀቤየ','ḫabeya','私（のもと）を','to-1SG','ኀበ ḫaba ＋ -ya「私」（関係節の課のヨハネ 6:35 にも出る形）']],
 pts:['ወይቤሎ の ወ「そして」を除くと、ይቤሎ「彼に言った」。詩編 2:7 の ይቤለኒ「私に言った」と比べよう','አነ ውእቱ「私は〜である」：主語が1人称でも繋辞は ውእቱ','連語形 ፍኖተ ጽድቅ「真理の道」：ギリシア語本文は「私は道であり、真理であり、命である」だが、この本文では ፍኖት が連語形 ፍኖተ なので「真理と命の道」と読める（ወሕይወት を ፍኖተ ጽድቅ と並べて「真理の道であり、命である」と読むこともできる）','別の版と比べよう。アスマラ刊『ሐዲስ ኪዳን』（1920年頃、ヨハネ 14:6、<a href="https://digitale-sammlungen.ulb.uni-bonn.de/content/pageview/5456088" target="_blank" rel="noopener noreferrer">209頁右段</a>）では <span class="eth">ፍኖት ፡ ወጽድቅ ፡ ወሕይወት</span> とあります。「道」の末尾が <span class="eth">ት</span> で、<span class="eth">ጽድቅ</span> にも「そして」を表す <span class="eth">ወ</span> が付くため、「道であり、真理であり、命である」と三つが並びます。','አልቦ ＋ ዘ ＋ 未完了形「〜する者はいない」と ዘእንበለ「〜でなければ」で、「…でなければ、だれも〜しない」']}];
+/* 「文字のしくみ」でも、単語帳とマタイの読解にある語形を使う。 */
+const kingHead=VOC.find(w=>w.g==='መንግሥት');
+const kingForms=[
+[[kingHead.g,kingHead.t,kingHead.j,'kingdom'],'t',headBack(kingHead),`最後の ${E('ት')} は第6段です。ここでは子音 ${T('t')} だけを読みます。`],
+[TX2.find(x=>x.id==='mt53').w.find(w=>w[0]==='መንግሥተ'),'ta',readBack('mangəśta'),`${E('መንግሥተ ሰማያት')}「天の国」の最初の語です。次の語「天」につなぐ形（連語形）では、第6段の ${E('ት')} が第1段の ${E('ተ')} ${T('ta')} に変わります。`],
+[ipMt.find(w=>w[0]==='መንግሥትከ'),'tə',readBack('mangəśtəka'),`${E('ከ')} ${T('-ka')}「あなた（男性）の」が付くと、${E('ት')} は第6段のまま、母音を伴って ${T('tə')} になります。直前の ${E('ሥ')} は子音 ${T('ś')} だけです。`]
+];
+function showKing(i){
+const [[g,t,ja,gl],fifth,back,note]=kingForms[i],parts=['ma','n','gə','ś',fifth,'ka'];
+$$('#kingPick button').forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
+$('#kingResult').innerHTML=`${E(g)} ${stressed(t,back)}
+<div class="nameParts" id="kingParts">${[...g].map((c,k)=>`<span>${E(esc(c))}${withKana(parts[k],(back===1&&k===2)||(back===2&&k===4)?1:0)}</span>`).join('')}</div>
+<div class="gl small mut">${esc(gl)}</div><div class="ja">${esc(ja.replace(/が$/,''))}</div><p>${note}</p>`}
+$$('#kingPick button').forEach((b,i)=>b.addEventListener('click',()=>showKing(i)));
+showKing(0);
 const QS=[
 {id:'qs21',title:'詩編 2:1',src:'THEOT Psalms in IES77（第4稿）。第2語の語義は Dillmann『Lexicon linguae Aethiopicae』<a href="https://github.com/BetaMasaheft/DillmannData/blob/main/9/L0949a00166d14909b430e75a17ec4cdc.xml" target="_blank" rel="noopener noreferrer">አንገለገ の項</a>（Beta maṣāḥǝft 版）を参照。',line:'ለምንት ፡ አንገለጉ ፡ አሕዛብ ። ወሕዝብኒ ፡ ነበቡ ፡ ከንቶ ።',ja:'なぜ国々はこぞって集まり、民もむなしく語ったのか。',w:[['ለምንት','la-mənt','なぜ','for-what','ለ la- ＋ ምንት mənt「何」'],['አንገለጉ','ʾangalagu','集まった','gather.PF.3PL.M','完了形3人称男性複数。ここでは「群がり集まる」の意味で訳しました。ギリシア語に即して「騒ぎ立つ」とも訳せます。'],['አሕዛብ','ʾaḥzāb','国々は','nation.PL','ሕዝብ ḥəzb の内部複数'],['ወሕዝብኒ','wa-ḥəzbə-ni','そして民も','and-people-also','-ni「〜も」'],['ነበቡ','nababu','語った','speak.PF.3PL.M',''],['ከንቶ','kanto','むなしく','in.vain','']],pts:['疑問詞はふつう文頭に置く','-ni は「〜も」']},
 {id:'qs14',title:'詩編 1:4（前半）',src:'THEOT Psalms in IES77（第4稿）。',line:'አኮ ፡ ከመ ፡ ዝ ፡ ኃጥኣንሰ ፡ አኮ ፡ ከመ ፡ ዝ ።',ja:'罪人たちはそうではない。そうではない。',w:[['አኮ','ʾakko','〜ではない','NEG','名詞や句の否定'],['ከመ','kama','〜のように','as',''],['ዝ','zə','これ','this',''],['ኃጥኣንሰ','ḫāṭəʾānə-ssa','罪人たちは','sinner.PL-TOP','-ssa「〜は（というと）」で詩編1編1〜3節に描かれた人と対比'],['አኮ','ʾakko','〜ではない','NEG',''],['ከመ','kama','〜のように','as',''],['ዝ','zə','これ','this','']],pts:['ここでは አኮ が ከመ ዝ「このように」を否定する','-ssa は対比の「〜は」']}];
