@@ -2234,7 +2234,7 @@ function voicePicker(){
  return `<div class="cairoPicker" role="group" aria-label="教材で使う声">${[['cairo-f','女性（女声）'],['cairo-m','男性（男声）']].map(([id,name])=>btn('pickVoice',`<span class="voiceChoiceName">${ic('speaker',17)}${name}</span><span class="voiceChoiceStatus">${id===currentVoice()?'選択中':'切替'}</span>`,id===currentVoice()?'sel':'',`data-id="${id}" aria-pressed="${id===currentVoice()}"`)).join('')}</div>`
 }
 function voiceDock(){
- return `<aside class="globalVoice voiceDock" aria-label="音声・話者の切替"><div class="voiceDockTitle"><strong>音声・話者の切替</strong><small>カイロ口語</small></div>${voicePicker()}<small class="voiceDockHint">♀・♂ は話者の声。聞き手の男女形は別々に表示。</small></aside>`
+ return `<aside class="globalVoice voiceDock" aria-label="音声・話者の切替"><div class="voiceDockTitle"><strong>音声・話者の切替</strong><small>カイロ口語</small></div>${voicePicker()}<small class="voiceDockHint">♀・♂ は話者の声。聞き手の男女形は別々に表示。</small><div class="lmDock">${LetterMap.button()}${LetterMap.hint(true)}</div></aside>`
 }
 function switchVoice(id,b){
  if(!Talk.ready()||!['cairo-m','cairo-f'].includes(id)||id===currentVoice())return;
@@ -2444,6 +2444,7 @@ document.addEventListener('click',e=>{
  case 'pickVoice':switchVoice(id,b);break;
  case 'play':if(Talk.ready())play(b);break;
  case 'syllables':openModal('翻字・カタカナ・グロスの見方',keyText());break;
+ case 'letterMap':LetterMap.toggle();break;
  case 'kana':state.hideKana=!state.hideKana;save();applyKana();break;
  case 'wordInfo':if(Talk.ready()){stop();wordDetails(b,true)}break;
  case 'wordAudio':if(Talk.ready())play(b);break;

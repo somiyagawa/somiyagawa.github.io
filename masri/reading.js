@@ -14,9 +14,10 @@ function lineWords(c,mode='',active=false,hideGloss=false){
   return `<${tag} dir="ltr" class="iw"${active?` type="button" data-act="${active==='audio'?'wordAudio':'wordInfo'}" data-ar="${esc(w.ar)}" data-lat="${esc(w.lat)}" data-voice="${typeof genderVoice==='function'?genderVoice(c):''}" data-rate="1" data-gl="${esc(w.gloss)}" aria-label="${esc(w.ar)}、${esc(w.lat)} の発音を聞く${active==='audio'?'':'・詳細を見る'}" title="${active==='audio'?'この語だけを再生':'この語を再生して発音の詳細を見る'}"`:''}><bdi dir="rtl" class="ia" lang="ar-EG">${esc(w.ar)}</bdi><bdi class="ir" dir="ltr">${esc(w.lat)}</bdi><span class="ik" lang="ja">${Kana.html(w.lat)}</span>${hideGloss?'':`<span class="ig">${esc(w.gloss)}</span>`}</${tag}>`
  }).join('')}</span>`
 }
-function readingButtons(){return `<div class="readTools"><small class="wordAudioHint">単語をタップして発音を聞く</small>${btn('syllables',ic('info',16)+'記号の見方','textbtn')}${btn('kana','','textbtn kswitch')}</div>`}
+function readingButtons(){return `<div class="readTools"><small class="wordAudioHint">単語をタップして発音を聞く</small>${btn('syllables',ic('info',16)+'記号の見方','textbtn')}${btn('kana','','textbtn kswitch')}${LetterMap.button()}${LetterMap.hint()}</div>`}
 function applyKana(){
  document.documentElement.classList.toggle('no-kana',!!state.hideKana);
+ LetterMap.start();LetterMap.refresh();
  $$('.kswitch').forEach(x=>{x.textContent=state.hideKana?'カナを表示':'カナを隠す';x.setAttribute('aria-pressed',String(!state.hideKana))})
 }
 function keyText(){
@@ -55,3 +56,119 @@ function matchKana(c,q){
  return Kana.search(Kana.plain(c.lat)).includes(Kana.search(q))
 }
 
+
+// Orthography ↔ broad Cairo pronunciation. Neither spelling nor transcription is rewritten.
+// A conservative monotone alignment colors only pairs that agree across every best path.
+const LetterMap=(()=>{
+ const consonants={ب:['b'],ت:['t'],ث:['ṯ','θ','s','t'],ج:['g','j','ǧ'],ح:['ḥ'],خ:['ḫ','kh','x'],د:['d'],ذ:['ḏ','ð','z','d'],ر:['r'],ز:['z'],س:['s'],ش:['š','sh'],ص:['ṣ'],ض:['ḍ'],ط:['ṭ'],ظ:['ẓ','ḏ̣','ḍ','z'],ع:['ʕ','ʿ'],غ:['ġ','gh','ɣ'],ف:['f'],ق:['ʔ','q','g'],ك:['k'],ل:['l'],م:['m'],ن:['n'],ه:['h'],و:['w','ū','ō'],ي:['y','ī','ē'],ى:['ā','y','a'],ا:['ā'],أ:['ʔ','ʾ'],إ:['ʔ','ʾ'],آ:['ʔā','ʾā','ā'],ؤ:['ʔ','ʾ'],ئ:['ʔ','ʾ'],ء:['ʔ','ʾ'],ة:['a','ah','it','et','t'],پ:['p'],ڤ:['v'],چ:['č','ch'],گ:['g']};
+ const units=s=>String(s).match(/\P{M}\p{M}*|\p{M}+/gu)||[];
+ const key=s=>s.normalize('NFC').toLowerCase();
+ const letter=s=>/^\p{Script=Arabic}$/u.test([...s][0])&&/\p{L}/u.test([...s][0]);
+ const latin=s=>/^[\p{L}\p{M}ʔʕʾʿ]+$/u.test(s);
+ const vowel=s=>/^[aeiouāēīōū]$/u.test(s);
+ function align(ar,lat){
+  const rawA=units(ar),rawL=units(lat),A=rawA.map((s,i)=>({s,i})).filter(x=>letter(x.s)),L=rawL.map((s,i)=>({s:key(s),i})).filter(x=>latin(x.s));
+  const n=A.length,m=L.length,am=rawA.map(()=>null),lm=rawL.map(()=>null);
+  if(!n||!m||n>60||m>100)return {ar:rawA,lat:rawL,am,lm};
+  const memo=new Map(),base=s=>key(s.replace(/\p{M}/gu,''));
+  function candidates(i,j){
+   const g=A[i].s,b=base(g),mark=g.normalize('NFD'),next=i+1<n?base(A[i+1].s):'';
+   // Normalize decomposed hamza too, without treating its marks as short vowels.
+   const plain=key(g).replace(/[\u064b-\u0652\u0670]/gu,'');
+   const c=consonants[plain]||consonants[b]||[], out=new Map();
+   const add=(t,score)=>{const k=units(t).length;if(j+k<=m&&L.slice(j,j+k).map(x=>x.s).join('')===t)out.set(k,Math.max(out.get(k)||0,score))};
+   for(const t of c){
+    const isV=vowel(t);const s=isV?6:10;
+    add(t,s);
+    // A written shadda and a doubled consonant in the broad transcription.
+    if(!isV&&units(t).length===1&&next!==plain)add(t+t, s+3);
+    // An explicitly written short-vowel sign belongs to its written letter.
+    for(const [sign,vs] of [['َ',['a']],['ِ',['i','e']],['ُ',['u','o']],['ً',['an']],['ٍ',['in','en']],['ٌ',['un','on']],['ٰ',['ā']]])if(mark.includes(sign)){
+     for(const v of vs){add(t+v,s+4);if(!isV&&units(t).length===1&&next!==plain)add(t+t+v,s+7)}
+    }
+   }
+   // Word-initial alif / hamza seat may be a vowel carrier; color the attested vowel only there.
+   if(i===0&&['ا','أ','إ','ٱ'].includes(plain)){
+    for(const v of ['a','i','e','u','o','ā','ī','ē','ū','ō']){add(v,6);if(plain!=='ا'&&plain!=='ٱ')for(const h of ['ʔ','ʾ'])add(h+v,14)}
+   }
+   // Final written vowel letters may represent a short vowel in the site's broad transcription.
+   if(i===n-1){for(const v of ({ا:['a'],و:['u','o'],ي:['i','e'],ى:['a']}[plain]||[]))add(v,5)}
+   return [...out].map(([k,s])=>({k,s}));
+  }
+  function best(i,j){
+   if(i===n&&j===m)return {v:0,edges:[]};
+   const id=i+','+j;if(memo.has(id))return memo.get(id);
+   const options=[];
+   if(i<n)options.push({a:i+1,b:j,s:-4,kind:'skipA'});
+   if(j<m)options.push({a:i,b:j+1,s:vowel(L[j].s)?0:-4,kind:'skipL'});
+   if(i<n&&j<m)for(const {k,s} of candidates(i,j))options.push({a:i+1,b:j+k,s,kind:'match'});
+   let v=-Infinity,edges=[];
+   for(const e of options){const score=e.s+best(e.a,e.b).v;if(score>v){v=score;edges=[e]}else if(score===v)edges.push(e)}
+   const result={v,edges};memo.set(id,result);return result;
+  }
+  best(0,0);
+  const choicesA=A.map(()=>new Set()),choicesL=L.map(()=>new Set()),seen=new Set();
+  function collect(i,j){
+   const id=i+','+j;if(seen.has(id))return;seen.add(id);
+   for(const e of best(i,j).edges){
+    if(e.kind==='match'){const group=String(i+1);choicesA[i].add(group+':'+j+':'+e.b);for(let k=j;k<e.b;k++)choicesL[k].add(group)}
+    else if(e.kind==='skipA')choicesA[i].add('none');
+    else choicesL[j].add('none');
+    collect(e.a,e.b);
+   }
+  }
+  collect(0,0);
+  for(let i=0;i<n;i++){
+   if(choicesA[i].size!==1)continue;
+   const span=[...choicesA[i]][0];if(span==='none')continue;
+   const [group,start,end]=span.split(':');let whole=true;
+   for(let k=+start;k<+end;k++)if(choicesL[k].size!==1||!choicesL[k].has(group))whole=false;
+   if(!whole)continue;
+   am[A[i].i]=group;for(let k=+start;k<+end;k++)lm[L[k].i]=group;
+  }
+  // Neutral includes ambiguous matches and letters/signs without a spoken counterpart.
+  // Punctuation remains in its original direction and color.
+  return {ar:rawA,lat:rawL,am,lm};
+ }
+ const colors=['#b22246','#065bac','#087b57','#7540a5','#a6530c','#005d77','#8c286e','#53720c','#96442d','#3454a6','#00746d','#653f16'];
+ function markup(parts,groups,script){
+  return parts.map((s,i)=>{
+   const g=groups[i];if(g!==null)return '<span class="lmPair" data-lm="'+g+'" style="--lm-color:'+colors[(+g-1)%colors.length]+'">'+esc(s)+'</span>';
+   return (script?letter(s):latin(s))?'<span class="lmNeutral">'+esc(s)+'</span>':esc(s);
+  }).join('');
+ }
+ let active=false;try{active=localStorage.getItem('masri.letter-map.v1')==='1'}catch{}
+ const original=new WeakMap();let observer,queued=false;
+ function refresh(){
+  if(typeof document==='undefined')return;
+  document.documentElement.classList.toggle('letter-map-on',active);
+  for(const el of Array.from(document.querySelectorAll?.('.lmSwitch')||[])){
+   if(el.getAttribute?.('aria-pressed')!==String(active))el.setAttribute('aria-pressed',String(active));
+   const status=el.querySelector?.('.lmStatus');if(status&&status.textContent!==(active?'ON':'OFF'))status.textContent=active?'ON':'OFF';
+  }
+  for(const word of Array.from(document.querySelectorAll?.('.inter .iw')||[])){
+   const a=word.querySelector('.ia'),l=word.querySelector('.ir');if(!a||!l)continue;
+   if(active&&!original.has(word)){
+    // Avoid coloring non-Arabic items (e.g. names in another script).
+    if(!/[\p{Script=Arabic}]/u.test(a.textContent))continue;
+    const map=align(a.textContent,l.textContent);
+    original.set(word,[a.innerHTML,l.innerHTML]);
+    a.innerHTML=markup(map.ar,map.am,true);l.innerHTML=markup(map.lat,map.lm,false);
+   }else if(!active&&original.has(word)){
+    const [a0,l0]=original.get(word);original.delete(word);a.innerHTML=a0;l.innerHTML=l0;
+   }
+  }
+ }
+ function toggle(){active=!active;try{localStorage.setItem('masri.letter-map.v1',active?'1':'0')}catch{}refresh()}
+ function button(){return '<button type="button" class="lmSwitch" data-act="letterMap" aria-pressed="'+active+'" title="同じ色の文字と翻字を対応させる"><span class="lmIcon" aria-hidden="true"><b>ب</b><b>b</b></span><span>文字↔翻字</span><strong class="lmStatus">'+(active?'ON':'OFF')+'</strong></button>'}
+ function hint(compact=false){return '<small class="lmHint">'+(compact?'同じ色＝対応（自動推定）／灰色＝未表記・対応不確定':'同じ色＝文字と音の対応（自動推定）。灰色＝書かれない短母音・同化・対応不確定。アリフは母音の台も含む。文字を指すと対応する翻字にも下線。アラビア文字は右から左、翻字は左から右。')+'</small>'}
+ function start(){
+  if(observer||typeof MutationObserver==='undefined')return;
+  observer=new MutationObserver(()=>{if(!active||queued)return;queued=true;requestAnimationFrame(()=>{queued=false;refresh()})});
+  observer.observe(document.body,{subtree:true,childList:true});
+  // Point at one of a pair to emphasize its counterpart without consuming the audio button.
+  document.addEventListener('pointerover',e=>{if(!active)return;const p=e.target.closest?.('.lmPair'),w=p?.closest('.iw');if(!w)return;for(const s of w.querySelectorAll('.lmPair'))s.classList.toggle('lmFocus',s.dataset.lm===p.dataset.lm)});
+  document.addEventListener('pointerout',e=>{const p=e.target.closest?.('.lmPair'),w=p?.closest('.iw');if(w)for(const s of w.querySelectorAll('.lmFocus'))s.classList.remove('lmFocus')});
+ }
+ return {align,markup,button,hint,refresh,toggle,start};
+})();
