@@ -812,9 +812,17 @@
 - 新規8読み・16固有クリップ、計4,923読み・9,822固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、話者実録音10点、15,334逐語項。既存84課・78会話・46ラボと学習記録ID・既存音声キーを保持。build、validate、check-dialogues、check-course（両版コード）、check-arrows、check-voice、check-quest、逐語4段・採点・再挑戦・復習・保存状態・ゲーム回帰、全9,878 MP3 と WAV10点の復号、JS構文、日本語フォント検査に合格。標準アラビア語への自動切替なし。母語話者による実聴校訂、本人端末での再生は未確認。
 - 累積84課・926表現・78会話・発音ラボ47、訪問編38課、旅行編26課、発掘編9課、ゲーム5拠点。次回は訪問編39（コプト教会・修道院で資料の標題・言語・写本と刊本を区別し、資料目録を照合する）。資料の閲覧許可は施設・担当者の判断と教材用作例を区別する。
 
+### 2026-12-18 19:09 JST — 発掘編10：土器袋と層番号・台帳の照合（女性調査者）、主人公の選択
+
+- 本人の追加指示により発掘編を優先して第10課（#lesson/84/0、#talk/78、#diglisten/84）を追加。12表現・6往復、逐語4段・特殊カタカナ、通常／低速音声と単語クリック、記憶術、聞き取り3問、能動発話、復習導線。袋の層番号と台帳の食い違い、二つの番号を保持した照合メモ、担当者への問い合わせと開封許可。女性調査者の自己表現と女性一人への指示を区別して練習する。
+- [東京外国語大学：女性形の作り方](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/026.html)、[東京外国語大学：女性への命令形](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/053.html)、[東京外国語大学：禁止命令](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/071.html)、[東京外国語大学：定冠詞と連結](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/031.html)、[Historic England Archaeological Recording Manual, Module 5 §5.4.1.5（袋・ラベルとコンテクスト番号、比較参考）](https://historicengland.org.uk/content/docs/research/historic-england-archaeological-recording-manual-2018#page=108)、[Zaza-Gain & Cabon：foḫḫār（土器）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=133)、[Zaza-Gain & Cabon：kīs（袋）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=158)、[Zaza-Gain & Cabon：gāhiz（準備ができている）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=40)、[Zaza-Gain & Cabon：raʔm（番号）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=73)、[Zaza-Gain & Cabon：mitʔakkid（確信している）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=14)、[Zaza-Gain & Cabon：masʔūl（担当者）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=80)、[Spiro：sigill（台帳）](https://www.fivesuper.com/support/downloads/Arabic-English-Vocabulary-of-the-Colloquial-Arabic-of-Egypt-by-Socrates-Spiro-%281895%29.pdf#page=289) と照合。女性形 gāhza、mitʔakkida、šāyfa、ʕāyza、miḥtāga、女性への itfaḍḍali、buṣṣi、iktibi、istanni、isʔali、ma-…-š の禁止を復習。一人称未完了形は男女共通。袋の内容物・層番号とコンテクスト番号の照合は海外の指針を参照し、現場の具体的な規定や許可を断定しない。カイロ口語の架空作例と古代エジプト語・コプト語・ノビーン語の資料を区別。
+- 3Dの一人称アドベンチャーとゲーム一覧に男性・女性調査者の選択を追加。選択を同じゲーム保存キーに記録し、以前のスコア・スタンプ・苦手表現・教材IDを維持。女性調査者を選んだ場合、発掘区の冒険は第10課の女性主人公向けカードを出題し、発掘会話へ直接移動できる。他の4拠点は既存の表現を維持（全場面の女性形への置換はしていない）。一人称視点の役割選択であり、3Dの姿を描いたアバターではない。
+- 新規24読み・48固有クリップ、計4,947読み・9,870固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、話者実録音10点、15,458逐語項。旧84課・78会話・47ラボ・既存音声キーを保持。build、validate、check-dialogues、check-course（両版コード）、check-arrows、check-voice、check-quest、主人公の選択・出題分離・保存記録維持・逐語4段・採点・ゲーム回帰、全9,926 MP3 とWAV10点の復号、JS構文・日本語フォント検査に合格。標準アラビア語への切替なし。母語話者による実聴校訂、本人端末での3D動作と音声再生は未確認。
+- 累積85課・938表現・79会話・発音ラボ47、訪問編38課、旅行編26課、発掘編10課、ゲーム5拠点。次回は発掘編11（土器片の口縁・底部・胎土・表面処理の所見を記録し、判定と未確認を区別する）。その後は訪問編39、旅行編27も交互に拡充し、発掘編を少なくとも20課にすることを目標にする。 男女の言い分けは、発掘以外の場面にも段階的に追加する。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編26課、訪問編38課（指定20場面＋補足18課）、発掘編9課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は訪問編39（コプト教会・修道院で資料の標題・言語・写本と刊本を区別し、資料目録を照合する）。その後は旅行編も交互に拡充する。ノビーン語の音韻対立は実際の話者の発話・既存研究で別に検証する。
+1. 旅行編26課、訪問編38課（指定20場面＋補足18課）、発掘編10課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は発掘編11（土器片の口縁・底部・胎土・表面処理の所見を記録し、判定と未確認を区別する）。その後は訪問編39、旅行編27も交互に拡充し、発掘編を少なくとも20課にすることを目標にする。。実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。

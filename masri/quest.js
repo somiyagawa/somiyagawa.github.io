@@ -9,16 +9,18 @@ const Quest=(()=>{
   {id:'nubia',title:'ヌビア調査室',mission:'聞き取り・調査協力',image:'aswan.webp',color:'#317f99',x:-13,z:0,person:'調査協力者役'},
   {id:'travel',title:'旅の案内所',mission:'切符・道案内・移動',image:'spot3.webp',color:'#327f70',x:13,z:13,person:'交通案内役'}
  ];
- let book={best:{},stamps:{},weak:{},rounds:0};
- try{let v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object'){for(const k of ['best','stamps','weak'])if(v[k]&&typeof v[k]==='object'&&!Array.isArray(v[k]))book[k]=v[k];if(Number.isSafeInteger(v.rounds)&&v.rounds>=0)book.rounds=v.rounds}}catch{}
+ let book={best:{},stamps:{},weak:{},rounds:0,protagonist:'male'};
+ try{let v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object'){for(const k of ['best','stamps','weak'])if(v[k]&&typeof v[k]==='object'&&!Array.isArray(v[k]))book[k]=v[k];if(Number.isSafeInteger(v.rounds)&&v.rounds>=0)book.rounds=v.rounds;if(['male','female'].includes(v.protagonist))book.protagonist=v.protagonist}}catch{}
  let round=null,screen='menu',mode='mixed',persisted=true;
  const safeStore=()=>{try{localStorage.setItem(KEY,JSON.stringify(book))}catch{persisted=false}};
+ const setProtagonist=p=>{if(['male','female'].includes(p)){book.protagonist=p;safeStore()}};
+ const actorLabel=()=>book.protagonist==='female'?'女性調査者':'男性調査者';
  const zone=z=>zones.find(x=>x.id===z);
  const norm=s=>String(s??'').normalize('NFC').replace(/[\s。、！？؟?!،,.]/g,'');
  const pool=(z='mixed')=>phrases.filter(c=>c.wg?.length&&c.ar&&c.ja&&c.lat&&window.CairoAudio?.[c.lat]?.length===2&&(z==='mixed'||(z==='basic'?c.group<8:z==='nubia'?c.group>=8&&c.group<=10:less[c.group]?.series===z)));
  function unique(arr){const seenAr=new Set(),seenJa=new Set();return arr.filter(c=>{const a=norm(c.ar),j=norm(c.ja);if(seenAr.has(a)||seenJa.has(j))return false;seenAr.add(a);seenJa.add(j);return true})}
- function questions(z,n=8,retry=null,kind='mixed'){
-  const base=pool(z), priority=c=>Math.min(20,Math.max(0,Number(book.weak[c.id])||0));
+ function questions(z,n=8,retry=null,kind='mixed',adventure=false){
+  const all=pool(z),base=adventure&&z==='dig'?all.filter(c=>book.protagonist==='female'?c.protagonist==='female':!c.protagonist):all, priority=c=>Math.min(20,Math.max(0,Number(book.weak[c.id])||0));
   const list=retry?retry.map(id=>base.find(c=>c.id===id)).filter(Boolean):mix(base).sort((a,b)=>priority(b)-priority(a));
   return unique(list).slice(0,n).map((c,i)=>{
    const local=base.filter(x=>x.group===c.group&&x.id!==c.id);
@@ -30,9 +32,9 @@ const Quest=(()=>{
  const locLabel=z=>zone(z)?.title||'全場面';
  const hear=c=>controls(c).replace(/aria-label="[^"]*"/g,(m)=>m.includes('ゆっくり')?'aria-label="問題音声・低速"':'aria-label="問題音声・通常"');
  function start(z,adventure=false,retry=null){
-  const qs=questions(z,adventure?4:8,retry,adventure?'mixed':mode);
+  const qs=questions(z,adventure?4:8,retry,adventure?'mixed':mode,adventure);
   if(!qs.length)return;
-  round={z,adventure,qs,at:0,score:0,correct:0,combo:0,bestCombo:0,miss:[],finished:false};
+  round={z,adventure,protagonist:book.protagonist,qs,at:0,score:0,correct:0,combo:0,bestCombo:0,miss:[],finished:false};
   screen='play';
  }
  function choose(id){
@@ -50,17 +52,18 @@ const Quest=(()=>{
   safeStore();screen='result';
  }
  function next(){if(!round||round.qs[round.at].choice===null)return;if(round.at+1>=round.qs.length)finish();else round.at++}
+ function characterChoice(){return `<div class="qHeading"><h2>主人公を選ぶ</h2><div class="qModes" aria-label="主人公">${[['male','男性調査者'],['female','女性調査者']].map(([p,l])=>action('protagonist',l,'qMode '+(book.protagonist===p?'current':''),`data-protagonist="${p}" aria-pressed="${book.protagonist===p}"`)).join('')}</div></div><p>一人称視点の調査者役です。学習記録は共通。女性調査者を選ぶと発掘区の冒険で女性の自己表現と女性に向けた発話を練習します。他の区の既存の表現は元の文法上の性を保ちます。${book.protagonist==='female'?' <a class="textbtn" href="#talk/78">女性調査者の発掘会話へ</a>':''}</p>`}
  function menu(){
   return `<div class="questShell"><section class="qHero"><div><span class="qTiny">MASRI / FIELD MISSIONS</span><h1>言葉でエジプトを旅する</h1><p>1回8問。聞く、声に出す、選ぶ。苦手な表現が次の冒険に戻ってきます。</p><div class="qFlex">${action('start','今すぐ8問','qBtn gold','data-z="mixed"')}${action('adventure','3D アドベンチャー','qBtn glass')}</div></div><div class="qMedal"><small>探索スタンプ</small><strong>${zones.filter(z=>book.stamps[z.id]).length}<span> / 5</span></strong><small>完了ラウンド ${book.rounds}</small></div></section>
-   <div class="qHeading"><h2>トレーニングを選ぶ</h2><div class="qModes" aria-label="出題形式">${[['mixed','ミックス'],['listen','聞き取り'],['recall','発話・想起']].map(([m,l])=>action('mode',l,'qMode '+(mode===m?'current':''),`data-mode="${m}" aria-pressed="${mode===m}"`)).join('')}</div></div>
+   ${characterChoice()}<div class="qHeading"><h2>トレーニングを選ぶ</h2><div class="qModes" aria-label="出題形式">${[['mixed','ミックス'],['listen','聞き取り'],['recall','発話・想起']].map(([m,l])=>action('mode',l,'qMode '+(mode===m?'current':''),`data-mode="${m}" aria-pressed="${mode===m}"`)).join('')}</div></div>
    <div class="qZones">${zones.map(z=>`<button class="qZone" data-act="quest" data-qact="start" data-z="${z.id}" style="--zone:${z.color}"><img src="assets/${z.image}" alt=""><div><small>${z.mission}</small><h3>${z.title}</h3><span>${pool(z.id).length} 表現・ベスト ${Number(book.best['quiz:'+z.id])||0} 点</span></div></button>`).join('')}</div>
    <div class="qFoot">カイロ口語の既存教材を出題。ノビーン語調査室の練習言語もエジプト・アラビア語です。何問でも自分のペースで休めます。${persisted?'':' この端末でゲーム記録を保存できません。'}</div></div>`
  }
  function playScreen(){
   const r=round,q=r.qs[r.at],c=q.c,answered=q.choice!==null,correct=q.choice===c.id;
-  return `<div class="questShell"><div class="qTop"><div><span class="qTiny">${r.adventure?'ADVENTURE':'TRAINING'} / ${locLabel(r.z)}</span><h1>${r.adventure?zone(r.z).person+'との会話':'フィールド・チャレンジ'}</h1></div>${action(r.adventure?'adventure':'menu','中断して戻る','qBtn light')}</div>
+  return `<div class="questShell"><div class="qTop"><div><span class="qTiny">${r.adventure?'ADVENTURE':'TRAINING'} / ${locLabel(r.z)}${r.adventure?' / '+(r.protagonist==='female'?'女性調査者':'男性調査者'):''}</span><h1>${r.adventure?zone(r.z).person+'との会話':'フィールド・チャレンジ'}</h1></div>${action(r.adventure?'adventure':'menu','中断して戻る','qBtn light')}</div>
    <div class="qStats"><div><small>問題</small><b>${r.at+1} / ${r.qs.length}</b></div><div><small>得点</small><b>${r.score}</b></div><div><small>連続正解</small><b>${r.combo}</b></div></div><div class="qProgress" role="progressbar" aria-label="問題進行" aria-valuemin="0" aria-valuemax="${r.qs.length}" aria-valuenow="${r.at+(answered?1:0)}"><i style="width:${100*(r.at+(answered?1:0))/r.qs.length}%"></i></div>
-   <section class="qQuestion" aria-live="polite"><span class="qTiny">${q.kind==='listen'?'LISTEN / 聞き取り':'SPEAK / 能動想起'}</span>
+   <section class="qQuestion" aria-live="polite"><span class="qTiny">${q.kind==='listen'?'LISTEN / 聞き取り':'SPEAK / 能動想起'}${c.protagonist==='female'?' / '+(c.speaker==='researcher'?'女性調査者の発話':'担当者から女性調査者への発話'):''}</span>
    ${q.kind==='listen'?'<h2>音声の意味を選んでください</h2>'+hear(c):'<h2>'+esc(c.ja)+'</h2><p>まず自分の声でカイロ口語を言ってみてから、答えを選びましょう。</p>'}
    ${!answered?'<div class="qOptions">'+q.options.map(x=>action('choose',q.kind==='listen'?esc(x.ja):`<bdi lang="ar-EG" dir="rtl">${esc(x.ar)}</bdi>`,'qChoice',`data-id="${x.id}"`)).join('')+'</div>'+(!q.hint?action('hint','ヒントを見る','qBtn light'):('<div class="qHint">'+(q.kind==='recall'?controls(c):`<bdi lang="ar-EG" dir="rtl">${esc(c.ar)}</bdi>`)+ '<small>ヒントを使った問題は復習に入ります。</small></div>')):`<div class="qFeedback ${correct?'good':'again'}"><strong>${correct?(q.hint?'正解・ヒントあり':'正解！'):'次は言えるようにしよう'}</strong><p>${esc(c.ja)}</p>${lineWords(c,'exwords',true)}${q.kind==='recall'?controls(c):''}<p class="qMemo">${esc(c.memo||c.note||'音声を聞き、声に出してもう一度確認しましょう。')}</p><div class="qFlex">${action('next',r.at===r.qs.length-1?'結果を見る':'次の問題','qBtn gold')}<a class="qBtn light" href="#lesson/${c.group}/${c.id.split('-')[1]}">元のカード</a></div></div>`}</section></div>`
  }
@@ -72,7 +75,7 @@ const Quest=(()=>{
  function adventureScreen(){
   const n=zones.filter(z=>book.stamps[z.id]).length;
   return `<div class="questShell"><div class="qTop"><div><span class="qTiny">MASRI / 3D ADVENTURE</span><h1>エジプト・フィールドキャンパス</h1><p>架空の練習街区を歩いて、5人の案内役との会話に挑戦。</p></div>${action('menu','ゲーム一覧','qBtn light')}</div>
-  <div class="q3D"><canvas id="masriWorld" width="960" height="540" tabindex="0" aria-label="3D練習街区。WASDまたは矢印キーで移動、Eで会話"></canvas><div class="qWorldHud"><div><span>探索スタンプ</span><b>${n} / 5</b></div><div id="qCompass">北</div></div><div id="qNear" class="qNear">目印に近づいて会話</div><div class="qInteraction">${action('interact','会話する（E）','qBtn gold','id="qInteract" disabled')}</div><canvas id="qMap" width="154" height="154" aria-label="練習街区の地図"></canvas></div>
+  ${characterChoice()}<div class="q3D"><canvas id="masriWorld" width="960" height="540" tabindex="0" aria-label="3D練習街区。WASDまたは矢印キーで移動、Eで会話"></canvas><div class="qWorldHud"><div><span>${actorLabel()}・探索スタンプ</span><b>${n} / 5</b></div><div id="qCompass">北</div></div><div id="qNear" class="qNear">目印に近づいて会話</div><div class="qInteraction">${action('interact','会話する（E）','qBtn gold','id="qInteract" disabled')}</div><canvas id="qMap" width="154" height="154" aria-label="練習街区の地図"></canvas></div>
   <div class="qControlPanel"><div class="qDpad" aria-label="移動操作"><button data-move="forward" aria-label="前へ">▲</button><button data-move="left" aria-label="左へ">◀</button><button data-move="back" aria-label="後ろへ">▼</button><button data-move="right" aria-label="右へ">▶</button></div><div class="qTurn"><button data-move="turnL">⟲ 左を向く</button><button data-move="turnR">⟳ 右を向く</button></div><p>WASD：移動　← →：旋回　↑ ↓：前後　E：会話<br>スマートフォンではボタンで操作できます。</p></div>
   <div class="qHeading"><h2>ミッション地図</h2><small>3D操作なしでも挑戦できます。</small></div><div class="qDestinations">${zones.map((z,i)=>action('visit',`<span style="background:${z.color}">${i+1}</span><span><b>${z.title}</b><small>${z.mission}</small></span><strong>${book.stamps[z.id]?'✓':'挑戦'}</strong>`,'qDestination',`data-z="${z.id}"`)).join('')}</div><div class="qFoot">場所・人物は架空の練習用。実際の施設・訪問条件・地理を示すものではありません。音声は既存のカイロ口語教材です。</div></div>`
  }
@@ -81,6 +84,7 @@ const Quest=(()=>{
  function act(b){
   const a=b.dataset.qact,z=b.dataset.z;
   if(a==='menu'){screen='menu';round=null}
+  else if(a==='protagonist'){setProtagonist(b.dataset.protagonist)}
   else if(a==='mode'){if(['mixed','listen','recall'].includes(b.dataset.mode))mode=b.dataset.mode}
   else if(a==='adventure'){screen='adventure';round=null}
   else if(a==='start'){if(z==='mixed'||zone(z))start(z)}
@@ -92,7 +96,7 @@ const Quest=(()=>{
   else if(a==='retry'){if(round?.miss.length)start(round.z,round.adventure,[...round.miss])}
   refresh()
  }
- return {zones,render,act,open(adventure=false){screen=adventure?'adventure':'menu';round=null;return render()},mount(){if(screen==='adventure')World.mount()},leave(){World.stop()},test:{pool,questions,start,choose,next,finish,get round(){return round},get book(){return book}}};
+ return {zones,render,act,open(adventure=false){screen=adventure?'adventure':'menu';round=null;return render()},mount(){if(screen==='adventure')World.mount()},leave(){World.stop()},test:{pool,questions,start,choose,next,finish,setProtagonist,get round(){return round},get book(){return book}}};
 })();
 /* Perspective-projected 3D geometry, all coordinates are fictional. No external assets or tracking. */
 const World=(()=>{
