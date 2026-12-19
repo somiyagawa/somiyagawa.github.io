@@ -1133,9 +1133,17 @@
 - 新規24読み・48固有クリップ、計6,074読み・12,114固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、19,606逐語項。旧118課・112会話・47ラボ・既存音声キーと配置を保持。ビルド、教材・会話・コース（公開版も）・男女対・音声UI・索引・文字対応・ゲーム・矢印・JS構文・フォント・MP3復号検査。標準アラビア語への自動切替なし。本人端末での再生は未確認。
 - 累積119課・1,346表現・113会話・発音ラボ47、訪問編49課、旅行編37課、発掘編22課、ゲーム5拠点。次回は訪問編50、旅行編38、発掘編23の順で重複のない場面を交互に拡充する。
 
+### 2026-12-20 08:00 JST — 訪問編50：アガビヤ（時課祈祷書）と時課・詩編の箇所を尋ねる（v159）
+
+- 訪問編50（#lesson/119/0、#talk/113、#copticlisten/119）を追加。12表現・6往復、逐語4段、特殊カタカナ、通常／低速音声、単語クリック、記憶術、聞き取り3問、能動発話と復習導線。架空の女性調査者と男性案内係の会話。アガビヤ・朝の祈り・第三時課・就寝の祈り・目次・詩編番号・コプト語版・立会いの相談。カイロ口語とノビーン語・コプト語・地方方言を区別。
+- [Zaza-Gain & Cabon：tālit／tālta（第三）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=33)、[Zaza-Gain & Cabon：raʔm（番号）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=73)、[Zaza-Gain & Cabon：saʔal（尋ねる）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=80)、[Zaza-Gain & Cabon：ṣalla・ṣala（祈る・祈り）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=103)、[Zaza-Gain & Cabon：ʔibṭi（コプト語の）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=141)、[Zaza-Gain & Cabon：ʔārin（比較する）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=144)、[Zaza-Gain & Cabon：katab（書く）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=152)、[Zaza-Gain & Cabon：nām（眠る）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=180)、[東京外国語大学：疑問文](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/005.html)、[東京外国語大学：命令形の性](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/053.html)、[聖タクラ教会：アガビヤの時課目次（アラビア語名称）](https://st-takla.org/Agpeya_.html)、[聖タクラ教会：朝の祈りと詩編](https://st-takla.org/Agpeya/Agbeya_01_Prime_.html)、[聖タクラ教会：アガビヤと詩編](https://st-takla.org/Coptic-Faith-Creed-Dogma/Coptic-Rite-n-Ritual-Taks-Al-Kanisa/13-HolySacraments__Fr-Antonios-Fekry/Holy-Sacraments__16-Eucharist-Agbeya.html)、[米国南部コプト正教会教区：時課祈祷書・名称の由来](https://suscopts.org/servantsprep/pdf/RIT/RIT101_rites.pdf#page=19)、[聖タクラ教会：就寝の祈りを含む時課名](https://st-takla.org/Full-Free-Coptic-Books/FreeCopticBooks-013-His-Grace-Bishop-Metaos/002-Rohaneyat-Al-Sala-Bel-Agbeya/Spirituality-of-Agbia-Prayer__00-index-01.html) と照合。Zaza-Gain & Cabon の口語辞書、東外大の文法、聖タクラ教会のアラビア語版時課祈祷書、教区の典礼教材を参照。時課名の第三は資料の綴り الثالثة と口語の読み tālta を区別。الأجبية の教会での母音は学習用近似。詩編番号は版に即して記録し、実際の時課・立会い・閲覧条件やコプト語の発音を断定しない。
+- 男女対7カード（累計294対）を追加。ʕāyiz／ʕāyza、buṣṣ／buṣṣi、miḥtāg／miḥtāga、iktib／iktibi、isʔal／isʔali、tiḥḍar／tiḥḍari。名詞による指示詞・形容詞の性一致とは区別。男女音声横切替、右から左の矢印、文字↔翻字モード、旧学習IDを保持。
+- 新規26読み・52固有クリップ、計6,100読み・12,166固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、19,722逐語項。旧119課・113会話・47ラボ・既存音声キーと配置を保持。ビルド、教材・会話・コース（公開版も）・男女対・音声UI・索引・文字対応・ゲーム・矢印・JS構文・フォント・MP3復号検査。標準アラビア語への自動切替なし。母語話者による実聴・本人端末での再生は未確認。
+- 累積120課・1,358表現・114会話・発音ラボ47、訪問編50課、旅行編37課、発掘編22課、ゲーム5拠点。次回は旅行編38、発掘編23、訪問編51の順で重複のない場面を交互に拡充する。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編37課、訪問編49課（指定20場面＋補足29課）、発掘編22課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は訪問編50、旅行編38、発掘編23の順で重複のない場面を交互に拡充する。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編37課、訪問編50課（指定20場面＋補足30課）、発掘編22課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は旅行編38、発掘編23、訪問編51の順で重複のない場面を交互に拡充する。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
