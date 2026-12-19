@@ -949,9 +949,17 @@
 - 新規37読み・74固有クリップ、計5,381読み・10,732固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、話者実録音10点、16,946逐語項。旧95課・89会話・47ラボと旧音声キー・配置を保持。build、validate、check-dialogues、check-course、check-gender、check-voice-ui、check-voice、check-letter-map、check-quest、check-arrows、JS構文、フォント収録、MP3復号を検証。標準アラビア語への自動切替なし。母語話者による合成音実聴と本人端末での音声・表示は未確認。
 - 累積96課・1,070表現・90会話・発音ラボ47、訪問編42課、旅行編29課、発掘編14課、ゲーム5拠点。次回は旅行編30、発掘編15、訪問編43の順で重複のない場面を交互に拡充する。発掘編20課以上を目標にする。
 
+### 2026-12-19 09:00 JST — 旅行編30：ギザ・宿に忘れた調査ノートを問い合わせ、受け取りを相談する（v136）
+
+- 旅行編30（#lesson/96/0、#talk/90、#travellisten/96）を追加。12表現・6往復の架空会話、逐語4段、特殊カタカナ、通常／低速音声、単語クリック、記憶術、聞き取り3問、能動発話と復習導線。部屋番号・予約、ノートの特徴、発見、本人の所有物か確認、受付での受け取りと事前連絡。女性調査者と男性受付係の架空作例。実在の宿の受付時間・遺失物規則は未確認。地域固有方言・ノビーン語ではなくカイロ口語。
+- [Zaza-Gain & Cabon：nesi（忘れる）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=446)、[Zaza-Gain & Cabon：ʔōḍa（部屋）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=291)、[Zaza-Gain & Cabon：raʔm（番号）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=73)、[Zaza-Gain & Cabon：ḥagaz（予約する）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=496)、[Zaza-Gain & Cabon：laʔa（見つける）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=544)、[Zaza-Gain & Cabon：azraʔ（青い）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=276)、[Zaza-Gain & Cabon：ʕāyiz（望む）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=125)、[Zaza-Gain & Cabon：kallim（話す）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=156)、[東京外国語大学：mumkin ＋ 未完了形](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html)、[東京外国語大学：命令形、taʕāla／taʕāli](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/053.html)、[東京外国語大学：形容詞・分詞の女性形](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/026.html)、[Zaza-Gain & Cabon：kaškūl（ノート）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=155)、[東京外国語大学：接尾代名詞（女性形 -ek と記す）](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/023.html) と照合。口語辞書の語彙、可能／依頼表現、女性形、命令形、所有接尾代名詞を確認。東外大の女性接尾辞の表記 -ek と本教材の -ik の表記の違いを明記。
+- 男女対8カードを追加（計159対）。mitʔakkid(a)、ʔūl／ʔūli、tisʔal／tisʔali、istanna／istanni、bitāʕak／bitāʕik、ʕāyiz／ʕāyza、taʕāla／taʕāli、kallimna／kallimīna。再生横の切替、右から左の矢印、文字↔翻字モードと学習IDを保持。日本語フォント収録確認（追加不要）。
+- 新規35読み・70固有クリップ、計5,416読み・10,802固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、話者実録音10点、17,056逐語項。旧96課・90会話・47ラボ・旧音声キーと配置を保持。build、validate、check-dialogues、check-course、check-gender、check-voice-ui、check-voice、check-letter-map、check-quest、check-arrows、JS構文、フォント収録、MP3復号を検証。標準アラビア語への自動切替なし。母語話者の新規合成音実聴と本人端末での音声・表示は未確認。
+- 累積97課・1,082表現・91会話・発音ラボ47、訪問編42課、旅行編30課、発掘編14課、ゲーム5拠点。次回は発掘編15、訪問編43、旅行編31の順で重複のない場面を交互に拡充する。発掘編20課以上を目標にする。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編29課、訪問編42課（指定20場面＋補足22課）、発掘編14課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は旅行編30、発掘編15、訪問編43の順で重複のない場面を交互に拡充する。発掘編20課以上を目標にする。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編30課、訪問編42課（指定20場面＋補足22課）、発掘編14課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は発掘編15、訪問編43、旅行編31の順で重複のない場面を交互に拡充する。発掘編20課以上を目標にする。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
