@@ -1109,9 +1109,17 @@
 - 新規26読み・52固有クリップ、計5,990読み・11,946固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、19,294逐語項。旧115課・109会話・47ラボ・既存音声キーと配置を保持。ビルド、教材・会話・コース（公開版も）・男女対・音声UI・索引・文字対応・ゲーム・矢印・JS構文・フォント・MP3復号検査を実施。標準アラビア語への自動切替なし。合成音声の母語話者による実聴・本人端末での再生・実際の現場規則は未確認。
 - 累積116課・1,310表現・110会話・発音ラボ47、訪問編48課、旅行編36課、発掘編21課、ゲーム5拠点。次回は訪問編49、旅行編37、発掘編22の順で重複のない場面を交互に拡充する。
 
+### 2026-12-20 04:00 JST — 訪問編49：バシレイオス・グレゴリオス・キュリロスの聖体礼儀と典礼書の版を尋ねる（v156）
+
+- 訪問編49（#lesson/116/0、#talk/110、#copticlisten/116）を追加。12表現・6往復、逐語4段、特殊カタカナ、通常／低速音声、単語クリック、記憶術、聞き取り3問、能動発話と復習導線。架空の女性調査者と男性案内係の教材用会話。三つの聖体礼儀のアラビア語名称、どの礼儀か、祈りの本文、典礼書の言語・版・刊行年の確認。カイロ口語とコプト語・ノビーン語・ギリシア語由来の教会語を区別。
+- [Zaza-Gain & Cabon：iḫtilāf（相違）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=59)、[Zaza-Gain & Cabon：saʔal（尋ねる）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=80)、[Zaza-Gain & Cabon：ṭabʕ／ṭabʕa（印刷・版の関連語）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=108)、[Zaza-Gain & Cabon：farʔ（違い）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=135)、[Zaza-Gain & Cabon：ʔārin（比較する）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=144)、[Zaza-Gain & Cabon：katab（書く）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=152)、[Zaza-Gain & Cabon：naṣṣ（本文）・našr（刊行）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=175)、[東京外国語大学：疑問文](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/005.html)、[東京外国語大学：命令形の性](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/053.html)、[聖タクラ教会：典礼用語辞典（聖体礼儀の三名称）](https://st-takla.org/Coptic-Faith-Creed-Dogma/Coptic-Rite-n-Ritual-Taks-Al-Kanisa/Dictionary-of-Coptic-Ritual-Terms/7-Coptic-Terminology_Kaf-Kaaf-Laam/Kodas__Mass.html)、[聖タクラ教会：聖体礼儀、名称の異綴り](https://st-takla.org/Coptic-Faith-Creed-Dogma/Coptic-Rite-n-Ritual-Taks-Al-Kanisa/13-HolySacraments__Fr-Antonios-Fekry/Holy-Sacraments__07-Eucharist-Liturgy.html)、[聖マリア・コプト正教会：三つの典礼](https://copticockr.com/our-rituals/)、[Radboud University：1999年カイロ刊の典礼書（コプト語・アラビア語）](https://fourcornersoftheworld.ptrs.ru.nl/publication/1149/public/)、[Radboud University：2007年ローマ教区刊の多言語典礼書](https://fourcornersoftheworld.ptrs.ru.nl/publication/954/public/)、[聖タクラ教会：典礼書名のギリシア語起源と三名称](https://st-takla.org/Coptic-Faith-Creed-Dogma/Coptic-Rite-n-Ritual-Taks-Al-Kanisa/02-Coptic-Rituals-Theology__Fr-Asheia/Orthodox-Church-Rite_044-Kholagy-Khedmet-El-Shammas-Ajbya-Books.html) と照合。辞書と東外大教材の文法、教会の典礼用語辞典とRadboud大学の刊本目録を参照。三名称の綴りと版による言語の相違を確認。施設ごとの礼儀・時刻・閲覧許可は未確認、名称と教会語の母音・母語話者による実聴は未確認（合成音声は学習用近似）。
+- 男女対6カード（累計272対）を追加。ʕāyiz／ʕāyza、isʔal／isʔali、miḥtāg／miḥtāga、gāhiz／gāhza、iktib／iktibi。複数の会衆に尋ねる形、双数 -ēn、話者と聞き手の性を区別。男女音声横切替、右から左の矢印、文字↔翻字モード、旧学習IDを保持。
+- 新規25読み・50固有クリップ、計6,015読み・11,996固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、19,404逐語項。旧116課・110会話・47ラボ・既存音声キーと配置を保持。ビルド、教材・会話・コース（公開版も）・男女対・音声UI・索引・文字対応・ゲーム・矢印・JS構文・フォント・MP3復号検査。標準アラビア語への自動切替なし。本人端末での再生は未確認。
+- 累積117課・1,322表現・111会話・発音ラボ47、訪問編49課、旅行編36課、発掘編21課、ゲーム5拠点。次回は旅行編37、発掘編22、訪問編50の順で重複のない場面を交互に拡充する。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編36課、訪問編48課（指定20場面＋補足28課）、発掘編21課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は訪問編49、旅行編37、発掘編22の順で重複のない場面を交互に拡充する。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編36課、訪問編49課（指定20場面＋補足29課）、発掘編21課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は旅行編37、発掘編22、訪問編50の順で重複のない場面を交互に拡充する。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
