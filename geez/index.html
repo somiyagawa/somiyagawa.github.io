@@ -270,7 +270,17 @@ textarea{min-height:96px;resize:vertical}
 .w .gl{font-size:13px;color:var(--mut);font-family:var(--lat)}
 .w .ja{font-size:14px}
 .w[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 -4px 0 var(--red)}
-#rdBox [data-t="jn13"] .line,#rdBox [data-t="mt53"] .line{text-wrap:balance}
+#rdBox [data-t="jn16"] .il{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#rdBox [data-t="jn16"] .w{padding:10px 8px;align-items:center;text-align:center}
+#rdBox [data-t="jn16"] .gl{font-size:14px}
+@media(max-width:760px){
+#rdBox [data-t="jn16"] .il{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#rdBox [data-t="jn16"] .w{padding:9px 4px}
+#rdBox [data-t="jn16"] .gl{font-size:13px}
+#rdBox [data-t="jn16"] .kana{font-size:14px}
+}
+@media(max-width:355px){#rdBox [data-t="jn16"] .il{grid-template-columns:1fr}}
+#rdBox [data-t="jn16"] .line,#rdBox [data-t="jn13"] .line,#rdBox [data-t="mt53"] .line{text-wrap:balance}
 .hide-t .w .t,.hide-gl .w .gl,.hide-ja .w .ja,.hide-tr .trans{display:none}
 .wd{min-height:2.6em;margin:12px 0;font-size:16px}
 .trans{font-size:18px;border-left:4px solid var(--gold);padding-left:14px}
@@ -2017,6 +2027,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <p><b>参考文献</b>　T. O. Lambdin, <i>Introduction to Classical Ethiopic (Geʿez)</i>, Harvard Semitic Studies 24, 1978／A. Dillmann, <i>Ethiopic Grammar</i>, 2nd ed. by C. Bezold, tr. J. A. Crichton, 1907／W. Leslau, <i>Comparative Dictionary of Geʿez</i>, 1987／Beta maṣāḥǝft（オンライン版 Dillmann 辞書）／J. Tropper &amp; R. Hasselbach-Andee, <a href="https://www.eisenbrauns.org/books/titles/978-1-57506-841-1.html" target="_blank" rel="noopener noreferrer"><i>Classical Ethiopic</i></a>, 2021, §2.3.2／K. K. Shelemay, P. Jeffery &amp; I. Monson, <a href="https://doi.org/10.1017/S0261127900000140" target="_blank" rel="noopener noreferrer">“Oral and Written Transmission in Ethiopian Christian Chant”</a>, <i>Early Music History</i> 12, 1993, pp. 55–117。</p>
 <p>聖書本文はエチオピア教会で伝承される本文に拠ります。版・写本により異同があります。進み具合、メモ、カードの記録、書き込みは、お使いのブラウザに保存されます。別の端末や別のサイトとは同期されません。</p>
 <details id="changelog"><summary>更新履歴</summary><ul>
+<li>2026-12-19　「読んでみよう」でヨハネ1章1節の指示詞と繋辞を訳とグロスで区別。1章6節を追加し、二つの関係節と ብእሲ の翻字の違いを解説。</li>
 <li>2026-12-19　「語根と派生」で接頭辞の t が同化する場合をルカ1章60節で補足。語根カードにカナを添え、「王たち」と「女王」の読み分けと同化を問う3問を追加。</li>
 <li>2026-12-19　「関係節」で「男たち」の語形とルカ23章55節の人数を明記。「ヨハネという名の男」の2通りの表現と確認問題3問を追加。要確認　人名 ዮሐንስ の主強勢は無印。</li>
 <li>2026-12-19　「動詞 3」で第2語根が喉音の命令形の説明を訂正し、活用カードにカナを追加。「来る」の3形で第6段の母音と強勢を比べる作例と確認問題3問を掲載。</li>
@@ -2028,7 +2039,6 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <li>2026-12-19　「形容詞と一致」で無生物名詞の性の説明を修正。「美しい土地」の2例と女性単数の異形をカナ付きで示し、確認問題3問を追加。要確認　「小さい」の女性単数 ንእስት の強勢は引き続き無印。</li>
 <li>2026-12-19　「名詞」で女性単数の語尾と複数語尾の関係を修正。「町」「道」の複数形の比較表と確認問題3問を追加。要確認　「町」の単数形の強勢は異説があり無印。</li>
 <li>2026-12-19　「数字と句読点」の数詞表に女性名詞を数える形とカナ、確認問題3問を追加。「発音」に合わせて対格の強勢を表示し、マタイ10章5節の同じ語形にも反映。異説を注記。</li>
-<li>2026-12-19　「発音」で名詞の強勢規則が当てはまる形を明記。「王」と「一つ」の対格を比べる例と確認問題3問を追加。カナの子音枠に色を付け、4語の読み方を音ごとに解説。</li>
 </ul></details>
 </div></footer>
 
@@ -2083,7 +2093,7 @@ const headT=w=>stressed(w.t,headBack(w));
 const pronBack=s=>['ʾantən','ʾəmuntu','ʾəmāntu','wəʾəton'].includes(s)?1:2;
 /* 読解の中で扱った語形だけを指定する。連語形、目的語・所有接尾辞などには一律に規則を当てない。 */
 const lastStress=new Set(('ʾaḥada ʾaḥatti ʾaḥatta gabr waldo ʾanəst za-səmu səmu za-ṣaḥafo ʾakko-nu məntə-nu mənta-nu ʾi-yānbabkəmu-nu ba-ʾamān wa-za-ʾənbalehu-ssa wa-ʾi-məntə-ni za-ba-mədr Noḫ Gəbṣ Fāsikā ʾasaro ʾagʿazo ʾafqaro bəʾəsit ʿədaw bottu yəʾəze māʾəze-nu wa-za-ʾəm-mədrə-ssa betu ba-bet zəntu kəbur ʾahgur kəbərt kəburān kəbərtāt kəburāt la-ṣādəqān mədr śannāy śannāyt la-ʿaśartu wa-kəlʾetu ʿaśarta wa-kəlʾeta nəguś nəguśə-ssa ʿabiy ḥəywat maṣḥaf bet ba-qadāmi ʾƏgziʾabḥer qāl wa-ʾƏgziʾabḥer za-ba-samāyāt ba-samāy ba-mədr bəṣ́uʿ bəʾəsi rasiʿān ḫāṭəʾān mastaśāləqān yom la-ʿālam bezā za-la-ʿālam bəṣ́uʿān naddāyān ba-manfas samāyāt yawwāhān ʾəmuntu la-mədr ʾƎgziʾ ṣədq wa-ḥəywat ʾab la-mənt ʾaḥzāb wa-ḥəzbə-ni zə ḫāṭəʾānə-ssa kāhən ʾaḥadu qəddus wald manfas ʾəm-mutān ba-ʿabiy ḫāyl wa-śəlṭān ʾanta-ssa maḥāri wa-mastaśāhəl maʿāt məḥrat wa-ṣādəq').split(' '));
-const penStress=new Set(('yəssammay mangəśtəka faqādəka yəwarrəsəwwā maṣʾā yəwarrəd ʾi-yərad rad nənaggər nəngər nəgər yəgbarā təgbarā gəbarā bəya kona za-kona ʾəm-za-kona tawalda tawālada tabāraka za-mota təṣelləyu təṣelli wa-ṣalli mənta rakaba lomu fənotomu gəbar wa-yəgabbər ʾəllonta waladkuka za-maṣʾa maṣʾat maṣʾu maṣāʾku yəmṣəʾu yəlāḥəwu za-ṣaḥafa nagara-nni nagaru-ni nagarat nagarata-nni waldəya səməka kəbura rəʾya nəguśa za-nabara wa-za-yəmaṣṣəʾ gabra samāya wa-mədra wəʾətu wa-wəʾətu yətqaddas təmṣāʾ wa-yəkun za-ʾi-ḥora wa-za-ʾi-qoma wa-za-ʾi-nabara ʾanta wa-ʾana wāḥəda maṭṭawa wa-wahaba za-yaʾammən ʾi-yətḫaggʷal yərakkəb ḥəywata yəʾəti ʾana za-yəmaṣṣəʾ ʾangalagu nababu yəbal tanśəʾa nəʿu nəsgəd yətbārak ḥur wa-yaḥawwər naʿā wa-yəmaṣṣəʾ').split(' '));
+const penStress=new Set(('wa-hallo za-tafannawa yəssammay mangəśtəka faqādəka yəwarrəsəwwā maṣʾā yəwarrəd ʾi-yərad rad nənaggər nəngər nəgər yəgbarā təgbarā gəbarā bəya kona za-kona ʾəm-za-kona tawalda tawālada tabāraka za-mota təṣelləyu təṣelli wa-ṣalli mənta rakaba lomu fənotomu gəbar wa-yəgabbər ʾəllonta waladkuka za-maṣʾa maṣʾat maṣʾu maṣāʾku yəmṣəʾu yəlāḥəwu za-ṣaḥafa nagara-nni nagaru-ni nagarat nagarata-nni waldəya səməka kəbura rəʾya nəguśa za-nabara wa-za-yəmaṣṣəʾ gabra samāya wa-mədra wəʾətu wa-wəʾətu yətqaddas təmṣāʾ wa-yəkun za-ʾi-ḥora wa-za-ʾi-qoma wa-za-ʾi-nabara ʾanta wa-ʾana wāḥəda maṭṭawa wa-wahaba za-yaʾammən ʾi-yətḫaggʷal yərakkəb ḥəywata yəʾəti ʾana za-yəmaṣṣəʾ ʾangalagu nababu yəbal tanśəʾa nəʿu nəsgəd yətbārak ḥur wa-yaḥawwər naʿā wa-yəmaṣṣəʾ').split(' '));
 const readBack=(t,gl)=>{
 if(t==='nagarā')return gl==='speak.PF.3PL.F'?2:gl==='tell.PF.3SG.M-3SG.F'?1:0;
 if(t==='beta')return gl==='house.ACC'?2:0;
@@ -3042,19 +3052,19 @@ const TX=[
 ['ሰማየ','samāya','天を','heaven-ACC','ሰማይ samāy に対格語尾 -a'],
 ['ወምድረ','wa-mədra','そして地を','and-earth-ACC','ወ wa-「そして」＋ ምድር mədr ＋ 対格 -a']],
 pts:['語順は「動詞 − 主語 − 目的語」','目的語には対格語尾 -a が付く','ወ wa- は次の語にくっついて書かれる']},
-{id:'jn',title:'ヨハネによる福音書 1:1',src:'ゲエズ語新約（ሐዲስ ኪዳን በልሳነ ግእዝ、<a href="https://www.bible.com/bible/3177/JHN.1.1" target="_blank" rel="noopener noreferrer">YouVersion 3177</a>）。',ja:'初めに言葉があった。言葉は神のもとにあった。言葉は神であった。',w:[
+{id:'jn',title:'ヨハネによる福音書 1:1',src:'ゲエズ語新約（ሐዲስ ኪዳን በልሳነ ግእዝ、<a href="https://www.bible.com/bible/3177/JHN.1.1" target="_blank" rel="noopener noreferrer">YouVersion 3177</a>）。',ja:'初めに言葉があった。その言葉は神のもとにあった。言葉は神であった。',w:[
 ['ቀዳሚሁ','qadāmihu','初めに','first-3SG.M','ቀዳሚ に接尾辞 -hu が付いた副詞的表現'],
 ['ቃል','qāl','言葉が','word','「言葉・声」'],
 ['ውእቱ','wəʾətu','あった','COP.3SG.M','独立代名詞「彼」が繋辞としてはたらく'],
-['ወውእቱ','wa-wəʾətu','そしてその','and-that','ここでは指示詞「その」'],
+['ወውእቱ','wa-wəʾətu','そしてその','and-DEM.M.SG','ወ「そして」に続く ውእቱ は、次の ቃል「言葉」を指し示す男性単数の指示詞です。'],
 ['ቃል','qāl','言葉は','word',''],
 ['ኀበ','ḫaba','〜のもとに','at','前置詞「〜のもとに・〜へ」'],
 ['እግዚአብሔር','ʾƏgziʾabḥer','神の','God',''],
 ['ውእቱ','wəʾətu','あった','COP.3SG.M','「その言葉」と「神のもとに」を結ぶ繋辞です。'],
 ['ወእግዚአብሔር','wa-ʾƏgziʾabḥer','そして神','and-God','「そして」に続いて、述語「神」が主語「言葉」よりも先に置かれています。ギリシア語の θεὸς ἦν ὁ λόγος（ヨハネ1章1節、SBLGNT 版）と同じ語順です。'],
-['ውእቱ','wəʾətu','であった','COP.3SG.M','ここでは「神」が述語で、「言葉」が主語です。名詞文の時は文脈から読み取ります。'],
+['ውእቱ','wəʾətu','であった','COP.3SG.M','ここでは「神」が述語で、「言葉」が主語です。「である」と「であった」のどちらで訳すかは、文脈から判断します。'],
 ['ቃል','qāl','言葉は','word','']],
-pts:['名詞文には時制がなく、「あった」か「ある」かは文脈で決まる','ውእቱ wəʾətu は「彼」「その」「〜である」の三役をこなす']},
+pts:['名詞文には時制がなく、「あった」か「ある」かは文脈で決まる','ውእቱ は「彼」「その」「〜である」を表せます。この節では、ወውእቱ ቃል「そしてその言葉」の中でだけ指示詞（DEM）です。単独で書かれた3か所は繋辞（COP）です。<span data-fixed>（Tropper &amp; Hasselbach-Andee 2021, pp. 284, 286）</span>']},
 {id:'jn13',title:'ヨハネによる福音書 1:3',src:'ゲエズ語新約（ሐዲስ ኪዳን በልሳነ ግእዝ、<a href="https://www.bible.com/bible/3177/JHN.1.3" target="_blank" rel="noopener noreferrer">YouVersion 3177</a>）。後半の分析は Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）p. 290、注272も参照。',ja:'そして、すべてのものはこの言葉を通して生じた。生じたもののうち、この言葉なしに生じたものは一つもない。',w:[
 ['ወኵሉ','wa-kʷəllu','そしてすべてのものが','and-all','ወ「そして」＋ ኵሉ「すべて」。ここでは単独で「すべてのもの」を指し、ኮነ の主語になります。'],
 ['ቦቱ','bottu','それを通して','through-3SG.M','前置詞 በ に3人称男性単数の接尾辞が付いた形です。ここでは1節の ቃል「言葉」を指します。文字には表れない t の重なりに注意しましょう。'],
@@ -3065,6 +3075,16 @@ pts:['名詞文には時制がなく、「あった」か「ある」かは文�
 ['ወኢምንትኒ','wa-ʾi-məntə-ni','一つもない','and-NEG-what-even','ወ「そして」＋ ኢ「〜ない」＋ ምንት「何」＋ ኒ「も」。否定を「何一つない」と強めます。'],
 ['እምዘኮነ','ʾəm-za-kona','生じたもののうち','from-REL-become.PF.3SG.M','ዘኮነ「生じたもの」の前に እም「〜から」が付きます。ここでは、範囲を示す「〜のうち」と訳します。']],
 pts:['まず ኮነ を探しましょう。単独の ኮነ「生じた」、ዘኮነ「生じたもの」、እምዘኮነ「生じたもののうち」と、左に付く要素が増えます。','ቦቱ「それを通して」と ዘእንበሌሁ「それなしに」は、どちらも「言葉」を指します。全文訳では、指すものがわかるように「この言葉」と訳しました。','TOP は話題を示す接語です。ここでは「それなしには」と、前半との対比を示します。']},
+{id:'jn16',title:'ヨハネによる福音書 1:6',src:'ゲエズ語新約（ሐዲስ ኪዳን በልሳነ ግእዝ、<a href="https://www.bible.com/bible/3177/JHN.1.6" target="_blank" rel="noopener noreferrer">YouVersion 3177</a>）。語形と構文は Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）pp. 136, 154–155, 310, 346 参照。',ja:'神のもとから遣わされた一人の男がいた。その名はヨハネであった。',w:[
+['ወሀሎ','wa-hallo','そして、いた','and-exist.PF.3SG.M','ወ「そして」＋ ሀሎ「いる」。ሀለወ hallawa の短い完了形で、ሎ の l を重ねます。ここでは物語に人が登場するので「いた」と訳します。'],
+['አሐዱ','ʾaḥadu','一人の','one.M','男性形の数詞「一つ」が、次の「男」を修飾します。ここでは初めて登場する人を「ある男」と紹介する働きもあります。'],
+['ብእሲ','bəʾəsi','男が','man','冒頭の動詞の主語です。後ろに続く二つの関係節が、どちらもこの男を説明します。'],
+['ዘተፈነወ','za-tafannawa','遣わされた','REL-send.PASS.PF.3SG.M','関係代名詞 ዘ の後に、受動の ተፈነወ「遣わされた」が続きます。第17課の tD 語幹です。ነ は1字ですが、n を重ねて読みます。'],
+['እምኀበ','ʾəm-ḫaba','〜のもとから','from','እም「〜から」と ኀበ「〜のもとに」が結び付いた前置詞です。第6段の ም はここでは母音を付けずに m と読みます。'],
+['እግዚአብሔር','ʾƏgziʾabḥer','神の','God','直前の እምኀበ と合わせて「神のもとから」。男を遣わしたのは神です。'],
+['ዘስሙ','za-səmu','その名が','REL-name-3SG.M','二つ目の関係節です。ዘ に続く ስሙ は ስም「名」に「彼の」を表す -u が付いた形です。「彼」は先に出た男を指します。'],
+['ዮሐንስ','Yoḥannəs','ヨハネである','John','「彼の名はヨハネである」という名詞文の述語です。ここには繋辞がありません。ን の子音は重ね、末尾の ስ は子音だけで読みます。']],
+pts:['まず冒頭の3語で「一人の男がいた」。次に ዘ を二つ探しましょう。最初の節で誰が男を遣わしたか、次の節で男の名前がわかります。','1節の ኀበ እግዚአብሔር「神のもとに」と、ここでの እምኀበ እግዚአብሔር「神のもとから」を比べましょう。','ብእሲ の第2字 እ は、<span data-fixed>同書310頁</span>と第16課に合わせて母音を読み、<span class="tr">bəʾəsi</span> としました。<span data-fixed>同書346頁のこの節の翻字</span>は、ここに母音を置かない <span class="tr">bəʾsi</span> です。']},
 {id:'mt',title:'主の祈り（マタイによる福音書 6:9–10）',src:'ゲエズ語新約（ሐዲስ ኪዳን በልሳነ ግእዝ、<a href="https://www.bible.com/bible/3177/MAT.6.9" target="_blank" rel="noopener noreferrer">YouVersion 3177</a>）。6:9 の後半（<span class="eth">አቡነ</span> から）と 6:10。エチオピア正教会の典礼でも唱えられる。',line:'አቡነ ፡ ዘበሰማያት ፡ ይትቀደስ ፡ ስምከ ። ትምጻእ ፡ መንግሥትከ ፡ ወይኩን ፡ ፈቃድከ ፡ በከመ ፡ በሰማይ ፡ ከማሁ ፡ በምድር ።',ja:'天におられる私たちの父よ、御名が聖とされますように。御国が来ますように。御心が天で行われるように、地でも行われますように。',w:[
 ['አቡነ','ʾabuna','私たちの父よ','father-1PL','አብ ʾab「父」＋ -na「私たちの」。接尾辞の前で ʾabu- となる'],
 ['ዘበሰማያት','za-ba-samāyāt','天におられる','REL-in-heaven.PL','ዘ za-「〜である（方）」＋ በ ba-「〜に」＋ ሰማያት（ሰማይ の複数）'],
