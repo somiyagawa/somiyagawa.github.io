@@ -1093,9 +1093,17 @@
 - 新規36読み・72固有クリップ、計5,930読み・11,826固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、19,058逐語項。旧113課・107会話・47ラボ・既存音声キーと配置を保持。ビルド、教材・会話・コース（公開版も）・男女対・音声UI・索引・文字対応・ゲーム・矢印・JS構文・フォント・MP3復号検査を実施。標準アラビア語への自動切替なし。合成音声の母語話者による実聴・教会語の母音長短・本人端末での再生・個別教会の規則は未確認。
 - 累積114課・1,286表現・108会話・発音ラボ47、訪問編48課、旅行編35課、発掘編20課、ゲーム5拠点。次回は旅行編36、発掘編21、訪問編49の順で重複のない場面を交互に拡充する。
 
+### 2026-12-20 02:00 JST — 旅行編36：カイロの両替窓口で通貨・レート・手数料・受取額を確認する（v154）
+
+- 旅行編36（#lesson/114/0、#talk/108、#travellisten/114）を追加。12表現・6往復、逐語4段、特殊カタカナ、通常／低速音声、単語クリック、記憶術、聞き取り3問、能動発話と復習導線。女性調査者と男性窓口係の架空の会話。ドル・エジプトポンド、両替、レート、追加費用、細かいお金、領収書、受取額の確認を学ぶ。既存29課の小銭・お釣りと35課の領収書の練習に接続。100ドルは架空の所持額であり、為替レート、必要額、実在窓口の手続きや料金を示さない。カイロ口語を練習し、ノビーン語・地域方言と区別。
+- [Zaza-Gain & Cabon：mablaġ（金額）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=27)、[Zaza-Gain & Cabon：ginēh（エジプトポンド）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=39)、[Zaza-Gain & Cabon：siʕr（価格）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=83)、[Zaza-Gain & Cabon：ṣarrāf・maṣārīf（両替係・諸費用）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=102)、[Zaza-Gain & Cabon：ġayyar（変える）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=131)、[Zaza-Gain & Cabon：fakka（細かいお金）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=138)、[Zaza-Gain & Cabon：fulūs（お金、辞書の表記 felūs）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=139)、[Zaza-Gain & Cabon：waṣl（領収書）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=189)、[東京外国語大学：疑問文](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/005.html)、[東京外国語大学：命令形と聞き手の性](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/053.html)、[Let's Talk Arabic：Money（両替・siʕr iṣ-ṣarf の用例）](https://content.fimsschools.com/fimstr/Let%E2%80%99s%20Talk%20Arabic%201%2C001%20Real-life%20Phrases%20and%20Idioms.pdf#page=118)、[Lisaan Masry：ʕadd／aʕidd（数える）](https://www.lisaanmasry.org/online/verb.php?cn=3&id=2668&ui=en)、[Lisaan Masry：dōlār（ドル）](https://www.lisaanmasry.org/online/word.php?cn=3&id=13695&ui=en)、[Lisaan Masry：fakka・bāʔi（細かいお金・お釣り）](https://www.lisaanmasry.org/online/word.php?id=24705&ui=)、[An Arabist's Guide to Egyptian Colloquial：ʕadd（数える）](https://www.danielpipes.org/books/an-arabists-guide-to-egyptian-colloquial.pdf#page=44)、[Lisaan Masry：maṣārīf（諸費用）、fulūs（お金）](https://sea.lisaanmasry.org/online/thesaurus.php?cat=1103&cn=2&language=EN&ui=) と照合。口語辞書、東外大の疑問文・命令形、Let's Talk Arabic の両替表現と Egyptian Colloquial の活用記述、Lisaan Masry の語彙・活用を参照。教科書の用例をもとに研究旅行の教材用会話を新作した。実際のレート・手数料・本人確認条件・領収書発行は窓口に確認する。
+- 男女対7カード（累計260対）を追加。ʕāyiz／ʕāyza、itfaḍḍal／itfaḍḍali、buṣṣ／buṣṣi、ʔuddāmak／ʔuddāmik、lak／lik、miḥtāg／miḥtāga、itʔakkid／itʔakkidi、ʕidd／ʕiddi。男女音声横切替、右から左の矢印、文字↔翻字モード、旧学習IDを保持。
+- 新規34読み・68固有クリップ、計5,964読み・11,894固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、19,174逐語項。旧114課・108会話・47ラボ・既存音声キーと配置を保持。ビルド、教材・会話・コース（公開版も）・男女対・音声UI・索引・文字対応・ゲーム・矢印・JS構文・フォント・MP3復号検査を実施。標準アラビア語への自動切替なし。合成音声の母語話者による実聴・本人端末での再生・個別の窓口の取引条件は未確認。
+- 累積115課・1,298表現・109会話・発音ラボ47、訪問編48課、旅行編36課、発掘編20課、ゲーム5拠点。次回は発掘編21、訪問編49、旅行編37の順で重複のない場面を交互に拡充する。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編35課、訪問編48課（指定20場面＋補足28課）、発掘編20課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は旅行編36、発掘編21、訪問編49の順で重複のない場面を交互に拡充する。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編36課、訪問編48課（指定20場面＋補足28課）、発掘編20課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は発掘編21、訪問編49、旅行編37の順で重複のない場面を交互に拡充する。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
