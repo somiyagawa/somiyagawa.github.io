@@ -412,7 +412,20 @@ input[type=range]{accent-color:var(--red);width:10em;flex:none;min-width:8em}
 .rcore span.m{display:block;font-size:20px;margin-top:4px}
 .rwords{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,13.5em),1fr));gap:10px;align-content:start}
 .rw{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg)}
-.rw .eth{font-size:28px;display:block}
+.rw .eth{font-size:30px;display:block;line-height:1.45}
+.rw .tr{font-size:20px}
+#rtWords .kana{font-size:16px;color:var(--ink);margin-bottom:4px}
+.rw.phrase{grid-column:1/-1}
+@media(min-width:370px) and (max-width:540px){
+#rtPick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#rtPick .chip{padding:4px 1px;font-size:14px}
+.rwords{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rw{padding:10px}
+.rcore{padding:10px}
+.rcore>div{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.rcore .eth{font-size:30px}
+.rcore .tr,.rcore span.m{font-size:18px;margin:0}
+}
 .rw .tr b{color:var(--red)}
 .rw small{display:block;color:var(--mut);font-size:13px}
 #L-weak .two>.card{container-type:inline-size}
@@ -1946,6 +1959,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <section class="lesson" id="L-roots" data-id="roots"><div class="wrap">
 <h2><span class="no">17</span>語根と派生</h2>
 <p class="goal">ゲエズ語の語根の多くは、3つの子音からなります。語根を選んで、母音の違いや子音の重なり、接頭辞に注目しながら、意味のつながる語を比べましょう。</p>
+<p class="small kanaOpt">枠で囲んだカナは子音だけで読みます。<sup>6</sup> は第6段の母音を読む印、<sup>ェ</sup> はアとエの中間の音を表します。<a href="#sounds">カナの読み方を見る</a></p>
 <div class="chips" id="rtPick" role="group" aria-label="語根を選ぶ"></div>
 <div class="rootc"><div class="rcore" id="rtCore"></div><div class="rwords" id="rtWords"></div></div>
 <p class="small mut">翻字の赤い文字は、語根の子音がそのまま現れる部分です。たとえば語根の d を重ねた dd は、2文字とも赤く示します。赤い下線は強く読む母音です。</p>
@@ -1965,6 +1979,9 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <h3>祈りの中の接続法</h3>
 <p>tG・tD・tL の完了形の <span class="tr">ta-</span> に対応する部分は、未完了形や接続法では人称接頭辞の後の <span class="tr">-t-</span> です。スィグド祭の祈りで、表の tL の例と比べてみましょう。</p>
 <div id="rtBless"></div>
+<h3 id="rtNameTitle">接頭辞の t が見えないとき</h3>
+<p>未完了形や接続法で、接頭辞の <span class="tr">t</span> が語根の最初の子音に同化することがあります。「名づけられる」では、<span class="tr">t</span> が次の <span class="tr">s</span> と同じ音になり、<span class="tr">ss</span> と続きます。</p>
+<div id="rtName"></div>
 <p class="small mut" data-fixed>参照　Tropper &amp; Hasselbach-Andee（2021）『Classical Ethiopic』pp. 33, 42, 130, 133–137, 146–148。表では同書の Gt・Dt・Lt を tG・tD・tL と表記。語義は Dillmann『Lexicon linguae Aethiopicae』（Beta maṣāḥǝft 版）の各見出しも参照。</p>
 <p class="small mut" data-fixed>用例　<span class="eth">ይትቀደስ</span> は<a href="https://www.bible.com/bible/3177/MAT.6.9" target="_blank" rel="noopener noreferrer">マタイ 6:9</a>（ゲエズ語新約、YouVersion 3177）。<span class="eth">እሙታን</span> は<a href="https://eotcmk.org/a/%E1%8A%AD%E1%88%AD%E1%88%B5%E1%89%B6%E1%88%B5-%E1%89%B0%E1%8A%95%E1%88%A5%E1%8A%A0-%E1%8A%A5%E1%88%99%E1%89%B3%E1%8A%95/" target="_blank" rel="noopener noreferrer">復活の讃歌</a>冒頭（マヒベレ・キドゥサン版）。<span class="eth">ይትባረክ</span> は<a href="https://opensiddur.org/prayers/lunisolar/pilgrimage/sigd/yitbarek-egziabher-blessed-be-yhvh-in-geez-with-vocalized-hebrew-and-english-translation/" target="_blank" rel="noopener noreferrer">スィグド祭の朝の祈り</a>第3の祈りの冒頭（Ben-Dor 編、Open Siddur Project）。</p>
 <h3>確認問題</h3>
@@ -2000,6 +2017,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <p><b>参考文献</b>　T. O. Lambdin, <i>Introduction to Classical Ethiopic (Geʿez)</i>, Harvard Semitic Studies 24, 1978／A. Dillmann, <i>Ethiopic Grammar</i>, 2nd ed. by C. Bezold, tr. J. A. Crichton, 1907／W. Leslau, <i>Comparative Dictionary of Geʿez</i>, 1987／Beta maṣāḥǝft（オンライン版 Dillmann 辞書）／J. Tropper &amp; R. Hasselbach-Andee, <a href="https://www.eisenbrauns.org/books/titles/978-1-57506-841-1.html" target="_blank" rel="noopener noreferrer"><i>Classical Ethiopic</i></a>, 2021, §2.3.2／K. K. Shelemay, P. Jeffery &amp; I. Monson, <a href="https://doi.org/10.1017/S0261127900000140" target="_blank" rel="noopener noreferrer">“Oral and Written Transmission in Ethiopian Christian Chant”</a>, <i>Early Music History</i> 12, 1993, pp. 55–117。</p>
 <p>聖書本文はエチオピア教会で伝承される本文に拠ります。版・写本により異同があります。進み具合、メモ、カードの記録、書き込みは、お使いのブラウザに保存されます。別の端末や別のサイトとは同期されません。</p>
 <details id="changelog"><summary>更新履歴</summary><ul>
+<li>2026-12-19　「語根と派生」で接頭辞の t が同化する場合をルカ1章60節で補足。語根カードにカナを添え、「王たち」と「女王」の読み分けと同化を問う3問を追加。</li>
 <li>2026-12-19　「関係節」で「男たち」の語形とルカ23章55節の人数を明記。「ヨハネという名の男」の2通りの表現と確認問題3問を追加。要確認　人名 ዮሐንስ の主強勢は無印。</li>
 <li>2026-12-19　「動詞 3」で第2語根が喉音の命令形の説明を訂正し、活用カードにカナを追加。「来る」の3形で第6段の母音と強勢を比べる作例と確認問題3問を掲載。</li>
 <li>2026-12-19　「動詞 2」で未完了形と接続法の3字目の読みを示し、主の祈りの各動詞の主語を明記。「作る」の女性複数3形をカナ・強勢付きで比較し、確認問題3問を追加。</li>
@@ -2011,7 +2029,6 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <li>2026-12-19　「名詞」で女性単数の語尾と複数語尾の関係を修正。「町」「道」の複数形の比較表と確認問題3問を追加。要確認　「町」の単数形の強勢は異説があり無印。</li>
 <li>2026-12-19　「数字と句読点」の数詞表に女性名詞を数える形とカナ、確認問題3問を追加。「発音」に合わせて対格の強勢を表示し、マタイ10章5節の同じ語形にも反映。異説を注記。</li>
 <li>2026-12-19　「発音」で名詞の強勢規則が当てはまる形を明記。「王」と「一つ」の対格を比べる例と確認問題3問を追加。カナの子音枠に色を付け、4語の読み方を音ごとに解説。</li>
-<li>2026-12-19　「読みの練習」で出題範囲に合わせて案内を修正。「第6段だけ」（30字）と、ገብር・ገብረ・ግበር の母音を比べる練習、確認問題3問を追加。</li>
 </ul></details>
 </div></footer>
 
@@ -2066,7 +2083,7 @@ const headT=w=>stressed(w.t,headBack(w));
 const pronBack=s=>['ʾantən','ʾəmuntu','ʾəmāntu','wəʾəton'].includes(s)?1:2;
 /* 読解の中で扱った語形だけを指定する。連語形、目的語・所有接尾辞などには一律に規則を当てない。 */
 const lastStress=new Set(('ʾaḥada ʾaḥatti ʾaḥatta gabr waldo ʾanəst za-səmu səmu za-ṣaḥafo ʾakko-nu məntə-nu mənta-nu ʾi-yānbabkəmu-nu ba-ʾamān wa-za-ʾənbalehu-ssa wa-ʾi-məntə-ni za-ba-mədr Noḫ Gəbṣ Fāsikā ʾasaro ʾagʿazo ʾafqaro bəʾəsit ʿədaw bottu yəʾəze māʾəze-nu wa-za-ʾəm-mədrə-ssa betu ba-bet zəntu kəbur ʾahgur kəbərt kəburān kəbərtāt kəburāt la-ṣādəqān mədr śannāy śannāyt la-ʿaśartu wa-kəlʾetu ʿaśarta wa-kəlʾeta nəguś nəguśə-ssa ʿabiy ḥəywat maṣḥaf bet ba-qadāmi ʾƏgziʾabḥer qāl wa-ʾƏgziʾabḥer za-ba-samāyāt ba-samāy ba-mədr bəṣ́uʿ bəʾəsi rasiʿān ḫāṭəʾān mastaśāləqān yom la-ʿālam bezā za-la-ʿālam bəṣ́uʿān naddāyān ba-manfas samāyāt yawwāhān ʾəmuntu la-mədr ʾƎgziʾ ṣədq wa-ḥəywat ʾab la-mənt ʾaḥzāb wa-ḥəzbə-ni zə ḫāṭəʾānə-ssa kāhən ʾaḥadu qəddus wald manfas ʾəm-mutān ba-ʿabiy ḫāyl wa-śəlṭān ʾanta-ssa maḥāri wa-mastaśāhəl maʿāt məḥrat wa-ṣādəq').split(' '));
-const penStress=new Set(('mangəśtəka faqādəka yəwarrəsəwwā maṣʾā yəwarrəd ʾi-yərad rad nənaggər nəngər nəgər yəgbarā təgbarā gəbarā bəya kona za-kona ʾəm-za-kona tawalda tawālada tabāraka za-mota təṣelləyu təṣelli wa-ṣalli mənta rakaba lomu fənotomu gəbar wa-yəgabbər ʾəllonta waladkuka za-maṣʾa maṣʾat maṣʾu maṣāʾku yəmṣəʾu yəlāḥəwu za-ṣaḥafa nagara-nni nagaru-ni nagarat nagarata-nni waldəya səməka kəbura rəʾya nəguśa za-nabara wa-za-yəmaṣṣəʾ gabra samāya wa-mədra wəʾətu wa-wəʾətu yətqaddas təmṣāʾ wa-yəkun za-ʾi-ḥora wa-za-ʾi-qoma wa-za-ʾi-nabara ʾanta wa-ʾana wāḥəda maṭṭawa wa-wahaba za-yaʾammən ʾi-yətḫaggʷal yərakkəb ḥəywata yəʾəti ʾana za-yəmaṣṣəʾ ʾangalagu nababu yəbal tanśəʾa nəʿu nəsgəd yətbārak ḥur wa-yaḥawwər naʿā wa-yəmaṣṣəʾ').split(' '));
+const penStress=new Set(('yəssammay mangəśtəka faqādəka yəwarrəsəwwā maṣʾā yəwarrəd ʾi-yərad rad nənaggər nəngər nəgər yəgbarā təgbarā gəbarā bəya kona za-kona ʾəm-za-kona tawalda tawālada tabāraka za-mota təṣelləyu təṣelli wa-ṣalli mənta rakaba lomu fənotomu gəbar wa-yəgabbər ʾəllonta waladkuka za-maṣʾa maṣʾat maṣʾu maṣāʾku yəmṣəʾu yəlāḥəwu za-ṣaḥafa nagara-nni nagaru-ni nagarat nagarata-nni waldəya səməka kəbura rəʾya nəguśa za-nabara wa-za-yəmaṣṣəʾ gabra samāya wa-mədra wəʾətu wa-wəʾətu yətqaddas təmṣāʾ wa-yəkun za-ʾi-ḥora wa-za-ʾi-qoma wa-za-ʾi-nabara ʾanta wa-ʾana wāḥəda maṭṭawa wa-wahaba za-yaʾammən ʾi-yətḫaggʷal yərakkəb ḥəywata yəʾəti ʾana za-yəmaṣṣəʾ ʾangalagu nababu yəbal tanśəʾa nəʿu nəsgəd yətbārak ḥur wa-yaḥawwər naʿā wa-yəmaṣṣəʾ').split(' '));
 const readBack=(t,gl)=>{
 if(t==='nagarā')return gl==='speak.PF.3PL.F'?2:gl==='tell.PF.3SG.M-3SG.F'?1:0;
 if(t==='beta')return gl==='house.ACC'?2:0;
@@ -2504,6 +2521,9 @@ rtLamed:{prompt:`${E('ተወልደ')}「生まれる」の第3字 ${E('ል')} �
 rtBlessQ:{prompt:`${E('ይትባረክ')}「ほめたたえられよ」と同じ語根で、同じ tL 語幹の完了形（3人称男性単数）はどれですか。<br><span class="small mut" data-fixed>スィグド祭の朝の祈り、第3の祈り冒頭（Open Siddur Project 版）</span>`,opts:['ተባረከ','ባረከ','ተቀደሰ','ተዋለደ'].map(E),ans:0,ex:`${E('ተባረከ')} ${stressed('tabāraka',2)} の語根は b-r-k。接続法 ${stressed('yətbārak',2)} でも ${E('ባ')} が残ります。${E('ባረከ')}「祝福する」は同じ語根の L 語幹です。`},
 rtShowQ:{prompt:`「見る」を表す ${E('ርእየ')} と同じ語根で、「見せる」にあたる使役形（CG）はどれですか。`,opts:['አርአየ','አስተርአየ','ተራአየ','ራእይ'].map(E),ans:0,ex:`${E('አርአየ')} ${stressed('ʾarʾaya',2)} は「人に見させる」、つまり「見せる」です。${E('አስተርአየ')} ${stressed('ʾastarʾaya',2)} は「自分の姿を見せる、現れる」です。`},
 rtRootQ:{prompt:`${E('አርአየ')} ${stressed('ʾarʾaya',2)}「見せる」の2つの ʾ のうち、語根の一部はどれですか。`,opts:['後ろの ʾ だけ','最初の ʾ だけ','両方の ʾ','どちらも語根に含まれない'],ans:0,ex:`最初の ${E('አ')} は使役の接頭辞 ${T('ʾa-')} です。第6段の ${E('ር')} はここでは母音を付けず r と読み、次の ${E('አ')} の ʾ が語根 r-ʾ-y の第2子音です。`},
+rtKings:{prompt:`語根 n-g-ś の語で、最初の2字がともに第1段の「王たち」（非対格）はどれですか。`,opts:['ነገሥት','ንግሥት','ንጉሥ','ነገሥተ'].map(E),ans:0,ex:`${E('ነገሥት')} ${stressed('nagaśt',1)} は ${E('ነገ')} で始まり、末尾は母音のない ${E('ት')} です。${E('ነገሥተ')} の末尾は第1段です。`},
+rtQueen:{prompt:`${E('ንግሥት')}「女王」は4字とも第6段です。この語で母音 ${T('ə')} を読む字はどれですか。`,opts:['ንግ','ግሥ','ንሥ','ሥት'].map(pair=>[...pair].map(E).join(' と ')),ans:0,ex:`${stressed('nəgəśt',1)} と読みます。最初の2字は ${T('nə')} と ${T('gə')}、最後の2字は ${T('ś')} と ${T('t')} だけです。`},
+rtAssim:{prompt:`${E('ይሰመይ')}「名づけられる」で、接頭辞の t が次の子音に同化してできた重子音はどれですか。<br><span data-fixed class="small mut">ルカ 1:60（YouVersion 3177）</span>`,opts:['ss','mm','tt','yy'].map(T),ans:0,ex:`${T('*yətsammay')} の ts が ss になり、${stressed('yəssammay',2)} となります。mm は同化する前の推定形にもあります。`},
 rtMutual:{prompt:`${E('ተራአየ')} ${stressed('tarāʾaya',2)}「互いに見る」と ${E('ተዋለደ')} ${stressed('tawālada',2)}「子をもうける」に共通する tL 語幹の目印はどれですか。`,opts:['ተ の次が第4段','ተ の次が第1段','語根の第2子音が重なる','語根の第1子音が脱落する'],ans:0,ex:`${E('ራ')} ${T('rā')} と ${E('ዋ')} ${T('wā')} はどちらも第4段です。語幹は同じでも、前者は相互の動作、後者は子をもうけて子孫を増やすことを表します。`},
 rtD:{prompt:`${E('ቀደሰ')}「聖別する」の完了形（3人称男性単数）で、D 語幹の特徴を示すのはどこですか。`,opts:['第2子音 d を重ねる','第1子音 q を重ねる','第3子音 s を重ねる','第1字を第4段にする'],ans:0,ex:`${stressed('qaddasa',2)} の dd に注目しましょう。ゲエズ文字では ${E('ደ')} を一度だけ書きます。`},
 rtDaughter:{prompt:`${E('ወለት')} ${stressed('walatt',1)}「娘」で、語根 w-l-d の d が見えないのはなぜですか。`,opts:['後ろの t に同化した','母音の間で脱落した','語頭の w に変わった','語根が w-l-t だから'],ans:0,ex:`${T('*waladt')} の dt が tt になりました。${E('ወልድ')} ${stressed('wald',1)}「息子」には d が残っています。`},
@@ -2661,7 +2681,7 @@ wrG6:{prompt:`母音を伴わない ${T('gʷ')} を書くには、どの字を�
 wrG:{prompt:`第1段の ${E('ገ')} を、同じ行の第4段に書き換えるとどれですか。`,opts:['ጋ','ገ','ጌ','ጎ'].map(E),ans:0,ex:`第1段は ${E('ገ')} ${T('ga')}、第4段は ${E('ጋ')} ${T('gā')} です。第5段の ${E('ጌ')} ${T('ge')}、第7段の ${E('ጎ')} ${T('go')} とも比べてみましょう。`},
 wrH:{prompt:`${E('ሐ')} の行の第4段はどれですか。行と段の両方に注目しましょう。`,opts:['ሓ','ሐ','ሃ','ኃ'].map(E),ans:0,ex:`<span data-fixed>第1段の ${E('ሐ')} と第4段の ${E('ሓ')} は、Aethiopica 式ではどちらも ḥa です。教材式では ḥa と ḥā に書き分けます。</span> ${E('ሃ')} は ${E('ሀ')} の行、${E('ኃ')} は ${E('ኀ')} の行です。`},
 wrM:{prompt:`母音を付けずに子音 ${T('m')} だけを書きたいとき、どの字を使いますか。`,opts:['ም','መ','ሙ','ሞ'].map(E),ans:0,ex:`第6段の ${E('ም')} です。${T('mə')} と読む場合も ${T('m')} だけの場合も、同じ字を書きます。${E('መ')} は ${T('ma')}、${E('ሙ')} は ${T('mu')}、${E('ሞ')} は ${T('mo')} です。`}});
-const CHECKS={test:['pairNi','pairCall','pairServant'],words:['vocMonth','vocMountain','vocDay'],start:['startG','startAyn','startZ','startBare','startSu','startCompare'],write:['wrG','wrH','wrM','wrQe','wrXi','wrG6','wrSi','wrTse','wrT6'],tools:['toolBare','toolCap','toolRepeat','toolRead','toolDouble','toolPunct','toolFourth','toolLab','toolEar'],reading:['rdObjects','rdPersons','rdSpeech','rdThrough','rdPart','rdNone','rdO','rdEarth','rdInherit'],drill:['dr1','dr2','dr3','drEarth','drHoly','drStress','drGut','drEnd','drDouble','drGbrLast','drGbrMid','drGbrFirst'],memory:['mm1','mm2','mm3','mmJohn','mmPeter','mmPaul','mmLoop','mmFoot','mmStroke','mmEgypt','mmChrist','mmCount'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ','wkPrayNum','wkPrayPerson','wkPrayImp','wkDownW','wkDownNeg','wkDownR','wkArriveSix','wkArriveFirst','wkArriveBeat'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish','ipDo','ipBanQ','ipDoubleB','ipInvite','ipNunSound','ipNunRoot','ipFemWho','ipFemG','ipFemBeat'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj','pfMake','pfPair','pfBeat','pfTwin','pfTwinStress','pfHim','pfSheForm','pfSheRead','pfSheStress'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse','relFront','relEarth','relSky','relPluralEnd','relPluralF','relPluralMatch','relHisName','relNamePair','relNameStress'],abugida:['six','abug','gem','ordName','ordN','ordTwin','ordBase','ordB','ordM','ordKingForm','ordKingTail','ordKingBoth'],fidel:['fl1','fl2','fl3','flPair','flLab','flBare','flKi','flGa','flQ6','flMark','flPha','flDouble'],sounds:['hm','ej','o4','sndW','sndR','sndAcc','sndPlace','sndFinal','sndTopic','sndOneStress','sndOneFem','sndOneVowels'],numbers:['hund','wsep','num','num11','numScale','numThree','numOrder','numCase','numPara','numOneAcc','numFive','numObj','numFThree','numFSix','numFSame'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner','nounHands','nounQueens','nounRoad','nounRoyal','nounKantu','nounContext','nounCity','nounPath','nounQueenT'],pronouns:['pro','cop','suf','proCase','proThis','proClause','proAccM','proHouse','proPsalm','proNearM','proNearF','proNearStress','proFarM','proFarRead','proFarStress'],preps:['wa','za','em','ppSpace','ppCase','ppTopic','ppMe','ppHim','ppPoss','ppBaMe','ppBaHouse','ppBaHer','ppFromM','ppFromN','ppFromSuf'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings','adjQueen','adjOrder','adjPredQ','adjCityQ','adjGreatQ','adjMeekQ','adjLandQ','adjLandRead','adjLandAltQ'],questions:['q1','q2','q3','qWho','qStop','qWater','qObject','qFind','qTimes','qNegJoin','qNegRead','qNegStress','qNuVowel','qNuPerson','qNuCase'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow','rtBirthQ','rtLamed','rtBlessQ','rtShowQ','rtRootQ','rtMutual'],liturgy:['l1','l2','l3','l4','l5','l6','ltCall','ltVoc','ltSplit','ltReply','ltHoly','ltPair','ltSubject','ltAnd','ltShared']};
+const CHECKS={test:['pairNi','pairCall','pairServant'],words:['vocMonth','vocMountain','vocDay'],start:['startG','startAyn','startZ','startBare','startSu','startCompare'],write:['wrG','wrH','wrM','wrQe','wrXi','wrG6','wrSi','wrTse','wrT6'],tools:['toolBare','toolCap','toolRepeat','toolRead','toolDouble','toolPunct','toolFourth','toolLab','toolEar'],reading:['rdObjects','rdPersons','rdSpeech','rdThrough','rdPart','rdNone','rdO','rdEarth','rdInherit'],drill:['dr1','dr2','dr3','drEarth','drHoly','drStress','drGut','drEnd','drDouble','drGbrLast','drGbrMid','drGbrFirst'],memory:['mm1','mm2','mm3','mmJohn','mmPeter','mmPaul','mmLoop','mmFoot','mmStroke','mmEgypt','mmChrist','mmCount'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ','wkPrayNum','wkPrayPerson','wkPrayImp','wkDownW','wkDownNeg','wkDownR','wkArriveSix','wkArriveFirst','wkArriveBeat'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish','ipDo','ipBanQ','ipDoubleB','ipInvite','ipNunSound','ipNunRoot','ipFemWho','ipFemG','ipFemBeat'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj','pfMake','pfPair','pfBeat','pfTwin','pfTwinStress','pfHim','pfSheForm','pfSheRead','pfSheStress'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse','relFront','relEarth','relSky','relPluralEnd','relPluralF','relPluralMatch','relHisName','relNamePair','relNameStress'],abugida:['six','abug','gem','ordName','ordN','ordTwin','ordBase','ordB','ordM','ordKingForm','ordKingTail','ordKingBoth'],fidel:['fl1','fl2','fl3','flPair','flLab','flBare','flKi','flGa','flQ6','flMark','flPha','flDouble'],sounds:['hm','ej','o4','sndW','sndR','sndAcc','sndPlace','sndFinal','sndTopic','sndOneStress','sndOneFem','sndOneVowels'],numbers:['hund','wsep','num','num11','numScale','numThree','numOrder','numCase','numPara','numOneAcc','numFive','numObj','numFThree','numFSix','numFSame'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner','nounHands','nounQueens','nounRoad','nounRoyal','nounKantu','nounContext','nounCity','nounPath','nounQueenT'],pronouns:['pro','cop','suf','proCase','proThis','proClause','proAccM','proHouse','proPsalm','proNearM','proNearF','proNearStress','proFarM','proFarRead','proFarStress'],preps:['wa','za','em','ppSpace','ppCase','ppTopic','ppMe','ppHim','ppPoss','ppBaMe','ppBaHouse','ppBaHer','ppFromM','ppFromN','ppFromSuf'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings','adjQueen','adjOrder','adjPredQ','adjCityQ','adjGreatQ','adjMeekQ','adjLandQ','adjLandRead','adjLandAltQ'],questions:['q1','q2','q3','qWho','qStop','qWater','qObject','qFind','qTimes','qNegJoin','qNegRead','qNegStress','qNuVowel','qNuPerson','qNuCase'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow','rtBirthQ','rtLamed','rtBlessQ','rtShowQ','rtRootQ','rtMutual','rtKings','rtQueen','rtAssim'],liturgy:['l1','l2','l3','l4','l5','l6','ltCall','ltVoc','ltSplit','ltReply','ltHoly','ltPair','ltSubject','ltAnd','ltShared']};
 
 /* ---------- lessons & routing ---------- */
 const LES=[['start','はじめに','このサイトの使い方と、ゲエズ語の基本'],['abugida','文字のしくみ','子音＋母音で1文字、7つの段'],['fidel','文字表','26子音×7段を押して確かめる'],['memory','文字の覚え方','8つのこつで182字を覚える'],['write','文字を書こう','なぞって・見て書いて手で覚える'],['drill','読みの練習','文字と単語を読む・書くクイズ'],['sounds','発音','伝統的発音と再建音'],['numbers','数字と句読点','፩ ፪ ፫ と ፡ ።、数字変換'],['nouns','名詞','性・数・格と「〜の」'],['adjectives','形容詞と一致','性と数をそろえる'],['pronouns','代名詞と名詞文','「私・あなた・彼」と「AはB」'],['preps','前置詞と接語','ወ ዘ ለ በ などくっつく語'],['questions','疑問・否定・接語','誰・何・なぜ、〜ではない'],['perfect','動詞 1 完了形','語根と10の人称形'],['imperfect','動詞 2 未完了形ほか','現在・未来、願い、命令'],['weak','動詞 3 いろいろな動詞','中空・弱子音・喉音の動詞'],['relative','関係節','ዘ・እንተ・እለ で名詞を説明する'],['roots','語根と派生','3子音から広がる語の家族'],['reading','読んでみよう','創世記・詩編・福音書・主の祈り'],['liturgy','典礼のことば','いまも唱えられる祈りの言葉'],['words','単語帳','基本語彙のフラッシュカード'],['tools','変換ツール','ローマ字 ⇄ ゲエズ文字'],['test','総合テスト','12問で力試し']];
@@ -3529,7 +3549,7 @@ $('#relThings').innerHTML=ilEx({w:[['ዘበምድር','za-ba-mədr','地上の�
 /* ---------- roots ---------- */
 const RT=[{r:['q','d','s'],g:'ቅ ድ ስ',m:'聖',w:[['ቅዱስ','qəddus','聖なる','形容詞'],['ቀደሰ','qaddasa','聖別する','動詞・D 語幹（第2子音を重ねる）'],['ተቀደሰ','taqaddasa','聖とされる','動詞・受動（tD）'],['ይትቀደስ','yətqaddas','聖とされますように','tD の接続法（主の祈り）'],['መቅደስ','maqdas','聖所','名詞（場所の ma-）'],['ቅዳሴ','qəddāse','聖別・典礼（聖体礼儀）','名詞']]},
 {r:['w','l','d'],g:'ው ል ድ',m:'生む',w:[['ወለደ','walada','生む','動詞・基本語幹'],['ተወልደ','tawalda','生まれる','動詞・受動（tG）'],['ተዋለደ','tawālada','子をもうける・子孫を増やす','動詞・反復（tL）'],['ወልድ','wald','息子','名詞'],['ወለት','walatt','娘','名詞'],['ልደት','lədat','誕生・降誕祭','名詞（w が落ちる）'],['ወላዲተ ፡ አምላክ','walādita ʾamlāk','神を生んだ方（神の母）','行為者名詞（女性・連語形）＋ 名詞']]},
-{r:['n','g','ś'],g:'ን ግ ሥ',m:'王',w:[['ነግሠ','nagśa','王として治める','動詞・基本語幹'],['ንጉሥ','nəguś','王','名詞'],['ነገሥት','nagaśt','王たち','内部複数'],['ንግሥት','nəgəśt','女王','名詞（女性 -t）'],['መንግሥት','mangəśt','王国','名詞（ma-）'],['አንገሠ','ʾangaśa','王に立てる','動詞・使役（ʾa-）']]},
+{r:['n','g','ś'],g:'ን ግ ሥ',m:'王',w:[['ነግሠ','nagśa','王として治める','動詞・基本語幹'],['ንጉሥ','nəguś','王','名詞'],['ነገሥት','nagaśt','王たち','内部複数'],['ንግሥት','nəgəśt','女王','名詞（女性単数 -t）'],['መንግሥት','mangəśt','王国','名詞（ma-）'],['አንገሠ','ʾangaśa','王に立てる','動詞・使役（ʾa-）']]},
 {r:['ṣ','ḥ','f'],g:'ጽ ሕ ፍ',m:'書く',w:[['ጸሐፈ','ṣaḥafa','書く','動詞・基本語幹'],['መጽሐፍ','maṣḥaf','書物','名詞（ma-）'],['መጻሕፍት','maṣāḥəft','書物（複）','内部複数'],['ጸሓፊ','ṣaḥāfi','書記','名詞（する人）'],['ጽሑፍ','ṣəḥuf','書かれた','形容詞']]},
 {r:['r','ʾ','y'],g:'ር እ ይ',m:'見る',w:[['ርእየ','rəʾya','見る','動詞・基本語幹（G）'],['አርአየ','ʾarʾaya','見せる','動詞・使役（CG）'],['አስተርአየ','ʾastarʾaya','姿を現す','動詞・再帰（CGt）'],['ተራአየ','tarāʾaya','互いに見る','動詞・相互（tL）'],['ራእይ','rāʾəy','幻・啓示','名詞']]},
 {r:['m','w','t'],g:'ም ው ት',m:'死',w:[['ሞተ','mota','死ぬ','中空動詞'],['ሞት','mot','死','名詞'],['ሙታን','mutān','死者たち','名詞（複）'],['እሙታን','ʾəm-mutān','死者のうちから','ʾəm- ＋ 名詞（復活の讃歌）']]}];
@@ -3538,15 +3558,22 @@ if(k>0&&c===r[k-1]&&cs[i-1]===c){out+='<b>'+esc(c)+'</b>'}else if(k<r.length&&c=
 const rtTips={
 'q-d-s':`${E('ቀደሰ')} ${stressed('qaddasa',2)}「聖別する」の dd は重子音です。${E('ተቀደሰ')} ${stressed('taqaddasa',2)}「聖とされる」では、前に ${T('ta-')} が付いても dd は残ります。`,
 'w-l-d':`${E('ወልድ')} ${stressed('wald',1)}「息子」では d が見えます。${E('ወለት')} ${stressed('walatt',1)}「娘」では、d が女性を表す -t に同化しました（${T('*waladt')} → ${stressed('walatt',1)}）。* は推定した形を示します。${E('ልደት')}「誕生」では語頭の w が現れません。`,
-'n-g-ś':`${E('ነገሥት')}「王たち」と ${E('ንግሥት')}「女王」はどちらも末尾が ${E('ሥት')} です。最初の2字が第1段か第6段かを見分けましょう。`,
+'n-g-ś':`${E('ነገሥት')}「王たち」と ${E('ንግሥት')}「女王」はどちらも末尾が ${E('ሥት')} です。「王たち」の ${E('ነገ')} ${T('naga')} は2字とも第1段。「女王」の ${E('ንግ')} ${T('nəgə')} は2字とも第6段で、どちらも母音を読みます。末尾の ${E('ሥት')} ${T('śt')} はどちらの語でも子音だけです。<span data-fixed>（Tropper &amp; Hasselbach-Andee 2021, p. 94）</span>`,
 'ṣ-ḥ-f':`${E('መጽሐፍ')}「書物」の ${E('መ')} は接頭辞です。${E('ጸሐፈ')}「書く」と ${E('ጸሓፊ')}「書記」も、語根の子音は同じ ṣ-ḥ-f です。「書記」の2字目は第4段の ${E('ሓ')} です。<span data-fixed>変換ツールでは、どちらの方式でも <span class="tr">ḥā</span> と入力して第4段を指定できます。</span>`,
 'r-ʾ-y':`${E('አርአየ')}「見せる」と ${E('አስተርአየ')}「姿を現す」には、どちらも ʾ が2回出てきます。最初の ʾ は接頭辞（${T('ʾa-')} または ${T('ʾasta-')}）の一部です。r の後の ʾ が語根の第2子音です。`,
 'm-w-t':`${E('ሞተ')} ${stressed('mota',2)}「死ぬ」は中空動詞です。未完了形 ${E('ይመውት')} ${stressed('yəmawwət',2)} では w が子音として現れ、重なります。<a href="#weak">「動詞 3」で活用を見る</a>`
 };
 let rtI=0;$('#rtPick').innerHTML=RT.map((r,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i===rtI}">${esc(r.r.join('-'))}「${r.m}」</button>`).join('');
-const rtShow=()=>{const R=RT[rtI];$('#rtTip').innerHTML=rtTips[R.r.join('-')]||'';$('#rtCore').innerHTML=`<div><span class="eth">${R.g}</span><span class="tr">${esc(R.r.join(' - '))}</span><span class="m">「${R.m}」</span></div>`;$('#rtWords').innerHTML=R.w.map(w=>`<div class="rw"><span class="eth">${w[0]}</span><span class="tr">${w[1].split(' ').map((t,i)=>markStress(t,w[1].includes(' ')?(i?1:0):/動詞|接続法/.test(w[3])?2:1,i?esc(t):hlRoot(t,R.r))).join(' ')}</span> ${esc(w[2])}<small>${esc(w[3])}</small></div>`).join('')};
+const rtShow=()=>{const R=RT[rtI];$('#rtTip').innerHTML=rtTips[R.r.join('-')]||'';$('#rtCore').innerHTML=`<div><span class="eth">${R.g}</span><span class="tr">${esc(R.r.join(' - '))}</span><span class="m">「${R.m}」</span></div>`;
+$('#rtWords').innerHTML=R.w.map(([g,t,meaning,kind])=>{
+const parts=t.split(' '),phrase=parts.length>1;
+const back=i=>phrase?(i?1:0):/動詞|接続法/.test(kind)?2:1;
+const lat=parts.map((x,i)=>markStress(x,back(i),i?esc(x):hlRoot(x,R.r))).join(' ');
+const kana=parts.map((x,i)=>kanaWord(x,back(i))).join('　');
+return `<div class="rw${phrase?' phrase':''}"><span class="eth">${esc(g)}</span><span class="tr">${lat}</span><span class="kana" lang="ja">${kana}</span><div>${esc(meaning)}</div><small>${esc(kind)}</small></div>`
+}).join('')};
 $('#rtPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rtI=+b.dataset.i;$$('#rtPick button').forEach(x=>x.setAttribute('aria-pressed',x===b));rtShow()});rtShow();
-$('#stTab tbody').innerHTML=[['基本（G）','派生の接頭辞なし。ここでは2つの型を示す','ገብረ gabra／ነገረ nagara','する／話す'],['重子音型（D）','第2子音を重ねる（通常は書き分けない）','ቀደሰ qaddasa','聖別する'],['母音延長型（L）','第1子音の後は第4段の母音 ā','ባረከ bāraka','祝福する'],['使役（CG）','頭に ʾa-','አምጽአ ʾamṣəʾa／አንገሠ ʾangaśa','連れて来る（← 来る）／王に立てる'],['受動など（tG）','この例では ta- の後が ወ（第1段）、次が母音のない ል','ተወልደ tawalda','生まれる'],
+$('#stTab tbody').innerHTML=[['基本（G）','この2例では第1字が第1段で、第2子音を重ねない','ገብረ gabra／ነገረ nagara','する／話す'],['重子音型（D）','第2子音を重ねる（通常は書き分けない）','ቀደሰ qaddasa','聖別する'],['母音延長型（L）','第1子音の後は第4段の母音 ā','ባረከ bāraka','祝福する'],['使役（CG）','頭に ʾa-','አምጽአ ʾamṣəʾa／አንገሠ ʾangaśa','連れて来る（← 来る）／王に立てる'],['受動など（tG）','この例では ta- の後が ወ（第1段）、次が母音のない ል','ተወልደ tawalda','生まれる'],
 ['受動など（tD）','頭に ta-、語根の第2子音を重ねる','ተቀደሰ taqaddasa','聖とされる'],
 ['受動・反復・相互など（tL）','頭に ta-、語根の第1子音の後に ā','ተባረከ tabāraka／ተዋለደ tawālada','ほめたたえられる／子をもうける・子孫を増やす'],['使役など（CGt）','頭に ʾasta-','አስተርአየ ʾastarʾaya','姿を現す（この語は再帰の意味）']].map(s=>`<tr><td>${esc(s[0])}</td><td>${esc(s[1])}</td><td>${s[2].split('／').map(x=>{const [g,...t]=x.split(' ');return `${E(g)} ${stressed(t.join(' '),2)}`}).join('<br>')}</td><td>${esc(s[3])}</td></tr>`).join('');
 
@@ -3555,6 +3582,11 @@ $('#rtBirth').innerHTML=[
 {w:[['ተዋለደ','tawālada','子をもうけた','procreate.PF.3SG.M']],ja:'彼は子をもうけた。',n:`作例（tL）。${E('ዋ')} は第4段の ${T('wā')}、${E('ለ')} は第1段の ${T('la')} です。この語には「子孫を増やす」という反復の意味もあります。`}
 ].map(ilEx).join('');
 $('#rtBless').innerHTML=ilEx({w:LT.find(x=>x.id==='sigd').w.slice(2,4),ja:'神はほめたたえられよ。',n:`完了形 ${E('ተባረከ')} ${stressed('tabāraka',2)} と接続法 ${E('ይትባረክ')} ${stressed('yətbārak',2)} に共通する第4段の字は ${E('ባ')} です。接続法はここでは願いを表します。<span data-fixed>スィグド祭の朝の祈り、第3の祈り冒頭（Open Siddur Project 版）。</span>`});
+
+$('#rtName').innerHTML=ilEx({
+w:[['ዮሐንስ','Yoḥannəs','ヨハネと','John.ACC'],['ይሰመይ','yəssammay','名づけられる','name.PASS.IPFV.3SG.M']],
+ja:'その子はヨハネと名づけられます。',
+n:`${E('ይሰመይ')} は ${T('*yətsammay')} → ${stressed('yəssammay',2)}（* は推定形）。${E('ሰ')} と ${E('መ')} はそれぞれ1字ですが、子音は ss と mm です。名前を表す「ヨハネ」は、受動文でも対格のままです。<br>${relSource('ルカによる福音書 1:60','LUK.1.60')} の末尾2語。<span data-fixed>分析は Tropper &amp; Hasselbach-Andee（2021）『Classical Ethiopic』pp. 131, 269。</span>`});
 
 /* ---------- annotation ---------- */
 const AKEY='geez-anno-v1';
