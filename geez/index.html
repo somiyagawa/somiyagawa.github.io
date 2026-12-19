@@ -180,13 +180,26 @@ label.tog input{width:20px;height:20px;accent-color:var(--red)}
 .fdet{position:sticky;top:124px;display:grid;gap:6px}
 .fdet .fbig{font-family:var(--eth);font-size:110px;line-height:1.1;text-align:center;background:var(--bg);border-radius:12px;border:1px solid var(--line)}
 .fdet .ftr{font-family:var(--lat);color:var(--blue);font-size:30px;text-align:center}
+.ftr>.small{font:13px var(--ja)}
+.fdet .fread{display:flex;align-items:baseline;justify-content:center;gap:3px 7px;flex-wrap:wrap;line-height:1.45}
+.fread small{font:13px var(--ja);color:var(--mut)}
+.fread .tr{font-size:23px}
+.fread .kana{font-size:16px}
+#fNumber{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+#fNumber .nameParts{margin:0;flex:1 1 270px;display:grid;grid-template-columns:repeat(3,1fr)}
+#fNumber .nameParts>span{padding:5px}
+#fNumber .nameParts>span:first-child{border:2px solid var(--gold)}
+#fNumber .nameParts small{font-size:13px}
+#fNumber .fWhole{flex:1 1 230px}
+#fNumber .fWhole .eth{font-size:28px}
+#fNumber .kana{color:var(--ink);font-size:16px}
 .fdet dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px}
 .fdet dt{color:var(--mut)}
 .fdet dd{margin:0}
 .fcontrast{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;border-top:1px solid var(--line);padding-top:5px;font-size:14px;line-height:1.4}
 .fcontrast .eth{font-size:1.55em}
 .fcontrast .tr{font-size:1.25em}
-.fcontrast>span{white-space:nowrap}
+.fcontrast>span{white-space:normal;text-align:center}
 @media(min-width:901px){.fcontrast b{flex-basis:100%;text-align:center}}
 .fmini{display:none}
 /* quiz */
@@ -541,10 +554,12 @@ details.teach summary{cursor:pointer;font-weight:700;font-size:18px;min-height:4
 .fdet{position:sticky;top:auto;bottom:0;z-index:5;grid-template-columns:auto minmax(0,1fr);align-items:center;padding:10px 58px 10px 10px;box-shadow:0 -6px 18px rgba(0,0,0,.12)}
 .fdet .fbig{font-size:60px;padding:0 6px;border:0}
 .fdet .ftr{font-size:22px;text-align:left}
+.fdet .fread{justify-content:flex-start}
+.fread .tr{font-size:20px}
 .fdet dl,.fdet .fnote{display:none}
 .fdet .fbig{background:none}
 .fmini{display:block!important;font-size:14px;line-height:1.5}
-.ftr .fmini{display:inline!important;margin-left:.8em;font:13px var(--ja);color:var(--mut)}
+.ftr .fmini{font:13px var(--ja);color:var(--mut)}
 }
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
@@ -1152,9 +1167,9 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <button class="chip" type="button" data-g="loan" aria-pressed="false">主に借用語用</button>
 </div>
 <label class="tog"><input type="checkbox" id="fShowT" checked> 各マスにローマ字を表示</label>
-<span class="small mut">段の見出しを押すと、同じ段の字に色が付きます。第6段は表に母音付きの翻字を示し、字を押すと子音だけの読みも表示します。</span>
-<p class="note small">ここで扱う伝統的な読み方では、喉音の5行（<span class="eth">ሀ ሐ ኀ አ ዐ</span>）の第1段と第4段は、どちらも母音が [a] です。たとえば <span class="eth">ሐ</span> <span class="tr">ḥa</span> と <span class="eth">ሓ</span> <span class="tr">ḥā</span> は、ともに [ha] と読みます。<span data-fixed>教材式では ḥa と ḥā を区別しますが、Aethiopica 式ではどちらも ḥa です</span>（Shelemay・Jeffery・Monson 1993, p. 55）。</p>
-<p class="small mut">同じ段で比べると、<span class="eth">ሀ・ሐ・ኀ</span>、<span class="eth">ሰ・ሠ</span>、<span class="eth">አ・ዐ</span>、<span class="eth">ጸ・ፀ</span> の各組は同じ音になります。<span class="eth">አ・ዐ</span> の子音は語中では [ʔ]、語頭では発音しない読み方があります（Lambdin 1978, pp. 3–4）。</p>
+<span class="small mut">段の見出しを押すと、同じ段の字に色が付きます。第6段のマスには母音付きの翻字とカナを示します。字を押すと、子音だけの読みと比べられます。</span>
+<p class="note small">ここで扱う伝統的な読み方では、喉音の5行（<span class="eth">ሀ ሐ ኀ አ ዐ</span>）の第1段と第4段は、どちらも母音がア<span class="ipaOnly"> [a]</span> です。たとえば <span class="eth">ሐ</span> <span class="tr">ḥa</span> と <span class="eth">ሓ</span> <span class="tr">ḥā</span> は、ともにハ<span class="ipaOnly"> [ha]</span> と読みます。<span data-fixed>教材式では ḥa と ḥā を区別しますが、Aethiopica 式ではどちらも ḥa です</span>（Shelemay・Jeffery・Monson 1993, p. 55）。</p>
+<p class="small mut">同じ段で比べると、<span class="eth">ሀ・ሐ・ኀ</span>、<span class="eth">ሰ・ሠ</span>、<span class="eth">አ・ዐ</span>、<span class="eth">ጸ・ፀ</span> の各組は同じ音になります。<span class="eth">አ・ዐ</span> の子音は語中では喉を一瞬閉じて発音し<span class="ipaOnly"> [ʔ]</span>、語頭では発音しない読み方があります（Lambdin 1978, pp. 3–4）。</p>
 <div class="fgrid">
 <div>
 <div class="scroll" id="fTab"></div>
@@ -1166,6 +1181,12 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 </div>
 <aside class="fdet card" id="fDet" aria-live="polite"></aside>
 </div>
+<h3>第6段が3字続くとき</h3>
+<p><span class="eth">ኍልቍ</span>「数」には、母音がいくつあるでしょうか。表で <span class="eth">ኍ</span>、<span class="eth">ል</span>、<span class="eth">ቍ</span> を順に押してから、下の読みと比べてください。</p>
+<div class="card" id="fNumber"></div>
+<p>母音を読むのは最初の <span class="eth">ኍ</span> だけです。唇を丸めて短く「ホゥ」と言い、<span class="eth">ል</span> で舌先を上の歯ぐきに付け、舌の両脇に息を通します。最後の <span class="eth">ቍ</span> は唇を丸めたまま、喉を閉じて「ク」の子音だけを出します。後ろの2字に「ウ」を足さず、ひと息で読みましょう。</p>
+<p class="small mut">唇軟口蓋音の直後では、第6段の母音はウ<span class="ipaOnly"> [u]</span> に近く響きます。翻字では第6段の <span>ə</span> を使います。<span class="kanaOpt">右肩の w は唇の丸め、6 は母音ありの目印です。ㇽ の L は舌の両脇に息を通す合図です。</span></p>
+<p class="small mut src" data-fixed>語形・語義・発音　Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021年）、24頁 §3.1.5、26頁、31頁 §3.2.3、38頁 §3.5.2。字形と翻字は上の <i>Aethiopica</i> 翻字表3頁も参照。</p>
 <h3>文字名を読んでみよう</h3>
 <p>表で <span class="eth">ፀ</span> を押して、文字名 <span class="eth">ፀጳ</span> <span class="tr">Ṣ́ap̣p̣ā</span> を確かめましょう。最初の <span class="eth">ፀ</span> は第1段です。<span class="tr">ṣ́</span> の上の印は、同じ音で読む <span class="eth">ጸ</span> の子音 <span class="tr">ṣ</span> と書き分けるためのもので、アクセントを表しません。</p>
 <p>次の <span class="eth">ጳ</span> は <span class="eth">ጰ</span> の行の第4段です。この名前では子音を重ねて読むので、翻字では <span class="tr">p̣p̣ā</span> と書きます。<span class="eth">ጳ</span> の字だけを見ても、子音を重ねるかどうかは分かりません。</p>
@@ -2120,6 +2141,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <p><b>参考文献</b>　T. O. Lambdin, <i>Introduction to Classical Ethiopic (Geʿez)</i>, Harvard Semitic Studies 24, 1978／A. Dillmann, <i>Ethiopic Grammar</i>, 2nd ed. by C. Bezold, tr. J. A. Crichton, 1907／W. Leslau, <i>Comparative Dictionary of Geʿez</i>, 1987／Beta maṣāḥǝft（オンライン版 Dillmann 辞書）／J. Tropper &amp; R. Hasselbach-Andee, <a href="https://www.eisenbrauns.org/books/titles/978-1-57506-841-1.html" target="_blank" rel="noopener noreferrer"><i>Classical Ethiopic</i></a>, 2021, §2.3.2／K. K. Shelemay, P. Jeffery &amp; I. Monson, <a href="https://doi.org/10.1017/S0261127900000140" target="_blank" rel="noopener noreferrer">“Oral and Written Transmission in Ethiopian Christian Chant”</a>, <i>Early Music History</i> 12, 1993, pp. 55–117。</p>
 <p>聖書本文はエチオピア教会で伝承される本文に拠ります。版・写本により異同があります。進み具合、メモ、カードの記録、書き込みは、お使いのブラウザに保存されます。別の端末や別のサイトとは同期されません。</p>
 <details id="changelog"><summary>更新履歴</summary><ul>
+<li>2026-12-20　「文字表」で第6段の母音あり・なしを分け、IPAの非表示と唇軟口蓋音直後の母音の表示を修正。ኍልቍ「数」を1字ずつ読む練習と確認3問を追加。</li>
 <li>2026-12-20　「文字のしくみ」で母音表のIPAの重複を解消し、IPAをオフにすると選んだ字の発音記号も隠れるように修正。7つの段名を1字ずつ翻字・IPA・カナで比べられるようにし、字形と強勢の確認3問を追加。</li>
 <li>2026-12-20　「はじめに」で第6段の母音付きの読みと子音だけの読みを分け、翻字・IPA・カナをそろえました。「ゲエズ」と「アクスム」のIPAを変換ツールにも反映し、音節・強勢・喉の音を比べる3問を追加。要確認　アクスムの強勢は無印。</li>
 <li>2026-12-20　全課の翻字に角括弧付きのIPAを併記。主強勢の位置を ˈ で示し、IPA・アクセント・カナを別々に切り替えられるようにしました。</li>
@@ -2131,7 +2153,6 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <li>2026-12-19　「語根と派生」で接頭辞の t が同化する場合をルカ1章60節で補足。語根カードにカナを添え、「王たち」と「女王」の読み分けと同化を問う3問を追加。</li>
 <li>2026-12-19　「関係節」で「男たち」の語形とルカ23章55節の人数を明記。「ヨハネという名の男」の2通りの表現と確認問題3問を追加。要確認　人名 ዮሐንስ の主強勢は無印。</li>
 <li>2026-12-19　「動詞 3」で第2語根が喉音の命令形の説明を訂正し、活用カードにカナを追加。「来る」の3形で第6段の母音と強勢を比べる作例と確認問題3問を掲載。</li>
-<li>2026-12-19　「動詞 2」で未完了形と接続法の3字目の読みを示し、主の祈りの各動詞の主語を明記。「作る」の女性複数3形をカナ・強勢付きで比較し、確認問題3問を追加。</li>
 </ul></details>
 </div></footer>
 
@@ -2255,7 +2276,8 @@ LAB.forEach((c,i)=>{T2C[c.t]={cp:c.cp,lab:true,base:c.base};Object.keys(LABO).fo
 const VIPA={u:'u',i:'i','ā':'a',e:'e','ə':'ɨ',o:'o'};
 const firstVowel=c=>(c.base||c.t==='w')?'ɔ':(c.grp.includes('gut')||['k','g','q'].includes(c.t))?'a':'æ';
 const ipaC=c=>c.ipa.replace('g','ɡ').replace('ts','t͡s');
-const ipaV=(c,v)=>v==='a'?(c?firstVowel(c):'æ'):VIPA[v];
+// 唇軟口蓋音直後の第6段母音（Tropper & Hasselbach-Andee 2021, p. 31）。
+const ipaV=(c,v)=>v==='a'?(c?firstVowel(c):'æ'):v==='ə'&&c?.base?'u':VIPA[v];
 const readIPA=(c,v)=>'['+esc(ipaC(c)+ipaV(c,v))+']'+(v==='ə'?' または ['+esc(ipaC(c))+']':'');
 const sameOrder=(c,o)=>c.mg?ch(c.mg.codePointAt(0)+o):'';
 const glyph=(c,v)=>{const e=T2C[c];if(!e)return c;if(e.lab){const o=LABO[v];return o===undefined?glyph(e.base,v):ch(e.cp+o)}return ch(e.cp+VOW.indexOf(v))};
@@ -2274,7 +2296,7 @@ function kanaUnit(t,v){
 const c=kanaMap.get(t),base=c.base||t,glottal=base==='ʾ'||base==='ʿ';
 const eject=kanaMap.get(base).grp.includes('emp');
 const tag=s=>'<sup title="'+esc(kanaKey[s])+'">'+s+'</sup>';
-const signs=(!v&&['h','ḥ','ḫ'].includes(base)?tag('h'):'')+(base==='l'?tag('L'):'')+(eject?'<b title="喉を閉じ、口の中の空気を押し出す">ʼ</b>':'');
+const signs=(!v&&['h','ḥ','ḫ'].includes(t)?tag('h'):'')+(base==='l'?tag('L'):'')+(eject?'<b title="喉を閉じ、口の中の空気を押し出す">ʼ</b>':'');
 if(!v){
 const bare=smallKana[base]||(glottal?'ʔ':({t:'ト',ṭ:'ト',d:'ド',n:'ン',y:'イ',w:'ウ',kʷ:'ク',gʷ:'グ',qʷ:'ク',ḫʷ:'フ'}[t]||K5[c.k][2]));
 return '<span class="kBare'+(smallKana[base]?' kSmall':'')+'" title="子音だけ。母音を足さない">'+bare+(c.base?tag('w'):'')+signs+'</span>'}
@@ -2283,7 +2305,7 @@ const round=t==='w'||!!c.base;
 const marked=v==='a'&&!throat(t.at(-1));
 const i=v==='ə'?(t==='y'||glottal?1:2):{a:0,'ā':0,i:1,u:2,e:3,o:4}[v];
 let k=K5[c.k][i];
-if(i===2&&['h','ḥ','ḫ'].includes(base))k+=tag('h');
+if(i===2&&['h','ḥ','ḫ'].includes(t))k+=tag('h');
 if((round&&v==='ə')||(t==='w'&&v==='u'))k+=tag('w');
 return (glottal?'ʔ':'')+k+(marked?tag('ェ'):v==='ə'?tag('6'):'')+signs}
 function kanaWord(t,back=0){
@@ -2667,8 +2689,11 @@ flQ6:{prompt:`${E('ቅ')} と ${E('ቍ')} をこの順に、母音を添えず�
 flMark:{prompt:`${E('ጸ')} と ${E('ፀ')} の子音を、この順に書き分けた組はどれですか。`,opts:['ṣ・ṣ́','ṣ́・ṣ','s・ś','ś・s'].map(T),ans:0,ex:`${E('ጸ')} は ${T('ṣ')}、${E('ፀ')} は ${T('ṣ́')} の行です。上の印は、文字の違いを示します。アクセントの表示を切っても残ります。`},
 flPha:{prompt:`文字名 ${E('ፀጳ')} の2字目と同じ第4段で、放出音 ${T('p̣')} を普通の ${T('p')} に替えた字はどれですか。`,opts:['ፓ','ፐ','ጰ','ጳ'].map(E),ans:0,ex:`第4段の ${E('ጳ')} ${T('p̣ā')} と ${E('ፓ')} ${T('pā')} は母音が同じです。${E('ጰ')} と ${E('ፐ')} はそれぞれの行の第1段です。`},
 flDouble:{prompt:`文字名 ${E('ፀጳ')} の翻字 ${T(CONS[23].nm)} で、${T('p̣')} を2つ書くのはなぜですか。`,opts:['この文字名では子音を重ねて読むから','放出音はいつも2つ書くから','第4段はいつも子音を重ねるから','同じ字が原文に2つあるから'],ans:0,ex:`この名前で ${T('p̣p̣ā')} に当たる字は ${E('ጳ')} の1字です。下の点は放出音を、子音字の繰り返しは重子音を示します。`},
-flPair:{prompt:`${E('ሤ')} と同じ第5段で、伝統発音でも同じ音になる字はどれですか。`,opts:['ሴ','ሱ','ሰ','ስ'].map(E),ans:0,ex:`${E('ሤ')} ${T('śe')} と ${E('ሴ')} ${T('se')} はどちらも [se] です。翻字では ${T('ś')} と ${T('s')} を区別します。`},
+flPair:{prompt:`${E('ሤ')} と同じ第5段で、伝統発音でも同じ音になる字はどれですか。`,opts:['ሴ','ሱ','ሰ','ስ'].map(E),ans:0,ex:`${E('ሤ')} ${T('śe')} と ${E('ሴ')} ${T('se')} はどちらもセ<span class="ipaOnly"> [se]</span> と読みます。翻字では ${T('ś')} と ${T('s')} を区別します。`},
 flLab:{prompt:`${E('ኈ')} と ${E('ኋ')} の翻字を順に並べたものはどれですか。`,opts:['ḫʷa・ḫʷā','ḫʷā・ḫʷa','ḫʷi・ḫʷe','ḫʷa・ḫʷa'].map(T),ans:0,ex:`${E('ኈ')} は第1段、${E('ኋ')} は第4段です。${T('ḫ')} の後に ${T('ʷ')} があるので、Aethiopica 式でも母音を区別します。`},
+flCount:{prompt:`${E('ኍልቍ')}「数」で、第6段の母音を読むのはどの字ですか。`,opts:[...'ኍልቍ'].map(g=>E(g)+' だけ').concat(E('ኍ')+' と '+E('ቍ')),ans:0,ex:`母音は1つです。最初の ${E('ኍ')} は ${T('ḫʷə')}、残りの2字は ${T('l')} と ${T('qʷ')} です。`},
+flMiddle:{prompt:`${E('ኍልቍ')}「数」の真ん中の字を、この語の中での読み方で翻字するとどうなりますか。`,opts:['l','lə','lu','r'].map(T),ans:0,ex:`${E('ል')} はこの語では子音 ${T('l')} だけです。母音を付けて読む場合の ${T('lə')} と、第2段 ${E('ሉ')} の ${T('lu')} も区別しましょう。`},
+flEdges:{prompt:`${E('ኍልቍ')}「数」の両端の字から唇の丸めを取り、同じ第6段の字を左から並べるとどの組になりますか。`,opts:['ኅ・ቅ','ኅ・ክ','ኆ・ቆ','ቅ・ኅ'].map(E),ans:0,ex:`${E('ኍ')} の行は ${T('ḫʷ')}、${E('ቍ')} の行は ${T('qʷ')} です。丸めを取ると ${T('ḫ')} と ${T('q')} の行になり、第6段の字は ${E('ኅ')} と ${E('ቅ')} です。`},
 flBare:{prompt:`${E('ሥ')} と ${E('ስ')} をどちらも母音なしで読むとき、翻字は順にどうなりますか。`,opts:['ś・s','s・ś','śə・sə','sə・śə'].map(T),ans:0,ex:`第6段の ${E('ሥ')} は ${E('ሠ')} の行、${E('ስ')} は ${E('ሰ')} の行です。母音がなければ ${T('ə')} を付けずに ${T('ś')} と ${T('s')} に書き分けます。`}});
 Object.assign(GQ,{
 relHisName:{prompt:`${E('ብእሲ ፡ ዘስሙ ፡ ዮሐንስ')} で、「彼の」に当たる接尾辞はどれですか。<br><span class="small mut" data-fixed>Tropper &amp; Hasselbach-Andee（2021）、310頁</span>`,opts:['-u','za-','-ka','-na'].map(T),ans:0,ex:`${E('ዘስሙ')} ${stressed('za-səmu',1)} は、関係代名詞 ${T('za-')}、名詞 ${T('səm')}「名」、接尾辞 ${T('-u')}「彼の」からできています。`},
@@ -2813,7 +2838,7 @@ wrG6:{prompt:`母音を伴わない ${T('gʷ')} を書くには、どの字を�
 wrG:{prompt:`第1段の ${E('ገ')} を、同じ行の第4段に書き換えるとどれですか。`,opts:['ጋ','ገ','ጌ','ጎ'].map(E),ans:0,ex:`第1段は ${E('ገ')} ${T('ga')}、第4段は ${E('ጋ')} ${T('gā')} です。第5段の ${E('ጌ')} ${T('ge')}、第7段の ${E('ጎ')} ${T('go')} とも比べてみましょう。`},
 wrH:{prompt:`${E('ሐ')} の行の第4段はどれですか。行と段の両方に注目しましょう。`,opts:['ሓ','ሐ','ሃ','ኃ'].map(E),ans:0,ex:`<span data-fixed>第1段の ${E('ሐ')} と第4段の ${E('ሓ')} は、Aethiopica 式ではどちらも ḥa です。教材式では ḥa と ḥā に書き分けます。</span> ${E('ሃ')} は ${E('ሀ')} の行、${E('ኃ')} は ${E('ኀ')} の行です。`},
 wrM:{prompt:`母音を付けずに子音 ${T('m')} だけを書きたいとき、どの字を使いますか。`,opts:['ም','መ','ሙ','ሞ'].map(E),ans:0,ex:`第6段の ${E('ም')} です。${T('mə')} と読む場合も ${T('m')} だけの場合も、同じ字を書きます。${E('መ')} は ${T('ma')}、${E('ሙ')} は ${T('mu')}、${E('ሞ')} は ${T('mo')} です。`}});
-const CHECKS={test:['pairNi','pairCall','pairServant','pairWa','pairOrders','pairGo'],words:['vocMonth','vocMountain','vocDay'],start:['startG','startAyn','startZ','startBare','startSu','startCompare','startBeat','startBreak','startStop'],write:['wrG','wrH','wrM','wrQe','wrXi','wrG6','wrSi','wrTse','wrT6'],tools:['toolBare','toolCap','toolRepeat','toolRead','toolDouble','toolPunct','toolFourth','toolLab','toolEar','toolSpace','toolRound','toolWingRead'],reading:['rdObjects','rdPersons','rdSpeech','rdThrough','rdPart','rdNone','rdO','rdEarth','rdInherit'],drill:['dr1','dr2','dr3','drEarth','drHoly','drStress','drGut','drEnd','drDouble','drGbrLast','drGbrMid','drGbrFirst'],memory:['mm1','mm2','mm3','mmJohn','mmPeter','mmPaul','mmLoop','mmFoot','mmStroke','mmEgypt','mmChrist','mmCount'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ','wkPrayNum','wkPrayPerson','wkPrayImp','wkDownW','wkDownNeg','wkDownR','wkArriveSix','wkArriveFirst','wkArriveBeat'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish','ipDo','ipBanQ','ipDoubleB','ipInvite','ipNunSound','ipNunRoot','ipFemWho','ipFemG','ipFemBeat'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj','pfMake','pfPair','pfBeat','pfTwin','pfTwinStress','pfHim','pfSheForm','pfSheRead','pfSheStress'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse','relFront','relEarth','relSky','relPluralEnd','relPluralF','relPluralMatch','relHisName','relNamePair','relNameStress'],abugida:['six','abug','gem','ordName','ordN','ordTwin','ordBase','ordB','ordM','ordKingForm','ordKingTail','ordKingBoth','ordInitial','ordMiddle','ordEnding'],fidel:['fl1','fl2','fl3','flPair','flLab','flBare','flKi','flGa','flQ6','flMark','flPha','flDouble'],sounds:['hm','ej','o4','sndW','sndR','sndAcc','sndPlace','sndFinal','sndTopic','sndOneStress','sndOneFem','sndOneVowels'],numbers:['hund','wsep','num','num11','numScale','numThree','numOrder','numCase','numPara','numOneAcc','numFive','numObj','numFThree','numFSix','numFSame'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner','nounHands','nounQueens','nounRoad','nounRoyal','nounKantu','nounContext','nounCity','nounPath','nounQueenT'],pronouns:['pro','cop','suf','proCase','proThis','proClause','proAccM','proHouse','proPsalm','proNearM','proNearF','proNearStress','proFarM','proFarRead','proFarStress'],preps:['wa','za','em','ppSpace','ppCase','ppTopic','ppMe','ppHim','ppPoss','ppBaMe','ppBaHouse','ppBaHer','ppFromM','ppFromN','ppFromSuf'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings','adjQueen','adjOrder','adjPredQ','adjCityQ','adjGreatQ','adjMeekQ','adjLandQ','adjLandRead','adjLandAltQ'],questions:['q1','q2','q3','qWho','qStop','qWater','qObject','qFind','qTimes','qNegJoin','qNegRead','qNegStress','qNuVowel','qNuPerson','qNuCase'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow','rtBirthQ','rtLamed','rtBlessQ','rtShowQ','rtRootQ','rtMutual','rtKings','rtQueen','rtAssim'],liturgy:['l1','l2','l3','l4','l5','l6','ltCall','ltVoc','ltSplit','ltReply','ltHoly','ltPair','ltSubject','ltAnd','ltShared','ltSpeak','ltWa','ltBare']};
+const CHECKS={test:['pairNi','pairCall','pairServant','pairWa','pairOrders','pairGo'],words:['vocMonth','vocMountain','vocDay'],start:['startG','startAyn','startZ','startBare','startSu','startCompare','startBeat','startBreak','startStop'],write:['wrG','wrH','wrM','wrQe','wrXi','wrG6','wrSi','wrTse','wrT6'],tools:['toolBare','toolCap','toolRepeat','toolRead','toolDouble','toolPunct','toolFourth','toolLab','toolEar','toolSpace','toolRound','toolWingRead'],reading:['rdObjects','rdPersons','rdSpeech','rdThrough','rdPart','rdNone','rdO','rdEarth','rdInherit'],drill:['dr1','dr2','dr3','drEarth','drHoly','drStress','drGut','drEnd','drDouble','drGbrLast','drGbrMid','drGbrFirst'],memory:['mm1','mm2','mm3','mmJohn','mmPeter','mmPaul','mmLoop','mmFoot','mmStroke','mmEgypt','mmChrist','mmCount'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ','wkPrayNum','wkPrayPerson','wkPrayImp','wkDownW','wkDownNeg','wkDownR','wkArriveSix','wkArriveFirst','wkArriveBeat'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish','ipDo','ipBanQ','ipDoubleB','ipInvite','ipNunSound','ipNunRoot','ipFemWho','ipFemG','ipFemBeat'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj','pfMake','pfPair','pfBeat','pfTwin','pfTwinStress','pfHim','pfSheForm','pfSheRead','pfSheStress'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse','relFront','relEarth','relSky','relPluralEnd','relPluralF','relPluralMatch','relHisName','relNamePair','relNameStress'],abugida:['six','abug','gem','ordName','ordN','ordTwin','ordBase','ordB','ordM','ordKingForm','ordKingTail','ordKingBoth','ordInitial','ordMiddle','ordEnding'],fidel:['fl1','fl2','fl3','flPair','flLab','flBare','flKi','flGa','flQ6','flMark','flPha','flDouble','flCount','flMiddle','flEdges'],sounds:['hm','ej','o4','sndW','sndR','sndAcc','sndPlace','sndFinal','sndTopic','sndOneStress','sndOneFem','sndOneVowels'],numbers:['hund','wsep','num','num11','numScale','numThree','numOrder','numCase','numPara','numOneAcc','numFive','numObj','numFThree','numFSix','numFSame'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner','nounHands','nounQueens','nounRoad','nounRoyal','nounKantu','nounContext','nounCity','nounPath','nounQueenT'],pronouns:['pro','cop','suf','proCase','proThis','proClause','proAccM','proHouse','proPsalm','proNearM','proNearF','proNearStress','proFarM','proFarRead','proFarStress'],preps:['wa','za','em','ppSpace','ppCase','ppTopic','ppMe','ppHim','ppPoss','ppBaMe','ppBaHouse','ppBaHer','ppFromM','ppFromN','ppFromSuf'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings','adjQueen','adjOrder','adjPredQ','adjCityQ','adjGreatQ','adjMeekQ','adjLandQ','adjLandRead','adjLandAltQ'],questions:['q1','q2','q3','qWho','qStop','qWater','qObject','qFind','qTimes','qNegJoin','qNegRead','qNegStress','qNuVowel','qNuPerson','qNuCase'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow','rtBirthQ','rtLamed','rtBlessQ','rtShowQ','rtRootQ','rtMutual','rtKings','rtQueen','rtAssim'],liturgy:['l1','l2','l3','l4','l5','l6','ltCall','ltVoc','ltSplit','ltReply','ltHoly','ltPair','ltSubject','ltAnd','ltShared','ltSpeak','ltWa','ltBare']};
 
 /* ---------- lessons & routing ---------- */
 const LES=[['start','はじめに','このサイトの使い方と、ゲエズ語の基本'],['abugida','文字のしくみ','子音＋母音で1文字、7つの段'],['fidel','文字表','26子音×7段を押して確かめる'],['memory','文字の覚え方','8つのこつで182字を覚える'],['write','文字を書こう','なぞって・見て書いて手で覚える'],['drill','読みの練習','文字と単語を読む・書くクイズ'],['sounds','発音','伝統的発音と再建音'],['numbers','数字と句読点','፩ ፪ ፫ と ፡ ።、数字変換'],['nouns','名詞','性・数・格と「〜の」'],['adjectives','形容詞と一致','性と数をそろえる'],['pronouns','代名詞と名詞文','「私・あなた・彼」と「AはB」'],['preps','前置詞と接語','ወ ዘ ለ በ などくっつく語'],['questions','疑問・否定・接語','誰・何・なぜ、〜ではない'],['perfect','動詞 1 完了形','語根と10の人称形'],['imperfect','動詞 2 未完了形ほか','現在・未来、願い、命令'],['weak','動詞 3 いろいろな動詞','中空・弱子音・喉音の動詞'],['relative','関係節','ዘ・እንተ・እለ で名詞を説明する'],['roots','語根と派生','3子音から広がる語の家族'],['reading','読んでみよう','創世記・詩編・福音書・主の祈り'],['liturgy','典礼のことば','いまも唱えられる祈りの言葉'],['words','単語帳','基本語彙のフラッシュカード'],['tools','変換ツール','ローマ字 ⇄ ゲエズ文字'],['test','総合テスト','12問で力試し']];
@@ -2921,6 +2946,11 @@ vowPick.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
 vowRow();
 
 /* ---------- 2: fidel table ---------- */
+const fNum={g:'ኍልቍ',parts:['ḫʷə','l','qʷ']};
+fNum.t=fNum.parts.join('');
+lastStress.add(fNum.t);
+$('#fNumber').innerHTML=`<div class="nameParts">${fNum.parts.map((t,i)=>`<span>${E(fNum.g[i])}${withKana(t,i?0:1)}<small class="mut">${i?'子音だけ':'母音あり'}</small></span>`).join('')}</div>
+<div class="fWhole">${E(fNum.g)}　${withKana(fNum.t,readBack(fNum.t))}<span class="small">名詞「数」　3文字・1音節</span></div>`;
 let fG='',fCol=-1,fSel={ci:19,o:0};
 /* 同じ音になる行は、代表の行からもほかの行を参照する。 */
 const fPeers=c=>CONS.filter(x=>x!==c&&(x.mg||ch(x.cp))===(c.mg||ch(c.cp)));
@@ -2939,12 +2969,11 @@ const item=x=>`<span>${E(ch(x.cp+o))} ${T(x.t+v)}${v==='ə'?' ／ '+T(x.t):''}</
 return `<div class="fcontrast"><b>第${o+1}段の比較</b>${item(row)}${item(lab)}</div>`}
 function fDetail(){const o=fSel.o,v=VOW[o];let c,g,nm,rec,mg;
 if(fSel.li!==undefined){c=LAB[fSel.li];g=ch(c.cp+o);nm='—（唇軟口蓋音）';rec=c.rec}else{c=CONS[fSel.ci];g=ch(c.cp+o);nm=c.nm;rec=c.rec;mg=fPeers(c).map(x=>ch(x.cp+o)).join('・')}
-const phon=readIPA(c,v);
-$('#fDet').innerHTML=`<div class="fbig">${g}</div><div><div class="ftr">${esc(c.t+v)}${v==='ə'?' ／ '+esc(c.t):''}${c.nm?`<span class="fmini fname">文字名 ${esc(c.nm)}</span>`:""}</div><div class="fmini fpron">第${o+1}段・${phon}<br>${kanaBoth(c.t,v)}${mg?`<br>同じ段・同じ音　${E(mg)}`:''}</div></div>${fContrast(c,o)}<dl>
+const line=(t,label)=>`<div class="fread">${label?`<small>${label}</small>`:''}${T(t)}${kanaLine(t)}</div>`;
+const reading=v==='ə'?line(c.t+v,'母音あり')+line(c.t,'子音だけ'):line(c.t+v,'');
+$('#fDet').innerHTML=`<div class="fbig">${g}</div><div><div class="ftr"><div class="small mut">伝統発音</div>${reading}${c.nm?`<span class="fmini fname">文字名 ${T(c.nm)}</span>`:""}</div><div class="fmini fpron">第${o+1}段${mg?`　同じ音　${E(mg)}`:''}</div></div>${fContrast(c,o)}<dl>
 <dt>段</dt><dd>第${o+1}段 ${E(ORD[o].g)}</dd>
-<dt>伝統発音</dt><dd>${phon}</dd>
-<dt class="kanaOpt">カナ目安</dt><dd class="kanaOpt">${kanaBoth(c.t,v)}</dd>
-${rec?`<dt>再建音</dt><dd>${esc(rec)}</dd>`:''}
+${rec?`<dt class="ipaOnly">再建音</dt><dd class="ipaOnly">${esc(rec)}</dd>`:''}
 ${mg?`<dt>同じ段・同じ音</dt><dd>${E(mg)}</dd>`:''}
 <dt>文字名</dt><dd>${T(nm)}</dd></dl><p class="small mut fnote" style="margin:0">文字名には異形があります。ここでは <span class="eth">ገምል</span> ${T(CONS[19].nm)}、<span class="eth">የመን</span> ${T(CONS[17].nm)} などの形を用います（<a href="https://www.geez.org/Entities/" target="_blank" rel="noopener noreferrer">Ethiopic Entity Names の文字名対照表</a>参照）。ヘブライ語の文字名と比べてみましょう。</p>`}
 $('#fTab').addEventListener('click',fClick);$('#fLab').addEventListener('click',fClick);
@@ -3402,6 +3431,7 @@ if(!/\s/u.test(t))rememberIPA(g,t,readBack(t,$('.gl',w)?.textContent))}
 for(const pair of [...NW.map((base,i)=>[base,NWAcc[i]]),...nwFem])
 for(const form of pair)if(form)rememberIPA(form[0],form[1],1);
 for(const [g,t,,b] of kanaExamples)rememberIPA(g,t,b);
+rememberIPA(fNum.g,fNum.t,readBack(fNum.t));
 for(const v of VERBS)for(const f of ['pf','impf','sbj','imp']){
 if(f!=='pf'&&!v.impf)continue;
 PERS.forEach((p,i)=>{const t=form(v,f,i)?.lat;if(t)rememberIPA(toFidel(t),t,f==='pf'&&p.k==='2fp'?1:2)})}
