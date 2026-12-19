@@ -1125,9 +1125,17 @@
 - 新規35読み・70固有クリップ、計6,050読み・12,066固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、19,506逐語項。旧117課・111会話・47ラボ・既存音声キーと配置を保持。ビルド、教材・会話・コース（公開版も）・男女対・音声UI・索引・文字対応・ゲーム・矢印・JS構文・フォント・MP3復号検査。標準アラビア語への自動切替なし。本人端末での再生は未確認。
 - 累積118課・1,334表現・112会話・発音ラボ47、訪問編49課、旅行編37課、発掘編21課、ゲーム5拠点。次回は発掘編22、訪問編50、旅行編38の順で重複のない場面を交互に拡充する。
 
+### 2026-12-20 07:00 JST — 発掘編22：発掘現場の作業区画・立入許可・境界を確認する（v158）
+
+- 発掘編22（#lesson/118/0、#talk/112、#diglisten/118）を追加。12表現・6往復、逐語4段、特殊カタカナ、通常／低速音声、単語クリック、記憶術、聞き取り3問、能動発話と復習導線。架空の女性調査者と男性現場係員の教材用会話。記録班への所属、責任者、作業区画、立入禁止、許可証、境界と目印、待機場所の確認。カイロ口語とノビーン語・コプト語・地方方言を区別。
+- [Zaza-Gain & Cabon：istanna（待つ）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=19)、[Zaza-Gain & Cabon：gidīd（新しい）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=35)、[Zaza-Gain & Cabon：gāhiz（準備できている）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=40)、[Zaza-Gain & Cabon：ḥitta（場所・部分）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=42)、[Zaza-Gain & Cabon：ḥadd・ḥudūd（境界）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=43)、[Zaza-Gain & Cabon：duḫūl・madḫal（入ること・入口）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=62)、[Zaza-Gain & Cabon：masʔūl（責任者）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=80)、[Zaza-Gain & Cabon：tasgīl（記録）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=81)、[Zaza-Gain & Cabon：ʕalāma・ʕalāmāt（目印）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=121)、[Zaza-Gain & Cabon：mamnūʕ（禁止）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=169)、[Yaani Eh：farīʔ（チーム）](https://yaanieh.com/word/farig/)、[Yaani Eh：taṣrīḥ（許可証・公式の許可）](https://yaanieh.com/word/tasrih/)、[東京外国語大学：許可を求める会話](https://coelang.tufs.ac.jp/modules/ar-eg/dmod/lp/30_1_4.html)、[東京外国語大学：禁止する会話](https://coelang.tufs.ac.jp/modules/ar-eg/dmod/lp/32_1_5.html)、[東京外国語大学：命令形と聞き手の性](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/053.html)、[東京外国語大学：能動分詞の性](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/057.html)、[東京外国語大学：可能・許可](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/074.html) と照合。Zaza-Gain & Cabon の口語辞書、Yaani Eh、東外大の許可・禁止会話教材と文法を参照。farīʔ、taṣrīḥ、mamnūʕ、duḫūl／madḫal、ḥudūd、ʕalāmāt 等を照合。個別の現場規則・立入条件・必要書類は断定しない。合成音声の母語話者による実聴は未確認。
+- 男女対8カード（累計287対）を追加。gidīd／gidīda、inta／inti、kallim／kallimi、miḥtāg／miḥtāga、isʔal／isʔali、buṣṣ／buṣṣi、gāhiz／gāhza、istanna／istanni。非人間複数 ʕalāmāt に対応する di と、話者・聞き手の性を区別。男女音声横切替、右から左の矢印、文字↔翻字モード、旧学習IDを保持。
+- 新規24読み・48固有クリップ、計6,074読み・12,114固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、19,606逐語項。旧118課・112会話・47ラボ・既存音声キーと配置を保持。ビルド、教材・会話・コース（公開版も）・男女対・音声UI・索引・文字対応・ゲーム・矢印・JS構文・フォント・MP3復号検査。標準アラビア語への自動切替なし。本人端末での再生は未確認。
+- 累積119課・1,346表現・113会話・発音ラボ47、訪問編49課、旅行編37課、発掘編22課、ゲーム5拠点。次回は訪問編50、旅行編38、発掘編23の順で重複のない場面を交互に拡充する。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編37課、訪問編49課（指定20場面＋補足29課）、発掘編21課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は発掘編22、訪問編50、旅行編38の順で重複のない場面を交互に拡充する。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編37課、訪問編49課（指定20場面＋補足29課）、発掘編22課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は訪問編50、旅行編38、発掘編23の順で重複のない場面を交互に拡充する。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
