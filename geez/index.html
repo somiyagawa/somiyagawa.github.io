@@ -226,6 +226,12 @@ label.tog input{width:20px;height:20px;accent-color:var(--red)}
 .nameParts .eth{font-size:28px;line-height:1.4}
 .nameParts .tr{font-size:20px;line-height:1.4}
 .nameParts .sixth{border-bottom:3px solid var(--gold)}
+#L-drill .nameParts .ipa{font-size:15px}
+#drModel summary{cursor:pointer;color:var(--ink);font-weight:700;padding:10px 0}
+#drSpell .nameParts,.sixRead{justify-content:center}
+#drSpell .nameParts .eth{font-size:32px}
+.sixRead>span{min-width:96px}
+.sixRead small{font:14px var(--ja);color:var(--mut)}
 #drGbr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:10px}
 #drGbr .card{margin:0;text-align:center;padding:14px 8px}
 #drGbr .nameParts{justify-content:center;margin:10px 0 0}
@@ -1233,9 +1239,15 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <div class="card" id="drillBox"></div>
 <h3>同じ子音の並びで、母音はどこに入る？</h3>
 <p>次の3語は、子音がどれも <span class="tr">g</span>・<span class="tr">b</span>・<span class="tr">r</span> の順に並びます。まず最後の字を、次に真ん中の字を比べてみましょう。</p>
+<details open id="drModel"><summary>3語の見本を開く・閉じる</summary>
 <div id="drGbr"></div>
+<p class="small" data-fixed>「彼は作った」の <span class="eth">ገ</span> と <span class="eth">ረ</span> はどちらも第1段です。母音は教材式で a、Aethiopica 式で ä と書きます。<span class="kanaOpt">カナの右肩の「ェ」はこの段の目印です。</span>この教材の伝統的な読み方では、g の後はア寄り<span class="ipaOnly"> [a]</span>、r の後はアとエの中間<span class="ipaOnly"> [æ]</span> です。</p>
 <p class="small">金色の線は第6段の目印です。<span class="eth">ገብር</span> の最後の2字は子音だけですが、<span class="eth">ገብረ</span> では最後の字に母音があります。<span class="eth">ግበር</span> では、第6段の <span class="eth">ግ</span> に母音 <span class="tr">ə</span> があり、同じ第6段の <span class="eth">ር</span> は子音だけです。</p>
-<p class="small mut" data-fixed>参照　Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）、399頁の語彙集、114頁の命令形、§3.5 の強勢。ここでは <span class="eth">ገብረ</span> を動詞の完了形として読みます。</p>
+<p class="small mut" data-fixed>参照　Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）、31頁（§3.2.3）の伝統的発音、§3.5 の強勢、111頁の完了形、114頁の命令形、399頁の語彙集。ここでは <span class="eth">ገብረ</span> を動詞の完了形として読みます。</p>
+</details>
+<h3>記述練習　3語を読んでみよう</h3>
+<p class="small">見本を閉じて、単語全体の翻字を入力しましょう。強勢の印は不要です。答え合わせのあと、金色の線が付いた字に母音があるかを確かめてください。</p>
+<div id="drSpell" class="card"></div>
 <h3>確認問題　文字と単語を読み分けよう</h3>
 <div class="card" data-check="drill"></div>
 <p class="small mut" data-fixed>文字と翻字の参照先　<a href="https://journals.sub.uni-hamburg.de/toc-aethiopica/Miscellaneous/Aethiopica_Transliteration.pdf" target="_blank" rel="noopener noreferrer"><i>Aethiopica</i> 翻字表</a>（1–3頁）。<br>語形と強勢の参照先　Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）。<span class="eth">ሰማይ</span> 67・227頁、<span class="eth">ንጉሥ</span> 38頁、<span class="eth">ልብ</span> 33頁、<span class="eth">ምድር</span> 87頁（注89も参照）、<span class="eth">ቅዱስ</span> 70頁、<span class="eth">ነገረ</span> 110–111頁。</p>
@@ -2159,6 +2171,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <p><b>参考文献</b>　T. O. Lambdin, <i>Introduction to Classical Ethiopic (Geʿez)</i>, Harvard Semitic Studies 24, 1978／A. Dillmann, <i>Ethiopic Grammar</i>, 2nd ed. by C. Bezold, tr. J. A. Crichton, 1907／W. Leslau, <i>Comparative Dictionary of Geʿez</i>, 1987／Beta maṣāḥǝft（オンライン版 Dillmann 辞書）／J. Tropper &amp; R. Hasselbach-Andee, <a href="https://www.eisenbrauns.org/books/titles/978-1-57506-841-1.html" target="_blank" rel="noopener noreferrer"><i>Classical Ethiopic</i></a>, 2021, §2.3.2／K. K. Shelemay, P. Jeffery &amp; I. Monson, <a href="https://doi.org/10.1017/S0261127900000140" target="_blank" rel="noopener noreferrer">“Oral and Written Transmission in Ethiopian Christian Chant”</a>, <i>Early Music History</i> 12, 1993, pp. 55–117。</p>
 <p>聖書本文はエチオピア教会で伝承される本文に拠ります。版・写本により異同があります。進み具合、メモ、カードの記録、書き込みは、お使いのブラウザに保存されます。別の端末や別のサイトとは同期されません。</p>
 <details id="changelog"><summary>更新履歴</summary><ul>
+<li>2026-12-20　「読みの練習」で第6段の解答を母音あり・子音だけに分け、翻字・IPA・カナの対応を明示。見本を閉じて「しもべ」「彼は作った」「作れ」を翻字する記述練習を追加。</li>
 <li>2026-12-20　「文字を書こう」で選択中のIPAが背景に埋もれる問題を修正。第6段の読みを2欄に分け、唇の丸めを書き分ける3組と確認3問を追加。</li>
 <li>2026-12-20　「文字の覚え方」で唱えるときの第6段と復習カードのIPAを修正。伝統発音が同じ4組を段ごとに比べられるようにし、確認3問を追加。</li>
 <li>2026-12-20　「文字表」で第6段の母音あり・なしを分け、IPAの非表示と唇軟口蓋音直後の母音の表示を修正。ኍልቍ「数」を1字ずつ読む練習と確認3問を追加。</li>
@@ -2170,7 +2183,6 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <li>2026-12-19　「単語帳」に鳥・翼・角・枝・舟の5語と「海」の複数形を追加し、「海」の訳に「湖」を補いました。「道」の複数形を名詞課にそろえ、辞書の異綴りも検索できるようにしました。</li>
 <li>2026-12-19　「典礼のことば」で「主よ」の翻字を修正。スィグド祭の祈りで出典の表記と教材の読みを区別し、カナの枠の読み方と確認問題3問を追加。</li>
 <li>2026-12-19　「読んでみよう」でヨハネ1章1節の指示詞と繋辞を訳とグロスで区別。1章6節を追加し、二つの関係節と ብእሲ の翻字の違いを解説。</li>
-<li>2026-12-19　「語根と派生」で接頭辞の t が同化する場合をルカ1章60節で補足。語根カードにカナを添え、「王たち」と「女王」の読み分けと同化を問う3問を追加。</li>
 </ul></details>
 </div></footer>
 
@@ -2347,7 +2359,7 @@ return html}
 function kanaLine(t,back=0){
 const h=kanaWord(t,back);
 return h?'<span class="kana" lang="ja">'+h+'</span>':''}
-const kanaBoth=(c,v)=>'<span class="kana kInline">'+kanaUnit(c,v)+(v==='ə'?' ／ '+kanaUnit(c,''):'')+'</span>';
+const letterKana=(c,v)=>'<span class="kana kInline">'+kanaUnit(c,v)+'</span>';
 const withKana=(t,back)=>stressed(t,back)+kanaLine(t.replace(/（[男女]）$/u,''),back);
 const kanaHead=w=>kanaLine(w.t,headBack(w));
 const kanaExamples=[
@@ -2506,7 +2518,8 @@ const sq=q=>{const idx=shuffle(q.opts.map((_,i)=>i));return{...q,opts:idx.map(i=
 function sylPool(r){const p=[];CONS.forEach((c,i)=>(r==='1'?[0]:[0,1,2,3,4,5,6]).forEach(o=>p.push({ch:ch(c.cp+o),t:c.t,v:VOW[o],o,ci:i})));
 if(r==='gut')return p.filter(s=>throat(s.t)&&(s.o===0||s.o===3));
 if(r==='all'||r==='6')LAB.forEach((c,i)=>Object.keys(LABO).forEach(v=>p.push({ch:ch(c.cp+LABO[v]),t:c.t,v,o:LABO[v],li:i})));return r==='6'?p.filter(s=>s.o===5):p}
-const sylEx=s=>`${E(s.ch)} は第${s.o+1}段（${E(ORD[s.o].g)}）です。${s.v==='ə'?`母音があれば ${T(s.t+s.v)}、子音だけなら ${T(s.t)} と読みます。`:`翻字は ${T(s.t+s.v)} です。`} <span class="kanaOpt">${kanaBoth(s.t,s.v)}</span>`;
+const sixthRead=t=>`<span class="nameParts sixRead"><span><small>母音あり</small>${withKana(t+'ə',0)}</span><span><small>子音だけ</small>${withKana(t,0)}</span></span>`;
+const sylEx=s=>`${E(s.ch)} は第${s.o+1}段（${E(ORD[s.o].g)}）です。${s.v==='ə'?'語によって読み分けます。'+sixthRead(s.t):`翻字は ${T(s.t+s.v)} です。 ${letterKana(s.t,s.v)}`}`;
 function letterQ(mode,r){
 const pool=sylPool(r),s=pick(pool);
 const same=distinctOptions(pool.filter(x=>x.t===s.t),s,x=>x.t+x.v).slice(0,2);
@@ -3497,7 +3510,7 @@ tUpd();rUpd();
 /* ---------- typed answers ---------- */
 const normT=s=>{let x=String(s).normalize('NFC');AL.forEach(([a,b])=>{x=x.split(a).join(b)});return x.toLowerCase().replace(/aa/g,'ā').replace(/[-‐\s]+/g,'').normalize('NFC')};
 const looseT=s=>normT(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[ʾʿʷ]/g,'').replace(/ə/g,'e');
-function letterTQ(r){const s=pick(sylPool(r));return{input:true,big:true,prompt:`${E(s.ch)}<br><span class="small mut">読みをローマ字で書こう</span>`,answers:s.v==='ə'?[s.t+'ə',s.t]:[s.t+s.v],show:s.v==='ə'?`${T(s.t+'ə')} または ${T(s.t)}`:T(s.t+s.v),ex:`第${s.o+1}段（${E(ORD[s.o].g)}） ${kanaBoth(s.t,s.v)}`,ph:'1文字の翻字を入力'}}
+function letterTQ(r){const s=pick(sylPool(r));return{input:true,big:true,prompt:`${E(s.ch)}<br><span class="small mut">読みをローマ字で書こう</span>`,answers:s.v==='ə'?[s.t+'ə',s.t]:[s.t+s.v],show:s.v==='ə'?'次の2通りです。'+sixthRead(s.t):T(s.t+s.v)+letterKana(s.t,s.v),ex:`第${s.o+1}段（${E(ORD[s.o].g)}）`,ph:'1文字の翻字を入力'}}
 function wordTQ(){const w=pick(CONTENT);return{input:true,big:true,prompt:`<span class="eth mid">${w.g}</span><br><span class="small mut">読みをローマ字で書こう</span>`,answers:vReadings(w),show:`${vReadings(w).map(t=>stressed(t,w.c==='動詞'?2:1)).join(' ／ ')}「${esc(w.j)}」${vReadings(w).map(t=>kanaLine(t,w.c==='動詞'?2:1)).join('')}`,ph:'単語の翻字を入力'}}
 function verbTQ(f,vs){const v=pick(vs);const idxs=PERS.map((_,i)=>i).filter(i=>form(v,f,i));const i=pick(idxs);const fm=form(v,f,i);const fname={pf:'完了形',impf:'未完了形',sbj:'接続法',imp:'命令形'}[f];
 const alt=f==='pf'&&PERS[i].k==='2mp'?v.pf+'kkəmu':'';
@@ -3629,9 +3642,17 @@ const strong=back?vowels.at(-back):-1;
 return '<div class="nameParts">'+[...n[0]].map((g,i)=>`<span class="${F2T[g].o===5?'sixth':''}" title="第${F2T[g].o+1}段">${E(esc(g))}${withKana(parts[i],i===strong?1:0)}</span>`).join('')+'</div>'}
 const drGbr=[
 ['ገብር','gabr','しもべ',['ga','b','r'],'名詞'],
-['ገብረ','gabra','彼は作った',['ga','b','ra'],'完了形・男性単数'],
-['ግበር','gəbar','作れ',['gə','ba','r'],'命令形・男性単数']];
+['ገብረ','gabra','彼は作った',['ga','b','ra'],'完了形・3人称男性単数'],
+['ግበር','gəbar','作れ',['gə','ba','r'],'命令形・2人称男性単数']];
 $('#drGbr').innerHTML=drGbr.map(n=>`<div class="card"><div class="small mut">${esc(n[4])}</div><b>${esc(n[2])}</b><div>${E(esc(n[0]))} ${stressed(n[1],readBack(n[1]))}</div>${brk(n)}</div>`).join('');
+const drTips=['最後の2字はどちらも子音だけです。','真ん中の字は子音だけです。最後の字は第1段なので母音を読みます。','最初と最後は第6段です。最初の字には母音がありますが、最後の字にはありません。'];
+let drOrder;
+runner($('#drSpell'),i=>{
+if(!i)drOrder=shuffle(drGbr.map((_,k)=>k));
+const k=drOrder[i],n=drGbr[k];
+return {input:true,big:true,prompt:`${E(esc(n[0]))}<br><span class="small">「${esc(n[2])}」${esc(n[4])}</span>`,
+answers:[n[1]],show:withKana(n[1],readBack(n[1])),ex:brk(n)+esc(drTips[k]),ph:'単語の翻字を入力'}
+},drGbr.length);
 $('#mmSixth').innerHTML=['ግብጽ','ክርስቶስ'].map((g,i)=>{
 const n=NAMES.find(x=>x[0]===g);
 const hint=i===0?`母音は最初の ${E('ግ')} にだけあります。${E('ብጽ')} は ${T('bṣ')} と続けて読みます。`:`最初の ${E('ክ')} は子音だけ。次の ${E('ር')} で母音を入れます。2つの ${E('ስ')} はどちらも ${T('s')} です。`;
