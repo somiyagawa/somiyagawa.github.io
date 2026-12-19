@@ -997,9 +997,17 @@
 - 新規25読み・50固有クリップ、計5,545読み・11,060固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、話者実録音10点、17,574逐語項。旧101課・95会話・47ラボ・旧音声キーと配置を保持。build、validate、check-dialogues、check-course（公開版アプリも）、check-gender、check-voice-ui、check-voice、check-letter-map、check-quest、check-arrows、JS構文、フォント収録、MP3復号を検証。標準アラビア語への自動切替なし。母語話者による新規合成音の実聴、本人端末での表示と再生、現地の施設規則は未確認。
 - 累積102課・1,142表現・96会話・発音ラボ47、訪問編44課、旅行編31課、発掘編16課、ゲーム5拠点。次回は旅行編32、発掘編17、訪問編45の順で重複のない場面を交互に拡充する。発掘編20課以上を目標にする。
 
+### 2026-12-19 14:59 JST — 旅行編32：ミニヤ・ベニハサンで墓の入口と壁画・文字の位置を尋ねる（v142）
+
+- 旅行編32（#lesson/102/0、#talk/96、#travellisten/102）を追加。12表現・6往復の架空会話、逐語4段・特殊カタカナ、通常／低速音声、単語クリック、記憶術、聞き取り3問、能動発話・復習導線。入口から見た左右、上・下、天井、文字の位置を尋ね、壁から離れて見る作例。女性調査者と男性案内係の架空会話で、実在の人物の発言ではない。具体的な壁画・銘文の配置、有無、入口の現況や見学条件を断定しない。学習言語はカイロ口語であり、ミニヤの方言・ノビーン語ではない。
+- [Zaza-Gain & Cabon：madḫal（入口）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=62)、[Zaza-Gain & Cabon：rasma／rusūmāt（絵）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=72)、[Zaza-Gain & Cabon：ḥēṭa（壁）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=52)、[Zaza-Gain & Cabon：yimīn（右）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=336)、[Zaza-Gain & Cabon：šimāl（左）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=96)、[Zaza-Gain & Cabon：fōʔ（上）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=140)、[Zaza-Gain & Cabon：taḥt（下）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=30)、[Zaza-Gain & Cabon：saʔf（天井）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=84)、[Zaza-Gain & Cabon：warra（見せる）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=187)、[Lisaan Masry：maqbara（墓、比較的専門的な語）](https://www.lisaanmasry.org/online/word.php?cn=3&id=4602&ui=)、[東京外国語大学：疑問詞と疑問文](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/card/005.html)、[東京外国語大学：前置詞](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/024.html)、[東京外国語大学：場所の状況語](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/084.html)、[東京外国語大学：男女の命令形](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/053.html)、[エジプト観光考古省：墓と壁画の背景（例文内の位置・開放状況の根拠ではない）](https://egymonuments.gov.eg/en/archaeological-sites/beni-hasan/) と照合。専門語 maqbara は辞書の q を保持する読みとし、口語 saʔf の ق と区別。東京外国語大学資料で疑問文、前置詞、場所の表現と女性への命令形を確認。観光考古省公式ページは墓と壁画という背景の確認のみに使用。個別墓の実際の壁面位置は教材には設定しない。
+- 男女対5カード（計191対）を追加。ʕāyiz／ʕāyza、tiḥibb tišūf／tiḥibbi tišūfi、buṣṣ／buṣṣi、isʔal／isʔali、tiʔrab／tiʔrabi。di／-ha は maqbara・rasma 等の女性名詞に一致し、話者の性で変化しない。案内人への tiwarrīni は男性相手の形を掲載、女性相手形の追加校訂は今後行う。音声横切替、右から左の矢印、文字↔翻字モード、旧学習IDを保持。
+- 新規29読み・56固有クリップ、計5,574読み・11,116固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、17,702逐語項。旧102課・96会話・47ラボ・音声キー・配置保持。ビルド、教材検査、会話、コース（公開版も）、男女対、音声UI、音声索引、文字対応、ゲーム、矢印、JS構文、フォント、MP3復号を検証。標準アラビア語への自動切替なし。合成音声の母語話者による実聴、本人端末での再生、現地の施設規則は未確認。
+- 累積103課・1,154表現・97会話・発音ラボ47、訪問編44課、旅行編32課、発掘編16課、ゲーム5拠点。次回は発掘編17、訪問編45、旅行編33の順で重複のない場面を交互に拡充する。発掘編20課以上を目標にする。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編31課、訪問編44課（指定20場面＋補足24課）、発掘編16課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は旅行編32、発掘編17、訪問編45の順で重複のない場面を交互に拡充する。発掘編20課以上を目標にする。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編32課、訪問編44課（指定20場面＋補足24課）、発掘編16課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は発掘編17、訪問編45、旅行編33の順で重複のない場面を交互に拡充する。発掘編20課以上を目標にする。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
