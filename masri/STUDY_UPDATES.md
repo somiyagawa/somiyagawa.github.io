@@ -1077,9 +1077,17 @@
 - 新規28読み・56固有クリップ、計5,864読み・11,696固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、18,798逐語項。旧111課・105会話・47ラボ・既存音声キーと配置を保持。ビルド、教材・会話・コース（公開版も）・男女対・音声UI・索引・文字対応・ゲーム・矢印・JS構文・フォント・MP3復号検査を実施。標準アラビア語への自動切替なし。合成音声の母語話者による実聴、本人端末での再生、実際の宿の手続は未確認。
 - 累積112課・1,262表現・106会話・発音ラボ47、訪問編47課、旅行編35課、発掘編19課、ゲーム5拠点。次回は発掘編20、訪問編48、旅行編36の順で重複のない場面を交互に拡充する。発掘編20課以上を目標にする。
 
+### 2026-12-20 00:00 JST — 発掘編20：出土品の材質と外見の記録・専門家への同定依頼（v152）
+
+- 発掘編20（#lesson/112/0、#talk/106、#diglisten/112）を追加。12表現・6往復、各語の4段表示、特殊カタカナ、通常／低速音声、単語クリック、記憶術、聞き取り3問、能動発話と復習導線。女性調査者と男性資料記録担当者による架空の会話。ガラス・金属（鉄・銅）・木・革・布を比較し、色と形などの観察結果と専門的同定を分ける。材質の判定ができないときは不明と記録し、保存修復担当者に相談する。実在の出土品の同定、個別の取り扱い規則や処置方法を断定しない。用いる言語はカイロ口語であり、ノビーン語・コプト語や地域方言とは区別。
+- [Zaza-Gain & Cabon：ʔizāz（ガラス）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=13)、[Zaza-Gain & Cabon：gild（革・皮）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=37)、[Zaza-Gain & Cabon：ḥitta（小片）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=42)、[Zaza-Gain & Cabon：ḥadīd（鉄）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=43)、[Zaza-Gain & Cabon：ḫašab（木材）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=56)、[Zaza-Gain & Cabon：šakl（外見・形）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=96)、[Zaza-Gain & Cabon：maʕdan（金属）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=114)、[Zaza-Gain & Cabon：ʔumāš（布）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=149)、[Zaza-Gain & Cabon：lōn（色）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=163)、[Zaza-Gain & Cabon：mādda（物質）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=165)、[Zaza-Gain & Cabon：naḥās（銅）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=173)、[Zaza-Gain & Cabon：waṣf（記述）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=188)、[東京外国語大学：選択疑問文 walla](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/005.html)、[東京外国語大学：命令形と聞き手の性](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/053.html)、[東京外国語大学：能動分詞と性・数](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/057.html)、[東京外国語大学：希望 ʕāyiz](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/073.html)、[CIfA：材質と器種の識別、不確実な記録の更新（考古学の一般指針）](https://www.archaeologists.net/work/toolkits/finds-recording/guidance)、[University of Leicester Archaeological Services：金属・ガラス・有機質資料、木材・織物の専門家による同定](https://le.ac.uk/ulas/our-services/post-excavation) と照合。カイロ口語の辞書、東外大の選択疑問・命令形・能動分詞・希望の解説、CIfA の出土品記録指針とレスター大学考古学部門の専門分析を参照。材質と外見・器種を区別し、不確実な記録を後の同定に応じて更新するという一般的な原則を教材化。英国の指針をエジプトの規則と混同しない。
+- 男女対6カード（累計246対）を追加。ʕāyiz／ʕāyza、isʔal／isʔali、siggil／siggili、šāyif／šāyfa、istanna／istanni、iktib／iktibi。di は女性名詞 ʔiṭʕa、maʕrūf は男性名詞 nōʕ に一致する。男女音声横切替、右から左の矢印、文字↔翻字モード、旧学習ID保持。
+- 新規30読み・58固有クリップ、計5,894読み・11,754固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、18,928逐語項。旧112課・106会話・47ラボ・既存音声キーと配置を保持。ビルド、教材・会話・コース（公開版も）・男女対・音声UI・索引・文字対応・ゲーム・矢印・JS構文・フォント・MP3復号検査を実施。標準アラビア語への自動切替なし。合成音声の母語話者による実聴・本人端末での再生・個別の発掘現場の取り扱い規則は未確認。
+- 累積113課・1,274表現・107会話・発音ラボ47、訪問編47課、旅行編35課、発掘編20課、ゲーム5拠点。発掘編20課に到達。次回は訪問編48、旅行編36、発掘編21の順で重複のない場面を交互に拡充する。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編35課、訪問編47課（指定20場面＋補足27課）、発掘編19課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は発掘編20、訪問編48、旅行編36の順で重複のない場面を交互に拡充する。発掘編20課以上を目標にする。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編35課、訪問編47課（指定20場面＋補足27課）、発掘編20課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は訪問編48、旅行編36、発掘編21の順で重複のない場面を交互に拡充する。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
