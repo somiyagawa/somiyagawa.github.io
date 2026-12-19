@@ -849,13 +849,25 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 #rail{scroll-padding:16px}
 @media(min-width:1031px) and (max-width:1150px){#rail a{font-size:14px}}
 @media(max-width:374px){.syl{min-width:0}.ftab td{padding:0}}
-/* 発音の目安。子音の枠と右肩の記号は改行で分離しない。 */
+/* 発音の目安。小書きの子音と右肩の記号は改行で分離しない。 */
 .kana{display:block;font:500 14px/1.8 var(--ja);color:var(--mut);letter-spacing:.015em;overflow-wrap:anywhere;max-width:100%}
 .kana>span,.kBare{display:inline-block;white-space:nowrap}
 .w .kana,.kana:not(.kInline):is(#vList *,#stressGuide *){color:var(--ink);font-size:16px;letter-spacing:.04em}
-.kBare{background:color-mix(in srgb,var(--gold) 19%,var(--bg));color:var(--ink)}
+.kBare{font:600 .72em/1.1 var(--ja);vertical-align:baseline}
+.kBare.kSmall{font-size:1em;font-weight:500}
+:where(#L-test) .fb .kana{display:inline-block;margin:0 .25em;color:var(--ink);font-size:16px}
+.kCompare{width:100%;border-collapse:collapse;text-align:center;margin:12px 0;table-layout:fixed}
+.kCompare :is(th,td){padding:6px 2px;border-bottom:1px solid var(--line);line-height:1.5}
+.kCompare th{font-size:14px;background:var(--pan)}
+.kCompare .eth,.kSteps .eth{font-size:22px}
+.kCompare .kana{display:inline-block;color:var(--ink);font-size:18px}
+.kCompare .tr{display:inline-block;margin-inline:5px;font-size:18px}
+.kCompare th:last-child{width:22%}
+.kSteps .eth{display:block;text-align:center}
+.kSteps>div>span:first-child{line-height:1.25}
+.kSteps .kana{line-height:1.45}
+@media(max-width:520px){.kCompare :is(.eth,.tr,.kana){display:block}}
 :is(.kana,#kanaNotes,#kanaGuide) sup{color:var(--blue)}
-.kBare{font:600 .78em/1.2 var(--ja);padding:0 .1em;border:1px solid currentColor;border-radius:4px;margin:0 .06em;vertical-align:.08em}
 :is(.kana,#kanaNotes,#kanaGuide) sup{font:700 .7em/0 var(--ja);vertical-align:super}
 .kana b{font:700 1.18em/1 var(--lat);color:var(--red)}
 .kStrong{text-decoration:underline .12em var(--red);text-decoration-skip-ink:none;text-underline-offset:.15em}
@@ -974,7 +986,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <h2><span class="no">はじめに</span>まず文字に触ってみよう</h2>
 <p class="goal">子音を選ぶと、7つの形が第1段から順に並びます。2行に分かれたときは、上の行を左から右へ読み、下の行に進みます。字を押して、形と読み方を比べてみましょう。</p>
 <div class="card explore">
-<p class="small kanaOpt">カナの小さな枠は子音だけを読む印です。右肩の記号や「ッ」の読み方は<a href="#sounds">「発音」</a>で確認できます。</p>
+<p class="small kanaOpt"><span data-fixed>Aethiopica 式の ä はア段＋右肩のェ（例　gä はガ<sup>ェ</sup>）です。</span>小書きの子音には母音を足しません。右肩の記号や「ッ」の読み方は<a href="#sounds">「発音」</a>で確認できます。</p>
 <h3 class="stepTitle"><span>01</span>子音を選ぶ</h3>
 <div class="picker one" id="exPick" role="group" aria-label="子音を選ぶ"></div>
 <h3 class="stepTitle"><span>02</span>7つの段を比べる</h3>
@@ -1285,7 +1297,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <div class="scroll"><table class="tbl" id="nounExtra">
 <thead><tr><th scope="col">意味</th><th scope="col">単数</th><th scope="col">内部複数</th><th scope="col">内部複数<br>＋ <span class="tr">-āt</span></th></tr></thead><tbody></tbody>
 </table></div>
-<p class="note"><b>「道」で重ねる子音</b>　<span class="eth">ፍነው</span> では <span class="eth">ነ</span> の子音を <span class="tr">nn</span> と重ね、最後の <span class="eth">ው</span> は子音だけで読みます。<span class="eth">ፍነዋት</span> では、重ねるのは <span class="eth">ዋ</span> の子音 <span class="tr">ww</span> です。<span class="kanaOpt">カナの枠は子音だけを読む印です。枠の「ン」は舌先を歯茎に付けたまま「ナ」へ、枠の「ウ」が「ワ」の前にあるときは唇を丸めたまま「ワ」へつなげます。</span></p>
+<p class="note"><b>「道」で重ねる子音</b>　<span class="eth">ፍነው</span> では <span class="eth">ነ</span> の子音を <span class="tr">nn</span> と重ね、最後の <span class="eth">ው</span> は子音だけで読みます。<span class="eth">ፍነዋት</span> では、重ねるのは <span class="eth">ዋ</span> の子音 <span class="tr">ww</span> です。<span class="kanaOpt">小書きのカナは子音だけを読む印です。小書きの「ン」は舌先を歯茎に付けたまま「ナ」へ、小書きの「ウ」が「ワ」の前にあるときは唇を丸めたまま「ワ」へつなげます。</span></p>
 <p class="small mut" data-fixed>語形は Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）89頁、外部複数の注意点1・3に従いました。「町」の単数形の主強勢は異説があるため無印です（38頁、注48）。</p>
 <h3>「王」と「女王」の単数・複数を対格にする</h3>
 <p>「王」「女王」のどちらも、まず単数か複数かを決めてから格を選びます。下の表では、どの行でも最後の字が第6段から第1段に変わります。強く読む母音は変わりません。</p>
@@ -1362,7 +1374,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <p>「あの」を表す形のうち、ここでは <span class="eth">ክ</span> を含む一組を取り上げます。非対格から対格にすると、最後の字はどの行でも <span class="eth">ተ</span> になり、強勢は最後の音節から一つ前に移ります。</p>
 <div class="scroll"><table class="tbl" id="farTab" aria-labelledby="farTitle">
 <thead><tr><th scope="col">性・数</th><th scope="col">あの（非対格）</th><th scope="col">あの（対格）</th></tr></thead><tbody></tbody></table></div>
-<p class="note"><b>第6段の字が続いたら</b>　男性複数の <span class="eth">እልክቱ</span> では、<span class="eth">ል</span> は <span class="tr">llə</span>、<span class="eth">ክ</span> は <span class="tr">k</span> と読みます。<span class="eth">ል</span> は1字でも子音を重ねます。<span class="kanaOpt">カナの枠の「ク」は、舌の奥で息を止め、ウを足さずに次の音へ進む印です。</span></p>
+<p class="note"><b>第6段の字が続いたら</b>　男性複数の <span class="eth">እልክቱ</span> では、<span class="eth">ል</span> は <span class="tr">llə</span>、<span class="eth">ክ</span> は <span class="tr">k</span> と読みます。<span class="eth">ል</span> は1字でも子音を重ねます。<span class="kanaOpt">小書きの「ㇰ」は、舌の奥で息を止め、ウを足さずに次の音へ進む印です。</span></p>
 <p class="src" data-fixed>指示詞の語形と強勢は Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）, §4.1.4、55–57頁。上表は57頁の遠称第II系列から、唇音化しない形を掲載。</p>
 <h3>存在を表す「ある」と「ない」</h3>
 <div class="ex"><span class="eth">ቦ ፡ ማይ</span><span class="tr">bo māy</span><span>水がある（作例）</span><span class="eth">አልቦ ፡ ማይ</span><span class="tr">ʾalbo māy</span><span>水がない（作例）</span></div>
@@ -1397,7 +1409,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <h3>「地から」を二通りに書く</h3>
 <p>上の練習で「地」を選び、<span class="eth">እም</span> と <span class="eth">እምነ</span> を切り替えてみましょう。語の区切り <span class="eth">፡</span> はどちらに入るでしょうか。</p>
 <div id="ppFrom" class="two"></div>
-<p class="note"><b>同じ字でも読み方が変わります。</b>　接語の <span class="eth">እም</span> に <span class="eth">ምድር</span>「地」が続くと、二つの <span class="tr">m</span> を <span class="eth">ም</span> 1字で書きます。一方、独立した <span class="eth">እምነ</span> では、第6段の <span class="eth">ም</span> を <span class="tr">mə</span> と読み、次の <span class="eth">ነ</span> の子音を重ねます。<span class="kanaOpt">枠内の「ム」は唇を閉じてウを足さず、次のムにつなげます。枠内の「ン」は舌先を上の歯茎に当てたまま、次のナにつなげます。</span></p>
+<p class="note"><b>同じ字でも読み方が変わります。</b>　接語の <span class="eth">እም</span> に <span class="eth">ምድር</span>「地」が続くと、二つの <span class="tr">m</span> を <span class="eth">ም</span> 1字で書きます。一方、独立した <span class="eth">እምነ</span> では、第6段の <span class="eth">ም</span> を <span class="tr">mə</span> と読み、次の <span class="eth">ነ</span> の子音を重ねます。<span class="kanaOpt">小書きの「ㇺ」は唇を閉じてウを足さず、次のムにつなげます。小書きの「ン」は舌先を上の歯茎に当てたまま、次のナにつなげます。</span></p>
 <p class="small">人称接尾辞は、接語の <span class="eth">እም</span> に直接付けることはできません。独立形に接尾辞を付けた例に <span class="eth">እምኔሆሙ</span> <span class="tr">ʾəmənnehomu</span>「彼らの中から」があります。</p>
 <p class="src" data-fixed>Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）, 183頁・注197、186頁注206（Ləbna dəngəl 2）。独立形とその接尾辞付きの形は強勢位置を保留。</p>
 <h3>一語にいくつの要素がある？</h3>
@@ -1458,7 +1470,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <h3 id="pfSheTitle">「彼女は告げた」に「私に」を付けると？</h3>
 <p>4字目を見比べましょう。<span class="eth">ት</span> は子音だけで読みますが、「私に」が続くと、母音のある <span class="eth">ተ</span> に変わります。</p>
 <div class="two" id="pfShe"></div>
-<p class="note"><b>カナで読むときのコツ</b>　<span class="eth">ት</span> では舌先で息を止め、「オ」を足さずに終えます。<span class="eth">ተ</span> では舌先を離し、母音を強く読みます。<span class="kanaOpt">枠内の「ト」と、小さな「ェ」が付いた「タ」を比べてください。</span></p>
+<p class="note"><b>カナで読むときのコツ</b>　<span class="eth">ት</span> では舌先で息を止め、「オ」を足さずに終えます。<span class="eth">ተ</span> では舌先を離し、母音を強く読みます。<span class="kanaOpt">小書きの「ㇳ」と、小さな「ェ」が付いた「タ」を比べてください。</span></p>
 <p class="src" data-fixed>語形と強勢　Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）, 34、111、114–115、117–118頁。伝統的な発音では ተ の子音も重ねる読みがあります。本教材の翻字は同書の活用表に従います。</p>
 <h3 id="pfTwinTitle">同じ <span class="eth">ነገራ</span> でも、誰が誰に話した？</h3>
 <p>「彼女たち」が話す場合と、「彼」が「彼女」に告げる場合を比べましょう。どちらも最後は第4段の <span class="eth">ራ</span> です。強く読むのは、どの字の母音でしょうか。</p>
@@ -1500,7 +1512,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <h3 id="ipWomenTitle">「作る」の女性複数3形（作例）</h3>
 <p>どの形も最後の字は <span class="eth">ራ</span> です。語尾は <span class="tr">-ā</span> で、強く読むのは <span class="eth">በ</span> の母音です。先頭の字を見て、誰が作るのか、接続法か命令形かを見分けましょう。</p>
 <div id="ipWomen"></div>
-<p class="note"><b>同じ <span class="eth">ግ</span> をどう読む？</b>　接続法では <span class="tr">g</span> の後に母音を入れず、すぐに唇を閉じて <span class="tr">b</span> に移ります。命令形では <span class="tr">g</span> と <span class="tr">b</span> の間に短く <span class="tr">ə</span> を入れます。<span class="kanaOpt">カナでは、枠内の「グ」は子音だけ、右肩に「6」が付いた「グ」は母音ありの印です。</span></p>
+<p class="note"><b>同じ <span class="eth">ግ</span> をどう読む？</b>　接続法では <span class="tr">g</span> の後に母音を入れず、すぐに唇を閉じて <span class="tr">b</span> に移ります。命令形では <span class="tr">g</span> と <span class="tr">b</span> の間に短く <span class="tr">ə</span> を入れます。<span class="kanaOpt">カナでは、小書きの「グ」は子音だけ、右肩に「6」が付いた「グ」は母音ありの印です。</span></p>
 <p class="src" data-fixed>語形・強勢・用法　Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）, 113–114、253–254頁。訳は作例です。</p>
 <h3>活用ドリル</h3>
 <p class="small mut">上の表の3動詞と3種類の活用から出題します。問題ごとに動詞と活用の種類を確認しましょう。</p>
@@ -1545,7 +1557,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <p class="mut" data-fixed>出典　Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）, pp. 91–93, 97、巻末語彙集およびマタイ5章3節の翻字。動物名の複数形は <a href="https://github.com/BetaMasaheft/DillmannData">Dillmann 辞書（Beta maṣāḥǝft 版）</a>の各見出しでも確認できます。</p>
 </details>
 <details id="vWing"><summary>鳥・翼・角・海・枝・舟の単数と複数</summary>
-<p>「翼」の <span class="eth">ክንፍ</span> は3字とも第6段です。母音を出すのは最初の <span class="eth">ክ</span> だけです。<span class="kanaOpt">枠の「ン」で舌先を上の歯ぐきに付け、続く「フ」は母音を足さずに息だけを出します。</span>複数形では <span class="eth">ን</span> が <span class="eth">ና</span> に変わります。</p>
+<p>「翼」の <span class="eth">ክንፍ</span> は3字とも第6段です。母音を出すのは最初の <span class="eth">ክ</span> だけです。<span class="kanaOpt">小書きの「ン」で舌先を上の歯ぐきに付け、続く「ㇷ」は母音を足さずに息だけを出します。</span>複数形では <span class="eth">ን</span> が <span class="eth">ና</span> に変わります。</p>
 <table class="tbl"><thead><tr><th scope="col">意味</th><th scope="col">単数</th><th scope="col">複数</th></tr></thead><tbody></tbody></table>
 <p>「角」と「海」の複数形は、最初の <span class="eth">አ</span> の後に第6段が4字続きます。そのうち母音を出すのは、左から数えて語全体の<b>3字目</b>だけです。「角」では <span class="eth">ር</span> <span class="tr">r<span class="stress">ə</span></span>、「海」では <span class="eth">ሕ</span> <span class="tr">ḥ<span class="stress">ə</span></span> を強く読みます。</p>
 <p class="small mut" data-fixed>出典　Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）91頁の内部複数の表と巻末語彙集（ዖፍ）、強勢は38頁の名詞の一般則。<a href="https://github.com/BetaMasaheft/DillmannData">Dillmann 辞書（Beta maṣāḥǝft 版）</a>の各項も参照。ዐጽቅ は第1項、ሐመር は語根Ⅰの項。</p>
@@ -1592,7 +1604,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <label class="tog"><input type="checkbox" id="tCap" checked> 大文字を代用キーとして使う</label>
 <div class="out" id="tOut" aria-live="polite"></div>
 <div id="kanaOut" class="kanaOpt" lang="ja" aria-label="入力した翻字の読みの目安"></div>
-<p class="small mut kanaOpt">カナは入力した翻字の読みです。<span class="tr">g</span> と <span class="tr">gə</span> はどちらも <span class="eth">ግ</span> になりますが、子音だけを示す枠が付くのは前者です。逆向きの変換では第6段の母音の有無や重子音が分からないので、カナは表示しません。</p>
+<p class="small mut kanaOpt">カナは入力した翻字の読みです。<span class="tr">g</span> と <span class="tr">gə</span> はどちらも <span class="eth">ግ</span> になりますが、「グ」を小さく書くのは子音だけの前者です。逆向きの変換では第6段の母音の有無や重子音が分からないので、カナは表示しません。</p>
 <p class="note small" id="tWarn" role="status" data-fixed hidden></p>
 <div class="chips"><button class="btn" type="button" id="tCopy">ゲエズ文字をコピー</button><span class="small mut" id="tMsg"></span></div>
 <p class="small mut">キーボードでの代用は <span data-fixed>H=ḥ x=ḫ S=ś T=ṭ P=p̣ C=ṣ D=ṣ́ '=ʾ `=ʿ </span>@=<span class="tr">ə</span>、<span data-fixed>A または aa で第4段、W=ʷ（qW → qʷ）</span>です。固有名詞の大文字を含む翻字（<span class="tr">ʾAdām</span>、<span class="tr">Dāwit</span> など）を貼るときは「大文字を代用キーとして使う」を外してください。母音のない子音は第6段になります。同じ子音が母音を挟まずに続くと、<span class="tr">ggʷ</span> のような場合も含め、1字にまとめます。例えば <span class="tr">dda</span> は <span class="eth">ደ</span>、母音を挟む <span class="tr">dada</span> は <span class="eth">ደደ</span> です。語中のハイフンは無視します。</p>
@@ -1612,7 +1624,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <div class="chips"><button class="btn" type="button" id="rCopy">翻字をコピー</button><span class="small mut" id="rMsg"></span></div>
 <p class="small mut">語中の第6段には、仮の母音 <span class="amb tr">ə</span> を点線付きで示します。コピーすると母音は残り、点線は消えます。語末の第6段は子音だけで出力します。母音の有無や重子音は、語を確かめて補正してください。</p>
 <p class="note small">創世記 1:1 の <span class="eth">ገብረ</span>「造った」を見てみましょう。変換結果は <span class="tr">gab<span class="amb">ə</span>ra</span> ですが、<span class="eth">ብ</span> はここでは子音だけです。実際の読みは <span class="tr">g<span class="stress">a</span>bra</span> です。</p>
-<p class="note small" id="toolWing"><b>第6段が3字続くとき</b>　<span class="eth">ክንፍ</span>「翼」を変換すると <span class="tr">k<span class="amb">ə</span>n<span class="amb">ə</span>f</span> と出ます。最初の母音だけを残すと <span id="wingRead"></span> です。<span class="kanaOpt">枠の「ン」から「フ」へ、間にも最後にも「ウ」を入れずにつなげます。</span><a href="#words">単語帳で複数形と比べる</a></p>
+<p class="note small" id="toolWing"><b>第6段が3字続くとき</b>　<span class="eth">ክንፍ</span>「翼」を変換すると <span class="tr">k<span class="amb">ə</span>n<span class="amb">ə</span>f</span> と出ます。最初の母音だけを残すと <span id="wingRead"></span> です。<span class="kanaOpt">小書きの「ン」から「ㇷ」へ、間にも最後にも「ウ」を入れずにつなげます。</span><a href="#words">単語帳で複数形と比べる</a></p>
 </div>
 </div>
 <p class="small" data-fixed><b>句読点の入力</b>　コロン <span class="eth">፥</span> は <code>:</code>、発話の導入などに使う <span class="eth">፦</span> は <code>:-</code>、段落の区切り <span class="eth">፨</span> は <code>¶</code> と入力します。逆方向の変換でも同じ記号を使います。</p>
@@ -1627,15 +1639,15 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <p class="goal">文字・数字・文法・語彙などから、選択式11問と記述式1問を出します。「もう一度」を押すと、新たに12問を抽選します。</p>
 <div class="card" id="testBox"></div>
 <h3>書いて復習　命令のことばを読む</h3>
-<p>百人隊長が「行け」「来い」「このようにせよ」と命じる場面です。男性一人に向けた命令のことばを、選んでいる方式で翻字してください。答え合わせの後に、相手の行動を表す未完了形と比べてみましょう。</p>
-<p class="small mut" data-fixed>出典　<a href="https://www.bible.com/bible/3177/MAT.8.9" target="_blank" rel="noopener noreferrer">マタイ 8:9</a>（ゲエズ語新約、YouVersion 3177）から3か所を抜粋。ここからの復習は総合テストの12問とは別に、3問ずつ採点します。</p>
+<p>百人隊長が「行け」「来い」「このようにせよ」と命じる場面です。3問目では「せよ」に当たる動詞だけを入力します。男性一人に向けた命令のことばを、選んでいる方式で翻字してください。答え合わせの後に、相手の行動を表す未完了形と比べてみましょう。</p>
+<p class="small mut" data-fixed>出典　<a href="https://www.bible.com/bible/3177/MAT.8.9" target="_blank" rel="noopener noreferrer">マタイ 8:9</a>（ゲエズ語新約、YouVersion 3177）から3か所を抜粋。ここからの復習は総合テストの12問とは別に、記述式は各3問、最後の読み比べは6問で採点します。</p>
 <div class="card" id="testWrite"></div>
 <h3>書いて復習　命令を受けた人の行動を読む</h3>
 <p>同じ場面で、命令を受けた人はどうしますか。語頭の <span class="eth">ወ</span> <span class="tr">wa-</span>「そして」を含めて、語全体を翻字してください。ハイフンは省略できます。</p>
 <p class="small mut" data-fixed>出典　<a href="https://www.bible.com/bible/3177/MAT.8.9" target="_blank" rel="noopener noreferrer">マタイ 8:9</a>（ゲエズ語新約、YouVersion 3177）</p>
 <div class="card" id="testReply"></div>
 <h3>読み比べ　百人隊長はだれに命じたか</h3>
-<p>マタイとルカに出てくる同じ場面を読み比べます。「来い」「せよ」の直前に、命令を受ける人を表す語があります。まず、その語の末尾を見比べましょう。</p>
+<p>マタイとルカに出てくる同じ場面を読み比べます。「来い」「せよ」の直前に、命令を受ける人を表す語があります。まず、その語の末尾を見比べましょう。後半の3問では、命令とその後の行動を表す語の中で、第1段と第6段を探します。</p>
 <div class="card" data-check="test"></div>
 <p class="small mut" data-fixed>本文　ゲエズ語新約（YouVersion 3177）<a href="https://www.bible.com/bible/3177/MAT.8.9" target="_blank" rel="noopener noreferrer">マタイ 8:9</a>・<a href="https://www.bible.com/bible/3177/LUK.7.8" target="_blank" rel="noopener noreferrer">ルカ 7:8</a>。語義　Dillmann, <i>Lexicon linguae Aethiopicae</i>（Beta maṣāḥǝft 電子版）、<a href="https://github.com/BetaMasaheft/DillmannData/blob/main/9/L129e367ac7db407e9c0faddd0284f402.xml" target="_blank" rel="noopener noreferrer">ካልእ</a>・<a href="https://github.com/BetaMasaheft/DillmannData/blob/main/7/L10203922dece4615bc001a6aa0e3f53a.xml" target="_blank" rel="noopener noreferrer">ኒ</a>・<a href="https://github.com/BetaMasaheft/DillmannData/blob/main/7/La1dde44e977e4102ad0073db0a0588c4.xml" target="_blank" rel="noopener noreferrer">ገብር</a> の各項。</p>
 </div></section>
@@ -1771,7 +1783,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <h3>同じ段の2字を書き比べる</h3>
 <p>左の字を押して上の枠に書き、次に右の字を押して書きましょう。ここで別の字を押すと、直前の筆跡が下に残ります。最後の字は「書けた！次へ」で残しましょう。</p>
 <div id="wPairs"></div>
-<p class="small kanaOpt">第6段では、手本のカナに付いた小さな 6 が母音を読む印です。斜線の右側の枠で囲んだカナは、子音だけを表します。</p>
+<p class="small kanaOpt">第6段では、手本のカナに付いた小さな 6 が母音を読む印です。斜線の右側の小書きのカナは、子音だけを表します。</p>
 <h3>このページで書いた文字</h3>
 <div class="strip" id="pStrip"><span class="small mut">手書きの字が新しい順に並びます。ページを再読み込みするか閉じると消えます。</span></div>
 <h3>確認問題　字形の見分け方</h3>
@@ -1805,7 +1817,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <h3>「美しい土地」の語末を比べよう</h3>
 <p><span class="eth">ምድር</span>「土地」はどちらも単数です。後ろの「美しい」に <span class="eth">ት</span> が付くと、何が変わるでしょうか。</p>
 <div class="two" id="adjLand"></div>
-<p class="note"><b>同じ女性単数でも、2文字目が違うことがあります。</b>　<span class="eth">ሠናይት</span> の <span class="eth">ና</span>（第4段）を <span class="eth">ነ</span>（第1段）に替えた異形 <span class="eth">ሠነይት</span> <span id="adjLandAlt"></span> もあります。どちらも <span class="tr">n</span> を重ね、最後の <span class="eth">ይት</span> は <span class="tr">yt</span> と子音だけで読みます。<span class="kanaOpt">枠の「ン」から舌先を離さずに「ナ」へつなぎます。語末の枠の「イ」「ト」には母音を足しません。</span></p>
+<p class="note"><b>同じ女性単数でも、2文字目が違うことがあります。</b>　<span class="eth">ሠናይት</span> の <span class="eth">ና</span>（第4段）を <span class="eth">ነ</span>（第1段）に替えた異形 <span class="eth">ሠነይት</span> <span id="adjLandAlt"></span> もあります。どちらも <span class="tr">n</span> を重ね、最後の <span class="eth">ይት</span> は <span class="tr">yt</span> と子音だけで読みます。<span class="kanaOpt">小書きの「ン」から舌先を離さずに「ナ」へつなぎます。語末の小書きの「イ」「ト」には母音を足しません。</span></p>
 <p class="src" data-fixed>用例は Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）87頁注89、女性単数の異形は46頁。強勢は「発音」課の「名詞と形容詞」の規則（同書38頁、§3.5.2）に従います。</p>
 <h3>「誉れ高い町々」を4通りに読む</h3>
 <div class="card" id="adjCities">
@@ -1907,7 +1919,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <div class="scroll" style="margin-top:18px"><table class="tbl stack" id="wkTab"><thead><tr><th>完了</th><th>未完了</th><th>接続法</th><th>命令（男単）</th><th>種類</th></tr></thead><tbody></tbody></table></div>
 <h3 id="wkArrivalTitle">「来る」の ጽ に母音はある？</h3>
 <p>最初の2例はどちらも <span class="eth">ጽኡ</span> で終わります。完了形と接続法で、<span class="eth">ጽ</span> の読みがどう変わるか比べましょう。（作例）</p>
-<p class="small kanaOpt"><b>カナの見方</b>　小さな枠は子音だけ、右上の「6」は第6段の母音を読む印です。「ʼ」は放出音、「ʔ」は喉で一瞬息を止める音です。</p>
+<p class="small kanaOpt"><b>カナの見方</b>　小書きの子音は母音なし、右上の「6」は第6段の母音を読む印です。「ʼ」は放出音、「ʔ」は喉で一瞬息を止める音です。</p>
 <div id="wkArrival"></div>
 <p class="small mut" data-fixed>語形は Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）、143–144頁の活用に従いました。主強勢は「発音」課と同じく、同書 §3.5.2 の定動詞の読み方を示しています。</p>
 <h3 id="wkDownTitle">「降りる」の w はどこにある？</h3>
@@ -1990,7 +2002,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <section class="lesson" id="L-roots" data-id="roots"><div class="wrap">
 <h2><span class="no">17</span>語根と派生</h2>
 <p class="goal">ゲエズ語の語根の多くは、3つの子音からなります。語根を選んで、母音の違いや子音の重なり、接頭辞に注目しながら、意味のつながる語を比べましょう。</p>
-<p class="small kanaOpt">枠で囲んだカナは子音だけで読みます。<sup>6</sup> は第6段の母音を読む印、<sup>ェ</sup> はアとエの中間の音を表します。<a href="#sounds">カナの読み方を見る</a></p>
+<p class="small kanaOpt">小書きのカナは子音だけで読みます。<sup>6</sup> は第6段の母音を読む印、<span data-fixed>右肩のェは Aethiopica 式の ä の印です。</span><a href="#sounds">カナの読み方を見る</a></p>
 <div class="chips" id="rtPick" role="group" aria-label="語根を選ぶ"></div>
 <div class="rootc"><div class="rcore" id="rtCore"></div><div class="rwords" id="rtWords"></div></div>
 <p class="small mut">翻字の赤い文字は、語根の子音がそのまま現れる部分です。たとえば語根の d を重ねた dd は、2文字とも赤く示します。赤い下線は強く読む母音です。</p>
@@ -2048,6 +2060,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <p><b>参考文献</b>　T. O. Lambdin, <i>Introduction to Classical Ethiopic (Geʿez)</i>, Harvard Semitic Studies 24, 1978／A. Dillmann, <i>Ethiopic Grammar</i>, 2nd ed. by C. Bezold, tr. J. A. Crichton, 1907／W. Leslau, <i>Comparative Dictionary of Geʿez</i>, 1987／Beta maṣāḥǝft（オンライン版 Dillmann 辞書）／J. Tropper &amp; R. Hasselbach-Andee, <a href="https://www.eisenbrauns.org/books/titles/978-1-57506-841-1.html" target="_blank" rel="noopener noreferrer"><i>Classical Ethiopic</i></a>, 2021, §2.3.2／K. K. Shelemay, P. Jeffery &amp; I. Monson, <a href="https://doi.org/10.1017/S0261127900000140" target="_blank" rel="noopener noreferrer">“Oral and Written Transmission in Ethiopian Christian Chant”</a>, <i>Early Music History</i> 12, 1993, pp. 55–117。</p>
 <p>聖書本文はエチオピア教会で伝承される本文に拠ります。版・写本により異同があります。進み具合、メモ、カードの記録、書き込みは、お使いのブラウザに保存されます。別の端末や別のサイトとは同期されません。</p>
 <details id="changelog"><summary>更新履歴</summary><ul>
+<li>2026-12-20　全課で Aethiopica 式の ä をア段＋右肩のェ、母音のない子音を小書きに統一。「発音」に第1・4段の対照表、「総合テスト」に百人隊長の場面の読み分け3問を追加。</li>
 <li>2026-12-19　「変換ツール」で全角空白やタブも ፡ に変換できるようにし、唇軟口蓋音の警告が出ても他の語のカナを残しました。「翼」の読み方と確認問題3問を追加。</li>
 <li>2026-12-19　「単語帳」に鳥・翼・角・枝・舟の5語と「海」の複数形を追加し、「海」の訳に「湖」を補いました。「道」の複数形を名詞課にそろえ、辞書の異綴りも検索できるようにしました。</li>
 <li>2026-12-19　「典礼のことば」で「主よ」の翻字を修正。スィグド祭の祈りで出典の表記と教材の読みを区別し、カナの枠の読み方と確認問題3問を追加。</li>
@@ -2059,7 +2072,6 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <li>2026-12-19　「動詞 1：完了形」で目的語の接尾辞が付く前の語尾変化を補い、詩編2編1節の引用を転写版に合わせました。ነገረት と ነገረተኒ をカナ・強勢付きで比べる作例と確認問題3問を追加。</li>
 <li>2026-12-19　「疑問・否定・接語」で「何」が人を指す用法をルカ5章21節で補足。ምንትኑ と ምንተኑ の母音・格・強勢を比べる例と確認問題3問を追加。</li>
 <li>2026-12-19　「前置詞と接語」で「〜から」の接語と独立形を区別し、作例にカナを追加。「地から」の書き分けを練習する表と確認問題3問を掲載。要確認は እምነ・እምኔሆሙ の強勢位置。</li>
-<li>2026-12-19　「代名詞と名詞文」で短い「この」の対格を補い、長い形と区別。「あの」の非対格と対格をカナ・強勢付きで比べる表と確認問題3問を追加。</li>
 </ul></details>
 </div></footer>
 
@@ -2192,22 +2204,24 @@ const VRE=/ā|a|u|i|e|ə|o/uy;
 /* 教材式の母音・重子音を保ったまま、伝統的な読みの目安を作る。
    文字からは第6段の母音も重子音も復元しない。 */
 const kanaMap=new Map([...CONS,...LAB].map(c=>[c.t,c]));
-const kanaKey={'ェ':'アとエの中間。エを別に読まない','6':'第6段の母音あり。数字は読まない',L:'舌先を付け、舌の両脇から息を通す',R:'舌先を弾くか震わせる',w:'唇を丸める',h:'喉から息を出す'};
+const kanaKey={'ェ':'Aethiopica 式の ä。エを別に読まない','6':'第6段の母音あり。数字は読まない',L:'舌先を付け、舌の両脇から息を通す',w:'唇を丸める',h:'喉から息を出す'};
+const smallKana={k:'ㇰ',q:'ㇰ',t:'ㇳ',ṭ:'ㇳ',s:'ㇲ',ś:'ㇲ',m:'ㇺ',f:'ㇷ',r:'ㇽ',l:'ㇽ',h:'ㇵ',ḥ:'ㇵ',ḫ:'ㇵ'};
 function kanaUnit(t,v){
 const c=kanaMap.get(t),base=c.base||t,glottal=base==='ʾ'||base==='ʿ';
-const eject=kanaMap.get(base).grp.includes('emp'),liquid=base==='l'||base==='r';
+const eject=kanaMap.get(base).grp.includes('emp');
 const tag=s=>'<sup title="'+esc(kanaKey[s])+'">'+s+'</sup>';
-const signs=(!v&&['h','ḥ','ḫ'].includes(base)?tag('h'):'')+(liquid?tag(base.toUpperCase()):'')+(eject?'<b title="喉を閉じ、口の中の空気を押し出す">ʼ</b>':'');
+const signs=(!v&&['h','ḥ','ḫ'].includes(base)?tag('h'):'')+(base==='l'?tag('L'):'')+(eject?'<b title="喉を閉じ、口の中の空気を押し出す">ʼ</b>':'');
 if(!v){
-const bare=glottal?'ʔ':({t:'ト',ṭ:'ト',d:'ド',n:'ン',y:'イ',w:'ウ',kʷ:'ク',gʷ:'グ',qʷ:'ク',ḫʷ:'フ'}[t]||K5[c.k][2]);
-return '<span class="kBare" title="子音だけ。母音を足さない">'+bare+(c.base?tag('w'):'')+signs+'</span>'}
+const bare=smallKana[base]||(glottal?'ʔ':({t:'ト',ṭ:'ト',d:'ド',n:'ン',y:'イ',w:'ウ',kʷ:'ク',gʷ:'グ',qʷ:'ク',ḫʷ:'フ'}[t]||K5[c.k][2]));
+return '<span class="kBare'+(smallKana[base]?' kSmall':'')+'" title="子音だけ。母音を足さない">'+bare+(c.base?tag('w'):'')+signs+'</span>'}
 const round=t==='w'||!!c.base;
-const open=v==='a'&&firstVowel(c)==='æ';
-const i=v==='ə'?(t==='y'||glottal?1:2):v==='a'&&round?4:{a:0,'ā':0,i:1,u:2,e:3,o:4}[v];
+/* カナの目印は翻字に対応させる。伝統発音の違いは readIPA で示す。 */
+const marked=v==='a'&&!throat(t.at(-1));
+const i=v==='ə'?(t==='y'||glottal?1:2):{a:0,'ā':0,i:1,u:2,e:3,o:4}[v];
 let k=K5[c.k][i];
 if(i===2&&['h','ḥ','ḫ'].includes(base))k+=tag('h');
 if((round&&v==='ə')||(t==='w'&&v==='u'))k+=tag('w');
-return (glottal?'ʔ':'')+k+(open?tag('ェ'):v==='ə'?tag('6'):'')+signs}
+return (glottal?'ʔ':'')+k+(marked?tag('ェ'):v==='ə'?tag('6'):'')+signs}
 function kanaWord(t,back=0){
 const s=t.toLowerCase().replace(/ǝ/g,'ə').replace(/-/g,'');
 let left=(s.match(/[auieoāə]/g)||[]).length,html='';
@@ -2233,28 +2247,33 @@ const kanaBoth=(c,v)=>'<span class="kana kInline">'+kanaUnit(c,v)+(v==='ə'?' �
 const withKana=(t,back)=>stressed(t,back)+kanaLine(t.replace(/（[男女]）$/u,''),back);
 const kanaHead=w=>kanaLine(w.t,headBack(w));
 const kanaExamples=[
+['ነገረ','nagara','彼は話した',2,[['na','「ナ」の母音をアとエの中間にします。'],['ga','ここを強く。ガの母音はアに近くなります。'],['ra','舌先を軽く弾いて「ラ」。母音は最初の字と同じです。']]],
 ['ቤት','bet','家',1,[['be','「ベ」と言います。'],['t','舌先を上の歯の裏あたりに当てて止めます。「ト」のオは言いません。']]],
 ['ምድር','mədr','地',1,[['mə','唇を閉じてから、丸めずに「ム」。右上の 6 は読みません。'],['d','「ド」の出だしだけ。オを入れずに次へ。'],['r','舌先を軽く弾くか震わせます。「ル」のウは付けません。']]],
 ['ቀደሰ','qaddasa','聖別した',2,[['qa','喉を閉じ、口の中の空気を押し出して「カ」。'],['dda','「ッ」で舌先を当てたまま少し待ち、アとエの中間の母音で「ダ」。'],['sa','「サ」も同じ中間の母音です。エを別に言いません。']]],
 ['አብ','ʾab','父',1,[['ʾa','喉で一瞬息を止めてから「ア」。'],['b','「ブ」のように両唇を閉じ、ウを足さずに終えます。']]]
 ];
 function kanaSteps(i){
-const [,,,back,parts]=kanaExamples[i];
+const [word,,,back,parts]=kanaExamples[i];
 return parts.map(([t,hint],j)=>{
 const strong=/[auieoāə]/.test(t)&&parts.slice(j).filter(([x])=>/[auieoāə]/.test(x)).length===back;
-return `<div><span>${kanaLine(t,strong?1:0)}${stressed(t,strong?1:0)}</span><span>${esc(hint)}</span></div>`}).join('')}
-const kanaHelp=`<p>カナは伝統的な読み方の一例です。赤い下線は強く読むところです。上部の「カナ」で本文の表示を切り替えられます。</p>
-<div class="kHints"><span>${kanaLine('t')}枠の中は子音だけ</span><span>${kanaLine('mə')}第6段の母音あり</span><span>${kanaLine('ma')}アとエの中間</span><span>${kanaLine('qa')}空気を押し出す</span></div>
+return `<div><span>${E(word[j])}${stressed(t,strong?1:0)}${kanaLine(t,strong?1:0)}</span><span>${esc(hint)}</span></div>`}).join('')}
+const kanaHelp=`<p><b data-fixed>Aethiopica 式の ä は、ア段のカナの右肩にェを付けて示します。</b>「エ」を後から足さず、母音を一つだけ読みます。赤い下線は主強勢です。</p>
+<table class="kCompare"><thead><tr><th scope="col">第1段</th><th scope="col">第4段</th><th scope="col">第1段の<br>母音</th></tr></thead><tbody>${['m','g','w'].map(t=>{
+const c=kanaMap.get(t);
+return `<tr>${['a','ā'].map(v=>`<td>${E(glyph(t,v))}${T(t+v)}${kanaLine(t+v)}</td>`).join('')}<td class="fpron">[${firstVowel(c)}]</td></tr>`}).join('')}</tbody></table>
+<p class="small">右肩のェが同じでも、伝統的な読みでは ${E('መ')} はアとエの中間、${E('ገ')} はア寄り、${E('ወ')} は唇を丸めてオ寄りです。<span data-fixed>教材式ではこの3字の母音を a、第4段を ā と書きます。喉音の直後では Aethiopica 式の第1段も a なので、ェは付きません。</span></p>
+<div class="kHints"><span>${kanaLine('t')}小書きは子音だけ</span><span>${kanaLine('mə')}第6段の母音あり</span><span>${kanaLine('ma')}<span data-fixed>ä の印</span></span><span>${kanaLine('qa')}空気を押し出す</span></div>
 <p><b>単語を選んで、音を順にたどりましょう。</b></p>
 <div class="kSamples" role="group" aria-label="カナを分けて読む単語">${kanaExamples.map(([g,t,j,b],i)=>`<button type="button" aria-pressed="${i===0}">${E(g)} ${esc(j)}<br>${stressed(t,b)}${kanaLine(t,b)}</button>`).join('')}</div>
 <div class="kSteps" aria-live="polite" aria-atomic="true">${kanaSteps(0)}</div>
 <ul>
-<li><b>小さな枠</b>　${kanaUnit('t','')} は「ト」の最初の子音だけです。舌先を上の歯の裏あたりに当て、オを足しません。「地」の ${kanaUnit('d','')}${kanaUnit('r','')} も、ドとルの間に母音を入れません。</li>
+<li><b>小書きの子音</b>　${kanaUnit('t','')} は「ト」の最初の子音だけです。舌先を上の歯の裏あたりに当て、オを足しません。「地」の ${kanaUnit('d','')}${kanaUnit('r','')} も、ドとルの間に母音を入れません。</li>
 <li><b>右上のェと 6</b>　${kanaUnit('m','a')} の母音はアとエの中間、${kanaUnit('m','ə')} の 6 は第6段の母音を読む印です。ふつうは唇を丸めずにウと言ってみましょう。声門閉鎖の後などではイ、唇を丸める音の後ではウに近くなることがあります。右肩の印は別の音節として読みません。第4段も一律には伸ばしません。</li>
-<li><b>詰める音と放出音</b>　ッでは次の子音の構えで息を止め、少し長く保ちます。ほかの重子音は枠の中の子音を次の同じ子音まで保ちます。${kanaUnit('q','a')} の <b>ʼ</b> は喉を閉じて口の中の空気を押し出す印です。<b>ʔ</b> は喉で一瞬息を止めます。語末では聞こえないこともあります。</li>
-<li><b>舌と唇</b>　${kanaUnit('l','ā')} は舌先を付けて脇から息を通し、${kanaUnit('r','ā')} は舌先を弾くか震わせます。小さな w は唇を丸める印です。${kanaUnit('h','u')} は喉から息を出す音、${kanaUnit('f','u')} は上の歯を下唇に近づける音です。枠の中の ${kanaUnit('m','')} は両唇を閉じ、${kanaUnit('n','')} は舌先を上の歯茎に付けて、鼻から息を出します。</li>
+<li><b>詰める音と放出音</b>　ッでは次の子音の構えで息を止め、少し長く保ちます。ほかの重子音は小書きの子音を次の同じ子音まで保ちます。${kanaUnit('q','a')} の <b>ʼ</b> は喉を閉じて口の中の空気を押し出す印です。<b>ʔ</b> は喉で一瞬息を止めます。語末では聞こえないこともあります。</li>
+<li><b>舌と唇</b>　${kanaUnit('l','ā')} は舌先を付けて脇から息を通し、${kanaUnit('r','ā')} は舌先を弾くか震わせます。ラ行で L の付かないものが r です。小さな w は唇を丸める印です。${kanaUnit('h','u')} は喉から息を出す音、${kanaUnit('f','u')} は上の歯を下唇に近づける音です。小書きの ${kanaUnit('m','')} は両唇を閉じ、${kanaUnit('n','')} は舌先を上の歯茎に付けて、鼻から息を出します。</li>
 </ul>
-<p class="small mut" data-fixed>記号は本教材独自のものです。母音の長さや前後の音による揺れは簡略化しています。例えば ቤት の「ベ」は「ビェ」に近く聞こえることもあります。音価の参照先　Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）、25–27、31–32頁。</p>`;
+<p class="small mut" data-fixed>記号は本教材独自のものです。母音の長さや前後の音による揺れは簡略化しています。例えば ቤት の「ベ」は「ビェ」に近く聞こえることもあります。音価の参照先　Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）、25–27、31–32頁。例語 ነገረ は同書110–111頁、強勢は §3.5。翻字は <a href="https://journals.sub.uni-hamburg.de/toc-aethiopica/Miscellaneous/Aethiopica_Transliteration.pdf">Aethiopica 翻字表</a>。</p>`;
 for(const root of $$('#kanaNotes,#kanaGuide')){
 root.innerHTML=kanaHelp;
 const samples=$$('.kSamples button',root);
@@ -2420,6 +2439,9 @@ const GQ={
 ordKingForm:{prompt:`「天の国」と「あなたの国」で「国」に当たる語の5字目は、順にどれですか。${kingRef}`,opts:['ተ → ት','ት → ተ','ት → ት','ተ → ተ'].map(E),ans:0,ex:`${E('መንግሥተ ሰማያት')} の最初の語は第1段の ${E('ተ')} で終わります。${E('መንግሥትከ')} では ${E('ከ')} の前に第6段の ${E('ት')} があります。`},
 ordKingTail:{prompt:`${E('መንግሥትከ')}「あなたの国」の末尾3字 ${E('ሥትከ')} をどう読みますか。${kingRef}`,opts:['śtəka','śətka','śtka','śətəka'].map(T),ans:0,ex:`${E('ሥ')} ${T('ś')} ＋ ${E('ት')} ${T('tə')} ＋ ${E('ከ')} ${T('ka')}。語全体では ${stressed('mangəśtəka',2)} です。`},
 ordKingBoth:{prompt:`${E('መንግሥተ')} と ${E('መንግሥትከ')} の両方で、母音 ${T('ə')} を伴う第6段の字はどれですか。${kingRef}`,opts:['ግ','ን','ሥ','ት'].map(E),ans:0,ex:`どちらも最初の4字は ${E('መንግሥ')} ${T('mangəś')} です。${E('ን')} と ${E('ሥ')} は子音だけ、${E('ግ')} は ${T('gə')} と読みます。`},
+pairWa:{prompt:`命令に続く ${E('ወየሐውር')}・${E('ወይመጽእ')}・${E('ወይገብር')} に共通する最初の1字の翻字はどれですか。${pairSource}`,opts:['wa','wā','wo','wə'].map(T),ans:0,ex:`${E('ወ')} は第1段の ${T('wa')}「そして」です。<span class="kanaOpt">${kanaLine('wa')} の右肩のェが目印です。</span>オに近く聞こえても、第7段の ${E('ዎ')} とは区別します。`},
+pairOrders:{prompt:`${E('ነዓ')}「来い」と ${E('ግበር')}「せよ」で、最初の字の段は順にどれですか。${pairSource}`,opts:['第1段・第6段','第6段・第1段','第1段・第1段','第6段・第6段'],ans:0,ex:`${E('ነ')} は ${T('na')}、${E('ግ')} はここでは ${T('gə')} です。${withKana('naʿā',2)} と ${withKana('gəbar',2)} を比べましょう。`},
+pairGo:{prompt:`${E('ሑር ወየሐውር')}「行け」「すると彼は行く」。両方の語末にある ${E('ር')} をここではどう読みますか。${pairSource}`,opts:['どちらも子音だけ','最初の語だけ母音あり','後の語だけ母音あり','どちらも母音あり'],ans:0,ex:`${withKana('ḥur',1)} と ${withKana('wa-yaḥawwər',2)} はともに子音 ${T('r')} で終わります。後の語の最後の母音 ${T('ə')} は、直前の ${E('ው')} に対応します。`},
 pairNi:{prompt:`マタイ　${E('ወለካልኡኒ ነዓ')}<br>ルカ　${E('ወለካልኡ ነዓ')}<br>「別の人に」の部分で、マタイだけにある接語はどれですか。${pairSource}`,opts:['ኒ','ወ','ለ','ኡ'].map(E),ans:0,ex:`両方にある ${E('ወለካልኡ')} の後ろに、マタイでは ${E('ኒ')} ${T('-ni')} が付きます。「別の人にも」と、先に命じた人にもう一人を加えています。`},
 pairCall:{prompt:`${E('ነዓ ወይመጽእ')} のうち、百人隊長の命令を受けた人の行動を述べる部分はどれですか。${pairSource}`,opts:['ይመጽእ','ነዓ','ወ','ይ'].map(E),ans:0,ex:`${E('ነዓ')} は「来い」という呼びかけです。${E('ወ')}「そして」に続く ${E('ይመጽእ')} ${stressed('yəmaṣṣəʾ',2)} が「彼は来る」を表します。語頭の ${E('ይ')} だけでは動作の内容は分かりません。`},
 pairServant:{prompt:`${E('ወለገብርየኒ ግበር ከመዝ')}<br>最初の語に含まれる ${E('ገብር')} と、次の語 ${E('ግበር')} の意味を順に選びましょう。${pairSource}`,opts:['しもべ ／ せよ','せよ ／ しもべ','しもべ ／ 彼は行う','彼は行う ／ せよ'],ans:0,ex:`「私のしもべにも『このようにせよ』と言う」という場面です。名詞 ${E('ገብር')} ${stressed('gabr',1)} と命令形 ${E('ግበር')} ${stressed('gəbar',2)} では、最初の2字の段が第1・第6から第6・第1に入れ替わります。`},
@@ -2455,7 +2477,7 @@ sndFinal:{prompt:`${E('ሰብእ')}「人々」を朗読したとき、語末の
 sndTopic:{prompt:`${E('ንጉሥሰ')}「王はというと」で、この課の読み方ではどの字に主強勢を置きますか。`,opts:['ሰ','ሥ','ጉ','ን'].map(E),ans:0,ex:`${stressed('nəguśə-ssa',1)} の最後の ${E('ሰ')} です。直前の ${E('ሥ')} は ${T('śə')}、接語の ${E('ሰ')} は ${T('ssa')} と読みます。<br><span data-fixed>Tropper &amp; Hasselbach-Andee（2021）§3.5.2, 38頁。</span>`},
 sndAcc:{prompt:`${E('ንጉሥ')}「王」と ${E('ንጉሠ')}「王を」で、主強勢を置く字は順にどれですか。`,opts:['ጉ・ጉ','ጉ・ሠ','ን・ጉ','ን・ን'].map(E),ans:0,ex:`${stressed('nəguś',1)} に対格の ${T('-a')} が付いて ${stressed('nəguśa',2)} になっても、主強勢は ${E('ጉ')} の ${T('u')} に残ります。`},
 numFThree:{prompt:`女性名詞を数える表で、${E('ሠላስ')}「3」を対格にするとどうなりますか。`,opts:['ሠላሰ','ሠላስ','ሠለስቱ','ሠለስተ'].map(E),ans:0,ex:`${stressed('śalās',1)} の最後の ${E('ስ')} は子音だけです。対格の ${E('ሠላሰ')} ${stressed('śalāsa',1)} では、最後の ${E('ሰ')} に母音があります。`},
-numFSix:{prompt:`女性名詞を数える表の ${E('ስሱ')}「6」で、重ねて読む子音を翻字に反映したものはどれですか。`,opts:['səssu','səsu','səssə','səstu'].map(T),ans:0,ex:`${stressed('səssu',1)} です。最初の ${E('ስ')} は ${T('sə')}、次の ${E('ሱ')} はここでは ${T('ssu')} と読みます。<span class="kanaOpt">カナの枠の中の「ス」ではウを入れず、歯の間から息を出し続けて次の「ス」につなげます。</span><br><span data-fixed>Tropper &amp; Hasselbach-Andee（2021）100頁、注108。</span>`},
+numFSix:{prompt:`女性名詞を数える表の ${E('ስሱ')}「6」で、重ねて読む子音を翻字に反映したものはどれですか。`,opts:['səssu','səsu','səssə','səstu'].map(T),ans:0,ex:`${stressed('səssu',1)} です。最初の ${E('ስ')} は ${T('sə')}、次の ${E('ሱ')} はここでは ${T('ssu')} と読みます。<span class="kanaOpt">小書きの「ㇲ」ではウを入れず、歯の間から息を出し続けて次の「ス」につなげます。</span><br><span data-fixed>Tropper &amp; Hasselbach-Andee（2021）100頁、注108。</span>`},
 numFSame:{prompt:'女性名詞を数える表で、二つとも対格で形が変わらない組はどれですか。',opts:['7 と 9','3 と 7','4 と 9','3 と 5'],ans:0,ex:`「7」は ${E('ሰብዑ')} ${stressed('sabʿu',1)}、「9」は ${E('ትስዑ')} ${stressed('təsʿu',1)}。対格でも両方の語の最後は ${E('ዑ')} のままです。`},
 numOneAcc:{prompt:`男性名詞を数える「1」${E('አሐዱ')} の対格はどれですか。`,opts:['አሐደ','አሐዱ','አሐቲ','አሐተ'].map(E),ans:0,ex:`${stressed('ʾaḥadu',1)} の最後の ${E('ዱ')} が ${E('ደ')} に変わり、${E('አሐደ')} ${stressed('ʾaḥada',1)} になります。女性形の対格は ${E('አሐተ')} ${stressed('ʾaḥatta',1)} です。`},
 numFive:{prompt:`男性名詞を数える表で「5」の対格 ${E('ኀምስተ')} のうち、第6段の母音を読む字はどれですか。`,opts:['ም','ስ','ም と ስ の両方','どちらも母音なし'],ans:0,ex:`${stressed('ḫaməsta',1)} の ${E('ም')} は ${T('mə')}、${E('ስ')} は子音 ${T('s')} だけです。`},
@@ -2595,7 +2617,7 @@ rel2:{prompt:`${E('ብፁዓን ፡ እለ ፡ ይላሕዉ ፡ ይእዜ')}<spa
 rel3:{prompt:`${E('መጽሐፍ ፡ ዘጸሐፎ ፡ ንጉሥ')}「王が書いた書物」（作例）の ${E('ጸሐፎ')} ${stressed('ṣaḥafo',1)} の語末 -o が指すのは？`,opts:['先行詞の「書物」（それを）','主語の「王」','書いた回数','否定'],ans:0,ex:'語末の -o は「それを」に当たり、先行詞の「書物」をもう一度指します。'}});
 Object.assign(GQ,{
 pfSheForm:{prompt:`${E('ነገረት')}「彼女は告げた」に「私に」を付けた形を選びましょう（作例）。`,opts:['ነገረተኒ','ነገረኒ','ነገሩኒ','ነገራኒ'].map(E),ans:0,ex:`${E('ነገረተኒ')} ${stressed('nagarata-nni',2)}。3人称女性単数を示す ${T('-at')} が、接尾辞の前で ${T('-ata-')} に変わります。`},
-pfSheRead:{prompt:`${E('ነገረተኒ')}「彼女は私に告げた」（作例）の最後の2字 ${E('ተኒ')} を、第13課の作例と同じ方式で翻字すると？`,opts:['ta-nni','t-ni','ta-ni','tə-nni'].map(T),ans:0,ex:`${E('ተ')} は第1段の ${T('ta')}。続く ${E('ኒ')} はここでは ${T('nni')} です。<span class="kanaOpt">枠内の「ン」から「ニ」へ、鼻に息を通したままつなげます。</span>`},
+pfSheRead:{prompt:`${E('ነገረተኒ')}「彼女は私に告げた」（作例）の最後の2字 ${E('ተኒ')} を、第13課の作例と同じ方式で翻字すると？`,opts:['ta-nni','t-ni','ta-ni','tə-nni'].map(T),ans:0,ex:`${E('ተ')} は第1段の ${T('ta')}。続く ${E('ኒ')} はここでは ${T('nni')} です。<span class="kanaOpt">小書きの「ン」から「ニ」へ、鼻に息を通したままつなげます。</span>`},
 pfSheStress:{prompt:`「彼女は告げた」${E('ነገረት')} と「彼女は私に告げた」${E('ነገረተኒ')}（作例）で、強く読む母音を含む字は順にどれですか。`,opts:['ገ → ተ','ረ → ተ','ገ → ኒ','ረ → ኒ'].map(E),ans:0,ex:`${stressed('nagarat',2)} は3音節、${stressed('nagarata-nni',2)} は5音節。後ろから2音節目を数えると、前者では ${E('ገ')}、後者では ${E('ተ')} です。`},
 pfTwin:{prompt:`${E('ነገራ')} （作例）に <span data-fixed>tell.PF.3SG.M-3SG.F</span> とグロスが付いています。話し手 → 聞き手の順で選びましょう。`,opts:['彼 → 彼女','彼女 → 彼','彼女たち → 彼','彼 → 彼女たち'],ans:0,ex:`<span data-fixed>3SG.M</span> は主語の「彼」、ハイフンの後の <span data-fixed>3SG.F</span> は「彼女に」です。最後の ${E('ራ')} に強勢を置いて ${stressed('nagarā',1)} と読みます。`},
 pfTwinStress:{prompt:`${E('ነገራ')} を「彼女たちは話した」「彼は彼女に告げた」（作例）の順に読むと、強勢はどの字の母音に置きますか。`,opts:['ገ → ራ','ራ → ገ','ገ → ገ','ራ → ራ'].map(E),ans:0,ex:`前者は ${stressed('nagarā',2)} で後ろから2音節目、後者は ${stressed('nagarā',1)} で最後の音節です。綴りは同じです。`},
@@ -2697,7 +2719,7 @@ ltBare:{prompt:`「ひれ伏そう」${E('ንስግድ')} の4字のうち、こ
 ltSplit:{prompt:`${E('ሃሌ ፡ ሉያ')} の語区切り ${E('፡')} は、もとのヘブライ語のどこに当たりますか。<br><span class="small mut" data-fixed>Dillmann 辞書（Beta maṣāḥǝft 版）、ሃሌሉያ の項</span>`,opts:['「ほめたたえよ」の途中','「ほめたたえよ」と「ヤハ」の間','「ヤハ」の途中','「ヤハ」の直後'],ans:0,ex:`ヘブライ語は <span data-fixed>hallelū</span>「ほめたたえよ」＋ <span data-fixed>yāh</span>「ヤハ」。${E('ሉ')} はまだ前の語に当たる部分なので、ゲエズ語の区切りは一音節早い。`}
 });
 Object.assign(GQ,{
-toolBare:{prompt:`${T('g')} と ${T('gə')} を別々に入力しました。どちらも ${E('ግ')} になりましたが、カナの「グ」が小さな枠に入るのはどちらですか。`,opts:[T('g')+' だけ',T('gə')+' だけ','両方','どちらも枠なし'],ans:0,ex:`枠は母音を足さない印です。${T('g')} は子音だけ、${T('gə')} は第6段の母音付きです。<span class="kana kInline">母音付きは ${kanaUnit('g','ə')}、子音だけなら ${kanaUnit('g','')} です。</span>`},
+toolBare:{prompt:`${T('g')} と ${T('gə')} を別々に入力しました。どちらも ${E('ግ')} になりましたが、カナの「グ」が小書きになるのはどちらですか。`,opts:[T('g')+' だけ',T('gə')+' だけ','両方','どちらも普通の大きさ'],ans:0,ex:`小書きは母音を足さない印です。${T('g')} は子音だけ、${T('gə')} は第6段の母音付きです。<span class="kana kInline">母音付きは ${kanaUnit('g','ə')}、子音だけなら ${kanaUnit('g','')} です。</span>`},
 toolCap:{prompt:`大文字の代用キーがオンです。先頭の D を残したまま ${T('Dāwit')} を貼り付け、${E('ዳዊት')} に変換したいときは、どの設定にしますか。`,opts:['大文字の代用キーをオフにする','大文字の代用キーをオンにする','語の区切りだけをオンにする','カナだけをオフにする'],ans:0,ex:`代用キーがオンだと <span data-fixed class="tr">D</span> は ${T('ṣ́')} を表します。オフなら小文字の ${T('d')} と同じ扱いです。`},
 toolRepeat:{prompt:`入力練習で ${T('dda')} と ${T('dada')} をこの順に変換すると、結果はどうなりますか。`,opts:['ደ ／ ደደ','ደደ ／ ደ','ድደ ／ ደደ','ደ ／ ደ'].map(E),ans:0,ex:`最初の入力では ${T('dd')} を一つの字で表します。次の入力では最初の ${T('d')} の後にも母音があるので、${E('ደ')} を2字書きます。`},
 toolRead:{prompt:`創世記の ${E('ገብረ')}「造った」を機械的に変換すると ${T('gabəra')} になります。実際の読みはどれですか。<br><span class="small mut" data-fixed>創世記 1:1（R. HaCohen 電子版）</span>`,opts:[T('gabra'),T('gabəra'),T('gābra'),T('gabrā')],ans:0,ex:`第6段の ${E('ብ')} はここでは b だけです。仮に入った ${T('ə')} を取ると、${stressed('gabra',2)} になります。`},
@@ -2720,7 +2742,7 @@ wrG6:{prompt:`母音を伴わない ${T('gʷ')} を書くには、どの字を�
 wrG:{prompt:`第1段の ${E('ገ')} を、同じ行の第4段に書き換えるとどれですか。`,opts:['ጋ','ገ','ጌ','ጎ'].map(E),ans:0,ex:`第1段は ${E('ገ')} ${T('ga')}、第4段は ${E('ጋ')} ${T('gā')} です。第5段の ${E('ጌ')} ${T('ge')}、第7段の ${E('ጎ')} ${T('go')} とも比べてみましょう。`},
 wrH:{prompt:`${E('ሐ')} の行の第4段はどれですか。行と段の両方に注目しましょう。`,opts:['ሓ','ሐ','ሃ','ኃ'].map(E),ans:0,ex:`<span data-fixed>第1段の ${E('ሐ')} と第4段の ${E('ሓ')} は、Aethiopica 式ではどちらも ḥa です。教材式では ḥa と ḥā に書き分けます。</span> ${E('ሃ')} は ${E('ሀ')} の行、${E('ኃ')} は ${E('ኀ')} の行です。`},
 wrM:{prompt:`母音を付けずに子音 ${T('m')} だけを書きたいとき、どの字を使いますか。`,opts:['ም','መ','ሙ','ሞ'].map(E),ans:0,ex:`第6段の ${E('ም')} です。${T('mə')} と読む場合も ${T('m')} だけの場合も、同じ字を書きます。${E('መ')} は ${T('ma')}、${E('ሙ')} は ${T('mu')}、${E('ሞ')} は ${T('mo')} です。`}});
-const CHECKS={test:['pairNi','pairCall','pairServant'],words:['vocMonth','vocMountain','vocDay'],start:['startG','startAyn','startZ','startBare','startSu','startCompare'],write:['wrG','wrH','wrM','wrQe','wrXi','wrG6','wrSi','wrTse','wrT6'],tools:['toolBare','toolCap','toolRepeat','toolRead','toolDouble','toolPunct','toolFourth','toolLab','toolEar','toolSpace','toolRound','toolWingRead'],reading:['rdObjects','rdPersons','rdSpeech','rdThrough','rdPart','rdNone','rdO','rdEarth','rdInherit'],drill:['dr1','dr2','dr3','drEarth','drHoly','drStress','drGut','drEnd','drDouble','drGbrLast','drGbrMid','drGbrFirst'],memory:['mm1','mm2','mm3','mmJohn','mmPeter','mmPaul','mmLoop','mmFoot','mmStroke','mmEgypt','mmChrist','mmCount'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ','wkPrayNum','wkPrayPerson','wkPrayImp','wkDownW','wkDownNeg','wkDownR','wkArriveSix','wkArriveFirst','wkArriveBeat'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish','ipDo','ipBanQ','ipDoubleB','ipInvite','ipNunSound','ipNunRoot','ipFemWho','ipFemG','ipFemBeat'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj','pfMake','pfPair','pfBeat','pfTwin','pfTwinStress','pfHim','pfSheForm','pfSheRead','pfSheStress'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse','relFront','relEarth','relSky','relPluralEnd','relPluralF','relPluralMatch','relHisName','relNamePair','relNameStress'],abugida:['six','abug','gem','ordName','ordN','ordTwin','ordBase','ordB','ordM','ordKingForm','ordKingTail','ordKingBoth'],fidel:['fl1','fl2','fl3','flPair','flLab','flBare','flKi','flGa','flQ6','flMark','flPha','flDouble'],sounds:['hm','ej','o4','sndW','sndR','sndAcc','sndPlace','sndFinal','sndTopic','sndOneStress','sndOneFem','sndOneVowels'],numbers:['hund','wsep','num','num11','numScale','numThree','numOrder','numCase','numPara','numOneAcc','numFive','numObj','numFThree','numFSix','numFSame'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner','nounHands','nounQueens','nounRoad','nounRoyal','nounKantu','nounContext','nounCity','nounPath','nounQueenT'],pronouns:['pro','cop','suf','proCase','proThis','proClause','proAccM','proHouse','proPsalm','proNearM','proNearF','proNearStress','proFarM','proFarRead','proFarStress'],preps:['wa','za','em','ppSpace','ppCase','ppTopic','ppMe','ppHim','ppPoss','ppBaMe','ppBaHouse','ppBaHer','ppFromM','ppFromN','ppFromSuf'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings','adjQueen','adjOrder','adjPredQ','adjCityQ','adjGreatQ','adjMeekQ','adjLandQ','adjLandRead','adjLandAltQ'],questions:['q1','q2','q3','qWho','qStop','qWater','qObject','qFind','qTimes','qNegJoin','qNegRead','qNegStress','qNuVowel','qNuPerson','qNuCase'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow','rtBirthQ','rtLamed','rtBlessQ','rtShowQ','rtRootQ','rtMutual','rtKings','rtQueen','rtAssim'],liturgy:['l1','l2','l3','l4','l5','l6','ltCall','ltVoc','ltSplit','ltReply','ltHoly','ltPair','ltSubject','ltAnd','ltShared','ltSpeak','ltWa','ltBare']};
+const CHECKS={test:['pairNi','pairCall','pairServant','pairWa','pairOrders','pairGo'],words:['vocMonth','vocMountain','vocDay'],start:['startG','startAyn','startZ','startBare','startSu','startCompare'],write:['wrG','wrH','wrM','wrQe','wrXi','wrG6','wrSi','wrTse','wrT6'],tools:['toolBare','toolCap','toolRepeat','toolRead','toolDouble','toolPunct','toolFourth','toolLab','toolEar','toolSpace','toolRound','toolWingRead'],reading:['rdObjects','rdPersons','rdSpeech','rdThrough','rdPart','rdNone','rdO','rdEarth','rdInherit'],drill:['dr1','dr2','dr3','drEarth','drHoly','drStress','drGut','drEnd','drDouble','drGbrLast','drGbrMid','drGbrFirst'],memory:['mm1','mm2','mm3','mmJohn','mmPeter','mmPaul','mmLoop','mmFoot','mmStroke','mmEgypt','mmChrist','mmCount'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ','wkPrayNum','wkPrayPerson','wkPrayImp','wkDownW','wkDownNeg','wkDownR','wkArriveSix','wkArriveFirst','wkArriveBeat'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish','ipDo','ipBanQ','ipDoubleB','ipInvite','ipNunSound','ipNunRoot','ipFemWho','ipFemG','ipFemBeat'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj','pfMake','pfPair','pfBeat','pfTwin','pfTwinStress','pfHim','pfSheForm','pfSheRead','pfSheStress'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse','relFront','relEarth','relSky','relPluralEnd','relPluralF','relPluralMatch','relHisName','relNamePair','relNameStress'],abugida:['six','abug','gem','ordName','ordN','ordTwin','ordBase','ordB','ordM','ordKingForm','ordKingTail','ordKingBoth'],fidel:['fl1','fl2','fl3','flPair','flLab','flBare','flKi','flGa','flQ6','flMark','flPha','flDouble'],sounds:['hm','ej','o4','sndW','sndR','sndAcc','sndPlace','sndFinal','sndTopic','sndOneStress','sndOneFem','sndOneVowels'],numbers:['hund','wsep','num','num11','numScale','numThree','numOrder','numCase','numPara','numOneAcc','numFive','numObj','numFThree','numFSix','numFSame'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner','nounHands','nounQueens','nounRoad','nounRoyal','nounKantu','nounContext','nounCity','nounPath','nounQueenT'],pronouns:['pro','cop','suf','proCase','proThis','proClause','proAccM','proHouse','proPsalm','proNearM','proNearF','proNearStress','proFarM','proFarRead','proFarStress'],preps:['wa','za','em','ppSpace','ppCase','ppTopic','ppMe','ppHim','ppPoss','ppBaMe','ppBaHouse','ppBaHer','ppFromM','ppFromN','ppFromSuf'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings','adjQueen','adjOrder','adjPredQ','adjCityQ','adjGreatQ','adjMeekQ','adjLandQ','adjLandRead','adjLandAltQ'],questions:['q1','q2','q3','qWho','qStop','qWater','qObject','qFind','qTimes','qNegJoin','qNegRead','qNegStress','qNuVowel','qNuPerson','qNuCase'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow','rtBirthQ','rtLamed','rtBlessQ','rtShowQ','rtRootQ','rtMutual','rtKings','rtQueen','rtAssim'],liturgy:['l1','l2','l3','l4','l5','l6','ltCall','ltVoc','ltSplit','ltReply','ltHoly','ltPair','ltSubject','ltAnd','ltShared','ltSpeak','ltWa','ltBare']};
 
 /* ---------- lessons & routing ---------- */
 const LES=[['start','はじめに','このサイトの使い方と、ゲエズ語の基本'],['abugida','文字のしくみ','子音＋母音で1文字、7つの段'],['fidel','文字表','26子音×7段を押して確かめる'],['memory','文字の覚え方','8つのこつで182字を覚える'],['write','文字を書こう','なぞって・見て書いて手で覚える'],['drill','読みの練習','文字と単語を読む・書くクイズ'],['sounds','発音','伝統的発音と再建音'],['numbers','数字と句読点','፩ ፪ ፫ と ፡ ።、数字変換'],['nouns','名詞','性・数・格と「〜の」'],['adjectives','形容詞と一致','性と数をそろえる'],['pronouns','代名詞と名詞文','「私・あなた・彼」と「AはB」'],['preps','前置詞と接語','ወ ዘ ለ በ などくっつく語'],['questions','疑問・否定・接語','誰・何・なぜ、〜ではない'],['perfect','動詞 1 完了形','語根と10の人称形'],['imperfect','動詞 2 未完了形ほか','現在・未来、願い、命令'],['weak','動詞 3 いろいろな動詞','中空・弱子音・喉音の動詞'],['relative','関係節','ዘ・እንተ・እለ で名詞を説明する'],['roots','語根と派生','3子音から広がる語の家族'],['reading','読んでみよう','創世記・詩編・福音書・主の祈り'],['liturgy','典礼のことば','いまも唱えられる祈りの言葉'],['words','単語帳','基本語彙のフラッシュカード'],['tools','変換ツール','ローマ字 ⇄ ゲエズ文字'],['test','総合テスト','12問で力試し']];
@@ -3023,7 +3045,7 @@ ppShow();
 /* ---------- 9 & 10: verbs ---------- */
 const conjRows=(v,f)=>PERS.map((p,i)=>{const x=form(v,f,i);return x?`<tr><td>${p.ja}</td><td>${E(toFidel(x.lat))}</td><td><span><span class="tr">${markStress(x.lat,f==='pf'&&p.k==='2fp'?1:2,x.seg)}</span>${kanaLine(x.lat,f==='pf'&&p.k==='2fp'?1:2)}</span></td><td class="small mut">${p.gl}</td></tr>`:''}).join('');
 $('#pfObject').innerHTML=[
-{w:[['ነገረኒ','nagara-nni','彼が告げた＋私に','tell.PF.3SG.M-1SG']],ja:'彼は私に告げた。',n:`${E('ነገረ')} の語尾 ${T('-a')} に続くのは重子音で始まる ${T('-nni')} です。<span class="kanaOpt">カナの枠内の「ン」から「ニ」まで、舌先を上の歯の裏に当てたまま鼻に息を通しましょう。</span>`},
+{w:[['ነገረኒ','nagara-nni','彼が告げた＋私に','tell.PF.3SG.M-1SG']],ja:'彼は私に告げた。',n:`${E('ነገረ')} の語尾 ${T('-a')} に続くのは重子音で始まる ${T('-nni')} です。<span class="kanaOpt">小書きの「ン」から「ニ」まで、舌先を上の歯の裏に当てたまま鼻に息を通しましょう。</span>`},
 {w:[['ነገሩኒ','nagaru-ni','彼らが告げた＋私に','tell.PF.3PL.M-1SG']],ja:'彼らは私に告げた。',n:`${E('ነገሩ')} の語尾 ${T('-u')} に続く ${T('-ni')} の n は重ねません（作例）。`}
 ].map(ilEx).join('');
 $('#pfShe').innerHTML=[
@@ -3193,7 +3215,7 @@ const LT=[
 ['ቅዱስ','qəddus','聖なる','holy','መንፈስ ቅዱስ は「聖なる霊」。全文訳は底本の英訳に合わせ、前の二句と同じく「聖なる方」と補いました。']
 ],pts:['司祭は「ひとり」、会衆は「まことに」で各句を始めます。最初の語を隠して、残りの語が同じ順に並ぶことを確かめてみましょう。','第1句の አብ ቅዱስ は、司祭の句では「聖なる父」、会衆の応答では「父は聖なる方だ」と読み分けます。','<span data-fixed>語義の参照　Dillmann, <i>Lexicon linguae Aethiopicae</i>（Beta maṣāḥǝft 版）、አማን の項。</span>']},
 {id:'pas',title:'復活の讃歌（冒頭）',src:'エチオピア正教会で、復活祭（ፋሲካ）の季節に説教の始めや挨拶の前などに唱えられる讃歌。本文はエチオピア正教会のマヒベレ・キドゥサンの記事「<a data-fixed class="eth" href="https://eotcmk.org/a/ክርስቶስ-ተንሥአ-እሙታን/">ክርስቶስ ተንሥአ እሙታን</a>」（eotcmk.org 版）冒頭の4句。語区切りと句読点を補った。この4句のあと「平和。今からは喜びと平和となった」と続く。',line:'ክርስቶስ ፡ ተንሥአ ፡ እሙታን ፤ በዐቢይ ፡ ኃይል ፡ ወሥልጣን ፤ አሰሮ ፡ ለሰይጣን ፤ አግዐዞ ፡ ለአዳም ፤',ja:'キリストは死者のうちからよみがえった。大いなる力と権威をもって、サタンを縛り、アダムを解き放った。',w:[['ክርስቶስ','Krəstos','キリストは','Christ','ギリシア語 Χριστός から'],['ተንሥአ','tanśəʾa','よみがえった','rise.PF.3SG.M','ta- で始まる語幹の完了形。ትንሣኤ tənśāʾe「復活」と同じ語根'],['እሙታን','ʾəm-mutān','死者のうちから','from-dead.PL','እም ʾəm- ＋ ሙታን mutān。mm の重なりは文字に出ない'],['በዐቢይ','ba-ʿabiy','大いなる','with-great','በ ba-「〜で・〜をもって」＋ ዐቢይ ʿabiy「大きい」。形容詞が名詞の前にある'],['ኃይል','ḫāyl','力','power','「力」。第1段で ኀይል ḫayl とも綴る（喉音の後の第1段と第4段は伝統的発音で同じに読まれるため、綴りが揺れる）'],['ወሥልጣን','wa-śəlṭān','そして権威','and-authority','ወ「そして」が ኃይል「力」と ሥልጣን「権威」をつなぎます。聖体礼儀の ወልድ「子」の ወ と比べましょう。'],['አሰሮ','ʾasaro','縛った','bind.PF.3SG.M-3SG.M','አሰረ ʾasara「彼は縛った」の語末が -a から -o に変わり、「彼を」という目的語も示す。その相手を後ろの ለሰይጣን で明示する'],['ለሰይጣን','la-sayṭān','サタンを','OBJ-Satan','予告された目的語を ለ で示す'],['አግዐዞ','ʾagʿazo','解き放った','set.free.PF.3SG.M-3SG.M','አግዐዘ ʾagʿaza「自由にする」（頭の ʾa- は使役語幹の印）＋ 目的語 -o'],['ለአዳም','la-ʾAdām','アダムを','OBJ-Adam','ここでも目的語を -o で予告し、ለ で示す']],pts:['目的語を先に示す -o が指すのは、አሰሮ ではサタン、አግዐዞ ではアダム。どちらも完了形の3人称男性単数に「彼を」が付いた形で、語末の -o に強勢を置く（<span data-fixed>Tropper &amp; Hasselbach-Andee 2021, p. 116</span>）','重子音が書かれない例：እሙታን = ʾəm-mutān','በ ba- は場所「〜で」のほか、手段・様子「〜をもって」も表す']},
-{id:'sigd',title:'ベタ・イスラエルの祈り',src:'<span data-fixed>スィグド祭の朝の祈り（Open Siddur Project 版）。<a href="https://opensiddur.org/prayers/lunisolar/pilgrimage/sigd/neu-nesegede-come-let-us-bow-in-geez-with-vocalized-hebrew-and-english-translation/">第5の祈り</a>と<a href="https://opensiddur.org/prayers/lunisolar/pilgrimage/sigd/yitbarek-egziabher-blessed-be-yhvh-in-geez-with-vocalized-hebrew-and-english-translation/">第3の祈り</a>の題にある冒頭句を、この順に並べました。句点は教材で補いました。</span>',line:'ንዑ ፡ ንስግድ ።\nይትባረክ ፡ እግዚአብሔር ።',ja:'来なさい、ひれ伏そう。神はほめたたえられよ。',w:[['ንዑ','nəʿu','来なさい','come.IMP.2PL.M','男性複数に呼びかける命令形。男性単数に対しては ነዓ naʿā。「来る」の完了形 መጽአ maṣʾa とは語形が大きく異なる'],['ንስግድ','nəsgəd','ひれ伏そう','bow.SBJV.1PL','ሰገደ sagada「ひれ伏す」の接続法1人称複数。直前の「来なさい」で呼びかけた相手に、今度は「一緒にひれ伏そう」と誘います。'],['ይትባረክ','yətbārak','ほめたたえられよ','bless.PASS.SBJV.3SG.M','ባረከ bāraka「祝福する」の受動（tL）の接続法'],['እግዚአብሔር','ʾƏgziʾabḥer','神は','God','第3の祈りでは、動詞「ほめたたえられよ」の後に主語「神」が来ます。']],pts:['<span data-fixed>第5の祈りの題では ንስግድ を nəsəgədə と表記しています。</span> この教材では古典語の接続法として <span class="tr">nəsgəd</span> と読みます。カナもこの読みの目安です。','4字とも第6段です。<b>ን と ግ</b> では母音を出し、<b>ስ と ድ</b> は子音だけで読みます。<span class="kana">枠の「ス」はウを言わずに次の音へ。枠の「ド」は舌先を上の歯ぐきに付け、オを言わずに止めます。</span>','第3の祈りでは受動の t- 語幹を使い、神がほめたたえられることを願います。','<span data-fixed>参照　Dillmann, <i>Lexicon linguae Aethiopicae</i>（Beta maṣāḥǝft 版）、<a href="https://github.com/BetaMasaheft/DillmannData/blob/main/4/Le7477272812742589f13e37007f3150d.xml">ሰገደ の項</a>。接続法の3人称男性単数は ይስግድ。</span>']},
+{id:'sigd',title:'ベタ・イスラエルの祈り',src:'<span data-fixed>スィグド祭の朝の祈り（Open Siddur Project 版）。<a href="https://opensiddur.org/prayers/lunisolar/pilgrimage/sigd/neu-nesegede-come-let-us-bow-in-geez-with-vocalized-hebrew-and-english-translation/">第5の祈り</a>と<a href="https://opensiddur.org/prayers/lunisolar/pilgrimage/sigd/yitbarek-egziabher-blessed-be-yhvh-in-geez-with-vocalized-hebrew-and-english-translation/">第3の祈り</a>の題にある冒頭句を、この順に並べました。句点は教材で補いました。</span>',line:'ንዑ ፡ ንስግድ ።\nይትባረክ ፡ እግዚአብሔር ።',ja:'来なさい、ひれ伏そう。神はほめたたえられよ。',w:[['ንዑ','nəʿu','来なさい','come.IMP.2PL.M','男性複数に呼びかける命令形。男性単数に対しては ነዓ naʿā。「来る」の完了形 መጽአ maṣʾa とは語形が大きく異なる'],['ንስግድ','nəsgəd','ひれ伏そう','bow.SBJV.1PL','ሰገደ sagada「ひれ伏す」の接続法1人称複数。直前の「来なさい」で呼びかけた相手に、今度は「一緒にひれ伏そう」と誘います。'],['ይትባረክ','yətbārak','ほめたたえられよ','bless.PASS.SBJV.3SG.M','ባረከ bāraka「祝福する」の受動（tL）の接続法'],['እግዚአብሔር','ʾƏgziʾabḥer','神は','God','第3の祈りでは、動詞「ほめたたえられよ」の後に主語「神」が来ます。']],pts:['<span data-fixed>第5の祈りの題では ንስግድ を nəsəgədə と表記しています。</span> この教材では古典語の接続法として <span class="tr">nəsgəd</span> と読みます。カナもこの読みの目安です。','4字とも第6段です。<b>ን と ግ</b> では母音を出し、<b>ስ と ድ</b> は子音だけで読みます。<span class="kana">小書きの「ㇲ」はウを言わずに次の音へ。小書きの「ド」は舌先を上の歯ぐきに付け、オを言わずに止めます。</span>','第3の祈りでは受動の t- 語幹を使い、神がほめたたえられることを願います。','<span data-fixed>参照　Dillmann, <i>Lexicon linguae Aethiopicae</i>（Beta maṣāḥǝft 版）、<a href="https://github.com/BetaMasaheft/DillmannData/blob/main/4/Le7477272812742589f13e37007f3150d.xml">ሰገደ の項</a>。接続法の3人称男性単数は ይስግድ。</span>']},
 {id:'ps85',title:'詩編 85:15（ヘブライ語聖書では 86:15）',src:'ゲエズ語訳『詩編』85:15（<a data-fixed href="https://theotweb.github.io/theot/reports/type2/psa/transcriptions/Psalms%20in%20IES%2077%20Draft%2004.docx">THEOT、IES 77 翻刻第4稿［Word］</a>）。番号は七十人訳に従い、語区切りを補った。',line:'አንተሰ ፡ እግዚኦ ፡ መሓሪ ፡ ወመስተሣህል ። ርሑቀ ፡ መዓት ፡ ወብዙኀ ፡ ምሕረት ፡ ወጻድቅ ።',ja:'しかしあなたは、主よ、憐れみ深く慈しみ深い方。怒るに遅く、憐れみに富み、正しい方。',w:[['አንተሰ','ʾanta-ssa','しかしあなたは','2SG.M-TOP','አንተ ʾanta「あなた」に対比を表す -ssa が付いた形'],['እግዚኦ','ʾƏgziʾo','主よ','lord.VOC','እግዚእ ʾƏgziʾ「主」に呼びかけの -o が付いた形。復活の讃歌の動詞に付く -o とは働きが異なる'],['መሓሪ','maḥāri','憐れみ深い','merciful','ምሕረት məḥrat「憐れみ」と同じ語根 m-ḥ-r。第1段で መሐሪ maḥari とも綴る（喉音 ḥ の後の第1段と第4段は伝統的発音で同じに読まれるため）'],['ወመስተሣህል','wa-mastaśāhəl','そして慈しみ深い','and-compassionate','語頭の ወ「そして」が、前の መሓሪ と後ろの መስተሣህል をつなぎます。'],['ርሑቀ','rəḥuqa','遠い','far.CST','ርሑቅ rəḥuq「遠い」の連語形。次の名詞と合わせて「怒りから遠い」、つまり「怒るに遅い」という意味です。'],['መዓት','maʿāt','怒り','wrath','何から遠いのかを示す名詞です。ここでは ዓ が第4段です。'],['ወብዙኀ','wa-bəzuḫa','そして多い','and-much.CST','ወ「そして」＋ ብዙኅ bəzuḫ「多い」の連語形。次の名詞と合わせて「憐れみに富む」と訳します。'],['ምሕረት','məḥrat','憐れみ','mercy','何に富むのかを示す名詞です。前半の形容詞 መሓሪ「憐れみ深い」と読み比べましょう。'],['ወጻድቅ','wa-ṣādəq','そして正しい','and-righteous','ወ「そして」に続く ጻድቅ「正しい」で、主の性質を述べる列挙が終わります。']],pts:['呼びかけの -o','-ssa による対比','ርሑቀ መዓት「怒るに遅い」と ወብዙኀ ምሕረት「そして憐れみに富む」では、形容詞が連語形になり、後ろの名詞とひとまとまりになります。']}];
 const ps85Words=LT.find(x=>x.id==='ps85').w;
 LT.push({id:'ps144',title:'詩編 144:8（ヘブライ語聖書では 145:8）',src:'ゲエズ語訳『詩編』144:8（<a data-fixed href="https://theotweb.github.io/theot/reports/type2/psa/transcriptions/Psalms%20in%20IES%2077%20Draft%2004.docx">THEOT、IES 77 翻刻第4稿［Word］</a>）。番号は七十人訳に従い、語区切りを補った。',line:'መሓሪ ፡ ወመስተሣህል ፡ እግዚአብሔር ። ርሑቀ ፡ መዓት ፡ ወብዙኀ ፡ ምሕረት ፡ ወጻድቅ ።',ja:'主は憐れみ深く、慈しみ深い。怒るに遅く、憐れみに富み、正しい方だ。',w:[
