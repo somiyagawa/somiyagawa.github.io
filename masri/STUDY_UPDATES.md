@@ -1213,9 +1213,17 @@
 - 新規32読み・64固有クリップ、計6,372読み・12,708固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、20,830逐語項。旧128課・122会話・47ラボ・学習ID・音声キー・配置を保持。ビルド、教材・会話・コース（公開版も）・男女対・音声UI・索引・文字対応・ゲーム・矢印・JS構文・フォント・MP3復号検査。標準アラビア語への自動切替なし。母語話者の実聴・本人端末での再生は未確認。
 - 累積129課・1,466表現・123会話・発音ラボ47、訪問編53課、旅行編40課、発掘編25課、ゲーム5拠点。次回は旅行編41、発掘編26、訪問編54の順で重複のない場面を交互に拡充する。
 
+### 2026-12-20 17:00 JST — 旅行編41：アレクサンドリアの郵便局で現代の研究書を送る・梱包・重量・追跡の確認（v169）
+
+- 旅行編41（#lesson/129/0、#talk/123、#travellisten/129）を追加。12表現・6往復、逐語4段、特殊カタカナ、通常／低速音声、単語クリック、記憶術、聞き取り3問、能動発話と復習導線。現代の研究書を日本へ送る希望、段ボール箱、梱包、重量・料金・宛先、領収書と追跡番号を確認する架空の女性旅行者・男性郵便窓口係の会話。
+- [Zaza-Gain & Cabon：baʕat（送る）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=25)、[Zaza-Gain & Cabon：tābaʕ（追う・追跡する）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=30)、[Zaza-Gain & Cabon：ḥasab（計算する・〜に応じる）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=46)、[Zaza-Gain & Cabon：raʔm（番号）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=73)、[Zaza-Gain & Cabon：siʕr（価格）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=83)、[Zaza-Gain & Cabon：ṭard（小包）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=109)、[Zaza-Gain & Cabon：ʕinwān（住所・題名）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=124)、[Zaza-Gain & Cabon：kitāb／kutub（本・複数）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=152)、[Zaza-Gain & Cabon：laff（包む）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=161)、[Zaza-Gain & Cabon：nōʕ（種類）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=180)、[Zaza-Gain & Cabon：wazan／wazn（量る・重さ）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=187)、[Zaza-Gain & Cabon：waṣl（受取票・領収書）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=189)、[Lisaan Masry：kartūna（段ボール箱）](https://www.lisaanmasry.org/online/dictionary.php/word.php?cn=350&id=1411&ui=)、[東京外国語大学：疑問詞と疑問文](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/card/005.html)、[東京外国語大学：命令形と聞き手の性](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/053.html)、[エジプト通信情報技術省：郵便・荷物の追跡の用語（文語資料；実際の個別条件は別途確認）](https://mcit.gov.eg/ar/Media_Center/Latest_News/News/118553) と照合。カイロ口語辞書 Zaza-Gain & Cabon、Lisaan Masry の kartūna、東京外国語大学の疑問文と命令形を参照。通信情報技術省の文語資料で荷物の追跡に関する表現を確認。tatabbuʕ（追跡）と mustalim（受取人）は事務語を含む暫定学習用読みで、実際の窓口での母音・アクセントは未確認。ṭard の ṭ と rd、wazn の zn、waṣl の ṣl、tatabbuʕ の bb と ʕ を区別する。カイロ口語とノビーン語・コプト語・地方方言を区別。現代の一般書籍を想定し、古物・文化財輸送は扱わない。実際の郵便局・サービス・梱包・引受け・通関・料金・日数・追跡可否は断定せず現地で確認する。
+- 男女対4カード（累計353対）追加。ʕāyza／ʕāyiz、tiwzin／tiwzini、iktibi／iktib、ḫudi／ḫud・maʕāki／maʕāk。非人間複数 kutub を指示する di と kartūna の女性一致は話者・聞き手の性と区別する。
+- 新規29読み・58固有クリップ、計6,401読み・12,766固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、20,946逐語項。旧129課・123会話・47ラボ・学習ID・音声キー・配置を保持。ビルド、教材・会話・コース（公開版も）・男女対・音声UI・索引・文字対応・ゲーム・矢印・JS構文・フォント・MP3復号検査。標準アラビア語への自動切替なし。母語話者の実聴・本人端末での再生は未確認。
+- 累積130課・1,478表現・124会話・発音ラボ47、訪問編53課、旅行編41課、発掘編25課、ゲーム5拠点。次回は発掘編26、訪問編54、旅行編42の順で重複のない場面を交互に拡充する。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編40課、訪問編53課（指定20場面＋補足33課）、発掘編25課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は旅行編41、発掘編26、訪問編54の順で重複のない場面を交互に拡充する。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編41課、訪問編53課（指定20場面＋補足33課）、発掘編25課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は発掘編26、訪問編54、旅行編42の順で重複のない場面を交互に拡充する。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
