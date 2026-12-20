@@ -335,11 +335,11 @@ textarea{min-height:96px;resize:vertical}
 .txt{margin-bottom:22px}
 .txt h3{margin-top:0}
 /* cards */
-#vWing .tbl{table-layout:fixed;text-align:center}
-#vWing :is(th,td){text-align:center;padding:8px 2px}
-#vWing th:first-child{width:22%}
-#vWing td .eth{display:block;font-size:1.35em}
-#vWing .tr{white-space:nowrap}
+:is(#vWing,#vNight) .tbl{table-layout:fixed;text-align:center}
+:is(#vWing,#vNight) :is(th,td){text-align:center;padding:8px 2px}
+:is(#vWing,#vNight) th:first-child{width:22%}
+:is(#vWing,#vNight) td .eth{display:block;font-size:1.35em}
+:is(#vWing,#vNight) .tr{white-space:nowrap}
 
 .flash{display:grid;place-items:center;text-align:center;min-height:270px;border-radius:18px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;padding:18px;width:100%;font:inherit;color:var(--ink)}
 .flash{container-type:inline-size}
@@ -1739,6 +1739,12 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <p>「角」と「海」の複数形は、最初の <span class="eth">አ</span> の後に第6段が4字続きます。そのうち母音を出すのは、左から数えて語全体の<b>3字目</b>だけです。「角」では <span class="eth">ር</span> <span class="tr">r<span class="stress">ə</span></span>、「海」では <span class="eth">ሕ</span> <span class="tr">ḥ<span class="stress">ə</span></span> を強く読みます。</p>
 <p class="small mut" data-fixed>出典　Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）91頁の内部複数の表と巻末語彙集（ዖፍ）、強勢は38頁の名詞の一般則。<a href="https://github.com/BetaMasaheft/DillmannData">Dillmann 辞書（Beta maṣāḥǝft 版）</a>の各項も参照。ዐጽቅ は第1項、ሐመር は語根Ⅰの項。</p>
 </details>
+<details id="vNight"><summary>杖・門・鍵・住まい・賛歌・夜の単数と複数</summary>
+<p>「杖」の <span class="eth">ት</span> は、単数でも複数でも同じ字です。単数では子音だけで次の <span class="eth">ር</span> に移り、複数では <span class="eth">ት</span> に母音を入れます。赤い下線がどこに移るか、表で確かめましょう。</p>
+<table class="tbl"><thead><tr><th scope="col">意味</th><th scope="col">単数</th><th scope="col">複数</th></tr></thead><tbody></tbody></table>
+<p>最後の2行を見比べましょう。「賛歌」と「夜」は、単数では <span class="eth">ት</span> で終わり、表の複数形はどちらも <span class="eth">ልይ</span> で終わります。<span class="eth">ል</span> で母音を出し、<span class="eth">ይ</span> は子音だけで止めます。<span class="kanaOpt">最後に「イ」をもう一拍足さないようにしましょう。</span></p>
+<p class="small mut" data-fixed>出典　Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）78、91–92頁。強勢は38頁の名詞の一般則。Dillmann, <i>Lexicon linguae Aethiopicae</i>（Beta maṣāḥǝft 版）の各項　<a class="eth" href="https://github.com/BetaMasaheft/DillmannData/blob/main/6/Lb9f216d9b6e549e29e3bfc67aeb6d871.xml">በትር</a>・<a class="eth" href="https://github.com/BetaMasaheft/DillmannData/blob/main/5/Ldbedd2afa90648fea793819b6612dfde.xml">አንቀፅ</a>・<a class="eth" href="https://github.com/BetaMasaheft/DillmannData/blob/main/11/L55efcf731dfc40b8b6d3405ae26bc03f.xml">መርኆ</a>・<a class="eth" href="https://github.com/BetaMasaheft/DillmannData/blob/main/11/L75c8b48a3e2b45e9baa1d1ef9b7f142e.xml">ማኅደር</a>・<a class="eth" href="https://github.com/BetaMasaheft/DillmannData/blob/main/9/L95fa71dad0064b528fd7063ee511f4cf.xml">ማሕሌት</a>・<a class="eth" href="https://github.com/BetaMasaheft/DillmannData/blob/main/2/L7d3f5de16efb443897b1964c5b710d5e.xml">ሌሊት</a>。「門」の項には አንቀጽ の綴りもあります。</p>
+</details>
 <div class="chips" id="vCat" role="group" aria-label="分類"></div>
 <div class="two">
 <div>
@@ -2266,6 +2272,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <p><b>参考文献</b>　T. O. Lambdin, <i>Introduction to Classical Ethiopic (Geʿez)</i>, Harvard Semitic Studies 24, 1978／A. Dillmann, <i>Ethiopic Grammar</i>, 2nd ed. by C. Bezold, tr. J. A. Crichton, 1907／W. Leslau, <i>Comparative Dictionary of Geʿez</i>, 1987／Beta maṣāḥǝft（オンライン版 Dillmann 辞書）／J. Tropper &amp; R. Hasselbach-Andee, <a href="https://www.eisenbrauns.org/books/titles/978-1-57506-841-1.html" target="_blank" rel="noopener noreferrer"><i>Classical Ethiopic</i></a>, 2021, §2.3.2／K. K. Shelemay, P. Jeffery &amp; I. Monson, <a href="https://doi.org/10.1017/S0261127900000140" target="_blank" rel="noopener noreferrer">“Oral and Written Transmission in Ethiopian Christian Chant”</a>, <i>Early Music History</i> 12, 1993, pp. 55–117。</p>
 <p>聖書本文はエチオピア教会で伝承される本文に拠ります。版・写本により異同があります。進み具合、メモ、カードの記録、書き込みは、お使いのブラウザに保存されます。別の端末や別のサイトとは同期されません。</p>
 <details id="changelog"><summary>更新履歴</summary><ul>
+<li>2026-12-20　「単語帳」で「夜」の複数形 ለያልይ を補い、杖・門・鍵・住まい・賛歌の5語を複数形付きで追加しました。「門」は別綴りの አንቀፅ でも検索できます。</li>
 <li>2026-12-20　「典礼のことば」で復活の讃歌の「大いなる力と権威をもって」を参照版の訳に従い「よみがえった」に結び、ተንሥአ と ተነሥአ の違いを解説しました。語形・訳・強勢の確認3問を追加。要確認　讃歌の固有名詞3語は主強勢を無印としました。</li>
 <li>2026-12-20　「読んでみよう」でヨハネ1章1節の代名詞と語順の解説を補い、設問2か所の語間を参照版に合わせました。ヨハネ1章14節冒頭の読解と確認3問を追加。要確認　1章1節の ቀዳሚሁ の主強勢は無印。</li>
 <li>2026-12-20　「語根と派生」で ነግሠ に「王になる」の語義を補い、派生語幹表にカナ、変換ツールに語根カードの読みを反映。「息子が王になった」「息子を王に立てた」を比べる作例と確認3問を追加。要確認　ዮሐንስ の主強勢は無印。</li>
@@ -2277,7 +2284,6 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <li>2026-12-20　「前置詞と接語」で引用2か所の語間を参照版に合わせ、ለ・በ の人称接尾辞付き20形にカナと文法略号を補い、変換ツールにも読みを反映。2人称複数の語形・第6段・強勢の確認3問を追加。要確認　ヨハネ3章31節の朗読での母音省略。</li>
 <li>2026-12-20　「代名詞と名詞文」で詩編2編7節の設問の語間を底本に合わせ、代名詞・所有形・指示詞の表の読みを変換ツールのIPAに反映。「これらの」の短形と長形の比較、確認3問を追加。</li>
 <li>2026-12-20　「形容詞と一致」で引用の語間を参照版に合わせ、形容詞表のカナの改行を修正。「誉れ高い王・女王」の格と単複を比べる5例、作例と定型句のカナ、確認3問を追加。要確認　「小さい」の女性単数 ንእስት の強勢は無印。</li>
-<li>2026-12-20　「名詞」で詩編2編2節の語間を参照版に合わせました。「王の家」など4組の表で各語の下に翻字・IPA・カナと2段グロスをそろえ、連語形・ዘ・強勢の確認3問を追加。</li>
 </ul></details>
 </div></footer>
 
@@ -2554,10 +2560,11 @@ const VOC=[
 ['ብእሲ','bəʾəsi','男、人','人','ዕደው','ʿədaw'],['ብእሲት','bəʾəsit','女、妻','人','አንስት','ʾanəst'],['ንጉሥ','nəguś','王','人','ነገሥት','nagaśt'],['ንግሥት','nəgəśt','女王','人','ንግሥታት','nəgəśtāt'],['አብ','ʾab','父','人','አበው','ʾabaw'],['ወልድ','wald','息子','人','ውሉድ','wəlud'],['ወለት','walatt','娘','人','አዋልድ','ʾawāləd'],['እኅው','ʾəḫəw','兄弟','人','አኀው','ʾaḫaw'],['እኅት','ʾəḫt','姉妹','人','አኃት','ʾaḫāt'],['ገብር','gabr','しもべ、奴隷','人','አግብርት','ʾagbərt'],['መምህር','mamhər','教師','人','መምህራን','mamhərān'],['ሕዝብ','ḥəzb','民','人','አሕዛብ','ʾaḥzāb'],['ሰብእ','sabʾ','人々、人類','人'],['ካህን','kāhən','司祭','人','ካህናት','kāhənāt'],['ሐዋርያ','ḥawāryā','使徒','人','ሐዋርያት','ḥawāryāt'],
 ['ርእስ','rəʾs','頭','体','አርእስት','ʾarʾəst'],['ዐይን','ʿayn','目','体','አዕይንት','ʾaʿyənt'],['እድ','ʾəd','手','体','እደው','ʾədaw'],['ልብ','ləbb','心','体','አልባብ','ʾalbāb'],['አፍ','ʾaf','口','体','አፈው','ʾafaw'],
 ['እዝን','ʾəzn','耳','体','እዘን','ʾəzan'],['እግር','ʾəgr','足','体','እገር','ʾəgar'],['ከንፈር','kanfar','唇','体','ከናፍር','kanāfər'],['ልሳን','ləssān','舌、言語','体','ልሳናት','ləssānāt'],['ስን','sənn','歯','体','አስናን','ʾasnān'],
-['ሰማይ','samāy','天、空','自然','ሰማያት','samāyāt'],['ምድር','mədr','地、大地','自然'],['ፀሐይ','ṣ́aḥay','太陽','自然'],['ወርኅ','warḫ','月（天体・暦の月）','自然','አውራኅ','ʾawrāḫ'],['ኮከብ','kokab','星','自然','ከዋክብት','kawākəbt'],['ማይ','māy','水','自然'],['እሳት','ʾəsāt','火','自然'],['ብርሃን','bərhān','光','自然'],['ጽልመት','ṣəlmat','闇','自然'],['ዕለት','ʿəlat','日、昼','自然','ዕለታት','ʿəlatāt'],['ሌሊት','lelit','夜','自然'],['ባሕር','bāḥr','海、湖','自然','አብሕርት','ʾabḥərt'],['ደብር','dabr','山、修道院','自然','አድባር','ʾadbār'],['ፍኖት','fənot','道','自然','ፍነው','fənnaw'],['ዓለም','ʿālam','世界、永遠','自然'],['ዐጽቅ','ʿaṣq','木の枝','自然','አዕጹቅ','ʾaʿṣuq'],
+['ሰማይ','samāy','天、空','自然','ሰማያት','samāyāt'],['ምድር','mədr','地、大地','自然'],['ፀሐይ','ṣ́aḥay','太陽','自然'],['ወርኅ','warḫ','月（天体・暦の月）','自然','አውራኅ','ʾawrāḫ'],['ኮከብ','kokab','星','自然','ከዋክብት','kawākəbt'],['ማይ','māy','水','自然'],['እሳት','ʾəsāt','火','自然'],['ብርሃን','bərhān','光','自然'],['ጽልመት','ṣəlmat','闇','自然'],['ዕለት','ʿəlat','日、昼','自然','ዕለታት','ʿəlatāt'],['ሌሊት','lelit','夜','自然','ለያልይ','layāləy'],['ባሕር','bāḥr','海、湖','自然','አብሕርት','ʾabḥərt'],['ደብር','dabr','山、修道院','自然','አድባር','ʾadbār'],['ፍኖት','fənot','道','自然','ፍነው','fənnaw'],['ዓለም','ʿālam','世界、永遠','自然'],['ዐጽቅ','ʿaṣq','木の枝','自然','አዕጹቅ','ʾaʿṣuq'],
 ['ፈረስ','faras','馬','動物','አፍራስ','ʾafrās'],['ገመል','gamal','ラクダ','動物','አግማል','ʾagmāl'],['ከልብ','kalb','犬','動物','አክላብ','ʾaklāb'],['አድግ','ʾadg','ロバ','動物','አእዱግ','ʾaʾdug'],['በግዕ','baggəʿ','羊','動物','አባግዕ','ʾabāgəʿ'],['ዖፍ','ʿof','鳥','動物','አዕዋፍ','ʾaʿwāf'],
 ['ክንፍ','kənf','翼','体','አክናፍ','ʾaknāf'],['ቀርን','qarn','角（つの）','体','አቅርንት','ʾaqrənt'],
 ['ቤት','bet','家','社会・宗教','አብያት','ʾabyāt'],['ሀገር','hagar','町、国','社会・宗教','አህጉር','ʾahgur'],['መጽሐፍ','maṣḥaf','書物','社会・宗教','መጻሕፍት','maṣāḥəft'],['ቃል','qāl','言葉、声','社会・宗教','ቃላት','qālāt'],['ስም','səm','名前','社会・宗教','አስማት','ʾasmāt'],['እግዚአብሔር','ʾƏgziʾabḥer','神、主','社会・宗教'],['መልአክ','malʾak','天使','社会・宗教','መላእክት','malāʾəkt'],['መንግሥት','mangəśt','王国','社会・宗教'],['ሰላም','salām','平和、平安','社会・宗教'],['ፍቅር','fəqr','愛','社会・宗教'],['ሕይወት','ḥəywat','命','社会・宗教'],['ሞት','mot','死','社会・宗教'],['ኅብስት','ḫəbəst','パン','社会・宗教','ኀባውዝ','ḫabāwəz'],['መንፈስ','manfas','霊、息','社会・宗教','መናፍስት','manāfəst'],['ኀጢአት','ḫaṭiʾat','罪','社会・宗教','ኀጣውእ','ḫaṭāwəʾ'],['መንበር','manbar','座、玉座','社会・宗教','መናብርት','manābərt'],['ወንጌል','wangel','福音','社会・宗教'],['ፈቃድ','faqād','意志、御心','社会・宗教'],['ምሕረት','məḥrat','憐れみ','社会・宗教'],['መዓት','maʿāt','怒り','社会・宗教'],['ምክር','məkr','はかりごと、助言','社会・宗教'],['ሥልጣን','śəlṭān','権威、支配','社会・宗教'],['ኪዳን','kidān','契約','社会・宗教'],['ቤዛ','bezā','贖い、身代金','社会・宗教'],['ጾም','ṣom','断食','社会・宗教'],['ሐመር','ḥamar','舟、船','社会・宗教','አሕማር','ʾaḥmār'],
+['በትር','batr','杖、王笏','社会・宗教','አብትር','ʾabtər'],['አንቀጽ','ʾanqaṣ','門、扉','社会・宗教','አናቅጽ','ʾanāqəṣ'],['መርኆ','marḫo','鍵','社会・宗教','መራኁት','marāḫut'],['ማኅደር','māḫdar','住まい、宿','社会・宗教','መኃድር','maḫādər'],['ማሕሌት','māḥlet','歌、賛歌','社会・宗教','መሓልይ','maḥāləy'],
 ['ዐቢይ','ʿabiy','大きい、偉大な','形容詞'],['ንኡስ','nəʾus','小さい','形容詞'],['ሠናይ','śannāy','良い、美しい','形容詞'],['ቅዱስ','qəddus','聖なる','形容詞'],['ሐዲስ','ḥaddis','新しい','形容詞'],['ብሉይ','bəluy','古い','形容詞'],['ጻድቅ','ṣādəq','正しい','形容詞','ጻድቃን','ṣādəqān'],['ኵሉ','kʷəllu','すべて','形容詞'],['ነዳይ','naddāy','貧しい（人）','形容詞','ነዳያን','naddāyān'],['ብዙኅ','bəzuḫ','多い','形容詞'],
 ['ነገረ','nagara','話す、告げる','動詞'],['ገብረ','gabra','作る、行う','動詞'],['ሖረ','ḥora','行く','動詞'],['መጽአ','maṣʾa','来る','動詞'],['ነበረ','nabara','座る、住む','動詞'],['ሰምዐ','samʿa','聞く','動詞'],['ርእየ','rəʾya','見る','動詞'],['ጸሐፈ','ṣaḥafa','書く','動詞'],['ኮነ','kona','〜である、〜になる','動詞'],['ሞተ','mota','死ぬ','動詞'],['አፍቀረ','ʾafqara','愛する','動詞'],['ቀተለ','qatala','殺す','動詞'],['ፈጠረ','faṭara','創造する','動詞'],['ጸለየ','ṣallaya','祈る','動詞'],
 ['ወ','wa-','そして','機能語'],['ዘ','za-','〜するところの、〜の','機能語'],['ለ','la-','〜に、〜のために','機能語'],['በ','ba-','〜で、〜によって','機能語'],['እም','ʾəm-','〜から','機能語'],['ኀበ','ḫaba','〜のもとへ','機能語'],['ውስተ','wəsta','〜の中へ','機能語'],['ምስለ','məsla','〜と共に','機能語'],['ዲበ','diba','〜の上に','機能語'],['እስመ','ʾəsma','なぜなら','機能語'],['ኢ','ʾi-','〜ない（否定）','機能語'],['ቦ','bo','〜がある','機能語'],['አልቦ','ʾalbo','〜がない','機能語'],['ዮም','yom','今日','機能語']
@@ -3589,9 +3596,11 @@ $('#vPairs').innerHTML=VOC.filter(w=>w.g==='እዝን'||w.g==='እግር').map(w
 $('#vNature').innerHTML=['ወርኅ','ደብር','ዕለት'].map(g=>{
 const w=VOC.find(v=>v.g===g);
 return `<li>${esc(w.j.split(/[（、]/)[0])}　${E(w.g)} ${headT(w)} → ${E(w.pg)} ${stressed(w.pt,1)}</li>`}).join('');
-$('#vWing tbody').innerHTML=['ዖፍ','ክንፍ','ቀርን','ባሕር','ዐጽቅ','ሐመር'].map(g=>{
+const vocabRows=words=>words.map(g=>{
 const w=VOC.find(v=>v.g===g);
 return `<tr><th scope="row">${esc(w.j)}</th><td>${E(w.g)}${headT(w)}${kanaHead(w)}</td><td>${E(w.pg)}${stressed(w.pt,1)}${kanaLine(w.pt,1)}</td></tr>`}).join('');
+$('#vWing tbody').innerHTML=vocabRows(['ዖፍ','ክንፍ','ቀርን','ባሕር','ዐጽቅ','ሐመር']);
+$('#vNight tbody').innerHTML=vocabRows(['በትር','አንቀጽ','መርኆ','ማኅደር','ማሕሌት','ሌሊት']);
 let vC='すべて',vList=VOC.slice(),vI=0,vFlip=false;
 $('#vCat').innerHTML=CATS.map(c=>`<button class="chip" type="button" data-c="${c}" aria-pressed="${c===vC}">${c}</button>`).join('');
 function vFilter(){vList=VOC.filter(w=>vC==='すべて'||(vC==='未習のみ'?!store.learned[vKey(w)]:w.c===vC));vI=0;vFlip=false;vShow()}
@@ -3609,7 +3618,7 @@ $('#vShuf').addEventListener('click',()=>{vList=shuffle(vList);vI=0;vFlip=false;
 $('#vLearn').addEventListener('click',()=>{const w=vList[vI],k=vKey(w);store.learned[k]=!store.learned[k];if(!store.learned[k])delete store.learned[k];save();if(vC==='未習のみ'){vList.splice(vI,1);if(vI>=vList.length)vI=0;vFlip=false}vShow();vTable()});
 $('#vCat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vC=b.dataset.c;$$('#vCat button').forEach(x=>x.setAttribute('aria-pressed',x===b));vFilter()});
 function vTable(){const q=$('#vSearch').value.trim().normalize('NFC').toLowerCase();
-const rows=VOC.filter(w=>!q||w.g.includes(q)||w.pg.includes(q)||(w.g==='ፍኖት'&&'ፍናው'.includes(q))||(w.g==='እኅው'&&(q==='እኁ'||q==='እኍ'))||[...vReadings(w),w.pt,...(w.g==='ፍኖት'?['fənāw']:[]),...(w.g==='እኅው'?['ʾəḫu','ʾəḫw']:[])].some(t=>[t,altForm(t)].some(s=>s.toLowerCase().replace(/ǝ/g,'ə').includes(q.replace(/ǝ/g,'ə'))))||w.j.includes(q));
+const rows=VOC.filter(w=>!q||w.g.includes(q)||w.pg.includes(q)||(w.g==='አንቀጽ'&&'አንቀፅ'.includes(q))||(w.g==='ፍኖት'&&'ፍናው'.includes(q))||(w.g==='እኅው'&&(q==='እኁ'||q==='እኍ'))||[...vReadings(w),w.pt,...(w.g==='ፍኖት'?['fənāw']:[]),...(w.g==='እኅው'?['ʾəḫu','ʾəḫw']:[])].some(t=>[t,altForm(t)].some(s=>s.toLowerCase().replace(/ǝ/g,'ə').includes(q.replace(/ǝ/g,'ə'))))||w.j.includes(q));
 $('#vList tbody').innerHTML=rows.length?rows.map(w=>`<tr><td>${E(w.g)}${store.learned[vKey(w)]?' <span class="okt small">✓</span>':''}</td><td><span>${headT(w)}${kanaHead(w)}</span></td><td>${esc(w.j)}</td><td>${w.pg?`<span>${E(w.pg)} ${stressed(w.pt,1)}${kanaLine(w.pt,1)}${w.g==='ፍኖት'?`<span class="small mut" style="display:block">別形 ${E('ፍናው')}</span>`:''}</span>`:''}</td></tr>`).join(''):'<tr><td colspan="4" class="mut">見つかりませんでした。別の書き方で探してみてください。</td></tr>'}
 $('#vSearch').addEventListener('input',vTable);
 vShow();vTable();
