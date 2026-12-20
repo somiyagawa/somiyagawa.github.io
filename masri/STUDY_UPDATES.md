@@ -1290,9 +1290,17 @@
 - 新規23読み・男女42音声、累計6,595読み・現用12,782固有クリップ。通常と低速0.68倍、単語再生、標準語への自動切替なし。buṣṣi／buṣṣ、isʔali l-masʔūl／isʔal il-masʔūl を追加し男女対383組。旧IDと記録の保持、4段の順、ッと濁点付きアイン、連音、会話・採点・再挑戦・音声参照・男女切替・3D街区・JS構文を自動検査。母語話者による教会語彙・韻律の実聴は未確認。
 - 累積137課・1,562表現・131会話・発音ラボ47、訪問編55課、旅行編42課、発掘編29課。次回は旅行編43（アスワンで調査用の荷物を一時的に預け、引換証と受取場所を確かめる）、発掘編30（平面図・写真・遺構番号の照合）、訪問編56の順で、既出場面を照合しながら交互に拡充。接頭辞付き定冠詞の連音も引き続き点検する。
 
+### 2026-12-21 00:06 JST — 旅行編43・アスワンの荷物預かり所で番号を照合する（第179版）
+
+- 旅行編43（#lesson/137/0、#talk/131、#travellisten/137）を追加。架空の窓口で、調査資料入りの鞄一つを預けて受取場所を聞き、引換証の6と鞄の9の不一致を伝え、再確認を頼む。12表現・6往復、番号札を使った記憶術、聞き取り3問、発話練習・復習。実在の施設や預かり条件は想定しない。全発話はカイロ口語で、現地の地域方言・ノビーン語の発話ではない。
+- [Zaza-Gain & Cabon：tisʕa（9）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=31)、[Zaza-Gain & Cabon：gizīra（島）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=36)、[Zaza-Gain & Cabon：raʔm（番号）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=73)、[Zaza-Gain & Cabon：sitta（6）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=81)、[Zaza-Gain & Cabon：šibbāk（窓・窓口）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=91)、[Zaza-Gain & Cabon：šanṭa（鞄）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=97)、[Zaza-Gain & Cabon：maktab il-amānāt（荷物預かり所）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=152)、[Zaza-Gain & Cabon：waṣl（受取証）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=189)、[東京外国語大学：一つを強調する数詞と名詞の性](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/086.html)、[東京外国語大学：3〜10の単独形](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/088.html)、[東京外国語大学：定冠詞・母音の脱落と同化](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/031.html)、[東京外国語大学：命令形と聞き手の性](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/053.html)、[東京外国語大学：定名詞を修飾する関係節](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/037.html) と照合。辞書の waṣl は金銭の受取証、šibbāk は窓。荷物の引換証・受取窓口はこの場面での訳。数字の単独形 sitta と tisʕa は教材内の広い転写を踏襲。ḫudi l-waṣl／ḫud il-waṣl の冠詞母音、ʕala š-šanṭa の同化、illi ʕalēha の指示対象を練習。
+- ノビーン語調査編（#lesson/9/3、#lesson/9/4）で、一つだけと一つより多い場合の質問を対にした。gizīra waḥda と šanṭa waḥda を交互に発話。女性形はカイロ口語の名詞と一致。文献例を現地の回答と分け、二つと三つ以上も分けて聞く。
+- 新規15読み・男女28クリップ。計6,610読み・現用12,810固有クリップ。通常・低速0.68倍、標準語への自動切替なし。男女対は385組。既存ID・記録保持、逐語4段、重子音ッとアイン濁点、連音、聞き取り採点・再試行、音声キー、男女切替、文字対応、3D街区、JS構文を自動検査。母語話者による合成音声の実聴は未確認。
+- 累積138課・1,574表現・132会話・発音ラボ47、訪問編55課、旅行編43課、発掘編29課。次回は発掘編30（平面図・遺構番号と写真の対応を照合）、訪問編56、旅行編44の順で既出場面を確認して拡充する。ノビーン語調査編では単独語と例文の依頼を対にして復習する。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編42課、訪問編55課（指定20場面＋補足35課）、発掘編29課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は旅行編43（アスワンで調査用の荷物を一時的に預け、引換証と受取場所を確かめる）、発掘編30（平面図・写真・遺構番号の照合）、訪問編56の順で、既出場面を照合しながら交互に拡充。接頭辞付き定冠詞の連音も引き続き点検する。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編43課、訪問編55課（指定20場面＋補足35課）、発掘編29課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は発掘編30（平面図・遺構番号と写真の対応を照合）、訪問編56、旅行編44の順で既出場面を確認して拡充する。ノビーン語調査編では単独語と例文の依頼を対にして復習する。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
