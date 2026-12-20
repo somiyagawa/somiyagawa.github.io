@@ -1149,9 +1149,17 @@
 - 新規28読み・56固有クリップ、計6,128読み・12,222固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、19,816逐語項。旧120課・114会話・47ラボ・既存音声キー・配置を保持。ビルド、教材・会話・コース（公開版も）・男女対・音声UI・索引・文字対応・ゲーム・矢印・JS構文・フォント・MP3復号検査。標準アラビア語への自動切替なし。母語話者による実聴・本人端末での再生は未確認。
 - 累積121課・1,370表現・115会話・発音ラボ47、訪問編50課、旅行編38課、発掘編22課、ゲーム5拠点。次回は発掘編23、訪問編51、旅行編39の順で重複のない場面を交互に拡充する。
 
+### 2026-12-20 10:00 JST — 発掘編23：出土文字資料の原文・翻字・訳・注釈を分けて共同校訂する（v161）
+
+- 発掘編23（#lesson/121/0、#talk/115、#diglisten/121）を追加。12表現・6往復、逐語4段、特殊カタカナ、通常／低速音声、単語クリック、記憶術、聞き取り3問、能動発話と復習導線。架空の女性調査者と男性共同校訂者の会話。原文字・読み・翻字・訳・不確実な文字・注記の分離、刊行前の共同確認。
+- [Zaza-Gain & Cabon：itʔakkid／mitʔakkid（確かめる・確信している）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=14)、[Zaza-Gain & Cabon：targama（翻訳）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=31)、[Zaza-Gain & Cabon：rāgiʕ（再確認する）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=70)、[Zaza-Gain & Cabon：saṭr（行）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=83)、[Zaza-Gain & Cabon：ʕalāma（印）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=121)、[Zaza-Gain & Cabon：ʔirāya（読むこと・読み）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=143)、[Zaza-Gain & Cabon：katab（書く）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=152)、[Zaza-Gain & Cabon：naṣṣ・našr（本文・刊行）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=175)、[Zaza-Gain & Cabon：nāʔiṣ（欠けた）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=177)、[Zaza-Gain & Cabon：ḥarf（文字）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=278)、[東京外国語大学：命令形と聞き手の性](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/053.html)、[東京外国語大学：能動分詞の性](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/card/057.html)、[東京外国語大学：動詞の活用](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/card/044.html)、[EpiDoc Guidelines：古代文書の原文記録・校訂と記述情報（正式な記号は各規約を参照）](https://epidoc.stoa.org/gl/latest/) と照合。カイロ口語辞書の語義・活用、東外大の命令形・性、EpiDoc の古代文書校訂・記述の枠組みを参照。読みと翻字は同一視せず、疑問符は架空の作業メモの約束であり正式な規約ではない。個別のチームの手順・公開許諾は断定しない。コプト語・ノビーン語・地方方言の発話とは区別。
+- 男女対8カード（累計309対）を追加。ʕāyiz／ʕāyza、iktib／iktibi、tikammil／tikammili、miḥtāg／miḥtāga、mitʔakkid／mitʔakkida、ḥuṭṭ／ḥuṭṭi、tirāgiʕ／tirāgʕi。非人間複数・名詞に対応する代名詞とは区別する。男女音声横切替、右から左の矢印、文字↔翻字モード、旧学習IDを保持。
+- 新規34読み・68固有クリップ、計6,162読み・12,290固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、19,944逐語項。旧121課・115会話・47ラボ・既存音声キー・配置を保持。ビルド、教材・会話・コース（公開版も）・男女対・音声UI・索引・文字対応・ゲーム・矢印・JS構文・フォント・MP3復号検査。標準アラビア語への自動切替なし。母語話者の実聴・本人端末での再生は未確認。
+- 累積122課・1,382表現・116会話・発音ラボ47、訪問編50課、旅行編38課、発掘編23課、ゲーム5拠点。次回は訪問編51、旅行編39、発掘編24の順で重複のない場面を交互に拡充する。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編38課、訪問編50課（指定20場面＋補足30課）、発掘編22課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は発掘編23、訪問編51、旅行編39の順で重複のない場面を交互に拡充する。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編38課、訪問編50課（指定20場面＋補足30課）、発掘編23課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は訪問編51、旅行編39、発掘編24の順で重複のない場面を交互に拡充する。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
