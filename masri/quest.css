@@ -14,3 +14,9 @@
 @media(max-width:950px){.qZones{grid-template-columns:repeat(3,minmax(0,1fr))}.qZone img{height:110px}}
 @media(max-width:580px){.qHero{display:block;min-height:0;border-radius:17px}.qMedal{margin-top:1rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.7rem}.qMedal strong{font-size:1.6rem}.qZone img{height:95px}.qZones{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.qZone div{padding:.65rem}.qZone h3{font-size:1.04rem}.qOptions{grid-template-columns:1fr}.qTop{align-items:start;flex-wrap:wrap}.q3D #qMap{width:63px;height:63px;right:6px;bottom:6px}.qWorldHud{top:6px;left:6px;right:6px}.qWorldHud>div{padding:5px 8px}.qWorldHud b{font-size:1rem}.qWorldHud span{font-size:.68rem}.qNear{bottom:47px;font-size:.76rem;padding:.2rem .45rem}.qInteraction{bottom:5px}.qInteraction .qBtn{min-height:35px;font-size:.85rem;padding:.4rem .65rem}.qDestinations{grid-template-columns:1fr}.questHome{align-items:start;flex-direction:column}.qResult{padding:1.5rem}.qControlPanel{gap:.6rem}.qControlPanel p{font-size:.79rem}nav a{font-size:.72rem!important}}
 .qHero h1,.qResult h1,.questHome h2{color:#fffdf1}.qMedal small{color:#f0e6d1}.qResult p{color:#e6f1e9}.qQuestion .voice.playing{color:#fff!important}.qChoice:focus-visible,.qDestination:focus-visible{outline:3px solid #b77734;outline-offset:2px}
+/* GPU image sits beneath the transparent mission-label overlay. */
+.q3D{background:#a8bfc0;border-width:3px;box-shadow:0 12px 32px #183e4430}
+.q3D>.qGpuView{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+.q3D>#masriWorld{position:relative;z-index:1;width:100%;height:auto;aspect-ratio:16/9;display:block;touch-action:none;cursor:grab}
+.q3D>#masriWorld:active{cursor:grabbing}
+.q3D>.qWorldHud,.q3D>.qNear,.q3D>.qInteraction,.q3D>#qMap{z-index:2}
