@@ -1312,9 +1312,17 @@
 - 14読み・26クリップ追加。計6,624読み・現用12,836固有クリップ。通常・低速0.68倍、標準語への自動切替なし。男女対387組。逐語4段、前版の yy・ww、連音、旧ID・学習記録の読み込み、聞き取り採点・再試行、音声参照とデコード、男女切替、文字対応、3D街区、JS構文を自動検査。母語話者による合成音声の実聴は未確認。
 - 累積139課・1,586表現・133会話・発音ラボ47、訪問編55課、旅行編43課、発掘編30課。次回は訪問編56（聖週間の朗読箇所を典礼書で探す）、旅行編44、発掘編31の順で既出場面を確認して拡充する。ノビーン語調査では自由な描写と指定語を使った例文を分けて頼む。
 
+### 2026-12-21 02:06 JST — 訪問編56・聖週間の朗読箇所を典礼書で探す（第182版）
+
+- 訪問編56（#lesson/139/0、#talk/133、#copticlisten/139）。聖月曜日の日中の第一時（マルコ11章12〜24節）と第三時（同11章11〜19節）を二枚のしおりで照合。12表現、6往復、聞き取り3問、復唱・役割練習と復習。二つの朗読表で福音箇所を照合し、詩編の番号は表で異なるため課題に使わない。時課名と実際の時刻を区別。閲覧許可を得た設定の架空会話。人名と典礼語を含むカイロ口語の作例で、コプト語典礼の音声ではない。
+- [Zaza-Gain & Cabon：tisaʕtāšar（19）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=31)、[Zaza-Gain & Cabon：tālta（第三・女性形）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=33)、[Zaza-Gain & Cabon：itnāšar（12）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=34)、[Zaza-Gain & Cabon：gumla（文）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=38)、[Zaza-Gain & Cabon：11の項（本教材では ḥidāšar）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=47)、[Zaza-Gain & Cabon：arbaʕa（4）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=69)、[Zaza-Gain & Cabon：sāʕa（時）・usbūʕ（週）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=80)、[Zaza-Gain & Cabon：ṣūra（写真）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=104)、[Zaza-Gain & Cabon：ʕišrīn（20）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=118)、[Zaza-Gain & Cabon：kitāb（本）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=152)、[Zaza-Gain & Cabon：kilma（語）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=156)、[コプト正教会・聖週間の名称](https://copticorthodox.church/writings/الحياة-ثلاثيات/)、[コプト正教会米国南部教区・聖月曜日の日中の朗読表（英語）](https://cdn.suscopts.org/files/pdf/readings/greatfast/holyweek/02-thedayofmondayoftheholypaschaweek_en.pdf#page=1)、[聖タクラ教会・聖月曜日の日中の朗読表（アラビア語）](https://st-takla.org/zJ/index.php/component/katamaros/?dbl=ar&iday=22&imonth=04&iyear=2019&view=today-arabic)、[東京外国語大学：定冠詞・母音の脱落と同化](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/031.html)、[東京外国語大学：命令形と聞き手の性](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/053.html) を参照。教会資料は名称・章節の根拠。口語の音形は教材用の読み。iṣḥāḥ と ʔāya、同じ11の指示対象、女性への iktibi r-raʔmēn と男性への iktib ir-raʔmēn を比較。
+- ノビーン語調査編（#lesson/9/1、#lesson/10/0）では写真だけで引き出した描写と、指定語を含む例文を分けて記録する。依頼はカイロ口語。ノビーン語の回答は作らない。fi‿ṣ-ṣūra と fi‿s-sāʕa の重子音を聞き比べる。
+- 20読み・38クリップ追加。計6,644読み・現用12,874固有クリップ。通常・低速0.68倍、標準語への自動切替なし。男女対389組。逐語4段、カナ、連音、旧ID・保存記録の読み込み、採点・再試行、音声参照、新規音声のデコード、男女切替、文字対応、3D街区、JS構文を検査。母語話者による合成音声の実聴は未確認。
+- 累積140課・1,598表現・134会話・発音ラボ47、訪問編56課、旅行編43課、発掘編30課。次回は旅行編44（ギザの市場で果物を量り売りで買い、単価と総額を聞き分ける）、発掘編31、訪問編57の順に拡充する。ノビーン語調査編では同じ文の語を替える依頼と、同じ文を繰り返す依頼を対にする。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編43課、訪問編55課（指定20場面＋補足35課）、発掘編30課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は訪問編56（聖週間の朗読箇所を典礼書で探す）、旅行編44、発掘編31の順で既出場面を確認して拡充する。ノビーン語調査では自由な描写と指定語を使った例文を分けて頼む。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編43課、訪問編56課（指定20場面＋補足36課）、発掘編30課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は旅行編44（ギザの市場で果物を量り売りで買い、単価と総額を聞き分ける）、発掘編31、訪問編57の順に拡充する。ノビーン語調査編では同じ文の語を替える依頼と、同じ文を繰り返す依頼を対にする。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
