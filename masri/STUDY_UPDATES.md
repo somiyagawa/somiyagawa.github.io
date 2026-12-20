@@ -1328,9 +1328,17 @@
 - 22読み・42クリップ追加。計6,666読み・現用12,916固有クリップ。通常・低速0.68倍、標準語への自動切替なし。男女対391組。逐語4段、カナ、連音、旧ID・保存記録の読み込み、採点・再試行、音声参照、新規音声のデコード、男女切替、文字対応、3D街区、JS構文を検査。母語話者による合成音声の実聴は未確認。
 - 累積141課・1,610表現・135会話・発音ラボ47、訪問編56課、旅行編44課、発掘編30課。次回は発掘編31（遺物実測図の縮尺・印刷倍率をスケールバーで確かめる）、訪問編57、旅行編45の順に拡充する。ノビーン語調査編では発話速度をそろえる依頼と、二つの録音を一緒に聞く提案を対にする。
 
+### 2026-12-21 04:06 JST — 発掘編31・実測図の縮尺と印刷倍率（第184版）
+
+- 発掘編31（#lesson/141/0、#talk/135、#diglisten/141）。土器片の実測図を使った架空の6往復・12表現、聞き取り3問と役割練習。原図は1対2。実物の10 cmを示す線は原図で5 cm、80％印刷で4 cm、100％で刷り直すと5 cm。目盛りの数値と紙上の長さを区別し、二本の線を自分で引いて声で答える。
+- [Zaza-Gain & Cabon：rasm（図）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=72)、[Zaza-Gain & Cabon：masṭara（定規）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=83)、[Zaza-Gain & Cabon：ṭabaʕ（印刷した）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=108)、[Zaza-Gain & Cabon：ṭūl（長さ）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=111)、[Zaza-Gain & Cabon：ʔās（測った）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=151)、[Zaza-Gain & Cabon：fi l-miyya（パーセント）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=164)、[Zaza-Gain & Cabon：nuṣṣ（半分）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=175)、[Zaza-Gain & Cabon：waraʔ（紙）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=187)、[ダミエッタ大学・地図測量入門（縮尺と図上の線尺度）](https://www.du.edu.eg/upFilesCenter/edu/1584883440.pdf#page=26)、[Council for British Archaeology / YAC・Fabulous Finds（遺物の図とスケールバー）](https://www.yac-uk.org/userfiles/file/1429014915_Artefact_investigation.pdf#page=9)、[東京外国語大学：定冠詞・母音の脱落と同化](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/031.html)、[東京外国語大学：命令形と聞き手の性](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/053.html) を参照。エジプトの大学教材は縮尺の用語、YACは遺物図の尺度表示を参照した。口語会話は教材用の作例。女性への ʔīsi‿l-ḫaṭṭ と男性への ʔīs il-ḫaṭṭ、rāgiʕi と rāgiʕ を対比。
+- ノビーン語調査編（#lesson/10/3、#lesson/10/4）。発話前の速度の依頼と、録音後に二人で順に聞く提案を区別。カイロ口語辞書[速度（83頁）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=83)と[一緒に（25頁）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=25)を照合。依頼と提案はカイロ口語。ノビーン語の回答は作らず、再生も同意の範囲に限る。
+- 20読み・36クリップ追加。計6,686読み・現用12,952固有クリップ。通常・低速0.68倍、標準語への自動切替なし。男女対393組。逐語4段、カナ・定冠詞の連音、旧IDと保存記録の読み込み、採点・再試行、音声参照と新規音声のデコード、男女切替、文字対応、3D街区、JS構文を検査。母語話者による合成音声の実聴は未確認。
+- 累積142課・1,622表現・136会話・発音ラボ47、訪問編56課、旅行編44課、発掘編31課。次回は訪問編57（聖木曜日の洗足とラッカーンの祈りについて、見学の可否と場所を尋ねる）、旅行編45、発掘編32の順に拡充する。ノビーン語調査編では自由な気づきを聞く質問を先にし、声の高さと音の長さの質問を分ける。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編44課、訪問編56課（指定20場面＋補足36課）、発掘編30課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は発掘編31（遺物実測図の縮尺・印刷倍率をスケールバーで確かめる）、訪問編57、旅行編45の順に拡充する。ノビーン語調査編では発話速度をそろえる依頼と、二つの録音を一緒に聞く提案を対にする。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編44課、訪問編56課（指定20場面＋補足36課）、発掘編31課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は訪問編57（聖木曜日の洗足とラッカーンの祈りについて、見学の可否と場所を尋ねる）、旅行編45、発掘編32の順に拡充する。ノビーン語調査編では自由な気づきを聞く質問を先にし、声の高さと音の長さの質問を分ける。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
