@@ -1181,9 +1181,17 @@
 - 新規31読み・60固有クリップ、計6,248読み・12,460固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、20,304逐語項。旧124課・118会話・47ラボ・既存音声キー・配置を保持。ビルド、教材・会話・コース（公開版も）・男女対・音声UI・索引・文字対応・ゲーム・矢印・JS構文・フォント・MP3復号検査。標準アラビア語への自動切替なし。母語話者の実聴・本人端末での再生は未確認。
 - 累積125課・1,418表現・119会話・発音ラボ47、訪問編51課、旅行編39課、発掘編24課、ゲーム5拠点。次回は訪問編52、旅行編40、発掘編25の順で重複のない場面を交互に拡充する。
 
+### 2026-12-20 13:00 JST — 訪問編52：執事・朗読者・聖歌指導者の役割と位階を尋ねる（v165）
+
+- 訪問編52（#lesson/125/0、#talk/119、#copticlisten/125）を追加。12表現・6往復、逐語4段、特殊カタカナ、通常／低速音声、単語クリック、記憶術、聞き取り3問、能動発話と復習導線。教会の奉仕者の役割、正式な位階、朗読と唱詠の区別、聖歌指導者への面会を尋ねる架空の女性訪問者・男性案内係の会話。
+- [Zaza-Gain & Cabon：waʔt（時間）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=12)、[Zaza-Gain & Cabon：muḫtalif（異なる）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=59)、[Zaza-Gain & Cabon：saʔal（尋ねる）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=80)、[Zaza-Gain & Cabon：ʕallem／miʕallim（教える・指導者）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=121)、[Zaza-Gain & Cabon：ʔara／yiʔra（読む・朗読する）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=143)、[Zaza-Gain & Cabon：laḥn／ʔalḥān（旋律・複数）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=160)、[Modern Egyptian Arabic 語彙集：šammās（執事・奉仕者；古い辞書による語の確認）](https://institutes.abu.edu.ng/idr/public/assets/docs/An%20Arabic-English%20Vocabulary%20for%20the%20Use%20of%20English%20Students%20of%20Modern%20Egyptian%20Arabic%20%28%20PDFDrive%20%29.pdf#page=166)、[東京外国語大学：進行・習慣の be-](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/051.html)、[東京外国語大学：mīn illi（誰が〜するか）](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/instances/050.html)、[東京外国語大学：命令形と聞き手の性](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/053.html)、[聖タクラ教会の用語辞典：朗読者の位階名 الأغنسطس・قارئ](https://st-takla.org/Coptic-Faith-Creed-Dogma/Coptic-Rite-n-Ritual-Taks-Al-Kanisa/Dictionary-of-Coptic-Ritual-Terms/1-Coptic-Terminology_Alef/Eghnostos-Aghnostos.html)、[聖タクラ教会：アンバ・ベニヤミンの解説（位階・唱詠者・朗読者）](https://st-takla.org/Coptic-Faith-Creed-Dogma/Coptic-Rite-n-Ritual-Taks-Al-Kanisa/05-The-Seven-Holy-Sacraments__Bishop-Benjamin/Coptic-7-Sacraments_008-Priesthood-Ranks.html)、[聖タクラ教会：アンバ・マタウスによる奉仕者の職務（聖歌伝承と指導者）](https://st-takla.org/books/anba-metaos/deacons-and-deaconesses/duties.html)、[聖タクラ教会：聖歌の演唱における المعلم・شمامسة](https://st-takla.org/articles/george-kyrillos/musicality-coptic-hymns/performance.html)、[カイロ・アラビア語アカデミー：r-t-l（標準語の語義）](https://www.arabicacademy.gov.eg/ar/search_engine/roots/%D8%B1%D8%AA%D9%84) と照合。口語辞書、東外大教材、聖タクラ教会の用語辞典と教会位階・聖歌伝承の解説を確認。šammās の広義・狭義を区別、教会のギリシア語由来の位階名とアラビア語の説明を区別した。専門語の口語練習形（特に rotba、ʔāriʔ、rattel など）は個々の教会で実聴確認が必要。カイロ口語とノビーン語・コプト語・地方方言を区別。個別の面会・録音・公開の許可や礼拝時刻は断定しない。
+- 男女対5カード（累計334対）追加。mitʔakkida／mitʔakkid、ʕāyza／ʕāyiz（2カード）、samaḥt／samaḥti、isʔalīh／isʔalu。女性名詞に対する di・非人間複数に対する女性単数一致は話者・聞き手の性から独立させる。
+- 新規32読み・64固有クリップ、計6,280読み・12,524固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、20,432逐語項。旧125課・119会話・47ラボ・学習ID・音声キー・配置を保持。ビルド、教材・会話・コース（公開版も）・男女対・音声UI・索引・文字対応・ゲーム・矢印・JS構文・フォント・MP3復号検査。標準アラビア語への自動切替なし。母語話者の実聴・本人端末での再生は未確認。
+- 累積126課・1,430表現・120会話・発音ラボ47、訪問編52課、旅行編39課、発掘編24課、ゲーム5拠点。次回は旅行編40、発掘編25、訪問編53の順で重複のない場面を交互に拡充する。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編39課、訪問編51課（指定20場面＋補足31課）、発掘編24課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は訪問編52、旅行編40、発掘編25の順で重複のない場面を交互に拡充する。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編39課、訪問編52課（指定20場面＋補足32課）、発掘編24課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は旅行編40、発掘編25、訪問編53の順で重複のない場面を交互に拡充する。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
