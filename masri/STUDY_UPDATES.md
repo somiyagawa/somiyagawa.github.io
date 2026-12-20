@@ -1189,9 +1189,17 @@
 - 新規32読み・64固有クリップ、計6,280読み・12,524固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、20,432逐語項。旧125課・119会話・47ラボ・学習ID・音声キー・配置を保持。ビルド、教材・会話・コース（公開版も）・男女対・音声UI・索引・文字対応・ゲーム・矢印・JS構文・フォント・MP3復号検査。標準アラビア語への自動切替なし。母語話者の実聴・本人端末での再生は未確認。
 - 累積126課・1,430表現・120会話・発音ラボ47、訪問編52課、旅行編39課、発掘編24課、ゲーム5拠点。次回は旅行編40、発掘編25、訪問編53の順で重複のない場面を交互に拡充する。
 
+### 2026-12-20 14:00 JST — 旅行編40：ギザの宿のお湯・水漏れ・修理の相談（v166）
+
+- 旅行編40（#lesson/126/0、#talk/120、#travellisten/126）を追加。12表現・6往復、逐語4段、特殊カタカナ、通常／低速音声、単語クリック、記憶術、聞き取り3問、能動発話と復習導線。宿の水回りの状況・温度、給湯器の不具合の可能性、床の水、水栓の点検、修理時刻・空室の相談を練習する架空の女性調査者・男性受付係の会話。
+- [Zaza-Gain & Cabon：arḍ（床・地面）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=13)、[Zaza-Gain & Cabon：ʔōḍa（部屋）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=19)、[Zaza-Gain & Cabon：baʕat（送る）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=25)、[Zaza-Gain & Cabon：ḥanafiyya（水栓）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=52)、[Zaza-Gain & Cabon：došš（シャワー）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=63)、[Zaza-Gain & Cabon：rigiʕ（戻る）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=70)、[Zaza-Gain & Cabon：saḫḫān（給湯器）、saḫḫan（温める）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=82)、[Zaza-Gain & Cabon：ištaġal（動く、作動する）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=95)、[Zaza-Gain & Cabon：muškila（問題）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=96)、[Zaza-Gain & Cabon：saʔiʕ（冷たい）、ṣallaḥ（直す）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=103)、[Zaza-Gain & Cabon：fāḍi（空いている）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=137)、[Lingualism・カイロ口語：浴室の語彙、dušš・mayya suḫna・mayya saʔʕa・saḫḫān](https://resources.lingualism.com/vocabulary/egyptian-arabic/home/)、[東京外国語大学：存在文の否定 mafīš](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/card/009.html)、[東京外国語大学：形容詞・分詞の女性形](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/026.html)、[東京外国語大学：能動分詞の性](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/057.html) と照合。口語辞書 Zaza-Gain & Cabon、Lingualism の浴室語彙（dušš、mayya suḫna、mayya saʔʕa、saḫḫān）、東外大の存在否定と分詞・形容詞の性一致を参照。saʔʕa の ʔ と ʕ、saḫḫān の重子音、ḥanafiyya の ḥ を明示。水回りの現象の報告と原因の仮説を分離した。カイロ口語とノビーン語・コプト語・地方方言を区別。実在の宿の設備・修理対応・入室・空室・追加料金は断定しない。
+- 男女対4カード（累計338対）追加。samaḥt／samaḥti、ʕārfa／ʕārif、ḫārga／ḫārig、ʔūli／ʔūl・hatirgaʕi／hatirgaʕ。水・水栓・部屋・問題の女性一致は話者や聞き手の性と区別する。
+- 新規32読み・64固有クリップ、計6,312読み・12,588固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、20,572逐語項。旧126課・120会話・47ラボ・学習ID・音声キー・配置を保持。ビルド、教材・会話・コース（公開版も）・男女対・音声UI・索引・文字対応・ゲーム・矢印・JS構文・フォント・MP3復号検査。標準アラビア語への自動切替なし。母語話者の実聴・本人端末での再生は未確認。
+- 累積127課・1,442表現・121会話・発音ラボ47、訪問編52課、旅行編40課、発掘編24課、ゲーム5拠点。次回は発掘編25、訪問編53、旅行編41の順で重複のない場面を交互に拡充する。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編39課、訪問編52課（指定20場面＋補足32課）、発掘編24課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は旅行編40、発掘編25、訪問編53の順で重複のない場面を交互に拡充する。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編40課、訪問編52課（指定20場面＋補足32課）、発掘編24課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は発掘編25、訪問編53、旅行編41の順で重複のない場面を交互に拡充する。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
