@@ -622,6 +622,15 @@ body{font-size:16px}
 #relT .w{padding:8px 6px}
 #relT .gl{font-size:13px}
 #relT .g{font-size:24px}
+#relBless .ilx{padding:0;border:0}
+#relBless .w{align-items:center;flex:auto;text-align:center}
+#relBless .w:nth-child(3){box-shadow:inset 0 3px var(--gold)}
+#relBless .n{margin-top:10px}
+@media(max-width:760px){
+#relBless .il{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#relBless .w{padding:9px 4px;overflow-wrap:anywhere}
+#relBless .w:nth-child(3){grid-column:1/-1}
+}
 #relName{gap:14px}
 #relName .ilx{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:clamp(8px,1vw,14px)}
 #relName .il{display:grid;grid-template-columns:1fr 1.2fr 1.08fr;gap:6px}
@@ -2161,6 +2170,11 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <h3>先行詞のない「〜する者」と「信じる者はみな」</h3>
 <p>最初の2例では、関係節だけで「〜する者」を表します。3例目では、関係節の前に <span class="eth">ኵሉ</span>「すべて」があります。</p>
 <div id="relEx1"></div>
+<h3 id="relBlessTitle">マタイ5章10節前半　幸いなのは誰か</h3>
+<p>マタイ5章4節と同じく、述語 <span class="eth">ብፁዓን</span>「幸いだ」が先に来ます。続く4語をひとまとまりにして、誰が幸いなのかを読み取りましょう。</p>
+<div id="relBless" class="card" aria-labelledby="relBlessTitle"></div>
+<p class="small kanaOpt"><b>声に出すとき</b>　動詞 <span class="eth">ይሰደዱ</span> の小さい「ㇲ」ではウを足さず、息を長めに通します。「ッ」では舌先で息を止めてから、次のダに移ります。右上の「ェ」は母音の目印で、別の一拍には数えません。</p>
+<p class="src" data-fixed>『マタイによる福音書』<a href="https://www.bible.com/bible/3177/MAT.5.10" target="_blank" rel="noopener noreferrer">5章10節</a>前半（ゲエズ語新約、YouVersion 3177）。語形・構文は Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）、187・313頁、主強勢は同書 §3.5.2 に従いました。እለ と በእንተ の強勢は無印です。</p>
 <h3>関係節の中で先行詞をもう一度指す</h3>
 <p>日本語で「王が書いた書物」と言うとき、ふつう「それを」とは言いません。ゲエズ語では、関係節の中で「それを」に当たる接尾辞を使い、書物をもう一度指すことができます。これを<b>受け直し</b>といいます。</p>
 <ul>
@@ -2248,6 +2262,7 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <p><b>参考文献</b>　T. O. Lambdin, <i>Introduction to Classical Ethiopic (Geʿez)</i>, Harvard Semitic Studies 24, 1978／A. Dillmann, <i>Ethiopic Grammar</i>, 2nd ed. by C. Bezold, tr. J. A. Crichton, 1907／W. Leslau, <i>Comparative Dictionary of Geʿez</i>, 1987／Beta maṣāḥǝft（オンライン版 Dillmann 辞書）／J. Tropper &amp; R. Hasselbach-Andee, <a href="https://www.eisenbrauns.org/books/titles/978-1-57506-841-1.html" target="_blank" rel="noopener noreferrer"><i>Classical Ethiopic</i></a>, 2021, §2.3.2／K. K. Shelemay, P. Jeffery &amp; I. Monson, <a href="https://doi.org/10.1017/S0261127900000140" target="_blank" rel="noopener noreferrer">“Oral and Written Transmission in Ethiopian Christian Chant”</a>, <i>Early Music History</i> 12, 1993, pp. 55–117。</p>
 <p>聖書本文はエチオピア教会で伝承される本文に拠ります。版・写本により異同があります。進み具合、メモ、カードの記録、書き込みは、お使いのブラウザに保存されます。別の端末や別のサイトとは同期されません。</p>
 <details id="changelog"><summary>更新履歴</summary><ul>
+<li>2026-12-20　「関係節」でマタイ5章4節の設問の語間を参照版に合わせ、作例・引用の読みを変換ツールに反映。5章10節前半の読解と、主語・理由・重子音の確認3問を追加。要確認　እለ・በእንተ の主強勢は無印。</li>
 <li>2026-12-20　「動詞 3」で「行く」の命令形の異形 ሖር を補い、活用表と作例の読み・主強勢を変換ツールに反映。中空動詞の「私」と「私たち」を比べる作例と確認3問を追加。</li>
 <li>2026-12-20　「動詞 2」でマタイ6章9節後半の原文を示し、8章9節の設問に底本の句点を戻しました。禁止の作例にカナと変換時の強勢を補いました。女性1人への「話しません」「話してはいけません」「話しなさい」を比較する作例と確認3問を追加。</li>
 <li>2026-12-20　「動詞 1：完了形」で変換ツールに ነገሮ・ኢነገረ の強勢と2人称男性複数の重子音の読みを反映。女性1人に対する ነገርኪ と ነገርክኒ の比較と、第6段・語形・強勢の確認3問を追加。</li>
@@ -2259,7 +2274,6 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 <li>2026-12-20　「数字と句読点」で「2」の短い形 ክልኤ の対格と読みを補い、変換ツールにも強勢付きのIPAを反映。数字を百・万のまとまりごとに式で示し、第6段と数字の読み方を問う3問を追加。</li>
 <li>2026-12-20　「発音」で母音を伴う ው のIPAを [wu] に修正し、母音表のIPAを非表示にできるようにしました。ዉ と ው の対照、ውስተ の字ごとの読み、確認3問を追加。</li>
 <li>2026-12-20　「読みの練習」で第6段の解答を母音あり・子音だけに分け、翻字・IPA・カナの対応を明示。見本を閉じて「しもべ」「彼は作った」「作れ」を翻字する記述練習を追加。</li>
-<li>2026-12-20　「文字を書こう」で選択中のIPAが背景に埋もれる問題を修正。第6段の読みを2欄に分け、唇の丸めを書き分ける3組と確認3問を追加。</li>
 </ul></details>
 </div></footer>
 
@@ -2314,7 +2328,7 @@ const headT=w=>stressed(w.t,headBack(w));
 const pronBack=s=>['ʾantən','ʾəmuntu','ʾəmāntu','wəʾəton'].includes(s)?1:2;
 /* 読解の中で扱った語形だけを指定する。連語形、目的語・所有接尾辞などには一律に規則を当てない。 */
 const lastStress=new Set(('gəʿəz kʷəllu wa-kʷəllu la-kʷəllu ʾaḥada ʾaḥatti ʾaḥatta gabr waldo nagaro ʾanəst za-səmu səmu za-ṣaḥafo ʾakko-nu məntə-nu mənta-nu ʾi-yānbabkəmu-nu ba-ʾamān wa-za-ʾənbalehu-ssa wa-ʾi-məntə-ni za-ba-mədr Noḫ Gəbṣ Fāsikā ʾasaro ʾagʿazo ʾafqaro bəʾəsit ʿədaw bottu yəʾəze māʾəze-nu wa-za-ʾəm-mədrə-ssa betu ba-bet zəntu ʾəllu ʾəllā ʾəllontu ʾəllāntu kəbur ʾahgur kəbərt kəburān kəbərtāt kəburāt la-ṣādəqān mədr śannāy śannāyt la-ʿaśartu wa-kəlʾetu ʿaśarta wa-kəlʾeta nəguś nəgəśt nagaśt nəgəśtāt nəguśə-ssa ʿabiy ḥəywat maṣḥaf bet ba-qadāmi ʾƏgziʾabḥer qāl wa-ʾƏgziʾabḥer za-ba-samāyāt ba-samāy ba-mədr bəṣ́uʿ bəʾəsi rasiʿān ḫāṭəʾān mastaśāləqān yom la-ʿālam bezā za-la-ʿālam bəṣ́uʿān naddāyān ba-manfas samāyāt yawwāhān ʾəmuntu la-mədr ʾƎgziʾ ṣədq wa-ḥəywat ʾab la-mənt ʾaḥzāb wa-ḥəzbə-ni zə ḫāṭəʾānə-ssa kāhən ʾaḥadu qəddus wald manfas ʾəm-mutān ba-ʿabiy ḫāyl wa-śəlṭān ʾanta-ssa maḥāri wa-mastaśāhəl maʿāt məḥrat wa-ṣādəq').split(' '));
-const penStress=new Set(('qomku śemku śemna wa-hallo za-tafannawa yəssammay mangəśtəka faqādəka yəwarrəsəwwā maṣʾā yəwarrəd ʾi-yərad rad nənaggər nəngər nəgər nəgəri ʾi-tənaggəri ʾi-təngəri yəgbarā təgbarā gəbarā bəya kona za-kona ʾəm-za-kona tawalda tawālada tabāraka za-mota təṣelləyu təṣelli wa-ṣalli mənta rakaba lomu fənotomu gəbar wa-yəgabbər ʾəllonta waladkuka za-maṣʾa maṣʾat maṣʾu maṣāʾku yəmṣəʾu yəlāḥəwu za-ṣaḥafa nagara-nni nagaru-ni nagarat nagarata-nni nagarki nagarkə-nni ʾi-nagara waldəya səməka kəbura rəʾya nəguśa za-nabara wa-za-yəmaṣṣəʾ gabra samāya wa-mədra wəʾətu wa-wəʾətu yətqaddas təmṣāʾ wa-yəkun za-ʾi-ḥora wa-za-ʾi-qoma wa-za-ʾi-nabara ʾanta wa-ʾana wāḥəda maṭṭawa wa-wahaba za-yaʾammən ʾi-yətḫaggʷal yərakkəb ḥəywata yəʾəti ʾana za-yəmaṣṣəʾ ʾangalagu nababu yəbal tanśəʾa nəʿu nəsgəd yətbārak ḥur wa-yaḥawwər naʿā wa-yəmaṣṣəʾ').split(' '));
+const penStress=new Set(('qomku śemku śemna yəssaddadu wa-hallo za-tafannawa yəssammay mangəśtəka faqādəka yəwarrəsəwwā maṣʾā yəwarrəd ʾi-yərad rad nənaggər nəngər nəgər nəgəri ʾi-tənaggəri ʾi-təngəri yəgbarā təgbarā gəbarā bəya kona za-kona ʾəm-za-kona tawalda tawālada tabāraka za-mota təṣelləyu təṣelli wa-ṣalli mənta rakaba lomu fənotomu gəbar wa-yəgabbər ʾəllonta waladkuka za-maṣʾa maṣʾat maṣʾu maṣāʾku yəmṣəʾu yəlāḥəwu za-ṣaḥafa nagara-nni nagaru-ni nagarat nagarata-nni nagarki nagarkə-nni ʾi-nagara waldəya səməka kəbura rəʾya nəguśa za-nabara wa-za-yəmaṣṣəʾ gabra samāya wa-mədra wəʾətu wa-wəʾətu yətqaddas təmṣāʾ wa-yəkun za-ʾi-ḥora wa-za-ʾi-qoma wa-za-ʾi-nabara ʾanta wa-ʾana wāḥəda maṭṭawa wa-wahaba za-yaʾammən ʾi-yətḫaggʷal yərakkəb ḥəywata yəʾəti ʾana za-yəmaṣṣəʾ ʾangalagu nababu yəbal tanśəʾa nəʿu nəsgəd yətbārak ḥur wa-yaḥawwər naʿā wa-yəmaṣṣəʾ').split(' '));
 const readBack=(t,gl)=>{
 if(t==='mannu'||t==='mənt')return 1;
 if(t==='manna')return 2;
@@ -2828,6 +2842,9 @@ flMiddle:{prompt:`${E('ኍልቍ')}「数」の真ん中の字を、この語の
 flEdges:{prompt:`${E('ኍልቍ')}「数」の両端の字から唇の丸めを取り、同じ第6段の字を左から並べるとどの組になりますか。`,opts:['ኅ・ቅ','ኅ・ክ','ኆ・ቆ','ቅ・ኅ'].map(E),ans:0,ex:`${E('ኍ')} の行は ${T('ḫʷ')}、${E('ቍ')} の行は ${T('qʷ')} です。丸めを取ると ${T('ḫ')} と ${T('q')} の行になり、第6段の字は ${E('ኅ')} と ${E('ቅ')} です。`},
 flBare:{prompt:`${E('ሥ')} と ${E('ስ')} をどちらも母音なしで読むとき、翻字は順にどうなりますか。`,opts:['ś・s','s・ś','śə・sə','sə・śə'].map(T),ans:0,ex:`第6段の ${E('ሥ')} は ${E('ሠ')} の行、${E('ስ')} は ${E('ሰ')} の行です。母音がなければ ${T('ə')} を付けずに ${T('ś')} と ${T('s')} に書き分けます。`}});
 Object.assign(GQ,{
+relBlessSubject:{prompt:`${E('ብፁዓን እለ ይሰደዱ በእንተ ጽድቅ')} で、「幸いだ」の主語全体はどこですか。<br><span class="small mut" data-fixed>マタイ5章10節前半（YouVersion 3177）</span>`,opts:['እለ ይሰደዱ በእንተ ጽድቅ','ብፁዓን','በእንተ ጽድቅ','ጽድቅ'].map(E),ans:0,ex:`${E('እለ')} から始まる関係節全体が「義のために迫害される人々」を指します。先頭の ${E('ብፁዓን')} は述語です。`},
+relBlessWhy:{prompt:`${E('በእንተ ጽድቅ')} は、迫害について何を示しますか。<br><span class="small mut" data-fixed>マタイ5章10節（YouVersion 3177）</span>`,opts:['理由（義のために）','場所（地上で）','時（いま）','行為者（王によって）'],ans:0,ex:`${E('በእንተ')} は「〜のために」、${E('ጽድቅ')} は「義」です。ここで関係節を導く語は、前置詞の中に見える ${E('እንተ')} ではなく、動詞の前の ${E('እለ')} です。`},
+relBlessDouble:{prompt:`${E('ይሰደዱ')}「迫害される」の2字目と3字目の子音を、順にどう読みますか。<br><span class="small mut" data-fixed>マタイ5章10節（YouVersion 3177）</span>`,opts:['ss → dd','ss → d','s → dd','s → d'].map(T),ans:0,ex:`${E('ሰ')} と ${E('ደ')} の子音を両方とも重ねます。主強勢は後ろから2番目の音節にあります。<br>${withKana('yəssaddadu',2)}`},
 relHisName:{prompt:`${E('ብእሲ ፡ ዘስሙ ፡ ዮሐንስ')} で、「彼の」に当たる接尾辞はどれですか。<br><span class="small mut" data-fixed>Tropper &amp; Hasselbach-Andee（2021）、310頁</span>`,opts:['-u','za-','-ka','-na'].map(T),ans:0,ex:`${E('ዘስሙ')} ${stressed('za-səmu',1)} は、関係代名詞 ${T('za-')}、名詞 ${T('səm')}「名」、接尾辞 ${T('-u')}「彼の」からできています。`},
 relNamePair:{prompt:`「ヨハネという名の男」を表す2例で、関係代名詞の有無だけが違う組はどれですか。<br><span class="small mut" data-fixed>Tropper &amp; Hasselbach-Andee（2021）、310・317頁</span>`,opts:['ዘስሙ ／ ስሙ','ዘስሙ ／ ስም','ዘስሙ ／ ስምከ','ዘስሙ ／ ዘስም'].map(E),ans:0,ex:`${E('ዘ')} がなくても「彼の名」${E('ስሙ')} が残ります。${E('ስም')} だけなら「名」、${E('ስምከ')} なら「あなたの名」です。`},
 relNameStress:{prompt:`${E('ስም')}「名」と ${E('ስሙ')}「彼の名」の順に、強く読む母音を選びましょう。`,opts:['ə → u','ə → ə','i → u','u → ə'].map(T),ans:0,ex:`「名」では ${E('ስ')} の母音を強く読みます。「彼の名」では、強勢が接尾辞に移ります。<br>${withKana('səm',1)}<br>${withKana('səmu',1)}`},
@@ -2841,7 +2858,7 @@ relRole:{prompt:`${E('መጽሐፍ ፡ ዘጸሐፎ ፡ ንጉሥ')}「王が書
 relOmit:{prompt:`「王が書いた書物」（作例）で、書物を指す「それを」を付けずに「書いた」と言うと、${E('ዘ')} に続くのは？`,opts:[E('ጸሐፈ'),E('ጸሐፎ'),E('መጽአ'),E('ነበረ')],ans:0,ex:`${E('ዘጸሐፈ')} ${stressed('za-ṣaḥafa',2)} となります。直接目的語を受け直す -o を付けた形は ${E('ዘጸሐፎ')} です。`},
 relHouse:{prompt:`${E('ቤት ፡ ዘነበረ ፡ ቦቱ')}「彼が住んでいた家」（作例）で、${E('ቦቱ')} ${stressed('bottu',1)} は何を表しますか。`,opts:['その家の中に','住んでいた人を','その家から','住んでいた人の家'],ans:0,ex:`前置詞 ${E('በ')} ${T('ba-')} に付く代名詞が、先行詞 ${E('ቤት')}「家」を指します。日本語では「その中に」を省いて訳します。`},
 rel1:{prompt:'「来た女」（作例）を関係代名詞も動詞も女性単数にそろえて書いたものは？',opts:[E('ብእሲት ፡ እንተ ፡ መጽአት'),E('ብእሲት ፡ እለ ፡ መጽኡ'),E('ብእሲት ፡ እንተ ፡ መጽኡ'),E('ብእሲት ፡ ዘመጽአ')],ans:0,ex:`女性単数の先行詞には ${E('እንተ')} ${T('ʾənta')}。動詞も3人称女性単数 ${stressed('maṣʾat',2)} にそろえる。`},
-rel2:{prompt:`${E('ብፁዓን ፡ እለ ፡ ይላሕዉ ፡ ይእዜ')}<span data-fixed>（マタイ 5:4、ゲエズ語新約、YouVersion 3177）</span>の ${E('እለ')} のはたらきは？`,opts:['先行詞のない複数の関係代名詞「〜する人々」','接続詞「そして」','否定「〜ではない」','前置詞「〜のために」'],ans:0,ex:`${E('እለ')} ${T('ʾəlla')} ＋ ${E('ይላሕዉ')} ${stressed('yəlāḥəwu',2)} で「嘆き悲しむ人々」（${E('ይእዜ')} ${stressed('yəʾəze',1)} は「いま」）。`},
+rel2:{prompt:`${E('ብፁዓን እለ ይላሕዉ ይእዜ')}<span data-fixed>（マタイ 5:4、ゲエズ語新約、YouVersion 3177）</span>の ${E('እለ')} のはたらきは？`,opts:['先行詞のない複数の関係代名詞「〜する人々」','接続詞「そして」','否定「〜ではない」','前置詞「〜のために」'],ans:0,ex:`${E('እለ')} ${T('ʾəlla')} ＋ ${E('ይላሕዉ')} ${stressed('yəlāḥəwu',2)} で「嘆き悲しむ人々」（${E('ይእዜ')} ${stressed('yəʾəze',1)} は「いま」）。`},
 rel3:{prompt:`${E('መጽሐፍ ፡ ዘጸሐፎ ፡ ንጉሥ')}「王が書いた書物」（作例）の ${E('ጸሐፎ')} ${stressed('ṣaḥafo',1)} の語末 -o が指すのは？`,opts:['先行詞の「書物」（それを）','主語の「王」','書いた回数','否定'],ans:0,ex:'語末の -o は「それを」に当たり、先行詞の「書物」をもう一度指します。'}});
 Object.assign(GQ,{
 pfYouForm:{prompt:`女性1人に「あなたは私に告げた」と言うときの形はどれですか（作例）。`,opts:['ነገርክኒ','ነገርከኒ','ነገረተኒ','ነገርኪ'].map(E),ans:0,ex:`${E('ነገርኪ')} の ${E('ኪ')} が ${E('ክ')} に変わり、${E('ኒ')} が付きます。男性1人に言うなら4字目は ${E('ከ')} です。`},
@@ -2985,7 +3002,7 @@ wrG6:{prompt:`母音を伴わない ${T('gʷ')} を書くには、どの字を�
 wrG:{prompt:`第1段の ${E('ገ')} を、同じ行の第4段に書き換えるとどれですか。`,opts:['ጋ','ገ','ጌ','ጎ'].map(E),ans:0,ex:`第1段は ${E('ገ')} ${T('ga')}、第4段は ${E('ጋ')} ${T('gā')} です。第5段の ${E('ጌ')} ${T('ge')}、第7段の ${E('ጎ')} ${T('go')} とも比べてみましょう。`},
 wrH:{prompt:`${E('ሐ')} の行の第4段はどれですか。行と段の両方に注目しましょう。`,opts:['ሓ','ሐ','ሃ','ኃ'].map(E),ans:0,ex:`<span data-fixed>第1段の ${E('ሐ')} と第4段の ${E('ሓ')} は、Aethiopica 式ではどちらも ḥa です。教材式では ḥa と ḥā に書き分けます。</span> ${E('ሃ')} は ${E('ሀ')} の行、${E('ኃ')} は ${E('ኀ')} の行です。`},
 wrM:{prompt:`母音を付けずに子音 ${T('m')} だけを書きたいとき、どの字を使いますか。`,opts:['ም','መ','ሙ','ሞ'].map(E),ans:0,ex:`第6段の ${E('ም')} です。${T('mə')} と読む場合も ${T('m')} だけの場合も、同じ字を書きます。${E('መ')} は ${T('ma')}、${E('ሙ')} は ${T('mu')}、${E('ሞ')} は ${T('mo')} です。`}});
-const CHECKS={test:['pairNi','pairCall','pairServant','pairWa','pairOrders','pairGo'],words:['vocMonth','vocMountain','vocDay'],start:['startG','startAyn','startZ','startBare','startSu','startCompare','startBeat','startBreak','startStop'],write:['wrG','wrH','wrM','wrQe','wrXi','wrG6','wrSi','wrTse','wrT6','wrQaPair','wrGePair','wrKPair'],tools:['toolBare','toolCap','toolRepeat','toolRead','toolDouble','toolPunct','toolFourth','toolLab','toolEar','toolSpace','toolRound','toolWingRead'],reading:['rdObjects','rdPersons','rdSpeech','rdThrough','rdPart','rdNone','rdO','rdEarth','rdInherit'],drill:['dr1','dr2','dr3','drEarth','drHoly','drStress','drGut','drEnd','drDouble','drGbrLast','drGbrMid','drGbrFirst'],memory:['mm1','mm2','mm3','mmJohn','mmPeter','mmPaul','mmLoop','mmFoot','mmStroke','mmEgypt','mmChrist','mmCount','mmRound','mmEject','mmBareH'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ','wkPrayNum','wkPrayPerson','wkPrayImp','wkDownW','wkDownNeg','wkDownR','wkArriveSix','wkArriveFirst','wkArriveBeat','wkHollowWho','wkHollowM','wkHollowBeat'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish','ipDo','ipBanQ','ipDoubleB','ipInvite','ipNunSound','ipNunRoot','ipFemWho','ipFemG','ipFemBeat','ipNegForm','ipNegRead','ipNegNun'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj','pfMake','pfPair','pfBeat','pfTwin','pfTwinStress','pfHim','pfSheForm','pfSheRead','pfSheStress','pfYouForm','pfYouSix','pfYouBeat'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse','relFront','relEarth','relSky','relPluralEnd','relPluralF','relPluralMatch','relHisName','relNamePair','relNameStress'],abugida:['six','abug','gem','ordName','ordN','ordTwin','ordBase','ordB','ordM','ordKingForm','ordKingTail','ordKingBoth','ordInitial','ordMiddle','ordEnding'],fidel:['fl1','fl2','fl3','flPair','flLab','flBare','flKi','flGa','flQ6','flMark','flPha','flDouble','flCount','flMiddle','flEdges'],sounds:['hm','ej','o4','sndW','sndR','sndAcc','sndPlace','sndFinal','sndTopic','sndOneStress','sndOneFem','sndOneVowels','sndWOrder','sndWCluster','sndWFirst'],numbers:['hund','wsep','num','num11','numScale','numThree','numOrder','numCase','numPara','numOneAcc','numFive','numObj','numFThree','numFSix','numFSame','numShortTwo','numAfterWan','numLeftGroup'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner','nounHands','nounQueens','nounRoad','nounRoyal','nounKantu','nounContext','nounCity','nounPath','nounQueenT','nounSon','nounZaWord','nounHouseStress'],pronouns:['pro','cop','suf','proCase','proThis','proClause','proAccM','proHouse','proPsalm','proNearM','proNearF','proNearStress','proFarM','proFarRead','proFarStress','proShortM','proShortF','proShortStress'],preps:['wa','za','em','ppSpace','ppCase','ppTopic','ppMe','ppHim','ppPoss','ppBaMe','ppBaHouse','ppBaHer','ppFromM','ppFromN','ppFromSuf','ppYouM','ppYouF','ppYouStress'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings','adjQueen','adjOrder','adjPredQ','adjCityQ','adjGreatQ','adjMeekQ','adjLandQ','adjLandRead','adjLandAltQ','adjKingsMatch','adjSixRead','adjQueenShift'],questions:['q1','q2','q3','qWho','qStop','qWater','qObject','qFind','qTimes','qNegJoin','qNegRead','qNegStress','qNuVowel','qNuPerson','qNuCase','qWhoPlural','qWhoName','qWhoBeat'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow','rtBirthQ','rtLamed','rtBlessQ','rtShowQ','rtRootQ','rtMutual','rtKings','rtQueen','rtAssim'],liturgy:['l1','l2','l3','l4','l5','l6','ltCall','ltVoc','ltSplit','ltReply','ltHoly','ltPair','ltSubject','ltAnd','ltShared','ltSpeak','ltWa','ltBare']};
+const CHECKS={test:['pairNi','pairCall','pairServant','pairWa','pairOrders','pairGo'],words:['vocMonth','vocMountain','vocDay'],start:['startG','startAyn','startZ','startBare','startSu','startCompare','startBeat','startBreak','startStop'],write:['wrG','wrH','wrM','wrQe','wrXi','wrG6','wrSi','wrTse','wrT6','wrQaPair','wrGePair','wrKPair'],tools:['toolBare','toolCap','toolRepeat','toolRead','toolDouble','toolPunct','toolFourth','toolLab','toolEar','toolSpace','toolRound','toolWingRead'],reading:['rdObjects','rdPersons','rdSpeech','rdThrough','rdPart','rdNone','rdO','rdEarth','rdInherit'],drill:['dr1','dr2','dr3','drEarth','drHoly','drStress','drGut','drEnd','drDouble','drGbrLast','drGbrMid','drGbrFirst'],memory:['mm1','mm2','mm3','mmJohn','mmPeter','mmPaul','mmLoop','mmFoot','mmStroke','mmEgypt','mmChrist','mmCount','mmRound','mmEject','mmBareH'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ','wkPrayNum','wkPrayPerson','wkPrayImp','wkDownW','wkDownNeg','wkDownR','wkArriveSix','wkArriveFirst','wkArriveBeat','wkHollowWho','wkHollowM','wkHollowBeat'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish','ipDo','ipBanQ','ipDoubleB','ipInvite','ipNunSound','ipNunRoot','ipFemWho','ipFemG','ipFemBeat','ipNegForm','ipNegRead','ipNegNun'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj','pfMake','pfPair','pfBeat','pfTwin','pfTwinStress','pfHim','pfSheForm','pfSheRead','pfSheStress','pfYouForm','pfYouSix','pfYouBeat'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse','relFront','relEarth','relSky','relPluralEnd','relPluralF','relPluralMatch','relHisName','relNamePair','relNameStress','relBlessSubject','relBlessWhy','relBlessDouble'],abugida:['six','abug','gem','ordName','ordN','ordTwin','ordBase','ordB','ordM','ordKingForm','ordKingTail','ordKingBoth','ordInitial','ordMiddle','ordEnding'],fidel:['fl1','fl2','fl3','flPair','flLab','flBare','flKi','flGa','flQ6','flMark','flPha','flDouble','flCount','flMiddle','flEdges'],sounds:['hm','ej','o4','sndW','sndR','sndAcc','sndPlace','sndFinal','sndTopic','sndOneStress','sndOneFem','sndOneVowels','sndWOrder','sndWCluster','sndWFirst'],numbers:['hund','wsep','num','num11','numScale','numThree','numOrder','numCase','numPara','numOneAcc','numFive','numObj','numFThree','numFSix','numFSame','numShortTwo','numAfterWan','numLeftGroup'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner','nounHands','nounQueens','nounRoad','nounRoyal','nounKantu','nounContext','nounCity','nounPath','nounQueenT','nounSon','nounZaWord','nounHouseStress'],pronouns:['pro','cop','suf','proCase','proThis','proClause','proAccM','proHouse','proPsalm','proNearM','proNearF','proNearStress','proFarM','proFarRead','proFarStress','proShortM','proShortF','proShortStress'],preps:['wa','za','em','ppSpace','ppCase','ppTopic','ppMe','ppHim','ppPoss','ppBaMe','ppBaHouse','ppBaHer','ppFromM','ppFromN','ppFromSuf','ppYouM','ppYouF','ppYouStress'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings','adjQueen','adjOrder','adjPredQ','adjCityQ','adjGreatQ','adjMeekQ','adjLandQ','adjLandRead','adjLandAltQ','adjKingsMatch','adjSixRead','adjQueenShift'],questions:['q1','q2','q3','qWho','qStop','qWater','qObject','qFind','qTimes','qNegJoin','qNegRead','qNegStress','qNuVowel','qNuPerson','qNuCase','qWhoPlural','qWhoName','qWhoBeat'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow','rtBirthQ','rtLamed','rtBlessQ','rtShowQ','rtRootQ','rtMutual','rtKings','rtQueen','rtAssim'],liturgy:['l1','l2','l3','l4','l5','l6','ltCall','ltVoc','ltSplit','ltReply','ltHoly','ltPair','ltSubject','ltAnd','ltShared','ltSpeak','ltWa','ltBare']};
 
 /* ---------- lessons & routing ---------- */
 const LES=[['start','はじめに','このサイトの使い方と、ゲエズ語の基本'],['abugida','文字のしくみ','子音＋母音で1文字、7つの段'],['fidel','文字表','26子音×7段を押して確かめる'],['memory','文字の覚え方','8つのこつで182字を覚える'],['write','文字を書こう','なぞって・見て書いて手で覚える'],['drill','読みの練習','文字と単語を読む・書くクイズ'],['sounds','発音','伝統的発音と再建音'],['numbers','数字と句読点','፩ ፪ ፫ と ፡ ።、数字変換'],['nouns','名詞','性・数・格と「〜の」'],['adjectives','形容詞と一致','性と数をそろえる'],['pronouns','代名詞と名詞文','「私・あなた・彼」と「AはB」'],['preps','前置詞と接語','ወ ዘ ለ በ などくっつく語'],['questions','疑問・否定・接語','誰・何・なぜ、〜ではない'],['perfect','動詞 1 完了形','語根と10の人称形'],['imperfect','動詞 2 未完了形ほか','現在・未来、願い、命令'],['weak','動詞 3 いろいろな動詞','中空・弱子音・喉音の動詞'],['relative','関係節','ዘ・እንተ・እለ で名詞を説明する'],['roots','語根と派生','3子音から広がる語の家族'],['reading','読んでみよう','創世記・詩編・福音書・主の祈り'],['liturgy','典礼のことば','いまも唱えられる祈りの言葉'],['words','単語帳','基本語彙のフラッシュカード'],['tools','変換ツール','ローマ字 ⇄ ゲエズ文字'],['test','総合テスト','12問で力試し']];
@@ -3616,9 +3633,12 @@ for(const w of VOC){
 for(const t of vReadings(w))rememberIPA(w.g,t,headBack(w));
 if(w.pg&&w.pt)rememberIPA(w.pg,w.pt,1)}
 /* 見出しと本文の両方から採る。例：ነገራ の主語と目的語の二通り。 */
-for(const w of document.querySelectorAll('.il .w')){
+function rememberGlosses(root){
+for(const w of root.querySelectorAll('.il .w')){
 const g=$('.g',w).textContent.trim(),t=$('.t',w).textContent.trim();
 if(!/\s/u.test(t))rememberIPA(g,t,readBack(t,$('.gl',w)?.textContent))}
+}
+rememberGlosses(document);
 for(const pair of [...NW.map((base,i)=>[base,NWAcc[i]]),...nwFem])
 for(const form of pair)if(form)rememberIPA(form[0],form[1],1);
 for(const [g,t,,b] of kanaExamples)rememberIPA(g,t,b);
@@ -4053,6 +4073,13 @@ $('#relEx1').innerHTML=[
 {w:[['ብፁዓን','bəṣ́uʿān','幸いだ','blessed.PL.M'],['እለ','ʾəlla','〜する人々は','REL.PL'],['ይላሕዉ','yəlāḥəwu','嘆き悲しむ','mourn.IPFV.3PL.M'],['ይእዜ','yəʾəze','いま','now']],ja:'いま嘆き悲しむ人々は幸いである。',n:`先行詞のない ${E('እለ')}「〜する人々」。動詞も3人称男性複数。${relSource('マタイ 5:4','MAT.5.4')} の前半。「読んでみよう」のマタイ 5:3 と比べましょう。`},
 {w:[['ወዘይመጽእ','wa-za-yəmaṣṣəʾ','そして来る者は','and-REL-come.IPFV.3SG.M'],['ኀቤየ','ḫabeya','私のもとに','to-1SG']],ja:'そして、私のもとに来る者は（飢えることがない）。',n:`先行詞のない ${E('ዘ')} ＋ 未完了形で「〜する者」。${relSource('ヨハネ 6:35','JHN.6.35')} の一部。前置詞 ${E('ኀበ')} ${T('ḫaba')} は、1人称単数の接尾辞が付くと ${E('ኀቤየ')} ${T('ḫabeya')} になります。`},
 {w:[['ኵሉ','kʷəllu','みな','all'],['ዘየአምን','za-yaʾammən','信じる者は','REL-believe.IPFV.3SG.M']],ja:'信じる者はみな',n:`「みな」と訳しても、${E('ዘ')} と動詞 ${E('የአምን')} は男性単数です。「信じる人は誰でも」と一人ずつを指します。${relSource('ヨハネ 3:16','JHN.3.16')} の一部。「読んでみよう」の課も参照。`}].map(ilEx).join('');
+$('#relBless').innerHTML=ilEx({
+w:[['ብፁዓን','bəṣ́uʿān','幸いだ','blessed.PL.M'],relPluralWord,
+['ይሰደዱ','yəssaddadu','迫害される','persecute.PASS.IPFV.3PL.M'],
+['በእንተ','baʾənta','〜のために','because.of'],['ጽድቅ','ṣədq','義','righteousness']],
+ja:'義のために迫害される人々は幸いである。',
+n:`${E('እለ')} から ${E('ጽድቅ')} までが文の主語です。${E('በእንተ')} はここでは一語の前置詞で、後ろの「義」が迫害の理由を示します。<br><b>動詞の重子音は2か所です。</b> ${E('ይሰደዱ')} では、${E('ሰ')} の子音を ${T('ss')}、${E('ደ')} の子音を ${T('dd')} と重ねます。最後の ${E('ዱ')} は ${T('du')} です。`
+});
 $('#relEx2').innerHTML=[
 {w:[['መጽሐፍ','maṣḥaf','書物','book'],['ዘጸሐፎ','za-ṣaḥafo','（それを）書いた','REL-write.PF.3SG.M-3SG.M'],['ንጉሥ','nəguś','王が','king']],ja:'王が書いた書物',n:`${E('ጸሐፎ')} の -o（-a ＋ -hu「それを」）が先行詞 ${E('መጽሐፍ')} を受け直します。ここでは語末の -o に強勢があります。接尾辞を省くと ${E('መጽሐፍ ፡ ዘጸሐፈ ፡ ንጉሥ')} となり、中央の語は ${stressed('za-ṣaḥafa',2)} と読みます（ともに作例）。${relSource('ヨハネ 3:16','JHN.3.16')} の ${E('አፍቀሮ')} ${stressed('ʾafqaro',1)} の -o は、後に出る目的語を先に指します。`},
 {w:[['ቤት','bet','家','house'],['ዘነበረ','za-nabara','住んだ','REL-dwell.PF.3SG.M'],['ቦቱ','bottu','その中に','in-3SG.M']],ja:'彼が住んでいた家',n:`前置詞 ${E('በ')} ${T('ba-')} に接尾辞が付いた ${E('ቦቱ')}「その中に」が先行詞 ${E('ቤት')} を受け直す（直訳「その中に彼が住んだ家」）。作例。${relSource('ヨハネ 3:16','JHN.3.16')} の ${E('ቦቱ')} は「彼を信じる」の「彼を」に当たります。`}].map(ilEx).join('');
@@ -4066,6 +4093,14 @@ $('#relEx3').innerHTML=[
 {w:[['ሕይወተ','ḥəywata','命を','life-ACC'],['ዘለዓለም','za-la-ʿālam','永遠の','REL-to-eternity']],ja:'永遠の命を',n:`${E('ዘ')} ＋ ${E('ለ')} ${T('la-')} ＋ 名詞で「永遠に属する」。${relSource('ヨハネ 3:16','JHN.3.16')} の結び。`}].map(ilEx).join('');
 
 $('#relThings').innerHTML=ilEx({w:[['ዘበምድር','za-ba-mədr','地上のこと','REL-in-earth'],['ዘበሰማያት','za-ba-samāyāt','天のこと','REL-in-heaven.PL']],ja:'地上のこと ／ 天のこと',n:`${relSource('ヨハネ 3:12','JHN.3.12')} から離れた2語を抜粋。共通の ${E('ዘበ')} ${T('za-ba-')} は関係代名詞と前置詞です。後ろの名詞が ${E('ምድር')}「地」から ${E('ሰማያት')}「天」に替わります。`});
+
+/* 関係節の例は変換ツールの初期化後に描画する。未選択の作例も登録。 */
+rememberGlosses($('#L-relative'));
+REL.forEach(([,g,t],i)=>{
+ const words=g.split(' ፡ ');
+ t.split(' ').forEach((word,j)=>rememberIPA(words[j],word,readBack(word,relGloss[i][j][0])));
+});
+rememberIPA('ዘጸሐፈ','za-ṣaḥafa',2);
 
 /* ---------- roots ---------- */
 const RT=[{r:['q','d','s'],g:'ቅ ድ ስ',m:'聖',w:[['ቅዱስ','qəddus','聖なる','形容詞'],['ቀደሰ','qaddasa','聖別する','動詞・D 語幹（第2子音を重ねる）'],['ተቀደሰ','taqaddasa','聖とされる','動詞・受動（tD）'],['ይትቀደስ','yətqaddas','聖とされますように','tD の接続法（主の祈り）'],['መቅደስ','maqdas','聖所','名詞（場所の ma-）'],['ቅዳሴ','qəddāse','聖別・典礼（聖体礼儀）','名詞']]},
