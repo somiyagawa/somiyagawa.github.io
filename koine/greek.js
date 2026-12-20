@@ -28,7 +28,7 @@
     ['Ψ','ψ','プサイ','ps','[ps]','ㇷ゚ㇲ','三つ又の形。唇で p を作り、間に母音を入れず s に移ります。'],
     ['Ω','ω','オメガ','ō','[ɔː]','オー','アルファからオメガまで。最後の文字は長い「オー」です。']
   ];
-  window.PRON_NOTE = '古典期のアッティカ方言を参考に、新約の綴りを比較のために読んでいます。η は開いたエー [ɛː]、ω は開いたオー [ɔː]、ει は [eː]、ου は時代差のあるうち後の [uː] を採りました。下書きの ι もイの渡り音として読みます。ζ は [zd] と仮定します。α・ι・υ の長さは曲アクセント・長音記号・下書きの ι で判断できる場合のみ長く示し、それ以外は短く仮置きします。θ・φ・χ は t・p・k に強い息を添えます。古典期の高低アクセントは音声で再現せず、練習用に ˈ の次の音節を強めます。';
+  window.PRON_NOTE = '古典期のアッティカ方言を参考に、新約の綴りを比較のために読んでいます。η は開いたエー [ɛː]、ω は開いたオー [ɔː]、ει は [eː]、ου は時代差のあるうち後の [uː] を採りました。下書きの ι もイの渡り音として読みます。ζ は [zd] と仮定します。α・ι・υ の長さは曲アクセント・長音記号・下書きの ι で判断できる場合のみ長く示し、それ以外は短く仮置きします。θ・φ・χ は t・p・k に強い息を添えます。古典式は高さで区別します。鋭は高い音 ˥（長い母音や二重母音では ˧˥）、重は上昇を抑えた ˧、曲は一音節内で下がる ˥˩。カナではそれぞれ ↗・→・↘ を音節の前に置きます。重の音高には議論があり、ここでは無印より少し高い音を採ります。';
   const consonants = {
     β:['b','b','ㇷ゙','b'],γ:['g','ɡ','ㇰ゙','g'],δ:['d','d','ㇳ゙','d'],ζ:['z','zd','ㇲ゙ㇳ゙','d','ㇲ゙'],
     θ:['th','tʰ','ㇳ','t'],κ:['k','k','ㇰ','k'],λ:['l','l','ㇽ','r'],μ:['m','m','ㇺ','m'],ν:['n','n','ン','n'],
@@ -77,7 +77,7 @@
         if (sub) {ipa+='i̯';suffix+='イ'}
         if (upper) tr=capFirst(tr);
         if (rough) ipa='h'+ipa;
-        out.push({g,c,tr,ipa,v:true,row,suffix,rough,stress:!!accent});
+        out.push({g,c,tr,ipa,v:true,row,suffix,rough,accent});
       } else {
         let [tr,ipa,kana,onset,pre=''] = consonants[c] || [g,g,g,''];
         if (c==='γ' && n && 'γκξχ'.includes(n.c)) { tr='n'; ipa='ŋ'; kana='ン'; }
@@ -131,9 +131,11 @@
       for (const t of ts) letters.push([t.g,t.tr,'['+t.ipa+']',kana([t])]);
       const syl=syllables(ts);
       for (let i=0;i<syl.length;i++) {
-        const u=syl[i], stress=u.some(t=>t.stress)?'ˈ':'';
-        const roman=join(u,'tr'), sound=stress+join(u,'ipa'), reading=stress+kana(u);
-        tr+=roman; ipa+=(i&&!stress?'.':'')+sound; katakana+=reading;
+        const u=syl[i], v=u.find(t=>t.v), a=v?.accent;
+        const pitch=a==='\u0301'?(/[ː̯]/.test(v.ipa)||v.c.length>1?'˧˥':'˥'):a==='\u0300'?'˧':a==='\u0302'?'˥˩':'';
+        const arrow=a==='\u0301'?'↗':a==='\u0300'?'→':a==='\u0302'?'↘':'';
+        const roman=join(u,'tr'), sound=u.map(t=>t.ipa+(t.v?pitch:'')).join(''), reading=arrow+kana(u);
+        tr+=roman; ipa+=(i?'.':'')+sound; katakana+=reading;
         parts.push([join(u,'g'),roman,'['+sound+']',reading]);
       }
     }

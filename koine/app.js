@@ -5,10 +5,12 @@ const nowDate=()=>new Date().toLocaleDateString('sv-SE'), dateNo=()=>Math.floor(
 const mix=a=>{a=[...a];for(let i=a.length-1;i;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const norm=x=>x.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replaceAll('ς','σ').trim();
 const cl=(v,max)=>Number.isInteger(+v)&&+v>=0&&+v<max?+v:0;
-const label=['文字と文のしくみ','動詞と文の広がり','原文を読み解く'];
-const key='logos-nt-ja-1';let S={first:dateNo(),dates:[],done:[],read:[],last:0,step:{},saved:[],mistakes:[],notes:{},seen:{},opt:{tr:true,kana:true,ipa:true,gloss:true,voice:'ko',rate:1,big:false}};
+const label=['文字と文のしくみ','動詞と文の広がり','原文を読み解く','名詞と代名詞の変化','動詞の語幹と時制','態・法と準動詞','語と句のつながり','分詞・不定詞と関係節','複文と談話の流れ'];
+const key='logos-nt-ja-1';let S={first:dateNo(),dates:[],done:[],read:[],last:0,step:{},saved:[],mistakes:[],notes:{},seen:{},opt:{tr:true,kana:true,ipa:true,gloss:true,voice:'cl',rate:1,big:false}};
 let localOK=true;try{const st=JSON.parse(localStorage.getItem(key));if(st)S={...S,...st,opt:{...S.opt,...st.opt}}}catch{localOK=false}
 function store(touch=false){if(touch&&!S.dates.includes(nowDate()))S.dates.push(nowDate());try{localStorage.setItem(key,JSON.stringify(S))}catch{localOK=false}}
+// The first version stored its default for every visitor, even with no interaction.
+if(S.opt.voiceProfile!==2 || !['cl','ko','el'].includes(S.opt.voice)){S.opt.voice='cl';S.opt.voiceProfile=2}
 store();
 let page,idx,sub,activeQuiz,deck,selected=null,wordAt=-1,showAns=false,toastTimer,speech,searchQuery='',filterBy='',today=0;
 const icons={
@@ -43,14 +45,14 @@ const btn=(act,txt,c='soft',d='',attrs='')=>`<button type="button" class="${c}" 
 const titleAttr=s=>`aria-label="${esc(s)}" title="${esc(s)}"`;
 const mark=(code)=>btn('mark',ic('bookmark',21,S.saved.includes(code)),'circle mark '+(S.saved.includes(code)?'on':''),code,titleAttr(S.saved.includes(code)?'保存を解除':'保存する')+' aria-pressed="'+S.saved.includes(code)+'"');
 const modeNames={cl:'古典',ko:'コイネー',el:'現代'};
-if(!(S.opt.voice in modeNames))S.opt.voice='ko';
+
 let voice=S.opt.voice;
 const modePron=(v,s)=>v==='cl'?pron(s):v==='ko'?koine(s):modern(s);
 const spoken=s=>({...pron(s),...modePron(voice,s)});
 const listen=(s,txt='',c='circle sound')=>btn('listen',ic('audio',21)+txt,c,s,titleAttr(modeNames[voice]+'で聞く　'+s));
-const modes=(s='',small=false)=>`<div class="modes ${small?'compact':''}" role="group" aria-label="読み方を切り替える">${Object.entries(modeNames).map(([v,n])=>btn('mode',(s&&v===voice?ic('audio',16):'')+n,'mode',v,`aria-pressed="${v===voice}" data-sample="${esc(s)}" title="${n}${s?'で聞く':'に切り替え'}"`)).join('')}</div>`;
-const introSounds=()=>`<p>翻字は綴りの手がかりとして共通です。カナと国際音声記号（IPA）は選んだ読み方に合わせて変わります。小さな ㇲ・ㇰ・ㇽ には母音を足しません。記号 ˈ は強める音節の直前に置きます。</p><h3>古典</h3><p>${PRON_NOTE}</p><h3>コイネー</h3><p>${KOINE_NOTE}</p><h3>現代</h3><p>${MODERN_NOTE}</p>${soundInfo}`;
-const soundInfo=`<p class="smallnote">音声は eSpeak NG の音素入力で合成しています。古典・コイネーには grc、現代には el を使用し、読みを個別に指定しました。IPA は発音の目標です。特に気音、長短、摩擦音、アクセントは合成音と差が出ることがあります。古い時代の読みは復元案の一つです。</p>`;
+const modes=(s='',small=false)=>`<div class="modes ${small?'compact':''}" role="group" aria-label="読み方を切り替える">${Object.entries(modeNames).map(([v,n])=>btn('mode',(v===voice?ic(s?'audio':'check',16):'')+n,'mode',v,`aria-pressed="${v===voice}" data-sample="${esc(s)}" title="${n}${s?'で聞く':'に切り替え'}"`)).join('')}</div>`;
+const introSounds=()=>`<p>翻字は綴りの手がかりとして共通です。カナと国際音声記号（IPA）は選んだ読み方に合わせて変わります。小さな ㇲ・ㇰ・ㇽ には母音を足しません。コイネーと現代では、記号 ˈ を強める音節の直前に置きます。古典式は高さを示します。</p><h3>古典</h3><p>${PRON_NOTE}</p><p>${link("pitch","古典式の高低を聞き比べる","soft")}</p><h3>コイネー</h3><p>${KOINE_NOTE}</p><h3>現代</h3><p>${MODERN_NOTE}</p>${soundInfo}`;
+const soundInfo=`<p class="smallnote">音声は eSpeak NG の音素入力で合成し、古典は母音ごとに声の高さを調整しています。古典・コイネーには grc、現代には el を使用し、読みを個別に指定しました。IPA は発音の目標です。特に気音、長短、摩擦音、アクセントは合成音と差が出ることがあります。古い時代の読みは復元案の一つです。</p>`;
 const triple=s=>`<div class="tri">${Object.entries(modeNames).map(([v,n])=>{const p=modePron(v,s);return `<div>${hasClip(s)?btn('compare',ic('audio',17)+n,'textBtn',s,`data-voice="${v}"`):'<b>'+n+'</b>'}<div><span class="ipa">${esc(p.ipa)}</span><br><span class="kana">${esc(p.kana)}</span></div></div>`}).join('')}</div>`;
 const clipKey=w=>w.normalize('NFC').toLowerCase().replace(/[.,··;!?]/g,'').replace(/\s+/g,' ').trim();
 const soundMap=new Map(Object.keys(SOUNDS).map(w=>[clipKey(w),SOUNDS[w]]));
@@ -66,7 +68,7 @@ const current=()=>!S.done.includes(S.last)?S.last:Math.max(0,LESSONS.findIndex((
 const logo=`<img src="mark.svg" width="45" height="44" alt=""><span>Logos</span>`;
 const nav=[['home','home','ホーム'],['lessons','book','レッスン'],['read','bible','聖書を読む'],['words','cards','単語帳'],['review','re','復習']];
 function shell(){
- let sel=({lesson:'lessons',passage:'read',alphabet:'lessons',grammar:'lessons',game:'review'})[page]||page;
+ let sel=({lesson:'lessons',passage:'read',alphabet:'lessons',grammar:'lessons',game:'review',forms:'lessons',guide:'lessons',corpus:'words',dictionary:'words',pitch:'lessons'})[page]||page;
  $('#top').innerHTML=`<div class="wrap navwrap">${link('home',logo,'brand')}<nav aria-label="メイン">${nav.map(([k,i,t])=>`<a href="#${k}" ${k===sel?'aria-current="page"':''}>${ic(i,20)}${t}</a>`).join('')}</nav><div class="navEnd">${link('saved',ic('bookmark',22,sel==='saved')+'<span class="sr">保存した項目</span>','circle bookmark')}${btn('settings',ic('settings',23),'circle','',titleAttr('学習設定'))}</div></div>`;
  $('#foot').innerHTML=`<div class="wrap foot">${link('home',logo,'brand')}<span>新約聖書ギリシア語入門</span><div class="line">${btn('help','使い方・出典','textBtn')}${btn('settings','学習設定','textBtn')}</div></div>`;
  document.documentElement.classList.toggle('big',S.opt.big);
@@ -79,14 +81,12 @@ function home(){
  const c=current(),r=READINGS[today],started=Object.keys(S.step).length>0||S.done.length,finish=S.done.length===LESSONS.length;
  let indices=LESSONS.map((_,i)=>i).filter(i=>!S.done.includes(i)&&i!==c);
  indices=[...new Set([c,...indices,0,1,2])].slice(0,3);
- return `<section class="hero"><div class="heroContent"><div class="eyebrow"><i></i> NEW TESTAMENT GREEK <i></i></div><h1>新約聖書ギリシア語入門</h1><p>文字と発音から、一節ずつ原文を読み解こう。</p><div class="heroActions">${link(finish?'review':'lesson/'+c,ic('play',16)+(finish?'復習する':started?'続きから学ぶ':'学習をはじめる'),'primary start')}<div class="compactProgress"><div><span>学習の進み具合</span><strong>${S.done.length} <small>/ 18課</small></strong></div>${prog(S.done.length,18)}</div></div></div></section>
+ return `<section class="hero"><div class="heroContent"><div class="eyebrow"><i></i> NEW TESTAMENT GREEK <i></i></div><h1>新約聖書ギリシア語入門</h1><p>文字と発音から、語形と構文をたどって原文へ。</p><div class="heroActions">${link(finish?'review':'lesson/'+c,ic('play',16)+(finish?'復習する':started?'続きから学ぶ':'学習をはじめる'),'primary start')}<div class="compactProgress"><div><span>学習の進み具合</span><strong>${S.done.length} <small>/ ${LESSONS.length}課</small></strong></div>${prog(S.done.length,LESSONS.length)}</div></div></div></section>
  <div class="homeGrid"><section>${head('book',started&&!finish?'次のレッスン':'レッスン',link('lessons','すべて見る'+ic('next',16),'textBtn'))}<div class="panel rowlist">${indices.map(row).join('')}</div></section>
  <section class="today">${head('sun','今日の一節',btn('shuffle',ic('refresh',19),'circle','',titleAttr('別の一節を表示')))}<div class="panel verse">${art(5,'sprig')}<div class="between"><span class="cite">${r.ref}</span>${mark('r'+today)}</div><div class="quotation ${r.text.length>34?'long':''}">${gr(r.text)}</div><p>${r.jp}</p><div class="verseActions">${modes(r.text,true)}${link('passage/'+today,ic('book',19)+'一語ずつ読む','soft')}</div></div></section></div>
- <section class="toolsHome">${head('stack','学習ツール')}<div class="tiles">${[['alphabet','Αα','ギリシア文字表','全24文字の音と覚え方'],['grammar',ic('grid',26),'文法早見表','格変化・活用と用語集'],['review',ic('cards',27),'練習ゲーム','文字・単語・語順に挑戦']].map(([to,s,t,d])=>link(to,`<span class="tileIc">${s}</span><div><h3>${t}</h3><span class="muted">${d}</span></div>${ic('next',18)}`,'panel tile')).join('')}</div></section>`
+ ${courseShelf()}<section class="toolsHome">${head('stack','学習ツール')}<div class="tiles">${[['alphabet','Αα','ギリシア文字表','全24文字の音と覚え方'],['grammar',ic('grid',26),'文法早見表','格変化・活用と用語集'],['review',ic('cards',27),'練習ゲーム','文字・単語・語順に挑戦']].map(([to,s,t,d])=>link(to,`<span class="tileIc">${s}</span><div><h3>${t}</h3><span class="muted">${d}</span></div>${ic('next',18)}`,'panel tile')).join('')}</div></section>`
 }
-function lessons(){
- return banner('レッスン',`全18課のうち ${S.done.length} 課を完了。どの課からでも学べます。`,link('alphabet','文字表')+link('grammar','文法早見表'))+`<div class="chapters">${label.map((t,i)=>`<section><div class="chapter"><small>第${i+1}章</small><h2>${t}</h2></div><div class="panel rowlist">${LESSONS.slice(i*6,i*6+6).map((l,n)=>row(i*6+n)).join('')}</div></section>`).join('')}</div>`
-}
+function lessons(){return allLessons()}
 function tags(opts=['tr','kana','ipa']){
  return `<div class="line tags">${opts.map(k=>btn('toggle',ic('check',14)+({tr:'翻字',kana:'カナ',ipa:'IPA',gloss:'逐語訳'})[k],'smallbtn',k,`aria-pressed="${S.opt[k]}"`)).join('')}${btn('pronHelp',ic('help',18),'circle','',titleAttr('発音と表記の見方'))}</div>`
 }
@@ -104,13 +104,13 @@ function exBox(s,jp){
 function lesson(){
  const i=idx,l=LESSONS[i],finished=activeQuiz?.id==='lesson'+idx&&activeQuiz.at===activeQuiz.list.length&&!activeQuiz.wrong.length,n=finished?l.steps.length:cl(S.step[i],l.steps.length+1),step=l.steps[n];
  S.last=i;S.step[i]=finished?0:n;store(true);
- const intro=`<div class="narrow">${back('lessons','レッスン一覧')}<div class="between"><div><div class="over">第${i+1}課　·　${l.min}分</div><h1>${l.title}</h1></div>${mark('l'+i)}</div><p>${l.goal}</p><div class="path">${[...l.steps,{title:'確認問題'}].map((x,j)=>btn('step',j===l.steps.length?'確認問題':String(j+1),'pathBtn '+(j===n?'active':j<n?'passed':''),j,titleAttr(x.title))).join('')}</div>`
+ const intro=`<div class="narrow">${back('lessons/'+chapterOf(i),'レッスン一覧')}<div class="between"><div><div class="over">${courseNames[chapterOf(i)]}　·　第${i+1}課　·　${l.min}分</div><h1>${l.title}</h1></div>${mark('l'+i)}</div><p>${l.goal}</p><div class="path">${[...l.steps,{title:'確認問題'}].map((x,j)=>btn('step',j===l.steps.length?'確認問題':String(j+1),'pathBtn '+(j===n?'active':j<n?'passed':''),j,titleAttr(x.title))).join('')}</div>`
  if(!step){
  if(!activeQuiz||activeQuiz.id!=='lesson'+i)startQuiz(l.quiz.map((q,j)=>'l'+i+'-'+j),'lesson'+i);
  return intro+quizUI()+'</div>';
  }
  const one=step.gr.match(/[\p{Script=Greek}\p{Mark}]+/gu)||[];
- return intro+`<div class="panel pad"><div class="between"><h2>${step.title}</h2>${tags()}</div><p class="bodycopy">${step.body}</p>${exBox(step.gr,step.jp)}<details class="compare"><summary>3つの読みを比べる</summary>${triple(step.gr)}</details>
+ return intro+`<div class="panel pad"><div class="between"><h2>${step.title}</h2>${tags()}</div><p class="bodycopy">${step.body}</p>${exBox(step.gr,step.jp)}${lessonMap(step,i)}${miniTable(i)}<details class="compare"><summary>3つの読みを比べる</summary>${triple(step.gr)}</details>
  ${one.length?`<div class="decode">${one.length>1?`<div class="line wordpicks">${one.map((x,j)=>btn('pickpart',gr(x),'smallbtn',j,`aria-pressed="${j===sub}"`)).join('')}</div>`:''}<div class="partsblock">${breakDown(one[sub]||one[0])}</div></div>`:''}${tip(step.tip)}
  <div class="between bottom">${n?btn('step','前の説明','outline',n-1):link(i<3?'alphabet':'grammar',i<3?'文字表を見る':'文法早見表','outline')}${btn('step',n===l.steps.length-1?'確認問題へ':'次へ進む','primary',n+1)}</div></div>
  <p class="smallnote">出典の表示がない練習文は学習用の作例です。</p><div class="line after">${link('alphabet','ギリシア文字表','textBtn')}${link('grammar','文法早見表','textBtn')}${btn('settings',ic('settings',17)+'音声と表示','textBtn')}</div></div>`
@@ -118,24 +118,25 @@ function lesson(){
 function readList(ids=READINGS.map((_,i)=>i)){
  return `<div class="readGrid">${ids.map(i=>{const r=READINGS[i];return `<article class="panel readcard"><div class="between"><span class="cite">${r.ref}</span>${mark('r'+i)}</div>${link('passage/'+i,gr(r.text)+`<div class="between"><span>${r.topic}</span>${S.read.includes(i)?ic('check'):ic('next')}</div>`,'readerlink')}</article>`}).join('')}</div>`
 }
-function read(){return banner('聖書を読む','新約聖書から選んだ15の短い抜粋。最初はヨハネの冒頭を一緒に読みましょう。',`<b class="over">読解済み　${S.read.length} / 15</b>`)+readList()}
+function read(){return readCourses()}
 function wordDetail(r,i){
+ if(r.grouped)return syntaxDetail(r,i);
  const [g,l,m,form,note]=r.words[i],j=LEXICON.findIndex(w=>w[0]===l);
  return `<div class="wordExplain"><div class="between"><div class="line">${gr(g)}<h3>${m}</h3>${modes(g)}</div>${j<0?'':mark('w'+j)}</div>
- <div class="line"><span class="form">${form}</span>${j<0?'':btn('define','辞書形　'+gr(l),'textBtn',j)}</div><p>${note}</p>
+ <div class="line"><span class="form">${form}</span>${j<0?'':btn('define','辞書形　'+gr(l),'textBtn',j)}</div><p>${note}</p>${dictionaryLinks(l)}
  <div class="partsblock">${breakDown(g)}</div><details><summary>3つの読みを比べる</summary>${triple(g)}</details></div>`
 }
 function passage(){
  const i=idx,r=READINGS[i];store(true);
- return `<div class="readingPage">${back('read','聖書を読む')}<div class="between"><h1>${r.ref}</h1>${mark('r'+i)}</div><p class="muted">${r.topic}　·　抜粋</p>
+ return `<div class="readingPage">${back('read/'+readLevel(i),readNames[readLevel(i)])}<div class="between"><h1>${r.ref}</h1>${mark('r'+i)}</div><p class="muted">${r.topic}　·　${i<15?"導入":readNames[readLevel(i)]}の抜粋</p>
  <section class="panel pad"><div class="between"><div class="line">${modes(r.text)}${btn('slow',ic('audio',17)+'ゆっくり','textBtn',r.text)}</div>${tags(['tr','kana','ipa','gloss'])}</div>
- <div class="continuous">${gr(r.text)}</div><div class="wordtrack" aria-label="単語ごとに読む">${r.words.map(([g,l,m],k)=>btn('token',gr(g)+readingLine(spoken(g))+(S.opt.gloss?`<b>${m}</b>`:''),'token',k,`aria-pressed="${wordAt===k}"`)).join('')}</div>
- <div id="detail">${wordAt>=0?wordDetail(r,wordAt):`<p class="hint">気になる語を選ぶと、辞書形・文法・文字ごとの読み方が開きます。</p>`}</div>
+ <div class="continuous">${gr(r.text)}</div><div class="wordtrack ${r.grouped?"clauses":""}" aria-label="${r.grouped?"句や節ごとに読む":"単語ごとに読む"}">${r.words.map(([g,l,m],k)=>btn('token',gr(g)+readingLine(spoken(g))+(S.opt.gloss?`<b>${m}</b>`:''),'token',k,`aria-pressed="${wordAt===k}"`)).join('')}</div>
+ <div id="detail">${wordAt>=0?wordDetail(r,wordAt):`<p class="hint">${r.grouped?"まとまりを選ぶと、文の中の役割と個々の語へのリンクが開きます。":"気になる語を選ぶと、辞書形・文法・文字ごとの読み方が開きます。"}</p>`}</div>
  <details class="compare fullCompare"><summary>一節を3つの読みで聞き比べる</summary>${triple(r.text)}</details><div class="translate"><div class="between"><h2>自分で訳してみよう</h2><small id="noteStatus">${localOK?(S.notes[i]?'保存済み':'この端末に自動保存'):'保存機能はオフです'}</small></div><textarea rows="2" id="myNote" aria-label="自分の訳" placeholder="ここに自分の訳をメモできます">${esc(S.notes[i]||'')}</textarea>
  ${btn('reveal',ic('eye',18)+(showAns?'訳と解説を隠す':'訳と解説を見る'),'outline','',`aria-expanded="${showAns}"`)}
  ${showAns?`<div class="interpret"><p class="translation">${r.jp}</p>${tip(r.guide)}</div>`:''}</div></section>
  <div class="sectionHead"><h2>${ic('pen',22)}読解チェック</h2></div>
- ${activeQuiz?quizUI():btn('startread','確認問題に挑戦','primary')}<div class="between after"><a class="textBtn" href="${r.url}" target="_blank" rel="noopener">底本と語形を確認</a>${i+1<READINGS.length?link('passage/'+(i+1),'次の一節','outline'):link('read','読解一覧','outline')}</div></div>`
+ ${activeQuiz?quizUI():btn('startread','確認問題に挑戦','primary')}<div class="between after"><a class="textBtn" href="${r.url}" target="_blank" rel="noopener">底本と語形を確認</a>${i+1<READINGS.length&&readLevel(i+1)===readLevel(i)?link('passage/'+(i+1),'次の一節','outline'):link('read/'+readLevel(i),'読解一覧','outline')}</div>${readPair(i)}</div>`
 }
 function vocabRows(ids){
  return `<div class="panel wordList">${ids.map(i=>{const [w,m,t]=LEXICON[i];return `<div class="wordRow">${listen(w)}${btn('define',`<div>${gr(w)}<div class="readLine">${readingLine(spoken(w))}</div></div><div class="meaning"><small>${t}</small>${m}</div>`,'definition',i)}${mark('w'+i)}</div>`}).join('')}</div>`
@@ -160,12 +161,12 @@ function results(){
 }
 function words(){
  return `<div class="readingPage">${banner('単語帳','基本の130語。単語を押すと覚え方や聖書での用例を確認できます。',link('game/cards',ic('cards')+'単語カード','primary'))}
- <div class="searchLine"><label>${ic('search')}<input id="search" type="search" value="${esc(searchQuery)}" placeholder="ギリシア語・翻字・カナ・日本語で検索" aria-label="単語を検索"></label>
+ ${studyNav()}<div class="searchLine"><label>${ic('search')}<input id="search" type="search" value="${esc(searchQuery)}" placeholder="ギリシア語・翻字・カナ・日本語で検索" aria-label="単語を検索"></label>
  <label class="select"><select id="category" aria-label="品詞"><option value="">すべての品詞</option>${[...new Set(LEXICON.map(w=>w[2]))].map(t=>`<option ${filterBy===t?'selected':''}>${t}</option>`).join('')}</select>${ic('next',16)}</label></div><div id="results">${results()}</div></div>`
 }
 function define(i){
  const [w,m,t,form,note]=LEXICON[i],examples=READINGS.map((r,n)=>r.words.some(x=>x[1]===w)?n:-1).filter(n=>n>=0);
- show('単語の詳細',`<div class="between"><span class="form">${t}</span>${mark('w'+i)}</div>${exBox(w,m)}<b>${form}</b><p>${note}</p><div class="partsblock">${breakDown(w)}</div>${triple(w)}${examples.length?`<h3 class="space">聖書での用例</h3>${examples.map(n=>link('passage/'+n,`<div><small>${READINGS[n].ref}</small>${gr(READINGS[n].text)}</div>${ic('next',18)}`,'sample')).join('')}`:''}`)
+ show('単語の詳細',`<div class="between"><span class="form">${t}</span>${mark('w'+i)}</div>${exBox(w,m)}${dictionaryLinks(w)}<b>${form}</b><p>${note}</p><div class="partsblock">${breakDown(w)}</div>${triple(w)}${examples.length?`<h3 class="space">聖書での用例</h3>${examples.map(n=>link('passage/'+n,`<div><small>${READINGS[n].ref}</small>${gr(READINGS[n].text)}</div>${ic('next',18)}`,'sample')).join('')}`:''}`)
 }
 function empty(title,desc,action){return `<div class="panel empty">${art(4)}<h2>${title}</h2><p>${desc}</p>${action}</div>`}
 function saved(){
@@ -191,9 +192,9 @@ function convert(v){
  const p=pron(t);return `<div class="readLine fullRead"><span class="roman">${esc(p.tr)}</span></div>${triple(t)}${hasClip(t)?'':'<p class="smallnote">音声は収録済みの語・例文で再生できます。自由入力では発音を推定します。</p>'}<div class="partsblock">${breakDown(t)}</div>`
 }
 function grammar(){
- return `<div class="readingPage">${back('lessons','レッスン一覧')}${banner('文法早見表','並んだ語形を押すと、読み方が開きます。')}
- <section class="panel pad refs">${FORMS.map(([t,n,...tables],i)=>`<details ${i===0?'open':''}><summary>${t}</summary><p>${n}</p>${tables.map(([h,...rows])=>`<div class="scrollX"><table><thead><tr>${h.map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody>${rows.map(([k,...vals])=>`<tr><th>${k}</th>${vals.map(x=>'<td>'+btn('gram',gr(x),'textBtn',x)+'</td>').join('')}</tr>`).join('')}</tbody></table></div>`).join('')}</details>`).join('')}</section>
- ${head('help','用語をやさしく')}<section class="panel pad refs">${TERMS.map(([t,d])=>`<details><summary>${t}</summary><p>${d}</p></details>`).join('')}</section></div>`
+ return `<div class="readingPage">${back('lessons','レッスン一覧')}${banner('文法早見表','見たい項目を開き、表の中の語形を押すと、発音を聞き比べられます。')}${studyNav()}
+ <section class="panel pad refs">${FORMS.map(([t],i)=>`<details ${i===0?'open':''}><summary>${t}</summary>${fullTable(i)}<p class="line">${HINTS.map((h,k)=>h[3]===i?link('lesson/'+k,'第'+(k+1)+'課で確認','soft'):'').join('')}</p></details>`).join('')}</section>
+ ${head('help','用語をやさしく',link('guide','文法ガイド'))}<section class="panel pad refs">${TERMS.map(([t,d])=>`<details><summary>${t}</summary><p>${d}</p></details>`).join('')}</section></div>`
 }
 function getQuestion(code){
  const [n,j]=code.slice(1).split('-').map(Number);
@@ -213,7 +214,7 @@ function quizUI(){
  const a=activeQuiz,x=a.list[a.at],len=a.list.length;
  if(!x){
  const perfect=a.wrong.length===0,inL=a.id.startsWith('lesson'),inR=a.id.startsWith('read');
- let go=inL?(idx===17?link('passage/0','原文を読んでみる','primary'):link('lesson/'+(idx+1),'第'+(idx+2)+'課に進む','primary')):inR?(idx<14?link('passage/'+(idx+1),'次の一節へ','primary'):link('read','読解一覧へ','primary')):link('review','復習メニュー','primary');
+ let go=inL?(idx===LESSONS.length-1?link('read/2','中級実践編へ','primary'):link('lesson/'+(idx+1),'第'+(idx+2)+'課に進む','primary')):inR?(idx+1<READINGS.length&&readLevel(idx)===readLevel(idx+1)?link('passage/'+(idx+1),'次の一節へ','primary'):link('read/'+readLevel(idx),'読解一覧へ','primary')):link('review','復習メニュー','primary');
  return `<section class="panel outcome" role="status">${art(perfect?5:3)}<h2>${perfect?(inL?'第'+(idx+1)+'課を修了しました':inR?'一節、読めました！':'全問正解です！'):'あと少しです'}</h2><p>${len}問中 ${len-a.wrong.length} 問正解。${perfect?'': '間違えた問題をもう一度解きましょう。'}</p><div class="line center">${perfect?go:btn('retry','間違えた問題を解き直す','primary')}${inL?btn('step','最初から読み直す','outline',0):btn('retryall','もう一度','outline')}</div></section>`
  }
  const picked=a.choice!==null,good=a.choice===x.answer;
@@ -248,7 +249,7 @@ const games=[
 ];
 function review(){
  return banner('復習','時間制限はありません。気になるところから挑戦しましょう。')+
- `<div class="panel statbar">${[[S.done.length+'/18','修了した課'],[S.read.length+'/15','読んだ聖句'],[S.dates.length+'日','学習日数'],[due().length+'語','復習時期の単語'],[S.mistakes.length+'問','間違えた問題']].map(([n,l])=>`<div><strong>${n}</strong>${l}</div>`).join('')}</div>
+ `<div class="panel statbar">${[[S.done.length+'/'+LESSONS.length,'修了した課'],[S.read.length+'/'+READINGS.length,'読んだ聖句'],[S.dates.length+'日','学習日数'],[due().length+'語','復習時期の単語'],[S.mistakes.length+'問','間違えた問題']].map(([n,l])=>`<div><strong>${n}</strong>${l}</div>`).join('')}</div>
  ${head('re','復習メニュー')}<div class="readGrid">${games.map(([to,t,s,i])=>link('game/'+to,`${art(i)}<div><h3>${t}</h3><small>${s}</small></div>${ic('next',18)}`,'panel tile')).join('')}</div>`
 }
 function startDeck(type){
@@ -291,10 +292,10 @@ function pairsUI(){
 function orderUI(){
  const d=deck,r=READINGS[d.ids[d.at]];
  return `<div class="panel pad"><div class="between"><h3>${r.ref}</h3>${btn('otherphrase','別の一節','textBtn')}</div><p>${r.jp}</p>
- <div class="slots line">${d.done.map((k,j)=>btn('unpick',gr(r.words[k][0]),'option',j,d.complete?'disabled':'')).join('')||'下の語を、原文の順に選びます。'}</div>
+ <div class="slots line">${d.done.map((k,j)=>btn('unpick',gr(r.words[k][0]),'option',j,d.complete?'disabled':'')).join('')||'原文の順に選びましょう。'}</div>
  <div class="line chips">${d.chips.map(k=>btn('choose',gr(r.words[k][0]),'option',k,d.done.includes(k)?'disabled':'')).join('')}</div>
  <div role="status" class="status">${d.hint}</div>
- ${d.complete?`${tip(r.guide)}<div class="between after">${link('passage/'+d.ids[d.at],'一語ずつ読む','soft')}${btn('otherphrase','次の問題','primary')}</div>`:`<div class="between">${btn('givehint','ヒント','outline')}${btn('checkorder','答え合わせ','primary','',d.done.length!==r.words.length?'disabled':'')}</div>`}</div>`
+ ${d.complete?`${tip(r.guide)}<div class="between after">${link('passage/'+d.ids[d.at],r.grouped?'句に分けて読む':'一語ずつ読む','soft')}${btn('otherphrase','次の問題','primary')}</div>`:`<div class="between">${btn('givehint','ヒント','outline')}${btn('checkorder','答え合わせ','primary','',d.done.length!==r.words.length?'disabled':'')}</div>`}</div>`
 }
 function notify(msg){
  clearTimeout(toastTimer);const n=$('#toast');n.textContent=msg;n.classList.add('visible');toastTimer=setTimeout(()=>n.classList.remove('visible'),3900)
@@ -306,10 +307,10 @@ function show(title,content){
 function settings(){
  show('学習設定',`<h3>読み方の表示</h3>${tags(['tr','kana','ipa','gloss'])}
  <label class="setting"><input type="checkbox" id="big" ${S.opt.big?'checked':''}>大きい文字で読む</label><hr><h3>音声の種類</h3>
- ${Object.entries(modeNames).map(([v,t])=>`<label class="setting"><input type="radio" name="voice" value="${v}" ${voice===v?'checked':''}>${t}　${({cl:'アッティカ方言を参考にした学習音',ko:'ローマ帝政期の推定音',el:'現代標準ギリシア語式'})[v]}</label>`).join('')}
- <p class="smallnote">聖句や単語の横の「古典」「コイネー」「現代」を押すと、同じ語を3通りで聞けます。設定はこの端末に保存します。第1〜3課と文字表は最初に「古典」で開きます。ほかの画面では前回の設定が引き継がれます。</p>
+ ${Object.entries(modeNames).map(([v,t])=>`<label class="setting"><input type="radio" name="voice" value="${v}" ${S.opt.voice===v?'checked':''}><span class="settingName" data-era="${v}">${t}</span><span>${({cl:'アッティカ方言を参考にした学習音',ko:'ローマ帝政期の推定音',el:'現代標準ギリシア語式'})[v]}</span></label>`).join('')}
+ <p class="smallnote">初期設定は「古典」です。金色は「コイネー」の目印です。選択中のボタンは深緑です。第1〜3課と文字表は古典で始まり、その場で聞き比べができます。ほかの画面では最後に選んだ発音を記憶します。</p>
  <div>${gr(READINGS[0].text)}${triple(READINGS[0].text)}</div>
- <div class="between"><label for="rate">速さ　<span id="rateLabel">${S.opt.rate}倍</span></label>${listen(READINGS[0].text,'試しに聞く','textBtn')}</div>
+ <div class="between"><label for="rate">速さ　<span id="rateLabel">${S.opt.rate}倍</span></label>${btn('testVoice',ic('audio',18)+'試しに聞く','textBtn')}</div>
  <input id="rate" type="range" min="0.5" max="1.3" value="${S.opt.rate}" step="0.01"><p id="voiceStatus" role="status"></p>
  <hr><p class="smallnote">${localOK?'進捗・設定・保存した単語や自分の訳は、このブラウザに保存します。サイトの保存データを削除すると記録も消えます。':'ブラウザの保存機能が使えません。ページを閉じると記録が消えます。'}</p>
  <div class="right">${btn('close','完了','primary')}</div>`)
@@ -319,8 +320,12 @@ function help(){
  <p>第1課では λόγος を λο・γο・ς に分けて読みます。読み方がわかったら「聖書を読む」でヨハネによる福音書 1:1 を開き、同じ語を探しましょう。</p>
  <p>次は「逐語訳」をオフにして、動詞と主語を見つけます。自分の訳をメモして、解説と比べてください。各課は確認問題に全問正解し、結果を見ると修了です。誤答だけを解き直すこともできます。</p>
  <h3>発音の方針</h3>${introSounds()}
- <h3>底本と参考資料</h3><p>原文の読解には Eberhard Nestle 編のギリシア語新約聖書（1904年）の短い抜粋を使っています。大文字・小文字と句読点は学習用に整えました。各読解の末尾から Bible Hub の本文と形態分析を参照できます。日本語はこの教材のための試訳です。出典表示のない練習文は作例です。</p>
- <ul class="sources">
+ <h3>底本と参考資料</h3><p>導入・中級実践編は Nestle 1904年版、初級実践編は Westcott &amp; Hort 1881年版の短い抜粋です。大文字・小文字と句読点は学習用に整えました。各読解の末尾から Bible Hub の本文と形態分析を参照できます。日本語はこの教材のための試訳です。出典表示のない練習文は作例です。</p>
+ ${sourceTerms()}${pitchSources()}<ul class="sources">
+ <li><a href="https://www.wrs.edu/assets/docs/Courses/Intermediate_Greek/Syntax_notes.pdf" target="_blank" rel="noopener">John A. Battle, Notes on Greek Syntax</a></li>
+ <li><a href="https://biblicalelearning.org/wp-content/uploads/2019/12/MNTG_Textbook_Ch27_Conj_Adverbs_Clauses.pdf" target="_blank" rel="noopener">Ted Hildebrandt, Mastering New Testament Greek</a></li>
+ <li><a href="https://www.ntgreek.org/pdf/conditional_sentences.pdf" target="_blank" rel="noopener">Greek Conditional Sentences</a></li>
+ <li><a href="https://dwanethomas.com/wp-content/uploads/2018/08/Greek-Grammar-Machen.pdf" target="_blank" rel="noopener">J. G. Machen, New Testament Greek for Beginners</a></li>
  <li><a href="https://openlxx.org/listen/" target="_blank" rel="noopener">Open LXX, Hear the Greek</a>（帝政期の読みを設定する際の参照先。音声は本教材で独自に合成）</li>
  <li><a href="https://www.ling-phil.ox.ac.uk/files/amd_ocd_entries_4th_ed._2012.pdf#page=19" target="_blank" rel="noopener">Oxford Classical Dictionary, pronunciation, Greek</a></li>
  <li><a href="https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/7/103192/files/2024/08/Arvaniti-StandardModernGreek-1999.pdf" target="_blank" rel="noopener">Arvaniti, Standard Modern Greek</a></li>
@@ -375,7 +380,7 @@ function changeMode(v){
  store();render(false)
 }
 function render(top=true){
- shell();const fn={home,lessons,lesson,read,passage,alphabet,grammar,words,saved,review,game}[page]||home;
+ shell();const fn={home,lessons,lesson,read,passage,alphabet,grammar,words,saved,review,game,forms:formScreen,corpus:corpusScreen,guide:guideScreen,dictionary:dictionaryScreen,pitch:pitchScreen}[page]||home;
  main.innerHTML=fn();
  // Warm the audio for the current lesson or passage during reading time.
  if(page==='lesson'||page==='passage'||page==='alphabet'||page==='game'){
@@ -390,10 +395,10 @@ function route(){
  stopVoice();modal.close();const [k,v]=location.hash.substring(1).split('/');
  if(k==='main'){main.focus();if(page)return}
 
- page=['home','lessons','lesson','read','passage','alphabet','grammar','words','saved','review','game'].includes(k)?k:'home';
- idx=cl(v,page==='lesson'?18:15);voice=page==='lesson'&&idx<3||page==='alphabet'?'cl':S.opt.voice;wordAt=-1;showAns=false;sub=0;activeQuiz=null;deck=null;
+ page=['home','lessons','lesson','read','passage','alphabet','grammar','words','saved','review','game','pitch','guide','forms','dictionary','corpus'].includes(k)?k:'home';
+ idx=page==='read'&&v==null?1:cl(v,page==='read'||page==='lessons'?3:page==='pitch'?4:page==='lesson'?LESSONS.length:READINGS.length);voice=page==='lesson'&&idx<3||page==='alphabet'?'cl':S.opt.voice;wordAt=-1;showAns=false;sub=0;activeQuiz=null;deck=null;
  if(page==='game')startDeck([...games.map(x=>x[0]),'saved'].includes(v)?v:'cards');
- today=((dateNo()-S.first)%15+15)%15;render()
+ today=((dateNo()-S.first)%42+42)%42;render()
 }
 document.addEventListener('click',event=>{
  const b=event.target.closest('[data-act]');if(!b)return;
@@ -407,7 +412,10 @@ document.addEventListener('click',event=>{
  const had=S.saved.includes(v);S.saved=had?S.saved.filter(t=>t!==v):[v,...S.saved];store();
  $$('[data-act="mark"]').filter(el=>el.dataset.val===v).forEach(el=>el.outerHTML=mark(v));if(page==='saved')render(false);
  if(!modal.open)notify(had?'保存を解除しました':'しおりに保存しました');break}
- case 'shuffle':today=(today+1)%15;render(false);break;
+ case 'shuffle':today=(today+1)%42;render(false);break;
+ case 'testVoice':say(READINGS[0].text,b,false,S.opt.voice);break;
+ case 'mask':{const el=b.closest('.analysisMap'),off=el.classList.toggle('masked');b.textContent=off?'説明を表示':'説明を隠す';b.setAttribute('aria-pressed',String(off));break}
+ case 'quickTable':show(FORMS[i][0],'<p class="muted">語形を押すと音が出ます。閉じるとレッスンに戻ります。</p>'+fullTable(i,true));break;
  case 'listen':case 'slow':say(v,b,act==='slow');break;
  case 'compare':say(v,b,false,b.dataset.voice);break;
  case 'mode':{
@@ -451,7 +459,7 @@ document.addEventListener('click',event=>{
  case 'givehint':case 'checkorder':{
  const ws=READINGS[d.ids[d.at]].words.map(x=>x[0]),at=ws.findIndex((w,j)=>w!==ws[d.done[j]]);
  if(at<0){d.complete=true;d.hint='正解です！　'+READINGS[d.ids[d.at]].text;store(true)}
- else d.hint=act==='givehint'?`${at+1}語目は ${ws[at]} です。`:`${at+1}語目から見直しましょう。選んだ語を押すと元に戻せます。`;
+ else d.hint=act==='givehint'?`${at+1}番目は ${ws[at]} です。`:`${at+1}番目から見直しましょう。選んだ語を押すと元に戻せます。`;
  render(false);break}
  }
 });
