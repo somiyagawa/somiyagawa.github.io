@@ -1221,9 +1221,17 @@
 - 新規29読み・58固有クリップ、計6,401読み・12,766固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、20,946逐語項。旧129課・123会話・47ラボ・学習ID・音声キー・配置を保持。ビルド、教材・会話・コース（公開版も）・男女対・音声UI・索引・文字対応・ゲーム・矢印・JS構文・フォント・MP3復号検査。標準アラビア語への自動切替なし。母語話者の実聴・本人端末での再生は未確認。
 - 累積130課・1,478表現・124会話・発音ラボ47、訪問編53課、旅行編41課、発掘編25課、ゲーム5拠点。次回は発掘編26、訪問編54、旅行編42の順で重複のない場面を交互に拡充する。
 
+### 2026-12-20 18:00 JST — 発掘編26：出土位置の測量：座標・基準点・東方向と北方向・高さの記録（v170）
+
+- 発掘編26（#lesson/130/0、#talk/124、#diglisten/130）を追加。12表現・6往復、逐語4段、特殊カタカナ、通常／低速音声、単語クリック、記憶術、聞き取り3問、能動発話と復習導線。資料の出土位置、基準点、測定の単位、東・北の座標成分、高さの基準水準と測定値の再照合を尋ねる架空の女性調査者・男性担当者の会話。
+- [Zaza-Gain & Cabon：itʔakkid（確認する）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=14)、[Zaza-Gain & Cabon：rāgiʕ（照合する）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=70)、[Zaza-Gain & Cabon：raʔm／arʔām（番号・複数）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=73)、[Zaza-Gain & Cabon：saggil（記録する）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=81)、[Zaza-Gain & Cabon：šarʔ（東）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=93)、[Zaza-Gain & Cabon：šamāl（北）／šimāl（左、資料の šemāl）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=96)、[Zaza-Gain & Cabon：farʔ（差）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=135)、[Zaza-Gain & Cabon：ʔās／maʔās（測る・寸法）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=151)、[Zaza-Gain & Cabon：makān（場所）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=158)、[Zaza-Gain & Cabon：mitr（メートル）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=164)、[Zaza-Gain & Cabon：noʔṭa（点）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=178)、[Zaza-Gain & Cabon：waḥda（単位）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=186)、[東京外国語大学：疑問文](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/card/005.html)、[東京外国語大学：命令形と聞き手の性](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/053.html)、[東京外国語大学：双数形](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/029.html)、[Idaho State University Field Excavation Manual：site grid・基準点・E/N](https://www.isu.edu/media/libraries/anthropology/ISU-Field-School---Field-Excavation-Manual.pdf#page=4)、[DAACS Cataloging Manual：座標と高さ、測定位置と単位の記録](https://cmap.ufarch.org/wp-content/uploads/2019/12/DAACSProjectContextManual.pdf#page=25)、[エジプト測量庁：測量仕様書の座標、Easting/Northing、基準点・高さ（文語専門用語；発掘現場固有の規則ではない）](https://www.esa.gov.eg/files/01_Survey_Works.pdf#page=28) と照合。カイロ口語辞書と東京外国語大学の疑問文・命令形・双数形、発掘記録法とエジプト測量庁の専門語を参照。šamāl（北）と šimāl（左）、noʔṭa の ʔ・ṭ、farʔ の rʔ、raʔmēn の双数を区別。iḥdāsiyyāt 等の測量専門語の読みは暫定学習用で、実際の専門家の音声未確認。調査用カイロ口語とノビーン語・コプト語・地方方言を区別。座標系・測量基準・記録票・手順は現場ごとに確認し、実際の施設規則を断定しない。
+- 男女対5カード（累計358対）追加。ʕāyza／ʕāyiz、isʔali／isʔal、itʔakkidi／itʔakkid、saggili／saggil、iktibi／iktib。基準となる形容詞の性数一致と話者・聞き手の性を区別。
+- 新規29読み・58固有クリップ、計6,430読み・12,824固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、21,070逐語項。旧130課・124会話・47ラボ・学習ID・音声キー・配置を保持。ビルド、教材・会話・コース（公開版も）・男女対・音声UI・索引・文字対応・ゲーム・矢印・JS構文・フォント・MP3復号検査。標準アラビア語への自動切替なし。母語話者の実聴・本人端末での再生は未確認。
+- 累積131課・1,490表現・125会話・発音ラボ47、訪問編53課、旅行編41課、発掘編26課、ゲーム5拠点。次回は訪問編54、旅行編42、発掘編27の順で重複のない場面を交互に拡充する。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編41課、訪問編53課（指定20場面＋補足33課）、発掘編25課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は発掘編26、訪問編54、旅行編42の順で重複のない場面を交互に拡充する。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編41課、訪問編53課（指定20場面＋補足33課）、発掘編26課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は訪問編54、旅行編42、発掘編27の順で重複のない場面を交互に拡充する。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
