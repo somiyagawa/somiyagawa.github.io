@@ -483,3 +483,6 @@ html.letter-map-on{--voice-dock-height:202px}
 @media(max-width:580px){:root{--voice-dock-height:176px}html.letter-map-on{--voice-dock-height:202px}}
 @media(max-height:450px){:root{--voice-dock-height:135px}html.letter-map-on{--voice-dock-height:135px}.lmDock .lmHint{display:none}}
 @media print{.lmSwitch,.lmDock{display:none}}
+
+/* Reviewed pronunciation: visual tie, separate from four-line gloss. */
+.liaisonGuide{display:block;direction:ltr;text-align:left;font-size:.86rem;line-height:1.55;margin:.3em 0 .45em;color:var(--muted,#526578);overflow-wrap:anywhere}.liaisonGuide bdi{font-weight:600}.liaisonGuide small{font-size:inherit;margin-right:.5em}

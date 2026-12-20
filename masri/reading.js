@@ -6,13 +6,56 @@ function wordParts(c){
  if(ar.length!==lat.length||ar.length!==wg.length||wg.some(w=>!w))throw Error('Missing alignment: '+c.ar);
  return ar.map((s,i)=>({ar:s,lat:lat[i],gloss:wg[i]}))
 }
+
+// Connected Cairo speech: an explicitly aligned Arabic definite article only.
+// Do not infer articles in prepositions, proper names without ال, or across punctuation.
+function articlePlan(c){
+ const P=/^[.,?!]$/u,V=/[aiueoāīūēō]$/u,Sun='tds zrnšṣḍṭẓl'.replace(' ',''),short={ā:'a',ī:'i',ū:'u',ē:'e',ō:'o'};
+ const parts=wordParts(c),tokens=c.lat.toLowerCase().match(/[^ .,?!]+|[.,?!]/gu)||[];
+ const slots=tokens.map((t,i)=>P.test(t)?null:i).filter(i=>i!==null);
+ if(slots.length!==parts.length||slots.some((k,i)=>tokens[k]!==parts[i].lat.toLowerCase()))return null;
+ const spoken=tokens.slice(),links=[],examples=[];
+ for(let i=0;i<parts.length;i++){
+  const ar=parts[i].ar.replace(/[\p{M}.,?!؟،]/gu,'');
+  if(!ar.startsWith('ال')||ar==='اللي'||ar.length<3)continue;
+  const k=slots[i],m=tokens[k].match(/^([ie]?)([ltdszrnšṣḍṭẓkg])-(.+)$/u);
+  if(!m)continue;
+  let [,v,a,stem]=m;
+  // Only change a written l before an unambiguous solar onset. Existing optional k/g assimilation is retained.
+  if(a==='l'&&Sun.includes(stem[0])) a=stem[0];
+  if(a!=='l'&&a!==stem[0])continue;
+  const prior=k>0&&!P.test(tokens[k-1]);
+  if(!prior){
+   // At a pause, reduced C-C article forms need an initial vowel. A following vowel uses l- as onset.
+   if(!v&&(!/^[aiueoāīūēō]/u.test(stem)||a!=='l'))v='i';
+   spoken[k]=v+a+'-'+stem;
+   continue;
+  }
+  const prev=spoken[k-1];
+  if(V.test(prev)){
+   v='';
+   // The article consonant closes the preceding syllable when the noun begins with a consonant.
+   if(!/^[aiueoāīūēō]/u.test(stem)&&short[prev.at(-1)])spoken[k-1]=prev.slice(0,-1)+short[prev.at(-1)];
+  }else if(!v&&!/^[aiueoāīūēō]/u.test(stem))v='i';
+  spoken[k]=v+a+'-'+stem;
+  links.push(k);
+  examples.push([k-1,k]);
+ }
+ if(!links.length&&spoken.every((v,i)=>v===tokens[i]))return null;
+ return {spoken,links,examples};
+}
+function articleGuide(c){
+ const p=articlePlan(c);if(!p?.links.length)return '';
+ const pairs=p.examples.map(([i,j])=>p.spoken[i]+'‿'+p.spoken[j]);
+ return '<span class="liaisonGuide" dir="ltr"><small>連音の目安（定冠詞）</small> <bdi dir="ltr">'+pairs.map(esc).join(' ／ ')+'</bdi></span>';
+}
 function lineWords(c,mode='',active=false,hideGloss=false){
  const parts=wordParts(c);
  const csize=parts.length===1?'single':parts.length>=4?'several':'few';
  return `<span dir="rtl" class="inter ${mode} ${csize}">${parts.map(w=>{
   const tag=active?'button':'span';
   return `<${tag} dir="ltr" class="iw"${active?` type="button" data-act="${active==='audio'?'wordAudio':'wordInfo'}" data-ar="${esc(w.ar)}" data-lat="${esc(w.lat)}" data-voice="${typeof genderVoice==='function'?genderVoice(c):''}" data-rate="1" data-gl="${esc(w.gloss)}" aria-label="${esc(w.ar)}、${esc(w.lat)} の発音を聞く${active==='audio'?'':'・詳細を見る'}" title="${active==='audio'?'この語だけを再生':'この語を再生して発音の詳細を見る'}"`:''}><bdi dir="rtl" class="ia" lang="ar-EG">${esc(w.ar)}</bdi><bdi class="ir" dir="ltr">${esc(w.lat)}</bdi><span class="ik" lang="ja">${Kana.html(w.lat)}</span>${hideGloss?'':`<span class="ig">${esc(w.gloss)}</span>`}</${tag}>`
- }).join('')}</span>`
+ }).join('')}</span>`+(parts.length>1&&!hideGloss?articleGuide(c):'')
 }
 function readingButtons(){return `<div class="readTools"><small class="wordAudioHint">単語をタップして発音を聞く</small>${btn('syllables',ic('info',16)+'記号の見方','textbtn')}${btn('kana','','textbtn kswitch')}${LetterMap.button()}${LetterMap.hint()}</div>`}
 function applyKana(){
@@ -25,7 +68,7 @@ function keyText(){
  <div class="kDemo">${lineWords(phrase(2,0),'compactwords','audio')}</div>
  <h3>小さい字は、子音だけ</h3><p>色の付いた小さなカナは母音を付けず、子音で止めます。ㇰ は k、ㇺ は m、ㇳ は t、ㇲ は s、ㇱ は š、ㇽ は r。唇を閉じる m と、舌先をつける n「ン」を分けます。ズ・ブ・グ・ドの縮小字も同じです。</p>
  <div class="contrast">${['mumkin','izzayyak','ḥamām','ḥammām','ʔalam','ʕalam','tīn','ṭīn'].map((l,i)=>`<div><span class="ik">${Kana.html(l)}</span><b>${l}</b><small>${['可能','元気？','鳩','トイレ','ペン','旗','イチジク','泥'][i]}</small></div>`).join('')}</div>
- <h3>ッ＝重子音、濁点付き母音＝アイン</h3><p>同じ子音が続くとき、最初を「ッ」で示します。mm・nn は鼻音、ll・rr は舌先の音、ss・ḥḥ などは摩擦を持続させます。日本語の促音のように全部を止めるわけではありません。語末の重子音にも適用し、例：nuṣṣ＝ヌッㇲ。<br>アイン ʕ はア゙・イ゙・ヴ・エ゙・オ゙、母音がないときは小さい「ァ゙」。いずれも喉を狭めて声を保つ子音で、濁点は日本語の濁音とは別の学習記号です。ʔ（声門閉鎖）とは区別します。小さなイ・ウは渡り音 y・w です。フは fu、上に h を添えたフは hu。イ・ウの上の y・w は母音の前の渡り音です。長い母音には「ー」を付けます。</p>
+ <h3>定冠詞の連音（リエゾン）</h3><p>一語ずつの表示は元の語形を残し、文中の連音を「‿」で補足します。母音の直後では定冠詞の i/e が落ち、月文字では l が前の音節につながります（ʕala‿l-maktab）。太陽文字では l が同化し、母音の後でも次の子音を重ねます（ʕala‿ṭ-ṭabaʔa）。子音の後で、名詞も子音で始まるときは i/e を補ってつなぎます（min‿il-bāb）。長母音＋閉音節は短くなることがあります（fī → fi‿d-dēr）。句読点で区切る箇所は連音しません。単語単独で聞く場合は必要な母音を戻した読みです。<a href="https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/031.html" target="_blank" rel="noopener">東京外国語大学・定冠詞</a>。発話速度・韻律によって変異します。</p><h3>ッ＝重子音、濁点付き母音＝アイン</h3><p>同じ子音が続くとき、最初を「ッ」で示します。mm・nn は鼻音、ll・rr は舌先の音、ss・ḥḥ などは摩擦を持続させます。日本語の促音のように全部を止めるわけではありません。語末の重子音にも適用し、例：nuṣṣ＝ヌッㇲ。<br>アイン ʕ はア゙・イ゙・ヴ・エ゙・オ゙、母音がないときは小さい「ァ゙」。いずれも喉を狭めて声を保つ子音で、濁点は日本語の濁音とは別の学習記号です。ʔ（声門閉鎖）とは区別します。小さなイ・ウは渡り音 y・w です。フは fu、上に h を添えたフは hu。イ・ウの上の y・w は母音の前の渡り音です。長い母音には「ー」を付けます。</p>
  <h3>上付きの印で、似ている音を区別</h3>
  ${['ʔ','ʕ','ḥ','ḫ','ġ','q','l','ṭ','ṣ','ḍ','ẓ'].map(k=>`<div class="keyline"><strong>${k==='l'?'L':k}</strong><span>${Kana.legend[k]}</span></div>`).join('')}
  <p>これは発音のための補助表記です。翻字は文字の機械的な置換ではなく、カイロ口語の音に沿った広い転写です。強勢や話速による変化は省いています。人名・地名のうち日本語の固有名は日本語の読みを優先します。</p></div>`
