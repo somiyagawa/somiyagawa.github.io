@@ -1165,9 +1165,17 @@
 - 新規29読み・58固有クリップ、計6,191読み・12,348固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、20,082逐語項。旧122課・116会話・47ラボ・既存音声キー・配置を保持。ビルド、教材・会話・コース（公開版も）・男女対・音声UI・索引・文字対応・ゲーム・矢印・JS構文・フォント・MP3復号検査。標準アラビア語への自動切替なし。母語話者の実聴・本人端末での再生は未確認。
 - 累積123課・1,394表現・117会話・発音ラボ47、訪問編51課、旅行編38課、発掘編23課、ゲーム5拠点。次回は旅行編39、発掘編24、訪問編52の順で重複のない場面を交互に拡充する。
 
+### 2026-12-20 12:00 JST — 旅行編39：カイロの配車の待ち合わせ・車の識別・番号の照合（v163）
+
+- 旅行編39（#lesson/123/0、#talk/117、#travellisten/123）を追加。12表現・6往復、逐語4段、特殊カタカナ、通常／低速音声、単語クリック、記憶術、聞き取り3問、能動発話と復習導線。架空の女性調査者・男性運転手の電話会話。待ち合わせ、車の色、プレート番号、アプリ表示との不一致、再確認を練習する。
+- [Zaza-Gain & Cabon：istanna（待つ）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=19)、[Zaza-Gain & Cabon：yibʔa（それなら）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=26)、[Zaza-Gain & Cabon：abyaḍ（白）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=29)、[Zaza-Gain & Cabon：guwwa（内側）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=40)、[Zaza-Gain & Cabon：madḫal（入口）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=62)、[Zaza-Gain & Cabon：raʔm（番号）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=73)、[Zaza-Gain & Cabon：šāf（見る）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=97)、[Zaza-Gain & Cabon：ʕarabiyya（車）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=115)、[Zaza-Gain & Cabon：ʔuddām（前）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=143)、[Zaza-Gain & Cabon：lōn（色）・lōḥ（板）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=163)、[Zaza-Gain & Cabon：wāʔif（立っている）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=191)、[東京外国語大学：分詞の否定 miš](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/014.html)、[東京外国語大学：命令形の男女差](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/053.html)、[東京外国語大学：能動分詞の性](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/057.html)、[東京外国語大学：可能・許可](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/074.html)、[配車事業者のエジプト向け公式案内：登録番号・アプリ・運転手の照合（語彙・場面確認。口語の発音根拠ではない）](https://www.uber.com/eg/ar/ride/safety/tips/) と照合。口語辞書と東外大文法（能動分詞の性、miš による分詞否定、命令形、可能）。配車事業者のエジプト向け公式案内により登録番号・車種・運転手情報との照合を確認したが、現場の運行、料金、待ち合わせ地点、安全性は断定しない。taṭbīʔ はアプリを意味する現代語で、事業者の文は標準寄りの書き言葉であり口語音形の直接根拠ではない。カイロ口語とノビーン語・各地の方言を区別。
+- 男女対6カード（累計323対）追加。samaḥt／samaḥti、inta／inti、wāʔif／wāʔfa、šāyif／šāyfa、ʕarabiyyitak／ʕarabiyyitik、tiʔūl／tiʔūli、istanna／istanni。車（女性名詞）の -ha と bēḍa は話者・聞き手の性とは別。男女音声横切替、右から左の矢印、文字↔翻字モード、旧学習IDを保持。
+- 新規26読み・52固有クリップ、計6,217読み・12,400固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、20,174逐語項。旧123課・117会話・47ラボ・既存音声キー・配置を保持。ビルド、教材・会話・コース（公開版も）・男女対・音声UI・索引・文字対応・ゲーム・矢印・JS構文・フォント・MP3復号検査。標準アラビア語への自動切替なし。母語話者の実聴・本人端末での再生は未確認。
+- 累積124課・1,406表現・118会話・発音ラボ47、訪問編51課、旅行編39課、発掘編23課、ゲーム5拠点。次回は発掘編24、訪問編52、旅行編40の順で重複のない場面を交互に拡充する。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編38課、訪問編51課（指定20場面＋補足31課）、発掘編23課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は旅行編39、発掘編24、訪問編52の順で重複のない場面を交互に拡充する。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編39課、訪問編51課（指定20場面＋補足31課）、発掘編23課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は発掘編24、訪問編52、旅行編40の順で重複のない場面を交互に拡充する。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
