@@ -1,0 +1,78 @@
+#nasal{max-width:930px;margin:0 auto;scroll-margin-top:15px;outline:0}
+.n-main{padding:24px 32px;text-align:center}
+.n-main h2{margin:7px 0 13px;font-size:1.4rem}
+.n-kicker{font-size:.9rem;font-weight:650;letter-spacing:.04em;color:var(--green)}
+.n-anchor,.n-choices,.n-log{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px auto}
+.n-anchor>div{background:#f4f8f4;border:1px solid #dfe9df;padding:14px 12px;border-radius:14px}
+.n-anchor>div:last-child{background:#f2f6fb;border-color:#dce6ef}
+.n-anchor strong{font-size:1.15rem;color:var(--green)}
+.n-anchor p{font-size:.96rem}
+.n-learn,.n-multi,.n-start{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.n-learn{margin:9px 0;color:var(--sub);font-size:.93rem}
+.n-learn .btn{font-size:1rem;padding:6px 12px;min-height:37px}
+.n-anchor .wordrows,.n-multi .wordrows{margin:0;min-width:120px}
+.n-anchor .wordstack{border:none;background:transparent;padding:0;max-width:205px}
+.n-anchor .whz{font-size:1.9rem}
+.n-anchor .wja{padding-top:3px}
+.n-start{margin-top:19px;padding-top:21px;border-top:1px solid var(--line);gap:10px 18px}
+.n-start p,.n-notes p{font-size:.95rem;color:#455f52}
+.n-start .btn{min-height:49px}
+.n-next{margin:23px auto 10px}
+.n-choices{max-width:560px;gap:12px}
+.n-choices .btn{padding:15px 8px;flex-direction:column;font-size:1rem;gap:4px}
+.n-choices b{font-size:1.3rem}
+.n-main .smalllink{font-size:.93rem;text-decoration:underline;text-underline-offset:4px;color:var(--green);padding:8px}
+.n-answer{max-width:620px;margin:14px auto;background:#eff6ed;padding:15px 18px;border-radius:10px}
+.n-answer h3{color:var(--green);margin-bottom:7px}
+.n-multi{margin:14px auto}
+.n-multi .wordstack{background:#fff}
+.n-answer+.row{margin-top:17px}
+.n-log{gap:9px}
+.n-log button{padding:10px;display:flex;align-items:center;justify-content:space-between;gap:5px;border-radius:8px;background:#f2f6f2}
+.n-log button.playing,.n-log button:hover{background:#d7ebdf}
+.n-log button span{flex:1;text-align:left}
+.n-log button b{font-size:.92rem;color:var(--green)}
+.n-main .controls,.n-field .controls{flex-wrap:wrap;gap:9px}
+.n-field{margin:30px auto}
+.n-field .twocol{margin:16px auto;gap:15px}
+.n-field article{padding:19px 11px;text-align:center}
+.n-field .recbox{margin-top:12px}
+.n-field .btn{padding:10px 13px}
+.n-notes{padding:18px 22px;margin-top:22px}
+.n-notes p{margin-top:12px}
+.n-notes a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:750px){
+ .n-main{padding:17px 14px}
+ .n-anchor,.n-log{gap:7px}
+ .n-title p{font-size:.94rem}
+ .n-anchor>div{padding:9px 6px}
+ .n-anchor strong{display:block}
+ .n-anchor p,.n-learn{font-size:.9rem}
+ .n-learn{gap:5px}
+ .n-learn .btn{padding:5px 8px;gap:4px;font-size:.94rem}
+ .n-anchor .wordrows{min-width:0;margin:2px}
+ .n-main h2,.n-field h2{font-size:1.18rem}
+ .n-main>.row.apart{flex-wrap:wrap}
+ .n-main .controls .btn{font-size:.91rem;padding:9px 11px}
+ .n-log{grid-template-columns:1fr}
+ .n-choices .btn{font-size:.93rem}
+ .n-answer{padding:14px 8px}
+ .n-multi{gap:5px}.n-multi .wordrows{min-width:95px;margin:0}
+ .n-field .twocol{grid-template-columns:1fr}
+ .n-notes{padding:14px}
+ .tabs:has([data-soundtab=nasals]){display:grid;grid-template-columns:1fr 1.55fr 1.65fr 1.36fr .85fr;gap:0}
+ .tabs:has([data-soundtab=nasals]) button{font-size:.875rem;padding:10px 0;white-space:nowrap;letter-spacing:-.022em}
+}
+@media(max-width:350px){.n-main{padding-inline:9px}.n-anchor>div{padding-inline:3px}.n-main .controls .btn{padding:8px;font-size:.88rem}.n-field .btn{padding:9px}.n-learn .btn{font-size:.88rem}}
+.n-main>.readtools{margin-top:13px}
+.n-field article .formnote,.n-answer .formnote{margin:0 0 10px}
+.n-answer .formnote{background:white}
+@media(max-width:490px){
+ .n-field article>.wordrows,.n-answer>.wordrows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .n-main .nc-title p{text-align:left}
+ .n-field article .wordstack,.n-answer>.wordrows .wordstack{padding-inline:3px}
+ .n-answer .wordstack .wkana{font-size:.85rem}
+ .n-answer>.wordrows .wc{font-size:.81rem}
+ .n-field .row.controls{flex-wrap:wrap}
+}
+@media(max-width:344px){.n-answer .wordstack .wkana,.n-field article .wordstack .wkana{font-size:.81rem}.n-answer>.wordrows{grid-template-columns:1fr}.n-field article{padding-inline:6px}.n-field .wordstack .wc{font-size:.8rem}}

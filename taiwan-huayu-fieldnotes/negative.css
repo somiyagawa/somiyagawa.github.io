@@ -1,0 +1,91 @@
+.neg-work{outline:none;scroll-margin-top:12px;overflow-wrap:anywhere}
+.neg-work .row{flex-wrap:wrap;gap:9px;margin:16px 0}
+.neg-work h1{font-size:1.32rem;margin:15px auto}
+.neg-work h2{font-size:1.18rem;flex:1;min-width:140px}
+.neg-work p{margin:10px auto}
+.neg-work .btn,.neg-work .smalllink{min-height:44px;white-space:normal}
+.neg-line,.neg-slots{display:flex;align-items:center;justify-content:center;gap:5px}
+.neg-line{flex-wrap:wrap;font:600 1.35rem/1.5 var(--serif);margin:20px auto 12px}
+.neg-slots b{background:var(--mint);color:var(--green);padding:4px 6px;min-width:34px;border-radius:6px;border:1px solid #92b6a4}
+.neg-bank button{font-family:var(--serif);min-width:46px;font-size:1.35rem;padding:5px 10px}
+.neg-work .neg-message{color:#874525}
+.neg-work .wordrows{display:flex;flex-wrap:wrap;max-width:100%}
+.neg-work .wordstack{max-width:100%;padding-inline:5px}
+.neg-work .wordstack[data-say="沒"],.neg-work .wordstack[data-say="聽不到"],.neg-work .wordstack[data-say="看不到"]{box-shadow:inset 0 0 0 2px #288065}
+.neg-work .wordstack.sounding{background:#fff1c8}
+@media(max-width:520px){
+ .neg-line{font-size:1.07rem;gap:3px}
+ .neg-slots{gap:3px}
+ .neg-slots b{min-width:28px;padding-inline:3px}
+ .neg-work .neg-bank{gap:5px}
+ .neg-work .neg-bank button{min-width:44px;padding:5px;font-size:1.2rem}
+ .neg-work .wordstack .wkana,.neg-work .wordstack .wc{font-size:.82rem}
+ .neg-work .wordstack .wipa,.neg-work .wordstack .wbo{font-size:.88rem}
+ .neg-work .row{gap:6px}
+ .neg-work .btn{padding-inline:8px}
+}
+
+.zai-work .zai-slots span{min-width:40px;padding:5px 7px;background:var(--mint);border-bottom:2px solid #92b6a4;border-radius:6px;color:var(--green);white-space:nowrap}
+.zai-work .wordstack:is([data-say="再"],[data-say="一"],[data-say="次"]){box-shadow:inset 0 0 0 2px #288065}
+.zai-work .wordstack:is([data-say="說"],[data-say="聽"],[data-say="放"]){box-shadow:inset 0 0 0 2px #c87736}
+.zai-work .zai-sound{background:var(--mint);border-radius:10px;padding:10px}
+.zai-work .btn,.zai-work .smalllink{max-width:100%}
+.zai-work .neg-bank button{white-space:nowrap}
+.zai-work .neg-message:empty{margin:0}
+.zai-work .trzh{overflow-wrap:anywhere}
+@media(max-width:520px){.zai-work .zai-sound span{flex-basis:100%}.zai-work .neg-bank button{font-size:1.12rem}}
+
+.xian-work .wordstack:is([data-say="張"],[data-say="句"],[data-say="段"],[data-say="先"]){box-shadow:inset 0 0 0 2px #288065}
+.xian-work .wordstack[data-say="看"]{box-shadow:inset 0 0 0 2px #c87736}
+.xian-work .readout,.xian-work .readout .row,.xian-work .trgoal{min-width:0;max-width:100%}
+.xian-work .neg-bank,.xian-work .zai-slots,.xian-work .readtools{flex-wrap:wrap}
+@media(max-width:520px){
+ .xian-work .zai-slots span{min-width:30px;padding:4px 5px}
+ .xian-work .zai-slots{gap:4px}
+ .xian-work .trgoal{flex-basis:75%;font-size:1.04rem}
+ .xian-work .readtools button{min-height:42px}
+}
+
+.where-work .wordstack:is([data-say="在"],[data-say="哪裡"]){box-shadow:inset 0 0 0 2px #288065}
+.where-work .wordstack:is([data-say="見面"],[data-say="錄音"],[data-say="放"]){box-shadow:inset 0 0 0 2px #c87736}
+.where-options{display:grid;gap:8px;max-width:340px;margin:auto}
+.where-work .readtools button{min-height:42px}
+@media(max-width:520px){
+ .where-work .zai-slots span{min-width:30px;padding:4px}
+ .where-work .neg-bank{gap:6px}
+ .where-work .neg-bank button{padding:6px 8px}
+}
+
+.ting-work .neg-bank{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:360px;margin:16px auto}
+.ting-work .neg-bank button{min-width:0;padding:6px 0}
+.ting-work .wordstack:is([data-say="清楚"],[data-say="懂"]){box-shadow:inset 0 0 0 2px #288065}
+.ting-work .wordstack:is([data-say="沒"],[data-say="了"],[data-say="不"],[data-say="太"]){box-shadow:inset 0 0 0 2px #c87736}
+.ting-work summary{padding:12px 0;color:var(--green);cursor:pointer}
+.ting-work article{padding:12px 6px;border-top:1px solid var(--line)}
+.ting-work .readtools button{min-height:44px}
+.ting-work .where-options{margin-bottom:12px}
+@media(max-width:520px){
+ .ting-work .zai-slots span{min-width:30px;padding:4px}
+ .ting-work .neg-bank{gap:6px}
+ .ting-work .wordstack .wkana,.ting-work .wordstack .wc{font-size:.875rem}
+}
+@media(max-width:680px){
+ .ask-art.ting-art div{position:static;padding:12px 14px}
+ .ask-art.ting-art p{display:block;font-size:.94rem}
+ .ask-art.ting-art img{aspect-ratio:3.3}
+}
+.ro-work .wordstack[data-say="的"]{box-shadow:inset 0 0 0 2px #288065}
+.ro-work .wordstack[data-say="是"]{box-shadow:inset 0 0 0 2px #c87736}
+.ro-work .neg-bank{grid-template-columns:repeat(3,minmax(0,1fr));max-width:280px}
+.ro-work .neg-bank:has(:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}
+.ro-work .zai-slots span{min-width:1.45em;padding:3px}
+@media(max-width:420px){.ro-work .zai-slots{gap:2px;font-size:1.03rem}.ro-work .zai-slots span{min-width:1.35em;padding:2px}}
+
+.rec-order .zai-slots>div{display:flex;align-items:center;gap:inherit}
+.rec-order .neg-bank:has(:nth-child(10)){grid-template-columns:repeat(5,minmax(0,1fr));max-width:370px}
+.rec-order .wordstack:is([data-say="錄"],[data-say="放"],[data-say="錄音"]){box-shadow:inset 0 0 0 2px #288065}
+.rec-order .wordstack:is([data-say="在"],[data-say="再"]){box-shadow:inset 0 0 0 2px #c87736}
+@media(max-width:420px){
+ .rec-order .neg-bank button{padding:4px 0;min-width:0;font-size:1.08rem}
+ .rec-order .zai-slots>div{justify-content:center;width:100%}
+}
