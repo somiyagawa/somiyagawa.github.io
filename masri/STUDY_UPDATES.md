@@ -1157,9 +1157,17 @@
 - 新規34読み・68固有クリップ、計6,162読み・12,290固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、19,944逐語項。旧121課・115会話・47ラボ・既存音声キー・配置を保持。ビルド、教材・会話・コース（公開版も）・男女対・音声UI・索引・文字対応・ゲーム・矢印・JS構文・フォント・MP3復号検査。標準アラビア語への自動切替なし。母語話者の実聴・本人端末での再生は未確認。
 - 累積122課・1,382表現・116会話・発音ラボ47、訪問編50課、旅行編38課、発掘編23課、ゲーム5拠点。次回は訪問編51、旅行編39、発掘編24の順で重複のない場面を交互に拡充する。
 
+### 2026-12-20 11:00 JST — 訪問編51：ワディ・ナトルーンの修道院で旧城塞・共同食堂・製粉所・僧房を尋ねる（v162）
+
+- 訪問編51（#lesson/122/0、#talk/116、#copticlisten/122）を追加。12表現・6往復、逐語4段、特殊カタカナ、通常／低速音声、単語クリック、記憶術、聞き取り3問、能動発話と復習導線。架空の女性調査者・男性案内係の会話。城塞、囲壁、食事場所、製粉所、井戸、僧房の名称と見学許可、居住空間の区別。
+- [Zaza-Gain & Cabon：izn（許可）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=12)、[Zaza-Gain & Cabon：akal（食べる）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=15)、[Zaza-Gain & Cabon：bīr（井戸）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=20)、[Zaza-Gain & Cabon：ḫarīṭa（地図）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=55)、[Zaza-Gain & Cabon：dēr（修道院）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=66)、[Zaza-Gain & Cabon：zamān（昔）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=78)、[Zaza-Gain & Cabon：sūr（囲壁）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=89)、[Zaza-Gain & Cabon：ʕāyiz・ʕāyza（望む）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=125)、[Zaza-Gain & Cabon：ʔadīm（古い）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=143)、[東京外国語大学：命令形と聞き手の性](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/053.html)、[東京外国語大学：希望 ʕāyiz](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/073.html)、[コプト正教会公式：聖ビショイ修道院（建物名称の用例）](https://copticorthodox.church/monasteries/%D8%AF%D9%8A%D8%B1-%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D8%B3-%D8%A7%D9%84%D8%B9%D8%B8%D9%8A%D9%85-%D8%A7%D9%84%D8%A3%D9%86%D8%A8%D8%A7-%D8%A8%D9%8A%D8%B4%D9%88%D9%89/)、[The Coptic Encyclopedia, CELL：qallayah／qalali（アラビア語）とコプト語等の区別](https://ccdl.claremont.edu/digital/collection/cce/id/437/)、[聖タクラ教会・教会用語辞典：قلاية／قلالي（僧房・単複）](https://st-takla.org/Coptic-Faith-Creed-Dogma/Coptic-Rite-n-Ritual-Taks-Al-Kanisa/Dictionary-of-Coptic-Ritual-Terms/7-Coptic-Terminology_Kaf-Kaaf-Laam/Kallaia.html)、[Lisaan Masry：ḥiṣn（城塞；標準語ラベルの専門語）](https://www.lisaanmasry.org/online/word.php?cn=3&id=4225&ui=)、[カイロ・アラビア語アカデミー：ṭ-ḥ-n（製粉と製粉所、標準語の語義）](https://www.arabicacademy.gov.eg/ar/search_engine/roots/%D8%B7%D8%AD%D9%86) と照合。Zaza-Gain & Cabon の口語辞書、東外大の文法、コプト正教会公式の聖ビショイ修道院の建物名称、『コプト百科事典』CELL、聖タクラ教会の用語辞典、標準語辞書を参照。ḥiṣn、ṭaḥūna は専門語、ʔallāya／ʔalāli はアラビア語の教会用語（資料の qallayah／qalali を一般的なカイロ口語の q→ʔ に合わせた練習用発音、教会の実際の音形は要確認）。コプト語やノビーン語・地方方言とは区別。地図・配置・実際の立入許可は断定せず、居住者のプライバシーを尊重する。
+- 男女対8カード（累計317対）追加。ʕāyiz／ʕāyza、tisʔal／tisʔali、samaḥt／samaḥti、buṣṣ／buṣṣi、mitʔakkid／mitʔakkida、miḥtāg／miḥtāga、ḫud／ḫudi、tidḫul／tidḫuli。女性名詞と非人間複数に対応する指示詞・動詞・代名詞の一致を、話者・聞き手の性と区別。男女音声横切替、右から左の矢印、文字↔翻字モード、旧学習IDを保持。
+- 新規29読み・58固有クリップ、計6,191読み・12,348固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、20,082逐語項。旧122課・116会話・47ラボ・既存音声キー・配置を保持。ビルド、教材・会話・コース（公開版も）・男女対・音声UI・索引・文字対応・ゲーム・矢印・JS構文・フォント・MP3復号検査。標準アラビア語への自動切替なし。母語話者の実聴・本人端末での再生は未確認。
+- 累積123課・1,394表現・117会話・発音ラボ47、訪問編51課、旅行編38課、発掘編23課、ゲーム5拠点。次回は旅行編39、発掘編24、訪問編52の順で重複のない場面を交互に拡充する。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編38課、訪問編50課（指定20場面＋補足30課）、発掘編23課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は訪問編51、旅行編39、発掘編24の順で重複のない場面を交互に拡充する。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編38課、訪問編51課（指定20場面＋補足31課）、発掘編23課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は旅行編39、発掘編24、訪問編52の順で重複のない場面を交互に拡充する。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
