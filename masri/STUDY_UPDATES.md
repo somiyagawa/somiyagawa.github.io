@@ -1304,9 +1304,17 @@
 - 音声索引の全6,610件を旧版と比較し、カナが変わったのは yy・ww を含む650件。逐語表示、検索用のカナ、発音の分解、男女音声、文字対応、既存の学習記録の読み込みを自動検査。翻字・録音・合成音声・再生速度・教材IDは変更なし。実機での聞き取りは未確認。
 - 累積138課・1,574表現・132会話・発音ラボ47、訪問編55課、旅行編43課、発掘編29課。次回は発掘編30で平面図・遺構番号と写真の対応を照合し、ノビーン語調査編では単独語と例文の依頼を対にして復習する。
 
+### 2026-12-21 01:01 JST — 発掘編30・平面図の壁番号と写真番号を照合する（第181版）
+
+- 発掘編30（#lesson/138/0、#talk/132、#diglisten/138）を追加。平面図の壁7を探す架空の打合せ。写真4に写る壁8と、写真5の左に写る壁7を区別する。12表現・6往復、番号札の記憶術、聞き取り3問、復唱・役割練習と復習。英国の記録例から写真番号と写る対象の記録番号の区別を参照。エジプトの発掘規程や実在の現場の記録ではない。
+- [Zaza-Gain & Cabon：tamānya（8）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=34)、[Zaza-Gain & Cabon：gumla（文）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=38)、[Zaza-Gain & Cabon：ḥēṭa（壁）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=52)、[Zaza-Gain & Cabon：ḫamsa（5）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=60)、[Zaza-Gain & Cabon：arbaʕa（4）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=69)、[Zaza-Gain & Cabon：rasma（図）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=72)、[Zaza-Gain & Cabon：raʔm（番号）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=73)、[Zaza-Gain & Cabon：sabʕa（7）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=81)、[Zaza-Gain & Cabon：šimāl（左）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=96)、[Zaza-Gain & Cabon：ṣūra（写真）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=104)、[Zaza-Gain & Cabon：kilma（語）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=156)、[Historic England, Excavation Recording Manual（2018）Module 7「Shows」写真に写る対象の記録番号](https://historicengland.org.uk/content/docs/research/historic-england-archaeological-recording-manual-2018#page=167)、[東京外国語大学：定冠詞・母音の脱落と同化](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/031.html)、[東京外国語大学：命令形と聞き手の性](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/053.html) と照合。rasma は図一般を指し、ここでは平面図。連音 fi r-rasma、fi ṣ-ṣūra、ʕala š-šimāl と、聞き手に合わせた saggili r-raʔmēn ／ saggil ir-raʔmēn を練習。
+- ノビーン語調査編（#lesson/9/5 と #lesson/10/0）の単独形と指定語を含む文の依頼を対にした。liwaḥdaha と fīha の -ha が何を指すか、発掘編30の写真の例とも比較。依頼と音声はカイロ口語で、ノビーン語の回答は作らない。
+- 14読み・26クリップ追加。計6,624読み・現用12,836固有クリップ。通常・低速0.68倍、標準語への自動切替なし。男女対387組。逐語4段、前版の yy・ww、連音、旧ID・学習記録の読み込み、聞き取り採点・再試行、音声参照とデコード、男女切替、文字対応、3D街区、JS構文を自動検査。母語話者による合成音声の実聴は未確認。
+- 累積139課・1,586表現・133会話・発音ラボ47、訪問編55課、旅行編43課、発掘編30課。次回は訪問編56（聖週間の朗読箇所を典礼書で探す）、旅行編44、発掘編31の順で既出場面を確認して拡充する。ノビーン語調査では自由な描写と指定語を使った例文を分けて頼む。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編43課、訪問編55課（指定20場面＋補足35課）、発掘編29課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は発掘編30（平面図・遺構番号と写真の対応を照合）、訪問編56、旅行編44の順で既出場面を確認して拡充する。ノビーン語調査編では単独語と例文の依頼を対にして復習する。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編43課、訪問編55課（指定20場面＋補足35課）、発掘編30課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は訪問編56（聖週間の朗読箇所を典礼書で探す）、旅行編44、発掘編31の順で既出場面を確認して拡充する。ノビーン語調査では自由な描写と指定語を使った例文を分けて頼む。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
