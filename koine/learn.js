@@ -8,7 +8,7 @@ function courseShelf(){
   ['初級','語形から文を読む','単語の末尾を手がかりに、誰が何をしたかを追います。','初級・形態論',1],
   ['中級','長い文の構造をつかむ','節を区切って主語と動詞を探し、原文を組み立て直します。','中級・統語論',2]
  ].map(([level,title,desc,t,k])=>`<article class="panel track"><div class="between"><span class="over">${level}　·　第${18*k+1}〜${18*(k+1)}課</span>${ic(k===1?'book':'stack',22)}</div><h3>${title}</h3><p>${desc}</p><div class="line">${link('lessons/'+k,t,'outline')}${link('read/'+k,readNames[k]+'　27篇')}</div></article>`).join('')}</div>
- <div class="studyLinks">${[['forms','活用・格変化','grid'],['corpus','全語形を検索','search'],['dictionary','全語彙辞典','book'],['pitch','古典の高低アクセント','audio']].map(([to,t,k])=>link(to,ic(k,19)+t,'textBtn')).join('')}</div></section>`
+ <div class="studyLinks">${[['forms','活用・格変化','grid'],['corpus','全語形を検索','search'],['dictionary','全語彙辞典','book'],['listen','3つの発音を聴き比べる','audio'],['pitch','古典の高低アクセント','audio']].map(([to,t,k])=>link(to,ic(k,19)+t,'textBtn')).join('')}</div></section>`
 }
 function allLessons(){
  const g=idx, done=listIndex(chapterOf,LESSONS,g,S.done).length;

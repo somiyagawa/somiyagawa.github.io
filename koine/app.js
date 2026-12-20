@@ -52,8 +52,8 @@ const spoken=s=>({...pron(s),...modePron(voice,s)});
 const listen=(s,txt='',c='circle sound')=>btn('listen',ic('audio',21)+txt,c,s,titleAttr(modeNames[voice]+'で聞く　'+s));
 const modes=(s='',small=false)=>`<div class="modes ${small?'compact':''}" role="group" aria-label="読み方を切り替える">${Object.entries(modeNames).map(([v,n])=>btn('mode',(v===voice?ic(s?'audio':'check',16):'')+n,'mode',v,`aria-pressed="${v===voice}" data-sample="${esc(s)}" title="${n}${s?'で聞く':'に切り替え'}"`)).join('')}</div>`;
 const introSounds=()=>`<p>翻字は綴りの手がかりとして共通です。カナと国際音声記号（IPA）は選んだ読み方に合わせて変わります。小さな ㇲ・ㇰ・ㇽ には母音を足しません。コイネーと現代では、記号 ˈ を強める音節の直前に置きます。古典式は高さを示します。</p><h3>古典</h3><p>${PRON_NOTE}</p><p>${link("pitch","古典式の高低を聞き比べる","soft")}</p><h3>コイネー</h3><p>${KOINE_NOTE}</p><h3>現代</h3><p>${MODERN_NOTE}</p>${soundInfo}`;
-const soundInfo=`<p class="smallnote">音声は eSpeak NG の音素入力で合成し、古典は母音ごとに声の高さを調整しています。古典・コイネーには grc、現代には el を使用し、読みを個別に指定しました。IPA は発音の目標です。特に気音、長短、摩擦音、アクセントは合成音と差が出ることがあります。古い時代の読みは復元案の一つです。</p>`;
-const triple=s=>`<div class="tri">${Object.entries(modeNames).map(([v,n])=>{const p=modePron(v,s);return `<div>${hasClip(s)?btn('compare',ic('audio',17)+n,'textBtn',s,`data-voice="${v}"`):'<b>'+n+'</b>'}<div><span class="ipa">${esc(p.ipa)}</span><br><span class="kana">${esc(p.kana)}</span></div></div>`}).join('')}</div>`;
+const soundInfo=`<p class="smallnote">各例文を一続きの音声としてニューラル音声合成（Piper / VITS）で作成しました。現代式とコイネー式はギリシア語の声に、別々の音素列を指定しています。古典式には母音の長短や ü に近い音を出せるハンガリー語の声を用い、母音の区間に合わせて音の高さを調整しました。古代の発音は学習用の復元案です。IPA は目標で、気音・母音の音色や長さ・アクセントには合成音とのずれが残ります。</p>`;
+const triple=s=>`${listenSeries(s)}<div class="tri">${Object.entries(modeNames).map(([v,n])=>{const p=modePron(v,s);return `<div>${hasClip(s)?btn('compare',ic('audio',17)+n,'textBtn',s,`data-voice="${v}"`):'<b>'+n+'</b>'}<div><span class="ipa">${esc(p.ipa)}</span><br><span class="kana">${esc(p.kana)}</span></div></div>`}).join('')}</div>`;
 const clipKey=w=>w.normalize('NFC').toLowerCase().replace(/[.,··;!?]/g,'').replace(/\s+/g,' ').trim();
 const soundMap=new Map(Object.keys(SOUNDS).map(w=>[clipKey(w),SOUNDS[w]]));
 const clipId=s=>SOUNDS[s]??soundMap.get(clipKey(s));
@@ -68,7 +68,7 @@ const current=()=>!S.done.includes(S.last)?S.last:Math.max(0,LESSONS.findIndex((
 const logo=`<img src="mark.svg" width="45" height="44" alt=""><span>Logos</span>`;
 const nav=[['home','home','ホーム'],['lessons','book','レッスン'],['read','bible','聖書を読む'],['words','cards','単語帳'],['review','re','復習']];
 function shell(){
- let sel=({lesson:'lessons',passage:'read',alphabet:'lessons',grammar:'lessons',game:'review',forms:'lessons',guide:'lessons',corpus:'words',dictionary:'words',pitch:'lessons'})[page]||page;
+ let sel=({lesson:'lessons',passage:'read',alphabet:'lessons',grammar:'lessons',game:'review',forms:'lessons',guide:'lessons',corpus:'words',dictionary:'words',pitch:'lessons',together:'lessons',listen:'lessons'})[page]||page;
  $('#top').innerHTML=`<div class="wrap navwrap">${link('home',logo,'brand')}<nav aria-label="メイン">${nav.map(([k,i,t])=>`<a href="#${k}" ${k===sel?'aria-current="page"':''}>${ic(i,20)}${t}</a>`).join('')}</nav><div class="navEnd">${link('saved',ic('bookmark',22,sel==='saved')+'<span class="sr">保存した項目</span>','circle bookmark')}${btn('settings',ic('settings',23),'circle','',titleAttr('学習設定'))}</div></div>`;
  $('#foot').innerHTML=`<div class="wrap foot">${link('home',logo,'brand')}<span>新約聖書ギリシア語入門</span><div class="line">${btn('help','使い方・出典','textBtn')}${btn('settings','学習設定','textBtn')}</div></div>`;
  document.documentElement.classList.toggle('big',S.opt.big);
@@ -84,7 +84,7 @@ function home(){
  return `<section class="hero"><div class="heroContent"><div class="eyebrow"><i></i> NEW TESTAMENT GREEK <i></i></div><h1>新約聖書ギリシア語入門</h1><p>文字と発音から、語形と構文をたどって原文へ。</p><div class="heroActions">${link(finish?'review':'lesson/'+c,ic('play',16)+(finish?'復習する':started?'続きから学ぶ':'学習をはじめる'),'primary start')}<div class="compactProgress"><div><span>学習の進み具合</span><strong>${S.done.length} <small>/ ${LESSONS.length}課</small></strong></div>${prog(S.done.length,LESSONS.length)}</div></div></div></section>
  <div class="homeGrid"><section>${head('book',started&&!finish?'次のレッスン':'レッスン',link('lessons','すべて見る'+ic('next',16),'textBtn'))}<div class="panel rowlist">${indices.map(row).join('')}</div></section>
  <section class="today">${head('sun','今日の一節',btn('shuffle',ic('refresh',19),'circle','',titleAttr('別の一節を表示')))}<div class="panel verse">${art(5,'sprig')}<div class="between"><span class="cite">${r.ref}</span>${mark('r'+today)}</div><div class="quotation ${r.text.length>34?'long':''}">${gr(r.text)}</div><p>${r.jp}</p><div class="verseActions">${modes(r.text,true)}${link('passage/'+today,ic('book',19)+'一語ずつ読む','soft')}</div></div></section></div>
- ${courseShelf()}<section class="toolsHome">${head('stack','学習ツール')}<div class="tiles">${[['alphabet','Αα','ギリシア文字表','全24文字の音と覚え方'],['grammar',ic('grid',26),'文法早見表','格変化・活用と用語集'],['review',ic('cards',27),'練習ゲーム','文字・単語・語順に挑戦']].map(([to,s,t,d])=>link(to,`<span class="tileIc">${s}</span><div><h3>${t}</h3><span class="muted">${d}</span></div>${ic('next',18)}`,'panel tile')).join('')}</div></section>`
+ ${kyBanner(c,true)}${courseShelf()}<section class="toolsHome">${head('stack','学習ツール')}<div class="tiles">${[['alphabet','Αα','ギリシア文字表','全24文字の音と覚え方'],['grammar',ic('grid',26),'文法早見表','格変化・活用と用語集'],['review',ic('cards',27),'練習ゲーム','文字・単語・語順に挑戦']].map(([to,s,t,d])=>link(to,`<span class="tileIc">${s}</span><div><h3>${t}</h3><span class="muted">${d}</span></div>${ic('next',18)}`,'panel tile')).join('')}</div></section>`
 }
 function lessons(){return allLessons()}
 function tags(opts=['tr','kana','ipa']){
@@ -110,7 +110,7 @@ function lesson(){
  return intro+quizUI()+'</div>';
  }
  const one=step.gr.match(/[\p{Script=Greek}\p{Mark}]+/gu)||[];
- return intro+`<div class="panel pad"><div class="between"><h2>${step.title}</h2>${tags()}</div><p class="bodycopy">${step.body}</p>${exBox(step.gr,step.jp)}${lessonMap(step,i)}${miniTable(i)}<details class="compare"><summary>3つの読みを比べる</summary>${triple(step.gr)}</details>
+ return intro+`<div class="panel pad"><div class="between"><h2>${step.title}</h2>${tags()}</div><p class="bodycopy">${step.body}</p>${exBox(step.gr,step.jp)}${lessonMap(step,i)}${kyBanner(i)}${miniTable(i)}<details class="compare"><summary>3つの読みを比べる</summary>${triple(step.gr)}</details>
  ${one.length?`<div class="decode">${one.length>1?`<div class="line wordpicks">${one.map((x,j)=>btn('pickpart',gr(x),'smallbtn',j,`aria-pressed="${j===sub}"`)).join('')}</div>`:''}<div class="partsblock">${breakDown(one[sub]||one[0])}</div></div>`:''}${tip(step.tip)}
  <div class="between bottom">${n?btn('step','前の説明','outline',n-1):link(i<3?'alphabet':'grammar',i<3?'文字表を見る':'文法早見表','outline')}${btn('step',n===l.steps.length-1?'確認問題へ':'次へ進む','primary',n+1)}</div></div>
  <p class="smallnote">出典の表示がない練習文は学習用の作例です。</p><div class="line after">${link('alphabet','ギリシア文字表','textBtn')}${link('grammar','文法早見表','textBtn')}${btn('settings',ic('settings',17)+'音声と表示','textBtn')}</div></div>`
@@ -306,10 +306,10 @@ function show(title,content){
 }
 function settings(){
  show('学習設定',`<h3>読み方の表示</h3>${tags(['tr','kana','ipa','gloss'])}
- <label class="setting"><input type="checkbox" id="big" ${S.opt.big?'checked':''}>大きい文字で読む</label><hr><h3>音声の種類</h3>
+ <label class="setting"><input type="checkbox" id="big" ${S.opt.big?'checked':''}>大きい文字で読む</label><hr><h3>ニューラル音声の読み方</h3>
  ${Object.entries(modeNames).map(([v,t])=>`<label class="setting"><input type="radio" name="voice" value="${v}" ${S.opt.voice===v?'checked':''}><span class="settingName" data-era="${v}">${t}</span><span>${({cl:'アッティカ方言を参考にした学習音',ko:'ローマ帝政期の推定音',el:'現代標準ギリシア語式'})[v]}</span></label>`).join('')}
  <p class="smallnote">初期設定は「古典」です。金色は「コイネー」の目印です。選択中のボタンは深緑です。第1〜3課と文字表は古典で始まり、その場で聞き比べができます。ほかの画面では最後に選んだ発音を記憶します。</p>
- <div>${gr(READINGS[0].text)}${triple(READINGS[0].text)}</div>
+ <div>${gr(READINGS[0].text)}${triple(READINGS[0].text)}${soundInfo}</div>
  <div class="between"><label for="rate">速さ　<span id="rateLabel">${S.opt.rate}倍</span></label>${btn('testVoice',ic('audio',18)+'試しに聞く','textBtn')}</div>
  <input id="rate" type="range" min="0.5" max="1.3" value="${S.opt.rate}" step="0.01"><p id="voiceStatus" role="status"></p>
  <hr><p class="smallnote">${localOK?'進捗・設定・保存した単語や自分の訳は、このブラウザに保存します。サイトの保存データを削除すると記録も消えます。':'ブラウザの保存機能が使えません。ページを閉じると記録が消えます。'}</p>
@@ -321,7 +321,7 @@ function help(){
  <p>次は「逐語訳」をオフにして、動詞と主語を見つけます。自分の訳をメモして、解説と比べてください。各課は確認問題に全問正解し、結果を見ると修了です。誤答だけを解き直すこともできます。</p>
  <h3>発音の方針</h3>${introSounds()}
  <h3>底本と参考資料</h3><p>導入・中級実践編は Nestle 1904年版、初級実践編は Westcott &amp; Hort 1881年版の短い抜粋です。大文字・小文字と句読点は学習用に整えました。各読解の末尾から Bible Hub の本文と形態分析を参照できます。日本語はこの教材のための試訳です。出典表示のない練習文は作例です。</p>
- ${sourceTerms()}${pitchSources()}<ul class="sources">
+ ${kySources()}${sourceTerms()}${pitchSources()}<ul class="sources">
  <li><a href="https://www.wrs.edu/assets/docs/Courses/Intermediate_Greek/Syntax_notes.pdf" target="_blank" rel="noopener">John A. Battle, Notes on Greek Syntax</a></li>
  <li><a href="https://biblicalelearning.org/wp-content/uploads/2019/12/MNTG_Textbook_Ch27_Conj_Adverbs_Clauses.pdf" target="_blank" rel="noopener">Ted Hildebrandt, Mastering New Testament Greek</a></li>
  <li><a href="https://www.ntgreek.org/pdf/conditional_sentences.pdf" target="_blank" rel="noopener">Greek Conditional Sentences</a></li>
@@ -329,7 +329,7 @@ function help(){
  <li><a href="https://openlxx.org/listen/" target="_blank" rel="noopener">Open LXX, Hear the Greek</a>（帝政期の読みを設定する際の参照先。音声は本教材で独自に合成）</li>
  <li><a href="https://www.ling-phil.ox.ac.uk/files/amd_ocd_entries_4th_ed._2012.pdf#page=19" target="_blank" rel="noopener">Oxford Classical Dictionary, pronunciation, Greek</a></li>
  <li><a href="https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/7/103192/files/2024/08/Arvaniti-StandardModernGreek-1999.pdf" target="_blank" rel="noopener">Arvaniti, Standard Modern Greek</a></li>
- <li><a href="https://github.com/pettarin/espeakng.js-cdn" target="_blank" rel="noopener">eSpeak NG 1.49.1</a>（合成エンジン）</li>
+ <li>ニューラル音声合成 <a href="https://github.com/OHF-Voice/piper1-gpl" target="_blank" rel="noopener">Piper</a> ／ <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/hu/hu_HU/anna/medium/MODEL_CARD" target="_blank" rel="noopener">Anna</a>（古典）・<a href="https://huggingface.co/rhasspy/piper-voices/blob/main/el/el_GR/rapunzelina/medium/MODEL_CARD" target="_blank" rel="noopener">Rapunzelina</a>（コイネー・現代）。各モデルの音素を指定し、母音や韻律を教材向けに調整しました。</li>
  <li><a href="https://biblehub.com/text/john/1-1.htm" target="_blank" rel="noopener">Bible Hub, John 1:1 Greek Text Analysis</a></li>
  <li><a href="https://lrc.la.utexas.edu/eieol/ntgol/00" target="_blank" rel="noopener">Lehmann &amp; Slocum, New Testament Greek Online</a>（テキサス大学オースティン校）</li>
  <li><a href="https://pressbooks.pub/ancientgreek/" target="_blank" rel="noopener">Major &amp; Laughy, Ancient Greek for Everyone</a>（活用・統語の参照）</li>
@@ -359,35 +359,48 @@ function fetchClip(key){
 
 function stopVoice(){
  if(!speech)return;
+ clearTimeout(speech.timer);
+ if(speech.label)speech.label.textContent='古典 → コイネー → 現代';
+ if(speech.original)speech.btn.innerHTML=speech.original;
  speech.audio.pause();speech.btn.classList.remove('speaking');speech=null
 }
-function say(text,el,slow=false,selectedVoice=voice){
+function say(text,el,slow=false,selectedVoice=voice,queue=null,player=null){
  const same=speech?.btn===el;stopVoice();if(same)return;
  const id=clipId(text);if(id==null){notify('この語は表記のみです。');return}
- const key=selectedVoice+id, a=new Audio();
+ const key=selectedVoice+id, a=player||new Audio();
  el.classList.add('speaking');speech={btn:el,audio:a};
- const end=()=>{if(speech?.audio===a)stopVoice()};
- const err=()=>{if(speech?.audio!==a)return;end();let msg='音声を読み込めません。通信状態を確認してから再生してください。';if(modal.open){let e=$('#voiceStatus');if(!e){e=document.createElement('p');e.id='voiceStatus';$('.modalbody').prepend(e)}e.textContent=msg}else notify(msg)};
+ if(queue){
+  speech.label=el.parentElement.querySelector('small');
+  speech.original=el.innerHTML;
+  el.innerHTML=ic('pause',17)+'停止';
+  speech.label.textContent=modeNames[selectedVoice]+'を再生中';
+ }
+ const end=()=>{if(speech?.audio!==a)return;
+  if(queue?.length){speech.timer=setTimeout(()=>{if(speech?.audio===a){stopVoice();say(text,el,slow,queue[0],queue.slice(1),a)}},415)}
+  else stopVoice()
+ };
+ const err=()=>{if(speech?.audio!==a)return;stopVoice();let msg='音声を読み込めません。通信状態を確認してから再生してください。';if(modal.open){let e=$('#voiceStatus');if(!e){e=document.createElement('p');e.id='voiceStatus';$('.modalbody').prepend(e)}e.textContent=msg}else notify(msg)};
  a.onended=end;a.onerror=err;
- const play=url=>{if(speech?.audio!==a)return;a.src=url;a.playbackRate=Math.max(.5,S.opt.rate*(slow?.73:1));a.play().catch(err)};
- if(id===0)play('audio/'+key+'.mp3');
+ const play=url=>{if(speech?.audio!==a)return;a.src=url;a.preservesPitch=true;a.playbackRate=Math.max(.5,S.opt.rate*(slow?.73:1));a.play().catch(err)};
+ if(id===0)play('audio/'+key+'.mp3?v=neural1');
  else if(clipUrls.has(key))play(clipUrls.get(key));
  else fetchClip(key).then(play).catch(err)
 }
 function changeMode(v){
  voice=v;
- if(!(page==='lesson'&&idx<3||page==='alphabet'))S.opt.voice=v;
+ if(!((page==='lesson'||page==='together')&&idx<3||page==='alphabet'))S.opt.voice=v;
  store();render(false)
 }
 function render(top=true){
- shell();const fn={home,lessons,lesson,read,passage,alphabet,grammar,words,saved,review,game,forms:formScreen,corpus:corpusScreen,guide:guideScreen,dictionary:dictionaryScreen,pitch:pitchScreen}[page]||home;
+ shell();const fn={home,lessons,lesson,read,passage,alphabet,grammar,words,saved,review,game,forms:formScreen,corpus:corpusScreen,guide:guideScreen,dictionary:dictionaryScreen,pitch:pitchScreen,together:kyScreen,listen:listenScreen}[page]||home;
+ if(speech&&!modal.open)stopVoice();const restore=!top&&keepDisclosure();
  main.innerHTML=fn();
  // Warm the audio for the current lesson or passage during reading time.
- if(page==='lesson'||page==='passage'||page==='alphabet'||page==='game'){
+ if(page==='listen'||page==='together'||page==='lesson'||page==='passage'||page==='alphabet'||page==='game'){
    const text=main.querySelector('[data-sample]')?.dataset.sample;
    const id=text&&clipId(text);
    if(id&&soundFiles[voice+id])fetchClip(voice+id).catch(()=>{});
- }if(!localOK)main.insertAdjacentHTML('afterbegin','<p class="tip">端末への保存はオフです。今回の学習中のみ記録します。</p>');
+ }if(restore)restore();if(!localOK)main.insertAdjacentHTML('afterbegin','<p class="tip">端末への保存はオフです。今回の学習中のみ記録します。</p>');
  document.title=(page==='home'?'新約聖書ギリシア語入門':$('main h1')?.textContent||'学習')+' ｜ Logos';
  if(top){window.scrollTo(0,0);main.focus({preventScroll:true})}
 }
@@ -395,8 +408,8 @@ function route(){
  stopVoice();modal.close();const [k,v]=location.hash.substring(1).split('/');
  if(k==='main'){main.focus();if(page)return}
 
- page=['home','lessons','lesson','read','passage','alphabet','grammar','words','saved','review','game','pitch','guide','forms','dictionary','corpus'].includes(k)?k:'home';
- idx=page==='read'&&v==null?1:cl(v,page==='read'||page==='lessons'?3:page==='pitch'?4:page==='lesson'?LESSONS.length:READINGS.length);voice=page==='lesson'&&idx<3||page==='alphabet'?'cl':S.opt.voice;wordAt=-1;showAns=false;sub=0;activeQuiz=null;deck=null;
+ page=['home','lessons','lesson','read','passage','alphabet','grammar','words','saved','review','game','pitch','guide','forms','dictionary','corpus','together','listen'].includes(k)?k:'home';
+ idx=page==='read'&&v==null?1:cl(v,page==='read'||page==='lessons'?3:page==='pitch'?4:page==='listen'?hearSets.length:(page==='lesson'||page==='together')?LESSONS.length:READINGS.length);voice=(page==='lesson'||page==='together')&&idx<3||page==='alphabet'?'cl':S.opt.voice;wordAt=-1;showAns=false;sub=0;activeQuiz=null;deck=null;
  if(page==='game')startDeck([...games.map(x=>x[0]),'saved'].includes(v)?v:'cards');
  today=((dateNo()-S.first)%42+42)%42;render()
 }
@@ -417,15 +430,16 @@ document.addEventListener('click',event=>{
  case 'mask':{const el=b.closest('.analysisMap'),off=el.classList.toggle('masked');b.textContent=off?'説明を表示':'説明を隠す';b.setAttribute('aria-pressed',String(off));break}
  case 'quickTable':show(FORMS[i][0],'<p class="muted">語形を押すと音が出ます。閉じるとレッスンに戻ります。</p>'+fullTable(i,true));break;
  case 'listen':case 'slow':say(v,b,act==='slow');break;
+ case 'series':say(v,b,false,'cl',['ko','el']);break;
  case 'compare':say(v,b,false,b.dataset.voice);break;
  case 'mode':{
  const sample=b.dataset.sample,inModal=modal.open;
  if(speech?.btn===b){stopVoice();break}
- const opened=$$('.compare[open]').length>0;const pos=[...(inModal?modal:main).querySelectorAll('.modes')].indexOf(b.closest('.modes'));
+ const pos=[...(inModal?modal:main).querySelectorAll('.modes')].indexOf(b.closest('.modes'));
  if(v!==voice){changeMode(v);if(inModal){
  const e=modal.querySelector('.example');if(e){e.querySelector('.modes').outerHTML=modes(sample);e.querySelector('.readLine').innerHTML=readingLine(spoken(sample));const pb=modal.querySelector('.partsblock');if(pb)pb.innerHTML=breakDown(sample)}
  }}
- if(opened&&$('.compare'))$('.compare').open=true;const fresh=(inModal?modal:main).querySelectorAll('.modes')[pos]?.querySelector('[data-val="'+v+'"]');
+ const fresh=(inModal?modal:main).querySelectorAll('.modes')[pos]?.querySelector('[data-val="'+v+'"]');
  if(fresh)fresh.focus({preventScroll:true});if(sample)say(sample,fresh||b);break}
  case 'toggle':S.opt[v]=!S.opt[v];store();render(false);if(modal.open)settings();break;
  case 'step':sub=0;activeQuiz=null;S.step[idx]=i;render();break;
@@ -469,7 +483,7 @@ document.addEventListener('input',e=>{
  if(x.id==='search'){searchQuery=x.value;$('#results').innerHTML=results()}
  if(x.id==='category'){filterBy=x.value;$('#results').innerHTML=results()}
  if(x.id==='convert')$('#converted').innerHTML=convert(x.value);
- if(x.id==='rate'){S.opt.rate=+x.value;$('#rateLabel').textContent=x.value+'倍';store()}
+ if(x.id==='rate'){S.opt.rate=+x.value;if(speech)speech.audio.playbackRate=S.opt.rate;$('#rateLabel').textContent=x.value+'倍';store()}
  if(x.name==='voice'){stopVoice();S.opt.voice=x.value;changeMode(x.value);$('#voiceStatus').textContent=''}
  if(x.id==='big'){S.opt.big=x.checked;store();render(false)}
 });
