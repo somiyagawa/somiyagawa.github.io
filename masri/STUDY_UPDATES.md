@@ -1141,9 +1141,17 @@
 - 新規26読み・52固有クリップ、計6,100読み・12,166固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、19,722逐語項。旧119課・113会話・47ラボ・既存音声キーと配置を保持。ビルド、教材・会話・コース（公開版も）・男女対・音声UI・索引・文字対応・ゲーム・矢印・JS構文・フォント・MP3復号検査。標準アラビア語への自動切替なし。母語話者による実聴・本人端末での再生は未確認。
 - 累積120課・1,358表現・114会話・発音ラボ47、訪問編50課、旅行編37課、発掘編22課、ゲーム5拠点。次回は旅行編38、発掘編23、訪問編51の順で重複のない場面を交互に拡充する。
 
+### 2026-12-20 09:00 JST — 旅行編38：アレクサンドリアで資料の両面コピー・縮尺・ページ順を確認する（v160）
+
+- 旅行編38（#lesson/120/0、#talk/114、#travellisten/120）を追加。12表現・6往復、逐語4段、特殊カタカナ、通常／低速音声、単語クリック、記憶術、聞き取り3問、能動発話と復習導線。架空の女性調査者・男性店員の会話で、複写許諾済みの紙資料の部数、片面／両面、原寸、ページ順、欠落確認と再複写を練習する。
+- [Zaza-Gain & Cabon：aṣl（原本）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=14)、[Zaza-Gain & Cabon：rattab（並べる）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=69)、[Zaza-Gain & Cabon：rāgiʕ（確認する）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=70)、[Zaza-Gain & Cabon：ṣafḥa／ṣafḥāt（ページ単複）・ṣuġayyar（小さい）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=102)、[Zaza-Gain & Cabon：ṣawwar（撮影する）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=104)、[Zaza-Gain & Cabon：ḍahr（裏・背）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=112)、[Zaza-Gain & Cabon：maʔās（寸法）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=151)、[Zaza-Gain & Cabon：nusḫa（複写物・版）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=174)、[Zaza-Gain & Cabon：nāʔiṣ（欠けている）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=177)、[Zaza-Gain & Cabon：waraʔ（紙）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=187)、[Zaza-Gain & Cabon：wišš（表・顔）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=188)、[Lisaan Masry：ṣawwar（コピーする）の活用](https://www.lisaanmasry.org/online/verb.php?cn=444&id=22796&ui=)、[Lisaan Masry：ṣaġġar（小さくする）](https://www.lisaanmasry.org/online/word.php?cn=2&id=7891&ui=)、[実用語例：撮影・コピー分野の وش وضهر（両面）※料金等は参照しない](https://smartstationery.net/product/%D8%AA%D8%B5%D9%88%D9%8A%D8%B1-%D9%88%D8%B4-%D9%88%D8%B6%D9%87%D8%B1-%D8%A7%D9%84%D9%88%D8%A7%D9%86/)、[東京外国語大学：命令形と聞き手の性](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/053.html)、[東京外国語大学：能動分詞の性](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/057.html)、[東京外国語大学：可能・許可](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/074.html) と照合。Zaza-Gain & Cabon の口語辞書、Lisaan Masry、東外大の文法、実際の複写サービスの語例を参照。ṣawwar（複写）、wišš／ḍahr（表／裏）、maʔās（寸法）、ṣafḥa／ṣafḥāt（ページ単複）等を照合。カイロ口語を用い、地域方言・コプト語・ノビーン語の発話とは区別。実在店のサービス・料金・営業時間は断定せず、原本の扱いは許諾・保存条件に従う。
+- 男女対7カード（累計301対）を追加。ʕāyiz／ʕāyza、samaḥt／samaḥti、faḍlak／faḍlik、tirattib／tirattibi、rāgiʕ／rāgʕi。指示詞・形容詞の名詞一致と区別。男女音声横切替、右から左の矢印、文字↔翻字モード、旧学習IDを保持。
+- 新規28読み・56固有クリップ、計6,128読み・12,222固有カイロ口語合成音声（男女2声、通常／低速0.68倍）、19,816逐語項。旧120課・114会話・47ラボ・既存音声キー・配置を保持。ビルド、教材・会話・コース（公開版も）・男女対・音声UI・索引・文字対応・ゲーム・矢印・JS構文・フォント・MP3復号検査。標準アラビア語への自動切替なし。母語話者による実聴・本人端末での再生は未確認。
+- 累積121課・1,370表現・115会話・発音ラボ47、訪問編50課、旅行編38課、発掘編22課、ゲーム5拠点。次回は発掘編23、訪問編51、旅行編39の順で重複のない場面を交互に拡充する。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編37課、訪問編50課（指定20場面＋補足30課）、発掘編22課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は旅行編38、発掘編23、訪問編51の順で重複のない場面を交互に拡充する。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編38課、訪問編50課（指定20場面＋補足30課）、発掘編22課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は発掘編23、訪問編51、旅行編39の順で重複のない場面を交互に拡充する。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
