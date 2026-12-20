@@ -14,7 +14,7 @@ const Kana=(()=>{
  const names={miyagawa:'ミヤガワ',tsukuba:'ツクバ'};
  const legend={
   ʔ:'声門をいったん閉じて切る。日本語の「あっ、あ」の切れ目。',
-  ʕ:'舌根を軽く引き、喉を狭めて声を保つ。声門で切らない。',
+  ʕ:'濁点付きのア・イ・ウ・エ・オはアイン。小さいァ゙は母音なし。舌根を軽く引き、喉を狭めて声を保つ。声門で切らない。',
   ḥ:'声門より上にある咽頭を軽く狭めて、無声の息を出す。',
   ḫ:'ドイツ語 Bach の ch が手がかり。舌の奥で摩擦を作る。',
   ġ:'ḫ と似た位置で声を出す。普通の g のように閉鎖しない。',
@@ -44,9 +44,12 @@ const Kana=(()=>{
     else if(word[j+1]&&vowels.includes(word[j+1]))v=word[++j];
     const tag=Object.hasOwn(family,c)||((c==='h'||c==='w')&&/[uū]/.test(v))||(c==='y'&&/[iī]/.test(v))?c:'';
     const base=family[c]??c;
-    const k=v?syllable(c,v):codas[base]||'';
+    // The first half of a doubled consonant gets ッ, including nasals,
+    // liquids and fricatives. The next unit retains the actual consonant.
+    const geminate=!!c&&!v&&word[j+1]===c;
+    const k=geminate?'ッ':c==='ʕ'?(v?syllable(c,v).replace(/^./u,a=>a+'゙'):'ァ゙'):v?syllable(c,v):codas[base]||'';
     if(!k&&!tag)throw Error(`Cannot render ${c} in ${lat}`);
-    chunks.push({lat:c+v,c,v,k,tag,closed:!v,small:!v&&'bgdzwy'.includes(base)})
+    chunks.push({lat:c+v,c,v,k,tag:geminate?'':tag,geminate,closed:!v,small:!geminate&&!v&&!!base&&'bgdzwy'.includes(base)})
    }
   }
   return chunks
@@ -58,7 +61,7 @@ const Kana=(()=>{
  };
  function html(lat){return parse(lat).map(unit).join('')}
  const plain=lat=>parse(lat).map(o=>o.punct||o.k||'').join('');
- const search=s=>s.replace(/[ぁ-ゖ]/g,t=>String.fromCharCode(t.charCodeAt(0)+96)).replace(/[ㇰㇱㇲㇳㇵㇷㇺㇽ]/gu,c=>'クシストハフムル'['ㇰㇱㇲㇳㇵㇷㇺㇽ'.indexOf(c)]).replace(/[ 　、。？]/gu,'');
+ const search=s=>s.replace(/[゛]/gu,'゙').normalize('NFD').replace(/[ぁ-ゖ]/g,t=>String.fromCharCode(t.charCodeAt(0)+96)).replace(/[ㇰㇱㇲㇳㇵㇷㇺㇽ]/gu,c=>'クシストハフムル'['ㇰㇱㇲㇳㇵㇷㇺㇽ'.indexOf(c)]).replace(/[ 　、。？]/gu,'').normalize('NFC');
  return {parse,html,unit,plain,search,legend}
 })();
 

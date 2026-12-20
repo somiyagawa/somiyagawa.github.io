@@ -25,7 +25,7 @@ function keyText(){
  <div class="kDemo">${lineWords(phrase(2,0),'compactwords','audio')}</div>
  <h3>小さい字は、子音だけ</h3><p>色の付いた小さなカナは母音を付けず、子音で止めます。ㇰ は k、ㇺ は m、ㇳ は t、ㇲ は s、ㇱ は š、ㇽ は r。唇を閉じる m と、舌先をつける n「ン」を分けます。ズ・ブ・グ・ドの縮小字も同じです。</p>
  <div class="contrast">${['mumkin','izzayyak','ḥamām','ḥammām','ʔalam','ʕalam','tīn','ṭīn'].map((l,i)=>`<div><span class="ik">${Kana.html(l)}</span><b>${l}</b><small>${['可能','元気？','鳩','トイレ','ペン','旗','イチジク','泥'][i]}</small></div>`).join('')}</div>
- <p>同じ子音が二つなら、閉鎖や摩擦を一つ分長くします。小さなイ・ウは渡り音 y・w です。フは fu、上に h を添えたフは hu。イ・ウの上の y・w は母音の前の渡り音です。長い母音には「ー」を付けます。</p>
+ <h3>ッ＝重子音、濁点付き母音＝アイン</h3><p>同じ子音が続くとき、最初を「ッ」で示します。mm・nn は鼻音、ll・rr は舌先の音、ss・ḥḥ などは摩擦を持続させます。日本語の促音のように全部を止めるわけではありません。語末の重子音にも適用し、例：nuṣṣ＝ヌッㇲ。<br>アイン ʕ はア゙・イ゙・ヴ・エ゙・オ゙、母音がないときは小さい「ァ゙」。いずれも喉を狭めて声を保つ子音で、濁点は日本語の濁音とは別の学習記号です。ʔ（声門閉鎖）とは区別します。小さなイ・ウは渡り音 y・w です。フは fu、上に h を添えたフは hu。イ・ウの上の y・w は母音の前の渡り音です。長い母音には「ー」を付けます。</p>
  <h3>上付きの印で、似ている音を区別</h3>
  ${['ʔ','ʕ','ḥ','ḫ','ġ','q','l','ṭ','ṣ','ḍ','ẓ'].map(k=>`<div class="keyline"><strong>${k==='l'?'L':k}</strong><span>${Kana.legend[k]}</span></div>`).join('')}
  <p>これは発音のための補助表記です。翻字は文字の機械的な置換ではなく、カイロ口語の音に沿った広い転写です。強勢や話速による変化は省いています。人名・地名のうち日本語の固有名は日本語の読みを優先します。</p></div>`
@@ -42,7 +42,7 @@ function wordDetails(b,autoplay=false){
  const w=b.dataset,seq=Kana.parse(w.lat);
  const display={ar:w.ar,lat:w.lat,ja:w.gl,voice:w.voice};
  const marks=[...new Set(seq.map(s=>s.c).filter(c=>Kana.legend[c]))];
- openModal('一語ずつ、音を確認',`<div class="kaHelp">${lineWords(display,'focusword','audio')}<div class="phonbits">${seq.filter(s=>s.lat).map(s=>`<div><strong>${s.lat}</strong><span class="ik">${Kana.unit(s)}</span><small>${s.closed?'子音のみ':s.v&&'āīūēō'.includes(s.v)?'長母音':s.v?'短母音':'固有名'}</small></div>`).join('')}</div><p>左から順に音をつなぎます。小さい字で母音を足さず、重なる子音は長く保ちます。</p>
+ openModal('一語ずつ、音を確認',`<div class="kaHelp">${lineWords(display,'focusword','audio')}<div class="phonbits">${seq.filter(s=>s.lat).map(s=>`<div><strong>${s.lat}</strong><span class="ik">${Kana.unit(s)}</span><small>${s.geminate?'重子音（次の子音を長く）':s.closed?'子音のみ':s.v&&'āīūēō'.includes(s.v)?'長母音':s.v?'短母音':'固有名'}</small></div>`).join('')}</div><p>左から順に音をつなぎます。小さい字で母音を足さず、重なる子音は長く保ちます。</p>
  ${marks.map(c=>`<div class="keyline"><strong>${c}</strong>${Kana.legend[c]}</div>`).join('')}${controls(display)}<div class="line middle">${nativeButton(display)}</div><p class="fine">スピーカーはカイロ口語の合成音声です。定冠詞などは文中での発音と変わることがあります。</p>
  <details class="detail"><summary>カタカナの記号をすべて見る</summary>${keyText()}</details></div>`,nav)
  // Start the selected word, not the surrounding sentence. The visible controls remain available.

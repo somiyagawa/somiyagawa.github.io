@@ -1172,7 +1172,7 @@ function repLesson(t){
  <p>まず文の数、次に一文あたりの回数を聞き取ります。最後に、指定された相手に同じ速さを頼む音声を選びます。聞き直しは何度でもできます。</p>
  <div id="repTask" aria-live="polite">${repTurn(t)}</div></div>
  <h3>二文と二回は、語頭から聞く</h3>
- <p>gum-li-<b>tēn</b> は ㇺ で唇を閉じ、母音を挟まず L のリへ。mar-ri-<b>tēn</b> は ㇽリ をひと続きの長い r として発音。両方とも最後の ē を長く強く読みます。</p>
+ <p>gum-li-<b>tēn</b> は ㇺ で唇を閉じ、母音を挟まず L のリへ。mar-ri-<b>tēn</b> は ッリ をひと続きの長い r として発音。両方とも最後の ē を長く強く読みます。</p>
  ${examples([a[1],a[4]])}
  <details class="detail"><summary>一つ・三つの言い方を聞き比べる</summary>
  <p>一つなら名詞の後ろに waḥda。三つなら前に talat を置き、文は gumla から gumal、回は marra から marrāt に替えます。marrāt の ㇳ は母音なし。kull gumla「各文」の gumla は単数のままです。</p>
@@ -1249,7 +1249,7 @@ function takeLesson(t){
  <p><b>fi gum-la</b> は fi を短く添えます。g はガ行の音。ㇺ で唇を閉じ、舌先を上の歯茎に付けて L の音に移ります。間に「ウ」を入れません。</p>
  ${examples([a[3]])}
  <details class="detail"><summary>相手と順番を替えて頼む</summary>
- <p>動詞は聞き手によって変わります。指している語は同じなので liwaḥdaha はそのままです。marra の ㇽラ は r を二つ分、続けて発音します。</p>
+ <p>動詞は聞き手によって変わります。指している語は同じなので liwaḥdaha はそのままです。marra の ッラ は r を二つ分、続けて発音します。</p>
  ${[0,1,2].map(i=>`<p class="waitSpeaker">${addressWho[i]}に</p>${examples(a.slice(4*i,4*i+2))}`).join('')}</details>
  <details class="detail"><summary>用法と出典</summary><p>Hinds &amp; Badawi, <i>A Dictionary of Egyptian Arabic</i>（1986）の gumla（p. 172）、fi-（p. 678）、marra（p. 816）、waḥd（p. 926）と照合。連続した発話を意識し、ここでは前置詞を fi と記します。marra … wi-marra … は別の文脈では「ある時は…、別の時は…」にもなります。</p>
  <p>${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/084.html','東京外国語大学・エジプトのアラビア語 084（状況語）')}。会話は調査用の作例です。二つの録音欄は練習用で、実際の音声ファイルは保存しません。</p></details>
@@ -1720,7 +1720,7 @@ function resumeLesson(t){
  const a=t.examples;
  return `<h3>最初の一枚か、途中の一枚か</h3>
  ${examples(a.slice(0,2))}
- <p>どちらも n- は「私たち」。一緒にすることを尋ねています。nibdaʔ の小さなブは唇を閉じ、ウを足さずに da へ。da の後は声門を閉じて切ります。nikammil の ㇺミ は唇を閉じたまま鼻に長く響かせ、最後の ㇽ は舌先をつけて L で止めます。</p>
+ <p>どちらも n- は「私たち」。一緒にすることを尋ねています。nibdaʔ の小さなブは唇を閉じ、ウを足さずに da へ。da の後は声門を閉じて切ります。nikammil の ッミ は唇を閉じたまま鼻に長く響かせ、最後の ㇽ は舌先をつけて L で止めます。</p>
  <div class="earTask"><h3>協力者の声を聞いて応じる</h3><p>四つの別々の場面です。最後まで聞いて、希望にいちばん合う行動を選んでください。</p><div id="resumeTask" aria-live="polite">${resumeTurn(t)}</div></div>
  <details class="detail"><summary>四つのやりとりを見比べる</summary>${resumeCases.map(([label],k)=>`<h3>${label}</h3>${resumePair(a,k)}`).join('')}</details>
  <details class="detail"><summary>発音の揺れと出典</summary>
