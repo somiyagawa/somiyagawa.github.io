@@ -44,12 +44,14 @@ const Kana=(()=>{
     else if(word[j+1]&&vowels.includes(word[j+1]))v=word[++j];
     const tag=Object.hasOwn(family,c)||((c==='h'||c==='w')&&/[uū]/.test(v))||(c==='y'&&/[iī]/.test(v))?c:'';
     const base=family[c]??c;
-    // The first half of a doubled consonant gets ッ, including nasals,
-    // liquids and fricatives. The next unit retains the actual consonant.
+    // Kana cues only. Preserve the transcription and its unit boundaries for audio and alignment.
     const geminate=!!c&&!v&&word[j+1]===c;
-    const k=geminate?'ッ':c==='ʕ'?(v?syllable(c,v).replace(/^./u,a=>a+'゙'):'ァ゙'):v?syllable(c,v):codas[base]||'';
+    const iyya=v==='i'&&/^yy[aā]/.test(word.slice(j+1));
+    const cueV=iyya?'e':v;
+    const doubled=c==='y'?(chunks.at(-1)?.iyya?'ィ':'イ'):c==='w'?(word[j-1]==='u'?'ゥ':'ウ'):'ッ';
+    const k=geminate?doubled:c==='ʕ'?(v?syllable(c,cueV).replace(/^./u,a=>a+'゙'):'ァ゙'):v?syllable(c,cueV):codas[base]||'';
     if(!k&&!tag)throw Error(`Cannot render ${c} in ${lat}`);
-    chunks.push({lat:c+v,c,v,k,tag:geminate?'':tag,geminate,closed:!v,small:!geminate&&!v&&!!base&&'bgdzwy'.includes(base)})
+    chunks.push({lat:c+v,c,v,k,iyya,tag:geminate?'':tag,geminate,closed:!v,small:!geminate&&!v&&!!base&&'bgdzwy'.includes(base)})
    }
   }
   return chunks
