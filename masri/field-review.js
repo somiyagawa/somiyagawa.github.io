@@ -174,6 +174,15 @@
       quiz(10,92,'② 全体についての依頼です。「丸ごと」に当たる語を最後に置きましょう。','kullu を強めます。部分を指定された場面で全体に広げず、本人の確認を待ちます。')+
       '<a class="textbtn" href="https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=43">カイロ口語辞書 ｜ li-ḥadd（〜まで）</a></details><p>開始位置、終了位置、ファイル名の順に指で示して復唱しましょう。';
   }
+  lessons[166].tip+='</p><details class="detail"><summary>役を交替する ｜ 耳・文字・意味</summary><p>まず答えを見ずに話し、音声と比べてください。</p>'+
+    quiz(166,2,'① 調査者として、コプト語がなぜアラビア文字で書かれているか尋ねる。','lēh で理由、bi-ḥurūf で文字を指定します。')+
+    quiz(166,5,'② 案内係として、発音を示す行だと認め、訳という解釈を訂正する。','aywa で肯定した後、miš の後ろに否定する語を置きます。')+
+    quiz(166,6,'③ 意味を確認したいので、訳の場所を尋ねる。','fēn の後を it-targama‿l-ʕarabiyya と続けます。')+
+    '</details><p><a class="textbtn" href="#lesson/163/0">前課の対訳と会衆の応答を復習</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>削除後の報告 ｜ 残ったコピーをどうするか</summary><p>架空の調査記録で、合意した区間を削除した後の練習です。調査者のカイロ口語のみ。ノビーン語の返答は想定しません。</p>'+
+    quiz(10,93,'① 確認した区間を消し終えたことだけを伝えましょう。','masaḥt は完了した操作。il-guzʔ da を添え、消した対象を区間に限ります。')+
+    quiz(10,94,'② コピーを指し、扱いを決めつけず質問しましょう。','fīha の -ha が写しを指します。最後を ʔēh にして、方針を相手に尋ねます。')+
+    '</details><p><a class="textbtn" href="#lesson/10/91">削除前の範囲確認に戻る</a>';
   lessons[10].tip+=field;
   lessons[142].tip+=church;
 })();
