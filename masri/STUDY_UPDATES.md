@@ -1390,9 +1390,17 @@
 - 23読み・40クリップ追加。計6,831読み・現用13,218固有クリップ、男女対404組。通常・低速0.68倍、標準語への自動切替なし。逐語4段、カナ・連音、既存IDと学習記録の互換性、聞き取り採点と再試行、音声デコード、男女切替、文字対応、JS構文を検査。母語話者による新規合成音声の実聴は未確認。
 - 累積148課・1,709表現・142会話・発音ラボ47、発掘編33課、訪問編58課、旅行編46課。次回は訪問編59（聖土曜日の黙示録朗読について尋ねる）、旅行編47、発掘編34の順に進める。ノビーン語調査では、最初の文と訂正後の文の話し手・聞き手を変えても自然か、協力者に具体的な場面を挙げてもらう。
 
+### 2026-12-21 11:02 JST — 訪問編59・聖土曜日の黙示録朗読を式次第で探す（第191版）
+
+- 訪問編59（#lesson/148/0、#talk/142、#copticlisten/148）。第六時課と第九時課の間に読む書名と範囲を尋ね、実際の開始時刻は担当者に確認する。教材用架空会話6往復・12表現、聞き取り3問、三つ折りの紙で順序を再現する発話練習と復習。šūfi‿ṣ-ṣafḥa と šūf iṣ-ṣafḥa、isʔali‿l-masʔūl と isʔal il-masʔūl で聞き手を替えて定冠詞の連音を比べる。
+- [Zaza-Gain & Cabon：baʕd（後）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=25)、[Zaza-Gain & Cabon：第九の序数](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=31)、[Zaza-Gain & Cabon：sāʕa（時）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=80)、[Zaza-Gain & Cabon：第六の序数](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=82)、[Zaza-Gain & Cabon：祈り](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=103)、[Zaza-Gain & Cabon：ʔabl（前）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=142)、[Zaza-Gain & Cabon：読む・朗読する](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=143)、[Zaza-Gain & Cabon：lēla と連語形](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=163)、[Zaza-Gain & Cabon：nūr（光）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=180)、[コプト正教会「طقس الكنيسة」聖土曜日の式次第・黙示録の全巻朗読](https://copticorthodox.church/الكنيسة-القبطية/coptic-rites/)、[Zakhary・第六時課と第九時課の間の朗読](https://zenodo.org/records/8060812/files/Zakhary_Coptic%20Support%20for%20Biblical%20Liturgy%20of%20Revelation.pdf#page=9)、[東京外国語大学：定冠詞・母音の脱落と同化](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/031.html)、[東京外国語大学：命令形と聞き手の性](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/053.html) を照合。祝日名と書名はアラビア語。コプト語の典礼本文は扱わず、各教会の時刻や参列・録音の許可は個別に確認する。
+- ノビーン語調査編（#lesson/10/23〜26）に4表現と復習4問を追加。mīn と li-mīn を手掛かりに話し手と聞き手の札を交換し、最初の文と言い直した文がそれぞれ自然か尋ねる。質問はカイロ口語、ノビーン語の用例は協力者から得て別に記録する。Zaza-Gain & Cabon の[別の](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=34)・[文](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=38)・[言う](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=150)を照合。
+- 34読み・54クリップ追加。計6,865読み・現用13,272固有クリップ、男女対406組。通常・低速0.68倍、標準語への自動切替なし。逐語4段、カナ・連音、既存IDと学習記録の互換性、聞き取り採点と再試行、音声デコード、男女切替、文字対応、JS構文を検査。母語話者による新規合成音声の実聴は未確認。
+- 累積149課・1,725表現・143会話・発音ラボ47、発掘編33課、訪問編59課、旅行編46課。次回は旅行編47（ミニヤからベニハサンへ、車の待機時間と再集合の時刻を聞き分ける）、発掘編34、訪問編60の順に進める。ノビーン語調査では話し手を固定し、聞き手が一人の場面と複数の場面でどう言うか、具体例をお願いする。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編46課、訪問編58課（指定20場面＋補足38課）、発掘編33課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は訪問編59（聖土曜日の黙示録朗読について尋ねる）、旅行編47、発掘編34の順に進める。ノビーン語調査では、最初の文と訂正後の文の話し手・聞き手を変えても自然か、協力者に具体的な場面を挙げてもらう。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編46課、訪問編59課（指定20場面＋補足39課）、発掘編33課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は旅行編47（ミニヤからベニハサンへ、車の待機時間と再集合の時刻を聞き分ける）、発掘編34、訪問編60の順に進める。ノビーン語調査では話し手を固定し、聞き手が一人の場面と複数の場面でどう言うか、具体例をお願いする。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
