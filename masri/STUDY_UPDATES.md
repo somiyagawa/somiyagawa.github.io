@@ -1430,9 +1430,17 @@
 - 28読み・48クリップ追加。計6,974読み・現用13,470固有クリップ、男女対416組。通常・低速0.68倍、標準語への自動切替なし。逐語4段、カナ、連音、既存IDと学習記録の互換性、聞き取り採点と再試行、追加音声デコード、男女切替、文字対応、JS構文を検査。母語話者による新規合成音声の実聴は未確認。
 - 累積153課・1,789表現・147会話・発音ラボ47、発掘編34課、訪問編60課、旅行編48課。次回は発掘編35（土器片の内面・外面と煤の付着位置を図で伝える）、訪問編61（昇天祭と聖霊降臨祭を区別して尋ねる）、旅行編49（ワディ・ナトルーンで複数の訪問先の順番を運転手と確かめる）の順に進める。ノビーン語調査では、最初の返事が終わる前に次の人が話し始めたか、発話が重なった箇所を確認する。
 
+### 2026-12-21 16:03 JST — 発掘編35・土器片の黒い斑点は煤か（第196版）
+
+- 発掘編35（#lesson/153/0、#talk/147、#diglisten/153）に会話6往復・12表現・聞き取り3問。架空の土器片の両面図で位置と広さを述べ、黒い斑点という観察と煤という仮説を分けて記す。šūfi‿ṣ-ṣūra と šūf iṣ-ṣūra、iktibi と iktib、限定と留保の bass を比較。
+- [Zaza-Gain & Cabon：barra（外）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=22)、[Zaza-Gain & Cabon：boʔʕa（斑点）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=26)、[Zaza-Gain & Cabon：gowwa（内）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=40)、[Zaza-Gain & Cabon：sōda（黒い・女性形）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=89)、[Zaza-Gain & Cabon：ṣūra（写真）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=104)、[Zaza-Gain & Cabon：mumkin（可能性）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=168)、[S. Spiro（1895）エジプト口語辞典・hibāb（煤）](https://www.fivesuper.com/support/downloads/Arabic-English-Vocabulary-of-the-Colloquial-Arabic-of-Egypt-by-Socrates-Spiro-%281895%29.pdf#page=644)、[A Standard for Pottery Studies in Archaeology §A3.7（付着面と範囲）](https://chesterarchaeolsoc.org.uk/wp-content/uploads/2017/02/Standard_for_Pottery_Studies_in_Archaeology.pdf#page=30)、[DAACS Ceramics Manual（煤と焼成時の変色）](https://www.daacs.org/wp-content/uploads/2018/10/DAACSCeramicManual.pdf#page=48)、[東京外国語大学：定冠詞・母音の脱落と同化](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/031.html)、[東京外国語大学：命令形と聞き手の性](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/053.html) を参照。辞書の語義と考古学の記録項目を照合した教材用のカイロ口語作例。
+- ノビーン語調査編（#lesson/10/43〜46）に4表現・復習4問。二人目が話し始めた時点と、二つの声が重なった区間を別に確認。カイロ口語で質問し、ノビーン語は協力者から得た発話を記録する。Zaza-Gain & Cabon の[始める](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=301)、[終える](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=58)、[声](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=104)、[前](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=142)を照合。
+- 26読み・46クリップ追加。計7,000読み・現用13,516固有クリップ、男女対418組。通常・低速0.68倍、標準語への自動切替なし。逐語4段、カナ、連音、既存IDと学習記録の互換性、聞き取り採点と再試行、追加音声デコード、男女切替、文字対応、JS構文を検査。母語話者による新規合成音声の実聴は未確認。
+- 累積154課・1,805表現・148会話・発音ラボ47、発掘編35課、訪問編60課、旅行編48課。次回は訪問編61（昇天祭と聖霊降臨祭を区別して尋ねる）、旅行編49（ワディ・ナトルーンで複数の訪問先の順番を運転手と確かめる）、発掘編36（土器片の刻線が焼成前か後かを記録担当者と検討する）の順に進める。ノビーン語調査では、重なった二人の発話を一人ずつ同じ順序で言い直してもらう。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編48課、訪問編60課（指定20場面＋補足40課）、発掘編34課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は発掘編35（土器片の内面・外面と煤の付着位置を図で伝える）、訪問編61（昇天祭と聖霊降臨祭を区別して尋ねる）、旅行編49（ワディ・ナトルーンで複数の訪問先の順番を運転手と確かめる）の順に進める。ノビーン語調査では、最初の返事が終わる前に次の人が話し始めたか、発話が重なった箇所を確認する。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編48課、訪問編60課（指定20場面＋補足40課）、発掘編35課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は訪問編61（昇天祭と聖霊降臨祭を区別して尋ねる）、旅行編49（ワディ・ナトルーンで複数の訪問先の順番を運転手と確かめる）、発掘編36（土器片の刻線が焼成前か後かを記録担当者と検討する）の順に進める。ノビーン語調査では、重なった二人の発話を一人ずつ同じ順序で言い直してもらう。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
