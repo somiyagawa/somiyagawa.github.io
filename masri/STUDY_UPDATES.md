@@ -1406,9 +1406,17 @@
 - 24読み・42クリップ追加。計6,889読み・現用13,314固有クリップ、男女対409組。通常・低速0.68倍、標準語への自動切替なし。逐語4段、カナ・連音、既存IDと学習記録の互換性、聞き取り採点と再試行、音声デコード、男女切替、文字対応、JS構文を検査。母語話者による新規合成音声の実聴は未確認。
 - 累積150課・1,741表現・144会話・発音ラボ47、発掘編33課、訪問編59課、旅行編47課。次回は発掘編34（土器片の接合候補を写真で示し、同一個体かどうかの判断を保留する）、訪問編60、旅行編48の順に進める。ノビーン語調査では、同じ聞き手三人のうち一人だけに話す場面と、全員に呼びかける場面を比べる。
 
+### 2026-12-21 13:03 JST — 発掘編34・土器片の接合候補を写真で示す（第193版）
+
+- 発掘編34（#lesson/150/0、#talk/144、#diglisten/150）。架空の12番と15番を模式図で比較し、黒線の類似、直接接合の可否、同一の皿に由来する可能性を分けて伝える。教材用会話6往復・12表現、聞き取り3問、線・隙間・皿を指で示す発話練習と復習。šūf／šūfi、buṣṣ／buṣṣi、iktib／iktibi の聞き手切替と ʕala‿š-šimāl／ʕala‿l-yimīn の連音を確認。
+- [Zaza-Gain & Cabon：ʔakīd（確か）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=15)、[Zaza-Gain & Cabon：ḥitta（かけら）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=42)、[Zaza-Gain & Cabon：raʔm（番号）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=73)、[Zaza-Gain & Cabon：šabah（類似）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=91)、[Zaza-Gain & Cabon：ṣūra（写真）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=104)、[Zaza-Gain & Cabon：ṭabaʔ（皿）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=108)、[Zaza-Gain & Cabon：土器](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=133)、[Zaza-Gain & Cabon：書く](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=152)、[Zaza-Gain & Cabon：mumkin（可能）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=168)、[Oxford Archaeology：同一個体の接合片と非接合片の区別（記録例）](https://eprints.oxfordarchaeology.com/448/1/OAU_Roman_pottery_recording_system.pdfA.pdf#page=41)、[Hirta 出土土器目録 4822/4944：直接接合しない同一個体の例](https://www.archaeologyreportsonline.com/PDF/ARO42_St_Kilda.pdf#page=63)、[東京外国語大学：定冠詞・母音の脱落と同化](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/031.html)、[東京外国語大学：命令形と聞き手の性](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/053.html) を照合。記録例は接合と個体帰属を区別するための参考。現場固有の記号や取扱いの許可は別途確認する。
+- ノビーン語調査編（#lesson/10/31〜34）に4表現・復習4問。三人の同席者を固定して宛先をまず自由に答えてもらい、一人に話す場合と全員に話す場合を比較する。質問音声はカイロ口語。ノビーン語の例は協力者から得て別記する。Zaza-Gain & Cabon の[一人](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=186)・[全員](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=155)・[話しかける](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=156)、東京外国語大学の[動詞と接尾代名詞](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/card/068.html)を参照。
+- 29読み・56クリップ追加。計6,918読み・現用13,370固有クリップ、男女対412組。通常・低速0.68倍、標準語への自動切替なし。逐語4段、カナ・連音、既存IDと学習記録の互換性、聞き取り採点と再試行、音声デコード、男女切替、文字対応、JS構文を検査。母語話者による新規合成音声の実聴は未確認。
+- 累積151課・1,757表現・145会話・発音ラボ47、発掘編34課、訪問編59課、旅行編47課。次回は訪問編60（復活祭の挨拶と応答を、アラビア語と典礼で使う言語に分けて尋ねる）、旅行編48、発掘編35の順に進める。ノビーン語調査では、全員に向けた発話に一人だけが返事をする場面で、宛先と応答者を聞き分ける。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編47課、訪問編59課（指定20場面＋補足39課）、発掘編33課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は発掘編34（土器片の接合候補を写真で示し、同一個体かどうかの判断を保留する）、訪問編60、旅行編48の順に進める。ノビーン語調査では、同じ聞き手三人のうち一人だけに話す場面と、全員に呼びかける場面を比べる。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編47課、訪問編59課（指定20場面＋補足39課）、発掘編34課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は訪問編60（復活祭の挨拶と応答を、アラビア語と典礼で使う言語に分けて尋ねる）、旅行編48、発掘編35の順に進める。ノビーン語調査では、全員に向けた発話に一人だけが返事をする場面で、宛先と応答者を聞き分ける。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
