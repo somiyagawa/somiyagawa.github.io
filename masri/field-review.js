@@ -161,6 +161,19 @@
     '<p>覚える順は「ファイル → 区間 → 操作」。紙を指し、二本の指で範囲を囲い、消す動作の前に止まります。</p>'+article208+'</details>';
   lessons[162].tip+='</p>'+rim208+'<p>次は図を隠して、実測と推定を言い分けましょう。';
   lessons[10].tip+='</p>'+scope208+'<p>録音の番号と区間を別々に確認しましょう。';
+  if(lessons[165]?.series==='dig' && lessons[165].cards[5]?.lat==='taʔdīr, min šakl il-ḥāfa.'){
+    lessons[165].tip+='</p><details class="detail"><summary>声に出す ｜ 幅・方法・根拠</summary><p>答えを伏せたまま、図の左から右へ指を動かして言いましょう。</p>'+
+      quiz(165,0,'① 破片の幅を質問する。','ʕarḍ を先に置き、最後の kām で数値を尋ねる。')+
+      quiz(165,4,'② 口径の数値を聞いたら、測り方を二択で尋ねる。','ʔiyās mubāšir と taʔdīr を walla でつなぐ。')+
+      quiz(165,5,'③ 担当者に交替し、何から推定したのか答える。','min の後に根拠を添える。図の茶色の弧をなぞる。')+
+      '</details><p><a class="textbtn" href="#lesson/162/0">前課で実測図の線を復習</a>';
+  }
+  if(lessons[10].cards[91]?.lat==='amsaḥ min hina li-ḥadd hina min il-malaff da?'){
+    lessons[10].tip+='</p><details class="detail"><summary>削除範囲を一文で確認 ｜ 区間か全体か</summary><p>調査用のカイロ口語。ノビーン語の音声は含みません。架空のファイル B の 0:12 と 0:19 を紙に記して練習します。二つの質問は状況に合わせて一方を選びます。</p>'+
+      quiz(10,91,'① 一部を消す相談です。二つの hina はそれぞれどの位置ですか？','最初は開始点 0:12、次は終了点 0:19。最後の min はファイル B を指定します。時刻そのものは読み上げていません。')+
+      quiz(10,92,'② 全体についての依頼です。「丸ごと」に当たる語を最後に置きましょう。','kullu を強めます。部分を指定された場面で全体に広げず、本人の確認を待ちます。')+
+      '<a class="textbtn" href="https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=43">カイロ口語辞書 ｜ li-ḥadd（〜まで）</a></details><p>開始位置、終了位置、ファイル名の順に指で示して復唱しましょう。';
+  }
   lessons[10].tip+=field;
   lessons[142].tip+=church;
 })();
