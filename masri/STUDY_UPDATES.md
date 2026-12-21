@@ -1382,9 +1382,17 @@
 - 23読み・42クリップ追加。計6,808読み・現用13,178固有クリップ、男女対402組。通常・低速0.68倍。標準語への自動切替なし。逐語4段、カナ・連音、既存IDと学習記録の互換性、聞き取り採点・再試行、音声デコード、男女切替、文字対応とJS構文を検査。母語話者による合成音声の実聴は未確認。
 - 累積147課・1,694表現・141会話・発音ラボ47、発掘編32課、訪問編58課、旅行編46課。次回は発掘編33（土器片の破断面で古い割れと新しい割れの可能性を相談する）、訪問編59、旅行編47の順に進める。ノビーン語調査では、言い直した文のどこが変わったかを自由に説明してもらい、元の文も使える場面があるかを尋ねる。
 
+### 2026-12-21 10:04 JST — 発掘編33・破断面と以前の写真を照合する（第190版）
+
+- 発掘編33（#lesson/147/0、#talk/141、#diglisten/147）。同じ土器片の二枚の写真を模式図で比較。割れが見えるか、破損時期が分かるかを別々に問う架空会話6往復・12表現。聞き取り3問、図を隠して報告する練習と復習。šūfi‿ṣ-ṣūra と šūf iṣ-ṣūra、iktibi‿l-waṣf と iktib il-waṣf を男女で切り替え、同化する冠詞と l の残る冠詞を対照。
+- [Zaza-Gain & Cabon：gidīd（新しい）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=35)、[Zaza-Gain & Cabon：ḥitta（部分・かけら）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=42)、[Zaza-Gain & Cabon：ḥāfa（縁）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=48)、[Zaza-Gain & Cabon：ṣūra（写真）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=104)、[Zaza-Gain & Cabon：土器](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=133)、[Zaza-Gain & Cabon：ʔadīm（古い）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=143)、[Zaza-Gain & Cabon：katab（書く）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=152)、[Zaza-Gain & Cabon：kasar（割る）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=154)、[Zaza-Gain & Cabon：lōn（色）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=163)、[J. B. Rutter, Hesperia, p. 378 注7・出土時の破損と古い割れの区別](https://www.ascsa.edu.gr/uploads/media/hesperia/148288.pdf#page=4)、[Orton & Hughes, Pottery in Archaeology, 付録1・表面と破断面の観察](https://doi.org/10.1017/CBO9780511920066.025)、[東京外国語大学：定冠詞・母音の脱落と同化](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/031.html)、[東京外国語大学：命令形と聞き手の性](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/053.html) を照合。破損の新旧と破断面の観察に関する資料を参照し、影に隠れた箇所について判断を保留する場面を作成。特定の調査隊の判定規則を示すものではない。
+- ノビーン語調査編（#lesson/10/20〜22）に、何が変わったか、最初の文も使えるか、使える場面の例を尋ねる3表現と復習3問を追加。調査用カイロ口語の質問と協力者のノビーン語の実例を別記する。Zaza-Gain & Cabon の[変わる](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=131)・[文](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=38)・[可能](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=168)を照合。
+- 23読み・40クリップ追加。計6,831読み・現用13,218固有クリップ、男女対404組。通常・低速0.68倍、標準語への自動切替なし。逐語4段、カナ・連音、既存IDと学習記録の互換性、聞き取り採点と再試行、音声デコード、男女切替、文字対応、JS構文を検査。母語話者による新規合成音声の実聴は未確認。
+- 累積148課・1,709表現・142会話・発音ラボ47、発掘編33課、訪問編58課、旅行編46課。次回は訪問編59（聖土曜日の黙示録朗読について尋ねる）、旅行編47、発掘編34の順に進める。ノビーン語調査では、最初の文と訂正後の文の話し手・聞き手を変えても自然か、協力者に具体的な場面を挙げてもらう。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編46課、訪問編58課（指定20場面＋補足38課）、発掘編32課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は発掘編33（土器片の破断面で古い割れと新しい割れの可能性を相談する）、訪問編59、旅行編47の順に進める。ノビーン語調査では、言い直した文のどこが変わったかを自由に説明してもらい、元の文も使える場面があるかを尋ねる。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編46課、訪問編58課（指定20場面＋補足38課）、発掘編33課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は訪問編59（聖土曜日の黙示録朗読について尋ねる）、旅行編47、発掘編34の順に進める。ノビーン語調査では、最初の文と訂正後の文の話し手・聞き手を変えても自然か、協力者に具体的な場面を挙げてもらう。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
