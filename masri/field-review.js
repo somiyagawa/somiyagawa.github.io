@@ -193,6 +193,16 @@
     quiz(10,96,'② 書き起こしから名前を除いた場合を、別に尋ねる。','t-tafrīġ が書き起こし。min ġēr asāmi は「名前なしで」。匿名化が十分かどうかは内容によります。')+
     quiz(10,72,'③ 名前を消しても小さな集落の出身と分かる場合、地名も外すか尋ねる。','ism il-balad は土地の名前。親族関係も手がかりになる場合は、次のカードでさらに確認しましょう。')+
     '<p>ʕandi は私の手元。保管期限・共有・公開の範囲は別に相談します。</p><a class="textbtn" href="https://ukdataservice.ac.uk/learning-hub/data-producer-support/preparing-data-for-sharing-and-reuse/anonymising-data-and-protecting-participants/anonymisationfortextdata/">UK Data Service ｜ 書き起こしと個人の特定につながる情報</a></details><p><a class="textbtn" href="#lesson/10/73">親族関係の扱いを復習</a>　<a class="textbtn" href="#lesson/10/87">保管期限を相談</a>';
+  lessons[168].tip+='</p><details class="detail"><summary>声に出す ｜ 記録係を交代する</summary><p>紙を二行に分け、上に A・B、下に C・D と書きましょう。初めは両方に「？」を付けます。下の三つの質問を声に出し、各カードの次の返事を聞いて記録を直します。</p>'+
+    quiz(168,2,'① 上の二片がかみ合う可能性を尋ねる。','指を離したまま、mumkin から後を言ってみます。まだ確かではないので疑問符を残します。')+
+    quiz(168,8,'② 下の組について、チームで確認したか聞く。','問いの -tu と返事の -na に注目。誰が確認したかも声に出して答えましょう。')+
+    quiz(168,10,'③ 下の欄の疑問符を取るか、指で示しながら聞く。','ašīl は「取る」。返事の最後の bass が聞こえたら、印を残す行を指してみましょう。')+
+    '<p>答え合わせは、上段が候補「？」、下段が「接合確認済み」。接着の有無は判断できません。</p></details><p><a class="textbtn" href="#lesson/150/6">写真だけで判断できるか復習</a>　<a class="textbtn" href="#diglisten/168">担当者の返事を聞く</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>保管期限を二行に分けて聞く ｜ 原音声と書き起こし</summary><p>前の二問でそれぞれ保管の許可を得た場合の練習です。カレンダーを指し、録音と書き起こしの期限を別々に聞きます。発話は調査者のカイロ口語です。ノビーン語の発話や実際の同意内容は含みません。</p>'+
+    quiz(10,97,'① まず、元の録音をいつまで残せるか聞きましょう。','aḫalli‿t-tasgīl と続け、最後の imta で日付を尋ねます。返事を聞くまで二行目は空欄です。')+
+    quiz(10,98,'② 名前を除いた書き起こしは同じ日か、別の日かを聞きましょう。','nafs il-yōm と yōm tāni の間に walla を挟みます。別の日なら資料を指し直して li-ḥadd imta と日付まで確認します。')+
+    quiz(10,89,'③ 期限後にファイルを消すか、別に確認しましょう。','期日だけでは削除か返却かは決まりません。資料ごとに確認します。')+
+    '<p><a href="https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=43">Zaza-Gain & Cabon・li-ḥadd（〜まで）</a></p></details><p><a class="textbtn" href="#lesson/10/95">二種類の保管許可に戻る</a>　<a class="textbtn" href="#lesson/10/88">期日を復唱する</a>';
   lessons[10].tip+=field;
   lessons[142].tip+=church;
 })();
