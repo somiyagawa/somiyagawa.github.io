@@ -1398,9 +1398,17 @@
 - 34読み・54クリップ追加。計6,865読み・現用13,272固有クリップ、男女対406組。通常・低速0.68倍、標準語への自動切替なし。逐語4段、カナ・連音、既存IDと学習記録の互換性、聞き取り採点と再試行、音声デコード、男女切替、文字対応、JS構文を検査。母語話者による新規合成音声の実聴は未確認。
 - 累積149課・1,725表現・143会話・発音ラボ47、発掘編33課、訪問編59課、旅行編46課。次回は旅行編47（ミニヤからベニハサンへ、車の待機時間と再集合の時刻を聞き分ける）、発掘編34、訪問編60の順に進める。ノビーン語調査では話し手を固定し、聞き手が一人の場面と複数の場面でどう言うか、具体例をお願いする。
 
+### 2026-12-21 12:01 JST — 旅行編47・ミニヤからベニハサンへ（第192版）
+
+- 旅行編47（#lesson/149/0、#talk/143、#travellisten/149）。車の待機時間 saʕtēn と再集合時刻 is-sāʕa itnēn を聞き分ける。架空の会話6往復・12表現、聞き取り3問、線と点で覚えて起点を変える発話練習と復習を追加。tistanna／tistanni、iktib il-mīʕād／iktibi‿l-mīʕād、šūf iṣ-ṣūra／šūfi‿ṣ-ṣūra を聞き手に応じて切り替える。
+- [Zaza-Gain & Cabon：sāʕa（時間・時計）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=80)、[Zaza-Gain & Cabon：istanna（待つ）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=264)、[Zaza-Gain & Cabon：saʕtēn（2時間）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=485)、[Zaza-Gain & Cabon：itʔābil（落ち合う）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=493)、[Zaza-Gain & Cabon：ʔadd ēh（どれくらい）](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=530)、[エジプト観光考古省：ベニハサンの地名と所在地](https://egymonuments.gov.eg/ar/archaeological-sites/beni-hasan)、[東京外国語大学：時刻と単独用数詞](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/094.html)、[東京外国語大学：双数形](https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/029.html)、[東京外国語大学：定冠詞・母音の脱落と同化](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/031.html)、[東京外国語大学：命令形と聞き手の性](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/053.html) を照合。時刻や待機の条件、集合場所は教材用作例。上エジプト方言の再現や実際の交通案内は行わない。
+- ノビーン語調査編（#lesson/10/27〜30）に4表現・復習4問。話し手を固定し、聞き手一人と三人の場面でそれぞれ実例を頼む。調査用カイロ口語の「話す」と「話しかける」を区別し、ノビーン語の回答は協力者から得て記す。Zaza-Gain & Cabon の[三](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=33)・[人](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=92)・[kallim と itkallim](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=156)を参照。
+- 24読み・42クリップ追加。計6,889読み・現用13,314固有クリップ、男女対409組。通常・低速0.68倍、標準語への自動切替なし。逐語4段、カナ・連音、既存IDと学習記録の互換性、聞き取り採点と再試行、音声デコード、男女切替、文字対応、JS構文を検査。母語話者による新規合成音声の実聴は未確認。
+- 累積150課・1,741表現・144会話・発音ラボ47、発掘編33課、訪問編59課、旅行編47課。次回は発掘編34（土器片の接合候補を写真で示し、同一個体かどうかの判断を保留する）、訪問編60、旅行編48の順に進める。ノビーン語調査では、同じ聞き手三人のうち一人だけに話す場面と、全員に呼びかける場面を比べる。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編46課、訪問編59課（指定20場面＋補足39課）、発掘編33課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は旅行編47（ミニヤからベニハサンへ、車の待機時間と再集合の時刻を聞き分ける）、発掘編34、訪問編60の順に進める。ノビーン語調査では話し手を固定し、聞き手が一人の場面と複数の場面でどう言うか、具体例をお願いする。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編47課、訪問編59課（指定20場面＋補足39課）、発掘編33課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は発掘編34（土器片の接合候補を写真で示し、同一個体かどうかの判断を保留する）、訪問編60、旅行編48の順に進める。ノビーン語調査では、同じ聞き手三人のうち一人だけに話す場面と、全員に呼びかける場面を比べる。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
