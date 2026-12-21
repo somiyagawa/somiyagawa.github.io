@@ -183,6 +183,16 @@
     quiz(10,93,'① 確認した区間を消し終えたことだけを伝えましょう。','masaḥt は完了した操作。il-guzʔ da を添え、消した対象を区間に限ります。')+
     quiz(10,94,'② コピーを指し、扱いを決めつけず質問しましょう。','fīha の -ha が写しを指します。最後を ʔēh にして、方針を相手に尋ねます。')+
     '</details><p><a class="textbtn" href="#lesson/10/91">削除前の範囲確認に戻る</a>';
+  lessons[167].tip+='</p><details class="detail"><summary>声に出す ｜ 試し刷りを1部目にする</summary><p>手元に紙を一枚用意し、答えを開く前に店員に伝えてください。</p>'+
+    quiz(167,2,'① 全部で2部、両面と頼みましょう。','部数の nusḫitēn を先に。wišš で手のひら、wi-ḍahr で手の甲を見せます。')+
+    quiz(167,6,'② いきなり2部刷られそうです。1部だけ試すように提案してください。','nigarrab の rr と、最後の wāḥda‿l-awwil を切らずに言いましょう。')+
+    quiz(167,10,'③ 試し刷りは使えます。追加2部という提案を訂正してください。','手元の試し刷りを持ったまま、追加の数だけを答えます。合計は次のカードで確認しましょう。')+
+    '</details><p><a class="textbtn" href="#lesson/120/0">アレクサンドリアで紙の原本をコピーする練習へ</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>保管の許可を分ける ｜ 元の録音と書き起こし</summary><p>録音機と紙を別々に指して質問し、その都度返事を待ちます。調査者のカイロ口語だけを練習します。ノビーン語の回答や実在の協力者の同意は含みません。</p>'+
+    quiz(10,95,'① 元の録音を手元に残してよいか尋ねる。','t-tasgīl の後に il-aṣli を添えます。許可されたとして、今の質問に書き起こしも含まれますか？')+
+    quiz(10,96,'② 書き起こしから名前を除いた場合を、別に尋ねる。','t-tafrīġ が書き起こし。min ġēr asāmi は「名前なしで」。匿名化が十分かどうかは内容によります。')+
+    quiz(10,72,'③ 名前を消しても小さな集落の出身と分かる場合、地名も外すか尋ねる。','ism il-balad は土地の名前。親族関係も手がかりになる場合は、次のカードでさらに確認しましょう。')+
+    '<p>ʕandi は私の手元。保管期限・共有・公開の範囲は別に相談します。</p><a class="textbtn" href="https://ukdataservice.ac.uk/learning-hub/data-producer-support/preparing-data-for-sharing-and-reuse/anonymising-data-and-protecting-participants/anonymisationfortextdata/">UK Data Service ｜ 書き起こしと個人の特定につながる情報</a></details><p><a class="textbtn" href="#lesson/10/73">親族関係の扱いを復習</a>　<a class="textbtn" href="#lesson/10/87">保管期限を相談</a>';
   lessons[10].tip+=field;
   lessons[142].tip+=church;
 })();
