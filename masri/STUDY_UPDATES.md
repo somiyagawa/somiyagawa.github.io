@@ -1374,9 +1374,17 @@
 - 31読み・60クリップ追加。計6,785読み・現用13,136固有クリップ。通常・低速0.68倍、標準語への自動切替なし。男女対400組。逐語4段、カナ・連音、既存IDと学習記録の互換性、聞き取り再試行、音声デコード、男女切替、文字対応とJS構文を検査。母語話者による合成音声の実聴は未確認。
 - 累積146課・1,679表現・140会話・発音ラボ47、発掘編32課、訪問編58課、旅行編45課。次回は旅行編46（アレクサンドリアで集合場所の入口を照合する）、発掘編33、訪問編59の順に拡充する。ノビーン語調査では、復唱後に訂正された部分だけをもう一度ゆっくり聞いてから、元の速度に戻して全文を確認する。
 
+### 2026-12-21 09:03 JST — 旅行編46・アレクサンドリアの待ち合わせ（第189版）
+
+- 旅行編46（#lesson/146/0、#talk/140、#travellisten/146）。電話で研究施設の海側と通り側を区別し、扉の色と待つ位置を復唱する。架空会話6往復・12表現、聞き取り3問、地図を描いて話す練習と復習。女性への šūfi‿l-bāb と男性への šūf il-bāb、色を述べる il-bāb ʔazraʔ と扉を特定する il-bāb il-ʔazraʔ を対照。カイロ口語の作例で、現地の方言、実在施設の入口や入館条件を示さない。
+- [Zaza-Gain & Cabon：アレクサンドリア](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=14)、[Zaza-Gain & Cabon：どの・待つ](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=19)、[Zaza-Gain & Cabon：海](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=21)、[Zaza-Gain & Cabon：外](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=22)、[Zaza-Gain & Cabon：扉](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=28)、[Zaza-Gain & Cabon：中](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=40)、[Zaza-Gain & Cabon：入口](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=62)、[Zaza-Gain & Cabon：青い](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=77)、[Zaza-Gain & Cabon：通り](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=93)、[Zaza-Gain & Cabon：落ち合う](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=141)、[Zaza-Gain & Cabon：〜の前](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=143)、[Zaza-Gain & Cabon：側・方向](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=171)、[東京外国語大学：定冠詞・母音の脱落と同化](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/031.html)、[東京外国語大学：命令形と聞き手の性](https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/053.html) で地名・位置・色・動詞・定冠詞を照合。
+- ノビーン語調査編（#lesson/10/17〜19）に訂正の範囲、部分の低速反復、元の速さでの全文再発話を依頼する3表現を追加。補講に聞き取り・発話3問を追加。調査用のカイロ口語とノビーン語の実際の発話を分け、再生速度の変更と協力者の再発話を区別する。Zaza-Gain & Cabon の[部分](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=36)・[文](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=38)・[速さ](https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=83)を参照。
+- 23読み・42クリップ追加。計6,808読み・現用13,178固有クリップ、男女対402組。通常・低速0.68倍。標準語への自動切替なし。逐語4段、カナ・連音、既存IDと学習記録の互換性、聞き取り採点・再試行、音声デコード、男女切替、文字対応とJS構文を検査。母語話者による合成音声の実聴は未確認。
+- 累積147課・1,694表現・141会話・発音ラボ47、発掘編32課、訪問編58課、旅行編46課。次回は発掘編33（土器片の破断面で古い割れと新しい割れの可能性を相談する）、訪問編59、旅行編47の順に進める。ノビーン語調査では、言い直した文のどこが変わったかを自由に説明してもらい、元の文も使える場面があるかを尋ねる。
+
 ## 次の続き
 
 各回は教材の拡充と校訂を続ける。既存の文法と語彙について、まだ学べない文法現象や実用場面を特定して実例で補う。東外大の文法項目と信頼できる口語文法・辞書を参照し、学術用語と日常語を明示して自然な場面例を増やす。特に母音交替、否定接辞、数字、同形異義と例文の対応を点検する。
-1. 旅行編45課、訪問編58課（指定20場面＋補足38課）、発掘編32課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は旅行編46（アレクサンドリアで集合場所の入口を照合する）、発掘編33、訪問編59の順に拡充する。ノビーン語調査では、復唱後に訂正された部分だけをもう一度ゆっくり聞いてから、元の速度に戻して全文を確認する。 実際の施設規則・時刻・料金は断定しない。
+1. 旅行編46課、訪問編58課（指定20場面＋補足38課）、発掘編32課、ノビーン語調査用カイロ口語の発音ラボ47項目を作成済み。次回は発掘編33（土器片の破断面で古い割れと新しい割れの可能性を相談する）、訪問編59、旅行編47の順に進める。ノビーン語調査では、言い直した文のどこが変わったかを自由に説明してもらい、元の文も使える場面があるかを尋ねる。 実際の施設規則・時刻・料金は断定しない。
 2. その後は語末子音、ḫ・ḥ・h、ʔ・ʕ、ṭ・t、重子音を既存の場面で練習する復習を拡充する。意味・調音・記憶の手がかりを結び付ける。
 3. 次に自然発話の収集や再訪の約束を拡充する。毎回、直近の記録を読んで次の小課題を定め、実質的な改訂の内容、根拠、検証結果と次の続きだけを日付付きで追記する。
