@@ -203,6 +203,16 @@
     quiz(10,98,'② 名前を除いた書き起こしは同じ日か、別の日かを聞きましょう。','nafs il-yōm と yōm tāni の間に walla を挟みます。別の日なら資料を指し直して li-ḥadd imta と日付まで確認します。')+
     quiz(10,89,'③ 期限後にファイルを消すか、別に確認しましょう。','期日だけでは削除か返却かは決まりません。資料ごとに確認します。')+
     '<p><a href="https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=43">Zaza-Gain & Cabon・li-ḥadd（〜まで）</a></p></details><p><a class="textbtn" href="#lesson/10/95">二種類の保管許可に戻る</a>　<a class="textbtn" href="#lesson/10/88">期日を復唱する</a>';
+  lessons[169].tip+='</p><details class="detail"><summary>声に出す ｜ 欄外から本文へ</summary><p>図を使い、案内係に質問しましょう。答えを見る前に、指している場所と誰の言葉かを伝えてください。</p>'+
+    quiz(169,0,'① 右端の文も祈りに含むか尋ねましょう。','ʕala‿l-hāmiš では l を前につなぎ、iṣ-ṣala は ṣ を重ねます。')+
+    quiz(169,4,'② 同じ疑問詞を二度使い、応答する側と相手を尋ねましょう。','mīn を二回。答えを聞いたら、ʕala の前に出た人と後に出た人を別々に指します。')+
+    quiz(169,6,'③ 話し手は分かりました。応答の言葉そのものの場所を聞きましょう。','nafsu で本文そのものに話を戻します。中央のどちらの行か、最後の返事まで聞いて確認しましょう。')+
+    '</details><p><a class="textbtn" href="#copticlisten/169">案内係の返事を聞く</a>　<a class="textbtn" href="#lesson/166/0">音写と訳を復習</a>　<a class="textbtn" href="#lesson/59/0">写本の欄外注記へ</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>保管延長を相談する ｜ 誰に、何日前に、返事がなければ？</summary><p>原音声と書き起こしの期限を別々に確認してから、一方だけ延長が必要になった場面を練習します。調査者が話すカイロ口語の作例です。ノビーン語の回答や実際の同意は含みません。</p>'+
+    quiz(10,99,'① 元の録音について、延長を相談する相手を聞いてください。','amidd と il-mudda はどちらも dd。最後を mīn にして相手を聞きます。')+
+    quiz(10,100,'② 期限の何日前までに相談するか尋ねてください。','日付を聞く imta から、日数の差を聞く bi-kām yōm に替えます。')+
+    quiz(10,101,'③ もし返事がなければどうするか、前もって確認しましょう。','radd は返事。相談しただけで延長が決まったとは扱わず、資料ごとに合意した手順を確認します。')+
+    '<p><a href="https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=165">辞書で madd を確認</a>　<a href="https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=71">radd を確認</a></p></details><p><a class="textbtn" href="#lesson/10/97">二つの期限を復習</a>　<a class="textbtn" href="#lesson/10/89">期限後の扱いを確認</a>';
   lessons[10].tip+=field;
   lessons[142].tip+=church;
 })();
