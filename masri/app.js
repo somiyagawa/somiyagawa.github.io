@@ -214,6 +214,8 @@ function digHome(){
  return head('FIELDWORK　/　文字資料担当','発掘現場で文字資料を読む','出土品の受け取りから暫定読みの報告まで、発掘チームとカイロ口語でやりとりします。',link('home','ホーム','outline'))+
  `<div class="columns digGrid"><section class="stack">
  <div class="sectionrow">${lead('発掘実習','book')}<div class="line progress">${bar(complete,ids.length)}${complete} / ${ids.length} 完了</div></div>
+ <nav class="panel sidebox" aria-label="発掘実習 第45〜54課"><h2>記録から引き継ぎまで ｜ 第45〜54課</h2>
+ <div class="line">${['接合の追記','測量の起点','煉瓦の段数','入口の石','炉の前の粒','紙とパピルス','裏面の墨痕','人名の末字','線の交差','箱と鍵'].map((label,k)=>link('lesson/'+(183+k)+'/'+(state.done.includes(183+k)?0:state.seen[183+k]||0),(45+k)+'　'+label,'outline')).join('')}</div></nav>
  ${ids.map((i,n)=>{const l=less[i],j=state.done.includes(i)?0:state.seen[i]||0;return `<article class="panel digUnit"><a class="digMain" href="#lesson/${i}/${j}"><div class="line"><span class="over">${sceneName(i)}　/　${DATA.dialogues[digTalk(i)].partner}</span>${state.done.includes(i)?ic('check'):''}</div><h2>${l.title}</h2><p>${l.goal}</p><span class="textbtn">${ic('play',16)}${j?'続きから学ぶ（'+(j+1)+'枚目）':l.cards.length+'枚のカードで学ぶ'}</span></a>${digLinks(i)}</article>`}).join('')}
  <p class="notebox">会話は教材用の作例です。資料番号・層番号・出土状況は架空です。音声は現代のエジプト・アラビア語です。古代エジプト語の復元音やノビーン語の発話は含みません。</p>
  <details class="detail"><summary>会話と記録の参考資料</summary><ul>

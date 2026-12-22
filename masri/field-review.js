@@ -346,6 +346,35 @@
     '</details><p><a class="textbtn" href="#lesson/10/135">別の声が重なった時の説明に戻る</a>';
   lessons[2].tip+=stopRecording;
   lessons[10].tip=stopRecording+lessons[10].tip;
+  // Dig 45–54. Answer the fieldworker's questions before revealing the transcript.
+  const prompts=[
+    ['備考を追記する許可を取る','相手の破片番号を確認する','二つの数字の意味を復唱する'],
+    ['測り始める位置を聞く','壁の隣か確かめる','糸の端を起点にするか聞く'],
+    ['壁の材料を聞く','見える段数を尋ねる','四段、と聞き返す'],
+    ['石の正確な位置を聞く','床と同じ高さか聞く','しきいかもしれないと尋ねる'],
+    ['黒い粒の材質を尋ねる','炉の中だったか聞く','試料を採る前に相談する'],
+    ['紙の切れ端か聞く','パピルスの可能性を尋ねる','材質欄に何と書くか相談する'],
+    ['同一資料の写真か確かめる','表の行数を尋ねる','裏の痕を一行に数えるか相談する'],
+    ['人名が全部あるか聞く','末字の一つ前を尋ねる','欠けた字を補うか相談する'],
+    ['赤い線と何が交わるか聞く','交点の拡大を頼む','交差だけ記録するか相談する'],
+    ['二箱の引き渡しを確認する','鍵の持ち主を尋ねる','鍵をまだ渡していないか復唱する']
+  ];
+  const reviewTargets=[180,106,135,106,94,112,13,14,124,115];
+  prompts.forEach((lines,k)=>{
+    const id=183+k;
+    const positions=k===1?[0,2,4]:[0,2,6];
+    lessons[id].tip+='</p><details class="detail"><summary>調査者の役で話す ｜ 3問</summary><p>日本語から自分で言ってから、見本を聞きます。低速で復唱し、通常速度でもう一度。</p>'+
+      lines.map((prompt,n)=>quiz(id,positions[n],(n+1)+'　'+prompt,lessons[id].cards[positions[n]].note)).join('')+
+      '</details><p><a class="textbtn" href="#diglisten/'+id+'">聞き取り3問</a>　<a class="textbtn" href="#lesson/'+reviewTargets[k]+'/0">関連する場面を復習</a>'+
+      (k<9?'　<a class="textbtn" href="#lesson/'+(id+1)+'/0">次の発掘実習へ</a>':'　<a class="textbtn" href="#dig">発掘編に戻る</a>');
+  });
+  const skipQuestion='</p><details class="detail"><summary>録音を止めた後 ｜ 一問飛ばすか、今日は終えるか</summary><p>録音なしで会話を続けることに合意した場面です。調査者のカイロ口語の作例です。ノビーン語の返答は含みません。</p>'+
+   quiz(10,141,'① 答えにくい質問を一つ飛ばす提案をする。','da で今の質問だけを指します。')+
+   quiz(10,142,'② 次の項目へ進むか尋ねる。','まだ録音は止めたままです。')+
+   quiz(10,143,'③ 続けずに終える選択肢を添える。','②の終わりを上げ、walla の後を下げて返事を待ちます。')+
+   '</details><p><a class="textbtn" href="#lesson/10/138">録音をやめる相談へ</a>';
+  lessons[2].tip+=skipQuestion;
+  lessons[10].tip+=skipQuestion;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
 })();
