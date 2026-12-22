@@ -387,6 +387,18 @@
     '</details><p><a class="textbtn" href="#lesson/10/141">一問を飛ばす相談に戻る</a>　<a class="textbtn" href="#lesson/10/138">録音を止める相談を復習</a>';
   lessons[2].tip+=revisitSkipped;
   lessons[10].tip+=revisitSkipped;
+  lessons[194].tip+='</p><details class="detail"><summary>三枚の札で発話する ｜ 集合場所・車・例外</summary><p>架空の標識A、車両番号725、遅延時の待機を一つずつ確認します。日本語から言って、見本を通常・低速で聞き直します。</p>'+
+    quiz(194,0,'① 見学後の集合場所を尋ねます。','baʕd iz-ziyāra の後で一拍置き、nitʔābil fēn とまだ空いている場所を尋ねます。')+
+    quiz(194,4,'② 車の見分け方を尋ねます。','ʕarabiyya の ʕ と -iyya を保ち、色や車種を先に決めません。')+
+    quiz(194,8,'③ 車が遅れた場合、標識で待つか確認します。','astanna は一人称。ʕand il-yāfṭa で待機地点を復唱します。')+
+    '<details class="detail"><summary>答え合わせ</summary><p>集合は入口横の架空標識A。車の下三桁は725。車が遅れた場合は標識で待ち、一人で移動しないという教材内の指示です。実在の運用では担当者の最新の案内を確認します。</p></details></details><p><a class="textbtn" href="#travellisten/194">集合地点と番号を聞き直す</a>　<a class="textbtn" href="#lesson/182/0">降車と荷物を復習</a>　<a class="textbtn" href="#travel">旅行編に戻る</a>';
+  const recordSkipped='</p><details class="detail"><summary>飛ばした質問の記録 ｜ 選択だけを残す</summary><p>次回も除外するか、後日に再相談するかを、調査者のカイロ口語で確認します。ノビーン語の返答や理由は想定しません。</p>'+
+    quiz(10,147,'① 次回も外したままにすると記録するか尋ねます。','niktib で共同確認。nisību の -u は飛ばした質問です。')+
+    quiz(10,148,'② 後で再相談すると記録する選択肢を添えます。','walla で代案を出し、返答を待ちます。')+
+    quiz(10,149,'③ 理由の詳細を書かず、選択だけ残すと伝えます。','min ġēr tafāṣīl。理由を聞き出さず、公開教材に個人情報を残しません。')+
+    '</details><p><a class="textbtn" href="#lesson/10/144">次回の扱いを相談する表現へ</a>　<a class="textbtn" href="#lesson/10/141">一問を飛ばす相談を復習</a>';
+  lessons[2].tip+=recordSkipped;
+  lessons[10].tip+=recordSkipped;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
 })();
