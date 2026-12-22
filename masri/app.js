@@ -178,7 +178,7 @@ function home(nubia=false){
  let top=nubia?`${ic('pin',18)} アスワン　/　フィールドワーク実習`:`<span class="welcome" lang="ar" dir="rtl">أهلاً وسهلاً</span><span class="dash"></span>宮川先生、ようこそ`;
  return `<section class="hero ${nubia?'aswan':''}"><div class="heroText"><div class="kicker">${top}</div><h1>${nubia?'ノビーン語の聞き取り':'エジプト・アラビア語'}</h1><p>${nubia?'アラビア語で問いかけ、呼び名・語形・声調を記録する。':'入門から上級まで。言語調査の現場で使うカイロ方言。'}</p>
  <div class="line">${link(nubia?'talk':`lesson/${i}/${j}`,ic(nubia?'mic':'play',17)+(nubia?'音声で会話する':again?'続きから学ぶ':'レッスンを始める'))}${link(nubia?'home':'nubia',ic(nubia?'book':'compass',21)+(nubia?'入門会話に戻る':'ノビーン語調査編'),'secondary')}</div></div></section>
- <section class="questHome"><div><h2>Masri フィールドゲーム</h2><p>8問チャレンジ、3Dの街を歩く会話アドベンチャー</p></div><a href="#quest" class="qBtn gold">ゲームで学ぶ</a></section>${nubia?'':homeStages()}<div class="fieldSeries"><a href="#dig" class="panel digStart"><img src="assets/met-09.184.707-b.jpg" alt=""><div><h2>発掘・文字資料判読編</h2><p>出土層の確認から暫定読みの報告まで</p><span class="textbtn">${ic('play',16)}発掘編を学ぶ</span></div></a><a class="panel digStart" href="#coptic"><div><h2>コプト正教会・修道院訪問編</h2><p>教会を探し、入口で挨拶する</p><span class="textbtn">${ic('play',16)}訪問編を学ぶ</span></div></a><a class="panel digStart" href="#travel"><div><h2>エジプト各地の旅</h2><p>列車・車・街歩き・遺跡見学をカイロ口語で</p><span class="textbtn">${ic('play',16)}旅行編を学ぶ</span></div></a></div>
+ <section class="questHome"><div><h2>Masri フィールドゲーム</h2><p>絵札ゲーム10種、8問チャレンジ、3Dの街を歩く会話アドベンチャー</p><a class="pgLink" href="#quest/pictures">絵で覚えるカイロ口語</a></div><a href="#quest" class="qBtn gold">ゲームで学ぶ</a></section>${nubia?'':homeStages()}<div class="fieldSeries"><a href="#dig" class="panel digStart"><img src="assets/met-09.184.707-b.jpg" alt=""><div><h2>発掘・文字資料判読編</h2><p>出土層の確認から暫定読みの報告まで</p><span class="textbtn">${ic('play',16)}発掘編を学ぶ</span></div></a><a class="panel digStart" href="#coptic"><div><h2>コプト正教会・修道院訪問編</h2><p>教会を探し、入口で挨拶する</p><span class="textbtn">${ic('play',16)}訪問編を学ぶ</span></div></a><a class="panel digStart" href="#travel"><div><h2>エジプト各地の旅</h2><p>列車・車・街歩き・遺跡見学をカイロ口語で</p><span class="textbtn">${ic('play',16)}旅行編を学ぶ</span></div></a></div>
  <div class="columns homecols"><div>${listLessons(nubia)}
  ${nubia?`<div class="space"></div>${lead('調査のリハーサル','chat')}${simLinks()}<div class="space"></div>${noteBox('この実習ではカイロ口語を調査の媒介語として使います。ヌビア諸語を一括りにせず、ノビーン語とケンジ語（マットキ）を区別します。アスワンの現地アラビア語には、ここで学ぶ発音や語形と異なるものもあります。')}`:`<a class="trip" href="#nubia"><span class="over">ASWAN</span><h3>ノビーン語調査編</h3><p>聞き取りの実習へ</p></a>`}</div>
  <aside class="stack"><section id="daily" class="panel">${daily(nubia)}</section>
@@ -2378,7 +2378,7 @@ function route(){
  if(page==='lesson'&&sub>=less[idx].cards.length)sub=0;
  if(page==='train'&&!session)page='review';
  const content=()=>{switch(page){
-  case 'quest':return Quest.open(parts[1]==='adventure');
+  case 'quest':if(parts[1]==='pictures')return PictureGames.open();return Quest.open(parts[1]==='adventure');
   case 'talk':return Talk.start(idx);
   case 'lesson':return lesson(idx,sub);
   case 'nubia':return home(true);
@@ -2437,6 +2437,7 @@ document.addEventListener('click',e=>{
  const i=+b.dataset.i,id=b.dataset.id;
  switch(b.dataset.act){
  case 'quest':if(page==='quest')Quest.act(b);break;
+ case 'picture':if(page==='quest')PictureGames.act(b);break;
  case 'digObject':case 'digFace':{
   if(page!=='dig')break;
   const o=b.dataset.act==='digObject'?i:+$('.digViewer').dataset.object;

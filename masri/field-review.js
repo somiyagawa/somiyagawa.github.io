@@ -375,6 +375,42 @@
    '</details><p><a class="textbtn" href="#lesson/10/138">録音をやめる相談へ</a>';
   lessons[2].tip+=skipQuestion;
   lessons[10].tip+=skipQuestion;
+  lessons[193].tip+='</p><details class="detail"><summary>条件付き本文を指で挟む ｜ 指示・本文・次の話者</summary><p>架空の欄組みで、上から「指示」「条件付き本文」「会衆欄」の三段です。コプト語・典礼ギリシア語は読まず、確認に使うカイロ口語を声に出します。</p>'+
+    quiz(193,0,'① 括弧内が本文か尋ねます。','返事の taʕlīmāt と miš min in-naṣṣ を聞き、指示札を本文の外へ置きます。')+
+    quiz(193,6,'② 読み始める語を尋ねます。','min anhi kilma で始点。返事を聞いて指示の直後へ一本目の指を置きます。')+
+    quiz(193,8,'③ 読み終える語を尋ねます。','ʕand anhi kilma で終点。二本目の指を会衆欄の直前へ置きます。')+
+    '<details class="detail"><summary>答え合わせ</summary><p>読む範囲は指示の直後から会衆欄の直前まで。条件は law il-usʔuf mawgūd。条件が満たされない時の扱いは、礼拝前に助祭へ確認します。</p></details></details><p><a class="textbtn" href="#copticlisten/193">指示・条件・境界を聞き直す</a>　<a class="textbtn" href="#lesson/181/0">改行と役名を復習</a>　<a class="textbtn" href="#lesson/178/0">同じ応答の位置を復習</a>';
+  const revisitSkipped='</p><details class="detail"><summary>飛ばした質問の次回 ｜ 除外を続けるか、後で相談するか</summary><p>前回、答えにくい一問を飛ばしました。調査者のカイロ口語だけを練習し、ノビーン語の返答や実際の同意は想定しません。</p>'+
+    quiz(10,144,'① 次回もその一問を外したままにするか尋ねます。','l-marra g-gāya で次回、kamān で「次回も」。返事を待ちます。')+
+    quiz(10,145,'② 後で改めて相談する選択肢を提示します。','walla で代案をつなぎ、law kān munāsib で相手の都合を条件にします。')+
+    quiz(10,146,'③ 決定する時点を録音前に置きます。','ʔabl it-tasgīl ig-gāy。録音を始めてから同じ問いを重ねません。')+
+    '</details><p><a class="textbtn" href="#lesson/10/141">一問を飛ばす相談に戻る</a>　<a class="textbtn" href="#lesson/10/138">録音を止める相談を復習</a>';
+  lessons[2].tip+=revisitSkipped;
+  lessons[10].tip+=revisitSkipped;
+  lessons[194].tip+='</p><details class="detail"><summary>三枚の札で発話する ｜ 集合場所・車・例外</summary><p>架空の標識A、車両番号725、遅延時の待機を一つずつ確認します。日本語から言って、見本を通常・低速で聞き直します。</p>'+
+    quiz(194,0,'① 見学後の集合場所を尋ねます。','baʕd iz-ziyāra の後で一拍置き、nitʔābil fēn とまだ空いている場所を尋ねます。')+
+    quiz(194,4,'② 車の見分け方を尋ねます。','ʕarabiyya の ʕ と -iyya を保ち、色や車種を先に決めません。')+
+    quiz(194,8,'③ 車が遅れた場合、標識で待つか確認します。','astanna は一人称。ʕand il-yāfṭa で待機地点を復唱します。')+
+    '<details class="detail"><summary>答え合わせ</summary><p>集合は入口横の架空標識A。車の下三桁は725。車が遅れた場合は標識で待ち、一人で移動しないという教材内の指示です。実在の運用では担当者の最新の案内を確認します。</p></details></details><p><a class="textbtn" href="#travellisten/194">集合地点と番号を聞き直す</a>　<a class="textbtn" href="#lesson/182/0">降車と荷物を復習</a>　<a class="textbtn" href="#travel">旅行編に戻る</a>';
+  const recordSkipped='</p><details class="detail"><summary>飛ばした質問の記録 ｜ 選択だけを残す</summary><p>次回も除外するか、後日に再相談するかを、調査者のカイロ口語で確認します。ノビーン語の返答や理由は想定しません。</p>'+
+    quiz(10,147,'① 次回も外したままにすると記録するか尋ねます。','niktib で共同確認。nisību の -u は飛ばした質問です。')+
+    quiz(10,148,'② 後で再相談すると記録する選択肢を添えます。','walla で代案を出し、返答を待ちます。')+
+    quiz(10,149,'③ 理由の詳細を書かず、選択だけ残すと伝えます。','min ġēr tafāṣīl。理由を聞き出さず、公開教材に個人情報を残しません。')+
+    '</details><p><a class="textbtn" href="#lesson/10/144">次回の扱いを相談する表現へ</a>　<a class="textbtn" href="#lesson/10/141">一問を飛ばす相談を復習</a>';
+  lessons[2].tip+=recordSkipped;
+  lessons[10].tip+=recordSkipped;
+  lessons[195].tip+='</p><details class="detail"><summary>二枚の記録札で発話する ｜ 観察と推定</summary><p>架空の封泥小片を表裏に分け、直接見えることは観察札、解釈は「可能性」の札に置きます。実物の同定と処置は現場の専門家に確認します。</p>'+
+    quiz(195,0,'① 表面に印章の痕が見えるか尋ねます。','ʔasar ḫitm は痕の呼称。印章本体と決めつけません。')+
+    quiz(195,4,'② くぼんだ線だけを観察欄に記すか確認します。','ḫaṭṭ ġāṭis が観察、紐痕は別の可能性欄です。')+
+    quiz(195,10,'③ 小片そのものを印章と呼ぶか尋ねます。','専門家の確認前は giṭʕit ṭīna ʕalēha ʔasar ḫitm と暫定記録します。')+
+    '<details class="detail"><summary>答え合わせ</summary><p>表面には不完全な印影、裏面にはくぼんだ線が見えます。紐の痕は mumkin yikūn で推定と明示し、欠けた図形は補描しません。</p></details></details><p><a class="textbtn" href="#diglisten/195">観察と推定を聞き分ける</a>　<a class="textbtn" href="#lesson/192/0">箱と鍵の引継ぎを復習</a>　<a class="textbtn" href="#dig">発掘編に戻る</a>';
+  const readRecord='</p><details class="detail"><summary>保存前の読み上げ ｜ 選択だけを確認する</summary><p>飛ばした質問を次回も除外するか、後で再相談するか、その選択だけを保存する場面です。調査者のカイロ口語のみを練習し、ノビーン語の返答や理由は想定しません。</p>'+
+    quiz(10,150,'① 保存前に書いた内容を読み上げるか尋ねます。','aʔra lak で本人に読み上げる提案。返事を待ちます。')+
+    quiz(10,151,'② 都合が悪ければ選択だけを保存すると伝えます。','haḥfaẓ il-iḫtiyār bass。理由や個人情報は足しません。')+
+    quiz(10,152,'③ 後日相談を選んだ場合、録音せず改めて尋ねると伝えます。','law の条件が満たされる時だけ。次回も同意を先取りしません。')+
+    '</details><p><a class="textbtn" href="#lesson/10/147">選択だけを記録する表現へ</a>　<a class="textbtn" href="#lesson/10/144">次回の扱いを相談する表現へ</a>';
+  lessons[2].tip+=readRecord;
+  lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
 })();

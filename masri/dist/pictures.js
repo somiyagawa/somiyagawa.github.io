@@ -1,0 +1,187 @@
+'use strict';
+const PictureGames=(()=>{
+ const {ids,draw}=PictureArt, names=['発掘と遺物','教会と写本','研究旅行','調査の道具','ナイルの風景','食卓'];
+ const modes=[
+ ['絵に名前を','絵に合うアラビア文字を選ぶ','cards'],
+ ['耳でさがす','音だけを手がかりに絵を選ぶ','phones'],
+ ['発掘ルーペ','一部分から全体を思い浮かべる','search'],
+ ['消えた一枚','絵を覚え、消えたものの名前を選ぶ','review'],
+ ['絵と文字のペア','同じ意味の札を一組ずつ結ぶ','copy'],
+ ['記憶の道順','見た順に絵をタップする','map'],
+ ['文字を組み立てる','右から読む順に一文字ずつ選ぶ','book'],
+ ['声に出す','絵を見て言い、見本と聞き比べる','mic'],
+ ['ダ？ ディ？','絵の名詞に合う「これ」を選ぶ','chat'],
+ ['現場でひと言','絵と状況を見てカイロ口語で応じる','compass']];
+ // Stable source lesson/card references. The pictures cue the situation, not a translation of the sentence.
+ const tasks=[
+ [36,195,0,'印章の痕が見えるか尋ねる','封泥の表面を指し、見えているものを尋ねる。'],
+ [36,195,3,'線は見える。紐の痕かもしれない','溝を指でなぞり、推定に入る手前で一拍置く。'],
+ [36,195,6,'可能性を別の欄に分けるか相談する','ノートに観察欄と推定欄を描く。'],
+ [18,69,10,'定規を入れて撮り直してよいか聞く','まず定規を思い浮かべ、撮影前に許可を待つ。'],
+ [8,22,4,'絵の呼び名を尋ねる','絵を指して、名称の答えを先取りしない。'],
+ [8,22,5,'イコンだと紹介する','絵を一枚思い浮かべ、最初の di と結ぶ。'],
+ [6,21,4,'教会で賛歌の録音許可を尋ねる','押す前に手を止めて尋ねる。撮影と録音は別。'],
+ [6,21,6,'写真を論文に掲載したいと相談する','写真の先に論文を思い浮かべ、掲載を別に確認。'],
+ [17,167,2,'地図を両面で2部頼む','両面を裏返してから指を2本立てる。'],
+ [17,167,6,'まず1部だけ試したい','試し刷りを一枚だけ受け取る動作で。'],
+ [17,167,10,'もう1部だけと伝える','手元にある試し刷りを数に入れる。'],
+ [26,9,2,'ノビーン語での呼び名を尋ねる','絵を指す。調査者の問いだけを練習し、答えは待つ。'],
+ [26,9,3,'島が一つならどう言うか聞く','島を一つだけ丸で囲む。'],
+ [25,9,7,'帆船が向かう先を聞く','帆先から行き先へ視線を動かす。'],
+ [22,10,150,'保存の前に読み上げを希望するか聞く','保存ボタンの前で止まって返答を待つ。'],
+ [22,10,151,'既に確認した選択だけを保存すると伝える','選択の欄だけ囲み、理由は書かない。'],
+ [11,72,8,'保存前に、選択を書いた文の訂正許可を求める','ペンを置いて返事を待つ。許可があった箇所だけを直す。'],
+ [22,10,78,'訂正案を見せて意味が変わったか聞く','元の文と訂正案を指す。本人の選択と一致するか確かめるまで保存を保留。'],
+ [19,10,152,'後日相談なら録音せずに再度聞くと伝える','マイクをしまい、次回の予定だけを思い浮かべる。']
+ ];
+ const key='masri.pictures.v1',byLat=lat=>vocab.find(c=>c.lat===lat);
+ const noun=i=>byLat(ids[i]), feminine=[1,2,6,8,9,14,15,16,17,18,20,21,24,25,26,27,35];
+ const gender=i=>feminine.includes(i)?'di':'da';
+ const full=c=>lineWords(c,'compactwords','audio');
+ const face=i=>i===36?'<svg class="picArt" viewBox="0 0 120 96" role="img" aria-label="印影の残る粘土の小片"><path d="M10 43L30 15 76 9 110 33 97 69 46 85 16 69Z" fill="#ce8052" stroke="#5f3926" stroke-width="3"/><g fill="none" stroke="#7b3925" stroke-width="4"><ellipse cx="53" cy="43" rx="25" ry="22"/><path d="M33 45Q53 13 69 45L43 57 38 35M77 51l23-14M74 60l23-15"/></g></svg>':draw(ids[i],noun(i).ja), sound=c=>'<div class="pgSound">'+pacePlay(c.lat,'聞く')+'</div>';
+ const tile=(a,v,t,cl='',attrs='')=>`<button type="button" data-act="picture" data-op="${a}" data-v="${v}" class="pgBtn ${cl}" ${attrs}>${t}</button>`;
+ const thumb=i=>`<span class="pgThumb">${face(i)}</span>`;
+ const bare=i=>ar(esc(noun(i).ar));
+ const entry=(i,m)=>m===9?phrase(tasks[i][1],tasks[i][2]):noun(i);
+ const artIndex=(i,m)=>m===9?tasks[i][0]:i;
+ const eligible=i=>![5,29,31,32,33].includes(i);
+ const pickMode=(d,m)=>m===9?tasks.map((_,i)=>i):ids.map((_,i)=>i).filter(i=>(d===6||Math.floor(i/6)===d)&&(m!==8||eligible(i)));
+ let deck=6,r=null,log={},canSave=true;
+ try{log=JSON.parse(localStorage.getItem(key)||'{}')||{};if(typeof log!=='object'||Array.isArray(log))log={}}catch{canSave=false}
+ const saveLog=()=>{try{localStorage.setItem(key,JSON.stringify(log))}catch{canSave=false}};
+ const weak=()=>ids.map((_,i)=>i).filter(i=>log[ids[i]]===-1);
+ const count=()=>ids.filter(id=>log[id]>0).length;
+ const cues=["頂点から斜面を下り、haram の最後は唇を閉じて m。","細い塔の中ほどで一拍止め、misalla の ll をしっかり保つ。","四角いレンガの長い辺を指でなぞり、ṭūba の ū を伸ばす。","石の角を三つたどって ḥa・ga・r。最後は舌先だけを当てる。","棺の両端に t を一つずつ置き、間を ā と ū でつなぐ。","壺の細い口で ḫ、ふくらみで za、底で息だけの f。","屋根の下の長い窓に合わせ、kinīsa の ī を伸ばす。","長い囲いの壁を端から端へ。dēr の ē は一息で。","額の縦辺を ī、光輪の丸を ū に見立てる。","写本の左右のページに ṭ が一つずつ。間の ū を長く読む。","インクを一滴落として ḥi、ペン先を上げる間に b・r。","ペン先で点を打つように声門を閉じてから ʔalam。","線路の継ぎ目で ʔ、重い車輪で ṭ、最後は r だけ。","バスの長い車体を指でたどって utubīs の ī を伸ばす。","前輪で喉を狭めて ʕa、後輪まで gala と転がす。","滑走路で ṭay、離陸で yā を伸ばし、着陸で ra。","切符の左半券で taz、切り取り線を越えて kara。","地図の折り目を開きながら ḫa・rī・ṭa。真ん中を長く。","レンズの輪を大きく描き、最初の kā を伸ばす。","マイクの丸い先に向かって fōn。最後の n で止める。","電池の二つの極を ṭ・ṭ に見立て、中ほどで一拍止める。","左右二つのイヤホンで mm、コードの分かれ目で ʕ。","表紙を開くと kaš、次のページで kūl。k が二度出る。","画面の丸いボタンをなぞって mō、指を滑らせて bāyl。","枝の分かれ目で ḫ の息を出して naḫ・la。","大きな帆が風を受ける間、falūka の ū を伸ばす。","島を囲む水面を長くなぞって gizīra の ī。","太陽の光を š で広げて、最後は m と s。指す時は di。","三日月の先で一度声を切り、ʔamar の ʔ を作る。","尾びれを一振りして samak。最後は k で止める。","丸いパンを広げるように ʕē を伸ばし、š で息を抜く。","丸い実を二つ思い描き、ṭa と ṭim の二つの ṭ を結ぶ。","バナナの弧に沿って mō を長く、最後は z だけ。","房の上で喉を狭めて ʕi、最後の一粒で唇を閉じて b。","湯気を š、グラスの縦の長さを ā に見立てる。","卵の丸みに沿って bē、殻を割る位置で強い ḍa。"];
+ const footer=()=>`<p class="pgNote">調査者の言葉もすべてカイロ口語です。ノビーン語の回答やコプト語典礼文は含みません。絵と会話は練習用の作例です。${canSave?'成績はこのブラウザ内だけに保存します。':'この端末では成績を保存できません。'}</p>`;
+ function menu(){
+ const samples=deck===6?[0,8,12,19,25,32]:pickMode(deck,0);
+ return `<div class="pgTop"><a href="#quest">ゲーム一覧</a><span>正解した絵札　${count()} / 36</span></div>
+ <section class="pgHero"><div><h1>絵で覚えるカイロ口語</h1><p>絵を見て声に出し、迷った札はもう一度。</p>
+ ${tile('start',0,'絵から始める','pgGold')} ${weak().length?tile('weak',0,'苦手な札 '+weak().length+' 枚','pgLight'):''}</div>
+ <div class="pgFan">${[samples[2],samples[0],samples[4]].map(thumb).join('')}</div></section>
+ <div class="pgDeck">${[...names,'全部'].map((s,i)=>tile('deck',i,s,deck===i?'pgOn':'',`aria-pressed="${deck===i}"`)).join('')}</div>
+ <div class="pgStrip">${samples.map(i=>tile('study',i,face(i)+'<span>'+esc(noun(i).ja.split(/[・〈]/)[0])+'</span>',log[ids[i]]>0?'pgWon':'' )).join('')}</div>
+ <div class="pgTrack">${tile('track',0,ic('mic')+'調査で使う3問　読み上げ・訂正・意味の確認')}</div>
+ <div class="pgModes">${modes.map(([t,d,ico],m)=>tile('start',m,`<span>${ic(ico,24)}</span><div><b>${t}</b><small>${d}${m===9?'（全分野）':''}</small></div>`)).join('')}</div>${footer()}`
+ }
+ function start(m,targets){
+  let pool=pickMode(deck,m);
+  if(targets||pool.length<3)pool=pickMode(6,m);
+  let order=targets||mix(pool).sort((a,b)=>Number(log[ids[b]]===-1&&m!==9)-Number(log[ids[a]]===-1&&m!==9)).slice(0,6);
+  if(m===9&&!targets)order=[...mix([0,1,2,3]).slice(0,2),...mix([4,5,6,7]).slice(0,1),...mix([8,9,10]).slice(0,1),...mix([11,12,13,14,15,16,17,18]).slice(0,2)];
+  if(m===4)order=order.slice(0,4);
+  if(m===5)order=order.slice(0,4);
+  r={m,order,pool,at:0,hits:0,miss:new Set(),left:mix(order),right:mix(order),solved:[]};
+  prepare();
+ }
+ function prepare(){
+  const {order,at,m,pool}=r,i=order[at];
+  if(i===undefined)return;
+  const options=mix([i,...mix(pool.filter(j=>i!==j)).slice(0,3)]);
+  const letters=m===6?noun(i).ar.normalize('NFC').match(/\P{M}\p{M}*/gu):[];
+  Object.assign(r,{i,options,letters,tiles:mix(letters.map((_,j)=>j)),used:[],peek:m===3||m===5,wrong:false,revealed:false,hint:false,answered:false,selected:null});
+  if(m===5)r.peek=at===0;
+  if(m===3||m===5)r.shuffle=mix(m===3?options:order);
+ }
+ function grade(ok){
+  const {i,m}=r;
+  if(!ok||r.hint)r.miss.add(i);
+  else r.hits++;
+  if(m!==9)log[ids[i]]=ok&&!r.hint?1:-1;
+  r.answered=true;r.ok=ok;
+  if(m===4)r.solved.push(i);
+  saveLog()
+ }
+ function report(){
+  const {i,m,ok,hint,wrong}=r, c=entry(i,m);
+  const result=ok?(hint?'手がかりを使って正解':'正解！'):'ここで覚えよう';
+  let note=cues[i];
+  if(m===9)note=tasks[i][4]+' '+(c.note||'');
+  if(m!==9&&i===8)note+=' 単語帳の īqūna と訪問編の ayʔūna は同じ語の読み分けです。';
+  if(m===8)note=(gender(i)==='di'?'女性名詞。di を選びます。':'男性名詞。da を選びます。')+(i===27?' 太陽は語末に ة がなくても女性です。':'');
+  const contrast=!ok&&Number.isInteger(wrong)&&[0,1,2,3,4,5].includes(m)?`<div class="pgContrast">選んだ札 ${thumb(wrong)}${full(noun(wrong))}</div>`:'';
+  return `<div class="pgResult"><h2>${result}</h2><div class="pgShow">${thumb(artIndex(i,m))}<div>${m===8?'<div>指示詞　'+full(byLat(gender(i)))+'</div>':''}${full(c)}${sound(c)}</div></div>
+   ${m===9?'<strong>'+esc(c.ja)+'</strong>':''}<p>${esc(note)}</p>${contrast}
+   ${tile('next',0,r.at+1===r.order.length?'結果を見る':'次へ','pgGold')}
+   ${m===9?`<a href="#lesson/${tasks[i][1]}/${tasks[i][2]}">会話の元の課へ</a>`:''}</div>`
+ }
+ function game(){
+  const {i,at,m,order,options,answered,peek,letters,tiles,used,selected,solved,revealed,hint}=r;
+  const top=`<div class="pgTop">${tile('menu',0,'絵札一覧')}<b>${modes[m][0]}</b><span>${Math.min(at+1,order.length)} / ${order.length}</span></div>`+bar(at+Number(answered),order.length);
+  if(at>=order.length)return top+`<section class="pgEnd"><h1>${r.hits} / ${order.length} 枚を自力で正解</h1><p>${r.miss.size?'迷った札をもう一度。今度は声に出してから選びましょう。':'全問クリア！ 次は別の形で思い出してみましょう。'}</p>
+   <div class="pgStrip">${order.map(j=>tile('study',j,face(artIndex(j,m))+'<span>'+(r.miss.has(j)?'もう一度':'正解')+'</span>',r.miss.has(j)?'':'pgWon')).join('')}</div>
+   ${r.miss.size?tile('retry',0,'迷った '+r.miss.size+' 枚','pgGold'):''}
+   ${tile(r.track?'track':'start',m,'もう一回')}${tile('start',(m+1)%10,'次の遊び・'+modes[(m+1)%10])}</section>`;
+  if(answered)return top+report();
+  const c=entry(i,m);
+  const lead=`<h1>${modes[m][1]}</h1>`;
+  const hero=`<div class="pgFocus ${m===2&&!hint?'pgZoom':''}">${face(artIndex(i,m))}</div>`;
+  const row=(arr,html,op='pick')=>`<div class="pgRow">${arr.map(j=>tile(op,j,html(j))).join('')}</div>`;
+  const clue=hint?`<div class="pgClue">${m===1?bare(i)+esc(c.lat):m===2?'全体を見てみよう':esc(c.lat)+' ・ '+Kana.html(c.lat)}${m===1?'':sound(c)}</div>`:tile('hint',0,m===2?'全体を見る':'ヒント','pgHint');
+  const evaluate=tile('mark',1,'言えた','pgGold')+tile('mark',0,'もう一度練習');
+  let body='';
+  switch(m){
+   case 0:case 2:body=hero+row(options,bare)+clue;break;
+   case 1:body=sound(c)+row(options,face)+clue;break;
+   case 3:case 5:{
+    const list=m===3?options:order;
+    body=peek?`<div class="pgRow">${list.map((j,k)=>`<div>${thumb(j)}${m===5?'<b>'+(k+1)+'</b>':''}${bare(j)}</div>`).join('')}</div>`+tile('hide',0,'覚えた！','pgGold'):
+     m===3?`<div class="pgRow">${list.map(j=>j===i?'<div class="pgHole">?</div>':thumb(j)).join('')}</div>`+row(r.shuffle,bare):
+     `<p>${at+1} 番目に見た絵は？</p>`+row(r.shuffle,face);
+    if(!peek)body+=tile('again',0,'見直す','pgHint');
+    break;
+   }
+   case 4:body=`<p>上の絵を一つ選び、下の文字と組にしよう。</p>`+
+    [r.left,r.right].map((arr,k)=>`<div class="pgRow">${arr.map(j=>tile(k?'pick':'select',j,solved.includes(j)?'✓':(k?bare(j):face(j)),!k&&selected===j?'pgOn':'',solved.includes(j)||(k&&selected===null)?'disabled':'')).join('')}</div>`).join('');break;
+   case 6:body=hero+`<div class="pgBuild" dir="rtl">${ar(used.map(n=>letters[n]).join('')||'…')}</div><div class="pgKeys">${tiles.map(n=>tile('letter',n,ar(letters[n]),'',used.includes(n)?'disabled':'')).join('')}</div>`+
+      tile('undo',0,'一字戻す','pgHint')+clue;break;
+   case 7:case 9:body=hero+`<p>${m===9?tasks[i][3]:esc(c.ja)}。声に出してみよう。</p>`+(revealed?`<div>${full(c)}${sound(c)}${esc(c.ja)}</div>`+evaluate:tile('reveal',0,'見本を開く','pgGold'))+'<p class="pgNote">録音せず、自分で判定します。</p>';break;
+   case 8:body=hero+full(c)+`<div class="pgKeys">${['da','di'].map((id,k)=>tile('gender',k,barePronoun(id))).join('')}</div><p>男性名詞なら da、女性名詞なら di。名詞の性を思い出そう。</p>`;break;
+  }
+  return top+`<section class="pgPlay">${lead}${body}</section>`
+ }
+ const barePronoun=id=>ar(byLat(id).ar)+' '+id;
+ function study(j){
+  const m=r?.m??0,c=entry(j,m);
+  return `<div class="pgTop">${tile('back',0,'戻る')}<b>絵札で復習</b></div><section class="pgResult">${thumb(artIndex(j,m))}<div>${full(c)}${sound(c)}</div><p>${esc(c.ja)}</p><p>${esc(m===9?tasks[j][4]:cues[j])}</p><p>${esc(c.memo)}</p>${m===9?`<a href="#lesson/${tasks[j][1]}/${tasks[j][2]}">元の課を開く</a>`:''}</section>`
+ }
+ const shell=html=>'<div class="pgBox">'+html+'</div>';
+ function act(b){
+  const {op,v}=b.dataset,n=Number(v);
+  let panel;
+  stop();
+  if(op==='deck')deck=n;
+  if(op==='menu')r=null;
+  if(op==='study')panel=study(n);
+  if(op==='start')start(n);
+  if(op==='track'){start(9,[14,16,17]);r.track=true}
+  if(op==='weak')start(0,weak().slice(0,6));
+  if(op==='retry')start([4,5].includes(r.m)?0:r.m,mix([...r.miss]));
+  if(op==='next'){r.at++;r.answered=false;prepare()}
+  if(op==='hint')r.hint=true;
+  if(op==='hide')r.peek=false;
+  if(op==='again'){r.peek=true;r.hint=true}
+  if(op==='select')r.selected=n;
+  if(op==='reveal')r.revealed=true;
+  if(op==='mark')grade(n===1);
+  if(op==='gender')grade(gender(r.i)===['da','di'][n]);
+  if(op==='pick'){
+   if(r.m===4)r.i=r.selected;
+   r.wrong=n;grade(n===r.i);
+  }
+  if(op==='undo')r.used.pop();
+  if(op==='letter'&&!r.used.includes(n)){
+   r.used.push(n);
+   if(r.used.length===r.letters.length)grade(r.used.map(j=>r.letters[j]).join('')===noun(r.i).ar.normalize('NFC'));
+  }
+  main.innerHTML=shell(panel??(r?game():menu()));
+  applyKana();
+  if(!['letter','undo','select','hint','deck'].includes(op))window.scrollTo(0,0);
+  const focus=main.querySelector(op==='select'?'[data-op=pick]:not(:disabled)':op==='letter'?'[data-op=letter]:not(:disabled)':op==='deck'?'.pgOn':'.pgResult h2,.pgPlay h1,.pgEnd h1,.pgHero h1');
+  if(focus){if(focus.tagName!=='BUTTON')focus.tabIndex=-1;focus.focus({preventScroll:true})}
+  if(!panel&&r&&r.at<r.order.length&&(r.answered||op==='reveal'||(r.m===1&&['next','start','retry'].includes(op)))){
+   const a=main.querySelector('.pgSound [data-rate="1"]');if(a)play(a);
+  }
+ }
+ return {open(){r=null;return shell(menu())},act, test:{start,game,entry,tasks,get round(){return r},noun}};
+})();
