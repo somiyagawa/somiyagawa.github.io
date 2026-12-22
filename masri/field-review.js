@@ -243,6 +243,16 @@
     quiz(10,109,'② 予備コピーも対象か聞きます。','kamān は「〜も」。amsaḥha の -ha が指すのは予備コピー。書き起こしとは区別して答えを記します。')+
     quiz(10,110,'③ 予備コピーを残してほしいと返事があった場合だけ、保管期限を尋ねます。','law で条件、li-ḥadd で期限。予備も削除と答えた場合には、保管期限の質問は不要です。')+
     '<p><a href="https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=43">口語辞書・li-ḥadd</a> ／ <a href="https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/card/068.html">東京外国語大学・目的語の接尾代名詞</a> ／ <a href="https://support.google.com/mail/answer/6374270?hl=ar">予備コピーの書き言葉の用例（用語のみ）</a></p></details><p><a class="textbtn" href="#lesson/10/105">音声と書き起こしの期限に戻る</a>';
+  lessons[173].tip+='</p><details class="detail"><summary>声に出す ｜ 受取時刻を相談する</summary><p>午後5時45分に宿に戻るつもりです。まず自分で尋ねてから録音を聞き、次のカードで返事を確認します。</p>'+
+    quiz(173,4,'① 何時から何時まで受け取れるか、両方を一度に尋ねましょう。','min で始まり、li-ḥadd で終わりを聞きます。二つの時刻をメモしてください。')+
+    quiz(173,6,'② 予定の午後5時45分を、6時を基準に言い換えて相談します。','6時から四分の一時間を引きます。illa の後は rubʕ。最後の ʕ に母音を足さずに。')+
+    quiz(173,10,'③ 予定を45分早めます。時刻と持参する物を一緒に確認しましょう。','今度はちょうど5時です。預かり証を持って事務室へ。締切との間には30分あります。')+
+    '</details><p><a class="textbtn" href="#travellisten/173">場所と時刻を聞き直す</a>　<a class="textbtn" href="#lesson/161/0">荷物を預ける練習へ</a>　<a class="textbtn" href="#lesson/137/8">預かり証と番号を照合する</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>予備コピーの削除後 ｜ 連絡は必要？</summary><p>予備コピーも消すと決まった想定です。調査者が使うカイロ口語の作例だけを再生します。ノビーン語の回答や実際の同意は含みません。</p>'+
+    quiz(10,111,'① 削除を終えたら連絡してほしいか、まず確認します。','lamma が「いつの時点で」を導きます。連絡が不要ならここで終わりです。希望をまだ聞けていない場合も、連絡先を求めず返答を待ちます。')+
+    quiz(10,112,'② 連絡を希望した場合のみ、文字と通話のどちらがよいか尋ねます。','walla の前はメッセージ、後は電話。女性に対しては最後が bīki に変わります。')+
+    quiz(10,113,'③ 連絡方法が決まりました。相手に都合のよい時間を尋ねましょう。','聞き手が男性なら -ak、女性なら -ik。相手が希望した連絡方法と時間を、削除の対象や期限と分けて復唱します。')+
+    '<p>カイロ口語辞書で確認する　<a href="https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=162">〜したら</a> ／ <a href="https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=25">送る</a> ／ <a href="https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=188">電話する</a></p></details><p><a class="textbtn" href="#lesson/10/108">削除する範囲を確認する</a>';
   lessons[10].tip+=field;
   lessons[142].tip+=church;
 })();
