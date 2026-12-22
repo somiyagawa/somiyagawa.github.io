@@ -413,4 +413,15 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[196].tip+='</p><details class="detail"><summary>指でたどる三問 ｜ 二つの星印</summary><p>まず図を隠して口に出し、音声で答え合わせ。最後に二つの終点を指してください。</p>'+
+    quiz(196,0,'① 条件の印が何回出るか尋ねる。','kām marra に対して、二回なら marratēn。')+
+    quiz(196,4,'② 行全体か、一部かを尋ねる。','kullu と guzʔ minnu を walla で結ぶ。')+
+    quiz(196,8,'③ 助祭の欄も行末までか確認する。','返事の laʔ を聞いたら行末からコンマへ指を戻す。')+
+    '</details><p><a class="textbtn" href="#copticlisten/196">音だけで終点を確認</a>　<a class="textbtn" href="#lesson/193/0">前課の括弧を復習</a>';
+  lessons[193].tip+='</p><p><a class="textbtn" href="#lesson/196/0">次の練習 ｜ 二つの星印を比べる</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>訂正したらもう一度 ｜ 読む・意味・保存</summary><p>ノビーン語調査で使うカイロ口語の作例。相手の返答を待って一問ずつ進みます。ノビーン語の語形や話者の同意を補いません。</p>'+
+    quiz(10,153,'① 訂正後の読み上げを提案する。','baʕd it-taʕdīl。本人が望んだ場合にだけ読みます。')+
+    quiz(10,154,'② 意味が合っているかを確かめる。','ṣaḥḥ は正しいかどうか。訂正があれば最初に戻ります。')+
+    quiz(10,155,'③ 保存してよいか、保留するかを尋ねる。','明確な許可が出るまでは保存を保留します。公開の相談は別です。')+
+    '</details><p><a class="textbtn" href="#lesson/10/153">訂正後の確認を練習</a>';
 })();
