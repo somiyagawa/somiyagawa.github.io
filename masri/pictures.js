@@ -44,7 +44,13 @@ const PictureGames=(()=>{
  [17,198,8,'ミスル駅かスィーディ・ガーベル駅か、乗車駅を聞き直す','地図の二つの駅を指し、間に「それとも」を置く。'],
  [22,10,159,'決めるまで訂正前の控えを手元に置いてよいか聞く','保管を始める前に本人の許可を待つ。'],
  [11,10,160,'保管の許可が出た。いつまでよいか尋ねる','ペンで期限に一本の線を引く。'],
- [23,10,161,'もう一度いつ聞いてよいか尋ねる','次に話す日は保管期限とは別に丸で囲む。']
+ [23,10,161,'もう一度いつ聞いてよいか尋ねる','次に話す日は保管期限とは別に丸で囲む。'],
+ [9,199,2,'二つ目の版で条件が抜けたか尋ねる','一行目が終わっても下の行を見て確認する。'],
+ [9,199,4,'同じ文言なのかを確認する','版を二つ重ねる。「同じ」を前に置く。'],
+ [11,199,8,'指示か文言そのものか、どちらが抜けたのか聞く','星と本文を別々に指す。「そのもの」は後ろ。'],
+ [23,10,162,'再連絡を希望するか尋ねる','日付を聞く前に、連絡の希望を確かめる。'],
+ [23,10,163,'再連絡は不要と聞き、もう連絡しないと伝える','携帯をしまい、ここで終了。'],
+ [22,10,164,'連絡は希望、日時は未定。後で日時を決めるか聞く','手帳を開き、日時だけ空欄にする。']
  ];
  const key='masri.pictures.v1',byLat=lat=>vocab.find(c=>c.lat===lat);
  const noun=i=>byLat(ids[i]), feminine=[1,2,6,8,9,14,15,16,17,18,20,21,24,25,26,27,35];
@@ -78,13 +84,15 @@ const PictureGames=(()=>{
  <div class="pgTrack">${tile('track',2,ic('mic')+'訂正前の控えの3問　対象・消去・保留')}</div>
  <div class="pgTrack">${tile('track',3,ic('mic')+'帰りの列車の3問　始発・乗車・聞き直し')}</div>
  <div class="pgTrack">${tile('track',4,ic('mic')+'一時保管の3問　許可・期限・再確認')}</div>
+ <div class="pgTrack">${tile('track',5,ic('mic')+'二版の照合の3問　改行・文言・指示')}</div>
+ <div class="pgTrack">${tile('track',6,ic('mic')+'再連絡の3問　希望・辞退・日時未定')}</div>
  <div class="pgModes">${modes.map(([t,d,ico],m)=>tile('start',m,`<span>${ic(ico,24)}</span><div><b>${t}</b><small>${d}${m===9?'（全分野）':''}</small></div>`)).join('')}</div>${footer()}`
  }
  function start(m,targets){
   let pool=pickMode(deck,m);
   if(targets||pool.length<3)pool=pickMode(6,m);
   let order=targets||mix(pool).sort((a,b)=>Number(log[ids[b]]===-1&&m!==9)-Number(log[ids[a]]===-1&&m!==9)).slice(0,6);
-  if(m===9&&!targets)order=[...mix([0,1,2,3,19,20,21]).slice(0,2),...mix([4,5,6,7]).slice(0,1),...mix([8,9,10,25,26,27]).slice(0,1),...mix([11,12,13,14,15,16,17,18,22,23,24,28,29,30]).slice(0,2)];
+  if(m===9&&!targets)order=[...mix([0,1,2,3,19,20,21]).slice(0,2),...mix([4,5,6,7,31,32,33]).slice(0,1),...mix([8,9,10,25,26,27]).slice(0,1),...mix([11,12,13,14,15,16,17,18,22,23,24,28,29,30,34,35,36]).slice(0,2)];
   if(m===4)order=order.slice(0,4);
   if(m===5)order=order.slice(0,4);
   r={m,order,pool,at:0,hits:0,miss:new Set(),left:mix(order),right:mix(order),solved:[]};
@@ -170,7 +178,7 @@ const PictureGames=(()=>{
   if(op==='menu')r=null;
   if(op==='study')panel=study(n);
   if(op==='start')start(n);
-  if(op==='track'){start(9,[[14,16,17],[19,20,21],[22,23,24],[25,26,27],[28,29,30]][n]);r.track=n}
+  if(op==='track'){start(9,[[14,16,17],[19,20,21],[22,23,24],[25,26,27],[28,29,30],[31,32,33],[34,35,36]][n]);r.track=n}
   if(op==='weak')start(0,weak().slice(0,6));
   if(op==='retry')start([4,5].includes(r.m)?0:r.m,mix([...r.miss]));
   if(op==='next'){r.at++;r.answered=false;prepare()}

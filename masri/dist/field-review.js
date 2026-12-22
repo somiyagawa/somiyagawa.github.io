@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[199].tip+='</p><details class="detail"><summary>照合の三問 ｜ 同じ文言と文言そのもの</summary><p>図を隠して声に出し、その後で音声と比べます。nafs の位置に注目してください。</p>'+
+    quiz(199,2,'① 二つ目の版では条件が抜けているか、決めつけずに尋ねる。','nāʔiṣ は不足を表します。次の行も見ましょう。')+
+    quiz(199,4,'② 同じ文言なのかを確認する。','nafs を前に置いて「同じ文言」。')+
+    quiz(199,8,'③ 指示と文言そのもののどちらが抜けたか、二択で聞く。','今度は nafsu を後ろに置き、文言そのものを指します。')+
+    '</details><p><a class="textbtn" href="#copticlisten/199">三つの返答を聞き取る</a>　<a class="textbtn" href="#quest/pictures">絵札「二版の照合」へ</a>　<a class="textbtn" href="#lesson/196/0">連祷の二つの星印を復習</a>';
+  lessons[196].tip+='</p><p><a class="textbtn" href="#lesson/199/0">次の照合 ｜ 改行か、指示の欠落か</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>いつと聞く前に ｜ 再連絡を希望するか</summary><p>日時を尋ねる前に①から始めます。②と③は別々の結末です。本人の希望が不明ならどちらにも進みません。カイロ口語による調査者の作例だけを示し、ノビーン語の返答は想定しません。</p>'+
+    quiz(10,162,'① 男性の協力者に、今後の連絡を希望するか尋ねる。','akallimak は自分から相手に連絡すること。返答を待ちます。')+
+    quiz(10,163,'② 連絡は不要との希望を受け、もう連絡しないと伝える。','miš と ha- の組み合わせで未来を否定。ここで終了します。')+
+    quiz(10,164,'③ 別の場合。連絡は希望、日時は未定。日時を後で決めるか尋ねる。','niḥaddid の dd は一度しっかり止めます。後で決めるのは日時です。')+
+    '</details><p><a class="textbtn" href="#lesson/10/162">再連絡の希望から練習</a>　<a class="textbtn" href="#lesson/10/159">一時保管の確認へ</a>　<a class="textbtn" href="#quest/pictures">絵札で分岐を復習</a>';
   lessons[198].tip+='</p><details class="detail"><summary>窓口で三問 ｜ 始発と乗車を言い分ける</summary><p>列車、切符、二つの駅の順で思い出し、答えを開く前に声に出します。</p>'+
     quiz(198,2,'① この列車はどこから出るか尋ねる。','主語は列車。biyiṭlaʕ の最後の ʕ を喉で響かせます。')+
     quiz(198,4,'② 今度は自分が乗る駅を尋ねる。','wi-ana と自分を指してから arkab。語末の b で唇を閉じます。')+
