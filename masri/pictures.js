@@ -32,7 +32,13 @@ const PictureGames=(()=>{
  [22,10,151,'既に確認した選択だけを保存すると伝える','選択の欄だけ囲み、理由は書かない。'],
  [11,72,8,'保存前に、選択を書いた文の訂正許可を求める','ペンを置いて返事を待つ。許可があった箇所だけを直す。'],
  [22,10,78,'訂正案を見せて意味が変わったか聞く','元の文と訂正案を指す。本人の選択と一致するか確かめるまで保存を保留。'],
- [19,10,152,'後日相談なら録音せずに再度聞くと伝える','マイクをしまい、次回の予定だけを思い浮かべる。']
+ [19,10,152,'後日相談なら録音せずに再度聞くと伝える','マイクをしまい、次回の予定だけを思い浮かべる。'],
+ [36,197,0,'表を撮ったか確認する','封泥の印影を自分の手のひらと重ね、撮影済みか尋ねる。'],
+ [18,197,6,'縁をもう一度撮ってよいか聞く','同じ縁にもう一度カメラを向けるところを想像する。'],
+ [36,197,10,'小片を裏返す前に返事を待つか確認する','両手を膝に置いて、責任者の返事を待つ。'],
+ [22,10,156,'訂正前の控えに話を移す','ノートの元の行を指す。訂正後の行と区別する。'],
+ [22,10,157,'元の控えを今消すことを希望するか聞く','消去はせずに、本人に意向を尋ねる。'],
+ [22,10,158,'後で決める選択肢を示す','古い控えの扱いは本人の答えを待つ。']
  ];
  const key='masri.pictures.v1',byLat=lat=>vocab.find(c=>c.lat===lat);
  const noun=i=>byLat(ids[i]), feminine=[1,2,6,8,9,14,15,16,17,18,20,21,24,25,26,27,35];
@@ -62,13 +68,15 @@ const PictureGames=(()=>{
  <div class="pgDeck">${[...names,'全部'].map((s,i)=>tile('deck',i,s,deck===i?'pgOn':'',`aria-pressed="${deck===i}"`)).join('')}</div>
  <div class="pgStrip">${samples.map(i=>tile('study',i,face(i)+'<span>'+esc(noun(i).ja.split(/[・〈]/)[0])+'</span>',log[ids[i]]>0?'pgWon':'' )).join('')}</div>
  <div class="pgTrack">${tile('track',0,ic('mic')+'調査で使う3問　読み上げ・訂正・意味の確認')}</div>
+ <div class="pgTrack">${tile('track',1,ic('mic')+'撮影班の3問　表・縁・返事を待つ')}</div>
+ <div class="pgTrack">${tile('track',2,ic('mic')+'訂正前の控えの3問　対象・消去・保留')}</div>
  <div class="pgModes">${modes.map(([t,d,ico],m)=>tile('start',m,`<span>${ic(ico,24)}</span><div><b>${t}</b><small>${d}${m===9?'（全分野）':''}</small></div>`)).join('')}</div>${footer()}`
  }
  function start(m,targets){
   let pool=pickMode(deck,m);
   if(targets||pool.length<3)pool=pickMode(6,m);
   let order=targets||mix(pool).sort((a,b)=>Number(log[ids[b]]===-1&&m!==9)-Number(log[ids[a]]===-1&&m!==9)).slice(0,6);
-  if(m===9&&!targets)order=[...mix([0,1,2,3]).slice(0,2),...mix([4,5,6,7]).slice(0,1),...mix([8,9,10]).slice(0,1),...mix([11,12,13,14,15,16,17,18]).slice(0,2)];
+  if(m===9&&!targets)order=[...mix([0,1,2,3,19,20,21]).slice(0,2),...mix([4,5,6,7]).slice(0,1),...mix([8,9,10]).slice(0,1),...mix([11,12,13,14,15,16,17,18,22,23,24]).slice(0,2)];
   if(m===4)order=order.slice(0,4);
   if(m===5)order=order.slice(0,4);
   r={m,order,pool,at:0,hits:0,miss:new Set(),left:mix(order),right:mix(order),solved:[]};
@@ -111,7 +119,7 @@ const PictureGames=(()=>{
   if(at>=order.length)return top+`<section class="pgEnd"><h1>${r.hits} / ${order.length} 枚を自力で正解</h1><p>${r.miss.size?'迷った札をもう一度。今度は声に出してから選びましょう。':'全問クリア！ 次は別の形で思い出してみましょう。'}</p>
    <div class="pgStrip">${order.map(j=>tile('study',j,face(artIndex(j,m))+'<span>'+(r.miss.has(j)?'もう一度':'正解')+'</span>',r.miss.has(j)?'':'pgWon')).join('')}</div>
    ${r.miss.size?tile('retry',0,'迷った '+r.miss.size+' 枚','pgGold'):''}
-   ${tile(r.track?'track':'start',m,'もう一回')}${tile('start',(m+1)%10,'次の遊び・'+modes[(m+1)%10])}</section>`;
+   ${tile(r.track==null?'start':'track',r.track??m,'もう一回')}${tile('start',(m+1)%10,'次の遊び・'+modes[(m+1)%10])}</section>`;
   if(answered)return top+report();
   const c=entry(i,m);
   const lead=`<h1>${modes[m][1]}</h1>`;
@@ -154,7 +162,7 @@ const PictureGames=(()=>{
   if(op==='menu')r=null;
   if(op==='study')panel=study(n);
   if(op==='start')start(n);
-  if(op==='track'){start(9,[14,16,17]);r.track=true}
+  if(op==='track'){start(9,[[14,16,17],[19,20,21],[22,23,24]][n]);r.track=n}
   if(op==='weak')start(0,weak().slice(0,6));
   if(op==='retry')start([4,5].includes(r.m)?0:r.m,mix([...r.miss]));
   if(op==='next'){r.at++;r.answered=false;prepare()}

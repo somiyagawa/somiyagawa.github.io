@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[197].tip+='</p><details class="detail"><summary>写真を見ずに三問 ｜ 表・縁・待つ合図</summary><p>手のひらと側面を使って思い出します。答えを声に出してから、音声と照合してください。</p>'+
+    quiz(197,0,'① 表をもう撮ったか、チームに確認する。','ṣawwarna の -na が私たち。続く l-wišš に余分な母音を入れません。')+
+    quiz(197,6,'② 写りが不鮮明な縁の再撮影を頼む。','文末の tāni が「再び」。返答の zāwya tānya は「別の角度」。')+
+    quiz(197,10,'③ 小片を裏返す前に返事を待つのか、念を押す。','待つ対象は r-radd。縁の撮影許可と小片を動かす許可を分けます。')+
+    '</details><p><a class="textbtn" href="#diglisten/197">未撮影と不鮮明を聞き分ける</a>　<a class="textbtn" href="#quest/pictures">絵札の「撮影班の3問」へ</a>　<a class="textbtn" href="#lesson/195/0">封泥の表裏を復習</a>';
+  lessons[195].tip+='</p><p><a class="textbtn" href="#lesson/197/0">続き ｜ 小片の撮影記録を確認する</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>保存を保留したら ｜ 訂正前の控えをどうする？</summary><p>訂正後の記録とは別に、すでにある古い控えについて尋ねる架空の場面です。カイロ口語で男性一人に尋ねる調査者役だけを練習します。ノビーン語の回答は想定しません。</p>'+
+    quiz(10,156,'① 今の話題を訂正前の控えに移す。','ʔabl は前、baʕd は後。対象の取り違えを防ぎます。')+
+    quiz(10,157,'② その控えを今消すことを希望するか尋ねる。','-ha が控えを受けます。消去を実行する練習ではありません。')+
+    quiz(10,158,'③ 後で決めるという選択肢も出す。','walla の後が代案。本人が選んだ扱いを確認するまで同意を推定しません。')+
+    '</details><p><a class="textbtn" href="#lesson/10/156">訂正前の控えを確認する</a>　<a class="textbtn" href="#lesson/10/153">訂正後の確認に戻る</a>';
   lessons[196].tip+='</p><details class="detail"><summary>指でたどる三問 ｜ 二つの星印</summary><p>まず図を隠して口に出し、音声で答え合わせ。最後に二つの終点を指してください。</p>'+
     quiz(196,0,'① 条件の印が何回出るか尋ねる。','kām marra に対して、二回なら marratēn。')+
     quiz(196,4,'② 行全体か、一部かを尋ねる。','kullu と guzʔ minnu を walla で結ぶ。')+
