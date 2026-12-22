@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[198].tip+='</p><details class="detail"><summary>窓口で三問 ｜ 始発と乗車を言い分ける</summary><p>列車、切符、二つの駅の順で思い出し、答えを開く前に声に出します。</p>'+
+    quiz(198,2,'① この列車はどこから出るか尋ねる。','主語は列車。biyiṭlaʕ の最後の ʕ を喉で響かせます。')+
+    quiz(198,4,'② 今度は自分が乗る駅を尋ねる。','wi-ana と自分を指してから arkab。語末の b で唇を閉じます。')+
+    quiz(198,8,'③ ミスル駅とスィーディ・ガーベル駅の二択で聞き直す。','最初の駅名の後に walla。候補を示して相手の答えを待ちます。')+
+    '</details><p><a class="textbtn" href="#travellisten/198">駅の聞き分けへ</a>　<a class="textbtn" href="#quest/pictures">絵札の「帰りの列車」へ</a>　<a class="textbtn" href="#lesson/194/0">迎えの車を復習</a>';
+  lessons[194].tip+='</p><p><a class="textbtn" href="#lesson/198/0">次の旅 ｜ 帰りの列車の乗車駅</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>保留中の控え ｜ 残してよいか・いつまでか・いつ再確認するか</summary><p>訂正前の控えの扱いを保留した場面です。調査者がカイロ口語で尋ねる架空の作例で、ノビーン語の返答は含みません。二問目は許可があった場合だけにします。</p>'+
+    quiz(10,159,'① 結論が出るまで控えを手元に置いてよいか尋ねる。','liḥadd ma の後は、二人で決めるという出来事。')+
+    quiz(10,160,'② 一時保管が認められたら、期限を尋ねる。','liḥadd imta は「いつまで」。カレンダーの終点に線を引きます。')+
+    quiz(10,161,'③ 再度尋ねてよい時点を確認する。','asʔalak tāni はもう一度あなたに尋ねること。再確認の日を丸で囲み、期限の線と区別します。')+
+    '</details><p><a class="textbtn" href="#lesson/10/159">一時保管を練習</a>　<a class="textbtn" href="#lesson/10/156">訂正前の控えに戻る</a>　<a class="textbtn" href="#quest/pictures">絵札で復習</a>';
   lessons[197].tip+='</p><details class="detail"><summary>写真を見ずに三問 ｜ 表・縁・待つ合図</summary><p>手のひらと側面を使って思い出します。答えを声に出してから、音声と照合してください。</p>'+
     quiz(197,0,'① 表をもう撮ったか、チームに確認する。','ṣawwarna の -na が私たち。続く l-wišš に余分な母音を入れません。')+
     quiz(197,6,'② 写りが不鮮明な縁の再撮影を頼む。','文末の tāni が「再び」。返答の zāwya tānya は「別の角度」。')+
