@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[200].tip+='</p><details class="detail"><summary>台帳を閉じて三問 ｜ 写真・小片・記入位置</summary><p>声に出したら、音声で確かめます。数字は一の位から、書く位置は右からです。</p>'+
+    quiz(200,0,'① 元の写真番号を台帳で確かめようと提案する。','iṣ-ṣūra l-ʔadīma は元の写真。返答を聞いて一の位を先に書きます。')+
+    quiz(200,6,'② 二枚の被写体が同じ小片か尋ねる。','iṣ-ṣūritēn は二枚、li-nafs は同じ対象を示します。')+
+    quiz(200,10,'③ 新しい番号をどこに書くか尋ねる。','raʔm は男性名詞なので ig-gidīd。場所を聞く fēn は文末です。')+
+    '</details><p><a class="textbtn" href="#diglisten/200">番号を聞き分ける</a>　<a class="textbtn" href="#quest/pictures">絵札の「写真番号を聞き取る」へ</a>　<a class="textbtn" href="#lesson/197/0">撮り直す縁を復習</a>';
+  lessons[197].tip+='</p><p><a class="textbtn" href="#lesson/200/0">続き ｜ 撮り直した写真を台帳と照合する</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>連絡方法と伝言 ｜ 電話に別の人が出たら</summary><p>再連絡を希望する場合の調査者のカイロ口語。電話を希望することと、他人に伝言を頼めることは別です。ノビーン語の返答や実在の発言は含みません。</p>'+
+    quiz(10,165,'① 再連絡を希望した男性一人に方法を尋ねる。','方法は izzāy。いつかを聞く imta と区別します。')+
+    quiz(10,166,'② 電話を選んだ本人に、別の人が出たら伝言を頼めるか尋ねる。','先に law で条件を出し、yinfaʕ で可否を聞きます。返答がなければ伝言しません。')+
+    quiz(10,167,'③ 伝言不要という意向を受け、誰にも残さないと約束する。','miš hasīb はこれからしないこと。本人への連絡方法は別に確認します。')+
+    '</details><p><a class="textbtn" href="#lesson/10/165">連絡方法を尋ねる</a>　<a class="textbtn" href="#lesson/10/162">再連絡の希望に戻る</a>　<a class="textbtn" href="#quest/pictures">絵札で復習</a>';
   lessons[199].tip+='</p><details class="detail"><summary>照合の三問 ｜ 同じ文言と文言そのもの</summary><p>図を隠して声に出し、その後で音声と比べます。nafs の位置に注目してください。</p>'+
     quiz(199,2,'① 二つ目の版では条件が抜けているか、決めつけずに尋ねる。','nāʔiṣ は不足を表します。次の行も見ましょう。')+
     quiz(199,4,'② 同じ文言なのかを確認する。','nafs を前に置いて「同じ文言」。')+

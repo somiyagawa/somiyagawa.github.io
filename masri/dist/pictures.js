@@ -50,7 +50,13 @@ const PictureGames=(()=>{
  [11,199,8,'指示か文言そのものか、どちらが抜けたのか聞く','星と本文を別々に指す。「そのもの」は後ろ。'],
  [23,10,162,'再連絡を希望するか尋ねる','日付を聞く前に、連絡の希望を確かめる。'],
  [23,10,163,'再連絡は不要と聞き、もう連絡しないと伝える','携帯をしまい、ここで終了。'],
- [22,10,164,'連絡は希望、日時は未定。後で日時を決めるか聞く','手帳を開き、日時だけ空欄にする。']
+ [22,10,164,'連絡は希望、日時は未定。後で日時を決めるか聞く','手帳を開き、日時だけ空欄にする。'],
+ [22,200,0,'元の写真番号を台帳で確認しようと提案する','元の写真の欄を指し、番号を照合する。'],
+ [36,200,6,'二枚とも同じ小片の写真か聞く','写真は二枚、小片は一つ。'],
+ [11,200,10,'新しい番号の記入位置を尋ねる','鉛筆を止めて、記入位置を確認。'],
+ [23,10,165,'再連絡を希望した相手に方法を尋ねる','日付から方法へ質問を移す。'],
+ [23,10,166,'本人以外が電話に出た場合の伝言の可否を本人に尋ねる','伝言の許可を別に確認する。'],
+ [22,10,167,'伝言不要と聞き、誰にも伝言を残さないと答える','伝言用紙を白紙にしておく。']
  ];
  const key='masri.pictures.v1',byLat=lat=>vocab.find(c=>c.lat===lat);
  const noun=i=>byLat(ids[i]), feminine=[1,2,6,8,9,14,15,16,17,18,20,21,24,25,26,27,35];
@@ -79,6 +85,7 @@ const PictureGames=(()=>{
  <div class="pgFan">${[samples[2],samples[0],samples[4]].map(thumb).join('')}</div></section>
  <div class="pgDeck">${[...names,'全部'].map((s,i)=>tile('deck',i,s,deck===i?'pgOn':'',`aria-pressed="${deck===i}"`)).join('')}</div>
  <div class="pgStrip">${samples.map(i=>tile('study',i,face(i)+'<span>'+esc(noun(i).ja.split(/[・〈]/)[0])+'</span>',log[ids[i]]>0?'pgWon':'' )).join('')}</div>
+ <div class="pgTrack">${tile('photoStart',0,ic('play')+'写真番号を聞き取る　24と42の音声ゲーム')}</div>
  <div class="pgTrack">${tile('track',0,ic('mic')+'調査で使う3問　読み上げ・訂正・意味の確認')}</div>
  <div class="pgTrack">${tile('track',1,ic('mic')+'撮影班の3問　表・縁・返事を待つ')}</div>
  <div class="pgTrack">${tile('track',2,ic('mic')+'訂正前の控えの3問　対象・消去・保留')}</div>
@@ -86,13 +93,15 @@ const PictureGames=(()=>{
  <div class="pgTrack">${tile('track',4,ic('mic')+'一時保管の3問　許可・期限・再確認')}</div>
  <div class="pgTrack">${tile('track',5,ic('mic')+'二版の照合の3問　改行・文言・指示')}</div>
  <div class="pgTrack">${tile('track',6,ic('mic')+'再連絡の3問　希望・辞退・日時未定')}</div>
+ <div class="pgTrack">${tile('track',7,ic('mic')+'写真台帳の3問　番号・小片・記入位置')}</div>
+ <div class="pgTrack">${tile('track',8,ic('mic')+'伝言の3問　連絡方法・別の人・断る')}</div>
  <div class="pgModes">${modes.map(([t,d,ico],m)=>tile('start',m,`<span>${ic(ico,24)}</span><div><b>${t}</b><small>${d}${m===9?'（全分野）':''}</small></div>`)).join('')}</div>${footer()}`
  }
  function start(m,targets){
   let pool=pickMode(deck,m);
   if(targets||pool.length<3)pool=pickMode(6,m);
   let order=targets||mix(pool).sort((a,b)=>Number(log[ids[b]]===-1&&m!==9)-Number(log[ids[a]]===-1&&m!==9)).slice(0,6);
-  if(m===9&&!targets)order=[...mix([0,1,2,3,19,20,21]).slice(0,2),...mix([4,5,6,7,31,32,33]).slice(0,1),...mix([8,9,10,25,26,27]).slice(0,1),...mix([11,12,13,14,15,16,17,18,22,23,24,28,29,30,34,35,36]).slice(0,2)];
+  if(m===9&&!targets)order=[...mix([0,1,2,3,19,20,21,37,38,39]).slice(0,2),...mix([4,5,6,7,31,32,33]).slice(0,1),...mix([8,9,10,25,26,27]).slice(0,1),...mix([11,12,13,14,15,16,17,18,22,23,24,28,29,30,34,35,36,40,41,42]).slice(0,2)];
   if(m===4)order=order.slice(0,4);
   if(m===5)order=order.slice(0,4);
   r={m,order,pool,at:0,hits:0,miss:new Set(),left:mix(order),right:mix(order),solved:[]};
@@ -170,15 +179,38 @@ const PictureGames=(()=>{
   return `<div class="pgTop">${tile('back',0,'戻る')}<b>絵札で復習</b></div><section class="pgResult">${thumb(artIndex(j,m))}<div>${full(c)}${sound(c)}</div><p>${esc(c.ja)}</p><p>${esc(m===9?tasks[j][4]:cues[j])}</p><p>${esc(c.memo)}</p>${m===9?`<a href="#lesson/${tasks[j][1]}/${tasks[j][2]}">元の課を開く</a>`:''}</section>`
  }
  const shell=html=>'<div class="pgBox">'+html+'</div>';
+ // Hear the same numbers in two tasks. Keep this short round independent of the stored word scores.
+ let photos=null;
+ function photoGame(){
+  const {order,at,hits,answer,miss}=photos;
+  const top='<div class="pgTop">'+tile('menu',0,'絵札一覧')+'<b>写真番号を聞き取る</b><span>'+Math.min(at+1,order.length)+' / '+order.length+'</span></div>'+bar(at+Number(answer!==null),order.length);
+  if(at===order.length)return top+'<section class="pgEnd"><h1>'+hits+' / '+order.length+' 問正解</h1><p>元の写真は24番、撮り直しは42番。小片は一つです。</p>'+(miss.length?tile('photoRetry',0,'間違えた問題だけ','pgGold'):'')+tile('photoStart',0,'もう一回')+' <a href="#lesson/200/0">写真台帳に戻る</a></section>';
+  const id=order[at], k=id%2, role=id>=2,c=phrase(200,k?3:1);
+  const title=role?'聞こえた番号はどちらの写真？':'聞こえた写真番号を選ぼう';
+  const choices=role?['元の写真','撮り直し']:['24　٢٤','42　٤٢'];
+  const heading='<section class="pgPlay"><h1>'+title+'</h1>'+sound(c);
+  if(answer===null)return top+heading+'<p>発掘57の写真台帳です。音声を聞き、一の位を声に出してから選びます。</p><div class="pgRow" style="grid-template-columns:1fr 1fr">'+mix([0,1]).map(j=>tile('photoPick',j,thumb(role?18:22)+'<b dir="ltr" style="font-size:1.2rem">'+choices[j]+'</b>')).join('')+'</div></section>';
+  const verdict=answer===k?'正解！':'選んだ札は '+choices[answer]+'。もう一度聞きましょう。';
+  return top+heading+'<div class="pgResult"><h2>'+verdict+'</h2>'+full(c)+'<p><b>'+(k?'2 ＋ 40 ＝ 42　撮り直し':'4 ＋ 20 ＝ 24　元の写真')+'</b></p><p>'+esc(c.memo)+'</p>'+tile('photoNext',0,at+1===order.length?'結果を見る':'次の音へ','pgGold')+'</div></section>';
+ }
  function act(b){
   const {op,v}=b.dataset,n=Number(v);
   let panel;
+  if(op.startsWith('photo')){
+   r=null;
+   if(op==='photoStart'||op==='photoRetry')photos={at:0,hits:0,answer:null,miss:[],order:op==='photoStart'?[...mix([0,1]),...mix([2,3])]:mix([...photos.miss])};
+   else if(op==='photoPick'&&photos.answer===null&&photos.at<photos.order.length){
+    photos.answer=n;
+    if(n===photos.order[photos.at]%2)photos.hits++;else photos.miss.push(photos.order[photos.at]);
+   }else if(op==='photoNext'&&photos.answer!==null){photos.at++;photos.answer=null}
+   panel=photoGame();
+  }
   stop();
   if(op==='deck')deck=n;
   if(op==='menu')r=null;
   if(op==='study')panel=study(n);
   if(op==='start')start(n);
-  if(op==='track'){start(9,[[14,16,17],[19,20,21],[22,23,24],[25,26,27],[28,29,30],[31,32,33],[34,35,36]][n]);r.track=n}
+  if(op==='track'){start(9,[[14,16,17],[19,20,21],[22,23,24],[25,26,27],[28,29,30],[31,32,33],[34,35,36],[37,38,39],[40,41,42]][n]);r.track=n}
   if(op==='weak')start(0,weak().slice(0,6));
   if(op==='retry')start([4,5].includes(r.m)?0:r.m,mix([...r.miss]));
   if(op==='next'){r.at++;r.answered=false;prepare()}
@@ -203,9 +235,9 @@ const PictureGames=(()=>{
   if(!['letter','undo','select','hint','deck'].includes(op))window.scrollTo(0,0);
   const focus=main.querySelector(op==='select'?'[data-op=pick]:not(:disabled)':op==='letter'?'[data-op=letter]:not(:disabled)':op==='deck'?'.pgOn':'.pgResult h2,.pgPlay h1,.pgEnd h1,.pgHero h1');
   if(focus){if(focus.tagName!=='BUTTON')focus.tabIndex=-1;focus.focus({preventScroll:true})}
-  if(!panel&&r&&r.at<r.order.length&&(r.answered||op==='reveal'||(r.m===1&&['next','start','retry'].includes(op)))){
+  if((panel&&op.startsWith("photo")&&op!=="photoPick")||!panel&&r&&r.at<r.order.length&&(r.answered||op==='reveal'||(r.m===1&&['next','start','retry'].includes(op)))){
    const a=main.querySelector('.pgSound [data-rate="1"]');if(a)play(a);
   }
  }
- return {open(){r=null;return shell(menu())},act, test:{start,game,entry,tasks,get round(){return r},noun}};
+ return {open(){r=null;return shell(menu())},act, test:{start,game,entry,tasks,get photo(){return photos},get round(){return r},noun}};
 })();
