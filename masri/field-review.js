@@ -263,6 +263,16 @@
     quiz(10,115,'② 録音の中身には一切触れないことも確認します。','最初の wi- で前の質問につなぎ、ayy tafāṣīl で細部まで含めて尋ねます。')+
     quiz(10,116,'③ 予備コピーを消したことだけを書くのでよいか、確認します。','bass の後ろが文面に残す内容です。masaḥt の最後の t まで聞き取りましょう。実際の削除前に完了とは知らせません。')+
     '<p>辞書で復習　<a href="https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=131">〜なしで</a> ／ <a href="https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=23">〜だけ</a></p></details><p><a class="textbtn" href="#lesson/10/111">連絡の希望を確かめる</a>　<a class="textbtn" href="#lesson/10/109">予備も消すか尋ねる</a>';
+  lessons[175].tip+='</p><details class="detail"><summary>声に出す ｜ 同じ書き出しの二か所から選ぶ</summary><p>紙面の大見出しを手で隠します。まず自分で質問し、次のカードの返事を聞いて、どの段階で候補を一つにできるか考えてください。</p>'+
+    quiz(175,0,'① 案内係の本で「感謝の祈り」が何ページか尋ねます。','相手の本は ʕandak。自分の本を指すときは ʕandi。ページを聞いただけでは手元の版での位置は決まりません。')+
+    quiz(175,4,'② 見出しは同じでした。会衆の応答の次の一語を一緒に見ようと提案します。','awwil kilma で語、baʕd で位置を指定します。応答自体の第一語を読まないように。')+
+    quiz(175,8,'③ 手元に候補が二つ残りました。確かめ方を聞きましょう。','方法を尋ねる izzāy。案内係の返事を聞いたら手を離し、次のやりとりで式次第の名前を確認します。')+
+    '<details class="detail"><summary>二冊の対応を確認</summary><p>バシレイオス典礼の「感謝の祈り」は案内係の版で8ページ、調査者の版で12ページ。6ページは晩の献香式です。今度は調査者になり、ʕandi の後に自分のページを置いて言い直しましょう。</p></details></details><p><a class="textbtn" href="#copticlisten/175">聞き手とページを聞き直す</a>　<a class="textbtn" href="#lesson/172/0">典礼書の参照先へ</a>　<a class="textbtn" href="#lesson/166/0">対訳と音写を復習</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>後日の連絡は不要 ｜ 今ここで確認しますか？</summary><p>連絡を希望しないと伺い、合意した予備コピーの削除を終えた想定です。調査者のカイロ口語だけを再生します。ノビーン語の回答、実際の同意や削除は含みません。</p>'+
+    quiz(10,117,'① 後日メッセージも電話もしないと伝えます。','miš は二回。前はメッセージ、後ろは電話を否定します。')+
+    quiz(10,118,'② 削除を今ここで確かめたいか、相手に尋ねます。','場所の hina と時点の dilwaʔti を続けます。女性に対しては tiḥibbi titʔakkidi。')+
+    quiz(10,119,'③ 一緒に確認せずに終える選択肢も同じ問いの中で示します。','walla を続けてから返事を待ちます。すでに確認不要との返事があれば、繰り返し尋ねません。')+
+    '<p><a href="https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/014.html">東京外国語大学・未来形の否定</a> ／ <a href="https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=190">カイロ口語辞書・今</a></p></details><p><a class="textbtn" href="#lesson/10/111">連絡を希望するか尋ねる</a>　<a class="textbtn" href="#lesson/10/114">メッセージを希望した場合の文面へ</a>';
   lessons[10].tip+=field;
   lessons[142].tip+=church;
 })();
