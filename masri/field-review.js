@@ -233,6 +233,16 @@
     quiz(10,106,'② 元の録音を今月末に消すのか、別に確認します。','amsaḥ は消す動作です。延長できないと聞いただけで削除や返却を決めず、処置の返答を待ちます。')+
     quiz(10,107,'③ 書き起こしだけを来月末まで残すのか復唱します。','bass の直前が対象です。二つの資料の期日を年月日で確認し、処置と分けて書きましょう。公開は別の確認事項です。')+
     '<p><a href="https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=43">Zaza-Gain & Cabon・li-ḥadd（〜まで）</a></p></details><p><a class="textbtn" href="#lesson/10/102">延長の対象を聞き直す</a>　<a class="textbtn" href="#lesson/171/7">「そのまま」を男性名詞で言う</a>';
+  lessons[172].tip+='</p><details class="detail"><summary>声に出す ｜ 指を二本使って本文に戻る</summary><p>図の8ページの2行目を押さえます。声に出して質問してから答えを開き、カードの次の返事を聞いて手を動かしてください。</p>'+
+    quiz(172,4,'① 数字が別ページへの案内だと分かりました。何ページを開くか聞きましょう。','aftaḥ の ḥ を息で抜き、ṣafḥa の後ろで番号を尋ねます。片手は元の行に残します。')+
+    quiz(172,8,'② 参照先の最初の行を読みました。戻る先を尋ねましょう。','戻る先は li-fēn。指を元のページへ移します。まだ続きを読み出しません。')+
+    quiz(172,10,'③ 戻ったページのどこから続きを読めばよいでしょう。','読み始める位置は minēn。最後の返事に合わせ、元の行から指を一段動かしましょう。')+
+    '<details class="detail"><summary>指の位置を確認</summary><p>8ページの2行目から、12ページの1行目だけを見ます。8ページに戻り、数字の次の3行目から再開します。数字のある行に戻ると、同じ参照を繰り返してしまいます。</p></details></details><p><a class="textbtn" href="#copticlisten/172">返事を聞き直す</a>　<a class="textbtn" href="#lesson/169/0">欄外の指示を復習</a>　<a class="textbtn" href="#lesson/166/0">音写と訳を復習</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>原音声と予備コピー ｜ どちらを消す？</summary><p>元の録音を消すよう頼まれたという設定です。紙に「原音声」「予備コピー」と書き、どちらについて質問しているか指してください。調査者のカイロ口語の作例です。ノビーン語の返答や実際の許可は含みません。</p>'+
+    quiz(10,108,'① 削除の対象が元の録音だけか確認します。','bass を最後に。「だけ」と言った時点では確認待ちです。')+
+    quiz(10,109,'② 予備コピーも対象か聞きます。','kamān は「〜も」。amsaḥha の -ha が指すのは予備コピー。書き起こしとは区別して答えを記します。')+
+    quiz(10,110,'③ 予備コピーを残してほしいと返事があった場合だけ、保管期限を尋ねます。','law で条件、li-ḥadd で期限。予備も削除と答えた場合には、保管期限の質問は不要です。')+
+    '<p><a href="https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=43">口語辞書・li-ḥadd</a> ／ <a href="https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/card/068.html">東京外国語大学・目的語の接尾代名詞</a> ／ <a href="https://support.google.com/mail/answer/6374270?hl=ar">予備コピーの書き言葉の用例（用語のみ）</a></p></details><p><a class="textbtn" href="#lesson/10/105">音声と書き起こしの期限に戻る</a>';
   lessons[10].tip+=field;
   lessons[142].tip+=church;
 })();
