@@ -223,6 +223,16 @@
     quiz(10,103,'② 次にスマホを指し、元の録音も含むか尋ねます。','t-tasgīl il-aṣli の後に kamān。「も」と尋ねた時点では同意を得たことにはなりません。')+
     quiz(10,104,'③ 書き起こしについて「来月末まで」と聞こえました。対象と期日を一緒に復唱します。','āḫir iš-šahr だけで止めず、ig-gāy まで。実際の日付と、録音に適用する期日はそれぞれ確認します。')+
     '<p><a href="https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=23">辞書で bass を確認</a></p></details><p><a class="textbtn" href="#lesson/10/88">今月末と聞き比べる</a>　<a class="textbtn" href="#lesson/10/101">返事がないときの確認へ</a>';
+  lessons[171].tip+='</p><details class="detail"><summary>声に出す ｜ 二行の記録と一つの接合</summary><p>手帳の左に12と15を縦に書きます。各問を声に出し、カードで次の返事を聞いてから空欄を埋めてみましょう。</p>'+
+    quiz(171,2,'① 12番の出土層を聞く。','番号の後ろに min anhi を置きます。返事の最後の数字を上の行へ。')+
+    quiz(171,4,'② 15番も同じ層からか、聞き返す。','nafs の後ろに層を続けます。laʔ が聞こえたら、二行目の数字は一行目と変わります。')+
+    quiz(171,10,'③ 備考に何を書くか聞く。返事を聞いて、二片の関係を口頭で報告する。','wi-aktib ēh と聞き、返事の inn の後を独立した文にして言います。')+
+    '<details class="detail"><summary>手帳と照合する</summary><p>破片12は層3、破片15は層5。備考に「12と15が接合」。番号を一つにまとめてしまうと、どちらがどの層から出たか分からなくなります。</p></details></details><p><a class="textbtn" href="#diglisten/171">数字を聞き直す</a>　<a class="textbtn" href="#lesson/168/7">接合の確かさを復習</a>　<a class="textbtn" href="#lesson/10/105">「そのまま」を女性名詞で言う</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>保管の返答を復唱 ｜ 延長は書き起こしだけ</summary><p>元の録音の延長は認められず、書き起こしだけ来月末まで保管できると聞いた場合の練習です。今月末と来月末は仮の日付です。調査者のカイロ口語だけを再生します。ノビーン語の回答や実際の許可は含みません。</p>'+
+    quiz(10,105,'① 録音の期限は変わらないか聞きます。','期間は mudda なので hiyya。番号は raʔm なので huwwa。どの名詞を受けているか、指で示してみましょう。')+
+    quiz(10,106,'② 元の録音を今月末に消すのか、別に確認します。','amsaḥ は消す動作です。延長できないと聞いただけで削除や返却を決めず、処置の返答を待ちます。')+
+    quiz(10,107,'③ 書き起こしだけを来月末まで残すのか復唱します。','bass の直前が対象です。二つの資料の期日を年月日で確認し、処置と分けて書きましょう。公開は別の確認事項です。')+
+    '<p><a href="https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=43">Zaza-Gain & Cabon・li-ḥadd（〜まで）</a></p></details><p><a class="textbtn" href="#lesson/10/102">延長の対象を聞き直す</a>　<a class="textbtn" href="#lesson/171/7">「そのまま」を男性名詞で言う</a>';
   lessons[10].tip+=field;
   lessons[142].tip+=church;
 })();
