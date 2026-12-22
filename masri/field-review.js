@@ -213,6 +213,16 @@
     quiz(10,100,'② 期限の何日前までに相談するか尋ねてください。','日付を聞く imta から、日数の差を聞く bi-kām yōm に替えます。')+
     quiz(10,101,'③ もし返事がなければどうするか、前もって確認しましょう。','radd は返事。相談しただけで延長が決まったとは扱わず、資料ごとに合意した手順を確認します。')+
     '<p><a href="https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=165">辞書で madd を確認</a>　<a href="https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=71">radd を確認</a></p></details><p><a class="textbtn" href="#lesson/10/97">二つの期限を復習</a>　<a class="textbtn" href="#lesson/10/89">期限後の扱いを確認</a>';
+  lessons[170].tip+='</p><details class="detail"><summary>声に出す ｜ 往復の三つの番号</summary><p>「行きに乗る・向こうで降りる・帰りに乗る」の順に、指で図をたどります。次の質問を声に出し、カードを一枚進めて案内係の返事を聞いてください。</p>'+
+    quiz(170,2,'① 行きに乗る船着き場を尋ねましょう。','arkab の最後は b。場所の前に min を置き、答えの番号を出発岸で指します。')+
+    quiz(170,6,'② 打ち合わせを終えてポートサイドに帰ります。降りた船着き場からまた乗れるか、出発前に聞いておきましょう。','nafs ir-raṣīf が同じ船着き場。rāgʕa を男性の話し手なら rāgiʕ に替えます。')+
+    quiz(170,10,'③ 対岸で降りる番号と帰りに乗る番号だけを復唱しましょう。','ʕala で二本の指を置き、min で三本の指を離します。最初の出発岸の番号は含めません。')+
+    '<details><summary>三つの番号を確認する</summary><p>ポートサイドの1番から乗り、ポートフアードの2番に降ります。帰りは青い看板のそばの3番から。図を隠し、今度は帰りの乗り場から逆順に答えてみましょう。</p></details></details><p><a class="textbtn" href="#travellisten/170">行き先・下船・帰りを聞き取る</a>　<a class="textbtn" href="#lesson/83/0">アスワンの船から車への乗換へ</a>　<a class="textbtn" href="#lesson/60/4">運河を渡る手段を復習</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>延長の返事を復唱する ｜ 紙だけか、録音もか</summary><p>延長の相談に返事が来た場面です。紙を一枚、録音機の代わりにスマホを置いてください。発話は調査者のカイロ口語です。ノビーン語の回答や実際の許可は含みません。</p>'+
+    quiz(10,102,'① 紙だけを示し、延長は書き起こしだけか復唱します。','bass は「だけ」。船の下船専用と同じく、最後に範囲を限定します。')+
+    quiz(10,103,'② 次にスマホを指し、元の録音も含むか尋ねます。','t-tasgīl il-aṣli の後に kamān。「も」と尋ねた時点では同意を得たことにはなりません。')+
+    quiz(10,104,'③ 書き起こしについて「来月末まで」と聞こえました。対象と期日を一緒に復唱します。','āḫir iš-šahr だけで止めず、ig-gāy まで。実際の日付と、録音に適用する期日はそれぞれ確認します。')+
+    '<p><a href="https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=23">辞書で bass を確認</a></p></details><p><a class="textbtn" href="#lesson/10/88">今月末と聞き比べる</a>　<a class="textbtn" href="#lesson/10/101">返事がないときの確認へ</a>';
   lessons[10].tip+=field;
   lessons[142].tip+=church;
 })();
