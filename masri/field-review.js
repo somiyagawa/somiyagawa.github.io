@@ -273,6 +273,16 @@
     quiz(10,118,'② 削除を今ここで確かめたいか、相手に尋ねます。','場所の hina と時点の dilwaʔti を続けます。女性に対しては tiḥibbi titʔakkidi。')+
     quiz(10,119,'③ 一緒に確認せずに終える選択肢も同じ問いの中で示します。','walla を続けてから返事を待ちます。すでに確認不要との返事があれば、繰り返し尋ねません。')+
     '<p><a href="https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/014.html">東京外国語大学・未来形の否定</a> ／ <a href="https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=190">カイロ口語辞書・今</a></p></details><p><a class="textbtn" href="#lesson/10/111">連絡を希望するか尋ねる</a>　<a class="textbtn" href="#lesson/10/114">メッセージを希望した場合の文面へ</a>';
+  lessons[176].tip+='</p><details class="detail"><summary>声に出す ｜ 取り違えを防ぐ三言</summary><p>荷物室の前に立ったつもりで、係員に話しかけます。自分で言ってから音声を確かめましょう。</p>'+
+    quiz(176,0,'① 降ろす前に番号を一緒に確認してよいか尋ねます。','先に nirāgiʕ で確認を提案し、ʔabl ma の後に降ろす動作を置きます。')+
+    quiz(176,6,'② 控えは12、目の前の札は13です。こちらではないと伝え、もう一方について聞きます。','miš di で止め、wi-t-tānya で次の候補へ。')+
+    quiz(176,10,'③ 番号が一致しました。中身に触れて、そっと降ろすよう頼みましょう。','bi-r-rāḥa で扱い方を伝え、ʕašān から理由を続けます。')+
+    '</details><p><a class="textbtn" href="#travellisten/176">二枚の札を聞き直す</a>　<a class="textbtn" href="#lesson/173/0">宿での受取りを復習</a>　<a class="textbtn" href="#lesson/137/8">預かり証と番号を照合する</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>一緒に確認する場合 ｜ 名前だけでよいですか？</summary><p>予備コピーの削除後、一緒に確認したいと言われました。ここでは控えにある対象のファイル名だけを示す許可を尋ねます。他の録音の一覧は見せません。名前が合っても削除完了の証明にはなりません。調査者のカイロ口語の作例です。ノビーン語の回答や実際のファイル操作は含みません。</p>'+
+    quiz(10,120,'① 確認する範囲をファイル名だけに絞ってよいか尋ねましょう。','mumkin で許可を求め、最後の bass で範囲を絞ります。')+
+    quiz(10,121,'② ほかの録音は一つも開かないと補足します。','min ġēr ma に動詞を続けます。補足してから返答を待ちます。')+
+    quiz(10,122,'③ ためらいがあれば、その場で終えられると伝えます。','wi-law は条件。niʔaf の途中で一度声を切ります。明確な許可がなければここで止めます。')+
+    '<p><a href="https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html">東京外国語大学・許可</a> ／ <a href="https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=132">カイロ口語辞書・開く</a> ／ <a href="https://support.google.com/drive/answer/12169158?hl=ar-SA">Google・ファイル名の表記</a></p></details><p><a class="textbtn" href="#lesson/10/117">その場での確認を希望するか尋ねる</a>';
   lessons[10].tip+=field;
   lessons[142].tip+=church;
 })();
