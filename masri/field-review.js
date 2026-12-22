@@ -283,6 +283,16 @@
     quiz(10,121,'② ほかの録音は一つも開かないと補足します。','min ġēr ma に動詞を続けます。補足してから返答を待ちます。')+
     quiz(10,122,'③ ためらいがあれば、その場で終えられると伝えます。','wi-law は条件。niʔaf の途中で一度声を切ります。明確な許可がなければここで止めます。')+
     '<p><a href="https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html">東京外国語大学・許可</a> ／ <a href="https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=132">カイロ口語辞書・開く</a> ／ <a href="https://support.google.com/drive/answer/12169158?hl=ar-SA">Google・ファイル名の表記</a></p></details><p><a class="textbtn" href="#lesson/10/117">その場での確認を希望するか尋ねる</a>';
+  lessons[177].tip+='</p><details class="detail"><summary>声に出す ｜ 書かないものと書くもの</summary><p>二枚の用紙の横に別の紙を一枚置き、相手の返事を聞いたら指を置く紙を変えます。</p>'+
+    quiz(177,4,'① 15番の備考欄の状態を伝え、12を入れるか尋ねます。','欄は女性名詞なので fāḍya。次の返事では ma と語末の š を両方聞き取りましょう。')+
+    quiz(177,6,'② どの原記録に戻ればよいか、参照先を尋ねます。','nirgaʕ は戻る、nirāgiʕ は照合する。声を伸ばす位置を確かめて、返事の道具を指してください。')+
+    quiz(177,8,'③ 確認が済むまでの記載内容を尋ねます。','li-ḥadd ma で保留の期限を区切り、aktib ēh で何を書くか聞きます。')+
+    '<details class="detail"><summary>担当者役でもう一度</summary><p>15番の紙を指し、番号を書かないでと言います。次に別紙を出して、確認中と書くよう指示します。相手が女性なら ma tiktibīš と iktibi、男性なら ma tiktibš と iktib。6枚目と10枚目の音声で確認しましょう。</p></details></details><p><a class="textbtn" href="#diglisten/177">二つの指示を聞き分ける</a>　<a class="textbtn" href="#lesson/174/6">照合後の二枚の書き方</a>　<a class="textbtn" href="#lesson/168/7">接合の確かさを復習</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>控えと名前が違ったら ｜ 開かずに番号を聞き直す</summary><p>対象名だけを一緒に確認することになりました。二枚の控えでファイル名が違います。名前を声に出さず、ほかの録音も開かずに応対します。調査者用のカイロ口語の作例です。ノビーン語の返答や実際のファイル操作は含みません。</p>'+
+    quiz(10,123,'① 相手を責めずに、手元の名前と同じではないと伝えましょう。','hina と ʕandi で比べるものを示します。miš nafs で一致しないことだけを報告します。')+
+    quiz(10,124,'② ここで止め、どのファイルも開かないと伝えます。','これからの行為は miš と未来形で否定します。相手への禁止命令と区別しましょう。')+
+    quiz(10,125,'③ 続けてもよい場合にだけ、参照番号をもう一度尋ねます。','tāni を最後に置きます。聞き直しを望まなければここで終了。番号が一致しても開く許可は別です。')+
+    '<p><a href="https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/014.html">東京外国語大学・未来形の否定</a> ／ <a href="https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=73">カイロ口語辞書・番号</a></p></details><p><a class="textbtn" href="#lesson/10/120">名前だけの確認に戻る</a>　<a class="textbtn" href="#lesson/177/5">禁止命令と比べる</a>';
   lessons[10].tip+=field;
   lessons[142].tip+=church;
 })();
