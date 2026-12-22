@@ -399,6 +399,18 @@
     '</details><p><a class="textbtn" href="#lesson/10/144">次回の扱いを相談する表現へ</a>　<a class="textbtn" href="#lesson/10/141">一問を飛ばす相談を復習</a>';
   lessons[2].tip+=recordSkipped;
   lessons[10].tip+=recordSkipped;
+  lessons[195].tip+='</p><details class="detail"><summary>二枚の記録札で発話する ｜ 観察と推定</summary><p>架空の封泥小片を表裏に分け、直接見えることは観察札、解釈は「可能性」の札に置きます。実物の同定と処置は現場の専門家に確認します。</p>'+
+    quiz(195,0,'① 表面に印章の痕が見えるか尋ねます。','ʔasar ḫitm は痕の呼称。印章本体と決めつけません。')+
+    quiz(195,4,'② くぼんだ線だけを観察欄に記すか確認します。','ḫaṭṭ ġāṭis が観察、紐痕は別の可能性欄です。')+
+    quiz(195,10,'③ 小片そのものを印章と呼ぶか尋ねます。','専門家の確認前は giṭʕit ṭīna ʕalēha ʔasar ḫitm と暫定記録します。')+
+    '<details class="detail"><summary>答え合わせ</summary><p>表面には不完全な印影、裏面にはくぼんだ線が見えます。紐の痕は mumkin yikūn で推定と明示し、欠けた図形は補描しません。</p></details></details><p><a class="textbtn" href="#diglisten/195">観察と推定を聞き分ける</a>　<a class="textbtn" href="#lesson/192/0">箱と鍵の引継ぎを復習</a>　<a class="textbtn" href="#dig">発掘編に戻る</a>';
+  const readRecord='</p><details class="detail"><summary>保存前の読み上げ ｜ 選択だけを確認する</summary><p>飛ばした質問を次回も除外するか、後で再相談するか、その選択だけを保存する場面です。調査者のカイロ口語のみを練習し、ノビーン語の返答や理由は想定しません。</p>'+
+    quiz(10,150,'① 保存前に書いた内容を読み上げるか尋ねます。','aʔra lak で本人に読み上げる提案。返事を待ちます。')+
+    quiz(10,151,'② 都合が悪ければ選択だけを保存すると伝えます。','haḥfaẓ il-iḫtiyār bass。理由や個人情報は足しません。')+
+    quiz(10,152,'③ 後日相談を選んだ場合、録音せず改めて尋ねると伝えます。','law の条件が満たされる時だけ。次回も同意を先取りしません。')+
+    '</details><p><a class="textbtn" href="#lesson/10/147">選択だけを記録する表現へ</a>　<a class="textbtn" href="#lesson/10/144">次回の扱いを相談する表現へ</a>';
+  lessons[2].tip+=readRecord;
+  lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
 })();
