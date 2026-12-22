@@ -293,6 +293,16 @@
     quiz(10,124,'② ここで止め、どのファイルも開かないと伝えます。','これからの行為は miš と未来形で否定します。相手への禁止命令と区別しましょう。')+
     quiz(10,125,'③ 続けてもよい場合にだけ、参照番号をもう一度尋ねます。','tāni を最後に置きます。聞き直しを望まなければここで終了。番号が一致しても開く許可は別です。')+
     '<p><a href="https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/014.html">東京外国語大学・未来形の否定</a> ／ <a href="https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=73">カイロ口語辞書・番号</a></p></details><p><a class="textbtn" href="#lesson/10/120">名前だけの確認に戻る</a>　<a class="textbtn" href="#lesson/177/5">禁止命令と比べる</a>';
+  lessons[178].tip+='</p><details class="detail"><summary>声に出す ｜ 回数と順番を聞き分ける</summary><p>二つの応答の上の行を隠します。案内係の返事を聞いてから指を動かしましょう。</p>'+
+    quiz(178,0,'① この応答がここに何回あるか尋ねます。','kām marra を一息で。marratēn と聞いたら指を2本立てます。まだどちらの箇所かは決まりません。')+
+    quiz(178,2,'② 1回目か2回目か、男性の案内係に聞き返します。','二つの候補を walla でつなぎます。it-tānya と聞いたら指を1本に戻し、2番目だけを指します。')+
+    quiz(178,10,'③ 自分の紙の二つ目の応答に印を付ける、と確認します。','「回」を「応答」に言い換えると女性形 tānya が男性形 tāni に変わります。')+
+    '<details class="detail"><summary>役割交替 ｜ 一つ目なら？</summary><p>案内係になって、教会の平安に言及するのが何回目かを説明してください。カード8を聞き、今度は教皇の話の直後の行を指してカード12で確認します。</p></details></details><p><a class="textbtn" href="#copticlisten/178">回数と順番を聞き直す</a>　<a class="textbtn" href="#lesson/175/0">版の違う典礼書を復習</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>参照番号 ｜ 一桁ずつ読んで止まる</summary><p>手元の控えは「3｜3｜3」。②の音声を聞き、違う桁を指してから③を言いましょう。架空の番号で、調査者のカイロ口語のみを扱います。ノビーン語の返答や実際の操作は含みません。</p>'+
+    quiz(10,126,'① まず一桁ずつ読むと伝えます。','raʔm は全部で3回。後ろの2回で指を一枠ずつ移します。')+
+    quiz(10,127,'② 聞き取った三つの数字を復唱し、合っているか尋ねます。','3｜5｜3。真ん中は ḫamsa。三桁の数としてまとめて読みません。')+
+    quiz(10,128,'③ 控えの中央の数字を伝え、いったん待とうと提案します。','真ん中は fi n-nuṣṣ。どちらが正しいかを決めず、元の記録を確認するまで開くのも書き換えるのも保留します。')+
+    '</details><p><a class="textbtn" href="#lesson/10/123">ファイル名の不一致を復習</a>';
   lessons[10].tip+=field;
   lessons[142].tip+=church;
 })();
