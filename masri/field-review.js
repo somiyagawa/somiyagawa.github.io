@@ -253,6 +253,16 @@
     quiz(10,112,'② 連絡を希望した場合のみ、文字と通話のどちらがよいか尋ねます。','walla の前はメッセージ、後は電話。女性に対しては最後が bīki に変わります。')+
     quiz(10,113,'③ 連絡方法が決まりました。相手に都合のよい時間を尋ねましょう。','聞き手が男性なら -ak、女性なら -ik。相手が希望した連絡方法と時間を、削除の対象や期限と分けて復唱します。')+
     '<p>カイロ口語辞書で確認する　<a href="https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=162">〜したら</a> ／ <a href="https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=25">送る</a> ／ <a href="https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=188">電話する</a></p></details><p><a class="textbtn" href="#lesson/10/108">削除する範囲を確認する</a>';
+  lessons[174].tip+='</p><details class="detail"><summary>声に出す ｜ 二枚の用紙を行き来する</summary><p>左に12番、右に15番の用紙を置きます。まず質問を口にし、答えを開いて自分の言い方と比べます。次のカードで担当者の返事を聞きましょう。</p>'+
+    quiz(174,0,'① ぴったり合う二片です。袋を一つにまとめてよいか尋ねます。','il-ḥittitēn は二片、kīs wāḥid は一袋。数を言うとき指の本数も変えます。')+
+    quiz(174,4,'② 袋の番号はそのままです。相手の番号はどこに書くか尋ねます。','raʔm の後ろに相手の破片を続け、最後に fēn。聞こえた欄を指します。')+
+    quiz(174,6,'③ 12番の用紙を指して、書き添える番号を確認します。次は15番から逆向きに言い直しましょう。','言い換えは二つの数字の位置だけを交換します。用紙を指しながら聞き返すなら、会話の第5往復のように短くできます。')+
+    '<details class="detail"><summary>備考の答え合わせ</summary><p>12番の用紙（層3）には「15と接合」、15番の用紙（層5）には「12と接合」。備考の番号を二度たどって、最初の用紙に戻れれば正解です。両方の袋の元の番号も確認します。</p></details></details><p><a class="textbtn" href="#diglisten/174">収納先と番号を聞き直す</a>　<a class="textbtn" href="#lesson/171/0">出土層の記録へ</a>　<a class="textbtn" href="#lesson/168/7">接合の確かさを復習</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>削除を知らせる文面 ｜ 書かないことを先に確認</summary><p>連絡を希望し、メッセージを選んだ相手と文面を相談します。調査者のカイロ口語だけを再生します。ノビーン語の回答や実際の同意・削除を表すものではありません。</p>'+
+    quiz(10,114,'① お名前を入れずに送ってよいか聞きます。','min ġēr の後が省くものです。男性には ismak、女性には ismik。聞き手に合わせて言い換えましょう。')+
+    quiz(10,115,'② 録音の中身には一切触れないことも確認します。','最初の wi- で前の質問につなぎ、ayy tafāṣīl で細部まで含めて尋ねます。')+
+    quiz(10,116,'③ 予備コピーを消したことだけを書くのでよいか、確認します。','bass の後ろが文面に残す内容です。masaḥt の最後の t まで聞き取りましょう。実際の削除前に完了とは知らせません。')+
+    '<p>辞書で復習　<a href="https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=131">〜なしで</a> ／ <a href="https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=23">〜だけ</a></p></details><p><a class="textbtn" href="#lesson/10/111">連絡の希望を確かめる</a>　<a class="textbtn" href="#lesson/10/109">予備も消すか尋ねる</a>';
   lessons[10].tip+=field;
   lessons[142].tip+=church;
 })();
