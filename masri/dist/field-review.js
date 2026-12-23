@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[212].tip+='</p><details class="detail"><summary>実測担当者の役で答える ｜ どこを・いくつに・なぜ</summary><p>横の寸法線を指しながら、見本を聞く前に声に出しましょう。</p>'+
+    quiz(212,3,'① 幅だけ直せばよいと伝え、長さは正しいと付け加える。','横を指して bass、縦を指して ṣaḥḥ。')+
+    quiz(212,5,'② 女性の記録係に、6の代わりに8と書くように頼む。','新しい値を badal の前へ。')+
+    quiz(212,7,'③ 測定は合っていて図の数字が違うと説明する。','測定には ṣaḥḥ、図の数字には ġalaṭ。')+
+    '</details><p><a class="textbtn" href="#diglisten/212">訂正の指示を聞く</a>　<a class="textbtn" href="#quest/pictures">絵札「訂正の3問」へ</a>　<a class="textbtn" href="#lesson/209/0">割れ口と復元線を復習</a>';
+  lessons[209].tip+='</p><p><a class="textbtn" href="#lesson/212/0">次は図の数値を確認する</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>書き取りが違ったら ｜ 語末を二人で聞き直す</summary><p>二人の書き取りの末尾を指して、再生位置を戻す動作をします。調査班が使うカイロ口語の作例です。ノビーン語の発話や実際の調査録音は含みません。</p>'+
+    quiz(10,201,'① どこが違うのか尋ねる。','farʔ の最後に母音を足さず、fēn へ。')+
+    quiz(10,202,'② 語の最後だと答える。','場所の fi から始めます。')+
+    quiz(10,203,'③ この部分をもう一度一緒に聞こうと誘う。','nismaʕ で誘い、反復の tāni と共同の sawa を重ねます。')+
+    '</details><p><a class="textbtn" href="#lesson/10/201">違いを確かめる</a>　<a class="textbtn" href="#lesson/10/198">照合結果を復習</a>　<a class="textbtn" href="#quest/pictures">絵札「語末の3問」へ</a>';
   lessons[211].tip+='</p><details class="detail"><summary>記録係になって質問する ｜ 日付の意味・書写・記入先</summary><p>数字を指してから、答えを開く前に声に出しましょう。</p>'+
     quiz(211,0,'① 何の日付なのか、まず尋ねる。','「何」を最後に置きます。')+
     quiz(211,4,'② つまり書写日ですか、と聞き返す。','yaʕni から始め、最後は in-nasḫ。')+
