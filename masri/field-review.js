@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[219].tip+='</p><details class="detail"><summary>図書館の3問 ｜ 手を離す、引き寄せる、受け取る</summary><p>かばんとノートを両手に持ち、手の動きに合わせて答えを言ってから見本を聞きましょう。</p>'+
+    quiz(219,2,'① ここにかばんを置いてよいか尋ねる。','手を離す動作は asīb、ここは hina。')+
+    quiz(219,4,'② ノートを自分と一緒に持って入れるか聞く。','āḫud に続けてノート、最後に maʕāya。')+
+    quiz(219,10,'③ では預かり証をいただけますか、と頼む。','今度は手を開いて āḫud。受け取る物は waṣl。')+
+    '</details><p><a class="textbtn" href="#travellisten/219">係員の返事を聞く</a>　<a class="textbtn" href="#quest/pictures">絵札「図書館の3問」へ</a>　<a class="textbtn" href="#lesson/73/0">閲覧予約に戻る</a>　<a class="textbtn" href="#lesson/161/0">宿で荷物を預ける</a>';
+  lessons[73].tip+='</p><p><a class="textbtn" href="#lesson/219/0">図書館の手荷物と筆記具を確認する</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>再生を断られたら ｜ 停止・筆記の確認・終了</summary><p>調査者が話すカイロ口語の作例です。再生はすぐに止めます。調査そのものを終えたい意向なら②も省きます。メモへの明確な同意がなければ書きません。</p>'+
+    quiz(10,222,'① 再生を止め、ここで止めますと伝える。','ḥāḍir で受け止め、hanwaʔʔaf の ʔ を重ねる。')+
+    quiz(10,223,'② 調査の継続を希望された場合、メモだけ取ってもよいか尋ねる。','mumkin で始め、最後の bass でメモに限定。')+
+    quiz(10,224,'③ メモも断られたら、何も書かないと返答する。','miš を haktib の前に。ノートを閉じる。')+
+    '</details><p><a class="textbtn" href="#lesson/10/222">停止の応答を練習</a>　<a class="textbtn" href="#lesson/10/219">再生の提案に戻る</a>　<a class="textbtn" href="#quest/pictures">絵札「停止の3問」へ</a>';
   lessons[218].tip+='</p><details class="detail"><summary>受領の3問 ｜ 紙の隅、鉛筆、受け取る手</summary><p>図を閉じ、まず自分の声で。次に見本を聞いて、番号と日付を正しい欄に結び付けます。</p>'+
     quiz(218,0,'① 実測担当の男性に図面番号の照合を頼む。','arāgiʕ の最後は ʕ。相手を maʕāk で示す。')+
     quiz(218,6,'② この日付が何の日付か聞く。','tārīḫ を二度使い、最後に ēh。')+
