@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[205].tip+='</p><details class="detail"><summary>刊記を伏せて三問 ｜ 行・役割・記録</summary><p>日付の位置を指で示し、先に自分で答えてから見本を聞きます。</p>'+
+    quiz(205,2,'① 日付の下の行を指定する。','taḥt を言って指を下げます。上は fōʔ。')+
+    quiz(205,4,'② 印刷所の名が発行者の名でもあるか確認する。','同じ組織かどうか、最後の kamān で聞き返します。')+
+    quiz(205,8,'③ 発行者欄に何を書くか相談する。','欄の後ろに名前を続けると ḫāna の末尾に t が現れます。')+
+    '</details><p><a class="textbtn" href="#copticlisten/205">刊記の三問を聞く</a>　<a class="textbtn" href="#quest/pictures">絵札「刊記の3問」へ</a>　<a class="textbtn" href="#lesson/202/0">初版と再印刷を復習</a>';
+  lessons[202].tip+='</p><p><a class="textbtn" href="#lesson/205/0">年記の次は印刷所と発行者へ</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>番号の削除 ｜ 私の番号からあなたの番号へ</summary><p>対面の相談です。①は協力者役、②③は調査者役です。二人ともカイロ口語を使う架空の例で、ノビーン語の回答は含みません。</p>'+
+    quiz(10,180,'① 男性調査者に自分の電話番号の削除を頼む。','raʔmi の最後を i にして自分を指します。')+
+    quiz(10,181,'② 男性の協力者に、これから番号を消すと伝える。','同じ番号を指したまま -ak に換えます。完了報告と区別しましょう。')+
+    quiz(10,182,'③ 録音はどうしてほしいか、別に尋ねる。','番号が対象の依頼を録音にまで広げず、まず本人の希望を聞きます。')+
+    '</details><p><a class="textbtn" href="#lesson/10/180">番号の削除を練習</a>　<a class="textbtn" href="#lesson/10/177">再連絡の辞退に戻る</a>';
   lessons[204].tip+='</p><details class="detail"><summary>札を裏返して三問 ｜ 二つ・一つ・残り</summary><p>紙を二枚並べ、声に出してから見本を開きます。</p>'+
     quiz(204,0,'① 朝ここに鞄を二つ預けたと伝える。','šanṭitēn の最後を伸ばすと二つ。札二枚は waraʔtēn。')+
     quiz(204,4,'② 小さい方の23番を指定する。','先に三、次に二十。相手が聞き返したら同じ順で繰り返します。')+
