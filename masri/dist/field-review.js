@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[218].tip+='</p><details class="detail"><summary>受領の3問 ｜ 紙の隅、鉛筆、受け取る手</summary><p>図を閉じ、まず自分の声で。次に見本を聞いて、番号と日付を正しい欄に結び付けます。</p>'+
+    quiz(218,0,'① 実測担当の男性に図面番号の照合を頼む。','arāgiʕ の最後は ʕ。相手を maʕāk で示す。')+
+    quiz(218,6,'② この日付が何の日付か聞く。','tārīḫ を二度使い、最後に ēh。')+
+    quiz(218,10,'③ 図面10番と訂正日1月7日を復唱する。','yaʕni で始める。日付は七、一月の順。')+
+    '</details><p><a class="textbtn" href="#diglisten/218">番号と日付を聞き分ける</a>　<a class="textbtn" href="#quest/pictures">絵札「受領の3問」へ</a>　<a class="textbtn" href="#lesson/215/0">送った版を復習</a>';
+  lessons[215].tip+='</p><p><a class="textbtn" href="#lesson/218/0">受け取った図面を照合する</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>再発話の3問 ｜ 何が聞こえましたか</summary><p>ノビーン語調査で使うカイロ口語。答えを先回りせず、最初の説明をそのまま記します。比較が不要なら②は飛ばし、再生する場合は同意を待ちます。</p>'+
+    quiz(10,219,'① 男性の協力者に二度目は何が聞こえたか尋ねる。','simiʕt のすぐ後に ēh。')+
+    quiz(10,220,'② 二つは同じか、違いがあるかを確かめる。','zayy baʕḍ と fīh farʔ を walla でつなぐ。')+
+    quiz(10,221,'③ 両方をもう一度聞くことを提案する。','私たちで聞くなら nismaʕ。繰り返しの tāni は最後。')+
+    '</details><p><a class="textbtn" href="#lesson/10/219">再発話を比較する</a>　<a class="textbtn" href="#lesson/10/216">位置を尋ねる練習へ</a>　<a class="textbtn" href="#quest/pictures">絵札「再発話の3問」へ</a>';
   lessons[217].tip+='</p><details class="detail"><summary>調査票を埋める ｜ 番号を尋ねる三つの質問</summary><p>まず図を閉じて質問し、案内係の答えを予想してから聞き取りに進みましょう。</p>'+
     quiz(217,0,'① 画面の数字が葉番号か画像番号かを尋ねる。','raʔm を二度。二つの候補の間には walla。')+
     quiz(217,4,'② 画像の方は分かったので、葉番号に話を移す。','ṭab で切り替え、後ろは短く。')+
