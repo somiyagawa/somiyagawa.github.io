@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[216].tip+='</p><details class="detail"><summary>運転手に確認する ｜ 降車・迎え・集合</summary><p>最初は窓口の前に指を置き、帰りの約束を確認したら木へ動かします。答えを開く前に調査班を代表して話しましょう。</p>'+
+    quiz(216,0,'① ベニハサンではどこで降ろしてくれるか尋ねる。','地名を先に。降ろすの zz を重ねて、最後に fēn。')+
+    quiz(216,4,'② 帰りもここで私たちを待つのか尋ねる。','帰りに話題を移し、待つの nn と場所の hina を意識する。')+
+    quiz(216,8,'③ 木のところで落ち合うことを確認する。','yaʕni で聞き返し、目印を最後に。')+
+    '</details><p><a class="textbtn" href="#travellisten/216">運転手の返事を聞く</a>　<a class="textbtn" href="#quest/pictures">絵札「送迎の3問」へ</a>　<a class="textbtn" href="#lesson/149/0">第47課で時刻を復習</a>　<a class="textbtn" href="#lesson/213/0">第65課の荷物預かりへ</a>';
+  lessons[213].tip+='</p><p><a class="textbtn" href="#lesson/216/0">次は降りる場所と帰りの迎えを確認する</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>単独と文中 ｜ 同じ語を二通りで聞く</summary><p>一枚だけの札と、三枚の中央にある札を見比べます。先に二通りを聞き、後から違いの有無を尋ねましょう。調査者のカイロ口語の作例です。ノビーン語の回答は協力者に委ねます。</p><svg viewBox="0 0 320 78" role="img" aria-label="一枚の札と、両脇に別の札がある同じ札" style="display:block;width:100%;max-width:420px;margin:auto"><g fill="#e7d3a6"><rect x="136" y="6" width="52" height="42" rx="7"/><rect x="256" y="6" width="52" height="42" rx="7"/></g><g fill="#086862"><rect x="27" y="6" width="52" height="42" rx="7"/><rect x="196" y="6" width="52" height="42" rx="7"/></g><path stroke="white" stroke-width="4" d="M37 27H44L48 17 55 37 61 21 64 27H70M206 27H213L217 17 224 37 230 21 233 27H239" fill="none"/><g text-anchor="middle" font-size="14" fill="currentColor"><text x="53" y="69">liwaḥdaha</text><text x="222" y="69">fi gumla</text></g></svg>'+
+    quiz(10,213,'① この語を単独で言ってもらう。','一枚だけの札を指し、最後に liwaḥdaha。')+
+    quiz(10,214,'② その語を文の中で言ってもらう。','二度目は目的語を -ha に。')+
+    quiz(10,215,'③ 文中で発音が変わるかどうか尋ねる。','変化の有無を walla laʔ で確かめる。')+
+    '</details><p><a class="textbtn" href="#lesson/10/213">二通りを頼む</a>　<a class="textbtn" href="#lesson/10/210">前後の語を聞き直す</a>　<a class="textbtn" href="#quest/pictures">絵札「発音比較の3問」へ</a>';
   lessons[215].tip+='</p><details class="detail"><summary>記録係の3問 ｜ 送る版と残す版</summary><p>図面を二枚並べたつもりで、答えを開く前にカイロ口語で担当者に確認しましょう。</p>'+
     quiz(215,0,'① 班として図のどの版を送るか相談する。','私たちで送るなら nibʕat。')+
     quiz(215,6,'② 旧版を取っておくか尋ねる。','長い ī の後に、版を指す -ha。')+
