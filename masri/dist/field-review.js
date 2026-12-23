@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[208].tip+='</p><details class="detail"><summary>蔵書印の三問 ｜ 位置・署名者・備考</summary><p>図を閉じて、紙の上で丸い印と、その下にある署名を指で描きながら言いましょう。</p>'+
+    quiz(208,2,'① では、印の下にあるのは何か尋ねる。','taḥt の ḥ から ḫitm の ḫ へ、息がこすれる位置を移します。')+
+    quiz(208,4,'② これが写本を寄贈した人の署名か尋ねる。','tawʔīʕ の後ろに illi を置き、寄贈した人を続けます。')+
+    quiz(208,8,'③ 備考には何と書くか相談する。','aktib で始め、書く内容を ēh で尋ねます。')+
+    '</details><p><a class="textbtn" href="#copticlisten/208">蔵書印の三問を聞く</a>　<a class="textbtn" href="#quest/pictures">絵札「蔵書印の3問」へ</a>　<a class="textbtn" href="#lesson/205/0">印刷所と発行者を復習</a>';
+  lessons[205].tip+='</p><p><a class="textbtn" href="#lesson/208/0">次は蔵書印と署名を区別する</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>電子ファイル ｜ まだ見ていない・見たけれど入っていない</summary><p>①は協力者役、②③は調査チームの返答。②の後で実際に照合を終えたと想定し、③を言います。架空のカイロ口語の会話で、ノビーン語の回答は含みません。既存の語をつないだ区切り読みです。</p>'+
+    quiz(10,189,'① このファイルに自分の番号が入っているか尋ねる。','ファイルを先に指し、最後に raʔmi。')+
+    quiz(10,190,'② まだファイルを確認していないと答える。','lissa で始め、ma と語末の š で動詞を挟みます。')+
+    quiz(10,191,'③ 確認した結果、このファイルに相手の番号がないと報告する。','確認したら itʔakkadna。番号の不在は miš mawgūd です。')+
+    '</details><p><a class="textbtn" href="#lesson/10/189">ファイルの確認を練習</a>　<a class="textbtn" href="#lesson/10/186">紙の控えを復習</a>';
   lessons[207].tip+='</p><details class="detail"><summary>渡し船の三問 ｜ 乗る・待つ・降りる</summary><p>地図を閉じ、話し手の目線で船の方を向きます。先に自分で尋ねてから見本を開きます。</p>'+
     quiz(207,0,'① 男性係員に、渡し船はここから乗るのか尋ねる。','足元を指し、最後に min hina。')+
     quiz(207,7,'② 女性一人に、人が降りるまで待つよう伝える。','istanni から始め、liḥadd ma に続けて待つ条件を言います。')+
