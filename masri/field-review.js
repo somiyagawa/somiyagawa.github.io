@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[202].tip+='</p><details class="detail"><summary>奥付を隠して三問 ｜ 本が出た年と刷り直した年</summary><p>初版の欄と再印刷の欄を左右に置き、年の数字を聞く前に、何の年かを確認しましょう。</p>'+
+    quiz(202,2,'① 初版が出た年を尋ねる。','iṭ-ṭabʕa は女性名詞。後ろは l-ūla、動詞も nizlit です。')+
+    quiz(202,4,'② 二つ目の日付は何を示すか聞く。','日付は男性名詞。it-tāni と da を使います。')+
+    quiz(202,8,'③ 第2版ということか聞き返す。','版に戻るので di と t-tānya。返事の miš šarṭ を聞いたら版次の判断は保留です。')+
+    '</details><p><a class="textbtn" href="#copticlisten/202">二つの年を聞く</a>　<a class="textbtn" href="#quest/pictures">絵札「奥付の3問」へ</a>　<a class="textbtn" href="#lesson/199/0">二版の本文を照合する</a>';
+  lessons[199].tip+='</p><p><a class="textbtn" href="#lesson/202/0">次の照合 ｜ 奥付の二つの年</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>折り返しの電話 ｜ 誰から誰へ？</summary><p>手を電話に見立てて自分に向けます。折り返しの希望と、別の人に番号を伝えてよいかを分けて確認します。本人の明示的な許可がなければ第三者に番号を伝えません。以下は調査者のカイロ口語の作例で、ノビーン語の発言は含みません。</p>'+
+    quiz(10,171,'① 男性の協力者に、そちらから電話したいか尋ねる。','tikallimni の -ni が電話を受ける私。最後の inta はかける人。')+
+    quiz(10,172,'② 伝言が許された場合に、調査者の番号も預けてよいか尋ねる。','raʔmi は私の番号。名前の許可だけでは書きません。')+
+    quiz(10,173,'③ 番号は預けないでほしいとの希望に応じる。','miš hasīb でこれからしないことを約束します。')+
+    '</details><p><a class="textbtn" href="#lesson/10/171">電話の向きを変える</a>　<a class="textbtn" href="#lesson/10/168">伝言の範囲に戻る</a>　<a class="textbtn" href="#quest/pictures">絵札で復習</a>';
   lessons[201].tip+='</p><details class="detail"><summary>地図を閉じて三問 ｜ 乗換と降車</summary><p>丸、四角、橋の両端の順に指を動かしながら、係員に声をかけます。</p>'+
     quiz(201,2,'① 乗り換える場所を短く尋ねる。','aġayyar は車を替える動詞。場所を聞く fēn はその後です。')+
     quiz(201,8,'② 二台目を降りる場所を尋ねる。','w-anzil の後に、どの車から降りるかを続けます。')+

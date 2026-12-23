@@ -62,7 +62,13 @@ const PictureGames=(()=>{
  [17,201,10,'橋の手前か渡った先か聞き返す','二つの候補の間に walla。'],
  [23,10,168,'調査者自身の名前を伝えてよいか尋ねる','本人にまず名前の欄だけを示す。'],
  [23,10,169,'電話した理由も伝えてよいか尋ねる','用件は別に確認。'],
- [22,10,170,'自分の名前だけを伝えると復唱する','名前の後に限定の一語。']
+ [22,10,170,'自分の名前だけを伝えると復唱する','名前の後に限定の一語。'],
+ [9,202,2,'初版が出た年を聞く','初版は女性形。語尾をそろえる。'],
+ [22,202,4,'二つ目の日付が何を示すか尋ねる','日付は男性形。版次はまだ空けておく。'],
+ [11,202,8,'第2版ということか聞き返す','再印刷としか書いていなければ、版次は保留。'],
+ [23,10,171,'相手の方から電話をかけたいか尋ねる','矢印の先は自分。'],
+ [23,10,172,'別の人が出たら調査者の電話番号を預けてよいか尋ねる','番号は名前と別の欄。'],
+ [22,10,173,'断られたので自分の番号を誰にも預けないと約束する','番号は書かずに終える。']
  ];
  const key='masri.pictures.v1',byLat=lat=>vocab.find(c=>c.lat===lat);
  const noun=i=>byLat(ids[i]), feminine=[1,2,6,8,9,14,15,16,17,18,20,21,24,25,26,27,35];
@@ -91,6 +97,9 @@ const PictureGames=(()=>{
  <div class="pgFan">${[samples[2],samples[0],samples[4]].map(thumb).join('')}</div></section>
  <div class="pgDeck">${[...names,'全部'].map((s,i)=>tile('deck',i,s,deck===i?'pgOn':'',`aria-pressed="${deck===i}"`)).join('')}</div>
  <div class="pgStrip">${samples.map(i=>tile('study',i,face(i)+'<span>'+esc(noun(i).ja.split(/[・〈]/)[0])+'</span>',log[ids[i]]>0?'pgWon':'' )).join('')}</div>
+ <div class="pgTrack">${tile('earStart',1,ic('play')+'語頭の聞き分け　h と ḥ の絵札6問')}</div>
+ <div class="pgTrack">${tile('track',11,ic('mic')+'奥付の3問　初版・日付・版次')}</div>
+ <div class="pgTrack">${tile('track',12,ic('mic')+'折り返しの3問　方向・番号・辞退')}</div>
  <div class="pgTrack">${tile('earStart',0,ic('play')+'語頭の聞き分け　ʔ と ʕ の絵札6問')}</div>
  <div class="pgTrack">${tile('track',9,ic('mic')+'ラシードの3問　乗換・降車・橋の両側')}</div>
  <div class="pgTrack">${tile('track',10,ic('mic')+'伝言の範囲の3問　名前・理由・限定')}</div>
@@ -110,7 +119,7 @@ const PictureGames=(()=>{
   let pool=pickMode(deck,m);
   if(targets||pool.length<3)pool=pickMode(6,m);
   let order=targets||mix(pool).sort((a,b)=>Number(log[ids[b]]===-1&&m!==9)-Number(log[ids[a]]===-1&&m!==9)).slice(0,6);
-  if(m===9&&!targets)order=[...mix([0,1,2,3,19,20,21,37,38,39]).slice(0,2),...mix([4,5,6,7,31,32,33]).slice(0,1),...mix([8,9,10,25,26,27,43,44,45]).slice(0,1),...mix([11,12,13,14,15,16,17,18,22,23,24,28,29,30,34,35,36,40,41,42,46,47,48]).slice(0,2)];
+  if(m===9&&!targets)order=[...mix([0,1,2,3,19,20,21,37,38,39]).slice(0,2),...mix([4,5,6,7,31,32,33,49,50,51]).slice(0,1),...mix([8,9,10,25,26,27,43,44,45]).slice(0,1),...mix([11,12,13,14,15,16,17,18,22,23,24,28,29,30,34,35,36,40,41,42,46,47,48,52,53,54]).slice(0,2)];
   if(m===4)order=order.slice(0,4);
   if(m===5)order=order.slice(0,4);
   r={m,order,pool,at:0,hits:0,miss:new Set(),left:mix(order),right:mix(order),solved:[]};
@@ -203,24 +212,36 @@ const PictureGames=(()=>{
   return top+heading+'<div class="pgResult"><h2>'+verdict+'</h2>'+full(c)+'<p><b>'+(k?'2 ＋ 40 ＝ 42　撮り直し':'4 ＋ 20 ＝ 24　元の写真')+'</b></p><p>'+esc(c.memo)+'</p>'+tile('photoNext',0,at+1===order.length?'結果を見る':'次の音へ','pgGold')+'</div></section>';
  }
  // Initial consonants alone determine the answer. Reveal the picture only after a choice.
- const earSet=[11,12,28,14,30,33],earKey=i=>ids[i].startsWith('ʕ')?1:0;
+ const earSets=[[11,12,28,14,30,33],['haram','hawa','hidiyya','ḥagar','ḥabl','ḥibr']];
+ const earCard=i=>typeof i==='number'?noun(i):byLat(i);
+ const earKey=i=>Number(/^[ʕḥ]/.test(earCard(i).lat));
+ const extraArt={
+  hawa:'<path d="M9 36H69a13 13 0 1 0-13-13M18 50h77a11 11 0 1 0-11-11M8 64h56a12 12 0 1 1-12 12" stroke="#19898a" stroke-width="6" fill="none"/>',
+  hidiyya:'<path d="M24 36H96V84H24Z" fill="#e9a649"/><path d="M18 29H102V44H18Z" fill="#ffcf69"/><path d="M60 30C12 28 46-14 60 30C74-14 108 28 60 30V84" stroke="#b74530" stroke-width="8" fill="none"/>',
+  'ḥabl':'<path d="M15 80C8-5 103-4 98 48C95 96 22 85 30 45C37 9 89 29 80 52C73 70 46 63 47 48Q50 34 106 83" fill="none" stroke="#b46829" stroke-width="10"/><path d="M15 80C8-5 103-4 98 48C95 96 22 85 30 45C37 9 89 29 80 52C73 70 46 63 47 48Q50 34 106 83" fill="none" stroke="#f7d690" stroke-width="6" stroke-dasharray="4 5"/>'
+ };
+ const earArt=c=>extraArt[c.lat]?'<span class="pgThumb"><svg class="picArt" viewBox="0 0 120 96" role="img" aria-label="'+esc(c.ja)+'" stroke="#173c45" stroke-width="3" stroke-linecap="round">'+extraArt[c.lat]+'</svg></span>':thumb(ids.indexOf(c.lat));
  let ear=null;
  function earGame(){
-  const {order,at,hits,answer,miss}=ear;
-  const top='<div class="pgTop">'+tile('menu',0,'絵札一覧')+'<b>語頭の聞き分け</b><span>'+Math.min(at+1,order.length)+' / '+order.length+'</span></div>'+bar(at+Number(answer!==null),order.length);
-  if(at===order.length)return top+'<section class="pgEnd"><h1>'+hits+' / '+order.length+' 問正解</h1><p>絵を見たら、語頭で声を切るか、響かせるかを思い出して発音しましょう。</p>'+(miss.length?tile('earRetry',0,'間違えた音だけ','pgGold'):'')+tile('earStart',0,'全問やり直す')+'</section>';
-  const i=order[at],c=noun(i),k=earKey(i),labels=['ʔ　声門を閉じる','ʕ　喉を狭めて響かせる'];
+  const {order,at,hits,answer,miss,mode}=ear;
+  const top='<div class="pgTop">'+tile('menu',0,'絵札一覧')+'<b>語頭の聞き分け　'+(mode?'h と ḥ':'ʔ と ʕ')+'</b><span>'+Math.min(at+1,order.length)+' / '+order.length+'</span></div>'+bar(at+Number(answer!==null),order.length);
+  if(at===order.length)return top+'<section class="pgEnd"><h1>'+hits+' / '+order.length+' 問正解</h1><p>'+(mode?'手のひらに息を当て、h は軽く、ḥ は喉の奥を軽く狭めて言い分けましょう。':'絵を見たら、語頭で声を切るか、響かせるかを思い出して発音しましょう。')+'</p>'+(miss.length?tile('earRetry',0,'間違えた音だけ','pgGold'):'')+tile('earStart',mode,'全問やり直す')+'</section>';
+  const i=order[at],c=earCard(i),k=earKey(i);
+  const labels=mode?['h　息を楽に通す','ḥ　咽頭を狭める']:['ʔ　声門を閉じる','ʕ　喉を狭めて響かせる'];
   const prompt='<section class="pgPlay"><h1>最初の子音はどっち？</h1>'+sound(c);
-  const gesture=j=>'<svg aria-hidden="true" viewBox="0 0 96 36" style="width:90px;display:block;margin:8px auto"><path fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" d="'+(j?'M5 18Q16 0 27 18T49 18T71 18T93 18':'M5 18H37M43 5V31M53 5V31M59 18H91')+'"/></svg>';
-  if(answer===null)return top+prompt+'<p>音声を聞いて、縦線で一度止めるか、波線のように声をつなぐか選びます。</p><div class="pgRow" style="grid-template-columns:1fr 1fr">'+[0,1].map(j=>tile('earPick',j,gesture(j)+labels[j])).join('')+'</div></section>';
-  return top+prompt+'<div class="pgResult"><h2>'+(answer===k?'正解！':'もう一度聞こう。')+labels[k]+'</h2>'+thumb(i)+full(c)+'<p>'+(k?'アイン。濁点の付いた母音を目印に、喉の奥で声を保ちます。':'この語の最初の文字はカイロ口語で ʔ。母音の出だしをくっきり切ります。')+'</p>'+tile('earNext',0,at+1===order.length?'結果を見る':'次の音へ','pgGold')+'</div></section>';
+  const paths=mode?['M6 5H90M6 31H90M18 18H76L70 13M76 18L70 23','M6 4Q48 20 90 4M6 32Q48 16 90 32M18 18H76L70 13M76 18L70 23']:['M5 18H37M43 5V31M53 5V31M59 18H91','M5 18Q16 0 27 18T49 18T71 18T93 18'];
+  const gesture=j=>'<svg aria-hidden="true" viewBox="0 0 96 36" style="width:90px;display:block;margin:8px auto"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="'+paths[j]+'"/></svg>';
+  const cue=mode?'どちらも無声音。息の通り道が広い図と、途中で狭くなる図から選びます。':'音声を聞いて、縦線で一度止めるか、波線のように声をつなぐか選びます。';
+  if(answer===null)return top+prompt+'<p>'+cue+'</p><div class="pgRow" style="grid-template-columns:1fr 1fr">'+[0,1].map(j=>tile('earPick',j,gesture(j)+labels[j])).join('')+'</div></section>';
+  const hint=mode?(k?'下に点のある ḥ。手を温めるように、咽頭を軽く狭めて息を通します。':'h は声門で作る軽い息の音。舌の奥を引かずに言ってみましょう。'):(k?'アイン。濁点の付いた母音を目印に、喉の奥で声を保ちます。':'この語の最初の文字はカイロ口語で ʔ。母音の出だしをくっきり切ります。');
+  return top+prompt+'<div class="pgResult"><h2>'+(answer===k?'正解！':'もう一度聞こう。')+labels[k]+'</h2>'+earArt(c)+full(c)+'<p>'+hint+'</p>'+tile('earNext',0,at+1===order.length?'結果を見る':'次の音へ','pgGold')+'</div></section>';
  }
  function act(b){
   const {op,v}=b.dataset,n=Number(v);
   let panel;
   if(op.startsWith('ear')){
    r=null;
-   if(op==='earStart'||op==='earRetry')ear={at:0,hits:0,answer:null,miss:[],order:mix([...(op==='earStart'?earSet:ear.miss)])};
+   if(op==='earStart'||op==='earRetry')ear={mode:op==='earStart'?n:ear.mode,at:0,hits:0,answer:null,miss:[],order:mix([...(op==='earStart'?earSets[n]:ear.miss)])};
    else if(op==='earPick'&&ear.answer===null&&ear.at<ear.order.length){
     const index=ear.order[ear.at];
     ear.answer=n;
@@ -242,7 +263,7 @@ const PictureGames=(()=>{
   if(op==='menu')r=null;
   if(op==='study')panel=study(n);
   if(op==='start')start(n);
-  if(op==='track'){start(9,[[14,16,17],[19,20,21],[22,23,24],[25,26,27],[28,29,30],[31,32,33],[34,35,36],[37,38,39],[40,41,42],[43,44,45],[46,47,48]][n]);r.track=n}
+  if(op==='track'){start(9,[[14,16,17],[19,20,21],[22,23,24],[25,26,27],[28,29,30],[31,32,33],[34,35,36],[37,38,39],[40,41,42],[43,44,45],[46,47,48],[49,50,51],[52,53,54]][n]);r.track=n}
   if(op==='weak')start(0,weak().slice(0,6));
   if(op==='retry')start([4,5].includes(r.m)?0:r.m,mix([...r.miss]));
   if(op==='next'){r.at++;r.answered=false;prepare()}
