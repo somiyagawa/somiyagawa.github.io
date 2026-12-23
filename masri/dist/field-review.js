@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[211].tip+='</p><details class="detail"><summary>記録係になって質問する ｜ 日付の意味・書写・記入先</summary><p>数字を指してから、答えを開く前に声に出しましょう。</p>'+
+    quiz(211,0,'① 何の日付なのか、まず尋ねる。','「何」を最後に置きます。')+
+    quiz(211,4,'② つまり書写日ですか、と聞き返す。','yaʕni から始め、最後は in-nasḫ。')+
+    quiz(211,8,'③ 書写日の欄に何と書けばよいか尋ねる。','aktib ēh の後に記入欄の名前を続けます。')+
+    '</details><p><a class="textbtn" href="#copticlisten/211">案内係の返事を聞く</a>　<a class="textbtn" href="#quest/pictures">絵札「日付の3問」へ</a>　<a class="textbtn" href="#lesson/208/0">蔵書印と署名を復習</a>';
+  lessons[208].tip+='</p><p><a class="textbtn" href="#lesson/211/0">次は台帳の日付を確認する</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>録音の照合 ｜ 一人で？　二人で？</summary><p>二人で予定していた照合です。指を一本立てて質問し、一人なら②、二人なら③を選んで発話します。ノビーン語を調べる班のカイロ口語で、ノビーン語の発話は含みません。既存の語音をつないだ区切り読みです。</p>'+
+    quiz(10,198,'① 男性の同僚に、一人で照合を終えたか尋ねる。','指一本を相手に向け、語末は -ak。')+
+    quiz(10,199,'② 自分一人で終えたと答える。','同じ動詞のまま指を自分へ。最後は -i。')+
+    quiz(10,200,'③ 別の返答。二人一緒に終えたと伝える。','動詞の -na で二本の指を並べ、最後に sawa。')+
+    '</details><p><a class="textbtn" href="#lesson/10/198">照合結果を言う</a>　<a class="textbtn" href="#lesson/10/195">担当と日時を復習</a>　<a class="textbtn" href="#quest/pictures">絵札「照合の3問」へ</a>';
   lessons[210].tip+='</p><details class="detail"><summary>道順を声で再現 ｜ 内と外・運転手・徒歩</summary><p>図を閉じ、片手を門、もう片手を銀行に見立てます。まず自分で話してから見本を聞きましょう。</p>'+
     quiz(210,2,'① 市場の中で待つのか外で待つのか、二択で尋ねる。','guwwa と barra の間に walla。')+
     quiz(210,4,'② 運転手もそこで私たちを待つのか尋ねる。','待つ相手を語末の -na で示します。')+
