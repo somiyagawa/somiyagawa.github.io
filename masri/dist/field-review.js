@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[224].tip+='</p><details class="detail"><summary>空欄の3問 ｜ 先に撮影の有無を聞く</summary><p>図を閉じ、番号と写真のどちらについて聞いているか意識して発話します。</p>'+
+    quiz(224,2,'① 遺物5番を撮ったか、まだか確認。','撮ったものを -ha で受け、walla lissa。')+
+    quiz(224,4,'② 書かれていないのは番号だけか確認。','番号の後に bass。')+
+    quiz(224,10,'③ 未撮影の6番の欄は空けておくか相談。','nisīb で始め、状態を最後に。')+
+    '</details><p><a class="textbtn" href="#diglisten/224">二つの空欄を聞き分ける</a>　<a class="textbtn" href="#quest/pictures">絵札「空欄の3問」へ</a>　<a class="textbtn" href="#lesson/221/0">遺物番号を照合する</a>　<a class="textbtn" href="#lesson/200/0">撮り直しの番号を復習</a>';
+  lessons[221].tip+='</p><p><a class="textbtn" href="#lesson/224/0">写真番号が空欄の場合を練習</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>送付前の3問 ｜ 宛先を声に出さずに確認する</summary><p>ノビーン語調査で控えをメールで受け取る希望があった場合のカイロ口語です。表示と確認方法に同意があれば③へ進みます。宛先そのものを発音する必要はありません。音声は既存の語音をつないだ区切り読みです。</p>'+
+    quiz(10,237,'① 宛先を一緒に画面で確かめてもよいか尋ねる。','nirāgiʕ と ʕinwān の境目を意識。')+
+    quiz(10,238,'② 声に出して読まずに、と提案。','min ġēr ma の後に動詞を続ける。')+
+    quiz(10,239,'③ こちらが正しい宛先か、指して確認。','da で示し、最後に iṣ-ṣaḥḥ。')+
+    '</details><p><a class="textbtn" href="#lesson/10/237">宛先の確認へ</a>　<a class="textbtn" href="#lesson/10/234">記名の希望に戻る</a>　<a class="textbtn" href="#quest/pictures">絵札「宛先の3問」へ</a>';
   lessons[223].tip+='</p><details class="detail"><summary>見開きの3問 ｜ 葉を指して話す</summary><p>答えを開く前に右手、左手、二本の指を順に使い、短く尋ねましょう。</p>'+
     quiz(223,2,'① 右の葉は何番ですか。','illi で始め、番号は最後に尋ねます。')+
     quiz(223,4,'② 続けて「では、左の方は」と尋ねます。','一語目は willi。')+
