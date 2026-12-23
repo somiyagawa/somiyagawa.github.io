@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[203].tip+='</p><details class="detail"><summary>台帳を伏せて三問 ｜ 根元と先端</summary><p>鉛筆をレンズの向きに置き、最初は軸の端、次に芯の先を指して話します。</p>'+
+    quiz(203,2,'① 図面上の北矢印の場所を尋ねる。','sahm と iš-šamāl を続けて北矢印。右上は矢印がある場所です。')+
+    quiz(203,6,'② 北側から撮ったのか確認する。','min はカメラ側を表します。声に出すときは鉛筆の根元を押さえます。')+
+    quiz(203,8,'③ 撮影方向の欄に北と南のどちらを書くか聞き返す。','walla の両側に二つの候補。見出しの意味を聞いてから記入します。')+
+    '</details><p><a class="textbtn" href="#diglisten/203">図を閉じて聞く</a>　<a class="textbtn" href="#quest/pictures">絵札「撮影方向の3問」へ</a>　<a class="textbtn" href="#lesson/200/0">写真番号を復習</a>';
+  lessons[200].tip+='</p><p><a class="textbtn" href="#lesson/203/0">続き ｜ 写真42番の撮影方向</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>折り返し ｜ 時間帯と不在時の希望</summary><p>折り返しを希望した男性一人に、まず自由に時間を選んでもらいます。二択は聞き直し用です。調査者のカイロ口語による教材用作例です。ノビーン語の回答や実際の協力者の発言は含みません。</p>'+
+    quiz(10,174,'① 一番都合のよい時間を自由に尋ねる。','ansab は最も適した、imta はいつ。時間帯を先に決めずに待ちます。')+
+    quiz(10,175,'② 午前と午後のどちらかを聞き直す。','walla の前で上げ、後ろで下げます。返答を二択に限定しません。')+
+    quiz(10,176,'③ 自分が電話に出られなかったら、こちらから後で電話してよいか、希望を尋ねる。','law ana で条件の主語を明示。予定時刻への合意だけでは、逆方向の電話を望むかは分かりません。')+
+    '</details><p><a class="textbtn" href="#lesson/10/174">都合を尋ねる</a>　<a class="textbtn" href="#lesson/10/171">折り返しの希望に戻る</a>　<a class="textbtn" href="#quest/pictures">絵札で復習</a>';
   lessons[202].tip+='</p><details class="detail"><summary>奥付を隠して三問 ｜ 本が出た年と刷り直した年</summary><p>初版の欄と再印刷の欄を左右に置き、年の数字を聞く前に、何の年かを確認しましょう。</p>'+
     quiz(202,2,'① 初版が出た年を尋ねる。','iṭ-ṭabʕa は女性名詞。後ろは l-ūla、動詞も nizlit です。')+
     quiz(202,4,'② 二つ目の日付は何を示すか聞く。','日付は男性名詞。it-tāni と da を使います。')+
