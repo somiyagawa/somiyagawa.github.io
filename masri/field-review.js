@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[213].tip+='</p><details class="detail"><summary>宿の受付でひと言 ｜ 荷物と二つの時刻</summary><p>大きいバッグを指し、時計を見て、見本を聞く前に声に出します。</p>'+
+    quiz(213,2,'① 預けるのは大きいバッグだけ、と伝える。','大きいほうを示して最後に bass。')+
+    quiz(213,8,'② 何時まで預けられるか尋ねる。','バッグを -ha で指し、期限は li-ḥadd。')+
+    quiz(213,10,'③ 4時に戻ってバッグを受け取ると伝える。','戻る、受け取る、バッグ、時刻の順に。')+
+    '</details><p><a class="textbtn" href="#travellisten/213">受付の返事を聞く</a>　<a class="textbtn" href="#quest/pictures">絵札「荷物の3問」へ</a>　<a class="textbtn" href="#lesson/210/0">市場での集合を復習</a>';
+  lessons[210].tip+='</p><p><a class="textbtn" href="#lesson/213/0">次は宿に荷物を預ける</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>聞き直しても迷ったら ｜ 保留して次回へ</summary><p>語末の書き取りで迷う箇所を指し、今は判断せず、次回に二人で確認する約束までを練習します。調査者間のカイロ口語の作例で、ノビーン語の調査音声は含みません。</p>'+
+    quiz(10,204,'① この箇所はまだはっきりしないと伝える。','lissa と miš を続ける。')+
+    quiz(10,205,'② では今は保留にしようと提案する。','部分を -u で受け、最後に「今」。')+
+    quiz(10,206,'③ 次回この部分を確認しようと誘う。','nirāgiʕ から始め、次の機会を最後に。')+
+    '</details><p><a class="textbtn" href="#lesson/10/204">判断を保留する</a>　<a class="textbtn" href="#lesson/10/201">語末を聞き直す練習に戻る</a>　<a class="textbtn" href="#quest/pictures">絵札「保留の3問」へ</a>';
   lessons[212].tip+='</p><details class="detail"><summary>実測担当者の役で答える ｜ どこを・いくつに・なぜ</summary><p>横の寸法線を指しながら、見本を聞く前に声に出しましょう。</p>'+
     quiz(212,3,'① 幅だけ直せばよいと伝え、長さは正しいと付け加える。','横を指して bass、縦を指して ṣaḥḥ。')+
     quiz(212,5,'② 女性の記録係に、6の代わりに8と書くように頼む。','新しい値を badal の前へ。')+
