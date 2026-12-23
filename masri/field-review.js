@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[223].tip+='</p><details class="detail"><summary>見開きの3問 ｜ 葉を指して話す</summary><p>答えを開く前に右手、左手、二本の指を順に使い、短く尋ねましょう。</p>'+
+    quiz(223,2,'① 右の葉は何番ですか。','illi で始め、番号は最後に尋ねます。')+
+    quiz(223,4,'② 続けて「では、左の方は」と尋ねます。','一語目は willi。')+
+    quiz(223,10,'③ 二つの番号を同じ欄に書くか聞きます。','番号を双数形で。')+
+    '</details><p><a class="textbtn" href="#copticlisten/223">番号と記入順を聞き取る</a>　<a class="textbtn" href="#quest/pictures">絵札「見開きの3問」へ</a>　<a class="textbtn" href="#lesson/220/0">画像の欄外注を復習</a>　<a class="textbtn" href="#lesson/217/0">葉番号と画像番号に戻る</a>';
+  lessons[220].tip+='</p><p><a class="textbtn" href="#lesson/223/0">見開きの左右の葉を指定する</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>控えの名前欄 ｜ 希望を聞いてから書く</summary><p>ノビーン語調査で使うカイロ口語です。①の後、希望があれば②、断られたら③へ。返事がなければ空欄にします。どの例も調査者の発話で、ノビーン語の回答は含みません。音声は既存の語音をつないだ区切り読みです。</p>'+
+    quiz(10,234,'① 控えに名前を書くか、やめておくか尋ねる。','walla の後に balāš。')+
+    quiz(10,235,'② 名前を入れるなら、どう書くか聞く。','名前を -u で受け、方法は最後に。')+
+    quiz(10,236,'③ 断られたら、名前は書かないと伝える。','miš を未来形の前に。')+
+    '</details><p><a class="textbtn" href="#lesson/10/234">名前欄の相談へ</a>　<a class="textbtn" href="#lesson/10/231">控えを渡す方法に戻る</a>　<a class="textbtn" href="#quest/pictures">絵札「記名の3問」へ</a>';
   lessons[222].tip+='</p><details class="detail"><summary>地図を閉じて ｜ 窓口までの3問</summary><p>地図、券、窓口を指す動作をつけ、答えを見る前に声に出します。</p>'+
     quiz(222,2,'① 地図で示してもらう。','示してほしい相手に tiwarrīni。')+
     quiz(222,4,'② 三つ目の墓にはこの券で入れるか聞く。','場所と道具を二つの -ha で。')+
