@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[206].tip+='</p><details class="detail"><summary>測る前と後の三問 ｜ 線・長さ・記録欄</summary><p>机に左手で紙、右手で写真を置くつもりで、見本を開く前に声に出します。</p>'+
+    quiz(206,2,'① 紙の上のどの線を測るか尋ねる。','anhi の後に線。最後に場所を足します。')+
+    quiz(206,5,'② 紙の3センチを換算して、つまり現地では60センチだと答える。','20ずつ三つ数え、地面を指しましょう。')+
+    quiz(206,10,'③ 物差しの長さをどこに書くか尋ねる。','長さ、物差しの順で続け、最後に fēn。')+
+    '</details><p><a class="textbtn" href="#diglisten/206">長さの三問を聞く</a>　<a class="textbtn" href="#quest/pictures">絵札「縮尺の3問」へ</a>　<a class="textbtn" href="#lesson/203/0">撮影方向を復習</a>';
+  lessons[203].tip+='</p><p><a class="textbtn" href="#lesson/206/0">方向の次は縮尺と物差しへ</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>ノートの番号 ｜ これから消す・もう消した</summary><p>手を止めて ha-、消したら語末の -t。②は男性協力者役、①③は調査者役です。全てカイロ口語の教材用作例で、ノビーン語の回答は含みません。音声は既存の語をつないだ区切り読みです。</p>'+
+    quiz(10,183,'① 相手の電話番号をノートから消す予定を伝える。','最初の ha- を聞きます。')+
+    quiz(10,184,'② ノートからだけかと聞き返す。','範囲を絞る bass を最後に置きます。')+
+    quiz(10,185,'③ 実際に消した後、自分がノートから番号を消したと報告する。','ana と最後の t に注意。録音の扱いは別に確認します。')+
+    '</details><p><a class="textbtn" href="#lesson/10/183">予定と完了を練習</a>　<a class="textbtn" href="#lesson/10/180">削除依頼に戻る</a>';
   lessons[205].tip+='</p><details class="detail"><summary>刊記を伏せて三問 ｜ 行・役割・記録</summary><p>日付の位置を指で示し、先に自分で答えてから見本を聞きます。</p>'+
     quiz(205,2,'① 日付の下の行を指定する。','taḥt を言って指を下げます。上は fōʔ。')+
     quiz(205,4,'② 印刷所の名が発行者の名でもあるか確認する。','同じ組織かどうか、最後の kamān で聞き返します。')+
