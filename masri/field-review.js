@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[210].tip+='</p><details class="detail"><summary>道順を声で再現 ｜ 内と外・運転手・徒歩</summary><p>図を閉じ、片手を門、もう片手を銀行に見立てます。まず自分で話してから見本を聞きましょう。</p>'+
+    quiz(210,2,'① 市場の中で待つのか外で待つのか、二択で尋ねる。','guwwa と barra の間に walla。')+
+    quiz(210,4,'② 運転手もそこで私たちを待つのか尋ねる。','待つ相手を語末の -na で示します。')+
+    quiz(210,11,'③ 銀行まで一緒に歩こうと誘う。','二本の指をそろえて sawa、終点の前に li-ḥadd。')+
+    '</details><p><a class="textbtn" href="#travellisten/210">集合と車の位置を聞く</a>　<a class="textbtn" href="#quest/pictures">絵札「待ち合わせの3問」へ</a>　<a class="textbtn" href="#lesson/207/0">渡し船の待ち場所に戻る</a>';
+  lessons[207].tip+='</p><p><a class="textbtn" href="#lesson/210/0">次は市場の集合場所を聞く</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>未確認のファイル ｜ 誰が、いつ？</summary><p>未確認のファイルの横に人の印と朝日を描いて二人の会話を再現。調査班のカイロ口語で、ノビーン語の回答は含みません。音声は語音をつないだ区切り読みです。</p>'+
+    quiz(10,195,'① もう一つのファイルの担当者を尋ねる。','先頭に mīn。対象は ʕan の後ろ。')+
+    quiz(10,196,'② 自分が担当だと答え、いつ一緒に確認するか尋ねる。','ana で一度区切り、次は「私たち」を使いましょう。')+
+    quiz(10,197,'③ 男性の担当者に、明朝あなたと私の二人でと答える。','朝日を指してから、二人を順に指します。')+
+    '</details><p><a class="textbtn" href="#lesson/10/195">担当者と日時を練習</a>　<a class="textbtn" href="#lesson/10/192">どちらのファイルかを復習</a>';
   lessons[209].tip+='</p><details class="detail"><summary>実測担当者と三問 ｜ 割れ口・破線・注記</summary><p>図を閉じ、指先で割れ口をたどり、破線の位置で手を浮かせて答えましょう。</p>'+
     quiz(209,1,'① この線は割れ口の位置だと答える。','位置を表す makān から破損へ。')+
     quiz(209,6,'② では、破線で描こうかと提案する。','yaʕni で確認し、描き方は bi- で。')+
