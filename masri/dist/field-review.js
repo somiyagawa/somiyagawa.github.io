@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[209].tip+='</p><details class="detail"><summary>実測担当者と三問 ｜ 割れ口・破線・注記</summary><p>図を閉じ、指先で割れ口をたどり、破線の位置で手を浮かせて答えましょう。</p>'+
+    quiz(209,1,'① この線は割れ口の位置だと答える。','位置を表す makān から破損へ。')+
+    quiz(209,6,'② では、破線で描こうかと提案する。','yaʕni で確認し、描き方は bi- で。')+
+    quiz(209,11,'③ 女性の記録者に、底部が残っていないと書くよう頼む。','iktibi の次に inn。否定は miš。')+
+    '</details><p><a class="textbtn" href="#diglisten/209">線と注記を聞く</a>　<a class="textbtn" href="#quest/pictures">絵札「割れ口の3問」へ</a>　<a class="textbtn" href="#lesson/206/0">縮尺に戻る</a>';
+  lessons[206].tip+='</p><p><a class="textbtn" href="#lesson/209/0">割れ口と推定復元線へ</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>二つのファイル ｜ 確認済みと未確認</summary><p>左右の手を二つのファイルに見立て、左だけ開きます。調査班内のカイロ口語です。</p>'+
+    quiz(10,192,'① 確認したのはどのファイルか尋ねる。','min の後に anhi とファイル。')+
+    quiz(10,193,'② このファイルだけだと答える。','開いた手を指し、最後に bass。')+
+    quiz(10,194,'③ もう一方はまだ確認していないと伝える。','閉じた手を見て lissa。末尾の it-tāni まで言います。')+
+    '</details><p><a class="textbtn" href="#lesson/10/192">二つのファイルを練習</a>　<a class="textbtn" href="#lesson/10/189">番号の有無に戻る</a>';
   lessons[208].tip+='</p><details class="detail"><summary>蔵書印の三問 ｜ 位置・署名者・備考</summary><p>図を閉じて、紙の上で丸い印と、その下にある署名を指で描きながら言いましょう。</p>'+
     quiz(208,2,'① では、印の下にあるのは何か尋ねる。','taḥt の ḥ から ḫitm の ḫ へ、息がこすれる位置を移します。')+
     quiz(208,4,'② これが写本を寄贈した人の署名か尋ねる。','tawʔīʕ の後ろに illi を置き、寄贈した人を続けます。')+
