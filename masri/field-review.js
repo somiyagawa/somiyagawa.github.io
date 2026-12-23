@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[221].tip+='</p><details class="detail"><summary>照合の3問 ｜ 同じ対象か、別物か、正しい組は？</summary><p>図を閉じ、答えを開く前に台帳担当者に話しかけましょう。</p>'+
+    quiz(221,0,'① 図面10と写真10が同じ遺物のものか尋ねる。','十を二度、最後に li-nafs il-ʔiṭʕa。')+
+    quiz(221,6,'② つまりこれは別の遺物かと聞き返す。','yaʕni で始め、別のは tānya。')+
+    quiz(221,10,'③ つまり図面10、写真9ですねと復唱する。','図面の後に十、写真の後に九。')+
+    '</details><p><a class="textbtn" href="#diglisten/221">三つの番号を聞き取る</a>　<a class="textbtn" href="#quest/pictures">絵札「台帳の3問」へ</a>　<a class="textbtn" href="#lesson/218/0">受領と訂正日に戻る</a>　<a class="textbtn" href="#lesson/91/0">実測と推定を復習</a>';
+  lessons[218].tip+='</p><p><a class="textbtn" href="#lesson/221/0">次は図面に対応する写真を探す</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>訂正前のメモ ｜ 残す範囲を聞く</summary><p>筆記と訂正のあと、最初に希望を尋ねます。②と③は返事に応じてどちらか一方を使います。返答がなければ保管の同意とはみなしません。調査者のカイロ口語の作例で、既存の音声をつないだ区切り読みです。</p>'+
+    quiz(10,228,'① 訂正前のメモを残すか消すか相談する。','walla の前を上げ、後ろを下げます。')+
+    quiz(10,229,'② 旧メモを消したい場合、新しい方だけ残すか復唱。','最後に bass。')+
+    quiz(10,230,'③ 両方残したい場合、二つとも残すか確認。','二枚を指し、l-itnēn。')+
+    '</details><p><a class="textbtn" href="#lesson/10/228">訂正前のメモをどうする？</a>　<a class="textbtn" href="#lesson/10/225">読み返しに戻る</a>　<a class="textbtn" href="#quest/pictures">絵札「新旧の3問」へ</a>';
   lessons[220].tip+='</p><details class="detail"><summary>調査者の3問 ｜ 再表示・右側・本文の確認</summary><p>指でページの右端を示し、係員に向けて声に出しましょう。</p>'+
     quiz(220,0,'① 写本の画像をもう一度一緒に見たいと依頼。','最後の tāni はもう一度。')+
     quiz(220,4,'② 右側をお願いします、と伝える。','ʕala の母音を l に続ける。')+
