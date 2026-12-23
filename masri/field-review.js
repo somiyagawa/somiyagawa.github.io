@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[222].tip+='</p><details class="detail"><summary>地図を閉じて ｜ 窓口までの3問</summary><p>地図、券、窓口を指す動作をつけ、答えを見る前に声に出します。</p>'+
+    quiz(222,2,'① 地図で示してもらう。','示してほしい相手に tiwarrīni。')+
+    quiz(222,4,'② 三つ目の墓にはこの券で入れるか聞く。','場所と道具を二つの -ha で。')+
+    quiz(222,8,'③ 窓口は右か左か尋ねる。','右を先に。間に walla。')+
+    '</details><p><a class="textbtn" href="#travellisten/222">対象と窓口を聞き取る</a>　<a class="textbtn" href="#quest/pictures">絵札「別券の3問」へ</a>　<a class="textbtn" href="#lesson/87/0">見学順を決める</a>　<a class="textbtn" href="#lesson/152/0">帰りの車を探す</a>';
+  lessons[87].tip+='</p><p><a class="textbtn" href="#lesson/222/0">地図で墓を指して別券を確認</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>訂正版の控え ｜ 希望と方法を別々に聞く</summary><p>ノビーン語調査のためのカイロ口語です。①で希望があれば②へ。方法に迷ったら③で二例を示します。ほかの希望も聞き、同意のない送付はしません。音声は既存の語音をつないだ区切り読みです。</p>'+
+    quiz(10,231,'① 訂正したメモの写しを希望するか尋ねる。','tiḥibb で始めます。')+
+    quiz(10,232,'② 渡し方を自由に答えてもらう。','方法を問う izzāy は最後に。')+
+    quiz(10,233,'③ メールと紙の二案を示す。','メールで上げ、紙で下げます。')+
+    '</details><p><a class="textbtn" href="#lesson/10/231">控えを希望するか聞く</a>　<a class="textbtn" href="#lesson/10/228">元のメモの扱いに戻る</a>　<a class="textbtn" href="#quest/pictures">絵札「控えの3問」へ</a>';
   lessons[221].tip+='</p><details class="detail"><summary>照合の3問 ｜ 同じ対象か、別物か、正しい組は？</summary><p>図を閉じ、答えを開く前に台帳担当者に話しかけましょう。</p>'+
     quiz(221,0,'① 図面10と写真10が同じ遺物のものか尋ねる。','十を二度、最後に li-nafs il-ʔiṭʕa。')+
     quiz(221,6,'② つまりこれは別の遺物かと聞き返す。','yaʕni で始め、別のは tānya。')+
