@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[220].tip+='</p><details class="detail"><summary>調査者の3問 ｜ 再表示・右側・本文の確認</summary><p>指でページの右端を示し、係員に向けて声に出しましょう。</p>'+
+    quiz(220,0,'① 写本の画像をもう一度一緒に見たいと依頼。','最後の tāni はもう一度。')+
+    quiz(220,4,'② 右側をお願いします、と伝える。','ʕala の母音を l に続ける。')+
+    quiz(220,6,'③ はい、この単語は本文の一部ですか、と聞く。','il-kilma の後に di。')+
+    '</details><p><a class="textbtn" href="#copticlisten/220">係員の返事を聞く</a>　<a class="textbtn" href="#quest/pictures">絵札「欄外の3問」へ</a>　<a class="textbtn" href="#lesson/217/0">葉番号を復習</a>　<a class="textbtn" href="#lesson/59/0">筆跡の判断に戻る</a>';
+  lessons[217].tip+='</p><p><a class="textbtn" href="#lesson/220/0">画像を拡大して欄外注を確認する</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>筆記に同意があったら ｜ 読み返しと訂正の3問</summary><p>メモの筆記を了承した男性一人へのカイロ口語です。相手の希望に沿って必要な問いだけ使います。ノビーン語の回答は協力者に委ねます。音声は区切り読みです。</p>'+
+    quiz(10,225,'① 書いたことを読み上げてよいか尋ねる。','aʔra lak の後に illi。')+
+    quiz(10,226,'② 訂正を希望されたら、何を直すか尋ねる。','直すのは自分。aʕaddil。')+
+    quiz(10,227,'③ 訂正後にメモを再度読み上げてよいか尋ねる。','メモは -ha、もう一度は tāni。')+
+    '</details><p><a class="textbtn" href="#lesson/10/225">読み返しを練習</a>　<a class="textbtn" href="#lesson/10/222">筆記を断られたら</a>　<a class="textbtn" href="#quest/pictures">絵札「訂正の3問」へ</a>';
   lessons[219].tip+='</p><details class="detail"><summary>図書館の3問 ｜ 手を離す、引き寄せる、受け取る</summary><p>かばんとノートを両手に持ち、手の動きに合わせて答えを言ってから見本を聞きましょう。</p>'+
     quiz(219,2,'① ここにかばんを置いてよいか尋ねる。','手を離す動作は asīb、ここは hina。')+
     quiz(219,4,'② ノートを自分と一緒に持って入れるか聞く。','āḫud に続けてノート、最後に maʕāya。')+
