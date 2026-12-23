@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[201].tip+='</p><details class="detail"><summary>地図を閉じて三問 ｜ 乗換と降車</summary><p>丸、四角、橋の両端の順に指を動かしながら、係員に声をかけます。</p>'+
+    quiz(201,2,'① 乗り換える場所を短く尋ねる。','aġayyar は車を替える動詞。場所を聞く fēn はその後です。')+
+    quiz(201,8,'② 二台目を降りる場所を尋ねる。','w-anzil の後に、どの車から降りるかを続けます。')+
+    quiz(201,10,'③ 橋の手前か、その先か聞き直す。','ʔabl と baʕdu の間に walla を置きます。')+
+    '</details><p><a class="textbtn" href="#travellisten/201">道案内を聞く</a>　<a class="textbtn" href="#quest/pictures">絵札で乗換を復習</a>　<a class="textbtn" href="#lesson/198/0">列車の乗車駅に戻る</a>';
+  lessons[198].tip+='</p><p><a class="textbtn" href="#lesson/201/0">次の旅 ｜ ラシードで乗換と降車</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>伝言の二つの欄 ｜ 名前と用件</summary><p>伝言そのものを本人が許可した場合の調査者のカイロ口語です。名前と用件を別々に確かめます。明確な許可のない欄は空白のままにしましょう。ノビーン語の回答や実在の人物の発言は含みません。</p>'+
+    quiz(10,168,'① 調査者自身の名前を伝えてよいか尋ねる。','ismi の最後の i で「私の」。名前の持ち主を確認しましょう。')+
+    quiz(10,169,'② 用件を伝えてよいか別に尋ねる。','lēh は電話した理由。連絡手段の izzāy とは区別します。')+
+    quiz(10,170,'③ 名前だけという意向を復唱する。','最後に bass を添え、用件を伝えないことを確認します。')+
+    '</details><p><a class="textbtn" href="#lesson/10/168">名前から練習</a>　<a class="textbtn" href="#lesson/10/165">伝言自体の許可に戻る</a>　<a class="textbtn" href="#quest/pictures">絵札で復習</a>';
   lessons[200].tip+='</p><details class="detail"><summary>台帳を閉じて三問 ｜ 写真・小片・記入位置</summary><p>声に出したら、音声で確かめます。数字は一の位から、書く位置は右からです。</p>'+
     quiz(200,0,'① 元の写真番号を台帳で確かめようと提案する。','iṣ-ṣūra l-ʔadīma は元の写真。返答を聞いて一の位を先に書きます。')+
     quiz(200,6,'② 二枚の被写体が同じ小片か尋ねる。','iṣ-ṣūritēn は二枚、li-nafs は同じ対象を示します。')+
