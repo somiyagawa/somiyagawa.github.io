@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[214].tip+='</p><details class="detail"><summary>申込書を前に ｜ 番号について三つの質問</summary><p>二枚の札を見て、見本を開く前に声に出しましょう。</p>'+
+    quiz(214,0,'① どうして番号が二つあるか尋ねる。','なぜ → ある → 番号二つ。')+
+    quiz(214,4,'② 同じ写本の番号か確かめる。','二つの番号をまとめてから li-nafs を続ける。')+
+    quiz(214,8,'③ どちらの番号を書けばよいか尋ねる。','ペンを持って aktib、選択肢は anhi で。')+
+    '</details><p><a class="textbtn" href="#copticlisten/214">案内係の返事を聞く</a>　<a class="textbtn" href="#quest/pictures">絵札「番号の3問」へ</a>　<a class="textbtn" href="#lesson/211/0">受入日と書写日を復習</a>';
+  lessons[211].tip+='</p><p><a class="textbtn" href="#lesson/214/0">次は写本の新旧の番号を照合する</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>保留した録音を再確認 ｜ 語頭と語末を分けて報告</summary><p>録音の時間軸を左から右へ指でたどり、始めに丸、終わりに疑問符を付けて報告しましょう。発話は調査者間のカイロ口語の作例です。ノビーン語の実際の音声や語形は含みません。</p>'+
+    quiz(10,207,'① 二人で何が確かめられたか尋ねる。','完了形の -na で私たちを示す。')+
+    quiz(10,208,'② 語頭は明瞭だと伝える。','始めを awwil で示す。')+
+    quiz(10,209,'③ でも語末はまだ不明瞭だと続ける。','bass で対比し、lissa miš を形容詞の前に。')+
+    '</details><p><a class="textbtn" href="#lesson/10/207">確認できた範囲を報告する</a>　<a class="textbtn" href="#lesson/10/204">前回の保留に戻る</a>　<a class="textbtn" href="#quest/pictures">絵札「再確認の3問」へ</a>';
   lessons[213].tip+='</p><details class="detail"><summary>宿の受付でひと言 ｜ 荷物と二つの時刻</summary><p>大きいバッグを指し、時計を見て、見本を聞く前に声に出します。</p>'+
     quiz(213,2,'① 預けるのは大きいバッグだけ、と伝える。','大きいほうを示して最後に bass。')+
     quiz(213,8,'② 何時まで預けられるか尋ねる。','バッグを -ha で指し、期限は li-ḥadd。')+
