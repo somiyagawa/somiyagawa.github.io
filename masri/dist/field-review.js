@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[215].tip+='</p><details class="detail"><summary>記録係の3問 ｜ 送る版と残す版</summary><p>図面を二枚並べたつもりで、答えを開く前にカイロ口語で担当者に確認しましょう。</p>'+
+    quiz(215,0,'① 班として図のどの版を送るか相談する。','私たちで送るなら nibʕat。')+
+    quiz(215,6,'② 旧版を取っておくか尋ねる。','長い ī の後に、版を指す -ha。')+
+    quiz(215,10,'③ 自分が送るのは新版だけか念を押す。','yaʕni で始め、abʕat で担当を自分に。最後は bass。')+
+    '</details><p><a class="textbtn" href="#diglisten/215">担当者の返事を聞く</a>　<a class="textbtn" href="#quest/pictures">絵札「新旧の3問」へ</a>　<a class="textbtn" href="#lesson/212/0">図の訂正理由を復習</a>';
+  lessons[212].tip+='</p><p><a class="textbtn" href="#lesson/215/0">次は訂正した図面を引き継ぐ</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>どの録音をもう一度？ ｜ tāni と it-tāni</summary><p>二つ目の録音を選び、語末が聞き取りにくかった語の前後を含めて聞き直します。調査者同士が使うカイロ口語の作例です。ノビーン語の調査音声は含みません。</p><div style="display:flex;justify-content:center;gap:5px;margin:12px auto;text-align:center"><span style="background:#f3dfba;color:#53351a;padding:8px;border-radius:8px">前の語<br>ʔablaha</span><strong style="background:#075d59;color:white;padding:8px;border-radius:8px">注目する語<br>il-kilma di</strong><span style="background:#f3dfba;color:#53351a;padding:8px;border-radius:8px">後の語<br>baʕdaha</span></div><p>録音の時間は左から右。発話では中央の語から始めて、その前、後の順に指します。</p>'+
+    quiz(10,210,'① もう一度聞く録音を尋ねる。','繰り返しを表す tāni は最後に。')+
+    quiz(10,211,'② 二つ目を指定し、語末が不明瞭だと伝える。','順番を表す it-tāni は録音の直後。')+
+    quiz(10,212,'③ この語と前後の語を一緒に聞こうと誘う。','中央、左、右。前と後の両方に -ha。')+
+    '</details><p><a class="textbtn" href="#lesson/10/210">録音を選ぶ</a>　<a class="textbtn" href="#lesson/10/207">不明瞭な位置を報告する</a>　<a class="textbtn" href="#quest/pictures">絵札「前後の3問」へ</a>';
   lessons[214].tip+='</p><details class="detail"><summary>申込書を前に ｜ 番号について三つの質問</summary><p>二枚の札を見て、見本を開く前に声に出しましょう。</p>'+
     quiz(214,0,'① どうして番号が二つあるか尋ねる。','なぜ → ある → 番号二つ。')+
     quiz(214,4,'② 同じ写本の番号か確かめる。','二つの番号をまとめてから li-nafs を続ける。')+
