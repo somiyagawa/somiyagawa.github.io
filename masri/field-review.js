@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[217].tip+='</p><details class="detail"><summary>調査票を埋める ｜ 番号を尋ねる三つの質問</summary><p>まず図を閉じて質問し、案内係の答えを予想してから聞き取りに進みましょう。</p>'+
+    quiz(217,0,'① 画面の数字が葉番号か画像番号かを尋ねる。','raʔm を二度。二つの候補の間には walla。')+
+    quiz(217,4,'② 画像の方は分かったので、葉番号に話を移す。','ṭab で切り替え、後ろは短く。')+
+    quiz(217,8,'③ 葉番号欄に何を書くか尋ねる。','動詞の直後に ēh を置き、欄の名前を後から添える。')+
+    '</details><p><a class="textbtn" href="#copticlisten/217">案内係の返事を聞く</a>　<a class="textbtn" href="#quest/pictures">絵札「照合の3問」へ</a>　<a class="textbtn" href="#lesson/214/0">新旧の請求記号を復習</a>';
+  lessons[214].tip+='</p><p><a class="textbtn" href="#lesson/217/0">次は葉番号と画像番号を照合する</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>単独と文中で発音が変わると聞いたら ｜ 位置を確認する</summary><p>まず答えを限定せずに尋ね、協力者の説明を待ちます。両端について聞き返す必要がなければ②を飛ばし、文全体をもう一度お願いします。発話は調査に使うカイロ口語です。</p>'+
+    quiz(10,216,'① 発音が変わるのはどこか尋ねる。','場所を尋ねる fēn は最後。')+
+    quiz(10,217,'② 語頭と語末のどちらを指したか聞き返す。','awwil と āḫir で両端を指す。')+
+    quiz(10,218,'③ 男性の協力者に同じ文をもう一度頼む。','同じ文を nafs で示し、反復の tāni で締める。')+
+    '</details><p><a class="textbtn" href="#lesson/10/216">変化の位置を尋ねる</a>　<a class="textbtn" href="#lesson/10/213">単独と文中を比較する</a>　<a class="textbtn" href="#quest/pictures">絵札「位置の3問」へ</a>';
   lessons[216].tip+='</p><details class="detail"><summary>運転手に確認する ｜ 降車・迎え・集合</summary><p>最初は窓口の前に指を置き、帰りの約束を確認したら木へ動かします。答えを開く前に調査班を代表して話しましょう。</p>'+
     quiz(216,0,'① ベニハサンではどこで降ろしてくれるか尋ねる。','地名を先に。降ろすの zz を重ねて、最後に fēn。')+
     quiz(216,4,'② 帰りもここで私たちを待つのか尋ねる。','帰りに話題を移し、待つの nn と場所の hina を意識する。')+
