@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[207].tip+='</p><details class="detail"><summary>渡し船の三問 ｜ 乗る・待つ・降りる</summary><p>地図を閉じ、話し手の目線で船の方を向きます。先に自分で尋ねてから見本を開きます。</p>'+
+    quiz(207,0,'① 男性係員に、渡し船はここから乗るのか尋ねる。','足元を指し、最後に min hina。')+
+    quiz(207,7,'② 女性一人に、人が降りるまで待つよう伝える。','istanni から始め、liḥadd ma に続けて待つ条件を言います。')+
+    quiz(207,10,'③ ではポートフアードではどの門から降りるか尋ねる。','対岸を思い浮かべて anzil と言い、どの門かを付けます。')+
+    '</details><p><a class="textbtn" href="#travellisten/207">乗降の三問を聞く</a>　<a class="textbtn" href="#quest/pictures">絵札「渡し船の3問」へ</a>　<a class="textbtn" href="#lesson/170/0">帰りの船着き場を復習</a>';
+  lessons[170].tip+='</p><p><a class="textbtn" href="#lesson/207/0">次はゲートと待つ場所を確かめる</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>連絡先の控え ｜ まだ確認中か、もう確認したか</summary><p>電話番号を書いた紙の控えについて相談する架空の会話です。①は協力者、②③は調査チーム。どちらの役もカイロ口語で、ノビーン語の回答は含みません。音声は既存の語をつないだ区切り読みです。</p>'+
+    quiz(10,186,'① その紙の控えがもう一部あるか尋ねる。','nusḫa に女性形の tānya を添えます。')+
+    quiz(10,187,'② まだ調べている途中だと答える。','紙をめくりながら lissa。結果はまだ答えません。')+
+    quiz(10,188,'③ 確認が済み、ほかに写しがなかったと報告する。','調べ終わったら手を止め、itʔakkadna。結果は mafīš から。')+
+    '</details><p><a class="textbtn" href="#lesson/10/186">控えの確認を練習</a>　<a class="textbtn" href="#lesson/10/183">ノートの削除範囲に戻る</a>';
   lessons[206].tip+='</p><details class="detail"><summary>測る前と後の三問 ｜ 線・長さ・記録欄</summary><p>机に左手で紙、右手で写真を置くつもりで、見本を開く前に声に出します。</p>'+
     quiz(206,2,'① 紙の上のどの線を測るか尋ねる。','anhi の後に線。最後に場所を足します。')+
     quiz(206,5,'② 紙の3センチを換算して、つまり現地では60センチだと答える。','20ずつ三つ数え、地面を指しましょう。')+
