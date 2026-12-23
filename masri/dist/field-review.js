@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[204].tip+='</p><details class="detail"><summary>札を裏返して三問 ｜ 二つ・一つ・残り</summary><p>紙を二枚並べ、声に出してから見本を開きます。</p>'+
+    quiz(204,0,'① 朝ここに鞄を二つ預けたと伝える。','šanṭitēn の最後を伸ばすと二つ。札二枚は waraʔtēn。')+
+    quiz(204,4,'② 小さい方の23番を指定する。','先に三、次に二十。相手が聞き返したら同じ順で繰り返します。')+
+    quiz(204,10,'③ 32番の札を持って戻るのか確かめる。','今度は二から始めます。手元に残る紙は一枚です。')+
+    '</details><p><a class="textbtn" href="#travellisten/204">二つの番号を聞く</a>　<a class="textbtn" href="#quest/pictures">絵札「引換札の3問」へ</a>　<a class="textbtn" href="#lesson/137/0">番号が違うときの復習</a>';
+  lessons[137].tip+='</p><p><a class="textbtn" href="#lesson/204/0">応用 ｜ 二つの鞄を別々に受け取る</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>再連絡を断る ｜ 予定を取り消す三問</summary><p>①②は協力者役、③は調査者役。双方がカイロ口語を使う架空のやり取りです。ノビーン語の発話は含みません。①に続けて②を言い、立場を換えて③を返します。</p>'+
+    quiz(10,177,'① 希望が変わったと切り出す。','raʔyi は私の意見。ここで止めず②に進みます。')+
+    quiz(10,178,'② 男性調査者に、もう電話しないでと伝える。','ma … š で相手の行為を止めます。-nī- は電話を受ける私。')+
+    quiz(10,179,'③ 男性の協力者に、もう電話しないと答える。','miš で自分の今後の行為を否定します。相手の希望を受け止め、理由は求めません。')+
+    '</details><p><a class="textbtn" href="#lesson/10/177">再連絡を取り消す</a>　<a class="textbtn" href="#lesson/10/174">時間帯の相談に戻る</a>';
   lessons[203].tip+='</p><details class="detail"><summary>台帳を伏せて三問 ｜ 根元と先端</summary><p>鉛筆をレンズの向きに置き、最初は軸の端、次に芯の先を指して話します。</p>'+
     quiz(203,2,'① 図面上の北矢印の場所を尋ねる。','sahm と iš-šamāl を続けて北矢印。右上は矢印がある場所です。')+
     quiz(203,6,'② 北側から撮ったのか確認する。','min はカメラ側を表します。声に出すときは鉛筆の根元を押さえます。')+

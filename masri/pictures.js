@@ -74,7 +74,13 @@ const PictureGames=(()=>{
  [22,203,8,'撮影方向欄には北か南かを尋ねる','レンズの向きと位置を分けて聞く。'],
  [23,10,174,'折り返しに一番都合のよい時間を尋ねる','相手が選べるよう時計を空ける。'],
  [23,10,175,'午前と午後の二択で聞き直す','昼の両側を手で示す。'],
- [23,10,176,'私が電話に出なかった場合、後でこちらからかけてほしいか尋ねる','自分を指してから条件を述べる。']
+ [23,10,176,'私が電話に出なかった場合、後でこちらからかけてほしいか尋ねる','自分を指してから条件を述べる。'],
+ [22,204,0,'朝ここに鞄を二つ預けたと伝える','鞄二つは双数一語。'],
+ [16,204,4,'小さい方の23番を指定する','一の位の三が先。'],
+ [16,204,10,'32番の札を持って戻ればよいか確認する','残す一枚を手元に。'],
+ [23,10,177,'協力者役で、考えが変わったと伝える','意見の持ち主は私。'],
+ [23,10,178,'協力者役で、男性調査者にもう電話しないでほしいと伝える','否定で動詞と目的語を包む。'],
+ [23,10,179,'調査者役で、男性の協力者にもう電話しないと応じる','未来の電話を否定する。']
  ];
  const key='masri.pictures.v1',byLat=lat=>vocab.find(c=>c.lat===lat);
  const noun=i=>byLat(ids[i]), feminine=[1,2,6,8,9,14,15,16,17,18,20,21,24,25,26,27,35];
@@ -103,6 +109,9 @@ const PictureGames=(()=>{
  <div class="pgFan">${[samples[2],samples[0],samples[4]].map(thumb).join('')}</div></section>
  <div class="pgDeck">${[...names,'全部'].map((s,i)=>tile('deck',i,s,deck===i?'pgOn':'',`aria-pressed="${deck===i}"`)).join('')}</div>
  <div class="pgStrip">${samples.map(i=>tile('study',i,face(i)+'<span>'+esc(noun(i).ja.split(/[・〈]/)[0])+'</span>',log[ids[i]]>0?'pgWon':'' )).join('')}</div>
+ <div class="pgTrack">${tile('earStart',3,ic('play')+'語頭の聞き分け　t と ṭ の絵札6問')}</div>
+ <div class="pgTrack">${tile('track',15,ic('mic')+'引換札の3問　二つ・一つ・残り')}</div>
+ <div class="pgTrack">${tile('track',16,ic('mic')+'再連絡の3問　変更・辞退・応答')}</div>
  <div class="pgTrack">${tile('earStart',2,ic('play')+'語頭の聞き分け　ḫ と ḥ の絵札6問')}</div>
  <div class="pgTrack">${tile('track',13,ic('mic')+'撮影方向の3問　北矢印・位置・向き')}</div>
  <div class="pgTrack">${tile('track',14,ic('mic')+'電話の3問　都合・時間帯・不在時')}</div>
@@ -128,7 +137,7 @@ const PictureGames=(()=>{
   let pool=pickMode(deck,m);
   if(targets||pool.length<3)pool=pickMode(6,m);
   let order=targets||mix(pool).sort((a,b)=>Number(log[ids[b]]===-1&&m!==9)-Number(log[ids[a]]===-1&&m!==9)).slice(0,6);
-  if(m===9&&!targets)order=[...mix([0,1,2,3,19,20,21,37,38,39,55,56,57]).slice(0,2),...mix([4,5,6,7,31,32,33,49,50,51]).slice(0,1),...mix([8,9,10,25,26,27,43,44,45]).slice(0,1),...mix([11,12,13,14,15,16,17,18,22,23,24,28,29,30,34,35,36,40,41,42,46,47,48,52,53,54,58,59,60]).slice(0,2)];
+  if(m===9&&!targets)order=[...mix([0,1,2,3,19,20,21,37,38,39,55,56,57]).slice(0,2),...mix([4,5,6,7,31,32,33,49,50,51,61,62,63]).slice(0,1),...mix([8,9,10,25,26,27,43,44,45]).slice(0,1),...mix([11,12,13,14,15,16,17,18,22,23,24,28,29,30,34,35,36,40,41,42,46,47,48,52,53,54,58,59,60,64,65,66]).slice(0,2)];
   if(m===4)order=order.slice(0,4);
   if(m===5)order=order.slice(0,4);
   r={m,order,pool,at:0,hits:0,miss:new Set(),left:mix(order),right:mix(order),solved:[]};
@@ -221,10 +230,11 @@ const PictureGames=(()=>{
   return top+heading+'<div class="pgResult"><h2>'+verdict+'</h2>'+full(c)+'<p><b>'+(k?'2 ＋ 40 ＝ 42　撮り直し':'4 ＋ 20 ＝ 24　元の写真')+'</b></p><p>'+esc(c.memo)+'</p>'+tile('photoNext',0,at+1===order.length?'結果を見る':'次の音へ','pgGold')+'</div></section>';
  }
  // Initial consonants alone determine the answer. Reveal the picture only after a choice.
- const earSets=[[11,12,28,14,30,33],['haram','hawa','hidiyya','ḥagar','ḥabl','ḥibr'],['ḫarīṭa','ḫātim','ḫamsa','ḥagar','ḥabl','ḥibr']];
+ const earSets=[[11,12,28,14,30,33],['haram','hawa','hidiyya','ḥagar','ḥabl','ḥibr'],['ḫarīṭa','ḫātim','ḫamsa','ḥagar','ḥabl','ḥibr'],['talāta','tābūt','tazkara','ṭayyāra','ṭūba','ṭamāṭim']];
  const earCard=i=>typeof i==='number'?noun(i):byLat(i);
- const earKey=i=>Number(/^[ʕḥ]/.test(earCard(i).lat));
+ const earKey=i=>Number(/^[ʕḥṭ]/.test(earCard(i).lat));
  const extraArt={
+  'talāta':'<g fill="#f0ad38"><circle cx="60" cy="23" r="16"/><circle cx="32" cy="70" r="16"/><circle cx="88" cy="70" r="16"/></g>',
   'ḫātim':'<circle cx="60" cy="54" r="28" fill="none" stroke="#b16d15" stroke-width="13"/><circle cx="60" cy="54" r="28" fill="none" stroke="#ffcf69" stroke-width="7"/><path d="M39 17L49 7H71L81 17L60 36Z" fill="#6ec4d0"/><path d="M39 17H81M49 7L55 17L60 36L65 17L71 7" fill="none" stroke-width="2"/>',
   'ḫamsa':'<g fill="#f0ad38"><circle cx="30" cy="18" r="12"/><circle cx="90" cy="18" r="12"/><circle cx="60" cy="48" r="12"/><circle cx="30" cy="78" r="12"/><circle cx="90" cy="78" r="12"/></g>',
   hawa:'<path d="M9 36H69a13 13 0 1 0-13-13M18 50h77a11 11 0 1 0-11-11M8 64h56a12 12 0 1 1-12 12" stroke="#19898a" stroke-width="6" fill="none"/>',
@@ -235,16 +245,16 @@ const PictureGames=(()=>{
  let ear=null;
  function earGame(){
   const {order,at,hits,answer,miss,mode}=ear;
-  const top='<div class="pgTop">'+tile('menu',0,'絵札一覧')+'<b>語頭の聞き分け　'+(mode===2?'ḫ と ḥ':mode?'h と ḥ':'ʔ と ʕ')+'</b><span>'+Math.min(at+1,order.length)+' / '+order.length+'</span></div>'+bar(at+Number(answer!==null),order.length);
-  if(at===order.length)return top+'<section class="pgEnd"><h1>'+hits+' / '+order.length+' 問正解</h1><p>'+(mode===2?'地図と石を交互に思い浮かべ、ḫ は口蓋垂の近く、ḥ は咽頭で息をこすります。':mode?'手のひらに息を当て、h は軽く、ḥ は喉の奥を軽く狭めて言い分けましょう。':'絵を見たら、語頭で声を切るか、響かせるかを思い出して発音しましょう。')+'</p>'+(miss.length?tile('earRetry',0,'間違えた音だけ','pgGold'):'')+tile('earStart',mode,'全問やり直す')+'</section>';
+  const top='<div class="pgTop">'+tile('menu',0,'絵札一覧')+'<b>語頭の聞き分け　'+(mode===3?'t と ṭ':mode===2?'ḫ と ḥ':mode?'h と ḥ':'ʔ と ʕ')+'</b><span>'+Math.min(at+1,order.length)+' / '+order.length+'</span></div>'+bar(at+Number(answer!==null),order.length);
+  if(at===order.length)return top+'<section class="pgEnd"><h1>'+hits+' / '+order.length+' 問正解</h1><p>'+(mode===3?'切符と飛行機を交互に指して tazkara、ṭayyāra。舌先は同じ位置、飛行機では奥舌も引きます。':mode===2?'地図と石を交互に思い浮かべ、ḫ は口蓋垂の近く、ḥ は咽頭で息をこすります。':mode?'手のひらに息を当て、h は軽く、ḥ は喉の奥を軽く狭めて言い分けましょう。':'絵を見たら、語頭で声を切るか、響かせるかを思い出して発音しましょう。')+'</p>'+(miss.length?tile('earRetry',0,'間違えた音だけ','pgGold'):'')+tile('earStart',mode,'全問やり直す')+'</section>';
   const i=order[at],c=earCard(i),k=earKey(i);
-  const labels=mode===2?['ḫ　口蓋垂の近く','ḥ　咽頭の奥']:mode?['h　息を楽に通す','ḥ　咽頭を狭める']:['ʔ　声門を閉じる','ʕ　喉を狭めて響かせる'];
+  const labels=mode===3?['t　舌先で閉じる','ṭ　奥舌も引く']:mode===2?['ḫ　口蓋垂の近く','ḥ　咽頭の奥']:mode?['h　息を楽に通す','ḥ　咽頭を狭める']:['ʔ　声門を閉じる','ʕ　喉を狭めて響かせる'];
   const prompt='<section class="pgPlay"><h1>最初の子音はどっち？</h1>'+sound(c);
-  const paths=mode===2?['M8 5Q24 22 40 5H88M8 31Q24 14 40 31H88M15 18H78L71 13M78 18L71 23','M8 5H56Q72 22 88 5M8 31H56Q72 14 88 31M15 18H78L71 13M78 18L71 23']:mode?['M6 5H90M6 31H90M18 18H76L70 13M76 18L70 23','M6 4Q48 20 90 4M6 32Q48 16 90 32M18 18H76L70 13M76 18L70 23']:['M5 18H37M43 5V31M53 5V31M59 18H91','M5 18Q16 0 27 18T49 18T71 18T93 18'];
+  const paths=mode===3?['M6 9Q38 1 88 9M6 30L19 7Q32 31 87 29','M6 9Q38 1 88 9M6 30L19 7Q30 28 48 22T80 12L87 29M42 32L67 19M59 18L67 19L65 26']:mode===2?['M8 5Q24 22 40 5H88M8 31Q24 14 40 31H88M15 18H78L71 13M78 18L71 23','M8 5H56Q72 22 88 5M8 31H56Q72 14 88 31M15 18H78L71 13M78 18L71 23']:mode?['M6 5H90M6 31H90M18 18H76L70 13M76 18L70 23','M6 4Q48 20 90 4M6 32Q48 16 90 32M18 18H76L70 13M76 18L70 23']:['M5 18H37M43 5V31M53 5V31M59 18H91','M5 18Q16 0 27 18T49 18T71 18T93 18'];
   const gesture=j=>'<svg aria-hidden="true" viewBox="0 0 96 36" style="width:90px;display:block;margin:8px auto"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="'+paths[j]+'"/></svg>';
-  const cue=mode===2?'図は左が口の側、右が喉の奥です。最初に息をこする位置を選びましょう。':mode?'どちらも無声音。息の通り道が広い図と、途中で狭くなる図から選びます。':'音声を聞いて、縦線で一度止めるか、波線のように声をつなぐか選びます。';
+  const cue=mode===3?'左が唇、右が喉。最初の音で、舌先に加えて舌の奥も引くかを聞き分けます。':mode===2?'図は左が口の側、右が喉の奥です。最初に息をこする位置を選びましょう。':mode?'どちらも無声音。息の通り道が広い図と、途中で狭くなる図から選びます。':'音声を聞いて、縦線で一度止めるか、波線のように声をつなぐか選びます。';
   if(answer===null)return top+prompt+'<p>'+cue+'</p><div class="pgRow" style="grid-template-columns:1fr 1fr">'+[0,1].map(j=>tile('earPick',j,gesture(j)+labels[j])).join('')+'</div></section>';
-  const hint=mode===2?(k?'ḥ は文字に点がなく、翻字は下に点。咽頭を軽く狭めます。':'ḫ は文字の上に点。舌の奥を口蓋垂に近づけて息を通します。'):mode?(k?'下に点のある ḥ。手を温めるように、咽頭を軽く狭めて息を通します。':'h は声門で作る軽い息の音。舌の奥を引かずに言ってみましょう。'):(k?'アイン。濁点の付いた母音を目印に、喉の奥で声を保ちます。':'この語の最初の文字はカイロ口語で ʔ。母音の出だしをくっきり切ります。');
+  const hint=mode===3?(k?'ṭ は翻字の下に点。奥舌も引きます。強く叫ぶ必要はありません。':'t は奥舌を引かず、舌先で短くせき止めて離します。'):mode===2?(k?'ḥ は文字に点がなく、翻字は下に点。咽頭を軽く狭めます。':'ḫ は文字の上に点。舌の奥を口蓋垂に近づけて息を通します。'):mode?(k?'下に点のある ḥ。手を温めるように、咽頭を軽く狭めて息を通します。':'h は声門で作る軽い息の音。舌の奥を引かずに言ってみましょう。'):(k?'アイン。濁点の付いた母音を目印に、喉の奥で声を保ちます。':'この語の最初の文字はカイロ口語で ʔ。母音の出だしをくっきり切ります。');
   return top+prompt+'<div class="pgResult"><h2>'+(answer===k?'正解！':'もう一度聞こう。')+labels[k]+'</h2>'+earArt(c)+full(c)+'<p>'+hint+'</p>'+tile('earNext',0,at+1===order.length?'結果を見る':'次の音へ','pgGold')+'</div></section>';
  }
  function act(b){
@@ -274,7 +284,7 @@ const PictureGames=(()=>{
   if(op==='menu')r=null;
   if(op==='study')panel=study(n);
   if(op==='start')start(n);
-  if(op==='track'){start(9,[[14,16,17],[19,20,21],[22,23,24],[25,26,27],[28,29,30],[31,32,33],[34,35,36],[37,38,39],[40,41,42],[43,44,45],[46,47,48],[49,50,51],[52,53,54],[55,56,57],[58,59,60]][n]);r.track=n}
+  if(op==='track'){start(9,[[14,16,17],[19,20,21],[22,23,24],[25,26,27],[28,29,30],[31,32,33],[34,35,36],[37,38,39],[40,41,42],[43,44,45],[46,47,48],[49,50,51],[52,53,54],[55,56,57],[58,59,60],[61,62,63],[64,65,66]][n]);r.track=n}
   if(op==='weak')start(0,weak().slice(0,6));
   if(op==='retry')start([4,5].includes(r.m)?0:r.m,mix([...r.miss]));
   if(op==='next'){r.at++;r.answered=false;prepare()}
