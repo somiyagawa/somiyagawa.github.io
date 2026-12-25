@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[225].tip+='</p><details class="detail"><summary>電話の3問 ｜ 宿に着く前に</summary><p>音声を押す前に、電話の相手に話すつもりで言ってみましょう。</p>'+
+    quiz(225,0,'① 予約があり、私たちは夜中の12時を過ぎて着くと伝える。','自分の予約は ʕandi、到着する一行は haniwṣal。')+
+    quiz(225,4,'② どの扉から入るか聞く。','通り道を min、扉の選択を anhi で表す。')+
+    quiz(225,10,'③ もし閉まっていたらどうするか尋ねる。','law で閉まっている場合に絞ります。')+
+    '</details><p><a class="textbtn" href="#travellisten/225">時刻と左右を聞き分ける</a>　<a class="textbtn" href="#quest/pictures">絵札で電話を練習</a>　<a class="textbtn" href="#lesson/143/0">翌朝の朝食を頼む</a>';
+  lessons[143].tip+='</p><p><a class="textbtn" href="#lesson/225/0">宿に深夜到着を伝える</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>送信を止める3問 ｜ 宛先が違ったら</summary><p>ノビーン語調査でメモの写しを返す場面。発話は調査者のカイロ口語で、ノビーン語の回答は含みません。送付と画面確認の許可は別に取ります。既存の語音による区切り読みです。</p>'+
+    quiz(10,240,'① 宛先の誤りを確認し、今は送らないと伝える。','miš の後に未来形。')+
+    quiz(10,241,'② どの部分を直すのか聞く。','aʕaddil の後に ēh。')+
+    quiz(10,242,'③ 修正後、送信前にもう一度一緒に確認してよいか尋ねる。','もう一度は tāni、送る前は ʔabl ma abʕat。')+
+    '</details><p><a class="textbtn" href="#lesson/10/240">保留と修正へ</a>　<a class="textbtn" href="#lesson/10/237">宛先の確認に戻る</a>';
   lessons[224].tip+='</p><details class="detail"><summary>空欄の3問 ｜ 先に撮影の有無を聞く</summary><p>図を閉じ、番号と写真のどちらについて聞いているか意識して発話します。</p>'+
     quiz(224,2,'① 遺物5番を撮ったか、まだか確認。','撮ったものを -ha で受け、walla lissa。')+
     quiz(224,4,'② 書かれていないのは番号だけか確認。','番号の後に bass。')+
