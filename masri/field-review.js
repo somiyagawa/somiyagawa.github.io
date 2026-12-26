@@ -424,6 +424,28 @@
   lessons[10].tip+=field;
   lessons[142].tip+=church;
   const scaleShot='<rect x="3" y="5" width="146" height="99" rx="8" fill="#eedab6" stroke="#765634"/><path d="M7 40L55 35 97 51 144 39M17 82L40 76 97 89 131 75" stroke="#c1a178" fill="none"/><path d="M22 17L57 21 61 46 41 60 23 47Z" fill="#c68656" stroke="#845133"/><circle cx="43" cy="35" r="8" fill="#214e57"/><rect x="77" y="15" width="19" height="80" fill="#fff" stroke="#243443"/><path d="M78 15H95V25H78ZM78 35H95V45H78ZM78 55H95V65H78ZM78 75H95V85H78Z" fill="#243443"/>';
+  // 280 • Use complete Cairo takes for the dialogue and word clips for the learner's new question.
+  const claimBag=(x,num)=>'<g transform="translate('+x+' 0)"><path d="M-9 53V42H9V53" fill="none" stroke="#205b59" stroke-width="4"/><rect x="-27" y="52" width="54" height="41" rx="7" fill="#205b59"/><path d="M-13 65L0 55L13 65V88H-13Z" fill="#ffdf9b"/><text y="84" font-size="22" fill="#272318">'+num+'</text></g>';
+  lessons[243].tip+='</p><details class="detail"><summary>絵札で練習 ｜ どこで、どのかばんを受け取る？</summary>'+
+    '<p>会場の入口で紙の引換証をもらいました。まず音だけで、預ける窓口と受け取る窓口を順に指してください。</p>'+
+    '<svg role="img" aria-label="入口の左にＡ、別の扉の横にＢ。引換証は６、左のかばんは９、右は６。" viewBox="0 0 340 134" style="width:100%;max-width:510px"><rect width="340" height="134" rx="12" fill="#f7f2e5"/><g text-anchor="middle" fill="#183935" font-size="14"><text x="84" y="23">入口</text><text x="250" y="23">扉</text><path d="M63 93V32H105V93M228 93V32H270V93" stroke="#94744d" fill="none" stroke-width="4"/><rect x="10" y="47" width="43" height="46" rx="5" fill="#c9e2da"/><rect x="284" y="47" width="43" height="46" rx="5" fill="#c9e2da"/><text x="31" y="75" font-size="19">A</text><text x="305" y="75" font-size="19">B</text><text x="167" y="23">引換証　٦</text>'+claimBag(135,'٩')+claimBag(196,'٦')+'<text x="135" y="115">左</text><text x="196" y="115">右</text></g></svg>'+
+    quiz(243,1,'① 最初はどこへ？','A。入口から見て左です。')+
+    quiz(243,7,'② 帰りも同じ場所？','B。laʔ を聞き落とさず、扉の横へ。')+
+    quiz(243,11,'③ 右と左、どちらを引き取る？','右の６。左は tisʕa「９」です。')+
+    quiz(243,0,'④ 入口で預かり所の場所を尋ねる。','maktab と il-amānāt を一息で。')+
+    quiz(243,6,'⑤ 同じ所で引き取れるか確かめる。','「ここから？」と尋ねます。')+
+    quiz(243,10,'⑥ 引換証と同じ番号ですね、と念を押す。','nafs の後の raʔm を、声門で一度切ります。')+
+    '</details><p><a class="textbtn" href="#travellisten/243">３問に挑戦</a>　<a class="textbtn" href="#lesson/137/8">番号が違ったら</a>　<a class="textbtn" href="#lesson/58/9">カイロの q と比べる</a>';
+  const copyScope={"ar":"السطر ده بسّ ولّا الصفحة كلّها؟","lat":"is-saṭr da bass walla ṣ-ṣafḥa kullaha?","wg":["定・行","この・男単","だけ","それとも","定・ページ","全部＝それ女単"]};
+  const scopeWords=wordParts(copyScope).map(w=>'<button type="button" dir="ltr" class="iw" data-act="wordAudio" data-lat="'+w.lat+'" data-rate="1"><bdi class="ia" lang="ar-EG" dir="rtl">'+w.ar+'</bdi><bdi class="ir">'+w.lat+'</bdi><span class="ik">'+Kana.html(w.lat)+'</span><span class="ig">'+w.gloss+'</span></button>').join('');
+  lessons[10].tip+='</p><details class="detail"><summary>控えを渡す前に ｜ 訂正した一行だけ？　ページ全体？</summary>'+
+    '<p>相手が控えを希望した場面です。削除した語と他の人のメモを除いた清書を示します。以下は調査者のカイロ口語の作例です。ノビーン語の回答は相手に委ねます。</p>'+
+    quiz(10,294,'① どの行を指しているか聞く。','本人が示すまで行を決めません。')+
+    '<p><b>② 自分で言う</b>　訂正した行を指でなぞり、次にページを囲みます。「この行だけですか、それともページ全部ですか」と尋ねてください。</p>'+
+    '<details class="detail"><summary>発話例を開く・語を押して聞く</summary><div class="inter several" dir="rtl">'+scopeWords+'</div><p>bass までで声を上げ、walla の後は下げます。saṭr は男性名詞なので da、ṣafḥa は女性名詞なので kullaha。語ごとに音を確かめ、最後に自分で一息で言いましょう。</p></details>'+
+    quiz(10,295,'③ 一行を選んだら、行の中に除きたい部分があるか聞く。','kullu はその行全体、guzʔ minnu はその一部。部分を選んだら両端を指してもらいます。')+
+    quiz(10,296,'④ 別の確認。全ページの読み上げを提案している？　控えの手渡しを提案している？','aʔra は読み上げの提案です。返事を待ち、控えの作成や外部への共有の許可とは分けましょう。')+
+    '<p>範囲が決まらなければ、控えはまだ渡しません。<a href="#lesson/10/291">希望の確認に戻る</a>　<a href="#lesson/10/293">辞退されたとき</a></p></details><p>';
   lessons[242].tip+='</p><details class="detail"><summary>写真台帳の照合 ｜ 写真10番と作業用コピー</summary><p>撮影時のメモは「北向き、印は物差しの左」。黒い丸と白黒の物差しに注目しましょう。図は教材用の作例です。</p>'+
     '<svg viewBox="0 0 320 140" style="width:100%;max-width:480px" role="img" aria-label="一枚目は黒丸が物差しの左上、二枚目は右上。上下は同じ。">'+scaleShot+'<g transform="translate(320 0) scale(-1 1)">'+scaleShot+'</g><g text-anchor="middle" font-size="16" fill="currentColor"><text x="76" y="129">一枚目</text><text x="244" y="129">二枚目</text></g></svg>'+
     quiz(242,0,'① 二枚のうちどちらが原版か尋ねます。','anhi を写真の前に置きます。')+
