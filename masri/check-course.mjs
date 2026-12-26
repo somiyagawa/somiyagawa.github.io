@@ -1431,7 +1431,7 @@ assert.equal(endlink(10),'nubia')
 assert.equal(less[11].cards.length,10)
 page='field';category=-3;query='';starOnly=false
 assert.equal(filtered().length,less.filter(l=>l.series==='coptic').reduce((sum,l)=>sum+l.cards.length,0))
-category=-2;assert.equal(filtered().length,325);for(const id of [308,307,306,305,304,303,302,301,300,299,298,297,296,295,294,293,292,291,290,289,288,287,286,285,284,283,282,281,280,279,278,277,276,275,274,273,272,271,270,269,268,267,266,265,264,263,262,261,260,259,258,257,256,255,254,253,252,251,250,249,248,247,246,245,244,243,242,241,240,239,238,237,236,235,234,233,232,231,230,229,228,227,226,225,224,223,222,221,220,219,218,217,216,215,214,213,212,211,210,209,208,207,206,205,204,203,202,201,200,199,198,197,196,195,194,193,192,191,190,189,188,187,186,185,184,183,182,181,180,179,178,177,176,175,174,173,172,171,170,169,168,167,166,165,164,163,162,161,160,159,158,157,156,155,154,153,152,151,150,149,148,147,146,145,144,143,140,137,134,131,128,125,122,119,116,113,110,107,104,101,98,96,94,90,86,82,78,74,70,66,62,58,54,50,46,42,38,34,30,26,22,19,13])assert(filtered().some(c=>c.id==="p10-"+id))
+category=-2;assert.equal(filtered().length,328);for(const id of [311,310,309,308,307,306,305,304,303,302,301,300,299,298,297,296,295,294,293,292,291,290,289,288,287,286,285,284,283,282,281,280,279,278,277,276,275,274,273,272,271,270,269,268,267,266,265,264,263,262,261,260,259,258,257,256,255,254,253,252,251,250,249,248,247,246,245,244,243,242,241,240,239,238,237,236,235,234,233,232,231,230,229,228,227,226,225,224,223,222,221,220,219,218,217,216,215,214,213,212,211,210,209,208,207,206,205,204,203,202,201,200,199,198,197,196,195,194,193,192,191,190,189,188,187,186,185,184,183,182,181,180,179,178,177,176,175,174,173,172,171,170,169,168,167,166,165,164,163,162,161,160,159,158,157,156,155,154,153,152,151,150,149,148,147,146,145,144,143,140,137,134,131,128,125,122,119,116,113,110,107,104,101,98,96,94,90,86,82,78,74,70,66,62,58,54,50,46,42,38,34,30,26,22,19,13])assert(filtered().some(c=>c.id==="p10-"+id))
 assert.equal(JSON.stringify(state),beforeNav)
 console.log('Coptic lesson menu, listening and separate categories passed')
 {
@@ -3641,7 +3641,7 @@ console.log('Coptic lesson menu, listening and separate categories passed')
  const original=JSON.stringify(state)
  assert.equal(digTalk(196),190);assert.equal(DATA.dialogues[190].turns.length,6);assert.deepEqual(less[196].listen.map(q=>q.answers[q.correct]),["司祭","挿入の条件","コンマ"]);for(const [id,j] of [[196,0],[196,4],[196,8],[10,153],[10,154],[10,155]])for(const rate of [1,0.68])assert(less[id].tip.includes('data-lat="'+less[id].cards[j].lat+'" data-rate="'+rate+'"'))
  const ids=digList()
- assert.deepEqual(ids,[12,13,14,36,41,49,57,66,69,84,85,88,91,94,97,100,103,106,109,112,115,118,121,124,127,130,133,134,135,138,141,144,147,150,153,156,159,162,165,168,171,174,177,180,183,184,185,186,187,188,189,190,191,192,195,197,200,203,206,209,212,215,218,221,224,227,230,233,236,239,242,245]);assert.equal(digTalk(165),159);assert.equal(less[165].cards.length,10);assert.equal(digTalk(69),63);assert.equal(less[69].cards.length,12);assert.equal(DATA.dialogues[63].turns.length,6);assert.equal(digTalk(66),60);assert.equal(less[66].cards.length,12);assert.equal(DATA.dialogues[60].turns.length,6);assert.equal(digTalk(57),51);assert.equal(less[57].cards.length,12);assert.equal(DATA.dialogues[51].turns.length,6);assert.equal(digTalk(49),43);assert.equal(less[49].cards.length,12);assert.equal(DATA.dialogues[43].turns.length,6);assert.equal(digTalk(41),35);assert.equal(less[41].cards.length,12);assert.equal(DATA.dialogues[35].turns.length,6);assert.equal(digTalk(36),30);assert.equal(less[36].cards.length,12);assert.equal(DATA.dialogues[30].turns.length,6)
+ assert.deepEqual(ids,[12,13,14,36,41,49,57,66,69,84,85,88,91,94,97,100,103,106,109,112,115,118,121,124,127,130,133,134,135,138,141,144,147,150,153,156,159,162,165,168,171,174,177,180,183,184,185,186,187,188,189,190,191,192,195,197,200,203,206,209,212,215,218,221,224,227,230,233,236,239,242,245,248]);assert.equal(digTalk(165),159);assert.equal(less[165].cards.length,10);assert.equal(digTalk(69),63);assert.equal(less[69].cards.length,12);assert.equal(DATA.dialogues[63].turns.length,6);assert.equal(digTalk(66),60);assert.equal(less[66].cards.length,12);assert.equal(DATA.dialogues[60].turns.length,6);assert.equal(digTalk(57),51);assert.equal(less[57].cards.length,12);assert.equal(DATA.dialogues[51].turns.length,6);assert.equal(digTalk(49),43);assert.equal(less[49].cards.length,12);assert.equal(DATA.dialogues[43].turns.length,6);assert.equal(digTalk(41),35);assert.equal(less[41].cards.length,12);assert.equal(DATA.dialogues[35].turns.length,6);assert.equal(digTalk(36),30);assert.equal(less[36].cards.length,12);assert.equal(DATA.dialogues[30].turns.length,6)
  assert.equal(digTalk(94),88);assert.equal(less[94].cards.length,12);assert.equal(DATA.dialogues[88].turns.length,6);assert(less[94].cards.every(c=>c.protagonist==='female'));
  assert.equal(digTalk(97),91);assert.equal(less[97].cards.length,12);assert.equal(DATA.dialogues[91].turns.length,6);assert(less[97].cards.every(c=>c.protagonist==='female'));assert.equal(DATA.dialogues[91].partner,"発掘現場の担当者（架空・保存修復担当者への連絡）");
  assert.equal(digTalk(100),94);assert.equal(less[100].cards.length,12);assert.equal(DATA.dialogues[94].turns.length,6);assert(less[100].cards.every(c=>c.protagonist==='female'));assert.equal(DATA.dialogues[94].partner,"発掘チームの記録担当者（架空・日報と翌日の予定）");
@@ -3853,6 +3853,20 @@ console.log('Coptic lesson menu, listening and separate categories passed')
  }
  console.log('Dig 70 and Nobiin review: new audio, answers, diagram, turns, 4 rows passed')
  assert(digHome().includes('#lesson/239/0') && digHome().includes('#talk/233') && digHome().includes('#diglisten/239'))
+ assert.equal(digTalk(248),242);assert.equal(DATA.dialogues[242].turns.length,6);assert.equal(less[248].cards.length,12)
+ assert.deepEqual(less[248].listen.map(q=>q.n),[3,7,9]);assert.deepEqual(less[248].listen.map(q=>q.answers[q.correct]),['似ている','確認が取れるまで','備考欄'])
+ assert(digHome().includes('#lesson/248/0') && digHome().includes('#talk/242') && digHome().includes('#diglisten/248'))
+ for(const [id,j] of [[248,3],[248,7],[248,9],[248,11],[10,309],[10,310],[10,311]])for(const rate of [1,0.68])assert(less[id].tip.includes('data-lat="'+less[id].cards[j].lat+'" data-rate="'+rate+'"'))
+ for(const c of [...less[248].cards,...less[10].cards.slice(309,312)]){
+   const words=lineWords(c,'major',true).split('class="iw"').slice(1)
+   assert.equal(words.length,c.wg.length)
+   for(const cell of words){const row=['ia','ir','ik','ig'].map(cls=>cell.indexOf('class="'+cls+'"'));assert(row.every((v,j)=>v>0&&(!j||v>row[j-1])))}
+   for(const lat of [c.lat,...wordParts(c).map(w=>w.lat)])assert.equal(window.CairoAudio[lat].length,2)
+ }
+ for(const [id,seq] of [[248,'yaʕni raʔm iṣ-ṣūra l-aṣliyya lissa miš maʕrūf'],[10,'tiḥibb aʕaddil is-saṭr da fi n-nusḫa lli ʕandak kamān']]){
+   for(const rate of [1,0.68])assert(less[id].tip.includes('data-sequence="'+seq+'" data-rate="'+rate+'"'))
+   for(const lat of seq.split(' '))assert.equal(window.CairoAudio[lat].length,2)
+ }
  assert.equal(digTalk(245),239);assert.equal(DATA.dialogues[239].turns.length,6);assert.equal(less[245].cards.length,12)
  assert.deepEqual(less[245].listen.map(q=>q.n),[5,9,11]);assert.deepEqual(less[245].listen.map(q=>q.answers[q.correct]),['写真７番','遺物番号','７番から印を拡大'])
  assert(less[245].tip.includes('data-ledger-check'));assert(less[10].tip.includes('ʔablaha'))

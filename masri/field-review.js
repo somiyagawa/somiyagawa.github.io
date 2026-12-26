@@ -448,6 +448,29 @@
     const pick=e.target.closest('[data-reply283]');
     if(pick)pick.closest('[data-choose283]').querySelector('output').textContent=pick.dataset.reply283;
   });
+  // 285 • Compare the two kinds of evidence before entering the source number.
+  const [source285,copy285]=[{"ar":"يعني رقم الصورة الأصلية لسّه مش معروف؟","lat":"yaʕni raʔm iṣ-ṣūra l-aṣliyya lissa miš maʕrūf?","wg":["つまり","番号","定・写真","定・元の・女単","まだ","否定","判明済み・男単"]},{"ar":"تحبّ أعدّل السطر ده في النسخة اللي عندك كمان؟","lat":"tiḥibb aʕaddil is-saṭr da fi n-nusḫa lli ʕandak kamān?","wg":["望む・あなた男単","訂正する・私","定・行","この・男単","〜で","定・控え","関係詞","手元に＝あなた男単","〜も"]}];
+  lessons[248].tip+='</p><details class="detail"><summary>写真台帳に７番と書いてよい？</summary>'+
+    '<p>拡大画像 B と写真７番の印を見比べています。返事のうち、特に bass の前後に注意してください。</p>'+
+    quiz(248,3,'① どこまで分かりましたか。','似ているという観察は残せます。元写真との対応は未確認です。')+
+    quiz(248,7,'② いつまで待ちますか。','期限は確認が取れるまで。新しい手掛かりはまだありません。')+
+    quiz(248,9,'③ 疑問符の行き先は？','番号の欄と備考の欄を使い分けましょう。')+
+    choices283('B の元写真番号欄と備考欄に何を書きますか。',[['７ ／ 確定','７は似ている候補です。担当者は証拠が足りないと言いました。'],['０ ／ 不明','０も番号の一つに見えます。この台帳では番号欄を空けます。'],['空欄 ／ 元写真は７？','正解。候補と確定番号を区別できました。']])+
+    '<p>「つまり、元の写真の番号はまだ分からないんですね」と声に出しましょう。</p><details><summary>復唱例と語ごとの音声</summary>'+speakBack(source285)+
+    '<p>「元の」は女性名詞 ṣūra に合わせて l-aṣliyya。「分かっていない」の主語は男性名詞 raʔm なので maʕrūf です。raʔm では声門を閉じ、il-qāhira「カイロ」の q では舌の奥を使います。どちらも子音です。</p></details>'+
+    quiz(248,11,'④ 今なら疑問符を消せますか。','返事は laʔ。まだ消せません。')+
+    '<details><summary>翌日、作業記録が見つかったら</summary>'+
+    choices283('練習用の作業記録には「写真９番の印を切り出して B を作成」とあり、担当者とも照合できました。元写真番号は？',[['７番','見た目からの推測でした。作業記録で B の作成元を確認しましょう。'],['９番','正解。元写真欄に９を記入し、備考には照合先と訂正の経緯を残します。'],['空欄のまま','今回は B の元が記録に明記され、担当者とも確認済みです。']])+
+    '</details></details><p><a class="textbtn" href="#lesson/245/0">第72課で確定例を復習</a>　<a class="textbtn" href="#diglisten/248">聞き取り３問</a>　<a class="textbtn" href="#sounds/0">q と ʔ</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>手渡した控えにも訂正を入れますか</summary>'+
+    '<p>前回の空欄を一緒に確認し、調査メモの一行を直しました。ここで練習するのはカイロ口語の相談と指示の聞き取りです。会話は架空で、ノビーン語の回答や実在の協力者の発言を含みません。</p>'+
+    quiz(10,309,'① 紙が２枚あります。何を確認しますか。','訂正の前か後か。指さして確認します。')+
+    '<p>男性１人に「お手元の控えでも、この行を直しましょうか」と尋ねてください。</p><details><summary>提案例と語ごとの音声</summary>'+speakBack(copy285)+
+    '<p>lli ʕandak が「あなたの手元にある」と控えを限定し、kamān が「こちらも」を加えます。aʕaddil の ʕ は喉を狭めたまま声を出します。許可が出るまでは書き込みません。</p></details>'+
+    quiz(10,310,'② 次は指示を聞く側です。何を直しますか。','文末の bass は「だけ」。提案の aʕaddil と指示の ʕaddil も聞き比べましょう。')+
+    choices283('この指示で訂正する範囲は？',[['手元の控えだけ','正解。指定された行を確かめ、控えだけを直します。'],['音声や原記録も','控えに範囲が限定されています。録音の編集や共有の許可は含みません。']])+
+    quiz(10,311,'③ いつ見直しますか。','帰る前。ʔabl ma のあとに動作を続けます。')+
+    '<p>語形の確認　<a href="https://yaanieh.com/word/addil/">訂正する</a>・<a href="https://yaanieh.com/word/ragaa/">見直す</a>・<a href="https://yaanieh.com/word/abl/">前</a></p></details><p><a class="textbtn" href="#lesson/10/306">空欄を残す相談へ</a>　<a class="textbtn" href="#lesson/10/309">控えの確認を復習</a>';
   // 284 • Record only the fields supported by the conversation.
   const [folioCheck,blankCheck]=[{"ar":"يعني الصورة رقم عشرين، ورقم الورقة تمانية؟","lat":"yaʕni iṣ-ṣūra raʔm ʕišrīn, wi-raʔm il-waraʔa tamānya?","wg":["つまり","定・画像","番号","二十","そして＝番号","定・葉","八"]},{"ar":"نراجع الجزء ده سوا بعدين ولّا أدّيك النسخة كده؟","lat":"nirāgiʕ il-guzʔ da sawa baʕdēn walla addīk in-nusḫa kida?","wg":["確認する・私たち","定・部分","この・男単","一緒に","後で","それとも","渡す・私＝あなた男単に","定・控え","このまま"]}];
   const field284=(name,options)=>'<label style="display:grid;gap:.3em">'+name+'<select style="font:inherit;padding:.45em;border:1px solid currentColor;border-radius:8px;background:#fff;color:#22343d">'+['選択',...options].map(o=>'<option>'+o+'</option>').join('')+'</select></label>';
