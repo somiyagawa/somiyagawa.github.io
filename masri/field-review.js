@@ -448,6 +448,41 @@
     const pick=e.target.closest('[data-reply283]');
     if(pick)pick.closest('[data-choose283]').querySelector('output').textContent=pick.dataset.reply283;
   });
+  // 284 • Record only the fields supported by the conversation.
+  const [folioCheck,blankCheck]=[{"ar":"يعني الصورة رقم عشرين، ورقم الورقة تمانية؟","lat":"yaʕni iṣ-ṣūra raʔm ʕišrīn, wi-raʔm il-waraʔa tamānya?","wg":["つまり","定・画像","番号","二十","そして＝番号","定・葉","八"]},{"ar":"نراجع الجزء ده سوا بعدين ولّا أدّيك النسخة كده؟","lat":"nirāgiʕ il-guzʔ da sawa baʕdēn walla addīk in-nusḫa kida?","wg":["確認する・私たち","定・部分","この・男単","一緒に","後で","それとも","渡す・私＝あなた男単に","定・控え","このまま"]}];
+  const field284=(name,options)=>'<label style="display:grid;gap:.3em">'+name+'<select style="font:inherit;padding:.45em;border:1px solid currentColor;border-radius:8px;background:#fff;color:#22343d">'+['選択',...options].map(o=>'<option>'+o+'</option>').join('')+'</select></label>';
+  const folio284='<fieldset style="min-width:0;border:1px solid #96805e;border-radius:12px;padding:.9em" data-folio284><legend>閲覧メモ　IMG_020.tif</legend>'+
+    '<div style="display:flex;gap:.7em;flex-wrap:wrap;margin-bottom:.8em">'+field284('画像番号',['8','20'])+field284('葉番号',['8','20'])+field284('面',['r（表）','v（裏）'])+'</div>'+
+    '<button class="soft" type="button" data-mark284>対応を確認</button> <button type="button" class="textbtn" data-clear284>もう一度</button><output aria-live="polite" style="display:block;padding-top:.6em"></output></fieldset>';
+  document.addEventListener('click',e=>{
+    const btn=e.target.closest('[data-mark284],[data-clear284]');
+    if(!btn)return;
+    const box=btn.closest('[data-folio284]'),fields=Array.from(box.querySelectorAll('select')),output=box.querySelector('output');
+    if(btn.hasAttribute('data-clear284')){fields.forEach(el=>el.selectedIndex=0);output.textContent='';return}
+    const [image,leaf,side]=fields.map(el=>el.value);
+    output.textContent=[image,leaf,side].includes('選択')?'３欄を選んでから照合します。':
+      image!=='20'?'画像欄には ʕišrīn に当たる数字を入れます。':
+      leaf!=='8'?'葉番号は il-waraʔa の後で確認します。２つ目の音声を聞き直しましょう。':
+      side!=='v（裏）'?'wišš と ḍahr のどちらが聞こえましたか。手の甲を裏に見立てます。':
+      '正解。IMG_020.tif は画像20番、第８葉裏（8v）。ファイル名は元のまま、対応表にこの組を記録します。';
+  });
+  lessons[247].tip+='</p><details class="detail"><summary>音声を聞いて画像と葉を照合する</summary>'+
+    '<p>この架空の閲覧室では、１葉の表を r（recto）、裏を v（verso）とメモします。これは目録用の略号です。画面上の左右から表裏を決めず、担当者の答えを聞いて下の３欄を埋めましょう。</p>'+
+    quiz(247,3,'① 画像の番号を聞く','ファイル名の数字と照合します。')+quiz(247,5,'② 写本の葉を聞く','紙１枚を１葉と数え、表と裏には同じ番号を使います。')+
+    quiz(247,7,'③ どの面かを聞く','面を表す１語目に集中します。')+folio284+
+    '<details><summary>画像と葉の番号を一息で復唱する</summary><p>「つまり画像は20番で、葉番号は８ですね」。まず自分で言い、語ごとの音声で確かめてください。</p>'+speakBack(folioCheck)+'</details>'+
+    quiz(247,11,'④ 名前を変えてよい？','ここでの指示は元の名前を保つことです。')+
+    choices283('別の画像 IMG_008.tif はファイル名しか確認できません。葉の欄には何を残しますか。',[['8r','008 は画像の識別番号です。葉も表裏も確かめられません。'],['8v','先ほどの画像20番と同じ葉だという根拠がありません。'],['未確認','正解。葉と面は保留し、目録や担当者に確認します。']])+
+    '</details><p><a class="textbtn" href="#lesson/217/0">番号の聞き分け</a>　<a class="textbtn" href="#lesson/226/0">表裏の記号</a>　<a class="textbtn" href="#copticlisten/247">聞き取り３問</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>空欄を後で確かめるか、控えをそのまま渡すか</summary>'+
+    '<p>前回聞き取れなかった１か所を残して、清書が終わりました。調査者のカイロ口語による作例です。ノビーン語の語形や協力者の返答は補っていません。</p>'+
+    quiz(10,306,'① 空欄にするか相談する。','ḫāna と fāḍya の両方が女性形です。')+
+    '<p>「この部分を後で一緒に確認しますか、それともこのまま控えをお渡ししましょうか」と提案してください。</p>'+
+    '<details><summary>言い方と語ごとの音声</summary>'+speakBack(blankCheck)+'<p>baʕdēn で上げ、walla の後は kida で下げます。男性１人に手渡す提案が addīk。どちらも希望しない場合は進めません。</p></details>'+
+    quiz(10,307,'② 一緒に見直すことになった場合。約束の時間に何と言う？','maʕ baʕḍ が「一緒に」です。')+
+    quiz(10,308,'③ その場で手渡せない場合。どんな提案が聞こえますか。','-lak が送付先です。手渡しの了承と、送ってよいという了承は分けます。')+
+    choices283('控えの手渡しだけを希望されたら？',[['後で送る','送付は別の提案です。本人の意向を確認しましょう。'],['空欄のまま手渡す','正解。本人が希望した範囲を確かめ、空欄を推測で埋めずに渡します。']])+
+    '</details><p><a class="textbtn" href="#lesson/10/304">不明瞭な箇所の相談</a>　<a class="textbtn" href="#lesson/10/306">３枚を復習</a>';
   lessons[246].tip+='</p><details class="detail"><summary>地図と音声で迎えの車を探す</summary>'+
     '<p>ラシードを舞台にした架空の地図です。下の通りに面した３か所から、音声を頼りに乗車地点を選んでください。答えの欄は選んだ後で開きます。</p>'+map283+
     quiz(246,3,'① 門の前で待つ？','ʔuddām は語頭の ق を声門で閉じます。地名 il-qāhira の q は舌の後部で閉じます。両方とも子音を発音します。')+
