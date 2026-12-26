@@ -2,11 +2,21 @@
 (() => {
   const lessons = DATA.lessons;
   function quiz(i,j,prompt,answer) {
-    const card=lessons[i].cards[j], lat=card.lat.split(' '), ar=card.ar.split(' ');
+    const card=lessons[i].cards[j], lat=card.readings||card.lat.split(' '), ar=card.ar.split(' ');
     const hear=(rate,label)=>'<button type="button" class="soft voice" data-act="play" data-lat="'+card.lat+'" data-rate="'+rate+'">'+label+'</button>';
     const words=ar.map((w,k)=>'<span class="iw" dir="ltr" style="display:inline-flex;flex-direction:column;align-items:center"><span class="ia" lang="ar-EG" dir="rtl">'+w+'</span><span class="ir">'+lat[k]+'</span><span class="ik">'+Kana.html(lat[k])+'</span><span class="ig">'+card.wg[k]+'</span></span>').join('');
     return '<section style="padding:1em 0;border-top:1px solid #887e6433"><b>'+prompt+'</b><div class="line">'+hear(1,'聞く')+hear(0.68,'ゆっくり')+'</div><details class="detail"><summary>答えと読みを確認</summary><div dir="rtl" style="display:flex;flex-wrap:wrap;gap:.55em;padding:.7em 0">'+words+'</div><strong>'+card.ja+'</strong><p>'+answer+'</p><a class="textbtn" href="#lesson/'+i+'/'+j+'">例文を復習する</a></details></section>';
   }
+  // Keep article contractions aligned even when the printed words join in speech.
+  DATA.sounds[0].how += '</p><h3>ق はいつ q と読む？</h3>'+
+    '<p><b>① まず、つづりと読みを分ける。</b> Al-Qāhira は標準語形のローマ字表記。この地名はカイロ口語でも <b>il-qāhira</b> と q を保ちます。fi l-qāhira「カイロで」では前の母音に続く冠詞の i が落ち、l と q は両方残ります。大文字の Q も小文字の q も同じ音です。</p>'+
+    '<p><b>② 単語と一緒に覚える。</b>「言った」「コーヒー」「列車」は ʔ、「カイロ」「辞書」は q。文字の位置や固有名詞かどうかだけでは決まりません。カナの左肩の q は奥で閉じる合図、ʔ は声門で切る合図。ʕ は喉を狭めて声を通す別の音です。</p>'+
+    '<p><b>③ 使う場面もメモする。</b> 改まった語や専門語では q も聞かれます。教材では「報告書」を会話で taʔrīr、研究語彙で taqrīr と練習します。「小片」は会話で ʔiṭʕa、資料には qiṭʕa もあります。上エジプトの一部では g も聞かれます。調査では、話者が自発的に言った形と読み上げた形を別々に記録しましょう。ここで聞くのは調査に使うカイロ口語です。';
+  DATA.sounds[0].practice += '</p><h3>耳で確かめる</h3><p>答えを開く前に、舌の奥で閉じる位置を指で一度たたきましょう。教材用の作例です。</p>'+
+    quiz(58,9,'①「列車」「カイロ」「～の前に」のうち、q が聞こえるのは？','真ん中の lil-qāhira。ʔaṭr と ʔabl はどちらも声門で始まります。次は「カイロ行きの列車」だけ切り出して言ってみましょう。')+
+    quiz(6,3,'② カイロでの言い方を尋ねます。q が先？　ʔ が先？','地名の q が先で、動詞 biyʔūlu の ʔ が後です。これは調査者のエジプト・アラビア語で、ノビーン語の回答は含みません。')+
+    '<details class="detail"><summary>読みを確かめる資料</summary><p><a href="https://www.danielpipes.org/books/an-arabists-guide-to-egyptian-colloquial.pdf#page=9" target="_blank" rel="noreferrer">Pipes, An Arabist’s Guide to Egyptian Colloquial, p. 2</a> の q 保持語表。口語の個別例は Yaani Eh の <a href="https://yaanieh.com/word/el-qahira/">カイロ</a>、<a href="https://yaanieh.com/word/atr/">列車</a>、<a href="https://yaanieh.com/word/ahwa/">コーヒー</a> と <a href="https://www.learnegyptian.com/lessons/105-first-second-third/">Learn Egyptian の piece</a> を参照。各資料の表記を教材の記号に合わせています。</p></details><p>仕上げに、二つの問いを自分の声で録って聞き返しましょう。';
+  for(const i of [6,32,42,58,195,228])lessons[i].tip+=' <a class="textbtn" href="#sounds/0">ق の読み方と聞き比べ ｜ q と ʔ</a>';
   const field='</p><details class="detail"><summary>聞き取りと復唱 ｜ 誰が言い直す？</summary><p>ノビーン語の語を含む文を聞いたところです。使える場面を聞く前に、聞き取った形を確かめましょう。下の音声は調査用のカイロ口語の作例です。</p>'+
   quiz(3,4,'① 言い直すのは調査者？　女性の協力者？','協力者です。tiʔulīha の長い ī は女性一人に頼む手がかり。最後の -ha は言い直してほしい語を受けます。')+
   quiz(3,3,'② 同じ語を男性一人に頼むなら？　先に自分で言い、音声と比べます。','tiʔulha には先ほどの ī がありません。聞き手が男性でも「その語」kilma を指す -ha は残ります。')+
@@ -402,7 +412,7 @@
   lessons[195].tip+='</p><details class="detail"><summary>二枚の記録札で発話する ｜ 観察と推定</summary><p>架空の封泥小片を表裏に分け、直接見えることは観察札、解釈は「可能性」の札に置きます。実物の同定と処置は現場の専門家に確認します。</p>'+
     quiz(195,0,'① 表面に印章の痕が見えるか尋ねます。','ʔasar ḫitm は痕の呼称。印章本体と決めつけません。')+
     quiz(195,4,'② くぼんだ線だけを観察欄に記すか確認します。','ḫaṭṭ ġāṭis が観察、紐痕は別の可能性欄です。')+
-    quiz(195,10,'③ 小片そのものを印章と呼ぶか尋ねます。','専門家の確認前は giṭʕit ṭīna ʕalēha ʔasar ḫitm と暫定記録します。')+
+    quiz(195,10,'③ 小片そのものを印章と呼ぶか尋ねます。','専門家の確認前は ʔiṭʕit ṭīna ʕalēha ʔasar ḫitm と暫定記録します。')+
     '<details class="detail"><summary>答え合わせ</summary><p>表面には不完全な印影、裏面にはくぼんだ線が見えます。紐の痕は mumkin yikūn で推定と明示し、欠けた図形は補描しません。</p></details></details><p><a class="textbtn" href="#diglisten/195">観察と推定を聞き分ける</a>　<a class="textbtn" href="#lesson/192/0">箱と鍵の引継ぎを復習</a>　<a class="textbtn" href="#dig">発掘編に戻る</a>';
   const readRecord='</p><details class="detail"><summary>保存前の読み上げ ｜ 選択だけを確認する</summary><p>飛ばした質問を次回も除外するか、後で再相談するか、その選択だけを保存する場面です。調査者のカイロ口語のみを練習し、ノビーン語の返答や理由は想定しません。</p>'+
     quiz(10,150,'① 保存前に書いた内容を読み上げるか尋ねます。','aʔra lak で本人に読み上げる提案。返事を待ちます。')+
