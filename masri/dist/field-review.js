@@ -423,6 +423,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[235].tip+='</p><details class="detail"><summary>電話で確認する3問 ｜ 返事を先取りしない</summary><p>机に受付票と写本のメモを置きます。受領ならトレイ、審査中なら虫眼鏡、閲覧可なら開いた本を描きましょう。</p>'+
+    quiz(235,2,'① 受け取ったそうです。承認されたか、まだかを聞きましょう。','申請を ʕalēh で受け、walla lissa と続けます。')+
+    quiz(235,6,'② 後日、受付番号5を伝え、返事が来たか聞きます。','電話をかけ直すので tāni。返事の有無は fīh で尋ねます。')+
+    quiz(235,10,'③ 閲覧の許可が出ました。撮影もできるか確認しましょう。','許可の名詞 muwāfaʔa と文末の kamān を使います。')+
+    '</details><p><a class="textbtn" href="#copticlisten/235">返事を聞き分ける</a>　<a class="textbtn" href="#quest/pictures">申請の絵札へ</a>　<a class="textbtn" href="#lesson/232/0">二つの番号を復習</a>　<a class="textbtn" href="#sounds/0">q と ʔ</a>';
+  lessons[232].tip+='</p><p><a class="textbtn" href="#lesson/235/0">受付番号で審査状況を問い合わせる</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>読み合わせ ｜ 指した語を含める？</summary><p>続けたいという返事を得てから、語を一つ指します。①の返事に合わせて②か③を選びます。調査者が使うカイロ口語の作例です。ノビーン語の回答は含みません。</p>'+
+    quiz(10,270,'① この語からか、次の語からかを尋ねる。','walla で指を次の語へ移します。')+
+    quiz(10,271,'② 指した語も読むか確かめる。','声門を閉じる aʔra で始め、kamān を添えます。')+
+    quiz(10,272,'③ 指した語を飛ばすと理解したら、読み始める前に言い直す。','asīb と abdaʔ で、飛ばす語と開始位置を伝えます。')+
+    '</details><p><a class="textbtn" href="#lesson/10/270">指した語からの再開</a>　<a class="textbtn" href="#lesson/10/267">行の選択を復習</a>';
   lessons[234].tip+='</p><details class="detail"><summary>車のそばで ｜ 声に出す3問</summary><p>見本を聞く前に、手帳に描いた印を指して尋ねましょう。</p>'+
     quiz(234,2,'① 集合時刻を聞いたら、次は場所だけを尋ねる。','動詞の後に fēn。')+
     quiz(234,4,'② 車がいつ出発するかを尋ねる。','車は女性名詞。hatitḥarrak と imta をつなげる。')+
