@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[232].tip+='</p><details class="detail"><summary>窓口で言ってみる ｜ 3問</summary><p>数字を書いた二枚の紙を用意して、見本を聞く前に話しましょう。</p>'+
+    quiz(232,4,'① 受付番号はどこを見れば分かるか尋ねる。','alāʔi で始めて fēn で終える。')+
+    quiz(232,8,'② 写本を先に話題にし、番号を聞き直す。','写本を -u で受ける。')+
+    quiz(232,10,'③ 電話でどちらの番号を伝えるか確かめる。','lamma で場面、anhi で選択。')+
+    '</details><p><a class="textbtn" href="#copticlisten/232">二つの番号を聞き分ける</a>　<a class="textbtn" href="#quest/pictures">受付票と写本の絵札へ</a>　<a class="textbtn" href="#lesson/229/0">旧番号から現番号への訂正を復習</a>';
+  lessons[229].tip+='</p><p><a class="textbtn" href="#lesson/232/0">提出した後、受付番号を尋ねる</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>読み合わせ ｜ 誰が先に読む？</summary><p>一緒に読むことを希望されたら、①の返事を待ち、②か③へ。中止もできます。調査者のカイロ口語の作例のみで、ノビーン語の回答は含みません。</p>'+
+    quiz(10,261,'① ご本人が先に読むか、自分が読むかを尋ねる。','inta と ana の二択を walla でつなぐ。')+
+    quiz(10,262,'② ご本人が読む場合、自分は聞くだけにするか尋ねる。','自分の耳を指し asmaʕ。')+
+    quiz(10,263,'③ 自分が読む場合、読み上げを聞きたいか確認する。','tismaʕni と w-ana を続ける。')+
+    '</details><p><a class="textbtn" href="#lesson/10/261">読む人を選ぶ</a>　<a class="textbtn" href="#lesson/10/258">再提示の許可から復習</a>';
   lessons[231].tip+='</p><details class="detail"><summary>電話の練習 ｜ 見本を聞く前に言う3問</summary><p>入口と出口の札を机に置き、電話をかけるつもりで答えましょう。</p>'+
     quiz(231,2,'① 運転手に「入口ですか、出口ですか」と聞き返す。','選択肢の間は walla。語末の l と g を区別する。')+
     quiz(231,6,'② 外にいると伝え、自分が入口に行くか尋ねる。','外は barra。移動先は lil- で。')+
