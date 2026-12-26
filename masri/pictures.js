@@ -248,7 +248,13 @@ const PictureGames=(()=>{
  [135,232,10,'電話でどちらの番号を伝えるか聞く','lamma と anhi。'],
  [136,10,261,'どちらが先に読むか相談する','inta と ana、間に walla。'],
  [137,10,262,'自分は聞くだけにするか尋ねる','asmaʕ の後に bass。'],
- [138,10,263,'自分の読み上げを聞きたいか尋ねる','tismaʕni の後に w-ana。']
+ [138,10,263,'自分の読み上げを聞きたいか尋ねる','tismaʕni の後に w-ana。'],
+ [139,233,0,'写真7が遺物全体の写真か尋ねる','最後に kullaha。'],
+ [140,233,4,'最初の写真で印の位置を尋ねる','il-ʕalāma di と指す。'],
+ [141,233,10,'両方の写真の遺物番号が4か確かめる','最後に二枚を -ēn で。'],
+ [142,10,264,'行ごとに止めるか最後まで読むかを聞く','kull saṭr と lil-āḫir。'],
+ [143,10,265,'ここで止めるか聞く','aʔaf と場所の二語。'],
+ [144,10,266,'続けるかここまでで十分か相談する','kifāya kida を後半に。']
  ];
  const key='masri.pictures.v1',byLat=lat=>vocab.find(c=>c.lat===lat);
  const noun=i=>byLat(ids[i]), feminine=[1,2,6,8,9,14,15,16,17,18,20,21,24,25,26,27,35];
@@ -409,7 +415,16 @@ const PictureGames=(()=>{
   const art=[ticket+number('?'),book+number('?'),'<rect x="35" y="5" width="50" height="86" rx="8" fill="#83d9cb"/><rect x="40" y="16" width="40" height="60" fill="white"/><circle cx="60" cy="83" r="2"/>'+number('?'),people+number('?')+'<path d="M23 20H97M34 9L23 20 34 31M86 9L97 20 86 31" fill="none" stroke-width="4"/>',ear,people+'<path d="M37 40Q48 50 37 60M47 33Q64 50 47 67M58 26Q81 50 58 74" fill="none" stroke-width="4"/>',ticket+number('5'),book+number('9')];
   return '<svg class="picArt" viewBox="0 0 120 96" role="img" aria-label="'+title+'" fill="#173e47" stroke="#173e47" stroke-width="2" text-anchor="middle" stroke-linejoin="round">'+art[i-133]+'</svg>';
  }
- const face=i=>i>=133&&i<=138?numberCue(i):i>=127&&i<=132?gateCue(i):i>=121&&i<=126?depthCue(i):i>=115&&i<=120?shelfCue(i):i>=109&&i<=114?trainCue(i):i>=103&&i<=108?logCue(i):i>=97&&i<=102?sideCue(i):i>=91&&i<=96?nightCue(i):i>=85&&i<=90?photoLogCue(i):i>=79&&i<=84?folioCue(i):i>=73&&i<=78?ticketCue(i):i>=67&&i<=72?ledgerCue(i):i>=61&&i<=66?marginCue(i):i>=55&&i<=60?libraryCue(i):i>=49&&i<=54?receiptCue(i):i>=43&&i<=48?pickupCue(i):i>=37&&i<=42?fieldCue(i):i===36?'<svg class="picArt" viewBox="0 0 120 96" role="img" aria-label="印影の残る粘土の小片"><path d="M10 43L30 15 76 9 110 33 97 69 46 85 16 69Z" fill="#ce8052" stroke="#5f3926" stroke-width="3"/><g fill="none" stroke="#7b3925" stroke-width="4"><ellipse cx="53" cy="43" rx="25" ry="22"/><path d="M33 45Q53 13 69 45L43 57 38 35M77 51l23-14M74 60l23-15"/></g></svg>':draw(ids[i],noun(i).ja), sound=c=>'<div class="pgSound">'+pacePlay(c.lat,'聞く')+'</div>';
+ function detailCue(i){
+  const title=['写真7の全景','印の位置','二枚とも4番？','一行ずつか最後までか','ここで停止','続けるか終えるか','破片全体','山形の印だけ'][i-139];
+  const label=t=>'<text x="60" y="60" font-size="29" stroke="none" font-weight="bold">'+t+'</text>';
+  const whole='<rect x="3" y="4" width="114" height="88" rx="7" fill="#f9e2bd"/><path d="M12 25Q52 35 98 11L110 55 75 85 35 76Z" fill="#ac5031"/><path d="M16 33Q52 44 101 19M74 42L82 36 90 42M74 50L82 44 90 50" stroke="#ffefcf" stroke-width="3" fill="none"/>';
+  const zoom='<rect x="4" y="4" width="112" height="88" rx="7" fill="#ac5031"/><path d="M26 47L60 20 94 47M26 77L60 50 94 77" fill="none" stroke="#ffefcf" stroke-width="9"/>';
+  const page='<rect x="21" y="4" width="78" height="88" rx="6" fill="#fff6e3"/><path d="M31 19H87M31 30H78M31 41H84M31 52H70M31 63H85M31 74H65" stroke-width="3"/>';
+  const art=[whole+'<circle cx="51" cy="50" r="19" fill="white"/>'+label('7').replace('60" y','51" y'),whole+'<circle cx="82" cy="43" r="18" fill="none" stroke-width="4" stroke="#02816d"/>','<g transform="scale(.49)">'+whole+'</g><g transform="translate(60 0) scale(.49)">'+zoom+'</g><g transform="translate(0 23)">'+label('4?')+'</g>',page+'<path d="M108 12V83M100 73L108 83 116 73M8 15V30M8 44V59" stroke="#087663" fill="none" stroke-width="5"/>',page+'<circle cx="85" cy="42" r="18" fill="#a73624"/><path d="M80 33V51M90 33V51" stroke="white" stroke-width="6"/>',page+'<rect x="16" y="22" width="88" height="50" fill="#8bdcca" rx="5"/>'+label('▶ ? ■'),whole,zoom];
+  return '<svg class="picArt" viewBox="0 0 120 96" role="img" aria-label="'+title+'" fill="#173e47" stroke="#173e47" stroke-width="2" text-anchor="middle" stroke-linejoin="round">'+art[i-139]+'</svg>';
+ }
+ const face=i=>i>=139&&i<=144?detailCue(i):i>=133&&i<=138?numberCue(i):i>=127&&i<=132?gateCue(i):i>=121&&i<=126?depthCue(i):i>=115&&i<=120?shelfCue(i):i>=109&&i<=114?trainCue(i):i>=103&&i<=108?logCue(i):i>=97&&i<=102?sideCue(i):i>=91&&i<=96?nightCue(i):i>=85&&i<=90?photoLogCue(i):i>=79&&i<=84?folioCue(i):i>=73&&i<=78?ticketCue(i):i>=67&&i<=72?ledgerCue(i):i>=61&&i<=66?marginCue(i):i>=55&&i<=60?libraryCue(i):i>=49&&i<=54?receiptCue(i):i>=43&&i<=48?pickupCue(i):i>=37&&i<=42?fieldCue(i):i===36?'<svg class="picArt" viewBox="0 0 120 96" role="img" aria-label="印影の残る粘土の小片"><path d="M10 43L30 15 76 9 110 33 97 69 46 85 16 69Z" fill="#ce8052" stroke="#5f3926" stroke-width="3"/><g fill="none" stroke="#7b3925" stroke-width="4"><ellipse cx="53" cy="43" rx="25" ry="22"/><path d="M33 45Q53 13 69 45L43 57 38 35M77 51l23-14M74 60l23-15"/></g></svg>':draw(ids[i],noun(i).ja), sound=c=>'<div class="pgSound">'+pacePlay(c.lat,'聞く')+'</div>';
  const tile=(a,v,t,cl='',attrs='')=>`<button type="button" data-act="picture" data-op="${a}" data-v="${v}" class="pgBtn ${cl}" ${attrs}>${t}</button>`;
  const thumb=i=>`<span class="pgThumb">${face(i)}</span>`;
  const bare=i=>ar(esc(noun(i).ar));
@@ -438,6 +453,9 @@ const PictureGames=(()=>{
  <div class="pgTrack">${tile('photoStart',3,ic('play')+'手前？ 奥？　写真の位置を聞く4問')}</div>
  <div class="pgTrack">${tile('photoStart',4,ic('play')+'入口？ 出口？　電話で聞き分ける4問')}</div>
  <div class="pgTrack">${tile('photoStart',5,ic('play')+'受付票？ 写本？　番号を聞く4問')}</div>
+ <div class="pgTrack">${tile('photoStart',6,ic('play')+'全景？ 部分拡大？　写真台帳の4問')}</div>
+ <div class="pgTrack">${tile('track',73,ic('mic')+'発掘の3問　全景と部分拡大')}</div>
+ <div class="pgTrack">${tile('track',74,ic('mic')+'写しの3問　読むのを止める位置')}</div>
  <div class="pgTrack">${tile('track',71,ic('mic')+'窓口の3問　受付番号と写本番号')}</div>
  <div class="pgTrack">${tile('track',72,ic('mic')+'写しの3問　読み手を決める')}</div>
  <div class="pgTrack">${tile('track',69,ic('mic')+'合流の3問　アシュートの帰りの車')}</div>
@@ -544,7 +562,7 @@ const PictureGames=(()=>{
   let pool=pickMode(deck,m);
   if(targets||pool.length<3)pool=pickMode(6,m);
   let order=targets||mix(pool).sort((a,b)=>Number(log[ids[b]]===-1&&m!==9)-Number(log[ids[a]]===-1&&m!==9)).slice(0,6);
-  if(m===9&&!targets)order=[...mix([0,1,2,3,19,20,21,37,38,39,55,56,57,73,74,75,91,92,93,109,110,111,127,128,129,145,146,147,163,164,165,181,182,183,205,206,207,223,224,225]).slice(0,2),...mix([4,5,6,7,31,32,33,49,50,51,61,62,63,79,80,81,97,98,99,115,116,117,133,134,135,151,152,153,169,170,171,193,194,195,211,212,213,229,230,231]).slice(0,1),...mix([8,9,10,25,26,27,43,44,45,67,68,69,85,86,87,103,104,105,121,122,123,139,140,141,157,158,159,175,176,177,187,188,189,199,200,201,217,218,219]).slice(0,1),...mix([11,12,13,14,15,16,17,18,22,23,24,28,29,30,34,35,36,40,41,42,46,47,48,52,53,54,58,59,60,64,65,66,70,71,72,76,77,78,82,83,84,88,89,90,94,95,96,100,101,102,106,107,108,112,113,114,118,119,120,124,125,126,130,131,132,136,137,138,142,143,144,148,149,150,154,155,156,160,161,162,166,167,168,172,173,174,178,179,180,184,185,186,190,191,192,196,197,198,202,203,204,208,209,210,214,215,216,220,221,222,226,227,228,232,233,234]).slice(0,2)];
+  if(m===9&&!targets)order=[...mix([0,1,2,3,19,20,21,37,38,39,55,56,57,73,74,75,91,92,93,109,110,111,127,128,129,145,146,147,163,164,165,181,182,183,205,206,207,223,224,225]).slice(0,2),...mix([4,5,6,7,31,32,33,49,50,51,61,62,63,79,80,81,97,98,99,115,116,117,133,134,135,151,152,153,169,170,171,193,194,195,211,212,213,229,230,231]).slice(0,1),...mix([8,9,10,25,26,27,43,44,45,67,68,69,85,86,87,103,104,105,121,122,123,139,140,141,157,158,159,175,176,177,187,188,189,199,200,201,217,218,219,235,236,237]).slice(0,1),...mix([11,12,13,14,15,16,17,18,22,23,24,28,29,30,34,35,36,40,41,42,46,47,48,52,53,54,58,59,60,64,65,66,70,71,72,76,77,78,82,83,84,88,89,90,94,95,96,100,101,102,106,107,108,112,113,114,118,119,120,124,125,126,130,131,132,136,137,138,142,143,144,148,149,150,154,155,156,160,161,162,166,167,168,172,173,174,178,179,180,184,185,186,190,191,192,196,197,198,202,203,204,208,209,210,214,215,216,220,221,222,226,227,228,232,233,234,238,239,240]).slice(0,2)];
   if(m===4)order=order.slice(0,4);
   if(m===5)order=order.slice(0,4);
   r={m,order,pool,at:0,hits:0,miss:new Set(),left:mix(order),right:mix(order),solved:[]};
@@ -670,7 +688,17 @@ const PictureGames=(()=>{
   if(answer===null)return top+heading+'<p>番号が付いたものを聞き取り、数字を声に出してから選びましょう。</p><div class="pgRow" style="grid-template-columns:1fr 1fr">'+mix([0,1]).map(j=>tile('photoPick',j,'<span class="pgThumb">'+numberCue(139+j)+'</span>'+(j?'写本':'受付票'))).join('')+'</div></section>';
   return top+heading+'<div class="pgResult"><h2>'+(answer===k?'正解！':'聞き直そう。')+(k?'写本':'受付票')+'</h2><span class="pgThumb">'+numberCue(139+k)+'</span>'+full(c)+'<p>'+esc(c.memo)+'</p>'+tile('photoNext',0,at+1===order.length?'結果を見る':'次の音へ','pgGold')+'</div></section>';
  }
+ function detailGame(){
+  const {order,at,hits,answer,miss}=photos;
+  const top='<div class="pgTop">'+tile('menu',0,'絵札一覧')+'<b>全景と部分拡大</b><span>'+Math.min(at+1,order.length)+' / '+order.length+'</span></div>'+bar(at+Number(answer!==null),order.length);
+  if(at===order.length)return top+'<section class="pgEnd"><h1>'+hits+' / '+order.length+' 問正解</h1><p>kullaha なら輪郭全体、takbīr なら細部に注目。写真8の説明を、元の写真番号も含めて言ってみましょう。</p>'+(miss.length?tile('photoRetry',6,'間違えた問題だけ','pgGold'):'')+tile('photoStart',6,'もう一回')+' <a href="#lesson/233/0">写真台帳の会話に戻る</a></section>';
+  const id=order[at],k=id%2,c=phrase(233,[0,3,1,9][id]);
+  const heading='<section class="pgPlay"><h1>'+['どちらの構図かを確認している？','担当者が説明しているのは？','見えている範囲に合う図は？','これから説明を記入するのはどちら？'][id]+'</h1>'+sound(c);
+  if(answer===null)return top+heading+'<p>担当者とのやりとりを一文聞き、写っている範囲を指で囲んでから選びましょう。</p><div class="pgRow" style="grid-template-columns:1fr 1fr">'+mix([0,1]).map(j=>tile('photoPick',j,'<span class="pgThumb">'+detailCue(145+j)+'</span>'+(j?'部分拡大':'全景'))).join('')+'</div></section>';
+  return top+heading+'<div class="pgResult"><h2>'+(answer===k?'正解！':'聞き直そう。')+(k?'部分拡大':'全景')+'</h2><span class="pgThumb">'+detailCue(145+k)+'</span>'+full(c)+'<p>'+esc(c.memo)+'</p>'+tile('photoNext',0,at+1===order.length?'結果を見る':'次の音へ','pgGold')+'</div></section>';
+ }
  function photoGame(){
+  if(photos.detail)return detailGame();
   if(photos.number)return numberGame();
   if(photos.gate)return gateGame();
   if(photos.depth)return depthGame();
@@ -764,7 +792,7 @@ const PictureGames=(()=>{
   }
   if(op.startsWith('photo')){
    r=null;
-   if(op==='photoStart'||op==='photoRetry')photos={number:op==='photoStart'?n===5:photos.number,gate:op==='photoStart'?n===4:photos.gate,depth:op==='photoStart'?n===3:photos.depth,shelf:op==='photoStart'?n===2:photos.shelf,boarding:op==='photoStart'?n===1:photos.boarding,at:0,hits:0,answer:null,miss:[],order:op==='photoStart'?(n===2?mix([0,1,2,3]):n===1?mix(boardingPairs.map((_,i)=>i)):[...mix([0,1]),...mix([2,3])]):mix([...photos.miss])};
+   if(op==='photoStart'||op==='photoRetry')photos={detail:op==='photoStart'?n===6:photos.detail,number:op==='photoStart'?n===5:photos.number,gate:op==='photoStart'?n===4:photos.gate,depth:op==='photoStart'?n===3:photos.depth,shelf:op==='photoStart'?n===2:photos.shelf,boarding:op==='photoStart'?n===1:photos.boarding,at:0,hits:0,answer:null,miss:[],order:op==='photoStart'?(n===2?mix([0,1,2,3]):n===1?mix(boardingPairs.map((_,i)=>i)):[...mix([0,1]),...mix([2,3])]):mix([...photos.miss])};
    else if(op==='photoPick'&&photos.answer===null&&photos.at<photos.order.length){
     photos.answer=n;
     if(n===photos.order[photos.at]%2)photos.hits++;else photos.miss.push(photos.order[photos.at]);
@@ -776,7 +804,7 @@ const PictureGames=(()=>{
   if(op==='menu')r=null;
   if(op==='study')panel=study(n);
   if(op==='start')start(n);
-  if(op==='track'){start(9,[[14,16,17],[19,20,21],[22,23,24],[25,26,27],[28,29,30],[31,32,33],[34,35,36],[37,38,39],[40,41,42],[43,44,45],[46,47,48],[49,50,51],[52,53,54],[55,56,57],[58,59,60],[61,62,63],[64,65,66],[67,68,69],[70,71,72],[73,74,75],[76,77,78],[79,80,81],[82,83,84],[85,86,87],[88,89,90],[91,92,93],[94,95,96],[97,98,99],[100,101,102],[103,104,105],[106,107,108],[109,110,111],[112,113,114],[115,116,117],[118,119,120],[121,122,123],[124,125,126],[127,128,129],[130,131,132],[133,134,135],[136,137,138],[139,140,141],[142,143,144],[145,146,147],[148,149,150],[151,152,153],[154,155,156],[157,158,159],[160,161,162],[163,164,165],[166,167,168],[169,170,171],[172,173,174],[175,176,177],[178,179,180],[181,182,183],[184,185,186],[187,188,189],[190,191,192],[193,194,195],[196,197,198],[199,200,201],[202,203,204],[205,206,207],[208,209,210],[211,212,213],[214,215,216],[217,218,219],[220,221,222],[223,224,225],[226,227,228],[229,230,231],[232,233,234]][n]);r.track=n}
+  if(op==='track'){start(9,[[14,16,17],[19,20,21],[22,23,24],[25,26,27],[28,29,30],[31,32,33],[34,35,36],[37,38,39],[40,41,42],[43,44,45],[46,47,48],[49,50,51],[52,53,54],[55,56,57],[58,59,60],[61,62,63],[64,65,66],[67,68,69],[70,71,72],[73,74,75],[76,77,78],[79,80,81],[82,83,84],[85,86,87],[88,89,90],[91,92,93],[94,95,96],[97,98,99],[100,101,102],[103,104,105],[106,107,108],[109,110,111],[112,113,114],[115,116,117],[118,119,120],[121,122,123],[124,125,126],[127,128,129],[130,131,132],[133,134,135],[136,137,138],[139,140,141],[142,143,144],[145,146,147],[148,149,150],[151,152,153],[154,155,156],[157,158,159],[160,161,162],[163,164,165],[166,167,168],[169,170,171],[172,173,174],[175,176,177],[178,179,180],[181,182,183],[184,185,186],[187,188,189],[190,191,192],[193,194,195],[196,197,198],[199,200,201],[202,203,204],[205,206,207],[208,209,210],[211,212,213],[214,215,216],[217,218,219],[220,221,222],[223,224,225],[226,227,228],[229,230,231],[232,233,234],[235,236,237],[238,239,240]][n]);r.track=n}
   if(op==='weak')start(0,weak().slice(0,6));
   if(op==='retry')start([4,5].includes(r.m)?0:r.m,mix([...r.miss]));
   if(op==='next'){r.at++;r.answered=false;prepare()}

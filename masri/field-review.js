@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[233].tip+='</p><details class="detail"><summary>写真を伏せて説明する3問</summary><p>7と8の札を用意し、番号を指しながら台帳を確認しましょう。</p>'+
+    quiz(233,0,'① 写真7に遺物全体が写っているか確かめる。','遺物の後に kullaha を置く。')+
+    quiz(233,4,'② 最初の写真で印がどこにあるか聞く。','印を di で指して fēn。')+
+    quiz(233,10,'③ 両方の遺物番号が4でよいか確認する。','最後に写真の双数形。')+
+    '</details><p><a class="textbtn" href="#diglisten/233">位置と番号を聞く</a>　<a class="textbtn" href="#quest/pictures">全景と拡大の絵札へ</a>　<a class="textbtn" href="#lesson/230/0">手前と奥を復習</a>';
+  lessons[230].tip+='</p><p><a class="textbtn" href="#lesson/233/0">全景と部分拡大を照合する</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>読み上げの区切りを相談する3問</summary><p>調査者の読み上げを希望された場面です。行末に指を置き、一問ずつ返答を待ちましょう。カイロ口語による調査者の作例だけを扱います。ノビーン語の回答例はありません。</p>'+
+    quiz(10,264,'① 一行ごとに止めるか、最後まで読むかを相談する。','baʕd kull saṭr の後で上げて walla。')+
+    quiz(10,265,'② 相手から合図があったら、ここで止めるか尋ねる。','喉を閉じる aʔaf と「ここ」。')+
+    quiz(10,266,'③ 続けるかここまでで十分か、もう一度希望を聞く。','akammil と kifāya kida を二択にする。')+
+    '</details><p><a class="textbtn" href="#lesson/10/264">どこで読むのを止めるか</a>　<a class="textbtn" href="#lesson/10/261">読み手の相談から復習</a>';
   lessons[232].tip+='</p><details class="detail"><summary>窓口で言ってみる ｜ 3問</summary><p>数字を書いた二枚の紙を用意して、見本を聞く前に話しましょう。</p>'+
     quiz(232,4,'① 受付番号はどこを見れば分かるか尋ねる。','alāʔi で始めて fēn で終える。')+
     quiz(232,8,'② 写本を先に話題にし、番号を聞き直す。','写本を -u で受ける。')+
