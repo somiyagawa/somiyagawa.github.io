@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[229].tip+='</p><details class="detail"><summary>申請をやり直す前に ｜ 声に出す3問</summary><p>台帳の数字を隠して、担当者に聞いてみましょう。</p>'+
+    quiz(229,2,'① 今の番号を教えてもらう。','番号と形容詞にそれぞれ定冠詞を付ける。')+
+    quiz(229,4,'② 閲覧申請には旧番号と現番号のどちらを書くか尋ねる。','二つの候補の間に walla。')+
+    quiz(229,8,'③ 7の代わりに9を書くと復唱する。','badal の前に、残す方を言う。')+
+    '</details><p><a class="textbtn" href="#copticlisten/229">訂正を聞き取る</a>　<a class="textbtn" href="#quest/pictures">旧番号と現番号の絵札</a>　<a class="textbtn" href="#lesson/214/0">台帳で旧番号を調べる</a>';
+  lessons[214].tip+='</p><p><a class="textbtn" href="#lesson/229/0">閲覧申請の番号欄を直す</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>送付用の写しから一部を外す3問</summary><p>協力者と写しを一緒に読み、外したい部分があると言われた後の教材用作例。調査者のカイロ口語のみ。ノビーン語の発話は含みません。</p>'+
+    quiz(10,252,'① どの部分を写しから外すか尋ねる。','anhi と「部分」を組み合わせる。')+
+    quiz(10,253,'② 示された箇所だけか確認する。','da で指して bass で絞る。')+
+    quiz(10,254,'③ その部分は送らないと約束する。','miš の次に未来形。')+
+    '</details><p><a class="textbtn" href="#lesson/10/252">除外する範囲を確かめる</a>　<a class="textbtn" href="#lesson/10/249">写しを読み返す</a>';
   lessons[228].tip+='</p><details class="detail"><summary>駅で言う3問 ｜ 切符を見てから声に出す</summary><p>駅員に切符を見せたつもりで、見本を聞く前に言ってみましょう。</p>'+
     quiz(228,2,'① 切符はある。ギザから乗るのかカイロから乗るのか聞く。','二つの候補を min から始め、walla でつなぐ。')+
     quiz(228,6,'② アシュートに停まるか聞く。','列車の動きは hayuʔaf。')+
