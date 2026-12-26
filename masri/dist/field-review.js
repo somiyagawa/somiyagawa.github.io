@@ -423,6 +423,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[238].tip+='</p><details class="detail"><summary>写本9の閲覧 ｜ 電話で確かめる3問</summary><p>受付票5と写本9を準備しましょう。電話と訪問を別の欄に書きます。返事が aywa でも、どの問いに答えたかで意味が変わります。</p>'+
+    quiz(238,2,'① 土曜という候補を聞きました。まだ確定していませんね、と尋ねましょう。','lissa と miš の二つを残して、末尾を上げます。')+
+    quiz(238,4,'② 明日、私から何時にお電話しましょうか。','akallim の主語は自分。時刻を尋ねる語を最後に。')+
+    quiz(238,10,'③ 日曜9時にそちらへ伺う、と確認しましょう。','āgi の後に曜日、時刻を置いて返事を待ちます。')+
+    '</details><p>ق の読み方 ｜ 写本番号の raʔm は喉で一瞬止め、すぐ m へ。ʔ も子音です。地名 il-qāhira の q は k より奥で舌の後部を使って閉じます。冠詞の母音が落ちる fi l-qāhira でも q は残ります。<a class="textbtn" href="#sounds/0">q と ʔ を復習</a></p><p><a class="textbtn" href="#copticlisten/238">日時を聞く</a>　<a class="textbtn" href="#quest/pictures">曜日の絵札</a>　<a class="textbtn" href="#lesson/235/0">閲覧承認までを復習</a>';
+  lessons[235].tip+='</p><p><a class="textbtn" href="#lesson/238/0">承認後に訪問日を決める</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>次の面談を始める ｜ 話題を選んでもらう</summary><p>男性一人に向けた調査者のカイロ口語です。ノビーン語の資料や実際の応答は含みません。①と②はどちらか一方を使い、話したくない様子ならそこで止めます。</p>'+
+    quiz(10,279,'① 前回の話題を続けたいか、保留語を言わずに確認する。','tiḥibb と nikammil。前回は il-marra lli fātit。')+
+    quiz(10,280,'② 別の切り出し方です。続きか新しい話題かを一度に尋ねる。','walla の前で上げ、後半を下げます。')+
+    quiz(10,281,'③ 新しい話題を希望した相手に、話したいことを尋ねる。','最後の ʕan ēh で相手に話題を委ねます。')+
+    '</details><p><a class="textbtn" href="#lesson/10/279">面談の冒頭</a>　<a class="textbtn" href="#lesson/10/276">前回の終え方</a>　<a href="https://yaanieh.com/word/kammil/">続ける</a>・<a href="https://yaanieh.com/word/mawdu/">話題</a>（Yaani Eh）・<a href="https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html">東外大の選択疑問文</a>';
   lessons[237].tip+='</p><details class="detail"><summary>迎えの電話 ｜ 声に出す3問</summary><p>左手の親指を坂の下の車、右手の人さし指を坂の上の自分に見立てます。相手の返事を聞いたら、動く方だけを移してください。</p>'+
     quiz(237,6,'① 下りてほしいと言われました。車で上がってきてもらえないか頼みましょう。','提案は mumkin で。tiṭlaʕ の語末では声を保ちます。')+
     quiz(237,8,'② どちらの薬局かは決まりました。中か外かを尋ねましょう。','自分が待つので astanna。walla をはさんで二択にします。')+
