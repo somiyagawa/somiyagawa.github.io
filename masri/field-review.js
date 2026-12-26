@@ -426,6 +426,32 @@
   const scaleShot='<rect x="3" y="5" width="146" height="99" rx="8" fill="#eedab6" stroke="#765634"/><path d="M7 40L55 35 97 51 144 39M17 82L40 76 97 89 131 75" stroke="#c1a178" fill="none"/><path d="M22 17L57 21 61 46 41 60 23 47Z" fill="#c68656" stroke="#845133"/><circle cx="43" cy="35" r="8" fill="#214e57"/><rect x="77" y="15" width="19" height="80" fill="#fff" stroke="#243443"/><path d="M78 15H95V25H78ZM78 35H95V45H78ZM78 55H95V65H78ZM78 75H95V85H78Z" fill="#243443"/>';
   // 280 • Use complete Cairo takes for the dialogue and word clips for the learner's new question.
   const claimBag=(x,num)=>'<g transform="translate('+x+' 0)"><path d="M-9 53V42H9V53" fill="none" stroke="#205b59" stroke-width="4"/><rect x="-27" y="52" width="54" height="41" rx="7" fill="#205b59"/><path d="M-13 65L0 55L13 65V88H-13Z" fill="#ffdf9b"/><text y="84" font-size="22" fill="#272318">'+num+'</text></g>';
+  // 281 • Label a sequence of isolated words separately from full utterances.
+  function sequenceButtons(c){
+    const lat=wordParts(c).map(w=>w.lat).join(' ');
+    return '<div class="line">'+[1,0.68].map((r,i)=>'<button type="button" class="soft voice" data-act="play" data-sequence="'+lat+'" data-rate="'+r+'">'+(i?'低速で順に聞く':'全語を順に聞く')+'</button>').join('')+'</div>';
+  }
+  function speakBack(c){
+    return '<div class="inter several" dir="rtl">'+wordParts(c).map(w=>'<button type="button" dir="ltr" class="iw" data-act="wordAudio" data-lat="'+w.lat+'" data-rate="1"><bdi class="ia" lang="ar-EG" dir="rtl">'+w.ar+'</bdi><bdi class="ir">'+w.lat+'</bdi><span class="ik">'+Kana.html(w.lat)+'</span><span class="ig">'+w.gloss+'</span></button>').join('')+'</div>'+sequenceButtons(c);
+  }
+  const objectChoice={ar:'ده أصل المخطوط ولّا نسخة مصوّرة؟',lat:'da aṣl il-maḫṭūṭ walla nusḫa miṣawwara?',wg:['これ・男単','原物','定・写本','それとも','複製','撮影された・女単']};
+  const shortScope={ar:'من النجمة لحدّ الفاصلة بسّ؟',lat:'min in-nigma laḥadd il-faṣla bass?',wg:['～から','定・星印','～まで','定・コンマ','だけ']};
+  lessons[244].tip+='</p><details class="detail"><summary>閲覧メモを作る ｜ ５と９、写真と原本</summary>'+
+    '<p>申請控えと写本のラベルを取り違えないよう、番号を聞く前に何の番号かを口に出します。</p>'+
+    '<div style="display:flex;gap:.8em;flex-wrap:wrap;text-align:center"><div style="flex:1;padding:1em;background:#f8eccf;color:#473116;border:1px dashed #a97b38">申請控え<br><b style="font-size:2em">٥</b></div><div style="flex:1;padding:1em;background:#e2f1ea;color:#184740;border-left:.5em solid #286056">写本ラベル<br><b style="font-size:2em">٩</b></div></div>'+
+    quiz(244,4,'① 申請番号を確認した後、写本のほうは何番かと尋ねる。','raʔm に付く -u で、先に話題にした写本を受けます。')+
+    quiz(244,6,'② 目の前の資料が原本か尋ねる。','aṣl の後に、何の原物かを続けます。')+
+    '<details class="detail"><summary>応用発話 ｜ 原本ですか、それとも写真複製ですか。</summary>'+speakBack(objectChoice)+'<p>単語音声を順に聞いたら、walla の前で声を上げ、最後で下げて一息で言います。</p></details>'+
+    quiz(244,9,'③ 担当者の返事を聞く。もう原本を開けますか。','まだです。先に責任者に尋ねる必要があります。撮影・公開にも別の確認が必要です。')+
+    quiz(244,10,'④ 閲覧したのは写真だけ。原本が未見であることも伝える。','šuft を挟む ma と -š に注意。後半の il-aṣl が未見です。')+
+    '<details class="detail"><summary>調査メモの記入例</summary><p>申請５番で写本９番の写真複製を閲覧。原本は未見。原本の閲覧は責任者への確認待ち。画像では確かめられない紙質や厚さは記録を保留。</p></details></details><p><a class="textbtn" href="#copticlisten/244">聞き取り３問</a>　<a class="textbtn" href="#talk/238">会話を通して練習</a>　<a class="textbtn" href="#lesson/241/0">予約を復習</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>控えの範囲 ｜ 星印からどこまで？</summary>'+
+    '<p>清書のうち一部だけを渡す場面。下図の枠は語の位置を表します。右から左へ指を動かしてください。音声はすべて調査者のカイロ口語です。ノビーン語の語形や回答を想定していません。</p>'+
+    '<svg role="img" aria-label="右から順に、対象外の語、星印、二つの語、コンマ、残り一語、行末" viewBox="0 0 330 90" style="width:100%;max-width:500px"><rect width="330" height="90" rx="10" fill="#faf0d8"/><g fill="#185449"><rect x="278" y="31" width="36" height="16" rx="4" fill="#b6b9ac"/><rect x="182" y="31" width="48" height="16" rx="4"/><rect x="119" y="31" width="53" height="16" rx="4"/><rect x="22" y="31" width="61" height="16" rx="4"/><text x="243" y="48" font-size="26">★</text><text x="93" y="49" font-size="30">،</text><g font-size="13" text-anchor="middle"><text x="255" y="74">始点</text><text x="99" y="74">コンマ</text><text x="27" y="74">行末</text></g></g></svg>'+
+    quiz(10,297,'① 書き始める語を相手に示してもらう。','min で始点を尋ねます。')+
+    quiz(10,298,'② 止める語を相手に示してもらう。','今度は ʕand を使い、相手が示す語を待ちます。')+
+    quiz(10,299,'③ 復唱を聞く。星印の左の何枠を指しますか。','３枠です。āḫir is-saṭr なのでコンマの左も含みます。')+
+    '<details class="detail"><summary>言い換え ｜ 星印からコンマまでだけですか。</summary>'+speakBack(shortScope)+'<p>今度は２枠です。bass の後で声を上げて確認します。本人が範囲を決めるまで渡しません。削除済みの語と他の人のメモは清書から除きます。</p></details></details><p><a class="textbtn" href="#lesson/10/295">行全体か一部かを復習</a>';
   lessons[243].tip+='</p><details class="detail"><summary>絵札で練習 ｜ どこで、どのかばんを受け取る？</summary>'+
     '<p>会場の入口で紙の引換証をもらいました。まず音だけで、預ける窓口と受け取る窓口を順に指してください。</p>'+
     '<svg role="img" aria-label="入口の左にＡ、別の扉の横にＢ。引換証は６、左のかばんは９、右は６。" viewBox="0 0 340 134" style="width:100%;max-width:510px"><rect width="340" height="134" rx="12" fill="#f7f2e5"/><g text-anchor="middle" fill="#183935" font-size="14"><text x="84" y="23">入口</text><text x="250" y="23">扉</text><path d="M63 93V32H105V93M228 93V32H270V93" stroke="#94744d" fill="none" stroke-width="4"/><rect x="10" y="47" width="43" height="46" rx="5" fill="#c9e2da"/><rect x="284" y="47" width="43" height="46" rx="5" fill="#c9e2da"/><text x="31" y="75" font-size="19">A</text><text x="305" y="75" font-size="19">B</text><text x="167" y="23">引換証　٦</text>'+claimBag(135,'٩')+claimBag(196,'٦')+'<text x="135" y="115">左</text><text x="196" y="115">右</text></g></svg>'+
@@ -437,12 +463,11 @@
     quiz(243,10,'⑥ 引換証と同じ番号ですね、と念を押す。','nafs の後の raʔm を、声門で一度切ります。')+
     '</details><p><a class="textbtn" href="#travellisten/243">３問に挑戦</a>　<a class="textbtn" href="#lesson/137/8">番号が違ったら</a>　<a class="textbtn" href="#lesson/58/9">カイロの q と比べる</a>';
   const copyScope={"ar":"السطر ده بسّ ولّا الصفحة كلّها؟","lat":"is-saṭr da bass walla ṣ-ṣafḥa kullaha?","wg":["定・行","この・男単","だけ","それとも","定・ページ","全部＝それ女単"]};
-  const scopeWords=wordParts(copyScope).map(w=>'<button type="button" dir="ltr" class="iw" data-act="wordAudio" data-lat="'+w.lat+'" data-rate="1"><bdi class="ia" lang="ar-EG" dir="rtl">'+w.ar+'</bdi><bdi class="ir">'+w.lat+'</bdi><span class="ik">'+Kana.html(w.lat)+'</span><span class="ig">'+w.gloss+'</span></button>').join('');
   lessons[10].tip+='</p><details class="detail"><summary>控えを渡す前に ｜ 訂正した一行だけ？　ページ全体？</summary>'+
     '<p>相手が控えを希望した場面です。削除した語と他の人のメモを除いた清書を示します。以下は調査者のカイロ口語の作例です。ノビーン語の回答は相手に委ねます。</p>'+
     quiz(10,294,'① どの行を指しているか聞く。','本人が示すまで行を決めません。')+
     '<p><b>② 自分で言う</b>　訂正した行を指でなぞり、次にページを囲みます。「この行だけですか、それともページ全部ですか」と尋ねてください。</p>'+
-    '<details class="detail"><summary>発話例を開く・語を押して聞く</summary><div class="inter several" dir="rtl">'+scopeWords+'</div><p>bass までで声を上げ、walla の後は下げます。saṭr は男性名詞なので da、ṣafḥa は女性名詞なので kullaha。語ごとに音を確かめ、最後に自分で一息で言いましょう。</p></details>'+
+    '<details class="detail"><summary>発話例を開く・語を押して聞く</summary>'+speakBack(copyScope)+'<p>bass までで声を上げ、walla の後は下げます。saṭr は男性名詞なので da、ṣafḥa は女性名詞なので kullaha。語ごとに音を確かめ、最後に自分で一息で言いましょう。</p></details>'+
     quiz(10,295,'③ 一行を選んだら、行の中に除きたい部分があるか聞く。','kullu はその行全体、guzʔ minnu はその一部。部分を選んだら両端を指してもらいます。')+
     quiz(10,296,'④ 別の確認。全ページの読み上げを提案している？　控えの手渡しを提案している？','aʔra は読み上げの提案です。返事を待ち、控えの作成や外部への共有の許可とは分けましょう。')+
     '<p>範囲が決まらなければ、控えはまだ渡しません。<a href="#lesson/10/291">希望の確認に戻る</a>　<a href="#lesson/10/293">辞退されたとき</a></p></details><p>';

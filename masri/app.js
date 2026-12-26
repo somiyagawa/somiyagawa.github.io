@@ -2294,11 +2294,37 @@ function stop(){
  window.masriRhythm?.stop()
 }
 function pauseMedia(){$$('video,audio').forEach(el=>el.pause())}
+// Play a marked exercise word by word, always in one selected Cairo voice.
+function playWordSequence(b,key,rate){
+ const voice=currentVoice()==='cairo-f'?1:0;
+ const ids=b.dataset.sequence.split(' ').map(w=>window.CairoAudio?.[w]?.[voice]);
+ const fail=()=>{if(key===seq){stop();toast('カイロ口語の語音を再生できません。接続を確認して再度お試しください。')}};
+ if(!ids.every(Boolean)){fail();return}
+ playing=b;b.original=b.innerHTML;b.classList.add('playing');b.innerHTML=ic('stop',17)+'停止';
+ const clip=liveClip=new Audio();
+ let index=0;
+ async function next(){
+  if(key!==seq)return;
+  clearTimeout(speechTimer);
+  if(index>=ids.length){stop();return}
+  const id=ids[index++];
+  speechTimer=setTimeout(fail,12000);
+  try{
+   const src=window.MasriAudioFile?await window.MasriAudioFile.get(id):'cairo/'+id.slice(0,2)+'/'+id+'.mp3';
+   if(key!==seq)return;
+   clip.onended=next;clip.onerror=fail;clip.src=src;
+   clip.preservesPitch=true;clip.defaultPlaybackRate=clip.playbackRate=rate;
+   await clip.play();
+  }catch{fail()}
+ }
+ next();
+}
 function play(b,preview=false){
  const same=playing===b;stop();pauseMedia();
  if(same&&!preview)return;
  if(recording?.state==='recording'){toast('録音を止めてから再生できます。');return}
  const key=seq,lat=preview?phrase(0,0).lat:b.dataset.lat,rate=preview?1:Number(b.dataset.rate)||1;
+ if(!preview&&b.dataset.sequence)return playWordSequence(b,key,rate);
  const recorded=b.dataset.source==='recorded';
  const recordingRef=localRecordings[lat],id=window.CairoAudio?.[lat]?.[(b.dataset.voice||(typeof genderVoice==='function'?genderVoice({lat}):'')||currentVoice())==='cairo-f'?1:0];
  const url=recorded?(recordingRef?'recordings/'+recordingRef[0]+'.wav':''):window.MasriAudioFile.cached(id);
