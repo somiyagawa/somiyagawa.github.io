@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[228].tip+='</p><details class="detail"><summary>駅で言う3問 ｜ 切符を見てから声に出す</summary><p>駅員に切符を見せたつもりで、見本を聞く前に言ってみましょう。</p>'+
+    quiz(228,2,'① 切符はある。ギザから乗るのかカイロから乗るのか聞く。','二つの候補を min から始め、walla でつなぐ。')+
+    quiz(228,6,'② アシュートに停まるか聞く。','列車の動きは hayuʔaf。')+
+    quiz(228,10,'③ ギザから乗ってアシュートで降りる予定を復唱する。','自分の予定は harkab と hanzil。')+
+    '</details><p><a class="textbtn" href="#travellisten/228">3つの駅名を聞き取る</a>　<a class="textbtn" href="#quest/pictures">乗る・降りるの絵札</a>　<a class="textbtn" href="#lesson/198/0">始発駅と乗車駅を復習</a>　<a class="textbtn" href="#lesson/62/0">アシュートで訪問を相談</a>';
+  lessons[198].tip+='</p><p><a class="textbtn" href="#lesson/228/0">行き先と降車駅を区別する</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>送る前に写しを一緒に読む3問</summary><p>ノビーン語調査で、氏名を外すことを確認した後の教材用作例。調査者のカイロ口語を練習します。ノビーン語の回答は収録していません。</p>'+
+    quiz(10,249,'① この写しにはお名前を入れていないと伝える。','min ġēr で「～なし」。')+
+    quiz(10,250,'② 一緒に写しを読んでもよいか尋ねる。','mumkin で始めて sawa で結ぶ。')+
+    quiz(10,251,'③ 送る前にもう一度二人で確認することを提案する。','見直す人は二人、送る人は一人。n- と a- を区別する。')+
+    '</details><p><a class="textbtn" href="#lesson/10/249">一緒に読む3文</a>　<a class="textbtn" href="#lesson/10/246">名前を外すか確認する</a>';
   lessons[227].tip+='</p><details class="detail"><summary>台帳を閉じて言う3問</summary><p>手のひらを表、甲を裏に見立てて練習します。訂正した後の対応を最後に声に出しましょう。</p>'+
     quiz(227,2,'① 7番の写真が表か裏かを尋ねる。','walla のところで手を返す。')+
     quiz(227,6,'② 自分が番号を二つ逆に書いたか聞く。','指を交差させたら bil-ʕaks。')+

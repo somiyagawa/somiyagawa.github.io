@@ -218,7 +218,13 @@ const PictureGames=(()=>{
  [105,227,10,'表は8番、裏は7番でよいか読み返す','表から tamānya、裏は sabʕa。'],
  [106,10,246,'メモからお名前を外すか聞く','ašīl で札を外す。'],
  [107,10,247,'送る前に名前を外すか尋ねる','送信の前に ʔabl ma。'],
- [108,10,248,'希望を了解し、写しにはお名前を書かないと伝える','書かないと言う前に ḥāḍir。']
+ [108,10,248,'希望を了解し、写しにはお名前を書かないと伝える','書かないと言う前に ḥāḍir。'],
+ [109,228,2,'切符はある。ギザとカイロのどちらから乗るか聞く','乗る場所は min。'],
+ [110,228,6,'アシュートに停まるか聞く','列車が一瞬止まるところを思い浮かべる。'],
+ [111,228,10,'ギザから乗ってアシュートで降りる予定を確認する','車内へ harkab、外へ hanzil。'],
+ [112,10,249,'この写しは名前を外してあると伝える','空欄を指して min ġēr。'],
+ [113,10,250,'写しを一緒に読んでもいいか尋ねる','二人で読むので niʔra。'],
+ [114,10,251,'送る前にもう一度一緒に見直すことを提案する','送信の前は ʔabl ma。']
  ];
  const key='masri.pictures.v1',byLat=lat=>vocab.find(c=>c.lat===lat);
  const noun=i=>byLat(ids[i]), feminine=[1,2,6,8,9,14,15,16,17,18,20,21,24,25,26,27,35];
@@ -334,7 +340,15 @@ const PictureGames=(()=>{
   const art=[sides+'<text x="60" y="86">7 ?</text>','<text x="20" y="25">7</text><text x="100" y="25">8</text><path d="M20 32L97 73M82 75L97 73 91 58" stroke="#a64226" fill="none" stroke-width="5"/><path d="M100 32L23 73M38 75L23 73 29 58" fill="none" stroke-width="5"/>',sides+'<text x="30" y="86">8</text><text x="90" y="86">7</text>',sheet+tag+'<path d="M70 32H110L98 21M110 32L98 43" fill="none" stroke-width="4"/>',sheet+tag+'<path d="M15 44L62 19" stroke="#b73729" stroke-width="5"/><path d="M56 63L114 40 96 88 85 67Z" fill="#94d6eb"/><path d="M85 67L114 40"/>','<g transform="translate(29 -8)">'+sheet+tag+'</g>'+sheet+'<rect x="17" y="20" width="46" height="24" fill="none" stroke-dasharray="4 4"/><path d="M76 65L89 78 113 48" fill="none" stroke="#11745a" stroke-width="6"/>'];
   return '<svg class="picArt" viewBox="0 0 120 96" role="img" aria-label="'+title+'" font-size="21" fill="#173e47" stroke="#173e47" stroke-width="1.5" text-anchor="middle" stroke-linejoin="round">'+art[i-103]+'</svg>';
  }
- const face=i=>i>=103&&i<=108?logCue(i):i>=97&&i<=102?sideCue(i):i>=91&&i<=96?nightCue(i):i>=85&&i<=90?photoLogCue(i):i>=79&&i<=84?folioCue(i):i>=73&&i<=78?ticketCue(i):i>=67&&i<=72?ledgerCue(i):i>=61&&i<=66?marginCue(i):i>=55&&i<=60?libraryCue(i):i>=49&&i<=54?receiptCue(i):i>=43&&i<=48?pickupCue(i):i>=37&&i<=42?fieldCue(i):i===36?'<svg class="picArt" viewBox="0 0 120 96" role="img" aria-label="印影の残る粘土の小片"><path d="M10 43L30 15 76 9 110 33 97 69 46 85 16 69Z" fill="#ce8052" stroke="#5f3926" stroke-width="3"/><g fill="none" stroke="#7b3925" stroke-width="4"><ellipse cx="53" cy="43" rx="25" ry="22"/><path d="M33 45Q53 13 69 45L43 57 38 35M77 51l23-14M74 60l23-15"/></g></svg>':draw(ids[i],noun(i).ja), sound=c=>'<div class="pgSound">'+pacePlay(c.lat,'聞く')+'</div>';
+ function trainCue(i){
+  const title=['二つの乗車駅候補','途中で停まる列車','乗車と降車','名前欄は空白','一枚を二人で読む','送信前の見直し','乗り込む','降りる'][i-109];
+  const train='<rect x="33" y="9" width="78" height="68" rx="9" fill="#74c8c0"/><path d="M41 77V22H73V77Z" fill="#ffefcf"/><path d="M81 22H103V45H81Z" fill="#1c4f59"/><circle cx="51" cy="81" r="6"/><circle cx="96" cy="81" r="6"/>';
+  const paper='<rect x="27" y="8" width="64" height="79" rx="4" fill="#fff1d0"/><path d="M37 49H79M37 58H79M37 67H65"/>';
+  const arrow='<path d="M6 49H60L47 36M60 49L47 62" stroke="#b13d21" stroke-width="6" fill="none"/>';
+  const art=['<rect x="5" y="23" width="110" height="52" rx="8" fill="#fff1d0"/><text x="60" y="57">A　?　B</text>',train+'<circle cx="26" cy="53" r="23" fill="#ffe095"/><path d="M18 41V65M34 41V65" stroke-width="7"/>',train+arrow+'<path d="M65 68H116L105 57M116 68L105 79" fill="none" stroke-width="5"/>',paper+'<rect x="36" y="20" width="44" height="18" stroke-dasharray="4 4" fill="none"/>',paper+'<g fill="#78cbbf"><circle cx="17" cy="33" r="12"/><path d="M5 80V58Q17 39 29 58V80Z"/></g><g fill="#f6b258"><circle cx="103" cy="33" r="12"/><path d="M91 80V58Q103 39 115 58V80Z"/></g>',paper+'<circle cx="67" cy="36" r="25" fill="#9ddfd2"/><path d="M54 35L65 45 82 26M85 54L108 77" fill="none" stroke-width="5"/>',train+arrow,train+'<g transform="translate(66 0) scale(-1 1)">'+arrow+'</g>'];
+  return '<svg class="picArt" viewBox="0 0 120 96" role="img" aria-label="'+title+'" font-size="20" fill="#173e47" stroke="#173e47" stroke-width="2" text-anchor="middle" stroke-linejoin="round">'+art[i-109]+'</svg>';
+ }
+ const face=i=>i>=109&&i<=114?trainCue(i):i>=103&&i<=108?logCue(i):i>=97&&i<=102?sideCue(i):i>=91&&i<=96?nightCue(i):i>=85&&i<=90?photoLogCue(i):i>=79&&i<=84?folioCue(i):i>=73&&i<=78?ticketCue(i):i>=67&&i<=72?ledgerCue(i):i>=61&&i<=66?marginCue(i):i>=55&&i<=60?libraryCue(i):i>=49&&i<=54?receiptCue(i):i>=43&&i<=48?pickupCue(i):i>=37&&i<=42?fieldCue(i):i===36?'<svg class="picArt" viewBox="0 0 120 96" role="img" aria-label="印影の残る粘土の小片"><path d="M10 43L30 15 76 9 110 33 97 69 46 85 16 69Z" fill="#ce8052" stroke="#5f3926" stroke-width="3"/><g fill="none" stroke="#7b3925" stroke-width="4"><ellipse cx="53" cy="43" rx="25" ry="22"/><path d="M33 45Q53 13 69 45L43 57 38 35M77 51l23-14M74 60l23-15"/></g></svg>':draw(ids[i],noun(i).ja), sound=c=>'<div class="pgSound">'+pacePlay(c.lat,'聞く')+'</div>';
  const tile=(a,v,t,cl='',attrs='')=>`<button type="button" data-act="picture" data-op="${a}" data-v="${v}" class="pgBtn ${cl}" ${attrs}>${t}</button>`;
  const thumb=i=>`<span class="pgThumb">${face(i)}</span>`;
  const bare=i=>ar(esc(noun(i).ar));
@@ -358,6 +372,9 @@ const PictureGames=(()=>{
  <div class="pgDeck">${[...names,'全部'].map((s,i)=>tile('deck',i,s,deck===i?'pgOn':'',`aria-pressed="${deck===i}"`)).join('')}</div>
  <div class="pgStrip">${samples.map(i=>tile('study',i,face(i)+'<span>'+esc(noun(i).ja.split(/[・〈]/)[0])+'</span>',log[ids[i]]>0?'pgWon':'' )).join('')}</div>
  <div class="pgTrack">${tile('earStart',26,ic('play')+'語頭の聞き分け　ḥ・h・ʔ の三択9問')}</div>
+ <div class="pgTrack">${tile('photoStart',1,ic('play')+'乗る？ 降りる？　矢印で聞き取る6問')}</div>
+ <div class="pgTrack">${tile('track',63,ic('mic')+'列車の3問　ギザからアシュートへ')}</div>
+ <div class="pgTrack">${tile('track',64,ic('mic')+'写しの3問　一緒に読み返す')}</div>
  <div class="pgTrack">${tile('track',61,ic('mic')+'写真の3問　逆に書いた番号')}</div>
  <div class="pgTrack">${tile('track',62,ic('mic')+'送付の3問　名前を外す')}</div>
  <div class="pgTrack">${tile('earStart',25,ic('play')+'語頭の聞き分け　ḥ と ʔ の絵札6問')}</div>
@@ -454,7 +471,7 @@ const PictureGames=(()=>{
   let pool=pickMode(deck,m);
   if(targets||pool.length<3)pool=pickMode(6,m);
   let order=targets||mix(pool).sort((a,b)=>Number(log[ids[b]]===-1&&m!==9)-Number(log[ids[a]]===-1&&m!==9)).slice(0,6);
-  if(m===9&&!targets)order=[...mix([0,1,2,3,19,20,21,37,38,39,55,56,57,73,74,75,91,92,93,109,110,111,127,128,129,145,146,147,163,164,165,181,182,183]).slice(0,2),...mix([4,5,6,7,31,32,33,49,50,51,61,62,63,79,80,81,97,98,99,115,116,117,133,134,135,151,152,153,169,170,171,193,194,195]).slice(0,1),...mix([8,9,10,25,26,27,43,44,45,67,68,69,85,86,87,103,104,105,121,122,123,139,140,141,157,158,159,175,176,177,187,188,189,199,200,201]).slice(0,1),...mix([11,12,13,14,15,16,17,18,22,23,24,28,29,30,34,35,36,40,41,42,46,47,48,52,53,54,58,59,60,64,65,66,70,71,72,76,77,78,82,83,84,88,89,90,94,95,96,100,101,102,106,107,108,112,113,114,118,119,120,124,125,126,130,131,132,136,137,138,142,143,144,148,149,150,154,155,156,160,161,162,166,167,168,172,173,174,178,179,180,184,185,186,190,191,192,196,197,198,202,203,204]).slice(0,2)];
+  if(m===9&&!targets)order=[...mix([0,1,2,3,19,20,21,37,38,39,55,56,57,73,74,75,91,92,93,109,110,111,127,128,129,145,146,147,163,164,165,181,182,183,205,206,207]).slice(0,2),...mix([4,5,6,7,31,32,33,49,50,51,61,62,63,79,80,81,97,98,99,115,116,117,133,134,135,151,152,153,169,170,171,193,194,195]).slice(0,1),...mix([8,9,10,25,26,27,43,44,45,67,68,69,85,86,87,103,104,105,121,122,123,139,140,141,157,158,159,175,176,177,187,188,189,199,200,201]).slice(0,1),...mix([11,12,13,14,15,16,17,18,22,23,24,28,29,30,34,35,36,40,41,42,46,47,48,52,53,54,58,59,60,64,65,66,70,71,72,76,77,78,82,83,84,88,89,90,94,95,96,100,101,102,106,107,108,112,113,114,118,119,120,124,125,126,130,131,132,136,137,138,142,143,144,148,149,150,154,155,156,160,161,162,166,167,168,172,173,174,178,179,180,184,185,186,190,191,192,196,197,198,202,203,204,208,209,210]).slice(0,2)];
   if(m===4)order=order.slice(0,4);
   if(m===5)order=order.slice(0,4);
   r={m,order,pool,at:0,hits:0,miss:new Set(),left:mix(order),right:mix(order),solved:[]};
@@ -534,7 +551,18 @@ const PictureGames=(()=>{
  const shell=html=>'<div class="pgBox">'+html+'</div>';
  // Hear the same numbers in two tasks. Keep this short round independent of the stored word scores.
  let photos=null;
+ const boardingPairs=[[228,2],[228,9],[38,8],[132,6],[198,4],[182,4]];
+ function boardingGame(){
+  const {order,at,hits,answer,miss}=photos;
+  const top='<div class="pgTop">'+tile('menu',0,'絵札一覧')+'<b>乗る？ 降りる？</b><span>'+Math.min(at+1,order.length)+' / '+order.length+'</span></div>'+bar(at+Number(answer!==null),order.length);
+  if(at===order.length)return top+'<section class="pgEnd"><h1>'+hits+' / '+order.length+' 問正解</h1><p>乗るときは r-k-b、降りるときは n-z-l。動作をまねてもう一度言ってみよう。</p>'+(miss.length?tile('photoRetry',1,'間違えた問題だけ','pgGold'):'')+tile('photoStart',1,'もう一回')+' <a href="#lesson/228/0">ギザからアシュートへ</a></section>';
+  const id=order[at],k=id%2,c=phrase(...boardingPairs[id]);
+  const heading='<section class="pgPlay"><h1>音声と合う動きは？</h1>'+sound(c);
+  if(answer===null)return top+heading+'<p>駅や乗り場での一言です。音声を聞いて、動詞をまねてから矢印を選びましょう。</p><div class="pgRow" style="grid-template-columns:1fr 1fr">'+[0,1].map(j=>tile('photoPick',j,'<span class="pgThumb">'+trainCue(115+j)+'</span>'+(j?'降りる':'乗る'))).join('')+'</div></section>';
+  return top+heading+'<div class="pgResult"><h2>'+(answer===k?'正解！':'聞き直そう。')+(k?'降りる':'乗る')+'</h2><span class="pgThumb">'+trainCue(115+k)+'</span>'+full(c)+'<p>'+(k?'n-z-l の順に耳を澄ませる。':'r-k-b が乗車の目印。')+'</p>'+tile('photoNext',0,at+1===order.length?'結果を見る':'次の音へ','pgGold')+'</div></section>';
+ }
  function photoGame(){
+  if(photos.boarding)return boardingGame();
   const {order,at,hits,answer,miss}=photos;
   const top='<div class="pgTop">'+tile('menu',0,'絵札一覧')+'<b>写真番号を聞き取る</b><span>'+Math.min(at+1,order.length)+' / '+order.length+'</span></div>'+bar(at+Number(answer!==null),order.length);
   if(at===order.length)return top+'<section class="pgEnd"><h1>'+hits+' / '+order.length+' 問正解</h1><p>元の写真は24番、撮り直しは42番。小片は一つです。</p>'+(miss.length?tile('photoRetry',0,'間違えた問題だけ','pgGold'):'')+tile('photoStart',0,'もう一回')+' <a href="#lesson/200/0">写真台帳に戻る</a></section>';
@@ -623,7 +651,7 @@ const PictureGames=(()=>{
   }
   if(op.startsWith('photo')){
    r=null;
-   if(op==='photoStart'||op==='photoRetry')photos={at:0,hits:0,answer:null,miss:[],order:op==='photoStart'?[...mix([0,1]),...mix([2,3])]:mix([...photos.miss])};
+   if(op==='photoStart'||op==='photoRetry')photos={boarding:op==='photoStart'?n===1:photos.boarding,at:0,hits:0,answer:null,miss:[],order:op==='photoStart'?(n===1?mix(boardingPairs.map((_,i)=>i)):[...mix([0,1]),...mix([2,3])]):mix([...photos.miss])};
    else if(op==='photoPick'&&photos.answer===null&&photos.at<photos.order.length){
     photos.answer=n;
     if(n===photos.order[photos.at]%2)photos.hits++;else photos.miss.push(photos.order[photos.at]);
@@ -635,7 +663,7 @@ const PictureGames=(()=>{
   if(op==='menu')r=null;
   if(op==='study')panel=study(n);
   if(op==='start')start(n);
-  if(op==='track'){start(9,[[14,16,17],[19,20,21],[22,23,24],[25,26,27],[28,29,30],[31,32,33],[34,35,36],[37,38,39],[40,41,42],[43,44,45],[46,47,48],[49,50,51],[52,53,54],[55,56,57],[58,59,60],[61,62,63],[64,65,66],[67,68,69],[70,71,72],[73,74,75],[76,77,78],[79,80,81],[82,83,84],[85,86,87],[88,89,90],[91,92,93],[94,95,96],[97,98,99],[100,101,102],[103,104,105],[106,107,108],[109,110,111],[112,113,114],[115,116,117],[118,119,120],[121,122,123],[124,125,126],[127,128,129],[130,131,132],[133,134,135],[136,137,138],[139,140,141],[142,143,144],[145,146,147],[148,149,150],[151,152,153],[154,155,156],[157,158,159],[160,161,162],[163,164,165],[166,167,168],[169,170,171],[172,173,174],[175,176,177],[178,179,180],[181,182,183],[184,185,186],[187,188,189],[190,191,192],[193,194,195],[196,197,198],[199,200,201],[202,203,204]][n]);r.track=n}
+  if(op==='track'){start(9,[[14,16,17],[19,20,21],[22,23,24],[25,26,27],[28,29,30],[31,32,33],[34,35,36],[37,38,39],[40,41,42],[43,44,45],[46,47,48],[49,50,51],[52,53,54],[55,56,57],[58,59,60],[61,62,63],[64,65,66],[67,68,69],[70,71,72],[73,74,75],[76,77,78],[79,80,81],[82,83,84],[85,86,87],[88,89,90],[91,92,93],[94,95,96],[97,98,99],[100,101,102],[103,104,105],[106,107,108],[109,110,111],[112,113,114],[115,116,117],[118,119,120],[121,122,123],[124,125,126],[127,128,129],[130,131,132],[133,134,135],[136,137,138],[139,140,141],[142,143,144],[145,146,147],[148,149,150],[151,152,153],[154,155,156],[157,158,159],[160,161,162],[163,164,165],[166,167,168],[169,170,171],[172,173,174],[175,176,177],[178,179,180],[181,182,183],[184,185,186],[187,188,189],[190,191,192],[193,194,195],[196,197,198],[199,200,201],[202,203,204],[205,206,207],[208,209,210]][n]);r.track=n}
   if(op==='weak')start(0,weak().slice(0,6));
   if(op==='retry')start([4,5].includes(r.m)?0:r.m,mix([...r.miss]));
   if(op==='next'){r.at++;r.answered=false;prepare()}
