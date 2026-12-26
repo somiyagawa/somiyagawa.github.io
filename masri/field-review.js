@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[230].tip+='</p><details class="detail"><summary>写真から目を離して言う3問</summary><p>手前と奥に鉛筆を1本ずつ置き、遺物に見立てて指しながら話しましょう。</p>'+
+    quiz(230,0,'① どの遺物を撮った写真か尋ねる。','写真から始めて li-anhi で対象を尋ねる。')+
+    quiz(230,4,'② どちらが4番か聞く。','女性形の「一つ」を使う。')+
+    quiz(230,10,'③ 4番が手前、6番が奥でよいか復唱する。','番号と位置を一組ずつ。')+
+    '</details><p><a class="textbtn" href="#diglisten/230">対象と番号を聞く</a>　<a class="textbtn" href="#quest/pictures">絵札で手前と奥を聞き分ける</a>　<a class="textbtn" href="#lesson/227/0">表と裏を復習</a>';
+  lessons[227].tip+='</p><p><a class="textbtn" href="#lesson/230/0">写真の中の手前と奥</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>修正後の写しを示して送付を再確認する3問</summary><p>協力者が指定した部分を外した後の教材用作例です。調査者のカイロ口語を練習します。ノビーン語の回答や調査データは含みません。</p>'+
+    quiz(10,255,'① 修正後の写しを示す。','baʕd と「修正」を続ける。')+
+    quiz(10,256,'② 残りを本人に送ってよいか尋ねる。','mumkin で始め、送る相手を -lak で示す。')+
+    quiz(10,257,'③ 今は送らないでほしいと言われた。何も送らないと応じる。','miš を未来形の前に置く。')+
+    '</details><p><a class="textbtn" href="#lesson/10/255">修正後の写しで確認する</a>　<a class="textbtn" href="#lesson/10/252">除外範囲を復習</a>';
   lessons[229].tip+='</p><details class="detail"><summary>申請をやり直す前に ｜ 声に出す3問</summary><p>台帳の数字を隠して、担当者に聞いてみましょう。</p>'+
     quiz(229,2,'① 今の番号を教えてもらう。','番号と形容詞にそれぞれ定冠詞を付ける。')+
     quiz(229,4,'② 閲覧申請には旧番号と現番号のどちらを書くか尋ねる。','二つの候補の間に walla。')+
