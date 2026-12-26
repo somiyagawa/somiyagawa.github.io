@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[226].tip+='</p><details class="detail"><summary>目録を閉じて言う3問</summary><p>手元にある紙を1枚、表と裏の順に指し、調査者のせりふを声に出してから見本と比べます。</p>'+
+    quiz(226,0,'① 画像2枚は同じ葉のものか尋ねる。','画像の双数 -itēn と、葉の単数を組み合わせます。')+
+    quiz(226,2,'② 1枚目は表か裏か、選択肢を挙げて聞く。','手のひらから手の甲に返すときに walla。')+
+    quiz(226,10,'③ 文字は番号の前に書くのか聞く。','前なら ʔabl。返答では baʕd に耳を澄ませます。')+
+    '</details><p><a class="textbtn" href="#copticlisten/226">表裏の聞き取り</a>　<a class="textbtn" href="#quest/pictures">絵札で復習</a>　<a class="textbtn" href="#lesson/223/0">見開きの左右に戻る</a>';
+  lessons[223].tip+='</p><p><a class="textbtn" href="#lesson/226/0">第12葉の表裏を照合する</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>何を送る？　メモと録音を分ける3問</summary><p>ノビーン語調査の架空の場面。調査者のカイロ口語だけを区切って再生します。協力者のノビーン語は収録していません。宛先が正しくても、資料ごとに送付の希望と許可を確認します。</p>'+
+    quiz(10,243,'① メモだけ送りましょうか。','メモの絵を指して最後に bass。')+
+    quiz(10,244,'② 録音も送ってほしいか尋ねる。','録音を指して kamān を添えます。')+
+    quiz(10,245,'③ 録音はいらないと言われた。了解し、録音は送らないと伝える。','miš を未来形 habʕat の前に置きます。')+
+    '</details><p><a class="textbtn" href="#lesson/10/243">メモと録音の確認へ</a>　<a class="textbtn" href="#lesson/10/240">宛先の修正を復習</a>';
   lessons[225].tip+='</p><details class="detail"><summary>電話の3問 ｜ 宿に着く前に</summary><p>音声を押す前に、電話の相手に話すつもりで言ってみましょう。</p>'+
     quiz(225,0,'① 予約があり、私たちは夜中の12時を過ぎて着くと伝える。','自分の予約は ʕandi、到着する一行は haniwṣal。')+
     quiz(225,4,'② どの扉から入るか聞く。','通り道を min、扉の選択を anhi で表す。')+
