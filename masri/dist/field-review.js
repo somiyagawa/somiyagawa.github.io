@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[231].tip+='</p><details class="detail"><summary>電話の練習 ｜ 見本を聞く前に言う3問</summary><p>入口と出口の札を机に置き、電話をかけるつもりで答えましょう。</p>'+
+    quiz(231,2,'① 運転手に「入口ですか、出口ですか」と聞き返す。','選択肢の間は walla。語末の l と g を区別する。')+
+    quiz(231,6,'② 外にいると伝え、自分が入口に行くか尋ねる。','外は barra。移動先は lil- で。')+
+    quiz(231,10,'③ 着いたら電話をもらえるか尋ねる。','lamma で到着、mumkin でお願い。')+
+    '</details><p><a class="textbtn" href="#travellisten/231">現在地と合流場所を聞く</a>　<a class="textbtn" href="#quest/pictures">入口・出口の絵札へ</a>　<a class="textbtn" href="#lesson/228/0">アシュートまでの列車</a>　<a class="textbtn" href="#lesson/152/0">サッカラで看板を確かめる</a>';
+  lessons[228].tip+='</p><p><a class="textbtn" href="#lesson/231/0">見学後、帰りの車と合流する</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>送付を保留したら ｜ 次回の面談について3問</summary><p>調査者のカイロ口語による作例です。①の返答に応じて②か③を選びます。ノビーン語の回答は収録していません。</p>'+
+    quiz(10,258,'① 次の面談で写しをもう一度見せてもよいか尋ねる。','「もう一度」と「次回」を分けて言う。')+
+    quiz(10,259,'② 再提示を希望された。一緒に読むかどうか尋ねる。','sawa の後で、断る選択肢も添える。')+
+    quiz(10,260,'③ 再提示を希望されなかった。もう見せないと約束する。','miš と未来形で応じる。')+
+    '</details><p><a class="textbtn" href="#lesson/10/258">次の面談での再提示</a>　<a class="textbtn" href="#lesson/10/255">写しの送付許可を復習</a>';
   lessons[230].tip+='</p><details class="detail"><summary>写真から目を離して言う3問</summary><p>手前と奥に鉛筆を1本ずつ置き、遺物に見立てて指しながら話しましょう。</p>'+
     quiz(230,0,'① どの遺物を撮った写真か尋ねる。','写真から始めて li-anhi で対象を尋ねる。')+
     quiz(230,4,'② どちらが4番か聞く。','女性形の「一つ」を使う。')+
