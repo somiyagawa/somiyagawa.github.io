@@ -423,6 +423,18 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[239].tip+='</p><details class="detail"><summary>写真台帳の照合 ｜ 口を開く「北」と横に引く「左」</summary><p>母音記号を省くとどちらも同じつづりです。北は šamāl、左は šimāl。辞書によっては「左」を šemāl と書きます。二つの語の最初の短母音に耳を澄ませ、指で撮影方向と印の位置を示しましょう。</p>'+
+    '<svg viewBox="0 0 320 143" style="width:100%;max-width:420px" role="img" aria-label="平面図ではカメラから北向きの矢印。写真では物差しの左に印"><g fill="#f8eed6" stroke="#18675f" stroke-width="2"><rect x="3" y="3" width="151" height="137" rx="9"/><rect x="166" y="3" width="151" height="137" rx="9"/></g><g stroke="#173e47" stroke-width="3" fill="none"><path d="M79 86V33L68 46M79 33L90 46"/><rect x="58" y="86" width="42" height="20" rx="4"/><path d="M72 86V79H86V86"/><rect x="181" y="22" width="120" height="85" rx="3"/><path d="M260 32H277V97H260ZM260 43H270M260 53H266M260 63H270M260 73H266M260 83H270"/></g><circle cx="213" cy="64" r="9" fill="#b43e21"/><g text-anchor="middle" font-size="13" fill="#173e47"><text x="79" y="24">N</text><text x="79" y="128">北へ　šamāl</text><text x="241" y="128">左に　šimāl</text></g></svg>'+
+    quiz(239,0,'① 写真10番を示し、どちらを向いて撮ったか聞きましょう。','向かう先は nāḥyit fēn。番号 raʔm の ʔ は一瞬声門を閉じる子音です。')+
+    quiz(239,4,'② 「左です」と言われました。何の左か聞き返しましょう。','基準を入れる位置に ēh を置きます。')+
+    quiz(239,10,'③ 物差しの右か左か、二択で確かめましょう。','walla の後は「物差し」を -ha で受けます。')+
+    '</details><p><a class="textbtn" href="#diglisten/239">写真の説明を聞く</a>　<a class="textbtn" href="#quest/pictures">北と左の絵札</a>　<a class="textbtn" href="#lesson/203/0">撮影位置と向き</a>　<a class="textbtn" href="#lesson/236/0">接写と拡大</a>';
+  lessons[236].tip+='</p><p><a class="textbtn" href="#lesson/239/0">写真10の方向と印の位置を確認する</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>話題が決まったら ｜ 会話だけ・メモ・録音</summary><p>男性一人に向けた調査者のカイロ口語で、ノビーン語の資料や実在の方の発言は含みません。三つは場面に応じて選ぶ別々の例です。会話だけを希望されたら、メモや録音を重ねて頼まず、その範囲で話します。返答が曖昧なときは記録しません。</p>'+
+    quiz(10,282,'① 書き留めず、録音もせず、話すだけにするか尋ねる。','min ġēr の後に二つの名詞。ここでの wala は「～もなく」です。')+
+    quiz(10,283,'② 録音なしでメモだけを取りたいとき、許可を尋ねる。','書くのは aktib。しない行為は min ġēr ma と動詞で。')+
+    quiz(10,284,'③ 研究目的と保存方法を説明したうえで、この研究だけのために録音をお願いする。','saggil には「登録する」の意味もあります。ṣōtak を添えて何を録るかを明示します。')+
+    '</details><p><a class="textbtn" href="#lesson/10/282">記録方法の相談</a>　<a class="textbtn" href="#lesson/10/279">話題選びを復習</a>　<a href="https://yaanieh.com/word/saggil/">Yaani Eh｜録音する</a>';
   lessons[238].tip+='</p><details class="detail"><summary>写本9の閲覧 ｜ 電話で確かめる3問</summary><p>受付票5と写本9を準備しましょう。電話と訪問を別の欄に書きます。返事が aywa でも、どの問いに答えたかで意味が変わります。</p>'+
     quiz(238,2,'① 土曜という候補を聞きました。まだ確定していませんね、と尋ねましょう。','lissa と miš の二つを残して、末尾を上げます。')+
     quiz(238,4,'② 明日、私から何時にお電話しましょうか。','akallim の主語は自分。時刻を尋ねる語を最後に。')+
