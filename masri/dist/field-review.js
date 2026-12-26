@@ -434,6 +434,38 @@
   function speakBack(c){
     return '<div class="inter several" dir="rtl">'+wordParts(c).map(w=>'<button type="button" dir="ltr" class="iw" data-act="wordAudio" data-lat="'+w.lat+'" data-rate="1"><bdi class="ia" lang="ar-EG" dir="rtl">'+w.ar+'</bdi><bdi class="ir">'+w.lat+'</bdi><span class="ik">'+Kana.html(w.lat)+'</span><span class="ig">'+w.gloss+'</span></button>').join('')+'</div>'+sequenceButtons(c);
   }
+  // 283 • Pick a meeting point, then match the car. Keep practice local to the open panel.
+  const [marketGate,resumeWriting]=[{"ar":"أستنى عند باب السوق ولّا عند اليافطة؟","lat":"astanna ʕand bāb is-sūʔ walla ʕand il-yāfṭa?","wg":["待つ・私","～の所で","入口・～の","定・市場","それとも","～の所で","定・看板"]},{"ar":"ممكن أكمّل من الكلمة اللي بعدها؟","lat":"mumkin akammil min il-kilma lli baʕdaha?","wg":["よいか","続ける・私","～から","定・語","関係詞","後に＝それ女単"]}];
+  const map283='<svg viewBox="0 0 320 150" role="img" aria-label="練習地図。Ａは市場の門の前、Ｂは薬局の隣の看板、Ｃは薬局の扉の前。" style="display:block;width:100%;max-width:480px;margin:1em auto">'+
+    '<rect width="320" height="150" rx="12" fill="#efe8d5"/><path fill="#354955" d="M0 106h320v31H0z"/><path d="M6 121H314" stroke="#fff" stroke-dasharray="14 10"/>'+
+    '<rect x="10" y="10" rx="5" width="112" height="54" fill="#a04d35"/><rect x="213" y="10" rx="5" width="96" height="54" fill="#15635a"/><path d="M53 64V45H79V64M250 64V45H272V64" fill="#fff"/>'+
+    '<path d="M169 66V30" stroke="#354955" stroke-width="4"/><rect x="142" y="20" width="54" height="28" fill="#28597c" rx="3"/><g fill="#fff" text-anchor="middle" font-size="15"><text x="66" y="33">市場</text><text x="261" y="33">薬局</text><text x="169" y="39">看板</text>'+
+    [66,169,261].map((x,i)=>'<circle cx="'+x+'" cy="85" r="15" fill="#303b44"/><text x="'+x+'" y="90">'+['A','B','C'][i]+'</text>').join('')+'</g></svg>';
+  function choices283(prompt,options){
+    return '<section style="padding:.8em 0" data-choose283><strong>'+prompt+'</strong><div class="line" style="display:flex;flex-wrap:wrap;gap:.5em;margin:.5em 0">'+options.map(([label,feedback])=>'<button type="button" class="soft" data-reply283="'+feedback+'">'+label+'</button>').join('')+'</div><output aria-live="polite"></output></section>';
+  }
+  document.addEventListener('click',e=>{
+    const pick=e.target.closest('[data-reply283]');
+    if(pick)pick.closest('[data-choose283]').querySelector('output').textContent=pick.dataset.reply283;
+  });
+  lessons[246].tip+='</p><details class="detail"><summary>地図と音声で迎えの車を探す</summary>'+
+    '<p>ラシードを舞台にした架空の地図です。下の通りに面した３か所から、音声を頼りに乗車地点を選んでください。答えの欄は選んだ後で開きます。</p>'+map283+
+    quiz(246,3,'① 門の前で待つ？','ʔuddām は語頭の ق を声門で閉じます。地名 il-qāhira の q は舌の後部で閉じます。両方とも子音を発音します。')+
+    quiz(246,5,'② 目印の隣は何？','薬局の隣にあるものを探します。')+
+    choices283('どこで待ちますか。',[['A','miš の直後を再生しましょう。門の前は候補から外れます。'],['B','正解。薬局の隣の看板です。gamb の後が薬局です。'],['C','それは薬局の扉の前です。gamb は「隣に」。']])+
+    quiz(246,7,'③ 車の色は？','bēḍa は女性形です。')+quiz(246,9,'④ 最後の３桁は？','１桁ずつメモして、声に出してください。')+
+    choices283('色と数字が両方合う車は？',[['白　٧٥٢','白は合っています。２番目の数字をもう一度。'],['青　٧٢٥','番号は合っています。bēḍa は何色でしょう。'],['白　٧٢٥','正解。白の７・２・５です。最後に、相手に数字を復唱しましょう。']])+
+    quiz(246,10,'⑤ 手元に控えた数字を復唱して、音声と照合。','-hum は控える３つの数字です。')+
+    '<details><summary>「市場の門で待ちますか、それとも看板の所ですか」と言ってみる</summary><p>語ごとに聞き、次に walla の前で声を上げ、最後で下げてつなぎましょう。</p>'+speakBack(marketGate)+'</details></details><p><a class="textbtn" href="#lesson/201/4">市場で乗り換える場合</a>　<a class="textbtn" href="#lesson/123/6">プレートの照合</a>　<a class="textbtn" href="#travellisten/246">聞き取り３問</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>清書を再開する位置を確かめる</summary>'+
+    '<p>ノビーン語調査の架空例。調査者のカイロ口語だけを練習します。数字は作業の順番です。ノビーン語の表記や発話は示しません。</p>'+
+    quiz(10,303,'① 休憩の後、まず続けてよいか尋ねます。','ni- は調査者と相手を含む「私たち」。相手の意向を先に確認します。')+
+    quiz(10,304,'② 聞き取りに自信がない部分の扱いを相談します。','聞き取れない箇所を勝手に推測しません。記載を断られた場合とは扱いを分けます。')+
+    quiz(10,305,'③ 書くのは自分です。再開する位置を尋ねましょう。','a- は「私」。どこで止めたかと、どこから続きを書くかを別々に確認します。')+
+    '<p>今度は２語目を控えに書かないよう指定された場面です。「その次の語から続けてもいいですか」と確認してください。</p>'+
+    '<details><summary>言い方と語ごとの音声</summary>'+speakBack(resumeWriting)+'<p>il-kilma はこれから書く語。lli が説明をつなぎ、baʕdaha の -ha は指している２語目を受けます。指を１枠先へ移すと「その次の語」です。</p></details>'+
+    choices283('続行の了承を得ました。１語目は記入済み。次に書くのは？',[['１語目','そこは記入済みです。'],['２語目','控えから除くよう指定された語です。'],['３語目','正解。２語目を飛ばし、３語目から再開します。']])+
+    '</details><p><a class="textbtn" href="#lesson/10/272">読み飛ばすときの復唱</a>　<a class="textbtn" href="#lesson/10/300">終点の確認</a>　<a class="textbtn" href="#lesson/10/303">再開の３枚</a>';
   // 282 • Record a derivative image without changing the object number.
   const [endWord,fromPhoto]=[{"ar":"أكتب الكلمة دي كمان ولّا أقف قبلها؟","lat":"aktib il-kilma di kamān walla aʔaf ʔablaha?","wg":["書く・私","定・語","この・女単","も","それとも","止まる・私","前に＝それ女単"]},{"ar":"ده تكبير من سبعة ولّا من تسعة؟","lat":"da takbīr min sabʕa walla min tisʕa?","wg":["これ・男単","拡大","～から","七","それとも","～から","九"]}];
   const ledgerField=(label,values)=>'<label style="display:grid;gap:.3em">'+label+'<select style="font:inherit;color:inherit;background:transparent;border:1px solid currentColor;padding:.5em;border-radius:.5em">'+values.map(v=>'<option>'+v+'</option>').join('')+'</select></label>';
