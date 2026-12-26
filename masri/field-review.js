@@ -423,6 +423,18 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[240].tip+='</p><details class="detail"><summary>地図を指して声に出す ｜ 降りた場所と迎えの場所</summary><p>架空の略図です。左の門と右の木に指を置きます。運転手の返事を聞いて、迎えを頼む方だけ指を残してください。</p>'+
+    '<svg viewBox="0 0 324 158" style="width:100%;max-width:440px" role="img" aria-label="練習用の架空地図。左の門の前に四角、右の木の前に星。"><rect x="2" y="2" width="320" height="153" rx="12" fill="#faf1d9" stroke="#917343"/><path d="M3 98H127Q160 98 183 79T321 64" fill="none" stroke="#e6cb9c" stroke-width="28"/><path d="M3 98H127Q160 98 183 79T321 64" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="8 6"/><g stroke="#173e47" stroke-width="3"><path d="M39 68V20H99V68H83V42Q69 24 55 42V68Z" fill="#d59960"/><path d="M245 47V22" stroke-width="6"/><path d="M245 6Q218 7 222 28Q231 39 245 32Q262 41 270 26Q270 8 245 6Z" fill="#82bf88"/><rect x="56" y="85" width="26" height="26" rx="2" fill="#3587bd"/><path d="M245 46L251 58 265 60 255 70 258 83 245 77 232 83 235 70 225 60 239 58Z" fill="#f3b32f"/></g><g fill="#173e47" text-anchor="middle" font-size="14"><text x="69" y="139">門・降車</text><text x="245" y="139">木・迎え</text></g></svg>'+
+    quiz(240,0,'① 地図で、自分がどこで降りたかを示してもらいましょう。','ana nizilt と言ったら、運転手の役で inta nizilt と返します。')+
+    quiz(240,6,'② 門か木か、どちらで待つかを尋ねましょう。','待つ相手は -k。二つの目印の間に walla を置きます。')+
+    quiz(240,10,'③ 図を隠して、行きと帰りの記号を続けて確認しましょう。','makān の後を「降車」「待ち合わせ」の順に入れ替えます。')+
+    '</details><p>ق を聞き比べる ｜ 第1文の saʔʔāra は声門の閉鎖を長めに保ち、第3文の lil-qāhira は k より奥で舌を使って閉じます。どちらも子音が聞こえる位置を確かめましょう。<a class="textbtn" href="#sounds/0">q と ʔ の発音</a></p><p><a class="textbtn" href="#travellisten/240">送迎の聞き取り</a>　<a class="textbtn" href="#quest/pictures">地図の絵札</a>　<a class="textbtn" href="#lesson/152/0">出口と看板</a>　<a class="textbtn" href="#lesson/222/0">地図と別券</a>';
+  lessons[152].tip+='</p><p><a class="textbtn" href="#lesson/240/0">別の場面で、降車地点と合流地点を復唱する</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>メモの読み返し ｜ 書き換えるか、消すか</summary><p>録音をせずメモだけを取った後の練習です。男性一人への調査者のカイロ口語で、ノビーン語の発話や実在の方の回答は含みません。読み返しの希望がなければそこで止め、修正を希望されたら表現を勝手に補わず、本人の言い方を確認します。</p>'+
+    quiz(10,285,'① メモを本人に声に出して読んでよいか聞きます。','aʔra lak と、誰に読むかも伝えます。')+
+    quiz(10,286,'② 指摘された一語を書き換えるか、消すかを確認します。','aġayyar と amsaḥha を walla でつなぎます。')+
+    quiz(10,287,'③ 一語だけの削除を頼まれたら、残す部分も含めて復唱します。','bass が範囲を一語に絞ります。残すのは bāʔi l-gumla。')+
+    '</details><p><a class="textbtn" href="#lesson/10/285">メモの読み返し</a>　<a class="textbtn" href="#lesson/10/282">記録方法の相談</a>　辞書 Yaani Eh で <a href="https://yaanieh.com/word/ara/">読む</a>・<a href="https://yaanieh.com/word/ghayyar/">変える</a>・<a href="https://yaanieh.com/word/masah/">消す</a> を確認';
   lessons[239].tip+='</p><details class="detail"><summary>写真台帳の照合 ｜ 口を開く「北」と横に引く「左」</summary><p>母音記号を省くとどちらも同じつづりです。北は šamāl、左は šimāl。辞書によっては「左」を šemāl と書きます。二つの語の最初の短母音に耳を澄ませ、指で撮影方向と印の位置を示しましょう。</p>'+
     '<svg viewBox="0 0 320 143" style="width:100%;max-width:420px" role="img" aria-label="平面図ではカメラから北向きの矢印。写真では物差しの左に印"><g fill="#f8eed6" stroke="#18675f" stroke-width="2"><rect x="3" y="3" width="151" height="137" rx="9"/><rect x="166" y="3" width="151" height="137" rx="9"/></g><g stroke="#173e47" stroke-width="3" fill="none"><path d="M79 86V33L68 46M79 33L90 46"/><rect x="58" y="86" width="42" height="20" rx="4"/><path d="M72 86V79H86V86"/><rect x="181" y="22" width="120" height="85" rx="3"/><path d="M260 32H277V97H260ZM260 43H270M260 53H266M260 63H270M260 73H266M260 83H270"/></g><circle cx="213" cy="64" r="9" fill="#b43e21"/><g text-anchor="middle" font-size="13" fill="#173e47"><text x="79" y="24">N</text><text x="79" y="128">北へ　šamāl</text><text x="241" y="128">左に　šimāl</text></g></svg>'+
     quiz(239,0,'① 写真10番を示し、どちらを向いて撮ったか聞きましょう。','向かう先は nāḥyit fēn。番号 raʔm の ʔ は一瞬声門を閉じる子音です。')+
