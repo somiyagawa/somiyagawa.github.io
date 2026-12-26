@@ -423,6 +423,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[236].tip+='</p><details class="detail"><summary>写真台帳の照合 ｜ 3問</summary><p>7・8・9の札を作りましょう。画像から拡大したら元画像に矢印の始点を置き、新規撮影ならカメラから矢印を引きます。回答を開く前に声に出してください。</p>'+
+    quiz(236,2,'① 9の印が大きく見えます。もう一度撮ったのかを尋ねましょう。','動作の繰り返しは tāni。')+
+    quiz(236,4,'② 撮影距離は分かりました。同じ角度か短く確認してください。','min nafs に続く冠詞は z と一緒に伸ばします。')+
+    quiz(236,8,'③ 8の拡大元が7だと復唱しましょう。','結果の8から始め、min の後に元の7を置きます。')+
+    '</details><p><a class="textbtn" href="#diglisten/236">距離・角度・元画像を聞く</a>　<a class="textbtn" href="#quest/pictures">8と9の絵札へ</a>　<a class="textbtn" href="#lesson/233/0">全景と部分拡大を復習</a>　<a class="textbtn" href="#sounds/0">q と ʔ</a>';
+  lessons[233].tip+='</p><p><a class="textbtn" href="#lesson/236/0">別の角度から撮影した写真9を照合する</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>飛ばした語に戻る？ ｜ 発話3問</summary><p>①と②を続けて言い、相手の希望を聞きます。③で先に進むかどうかも確認します。調査者のカイロ口語で、ノビーン語の回答は収録していません。</p>'+
+    quiz(10,273,'① 最後にこの語へ戻るかを相談する。','人さし指を戻して nirgaʕ、最後に fi l-āḫir。')+
+    quiz(10,274,'② もう一つの案として、今回は保留にするか聞く。','walla の後に nisībha。-ha は指した語です。')+
+    quiz(10,275,'③ 保留を希望されたら、このまま続けるかを聞く。','yaʕni で確かめ、相手の返事を待ちます。')+
+    '</details><p><a class="textbtn" href="#lesson/10/273">飛ばした語の相談</a>　<a class="textbtn" href="#lesson/10/270">再開する語を復習</a>';
   lessons[235].tip+='</p><details class="detail"><summary>電話で確認する3問 ｜ 返事を先取りしない</summary><p>机に受付票と写本のメモを置きます。受領ならトレイ、審査中なら虫眼鏡、閲覧可なら開いた本を描きましょう。</p>'+
     quiz(235,2,'① 受け取ったそうです。承認されたか、まだかを聞きましょう。','申請を ʕalēh で受け、walla lissa と続けます。')+
     quiz(235,6,'② 後日、受付番号5を伝え、返事が来たか聞きます。','電話をかけ直すので tāni。返事の有無は fīh で尋ねます。')+
