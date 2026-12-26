@@ -448,6 +448,29 @@
     const pick=e.target.closest('[data-reply283]');
     if(pick)pick.closest('[data-choose283]').querySelector('output').textContent=pick.dataset.reply283;
   });
+  // 286 • Listen before matching each number to its object.
+  const [pickup286,return286]=[{"ar":"يعني أستلم الشنطة من المكتب اللي جنب الباب؟","lat":"yaʕni astalim iš-šanṭa min il-maktab illi gamb il-bāb?","wg":["つまり","受け取る・私","定・鞄","〜から","定・事務所","関係詞","〜の隣","定・扉"]},{"ar":"تحبّ ترجّع النسخة القديمة ولّا أسيبها معاك؟","lat":"tiḥibb tiraggaʕ in-nusḫa l-ʔadīma walla asībha maʕāk?","wg":["望む・あなた男単","返す・あなた男単","定・控え","定・古い・女単","それとも","残す・私＝それ女単を","手元に＝あなた男単"]}];
+  lessons[249].tip+='</p><details class="detail"><summary>朝の案内を更新して、鞄を照合する</summary>'+
+    '<p>タンタにある架空の荷物預かり所です。下の音声を聞き、紙に「朝 → 午後」と書いて場所を一つずつ入れてください。</p>'+
+    quiz(249,1,'① 朝の案内を聞く','窓口と入口を一組で覚えます。')+
+    quiz(249,5,'② 午後、朝の案内を見せると？','di は画面に残った古い案内を指します。')+
+    quiz(249,7,'③ 移動先を聞く','gamb の後に、隣にある目印が来ます。')+
+    choices283('午後に使う矢印を選びましょう。',[['入口の窓口 → 扉の横の事務所','正解。変更の合図は itġayyar。今度は新しい受取場所を復唱します。'],['扉の横の事務所 → 入口の窓口','順序が逆です。朝の画面を示したときに聞こえた l-ʔadīma は「古い」の意味です。'],['入口の窓口 → 同じ窓口','laʔ が今いる場所を否定しています。③の min の後を聞き直しましょう。']])+
+    '<p>「つまり、扉の横の事務所で鞄を受け取るんですね」と言ってみましょう。</p><details><summary>復唱例と語ごとの音声</summary>'+speakBack(pickup286)+'</details>'+
+    quiz(249,10,'④ 旅行者の手元にある番号を聞く','ʕala の後で、どこに書いてあるか分かります。')+
+    quiz(249,11,'⑤ 担当者が見た番号を聞く','今度は ʕala の後が鞄に変わります。')+
+    choices283('紙と鞄を照合して、どうしますか。',[['紙 ٩ ／ 鞄 ٦　保留','保留の判断は合っています。sitta は旅行者が持つ紙の番号です。'],['紙 ٦ ／ 鞄 ٩　保留','正解。「私の鞄ではありません」と伝え、６の札が付いた鞄をもう一度探してもらいましょう。'],['紙 ٦ ／ 鞄 ٦　受け取る','⑤の tisʕa は９です。窓口が合っていても荷札が違います。']])+
+    '<p>ق の読み方も確認しましょう。l-ʔadīma と raʔm は声門で一度息を止めます。地名 il-qāhira の q は舌の後部で口蓋垂の近くを閉じます。どちらも子音を発音します。tisʕa の ʕ は喉を狭めたまま声を出します。</p></details><p><a class="textbtn" href="#travellisten/249">聞き取り３問</a>　<a class="textbtn" href="#lesson/137/10">もう一度照合を頼む</a>　<a class="textbtn" href="#lesson/204/0">タンタで２枚の札を復習</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>訂正前の控えを返すか、手元に残すか</summary>'+
+    '<p>清書の訂正が終わり、相手の手元に新旧２枚が残っています。以下は調査用のカイロ口語の作例です。ノビーン語の回答や実在の協力者の発言は含みません。</p>'+
+    quiz(10,312,'① 旧版の話に移るには？','wi- で前の話題につなぎます。まだ返却は決まっていません。')+
+    '<p>男性１人に「古い控えは返したいですか、それともお手元に残しましょうか」と尋ねます。紙を動かす前に、相手と自分のどちらが動作をするか考えて言ってみましょう。</p>'+
+    '<details><summary>言い方と語ごとの音声</summary>'+speakBack(return286)+
+    '<p>前半の ti- はあなた、後半の a- は私。-ha は古い控えを指します。文全体では l-ʔadīma の所で上げ、walla の後は maʕāk で下げます。どちらも望まない場合は判断を保留します。</p></details>'+
+    quiz(10,313,'② 返却だけをお願いするとき','希望を聞く問いと、行動を頼む問いを使い分けます。')+
+    quiz(10,314,'③ 別の場面で、残すよう言われたら','kamān があるので、古い控えも含みます。')+
+    choices283('③を聞いた後、自分の手元に残す紙は？',[['新しい控えだけ','l-ʔadīma kamān は「古い方も」です。'],['新旧２枚','正解。２枚を区別できるように訂正日も確認します。'],['古い控えだけ','kamān は追加を表します。新しい方も残します。']])+
+    '<p>語形の確認　<a href="https://yaanieh.com/word/nuskha/">控え</a>・<a href="https://yaanieh.com/word/sab/">置いておく</a>・<a href="https://yaanieh.com/word/khalla/">取っておく</a></p></details><p><a class="textbtn" href="#lesson/10/309">訂正範囲の相談に戻る</a>　<a class="textbtn" href="#lesson/10/312">旧版の扱いを復習</a>';
   // 285 • Compare the two kinds of evidence before entering the source number.
   const [source285,copy285]=[{"ar":"يعني رقم الصورة الأصلية لسّه مش معروف؟","lat":"yaʕni raʔm iṣ-ṣūra l-aṣliyya lissa miš maʕrūf?","wg":["つまり","番号","定・写真","定・元の・女単","まだ","否定","判明済み・男単"]},{"ar":"تحبّ أعدّل السطر ده في النسخة اللي عندك كمان؟","lat":"tiḥibb aʕaddil is-saṭr da fi n-nusḫa lli ʕandak kamān?","wg":["望む・あなた男単","訂正する・私","定・行","この・男単","〜で","定・控え","関係詞","手元に＝あなた男単","〜も"]}];
   lessons[248].tip+='</p><details class="detail"><summary>写真台帳に７番と書いてよい？</summary>'+
