@@ -434,6 +434,37 @@
   function speakBack(c){
     return '<div class="inter several" dir="rtl">'+wordParts(c).map(w=>'<button type="button" dir="ltr" class="iw" data-act="wordAudio" data-lat="'+w.lat+'" data-rate="1"><bdi class="ia" lang="ar-EG" dir="rtl">'+w.ar+'</bdi><bdi class="ir">'+w.lat+'</bdi><span class="ik">'+Kana.html(w.lat)+'</span><span class="ig">'+w.gloss+'</span></button>').join('')+'</div>'+sequenceButtons(c);
   }
+  // 282 • Record a derivative image without changing the object number.
+  const [endWord,fromPhoto]=[{"ar":"أكتب الكلمة دي كمان ولّا أقف قبلها؟","lat":"aktib il-kilma di kamān walla aʔaf ʔablaha?","wg":["書く・私","定・語","この・女単","も","それとも","止まる・私","前に＝それ女単"]},{"ar":"ده تكبير من سبعة ولّا من تسعة؟","lat":"da takbīr min sabʕa walla min tisʕa?","wg":["これ・男単","拡大","～から","七","それとも","～から","九"]}];
+  const ledgerField=(label,values)=>'<label style="display:grid;gap:.3em">'+label+'<select style="font:inherit;color:inherit;background:transparent;border:1px solid currentColor;padding:.5em;border-radius:.5em">'+values.map(v=>'<option>'+v+'</option>').join('')+'</select></label>';
+  const ledger='<fieldset data-ledger style="min-width:0;border:1px solid #b3996866;border-radius:12px;padding:1em"><legend>作業用の写真台帳</legend>'+
+    '<div style="display:flex;flex-wrap:wrap;gap:1em;margin-bottom:1em">'+ledgerField('元の写真',[8,7,9])+ledgerField('部分拡大',[7,8,9])+ledgerField('遺物',[4,7,8])+'</div>'+
+    '<button type="button" class="soft" data-ledger-check>記入を確認</button> <button type="button" class="textbtn" data-ledger-reset>最初の記入に戻す</button><output aria-live="polite" style="display:block;padding-top:.7em"></output></fieldset>';
+  document.addEventListener('click',event=>{
+    const b=event.target.closest('[data-ledger-check],[data-ledger-reset]');
+    if(!b)return;
+    const box=b.closest('[data-ledger]'),fields=Array.from(box.querySelectorAll('select')),result=box.querySelector('output');
+    if(b.hasAttribute('data-ledger-reset')){fields.forEach(f=>f.selectedIndex=0);result.textContent='最初の記入に戻しました。';return}
+    const [source,crop,object]=fields.map(f=>Number(f.value));
+    result.textContent=object!==4?'遺物の欄も変わっています。sīb の後を聞き直してください。':
+      source===crop?'元と拡大には別の番号が付きます。':source===9||crop===9?'９番は別撮りです。元と拡大の組を探しましょう。':
+      source===8?'２欄が逆です。min の後の番号を元の欄へ。':'正解。遺物４番の全景７番 → 部分拡大８番。８番の説明欄に「７番から印を拡大」と残します。';
+  });
+  lessons[245].tip+='</p><details class="detail"><summary>写真台帳を直してみる</summary>'+
+    '<p>遺物４番の写真を整理しています。右上の印を拡大した画像のほかに、別の角度から撮った９番があります。担当者の返事を聞き、下の表を直してください。図と番号は練習用です。</p>'+
+    '<svg viewBox="0 0 320 120" style="width:100%;max-width:480px" role="img" aria-label="左は全景。右上の印を囲み、右に印だけを拡大"><g fill="#f5e8cf" stroke="#876438" stroke-width="1.5"><rect x="4" y="6" width="128" height="84" rx="7"/><rect x="200" y="6" width="116" height="84" rx="7"/><path fill="#c98d59" d="M20 38L58 16 112 27 120 58 71 82 28 73Z"/></g><path d="M86 32h19l-9.5 14zM228 25h60l-30 45z" fill="none" stroke="#482915" stroke-width="3"/><path d="M82 28h28v22H82zM110 28L200 6M110 50L200 90" fill="none" stroke="#267c76" stroke-width="2" stroke-dasharray="4 3"/><g text-anchor="middle" fill="currentColor" font-size="13"><text x="68" y="110">全景</text><text x="258" y="110">部分拡大</text></g></svg>'+
+    quiz(245,5,'① 元の写真は何番？','元の欄に聞こえた数字を入れます。')+quiz(245,7,'② どの操作を頼まれた？','２つの番号を交換します。')+quiz(245,9,'③ 変更しないのはどの欄？','遺物そのものは同じです。')+ledger+
+    '<h3>担当者に聞き返す</h3><p>「これは７番からの拡大ですか、それとも９番からですか」。７で声を上げ、９で下げて、一息で尋ねます。</p><details><summary>言い方を確認する（語ごとの音声）</summary>'+speakBack(fromPhoto)+'</details>'+
+    quiz(245,11,'④ ８番の説明を自分で書いてから照合','印と、その出所の両方が書けたか確認します。')+
+    '</details><p><a class="textbtn" href="#lesson/233/0">全景を復習</a>　<a class="textbtn" href="#lesson/236/0">拡大を復習</a>　<a class="textbtn" href="#diglisten/245">聞き取り３問</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>２語目を含める？　手前で止める？</summary>'+
+    '<p>調査者がカイロ口語で確認する架空の場面です。下は右端の星から左に数える練習用の枠です。ノビーン語の実例や書字方向を示すものではありません。</p>'+
+    '<div dir="rtl" style="display:flex;align-items:center;justify-content:center;gap:.5em">★ <span>〔１〕</span><b style="background:#f8df99;color:#4c3417;padding:.5em">〔２〕</b><span>〔３〕</span></div>'+
+    quiz(10,300,'① 終点があいまいです。語を特定するには？','いったん筆を止め、指してもらいます。')+
+    quiz(10,301,'② 指された位置を復唱してください。','２枠目を指しただけでは、そこを含めるかは分かりません。')+
+    '<p>「この語も書きますか、それともその手前で止めますか」と尋ねましょう。kamān で上げ、ʔablaha で下げます。</p><details><summary>発話例（語ごとの音声）</summary>'+speakBack(endWord)+'<p>ʔablaha の -ha が指すのは２語目です。aʔaf と ʔablaha の ʔ は、声門を一度閉じて発音します。</p></details>'+
+    quiz(10,302,'③ 手前で止めると確認できました。何語書くと復唱しますか。','星から１だけを囲みます。２も含む場合は１と２を囲みます。相手に範囲を見せてから清書しましょう。')+
+    '</details><p><a class="textbtn" href="#lesson/10/298">終点の尋ね方</a>　<a class="textbtn" href="#lesson/10/300">３枚を復習</a>';
   const objectChoice={ar:'ده أصل المخطوط ولّا نسخة مصوّرة؟',lat:'da aṣl il-maḫṭūṭ walla nusḫa miṣawwara?',wg:['これ・男単','原物','定・写本','それとも','複製','撮影された・女単']};
   const shortScope={ar:'من النجمة لحدّ الفاصلة بسّ؟',lat:'min in-nigma laḥadd il-faṣla bass?',wg:['～から','定・星印','～まで','定・コンマ','だけ']};
   lessons[244].tip+='</p><details class="detail"><summary>閲覧メモを作る ｜ ５と９、写真と原本</summary>'+
