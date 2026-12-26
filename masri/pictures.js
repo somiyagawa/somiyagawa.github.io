@@ -296,7 +296,13 @@ const PictureGames=(()=>{
  [183,240,10,'降車は四角、合流は星と復唱する','makān を二度使います。'],
  [184,10,285,'メモを声に出して読んでよいか聞く','aʔra lak で相手に読む。'],
  [185,10,286,'指摘された一語を変えるか消すか聞く','二つの動詞の間に walla。'],
- [186,10,287,'一語だけ消し、残りは保つと伝える','消す範囲を bass で絞ります。']
+ [186,10,287,'一語だけ消し、残りは保つと伝える','消す範囲を bass で絞ります。'],
+ [187,241,2,'予約の変更を尋ねる','mumkin で切り出します。'],
+ [188,241,4,'日曜から木曜に替えたい','希望の日を先に言います。'],
+ [189,241,10,'木曜の朝10時と確かめる','yibʔa でまとめます。'],
+ [190,10,288,'一行直したと報告する','ʕaddilt は私が直した。'],
+ [191,10,289,'一行だけ読むか終了するか尋ねる','walla の後に終了の案。'],
+ [192,10,290,'ここまでにして感謝する','kifāya kida で終了。']
  ];
  const key='masri.pictures.v1',byLat=lat=>vocab.find(c=>c.lat===lat);
  const noun=i=>byLat(ids[i]), feminine=[1,2,6,8,9,14,15,16,17,18,20,21,24,25,26,27,35];
@@ -532,7 +538,15 @@ const PictureGames=(()=>{
   const art=[road+square+'<path d="M30 12V46L21 36M30 46L39 36"/><g transform="translate(20 -14)">'+q+'</g>',road+gate+tree+q,road+gate+tree+square+star,note+'<path d="M43 41H51L64 31V61L51 52H43Z" fill="#6dc1af"/><path d="M71 36Q80 45 71 55M78 30Q93 45 78 61"/>',note+q+'<path d="M6 81L7 68 33 42 43 52 17 78Z" fill="#ffca68"/><path d="M76 62L97 41 114 58 93 79H87Z" fill="#95c9ca"/>',note+'<path d="M52 39L68 55M52 55L68 39" stroke="#ae371f" stroke-width="5"/>',road+gate+square,road+tree+star];
   return '<svg class="picArt" viewBox="0 0 120 96" role="img" aria-label="'+name+'" fill="none" stroke="#173e47" stroke-linecap="round" stroke-width="3">'+art[i-181]+'</svg>';
  }
- const face=i=>i>=181&&i<=186?saqqaraCue(i):i>=175&&i<=180?bearingCue(i):i>=169&&i<=174?dateCue(i):i>=163&&i<=168?hillCue(i):i>=157&&i<=162?sourceCue(i):i>=151&&i<=156?statusCue(i):i>=145&&i<=150?timeCue(i):i>=139&&i<=144?detailCue(i):i>=133&&i<=138?numberCue(i):i>=127&&i<=132?gateCue(i):i>=121&&i<=126?depthCue(i):i>=115&&i<=120?shelfCue(i):i>=109&&i<=114?trainCue(i):i>=103&&i<=108?logCue(i):i>=97&&i<=102?sideCue(i):i>=91&&i<=96?nightCue(i):i>=85&&i<=90?photoLogCue(i):i>=79&&i<=84?folioCue(i):i>=73&&i<=78?ticketCue(i):i>=67&&i<=72?ledgerCue(i):i>=61&&i<=66?marginCue(i):i>=55&&i<=60?libraryCue(i):i>=49&&i<=54?receiptCue(i):i>=43&&i<=48?pickupCue(i):i>=37&&i<=42?fieldCue(i):i===36?'<svg class="picArt" viewBox="0 0 120 96" role="img" aria-label="印影の残る粘土の小片"><path d="M10 43L30 15 76 9 110 33 97 69 46 85 16 69Z" fill="#ce8052" stroke="#5f3926" stroke-width="3"/><g fill="none" stroke="#7b3925" stroke-width="4"><ellipse cx="53" cy="43" rx="25" ry="22"/><path d="M33 45Q53 13 69 45L43 57 38 35M77 51l23-14M74 60l23-15"/></g></svg>':draw(ids[i],noun(i).ja), sound=c=>'<div class="pgSound">'+pacePlay(c.lat,'聞く')+'</div>';
+ function rescheduleCue(i){
+  const name=['日時の変更','日曜を木曜に','木曜10時の確認','直した行','読むか終了か','手帳を閉じる','日曜9時','木曜10時'][i-187];
+  const label=t=>'<text x="60" y="65" text-anchor="middle" stroke="none" fill="#173e47" font-size="21" font-weight="bold">'+t+'</text>';
+  const cal=(t,col)=>'<rect x="9" y="13" width="102" height="72" rx="8" fill="#fff7df"/><path d="M9 34H111V21Q111 13 103 13H17Q9 13 9 21Z" fill="'+col+'"/><path d="M36 6V21M84 6V21"/>'+label(t);
+  const page='<rect x="16" y="7" width="88" height="82" rx="5" fill="#fff7df"/><path d="M28 20H92M28 32H85M28 76H80"/>';
+  const art=[cal('変更？','#ffd079'),cal('日　木','#ffd079')+'<path d="M31 45L53 69" stroke="#a04030"/><circle cx="81" cy="57" r="18" stroke="#13816d"/>',cal('木 10時？','#68c4ad'),page+'<path d="M27 55H91" stroke-width="12" stroke="#85cbaa"/><path d="M39 54L46 61 64 43"/>',page+label('一行？'),'<rect x="27" y="10" width="66" height="75" rx="6" fill="#46847f"/><path d="M38 10V85M65 10V50L72 45 79 50V10" fill="#f3ce86"/>',cal('日 9時','#ffd079'),cal('木 10時','#68c4ad')];
+  return '<svg class="picArt" viewBox="0 0 120 96" role="img" aria-label="'+name+'" fill="none" stroke="#173e47" stroke-linecap="round" stroke-width="3">'+art[i-187]+'</svg>';
+ }
+ const face=i=>i>=187&&i<=192?rescheduleCue(i):i>=181&&i<=186?saqqaraCue(i):i>=175&&i<=180?bearingCue(i):i>=169&&i<=174?dateCue(i):i>=163&&i<=168?hillCue(i):i>=157&&i<=162?sourceCue(i):i>=151&&i<=156?statusCue(i):i>=145&&i<=150?timeCue(i):i>=139&&i<=144?detailCue(i):i>=133&&i<=138?numberCue(i):i>=127&&i<=132?gateCue(i):i>=121&&i<=126?depthCue(i):i>=115&&i<=120?shelfCue(i):i>=109&&i<=114?trainCue(i):i>=103&&i<=108?logCue(i):i>=97&&i<=102?sideCue(i):i>=91&&i<=96?nightCue(i):i>=85&&i<=90?photoLogCue(i):i>=79&&i<=84?folioCue(i):i>=73&&i<=78?ticketCue(i):i>=67&&i<=72?ledgerCue(i):i>=61&&i<=66?marginCue(i):i>=55&&i<=60?libraryCue(i):i>=49&&i<=54?receiptCue(i):i>=43&&i<=48?pickupCue(i):i>=37&&i<=42?fieldCue(i):i===36?'<svg class="picArt" viewBox="0 0 120 96" role="img" aria-label="印影の残る粘土の小片"><path d="M10 43L30 15 76 9 110 33 97 69 46 85 16 69Z" fill="#ce8052" stroke="#5f3926" stroke-width="3"/><g fill="none" stroke="#7b3925" stroke-width="4"><ellipse cx="53" cy="43" rx="25" ry="22"/><path d="M33 45Q53 13 69 45L43 57 38 35M77 51l23-14M74 60l23-15"/></g></svg>':draw(ids[i],noun(i).ja), sound=c=>'<div class="pgSound">'+pacePlay(c.lat,'聞く')+'</div>';
  const tile=(a,v,t,cl='',attrs='')=>`<button type="button" data-act="picture" data-op="${a}" data-v="${v}" class="pgBtn ${cl}" ${attrs}>${t}</button>`;
  const thumb=i=>`<span class="pgThumb">${face(i)}</span>`;
  const bare=i=>ar(esc(noun(i).ar));
@@ -561,6 +575,9 @@ const PictureGames=(()=>{
  <div class="pgTrack">${tile('photoStart',3,ic('play')+'手前？ 奥？　写真の位置を聞く4問')}</div>
  <div class="pgTrack">${tile('photoStart',4,ic('play')+'入口？ 出口？　電話で聞き分ける4問')}</div>
  <div class="pgTrack">${tile('photoStart',5,ic('play')+'受付票？ 写本？　番号を聞く4問')}</div>
+ <div class="pgTrack">${tile('photoStart',14,ic('play')+'予約変更　手帳を選ぶ4問')}</div>
+ <div class="pgTrack">${tile('track',89,ic('mic')+'訪問の3問　日時を変更する')}</div>
+ <div class="pgTrack">${tile('track',90,ic('mic')+'調査の3問　修正した一行')}</div>
  <div class="pgTrack">${tile('photoStart',13,ic('play')+'降車と迎え　地図を選ぶ4問')}</div>
  <div class="pgTrack">${tile('track',87,ic('mic')+'旅行の3問　地図で待ち合わせ')}</div>
  <div class="pgTrack">${tile('track',88,ic('mic')+'調査の3問　メモを読み返す')}</div>
@@ -691,7 +708,7 @@ const PictureGames=(()=>{
   let pool=pickMode(deck,m);
   if(targets||pool.length<3)pool=pickMode(6,m);
   let order=targets||mix(pool).sort((a,b)=>Number(log[ids[b]]===-1&&m!==9)-Number(log[ids[a]]===-1&&m!==9)).slice(0,6);
-  if(m===9&&!targets)order=[...mix([0,1,2,3,19,20,21,37,38,39,55,56,57,73,74,75,91,92,93,109,110,111,127,128,129,145,146,147,163,164,165,181,182,183,205,206,207,223,224,225,241,242,243,247,248,249,265,266,267]).slice(0,2),...mix([4,5,6,7,31,32,33,49,50,51,61,62,63,79,80,81,97,98,99,115,116,117,133,134,135,151,152,153,169,170,171,193,194,195,211,212,213,229,230,231,253,254,255,271,272,273]).slice(0,1),...mix([8,9,10,25,26,27,43,44,45,67,68,69,85,86,87,103,104,105,121,122,123,139,140,141,157,158,159,175,176,177,187,188,189,199,200,201,217,218,219,235,236,237,259,260,261,277,278,279]).slice(0,1),...mix([11,12,13,14,15,16,17,18,22,23,24,28,29,30,34,35,36,40,41,42,46,47,48,52,53,54,58,59,60,64,65,66,70,71,72,76,77,78,82,83,84,88,89,90,94,95,96,100,101,102,106,107,108,112,113,114,118,119,120,124,125,126,130,131,132,136,137,138,142,143,144,148,149,150,154,155,156,160,161,162,166,167,168,172,173,174,178,179,180,184,185,186,190,191,192,196,197,198,202,203,204,208,209,210,214,215,216,220,221,222,226,227,228,232,233,234,238,239,240,244,245,246,250,251,252,256,257,258,262,263,264,268,269,270,274,275,276,280,281,282]).slice(0,2)];
+  if(m===9&&!targets)order=[...mix([0,1,2,3,19,20,21,37,38,39,55,56,57,73,74,75,91,92,93,109,110,111,127,128,129,145,146,147,163,164,165,181,182,183,205,206,207,223,224,225,241,242,243,247,248,249,265,266,267,283,284,285]).slice(0,2),...mix([4,5,6,7,31,32,33,49,50,51,61,62,63,79,80,81,97,98,99,115,116,117,133,134,135,151,152,153,169,170,171,193,194,195,211,212,213,229,230,231,253,254,255,271,272,273]).slice(0,1),...mix([8,9,10,25,26,27,43,44,45,67,68,69,85,86,87,103,104,105,121,122,123,139,140,141,157,158,159,175,176,177,187,188,189,199,200,201,217,218,219,235,236,237,259,260,261,277,278,279]).slice(0,1),...mix([11,12,13,14,15,16,17,18,22,23,24,28,29,30,34,35,36,40,41,42,46,47,48,52,53,54,58,59,60,64,65,66,70,71,72,76,77,78,82,83,84,88,89,90,94,95,96,100,101,102,106,107,108,112,113,114,118,119,120,124,125,126,130,131,132,136,137,138,142,143,144,148,149,150,154,155,156,160,161,162,166,167,168,172,173,174,178,179,180,184,185,186,190,191,192,196,197,198,202,203,204,208,209,210,214,215,216,220,221,222,226,227,228,232,233,234,238,239,240,244,245,246,250,251,252,256,257,258,262,263,264,268,269,270,274,275,276,280,281,282,286,287,288]).slice(0,2)];
   if(m===4)order=order.slice(0,4);
   if(m===5)order=order.slice(0,4);
   r={m,order,pool,at:0,hits:0,miss:new Set(),left:mix(order),right:mix(order),solved:[]};
@@ -845,6 +862,15 @@ const PictureGames=(()=>{
   if(answer===null)return top+heading+'<p>š のすぐ後の短母音を聞き、合う絵を選びましょう。</p><div class="pgRow" style="grid-template-columns:1fr 1fr">'+mix([0,1]).map(j=>tile('photoPick',j,'<span class="pgThumb">'+bearingCue(181+j)+'</span>'+(j?'画面の左':'北向き'))).join('')+'</div></section>';
   return top+heading+'<div class="pgResult"><h2>'+(answer===k?'正解！':'聞き直そう。')+(k?'画面の左':'北向き')+'</h2><span class="pgThumb">'+bearingCue(181+k)+'</span>'+full(c)+(id<2?sound(c):'')+'<p>'+esc(c.memo)+'</p>'+tile('photoNext',0,at+1===order.length?'結果を見る':'次の音へ','pgGold')+'</div></section>';
  }
+ function rescheduleGame(){
+  const {order,at,hits,answer,miss}=photos;
+  const top='<div class="pgTop">'+tile('menu',0,'絵札一覧')+'<b>閲覧予約の変更</b><span>'+Math.min(at+1,order.length)+' / '+order.length+'</span></div>'+bar(at+Number(answer!==null),order.length);
+  if(at===order.length)return top+'<section class="pgEnd"><h1>'+hits+' / '+order.length+' 問正解</h1><p>元の予約は日曜9時、新しい予約は木曜10時です。新しい曜日を先に言い、badal の後に元の曜日を添えましょう。</p>'+(miss.length?tile('photoRetry',14,'間違えた問題だけ','pgGold'):'')+tile('photoStart',14,'もう一回')+' <a href="#lesson/241/0">写本閲覧の会話に戻る</a></section>';
+  const id=order[at],k=id%2,c=phrase(241,[1,10,9,11][id]);
+  const heading='<section class="pgPlay"><h1>'+['担当者が最初に読み上げた予約は？','研究者が最後に復唱したのは？','取り消したのはどちら？','担当者が最後に確認したのは？'][id]+'</h1>'+sound(c);
+  if(answer===null)return top+heading+'<p>手帳のどちらの欄ですか。曜日と時刻に注目しましょう。</p><div class="pgRow" style="grid-template-columns:1fr 1fr">'+mix([0,1]).map(j=>tile('photoPick',j,'<span class="pgThumb">'+rescheduleCue(193+j)+'</span>'+(j?'木曜10時':'日曜9時'))).join('')+'</div></section>';
+  return top+heading+'<div class="pgResult"><h2>'+(answer===k?'正解！':'聞き直そう。')+(k?'木曜10時':'日曜9時')+'</h2><span class="pgThumb">'+rescheduleCue(193+k)+'</span>'+full(c)+'<p>'+esc(c.memo)+'</p>'+tile('photoNext',0,at+1===order.length?'結果を見る':'次の音へ','pgGold')+'</div></section>';
+ }
  function pickupGame(){
   const {order,at,hits,answer,miss}=photos;
   const top='<div class="pgTop">'+tile('menu',0,'絵札一覧')+'<b>降車と迎え</b><span>'+Math.min(at+1,order.length)+' / '+order.length+'</span></div>'+bar(at+Number(answer!==null),order.length);
@@ -891,6 +917,7 @@ const PictureGames=(()=>{
   return top+heading+'<div class="pgResult"><h2>'+(answer===k?'正解！':'聞き直そう。')+(k?'部分拡大':'全景')+'</h2><span class="pgThumb">'+detailCue(145+k)+'</span>'+full(c)+'<p>'+esc(c.memo)+'</p>'+tile('photoNext',0,at+1===order.length?'結果を見る':'次の音へ','pgGold')+'</div></section>';
  }
  function photoGame(){
+  if(photos.reschedule)return rescheduleGame();
   if(photos.pickup)return pickupGame();
   if(photos.bearing)return bearingGame();
   if(photos.date)return dateGame();
@@ -992,7 +1019,7 @@ const PictureGames=(()=>{
   }
   if(op.startsWith('photo')){
    r=null;
-   if(op==='photoStart'||op==='photoRetry')photos={pickup:op==='photoStart'?n===13:photos.pickup,bearing:op==='photoStart'?n===12:photos.bearing,date:op==='photoStart'?n===11:photos.date,hill:op==='photoStart'?n===10:photos.hill,source:op==='photoStart'?n===9:photos.source,status:op==='photoStart'?n===8:photos.status,time:op==='photoStart'?n===7:photos.time,detail:op==='photoStart'?n===6:photos.detail,number:op==='photoStart'?n===5:photos.number,gate:op==='photoStart'?n===4:photos.gate,depth:op==='photoStart'?n===3:photos.depth,shelf:op==='photoStart'?n===2:photos.shelf,boarding:op==='photoStart'?n===1:photos.boarding,at:0,hits:0,answer:null,miss:[],order:op==='photoStart'?(n===8?mix([0,1,2]):n===2?mix([0,1,2,3]):n===1?mix(boardingPairs.map((_,i)=>i)):[...mix([0,1]),...mix([2,3])]):mix([...photos.miss])};
+   if(op==='photoStart'||op==='photoRetry')photos={reschedule:op==='photoStart'?n===14:photos.reschedule,pickup:op==='photoStart'?n===13:photos.pickup,bearing:op==='photoStart'?n===12:photos.bearing,date:op==='photoStart'?n===11:photos.date,hill:op==='photoStart'?n===10:photos.hill,source:op==='photoStart'?n===9:photos.source,status:op==='photoStart'?n===8:photos.status,time:op==='photoStart'?n===7:photos.time,detail:op==='photoStart'?n===6:photos.detail,number:op==='photoStart'?n===5:photos.number,gate:op==='photoStart'?n===4:photos.gate,depth:op==='photoStart'?n===3:photos.depth,shelf:op==='photoStart'?n===2:photos.shelf,boarding:op==='photoStart'?n===1:photos.boarding,at:0,hits:0,answer:null,miss:[],order:op==='photoStart'?(n===8?mix([0,1,2]):n===2?mix([0,1,2,3]):n===1?mix(boardingPairs.map((_,i)=>i)):[...mix([0,1]),...mix([2,3])]):mix([...photos.miss])};
    else if(op==='photoPick'&&photos.answer===null&&photos.at<photos.order.length){
     photos.answer=n;
     if(n===(photos.status?photos.order[photos.at]:photos.order[photos.at]%2))photos.hits++;else photos.miss.push(photos.order[photos.at]);
@@ -1004,7 +1031,7 @@ const PictureGames=(()=>{
   if(op==='menu')r=null;
   if(op==='study')panel=study(n);
   if(op==='start')start(n);
-  if(op==='track'){start(9,[[14,16,17],[19,20,21],[22,23,24],[25,26,27],[28,29,30],[31,32,33],[34,35,36],[37,38,39],[40,41,42],[43,44,45],[46,47,48],[49,50,51],[52,53,54],[55,56,57],[58,59,60],[61,62,63],[64,65,66],[67,68,69],[70,71,72],[73,74,75],[76,77,78],[79,80,81],[82,83,84],[85,86,87],[88,89,90],[91,92,93],[94,95,96],[97,98,99],[100,101,102],[103,104,105],[106,107,108],[109,110,111],[112,113,114],[115,116,117],[118,119,120],[121,122,123],[124,125,126],[127,128,129],[130,131,132],[133,134,135],[136,137,138],[139,140,141],[142,143,144],[145,146,147],[148,149,150],[151,152,153],[154,155,156],[157,158,159],[160,161,162],[163,164,165],[166,167,168],[169,170,171],[172,173,174],[175,176,177],[178,179,180],[181,182,183],[184,185,186],[187,188,189],[190,191,192],[193,194,195],[196,197,198],[199,200,201],[202,203,204],[205,206,207],[208,209,210],[211,212,213],[214,215,216],[217,218,219],[220,221,222],[223,224,225],[226,227,228],[229,230,231],[232,233,234],[235,236,237],[238,239,240],[241,242,243],[244,245,246],[247,248,249],[250,251,252],[253,254,255],[256,257,258],[259,260,261],[262,263,264],[265,266,267],[268,269,270],[271,272,273],[274,275,276],[277,278,279],[280,281,282]][n]);r.track=n}
+  if(op==='track'){start(9,[[14,16,17],[19,20,21],[22,23,24],[25,26,27],[28,29,30],[31,32,33],[34,35,36],[37,38,39],[40,41,42],[43,44,45],[46,47,48],[49,50,51],[52,53,54],[55,56,57],[58,59,60],[61,62,63],[64,65,66],[67,68,69],[70,71,72],[73,74,75],[76,77,78],[79,80,81],[82,83,84],[85,86,87],[88,89,90],[91,92,93],[94,95,96],[97,98,99],[100,101,102],[103,104,105],[106,107,108],[109,110,111],[112,113,114],[115,116,117],[118,119,120],[121,122,123],[124,125,126],[127,128,129],[130,131,132],[133,134,135],[136,137,138],[139,140,141],[142,143,144],[145,146,147],[148,149,150],[151,152,153],[154,155,156],[157,158,159],[160,161,162],[163,164,165],[166,167,168],[169,170,171],[172,173,174],[175,176,177],[178,179,180],[181,182,183],[184,185,186],[187,188,189],[190,191,192],[193,194,195],[196,197,198],[199,200,201],[202,203,204],[205,206,207],[208,209,210],[211,212,213],[214,215,216],[217,218,219],[220,221,222],[223,224,225],[226,227,228],[229,230,231],[232,233,234],[235,236,237],[238,239,240],[241,242,243],[244,245,246],[247,248,249],[250,251,252],[253,254,255],[256,257,258],[259,260,261],[262,263,264],[265,266,267],[268,269,270],[271,272,273],[274,275,276],[277,278,279],[280,281,282],[283,284,285],[286,287,288]][n]);r.track=n}
   if(op==='weak')start(0,weak().slice(0,6));
   if(op==='retry')start([4,5].includes(r.m)?0:r.m,mix([...r.miss]));
   if(op==='next'){r.at++;r.answered=false;prepare()}

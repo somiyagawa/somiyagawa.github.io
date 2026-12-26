@@ -423,6 +423,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[241].tip+='</p><details class="detail"><summary>受付票5・写本9 ｜ 手帳を見ずに変更を頼む</summary><p>元の予約は日曜9時。希望は木曜、提示された時刻は朝10時です。まず日本語を見て声に出し、その後で音声と比べましょう。</p>'+
+    quiz(241,2,'① 予約を変更できるか丁寧に尋ねます。','mumkin の後は私を主語にして aġayyar。')+
+    quiz(241,4,'② 元の日曜と希望の木曜を一文で言います。','残す木曜を先に、badal の後ろに元の日曜を置きます。')+
+    quiz(241,10,'③ 曜日と時刻を続けて復唱します。','yibʔa でまとめます。数字の直前が raʔm なら番号、is-sāʕa なら時刻。')+
+    '</details><p>聞き比べ ｜ nilġi は取消の提案、alġēna は取消の報告。語頭の ni- と語末の -na に注意。<a class="textbtn" href="#lesson/238/0">前課の予約を確認</a>　<a class="textbtn" href="#quest/pictures">絵札で復習</a>';
+  lessons[238].tip+='</p><p><a class="textbtn" href="#lesson/241/0">確定した予約を変更する</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>修正した一行 ｜ 読み返すか、ここで終えるか</summary><p>ノビーン語調査で使う調査者側のカイロ口語です。ノビーン語の回答は想定せず、削除した語も再提示しません。</p>'+
+    quiz(10,288,'① 直した一行だけを指して報告しましょう。','ʕaddilt で自分が修正したことを伝えます。')+
+    quiz(10,289,'② その一行だけ読むか、ここで終えるかを尋ねます。','bass は一行に限定。walla の後に終了の選択肢を置きます。')+
+    quiz(10,290,'③ 終了の希望を受けてお礼を言います。','kifāya kida で区切って、もう読みません。')+
+    '</details><p><a class="textbtn" href="#lesson/10/288">一行の確認</a>　<a class="textbtn" href="#lesson/10/285">修正と削除</a>　参照　<a href="https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/005.html">東外大・選択疑問</a>、S. Spiro（1895）Egyptian Arabic 辞書の saṭr 項。';
   lessons[240].tip+='</p><details class="detail"><summary>地図を指して声に出す ｜ 降りた場所と迎えの場所</summary><p>架空の略図です。左の門と右の木に指を置きます。運転手の返事を聞いて、迎えを頼む方だけ指を残してください。</p>'+
     '<svg viewBox="0 0 324 158" style="width:100%;max-width:440px" role="img" aria-label="練習用の架空地図。左の門の前に四角、右の木の前に星。"><rect x="2" y="2" width="320" height="153" rx="12" fill="#faf1d9" stroke="#917343"/><path d="M3 98H127Q160 98 183 79T321 64" fill="none" stroke="#e6cb9c" stroke-width="28"/><path d="M3 98H127Q160 98 183 79T321 64" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="8 6"/><g stroke="#173e47" stroke-width="3"><path d="M39 68V20H99V68H83V42Q69 24 55 42V68Z" fill="#d59960"/><path d="M245 47V22" stroke-width="6"/><path d="M245 6Q218 7 222 28Q231 39 245 32Q262 41 270 26Q270 8 245 6Z" fill="#82bf88"/><rect x="56" y="85" width="26" height="26" rx="2" fill="#3587bd"/><path d="M245 46L251 58 265 60 255 70 258 83 245 77 232 83 235 70 225 60 239 58Z" fill="#f3b32f"/></g><g fill="#173e47" text-anchor="middle" font-size="14"><text x="69" y="139">門・降車</text><text x="245" y="139">木・迎え</text></g></svg>'+
     quiz(240,0,'① 地図で、自分がどこで降りたかを示してもらいましょう。','ana nizilt と言ったら、運転手の役で inta nizilt と返します。')+
