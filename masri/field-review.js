@@ -413,6 +413,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[227].tip+='</p><details class="detail"><summary>台帳を閉じて言う3問</summary><p>手のひらを表、甲を裏に見立てて練習します。訂正した後の対応を最後に声に出しましょう。</p>'+
+    quiz(227,2,'① 7番の写真が表か裏かを尋ねる。','walla のところで手を返す。')+
+    quiz(227,6,'② 自分が番号を二つ逆に書いたか聞く。','指を交差させたら bil-ʕaks。')+
+    quiz(227,10,'③ 表が8番、裏が7番でよいか読み返す。','まず手のひらを見て tamānya。')+
+    '</details><p><a class="textbtn" href="#diglisten/227">番号と指示を聞く</a>　<a class="textbtn" href="#quest/pictures">絵札で復習</a>　<a class="textbtn" href="#lesson/224/0">写真番号の空欄に戻る</a>　<a class="textbtn" href="#lesson/226/0">写本の表裏と比べる</a>';
+  lessons[224].tip+='</p><p><a class="textbtn" href="#lesson/227/0">表裏の写真番号を訂正する</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>送付用のメモに名前を残す？</summary><p>メモだけを送ることになった場合の架空の続き。調査者が男性協力者に確認するカイロ口語の区切り読みです。ノビーン語の回答は含めていません。元の記録と送付用の写しを区別します。</p>'+
+    quiz(10,246,'① メモからお名前を外すか尋ねる。','持ち上げて外す動作をしながら ašīl。')+
+    quiz(10,247,'② 送る前に名前を外すか、順序まで確かめる。','後にする動作を ʔabl ma の後ろへ。')+
+    quiz(10,248,'③ 氏名を外してほしいと言われた。了承し、写しには書かないと伝える。','miš haktib の後に対象を置く。')+
+    '</details><p><a class="textbtn" href="#lesson/10/246">氏名と写しの3文</a>　<a class="textbtn" href="#lesson/10/243">送る範囲を復習</a>';
   lessons[226].tip+='</p><details class="detail"><summary>目録を閉じて言う3問</summary><p>手元にある紙を1枚、表と裏の順に指し、調査者のせりふを声に出してから見本と比べます。</p>'+
     quiz(226,0,'① 画像2枚は同じ葉のものか尋ねる。','画像の双数 -itēn と、葉の単数を組み合わせます。')+
     quiz(226,2,'② 1枚目は表か裏か、選択肢を挙げて聞く。','手のひらから手の甲に返すときに walla。')+
