@@ -1,11 +1,11 @@
 import {readFileSync as read,existsSync} from 'node:fs'
 import assert from 'node:assert/strict'
-const {lessons,sims,grammar,words,sounds,listen,chapters,collections,forms}=JSON.parse(read('dist/content.js','utf8').split('DATA=')[1].slice(0,-2));
+const {lessons,sims,grammar,words,sounds,listen,chapters,collections,forms}=JSON.parse(read('./content.js','utf8').split('DATA=')[1].slice(0,-2));
 assert(lessons.length>=12);
 let i=0;
 for(const lesson of lessons){
- if(i<11)assert(existsSync('dist/assets/spot'+i+'.webp'));else assert(['coptic','dig','travel'].includes(lesson.series)); i++;
- assert(lesson.series?lesson.cards.length>=8&&lesson.cards.length<=12:lesson.cards.length===(i===11?153:8))
+ if(i<11)assert(existsSync('./assets/spot'+i+'.webp'));else assert(['coptic','dig','travel'].includes(lesson.series)); i++;
+ assert(lesson.series?lesson.cards.length>=8&&lesson.cards.length<=12:lesson.cards.length===(i===11?294:8))
  for(const card of lesson.cards){
   assert(/[ء-ي]/u.test(card.ar))
   for(const key of ['lat','ja','memo','note','gloss']) assert(card[key].trim())

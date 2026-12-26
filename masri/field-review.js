@@ -423,6 +423,19 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  const scaleShot='<rect x="3" y="5" width="146" height="99" rx="8" fill="#eedab6" stroke="#765634"/><path d="M7 40L55 35 97 51 144 39M17 82L40 76 97 89 131 75" stroke="#c1a178" fill="none"/><path d="M22 17L57 21 61 46 41 60 23 47Z" fill="#c68656" stroke="#845133"/><circle cx="43" cy="35" r="8" fill="#214e57"/><rect x="77" y="15" width="19" height="80" fill="#fff" stroke="#243443"/><path d="M78 15H95V25H78ZM78 35H95V45H78ZM78 55H95V65H78ZM78 75H95V85H78Z" fill="#243443"/>';
+  lessons[242].tip+='</p><details class="detail"><summary>写真台帳の照合 ｜ 写真10番と作業用コピー</summary><p>撮影時のメモは「北向き、印は物差しの左」。黒い丸と白黒の物差しに注目しましょう。図は教材用の作例です。</p>'+
+    '<svg viewBox="0 0 320 140" style="width:100%;max-width:480px" role="img" aria-label="一枚目は黒丸が物差しの左上、二枚目は右上。上下は同じ。">'+scaleShot+'<g transform="translate(320 0) scale(-1 1)">'+scaleShot+'</g><g text-anchor="middle" font-size="16" fill="currentColor"><text x="76" y="129">一枚目</text><text x="244" y="129">二枚目</text></g></svg>'+
+    quiz(242,0,'① 二枚のうちどちらが原版か尋ねます。','anhi を写真の前に置きます。')+
+    quiz(242,4,'② 写真番号を添えて、台帳の印の位置を確認します。','raʔm に番号、文末に fēn。返答は左の šimāl から。')+
+    quiz(242,8,'③ 二枚目が反転しているか、鏡にたとえて確かめます。','zayy il-mirāya と添えましょう。上下が同じで、左右が逆です。')+
+    '</details><p><a class="textbtn" href="#lesson/239/0">前課で北と左を聞き分ける</a>　<a class="textbtn" href="#lesson/103/0">原画像と作業用コピーの扱い</a>　<a class="textbtn" href="#quest/pictures">絵札で復習</a>';
+  lessons[239].tip+='</p><p><a class="textbtn" href="#lesson/242/0">写真10番の左右反転を確かめる</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>修正後のメモ ｜ 控えは必要ですか</summary><p>調査者が男性一人に話すカイロ口語です。ノビーン語の返答は作らず、相手の希望に応じて②か③を選びます。無回答を同意とみなしません。</p>'+
+    quiz(10,291,'① 修正後のメモの控えが欲しいか尋ねます。','tiḥibb に受け取る動作を続けます。修正後は baʕd it-taʕdīl。')+
+    quiz(10,292,'② 希望されたら、この控えをその場で渡せると伝えます。','in-nusḫa di と指し、最後に hina を添えます。')+
+    quiz(10,293,'③ 不要なら受け取らなくてよいと伝えます。','miš lāzim で義務を外します。送付や連絡先の相談には進みません。')+
+    '</details><p><a class="textbtn" href="#lesson/10/291">控えを希望するか尋ねる</a>　<a class="textbtn" href="#lesson/10/288">修正後の確認に戻る</a>　辞書 <a href="https://yaanieh.com/word/nuskha/">nusḫa</a>・<a href="https://yaanieh.com/word/khad/">tāḫud</a>　<a href="https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/021.html">東外大・指示詞</a>';
   lessons[241].tip+='</p><details class="detail"><summary>受付票5・写本9 ｜ 手帳を見ずに変更を頼む</summary><p>元の予約は日曜9時。希望は木曜、提示された時刻は朝10時です。まず日本語を見て声に出し、その後で音声と比べましょう。</p>'+
     quiz(241,2,'① 予約を変更できるか丁寧に尋ねます。','mumkin の後は私を主語にして aġayyar。')+
     quiz(241,4,'② 元の日曜と希望の木曜を一文で言います。','残す木曜を先に、badal の後ろに元の日曜を置きます。')+

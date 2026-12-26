@@ -4938,7 +4938,7 @@
       },
       {
         "ar": "ممكن تطلب لي عربية تودّيني القاهرة؟",
-        "lat": "mumkin tiṭlub li ʕarabiyya tiwaddīni l-ʔāhira?",
+        "lat": "mumkin tiṭlub li ʕarabiyya tiwaddīni l-qāhira?",
         "ja": "カイロまで送ってくれる車を呼んでいただけますか？",
         "wg": [
           "可能",
@@ -22671,6 +22671,4803 @@
         ],
         "correct": 2,
         "why": "āḫir kilma ʔabl dōr iš-šaʕb と言っている。"
+      }
+    ]
+  },
+  {
+    "series": "coptic",
+    "title": "連祷の二つの星印｜同じ条件、違う終点",
+    "goal": "司祭と助祭の欄を別々に指し、挿入句がどこまで続くかを聞き分ける。",
+    "pattern": "kām marra? ／ marratēn ／ kullu walla guzʔ minnu? ／ min … laḥadd …",
+    "tip": "礼拝後に案内係と練習紙を見ます。両方とも主教が同席する場合です。右の星から左へ指を動かし、色の変わる所で止めましょう。<div style=\"padding:1em;background:#f7f3e9;color:#283845;border-radius:12px;line-height:2\"><b>① 司祭</b>　行末まで<div style=\"text-align:right\"><span style=\"background:#b7e7da;padding:.25em\">◀ ━━━━━━━ ★</span>　本文</div><b>② 助祭</b>　コンマまで<div style=\"text-align:right\">本文　<span style=\"background:#ffdb9d;padding:.25em\">، ◀ ━━━ ★</span>　本文</div></div>聖タクラ教会掲載の連祷で同じ条件が二度示される点を借りた架空の教材です。星・コンマ・改行の配置は作例です。実際の読誦範囲は現地で使用する版と担当者に確認してください。音声は質問と説明のカイロ口語のみ。コプト語や典礼ギリシア語の祈りは含みません。",
+    "partner": "教会の案内係（架空・連祷の練習紙）",
+    "scene": "二つの挿入句の終点を照合する",
+    "focus": "šarṭ 条件、maktūb 書かれている、kām marra 何回、marratēn 二回、kāhin 司祭、šammās 助祭、guzʔ 一部、nigma 星印、laḥadd まで、faṣla コンマ",
+    "sources": [
+      [
+        "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-020-Ooshet-El-Abaa.html",
+        "聖タクラ教会・バシレイオス典礼20「教父たちの連祷」の条件表示と役名"
+      ],
+      [
+        "https://www.copticchurch.net/pdf/liturgy/liturgy_of_st_basil.pdf#page=67",
+        "CopticChurch.net・聖バシレイオス典礼参考書の司祭・助祭・会衆欄"
+      ],
+      [
+        "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html",
+        "東京外国語大学・選択疑問と疑問詞の位置"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "الشرط ده مكتوب كام مرّة؟",
+        "lat": "iš-šarṭ da maktūb kām marra?",
+        "ja": "この条件は何回書かれていますか？",
+        "wg": [
+          "定-条件",
+          "この.男",
+          "書かれている.男",
+          "いくつ",
+          "回"
+        ],
+        "gloss": "定-条件 / この.男 / 書かれている.男 / いくつ / 回",
+        "memo": "条件の印を見つけるごとに指を立てる。",
+        "note": "kām の後は単数の marra。読む回数と、印刷された回数を区別する。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "مرّتين، هنا وهنا.",
+        "lat": "marratēn, hina wi-hina.",
+        "ja": "二回、こことここです。",
+        "wg": [
+          "回.双数",
+          "ここ",
+          "と-ここ"
+        ],
+        "gloss": "回.双数 / ここ / と-ここ",
+        "memo": "人差し指と中指で二か所を示す。",
+        "note": "marra の末尾が -tēn の前で t として現れる。rr は一拍分しっかり保つ。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أوّل مرّة فين؟",
+        "lat": "awwil marra fēn?",
+        "ja": "一回目はどこですか？",
+        "wg": [
+          "最初の",
+          "回",
+          "どこ"
+        ],
+        "gloss": "最初の / 回 / どこ",
+        "memo": "一つ目の印の横に疑問符を置く。",
+        "note": "知りたい場所を fēn で文末に置く。awwil の w は重なる。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "في كلام الكاهن، لو الأسقف موجود.",
+        "lat": "fi kalām il-kāhin, law il-usʔuf mawgūd.",
+        "ja": "司祭の言葉の中です。主教が同席する場合です。",
+        "wg": [
+          "〜に",
+          "言葉",
+          "定-司祭",
+          "もし",
+          "定-主教",
+          "いる.男"
+        ],
+        "gloss": "〜に / 言葉 / 定-司祭 / もし / 定-主教 / いる.男",
+        "memo": "司祭欄に「もし」の札を置く。",
+        "note": "kalām il-kāhin で司祭の言葉。law 以下は挿入句を使う条件の言い換え。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "السطر كلّه ولا جزء منه؟",
+        "lat": "is-saṭr kullu walla guzʔ minnu?",
+        "ja": "行全体ですか、それともその一部ですか？",
+        "wg": [
+          "定-行",
+          "全部-それ",
+          "それとも",
+          "一部",
+          "〜から-それ"
+        ],
+        "gloss": "定-行 / 全部-それ / それとも / 一部 / 〜から-それ",
+        "memo": "手のひらで一行、指先で一部分を示す。",
+        "note": "walla で二択。guzʔ は z の後で声門を閉じ、母音を足さない。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "من النجمة لحدّ آخر السطر.",
+        "lat": "min in-nigma laḥadd āḫir is-saṭr.",
+        "ja": "星印から行末までです。",
+        "wg": [
+          "〜から",
+          "定-星印",
+          "〜まで",
+          "終わり",
+          "定-行"
+        ],
+        "gloss": "〜から / 定-星印 / 〜まで / 終わり / 定-行",
+        "memo": "右から左に星印から行末をなぞる。",
+        "note": "min で始点、laḥadd で終点。星印の位置は練習用の配置。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "وتاني مرّة؟",
+        "lat": "wi-tāni marra?",
+        "ja": "では、二回目は？",
+        "wg": [
+          "そして-二番目の",
+          "回"
+        ],
+        "gloss": "そして-二番目の / 回",
+        "memo": "指を二つ目の印へ移す。",
+        "note": "直前の質問から fēn を省いて聞き返す。tāni の ā を伸ばす。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "في كلام الشمّاس، بنفس الشرط.",
+        "lat": "fi kalām iš-šammās, bi-nafs iš-šarṭ.",
+        "ja": "助祭の言葉の中です。同じ条件です。",
+        "wg": [
+          "〜に",
+          "言葉",
+          "定-助祭",
+          "〜で-同じ",
+          "定-条件"
+        ],
+        "gloss": "〜に / 言葉 / 定-助祭 / 〜で-同じ / 定-条件",
+        "memo": "二つの欄に同じ形の条件札を置く。",
+        "note": "bi-nafs iš-šarṭ が一致させるのは条件。助祭の発話範囲まで同じとは限らない。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني لحدّ آخر السطر برضه؟",
+        "lat": "yaʕni laḥadd āḫir is-saṭr barḍu?",
+        "ja": "つまり、こちらも行末までですか？",
+        "wg": [
+          "つまり",
+          "〜まで",
+          "終わり",
+          "定-行",
+          "こちらも"
+        ],
+        "gloss": "つまり / 〜まで / 終わり / 定-行 / こちらも",
+        "memo": "二本目の線をどこで止めるか考える。",
+        "note": "barḍu で前と同じかを確かめる。yaʕni の ʕ は喉の奥を狭める。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لأ، من النجمة لحدّ الفاصلة بسّ.",
+        "lat": "laʔ, min in-nigma laḥadd il-faṣla bass.",
+        "ja": "いいえ、星印からコンマまでだけです。",
+        "wg": [
+          "いいえ",
+          "〜から",
+          "定-星印",
+          "〜まで",
+          "定-コンマ",
+          "だけ"
+        ],
+        "gloss": "いいえ / 〜から / 定-星印 / 〜まで / 定-コンマ / だけ",
+        "memo": "コンマを小さな停止標識に見立てる。",
+        "note": "bass で範囲を限定。アラビア文字のコンマの向きにも注目。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "واللي بعد الفاصلة؟",
+        "lat": "willi baʕd il-faṣla?",
+        "ja": "では、コンマの後の部分は？",
+        "wg": [
+          "そして-〜するもの",
+          "〜の後",
+          "定-コンマ"
+        ],
+        "gloss": "そして-〜するもの / 〜の後 / 定-コンマ",
+        "memo": "コンマの先を別の色で囲む。",
+        "note": "wi と illi がつながった形。ここでは「その後にあるもの」を指す。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "ده من النصّ الأساسيّ.",
+        "lat": "da min in-naṣṣ il-asāsi.",
+        "ja": "そこは基本の本文の一部です。",
+        "wg": [
+          "これ.男",
+          "〜の一部",
+          "定-本文",
+          "定-基本の.男"
+        ],
+        "gloss": "これ.男 / 〜の一部 / 定-本文 / 定-基本の.男",
+        "memo": "条件付きの色を外し、本文の色に戻す。",
+        "note": "da はコンマ自体ではなく後続の文言を受ける。naṣṣ は強調音の ṣ を重ねる。",
+        "protagonist": "female",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "この条件は何回書かれていますか？",
+        "tip": "人差し指と中指で二か所を示す。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "一回目はどこですか？",
+        "tip": "司祭欄に「もし」の札を置く。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "行全体ですか、それともその一部ですか？",
+        "tip": "右から左に星印から行末をなぞる。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "では、二回目は？",
+        "tip": "二つの欄に同じ形の条件札を置く。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "つまり、こちらも行末までですか？",
+        "tip": "コンマを小さな停止標識に見立てる。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "では、コンマの後の部分は？",
+        "tip": "条件付きの色を外し、本文の色に戻す。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 3,
+        "question": "最初の挿入句は誰の欄？",
+        "answers": [
+          "助祭",
+          "司祭",
+          "会衆"
+        ],
+        "correct": 1,
+        "why": "il-kāhin は司祭。直後の主教は同席の条件に登場する。"
+      },
+      {
+        "n": 7,
+        "question": "二つの欄で同じだと言ったのは？",
+        "answers": [
+          "挿入の条件",
+          "行の長さ",
+          "話者"
+        ],
+        "correct": 0,
+        "why": "bi-nafs iš-šarṭ の最後は「条件」。"
+      },
+      {
+        "n": 9,
+        "question": "二つ目の色をどこまで引く？",
+        "answers": [
+          "次の星印",
+          "行末",
+          "コンマ"
+        ],
+        "correct": 2,
+        "why": "laḥadd il-faṣla bass で止める。コンマの後は基本の本文。"
+      }
+    ]
+  },
+  {
+    "series": "coptic",
+    "title": "連祷の二版を照合する｜改行か、指示の欠落か",
+    "goal": "二つの版で指示と本文を別々に照合し、観察できた違いと不明な理由を分けて伝える。",
+    "pattern": "nafs il-kalām ／ il-kalām nafsu ／ miš maʕrūf ／ ma niʕrafš",
+    "tip": "礼拝後、案内係と二つの練習紙を見比べます。★ は「主教が同席する場合」という指示、① と ② は発話の前半と後半です。どの欄で何が変わったでしょう。まず音声を聞き、次に図で確かめます。</p><div style=\"background:#f8f3e7;color:#213f43;padding:12px;border-radius:12px\"><table style=\"width:100%;text-align:center;line-height:1.7\"><caption>二版の照合　右から左へ読む模式図</caption><thead><tr><th>役</th><th>版 A</th><th>版 B</th></tr></thead><tbody><tr><th>司祭</th><td style=\"background:#c2ebe2\">② ★ ①</td><td style=\"background:#c2ebe2;text-align:right;padding-right:10%\">①<br>② ★</td></tr><tr><th>助祭</th><td style=\"background:#ffe0ac\">② ★ ①</td><td style=\"background:#ffe0ac\">②　①</td></tr></tbody></table><details><summary>司祭欄で消えたものは？</summary>何も消えていません。B の二行目まで指を滑らせると ★ と ② が続きます。</details><details><summary>助祭欄で消えたものは？</summary>★ だけです。① ② は両方残ります。理由は図からは分かりません。</details></div><p>聖タクラ教会掲載の連祷で司祭と助祭の両方に条件が付く点を参照。A・B とも教材用の架空の版で、実在する異読や施設の規則を示しません。会話はカイロ口語です。コプト語典礼文やノビーン語の音声は含みません。",
+    "partner": "教会の案内係（架空・連祷の二版の照合）",
+    "scene": "改行と指示の欠落を見分ける",
+    "focus": "niʔārin（照合しよう）・iṭ-ṭabʕitēn（二つの版）・nāʔiṣ（欠けた）・illi baʕdu（その次の）・nafs il-kalām（同じ文言）・ʕala saṭrēn（二行にわたって）・il-ūla bass（最初だけ）・it-taʕlīmāt（指示）・il-kalām nafsu（文言自体）・is-sabab（理由）・miš maʕrūf（不明）・ma niʕrafš lēh（なぜか分からない）",
+    "sources": [
+      [
+        "https://st-takla.org/Lyrics-Spiritual-Songs/Words-of-Coptic-Alhan-Tasbeha-Kodas/Arabic-Coptic-Liturgy-Lyrics/2-St-Basil-Liturgy/St-Basilious-Mass-020-Ooshet-El-Abaa.html",
+        "聖タクラ教会・バシレイオス典礼20「教父たちの連祷」の条件表示と役名"
+      ],
+      [
+        "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html",
+        "東京外国語大学・選択疑問の抑揚"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/014.html",
+        "東京外国語大学・動詞と分詞の否定"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/033.html",
+        "東京外国語大学・名詞の連結と接尾代名詞"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "ممكن نقارن الطبعتين؟",
+        "lat": "mumkin niʔārin iṭ-ṭabʕitēn?",
+        "ja": "二つの版を見比べてもいいですか？",
+        "wg": [
+          "〜してよい",
+          "比べる.1複",
+          "定-版.双数"
+        ],
+        "gloss": "〜してよい / 比べる.1複 / 定-版.双数",
+        "memo": "左右の手に一版ずつ持ち、最後を長く -tēn。",
+        "note": "ṭabʕa は印刷物の版。-tēn は二つ。niʔārin の ʔ では声をいったん止め、ṭabʕa の ʕ では喉を狭めて声を響かせます。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، نبصّ على كلام الكاهن الأوّل.",
+        "lat": "aywa, nibuṣṣ ʕala kalām il-kāhin il-awwil.",
+        "ja": "はい。まず司祭の言葉を見ましょう。",
+        "wg": [
+          "はい",
+          "見る.1複",
+          "〜に",
+          "言葉",
+          "定-司祭",
+          "まず"
+        ],
+        "gloss": "はい / 見る.1複 / 〜に / 言葉 / 定-司祭 / まず",
+        "memo": "上の欄を指して「まず」と言う。",
+        "note": "ここでの il-awwil は見る順序を示します。il-kāhin はアラビア語で司祭。コプト語の唱句は読み上げません。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "الشرط ناقص في الطبعة التانية؟",
+        "lat": "iš-šarṭ nāʔiṣ fi ṭ-ṭabʕa t-tānya?",
+        "ja": "二つ目の版では条件が抜けていますか？",
+        "wg": [
+          "定-条件",
+          "欠けている.男単",
+          "〜で",
+          "定-版",
+          "定-二番目の.女単"
+        ],
+        "gloss": "定-条件 / 欠けている.男単 / 〜で / 定-版 / 定-二番目の.女単",
+        "memo": "一行目に印が見えなくても、疑問符で止める。",
+        "note": "šarṭ はここでは主教同席という条件。fi‿ṭ-ṭabʕa‿t-tānya とつなぎ、二つの冠詞で重なる ṭ と t を聞き分けます。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لأ، موجود في السطر اللي بعده.",
+        "lat": "laʔ, mawgūd fi s-saṭr illi baʕdu.",
+        "ja": "いいえ、次の行にあります。",
+        "wg": [
+          "いいえ",
+          "ある.男単",
+          "〜に",
+          "定-行",
+          "関係詞",
+          "後-その"
+        ],
+        "gloss": "いいえ / ある.男単 / 〜に / 定-行 / 関係詞 / 後-その",
+        "memo": "指を一行だけ下げる。",
+        "note": "illi baʕdu は「その後の」。-u が先の行を受けます。mawgūd の主語は条件です。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني نفس الكلام؟",
+        "lat": "yaʕni nafs il-kalām?",
+        "ja": "つまり文言は同じですか？",
+        "wg": [
+          "つまり",
+          "同じ",
+          "定-言葉"
+        ],
+        "gloss": "つまり / 同じ / 定-言葉",
+        "memo": "改行を取り払って横に並べる。",
+        "note": "nafs の直後に何が同じかを置きます。行数まで同じとは言っていません。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، بسّ على سطرين.",
+        "lat": "aywa, bass ʕala saṭrēn.",
+        "ja": "はい、ただ二行に分かれています。",
+        "wg": [
+          "はい",
+          "ただ",
+          "〜にわたって",
+          "行.双数"
+        ],
+        "gloss": "はい / ただ / 〜にわたって / 行.双数",
+        "memo": "一本の帯を折って二段にする。",
+        "note": "ここでは bass が後ろの補足を導きます。saṭr は行、saṭrēn は二行。単語を取り去らずに折り返します。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "والشرط في كلام الشمّاس؟",
+        "lat": "wiš-šarṭ fi kalām iš-šammās?",
+        "ja": "では、助祭の言葉のところの条件は？",
+        "wg": [
+          "そして-定-条件",
+          "〜に",
+          "言葉",
+          "定-助祭"
+        ],
+        "gloss": "そして-定-条件 / 〜に / 言葉 / 定-助祭",
+        "memo": "下の欄に指を移し、同じ印を探す。",
+        "note": "wi- で次の話題へ。šammās はこの対照表の助祭欄を指すアラビア語の呼称です。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "مكتوب في الطبعة الأولى بسّ.",
+        "lat": "maktūb fi ṭ-ṭabʕa l-ūla bass.",
+        "ja": "最初の版だけに書かれています。",
+        "wg": [
+          "書かれている.男単",
+          "〜に",
+          "定-版",
+          "定-最初の.女単",
+          "だけ"
+        ],
+        "gloss": "書かれている.男単 / 〜に / 定-版 / 定-最初の.女単 / だけ",
+        "memo": "最初の版を囲み、最後の bass で枠を閉じる。",
+        "note": "末尾の bass は直前の範囲を限定します。先ほどの「ただ、二行で」と置き場所を比べます。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "اللي ناقص التعليمات ولّا الكلام نفسه؟",
+        "lat": "illi nāʔiṣ it-taʕlīmāt walla l-kalām nafsu?",
+        "ja": "抜けているのは指示ですか、それとも文言そのものですか？",
+        "wg": [
+          "〜するもの",
+          "欠けている",
+          "定-指示",
+          "それとも",
+          "定-言葉",
+          "それ自体"
+        ],
+        "gloss": "〜するもの / 欠けている / 定-指示 / それとも / 定-言葉 / それ自体",
+        "memo": "指示の印と本文の帯を別々に指す。",
+        "note": "illi nāʔiṣ で「欠けているもの」を先に示します。nafs il-kalām「同じ文言」に対し、il-kalām nafsu は「文言そのもの」。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "التعليمات بسّ، الكلام موجود.",
+        "lat": "it-taʕlīmāt bass, il-kalām mawgūd.",
+        "ja": "指示だけです。文言はあります。",
+        "wg": [
+          "定-指示",
+          "だけ",
+          "定-言葉",
+          "ある.男単"
+        ],
+        "gloss": "定-指示 / だけ / 定-言葉 / ある.男単",
+        "memo": "印は一つ減っても、帯は残す。",
+        "note": "bass でひと区切り。指示の有無と発話部分の有無を分けて答えます。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أكتب إنّ السبب مش معروف؟",
+        "lat": "aktib inn is-sabab miš maʕrūf?",
+        "ja": "理由は不明と書きましょうか？",
+        "wg": [
+          "書く.1単",
+          "〜と",
+          "定-理由",
+          "否定",
+          "知られている"
+        ],
+        "gloss": "書く.1単 / 〜と / 定-理由 / 否定 / 知られている",
+        "memo": "観察の横に「理由？」の欄を作る。",
+        "note": "miš は maʕrūf の否定。原因が分からない段階で誤植や意図的な省略と決めつけません。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، ما نعرفش ليه.",
+        "lat": "aywa, ma niʕrafš lēh.",
+        "ja": "はい。なぜかは分かりません。",
+        "wg": [
+          "はい",
+          "否定",
+          "分かる.1複-否定",
+          "なぜ"
+        ],
+        "gloss": "はい / 否定 / 分かる.1複-否定 / なぜ",
+        "memo": "理由欄に疑問符だけ残して鉛筆を置く。",
+        "note": "ma と -š で niʕraf を挟みます。直前の miš maʕrūf と同じ状況を今度は動詞で説明します。",
+        "protagonist": "female",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "二つの版を見比べてもいいですか？",
+        "tip": "先に司祭欄を指す。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "二つ目の版では条件が抜けていますか？",
+        "tip": "一行下を探す。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "つまり文言は同じですか？",
+        "tip": "紙を折り、二行にする。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "では、助祭の言葉のところの条件は？",
+        "tip": "一方の版だけを囲む。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "抜けているのは指示ですか、それとも文言そのものですか？",
+        "tip": "何が残っているかも答える。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "理由は不明と書きましょうか？",
+        "tip": "理由を推測しない。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 3,
+        "question": "司祭欄の条件はどこにありますか？",
+        "answers": [
+          "前のページ",
+          "次の行",
+          "どこにもない"
+        ],
+        "correct": 1,
+        "why": "mawgūd が存在を、illi baʕdu が次の行を示します。"
+      },
+      {
+        "n": 7,
+        "question": "助祭欄の条件が書かれている版は？",
+        "answers": [
+          "最初の版だけ",
+          "両方の版",
+          "二つ目の版だけ"
+        ],
+        "correct": 0,
+        "why": "l-ūla の後の bass が「最初だけ」に限定します。"
+      },
+      {
+        "n": 9,
+        "question": "助祭欄で抜けているのは？",
+        "answers": [
+          "文言だけ",
+          "指示と文言の両方",
+          "指示だけ"
+        ],
+        "correct": 2,
+        "why": "it-taʕlīmāt bass で指示だけ。il-kalām mawgūd と本文の存在を確認しています。"
+      }
+    ]
+  },
+  {
+    "series": "coptic",
+    "title": "奥付の二つの年｜初版の発行と再印刷",
+    "goal": "巻末の年記を読み、再印刷の表示だけで第2版と判断せずに日付の意味を聞き取る。",
+    "pattern": "nizlit sanat kām? ／ da tārīḫ … ／ yaʕni di …? ／ miš šarṭ",
+    "tip": "教会の図書室で、前課で見比べた印刷物の一冊を手に取ります。巻末の出版事項に年が二つ。音声を聞き、初版の発行年と手元の本の再印刷年をメモしてから開きましょう。</p><details class=\"detail\"><summary>奥付を開く ｜ 二つの年を照合</summary><div style=\"display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0;text-align:center;color:#173c45\"><div style=\"background:#fff2d7;border-top:4px solid #aa541d;padding:12px 3px\">初版の発行<br><b style=\"font-size:1.5em\">٢٠٠٠</b><br>2000年<br>alfēn</div><div style=\"background:#ddf4ee;border-top:4px double #12635c;padding:12px 3px\">再印刷<br><b style=\"font-size:1.5em\">٢٠١٠</b><br>2010年<br>alfēn <b>wi-ʕašara</b></div></div><p>十の位を隠し、耳で十を足せたら指を外します。二つ目の日付は男性形 it-tāni。第2版なら女性形 t-tānya。表記が「再印刷」だけなら、版次の欄は保留です。</p></details><p>本・年記・閲覧のやりとりは教材用の架空例です。実際の所蔵や許可を示しません。日常会話はカイロ口語、出版事項はアラビア語の書誌用語です。コプト語の典礼文やノビーン語の発言は含みません。",
+    "partner": "教会の案内係（架空・奥付の年記）",
+    "scene": "初版の発行と再印刷を記録する",
+    "focus": "bayānāt in-našr（出版事項）・āḫir il-kitāb（巻末）・iṭ-ṭabʕa l-ūla（初版）・nizlit（出た）・sanat kām（何年）・alfēn（二千）・it-tārīḫ it-tāni（二つ目の日付）・iʕādit ṭabʕ（再印刷）・miš šarṭ（そうとは限らない）・ḫāna（欄）・liwaḥdu（単独で）・maʕnāh（その意味）",
+    "sources": [
+      [
+        "https://copticorthodox.church/famous-copts/منير-شكري-1908-1990م/",
+        "コプト正教会公式・ムニール・シュクリーの著作紹介における初版と第2版の呼び分け"
+      ],
+      [
+        "https://www.loc.gov/cds/PDFdownloads/marc/MARC21_Upd8.pdf#page=61",
+        "米国議会図書館・MARC 21 の 008/06 r で原刊と再印刷の年を区別"
+      ],
+      [
+        "https://files.lingualism.com/wp-content/uploads/SAMPLE-Shuwayya-An-Nafsi-Lingualism.pdf#page=29",
+        "Lingualism・Shuwayya ‘An Nafsi 付録B、2000年代の年の読み方"
+      ],
+      [
+        "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/026.html",
+        "東京外国語大学・女性語尾と名詞の連結"
+      ],
+      [
+        "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html",
+        "東京外国語大学・許可と可能"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "ممكن نشوف بيانات النشر؟",
+        "lat": "mumkin nišūf bayānāt in-našr?",
+        "ja": "出版事項を見てもいいですか？",
+        "wg": [
+          "許可を問う",
+          "見る.1複",
+          "情報.複",
+          "定-出版"
+        ],
+        "gloss": "許可を問う / 見る.1複 / 情報.複 / 定-出版",
+        "memo": "表紙から書誌情報のページへ指を動かす。",
+        "note": "閲覧を相談する例。bayānāt in-našr は出版に関する記載を指し、ページの位置までは指定しません。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، في آخر الكتاب.",
+        "lat": "aywa, fi āḫir il-kitāb.",
+        "ja": "ええ、この本の最後にあります。",
+        "wg": [
+          "はい",
+          "〜に",
+          "末尾",
+          "定-本"
+        ],
+        "gloss": "はい / 〜に / 末尾 / 定-本",
+        "memo": "この一冊は後ろを開く。",
+        "note": "この作例では巻末にあります。āḫir の ḫ は舌の奥で息をこすり、ḥ と区別します。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "الطبعة الأولى نزلت سنة كام؟",
+        "lat": "iṭ-ṭabʕa l-ūla nizlit sanat kām?",
+        "ja": "初版が出たのは何年ですか？",
+        "wg": [
+          "定-版",
+          "定-最初の.女単",
+          "出た.3女単",
+          "年",
+          "いくつ"
+        ],
+        "gloss": "定-版 / 定-最初の.女単 / 出た.3女単 / 年 / いくつ",
+        "memo": "一冊目の表紙に「何年？」の札を置く。",
+        "note": "nizlit はここでは刊行されたという口語表現。女性名詞 ṭabʕa に合わせます。定冠詞の ṭ を重ね、l-ūla へつなぎます。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "سنة ألفين.",
+        "lat": "sanat alfēn.",
+        "ja": "2000年です。",
+        "wg": [
+          "年",
+          "二千"
+        ],
+        "gloss": "年 / 二千",
+        "memo": "ゼロが三つ。ここで音が止まる。",
+        "note": "alfēn の -ēn は千が二つ。後ろに数が続くか、最後まで聞きます。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "والتاريخ التاني ده إيه؟",
+        "lat": "wit-tārīḫ it-tāni da ēh?",
+        "ja": "では、このもう一つの日付は何ですか？",
+        "wg": [
+          "そして-定-日付",
+          "定-二番目.男単",
+          "この.男単",
+          "何"
+        ],
+        "gloss": "そして-定-日付 / 定-二番目.男単 / この.男単 / 何",
+        "memo": "二つ目の日付だけに指を移す。",
+        "note": "it-tāni は男性名詞の日付にかかります。この時点で版の数は判断できません。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "ده تاريخ إعادة الطبع.",
+        "lat": "da tārīḫ iʕādit iṭ-ṭabʕ.",
+        "ja": "これは再印刷の日付です。",
+        "wg": [
+          "これ.男単",
+          "日付",
+          "再度行うこと.連語形",
+          "定-印刷"
+        ],
+        "gloss": "これ.男単 / 日付 / 再度行うこと.連語形 / 定-印刷",
+        "memo": "同じ紙面をもう一度刷る動作を思い浮かべる。",
+        "note": "iʕāda は後ろに名詞が来ると iʕādit。ṭabʕ の語末は母音なしの ʕ、ṭabʕa「版」はさらに a が続きます。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "مكتوب سنة كام؟",
+        "lat": "maktūb sanat kām?",
+        "ja": "何年と書かれていますか？",
+        "wg": [
+          "書かれている",
+          "年",
+          "いくつ"
+        ],
+        "gloss": "書かれている / 年 / いくつ",
+        "memo": "目の前にある年記をそのまま読む。",
+        "note": "maktūb は書いてあるという状態。推定年代と実際に読める情報を分けます。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "سنة ألفين وعشرة.",
+        "lat": "sanat alfēn wi-ʕašara.",
+        "ja": "2010年です。",
+        "wg": [
+          "年",
+          "二千",
+          "そして-十"
+        ],
+        "gloss": "年 / 二千 / そして-十",
+        "memo": "2000の横に両手の指を十本広げる。",
+        "note": "alfēn の後の wi-ʕašara まで聞くと十年の差が分かります。ʕ は声を響かせます。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني دي الطبعة التانية؟",
+        "lat": "yaʕni di ṭ-ṭabʕa t-tānya?",
+        "ja": "ということは、これは第2版ですか？",
+        "wg": [
+          "つまり",
+          "これ.女単",
+          "定-版",
+          "定-二番目.女単"
+        ],
+        "gloss": "つまり / これ.女単 / 定-版 / 定-二番目.女単",
+        "memo": "「第2版」の札はまだ手に持っておく。",
+        "note": "版は女性名詞なので di と t-tānya。日付を指した da、it-tāni と比べます。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "مش شرط. مكتوب إعادة طبع بسّ.",
+        "lat": "miš šarṭ. maktūb iʕādit ṭabʕ bass.",
+        "ja": "そうとは限りません。「再印刷」とだけ書いてあります。",
+        "wg": [
+          "否定",
+          "条件",
+          "書かれている",
+          "再度行うこと.連語形",
+          "印刷",
+          "だけ"
+        ],
+        "gloss": "否定 / 条件 / 書かれている / 再度行うこと.連語形 / 印刷 / だけ",
+        "memo": "札を置かずに、実際の表示を囲む。",
+        "note": "miš šarṭ は「必ずしもそうではない」。第2版である可能性を否定も確定もしていません。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أكتب كلّ تاريخ في خانة لوحده؟",
+        "lat": "aktib kull tārīḫ fi ḫāna liwaḥdu?",
+        "ja": "日付ごとに別々の欄に書きましょうか？",
+        "wg": [
+          "書く.1単",
+          "各",
+          "日付",
+          "〜に",
+          "欄",
+          "単独で-それ.男単"
+        ],
+        "gloss": "書く.1単 / 各 / 日付 / 〜に / 欄 / 単独で-それ.男単",
+        "memo": "二本の指を離し、欄を二つ作る。",
+        "note": "liwaḥdu の -u は日付を受けます。ḫāna の ḫ と liwaḥdu の ḥ は摩擦を作る場所が違います。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، واكتبي جنب كلّ تاريخ معناه.",
+        "lat": "aywa, w-iktibi gamb kull tārīḫ maʕnāh.",
+        "ja": "ええ、それぞれの日付の横に何の年かも書いてください。",
+        "wg": [
+          "はい",
+          "そして-書く.命令女単",
+          "横",
+          "各",
+          "日付",
+          "意味-その"
+        ],
+        "gloss": "はい / そして-書く.命令女単 / 横 / 各 / 日付 / 意味-その",
+        "memo": "年と見出しを一組ずつ線でつなぐ。",
+        "note": "女性調査者への依頼。maʕnāh の最後は h で息を抜きます。年だけを二つ並べると、どちらが何の年か分かりません。",
+        "protagonist": "female",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "出版事項を見てもいいですか？",
+        "tip": "本のどこにあるかを聞く。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "初版が出たのは何年ですか？",
+        "tip": "年の末尾まで聞く。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "では、このもう一つの日付は何ですか？",
+        "tip": "年の役割を先に確認。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "何年と書かれていますか？",
+        "tip": "十の位に注目。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "ということは、これは第2版ですか？",
+        "tip": "第2版と判断できるか。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "日付ごとに別々の欄に書きましょうか？",
+        "tip": "各年に見出しを付ける。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 3,
+        "question": "初版の発行年は？",
+        "answers": [
+          "2010年",
+          "2000年",
+          "2020年"
+        ],
+        "correct": 1,
+        "why": "alfēn で止まります。後ろに十は付きません。"
+      },
+      {
+        "n": 7,
+        "question": "再印刷と記された年は？",
+        "answers": [
+          "2010年",
+          "2000年",
+          "2001年"
+        ],
+        "correct": 0,
+        "why": "wi-ʕašara で十を足します。"
+      },
+      {
+        "n": 9,
+        "question": "記載から確実に言えるのは？",
+        "answers": [
+          "第2版である",
+          "第2版ではない",
+          "再印刷とだけある"
+        ],
+        "correct": 2,
+        "why": "miš šarṭ が推論を保留し、bass で書かれている範囲を限定します。"
+      }
+    ]
+  },
+  {
+    "series": "coptic",
+    "title": "刊記の二つの欄｜印刷所と発行者を分ける",
+    "goal": "日付の上下を手がかりに、読めた印刷所名と不鮮明な発行者名を区別する。",
+    "pattern": "taḥt it-tārīḫ ／ fōʔ it-tārīḫ ／ miš šarṭ ／ miš wāḍiḥ",
+    "tip": "訪問74の続き。教会図書室で閲覧の許可を得た印刷本の巻末を見て、発行者と印刷所を調査メモに分けます。日付を指で隠し、上と下のどちらが読めたか思い出してください。</p><details class=\"detail\"><summary>巻末の三段を復元する</summary><p>上と下を開く前に、fōʔ と taḥt を声に出し、聞き取った見出しを答えましょう。</p><div style=\"border:1px solid #af9266;border-radius:8px;padding:12px;background:#fffaee;color:#46351f;text-align:center\"><details><summary style=\"cursor:pointer;padding:8px\">↑　上の行を開く</summary><p>発行者　▧▧▧（名前は不鮮明）</p></details><div style=\"margin:6px;border-block:1px solid #af9266;padding:10px\">再印刷　2010年</div><details><summary style=\"cursor:pointer;padding:8px\">↓　下の行を開く</summary><p>印刷所　○○印刷所（仮名）</p></details></div><p>印刷所の名を発行者欄にも写せますか？</p><details><summary>判断を確認</summary><p>この記載だけでは兼任か分かりません。発行者の見出しはあるので「記載なし」とも区別します。</p></details></details><p>架空の刊記と会話です。maṭbaʕa（印刷所）と nāšir（発行者）はアラビア語の書誌用語。会話はカイロ口語で、コプト語の典礼文や固有名を含みません。実際の閲覧・複写条件は所蔵先に確認してください。",
+    "partner": "教会図書室の案内係（架空・刊記の読み分け）",
+    "scene": "教会の蔵書の刊記から印刷所と発行者を読み分ける",
+    "focus": "saṭr（行）・anhi（どの）・taḥt（下）・maṭbaʕa（印刷所）・nāšir（発行者）・kamān（〜も）・miš šarṭ（そうとは限らない）・fōʔ（上）・maktūb（書かれている）・miš wāḍiḥ（不鮮明）・ḫāna（欄）・liwaḥdaha（単独で）",
+    "sources": [
+      [
+        "https://copticorthodox.church/wp-content/uploads/2026/04/Keraza-27-3-26-Final-.pdf#page=3",
+        "コプト正教会『アル・キラーザ』2026年3月27日号｜印刷所の表示例"
+      ],
+      [
+        "https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=108",
+        "Zaza-Gain・Cabon カイロ口語辞典｜印刷所"
+      ],
+      [
+        "https://jsfs.journals.ekb.eg/article_288881_a53b707d64f00f9e45347f164d1d912e.pdf#page=81",
+        "エジプトの学術誌における発行者表示の例"
+      ],
+      [
+        "https://www.loc.gov/marc/bibliographic/bd264.html",
+        "米国議会図書館｜MARC 21 第264フィールドの出版と製造"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/card/068.html",
+        "東京外国語大学｜接尾代名詞目的語"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "ممكن أسأل عن السطر ده؟",
+        "lat": "mumkin asʔal ʕan is-saṭr da?",
+        "ja": "この行について伺ってもいいですか？",
+        "wg": [
+          "許可を問う",
+          "尋ねる.1単",
+          "〜について",
+          "定-行",
+          "この.男"
+        ],
+        "gloss": "許可を問う / 尋ねる.1単 / 〜について / 定-行 / この.男",
+        "memo": "巻末の一行だけに紙を添える。",
+        "note": "教会図書室で女性調査者が尋ねる例。saṭr は行。冠詞の l は s に同化し、最後の ṭ と r の間に母音を足さないようにします。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أنهي سطر؟",
+        "lat": "anhi saṭr?",
+        "ja": "どの行ですか？",
+        "wg": [
+          "どの",
+          "行"
+        ],
+        "gloss": "どの / 行",
+        "memo": "視線を上下に動かして待つ。",
+        "note": "どれか選んでもらう anhi。行の位置を答えます。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "السطر اللي تحت التاريخ.",
+        "lat": "is-saṭr illi taḥt it-tārīḫ.",
+        "ja": "日付の下の行です。",
+        "wg": [
+          "定-行",
+          "関係詞",
+          "下",
+          "定-日付"
+        ],
+        "gloss": "定-行 / 関係詞 / 下 / 定-日付",
+        "memo": "日付から指を一段下へ。",
+        "note": "illi から後ろが行を限定します。taḥt の ḥ は喉の奥で息をこすり、t で閉じます。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "ده اسم المطبعة.",
+        "lat": "da ism il-maṭbaʕa.",
+        "ja": "これは印刷所の名前です。",
+        "wg": [
+          "これ.男",
+          "名前",
+          "定-印刷所"
+        ],
+        "gloss": "これ.男 / 名前 / 定-印刷所",
+        "memo": "紙にインクを押す手を想像する。",
+        "note": "da は ism を指します。maṭbaʕa の ṭ は舌の奥も引く音。ʕ は声を響かせます。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني ده اسم الناشر كمان؟",
+        "lat": "yaʕni da ism in-nāšir kamān?",
+        "ja": "では、これが発行者の名前でもあるんですか？",
+        "wg": [
+          "つまり",
+          "これ.男",
+          "名前",
+          "定-発行者",
+          "〜も"
+        ],
+        "gloss": "つまり / これ.男 / 名前 / 定-発行者 / 〜も",
+        "memo": "同じ名を二つの欄へ写す前に止まる。",
+        "note": "kamān を最後に置いて兼任かどうかを確認。nāšir は発行者を指す書誌用語です。組織の場合もあります。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "مش شرط. بصّي فوق التاريخ.",
+        "lat": "miš šarṭ. buṣṣi fōʔ it-tārīḫ.",
+        "ja": "そうとは限りません。日付の上を見てください。",
+        "wg": [
+          "否定",
+          "条件",
+          "見て.命令.女単",
+          "上",
+          "定-日付"
+        ],
+        "gloss": "否定 / 条件 / 見て.命令.女単 / 上 / 定-日付",
+        "memo": "日付を境に一段上へ戻る。",
+        "note": "miš šarṭ は必ずしもそうではないという返答。別の組織だと確定したわけでもありません。buṣṣi は女性一人に対する形です。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "هنا مكتوب الناشر، صحّ؟",
+        "lat": "hina maktūb in-nāšir, ṣaḥḥ?",
+        "ja": "ここには「発行者」と書いてありますよね？",
+        "wg": [
+          "ここ",
+          "書かれている",
+          "定-発行者",
+          "正しい"
+        ],
+        "gloss": "ここ / 書かれている / 定-発行者 / 正しい",
+        "memo": "欄の見出しだけを丸で囲む。",
+        "note": "maktūb は書かれている状態。見出しと、その後ろにあるはずの固有名を区別します。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، بس الاسم مش واضح.",
+        "lat": "aywa, bass il-ism miš wāḍiḥ.",
+        "ja": "はい。でも名前がはっきりしません。",
+        "wg": [
+          "はい",
+          "しかし",
+          "定-名前",
+          "否定",
+          "明瞭.男単"
+        ],
+        "gloss": "はい / しかし / 定-名前 / 否定 / 明瞭.男単",
+        "memo": "見出しの隣だけに曇りを描く。",
+        "note": "miš wāḍiḥ は不鮮明。記載がないとは言っていません。末尾の ḥ は母音を付けずに息を通します。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أكتب إيه في خانة الناشر؟",
+        "lat": "aktib ēh fi ḫānit in-nāšir?",
+        "ja": "発行者欄には何と書きましょうか？",
+        "wg": [
+          "書く.1単",
+          "何",
+          "〜に",
+          "欄.連結形",
+          "定-発行者"
+        ],
+        "gloss": "書く.1単 / 何 / 〜に / 欄.連結形 / 定-発行者",
+        "memo": "調査メモの上の欄に鉛筆を置く。",
+        "note": "ḫāna は次の名詞と組んで ḫānit。最初の ḫ は taḥt の ḥ よりも口に近い位置でこすります。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اكتبي إنّ الاسم مش واضح.",
+        "lat": "iktibi inn il-ism miš wāḍiḥ.",
+        "ja": "名前が不鮮明だと書いてください。",
+        "wg": [
+          "書いて.命令.女単",
+          "〜と",
+          "定-名前",
+          "否定",
+          "明瞭.男単"
+        ],
+        "gloss": "書いて.命令.女単 / 〜と / 定-名前 / 否定 / 明瞭.男単",
+        "memo": "空欄の理由を短く残す。",
+        "note": "inn 以下が書き留める内容。これは調査メモについての提案です。正式な目録の記載法は個別に確認します。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "واسم المطبعة أكتبه فين؟",
+        "lat": "w-ism il-maṭbaʕa aktibu fēn?",
+        "ja": "では、印刷所名はどこに書きますか？",
+        "wg": [
+          "そして-名前",
+          "定-印刷所",
+          "書く.1単-それを.男",
+          "どこ"
+        ],
+        "gloss": "そして-名前 / 定-印刷所 / 書く.1単-それを.男 / どこ",
+        "memo": "読み取れた名前を指で押さえる。",
+        "note": "先に出した ism を aktibu の -u がもう一度受けます。発行者欄への転記は保留します。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "في خانة لوحدها، تحت التاريخ.",
+        "lat": "fi ḫāna liwaḥdaha, taḥt it-tārīḫ.",
+        "ja": "日付の下に、独立した欄を作ってそこに。",
+        "wg": [
+          "〜に",
+          "欄",
+          "それだけで.女",
+          "下",
+          "定-日付"
+        ],
+        "gloss": "〜に / 欄 / それだけで.女 / 下 / 定-日付",
+        "memo": "日付の下に一枠だけ描き足す。",
+        "note": "liwaḥdaha の -ha は女性名詞 ḫāna を指します。このメモでの位置を指定する作例です。",
+        "protagonist": "female",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "この行について伺ってもいいですか？",
+        "tip": "どの行か絞り込む。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "日付の下の行です。",
+        "tip": "日付の下を指す。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "では、これが発行者の名前でもあるんですか？",
+        "tip": "同じ組織とは限らない。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "ここには「発行者」と書いてありますよね？",
+        "tip": "何が不鮮明かを聞く。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "発行者欄には何と書きましょうか？",
+        "tip": "記載なしと書かない。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "では、印刷所名はどこに書きますか？",
+        "tip": "別欄を指す。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 3,
+        "question": "日付の下で読めたのは？",
+        "answers": [
+          "発行者名",
+          "印刷所名",
+          "著者名"
+        ],
+        "correct": 1,
+        "why": "il-maṭbaʕa は印刷所。ism はその名称です。"
+      },
+      {
+        "n": 5,
+        "question": "案内係は次にどこを見るよう言った？",
+        "answers": [
+          "日付の上",
+          "日付の下",
+          "次のページ"
+        ],
+        "correct": 0,
+        "why": "fōʔ は上。先ほどの taḥt と逆です。"
+      },
+      {
+        "n": 9,
+        "question": "発行者欄に残すメモは？",
+        "answers": [
+          "発行者の記載なし",
+          "印刷所と同じ",
+          "名前が不鮮明"
+        ],
+        "correct": 2,
+        "why": "miš wāḍiḥ は読み取りの状態を述べています。"
+      }
+    ]
+  },
+  {
+    "series": "coptic",
+    "title": "蔵書印の下の署名｜寄贈者のものですか？",
+    "goal": "修道院図書室の蔵書印と署名を区別し、署名者が分からないときは位置を記録して台帳の照合を相談する。",
+    "pattern": "ḫitm maktabit id-dēr ／ tawʔīʕ ／ miš šarṭ ／ mīn maḍa",
+    "tip": "コプト正教会の修道院図書室で、閲覧を許された写本の一葉を見ます。印の下にある署名を寄贈者欄に転記できるでしょうか。</p><details class=\"detail\"><summary>写本の一葉 ｜ 備考に残す一文を選ぶ</summary><p>上の印と下の筆跡を指し、ḫitm と tawʔīʕ を言ってから、根拠のあるメモを一つ選びましょう。</p><svg viewBox=\"0 0 340 178\" style=\"display:block;width:100%;max-width:460px;margin:auto\" role=\"img\" aria-label=\"教材用模式図。紙の上に丸印、その下に名前の判読できない署名。\"><rect width=\"340\" height=\"178\" rx=\"10\" fill=\"#21484d\"/><path d=\"M65 13L269 9L275 166L67 169Z\" fill=\"#f8eaca\" stroke=\"#c99855\" stroke-width=\"2\"/><path d=\"M81 16V165M88 16V165\" stroke=\"#d5ac6f\" stroke-dasharray=\"6 4\"/><g transform=\"rotate(-9 174 69)\" fill=\"none\" stroke=\"#9e4832\"><circle cx=\"174\" cy=\"69\" r=\"42\" stroke-width=\"3\"/><circle cx=\"174\" cy=\"69\" r=\"36\" stroke-dasharray=\"2 3\" stroke-width=\"3\"/><path d=\"M150 53Q162 49 174 56Q186 49 198 53V84Q186 80 174 87Q162 80 150 84ZM174 56V87M155 60L168 62M155 67L168 69M180 62L193 60M180 69L193 67\" stroke-width=\"2\"/></g><path d=\"M237 127Q183 149 217 123T192 134T175 121Q177 154 152 126Q142 146 120 132L104 138M131 146L216 140\" stroke=\"#244169\" stroke-width=\"2.7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M42 65H124M42 136H98\" stroke=\"#cc9341\" stroke-width=\"2\"/><g fill=\"#fff9eb\" font-size=\"16\"><text x=\"20\" y=\"70\">上</text><text x=\"20\" y=\"141\">下</text></g></svg><details style=\"margin:.45em 0\"><summary style=\"cursor:pointer;padding:.55em\">寄贈者本人が署名した</summary><p>誰の署名かは未確認です。miš šarṭ と言って判断を保留し、台帳との照合を相談します。</p></details><details style=\"margin:.45em 0\"><summary style=\"cursor:pointer;padding:.55em\">蔵書印の下に署名がある</summary><p>正解です。署名の位置は確認できます。第10声で fīh から後ろを復唱しましょう。</p></details><details style=\"margin:.45em 0\"><summary style=\"cursor:pointer;padding:.55em\">名前が読めないので署名なし</summary><p>署名があることと、名前が読めることは別です。miš wāḍiḥ の後ろをもう一度聞きましょう。</p></details></details><p>会話・印影・筆跡は架空の教材用作例。図書室と写本について話すカイロ口語で、コプト語の典礼文や実在の署名は含みません。閲覧・照合・複写の条件は所蔵先に確認してください。音声には既存のカイロ口語をつないだ区切り読みを含みます。",
+    "partner": "修道院図書室の案内係（架空・蔵書印と署名）",
+    "scene": "写本に押された印とその下の署名を手がかりに、寄贈者をどう確認するか相談する。",
+    "focus": "ḫitm（印）・bitāʕ mīn（誰のもの）・maktabit id-dēr（修道院図書室）・tawʔīʕ（署名）・illi itbarraʕ（寄贈した人）・miš šarṭ（そうとは限らない）・ḥadd tāni（別の人）・maḍa（署名した）・mulāḥẓāt（備考）・nirāgiʕ（照合する）・sigill（台帳）・amīn il-maktaba（図書室の担当者）",
+    "sources": [
+      [
+        "https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=54",
+        "Zaza-Gain・Cabon カイロ口語辞典｜印・図書室・署名（PDF 54・152・191頁）"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/037.html",
+        "東京外国語大学｜関係節の lli"
+      ],
+      [
+        "https://copticorthodox.church/2026/07/28/قداسة-البابا-تواضروس-الثاني-يفتتح-وحد/",
+        "コプト正教会｜修道院図書室のアラビア語表記"
+      ],
+      [
+        "https://folgerpedia.folger.edu/Provenance",
+        "フォルジャー図書館｜来歴調査で使う書き込みと外部記録"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "الختم ده بتاع مين؟",
+        "lat": "il-ḫitm da bitāʕ mīn?",
+        "ja": "この印はどこのものですか？",
+        "wg": [
+          "定-印",
+          "この.男",
+          "〜のもの",
+          "誰"
+        ],
+        "gloss": "定-印 / この.男 / 〜のもの / 誰",
+        "memo": "丸い印の輪郭を指で空になぞる。",
+        "note": "写本を見て、印がどこに属するかを尋ねます。bitāʕ は男性名詞 ḫitm を受けます。mīn の答えは組織名でも構いません。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "ده ختم مكتبة الدير.",
+        "lat": "da ḫitm maktabit id-dēr.",
+        "ja": "修道院図書室の蔵書印です。",
+        "wg": [
+          "これ.男",
+          "印",
+          "図書室.連結形",
+          "定-修道院"
+        ],
+        "gloss": "これ.男 / 印 / 図書室.連結形 / 定-修道院",
+        "memo": "印から書棚、書棚から修道院へと視野を広げる。",
+        "note": "ḫitm は印。maktaba は次の名詞につながって maktabit。id-dēr は冠詞の l が d に同化します。ここでは図書室の印と案内されています。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "وإيه اللي تحت الختم؟",
+        "lat": "wi-ēh illi taḥt il-ḫitm?",
+        "ja": "では、印の下にあるのは何ですか？",
+        "wg": [
+          "そして-何",
+          "関係詞",
+          "下",
+          "定-印"
+        ],
+        "gloss": "そして-何 / 関係詞 / 下 / 定-印",
+        "memo": "丸印から視線を一段下げる。",
+        "note": "illi 以下で位置を絞ります。taḥt の ḥ は喉を狭めて息を通し、ḫitm の ḫ はそれより口に近い所でこすります。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "ده توقيع.",
+        "lat": "da tawʔīʕ.",
+        "ja": "これは署名です。",
+        "wg": [
+          "これ.男",
+          "署名"
+        ],
+        "gloss": "これ.男 / 署名",
+        "memo": "一本の線をペンで引くしぐさをする。",
+        "note": "tawʔīʕ は語中の ʔ で声を切ってから ī を伸ばします。最後の ʕ は喉を狭め、母音を付けません。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "ده توقيع اللي اتبرّع بالمخطوط؟",
+        "lat": "da tawʔīʕ illi itbarraʕ bil-maḫṭūṭ?",
+        "ja": "写本を寄贈した人の署名ですか？",
+        "wg": [
+          "これ.男",
+          "署名",
+          "〜した人",
+          "寄贈した.3男単",
+          "〜を-定-写本"
+        ],
+        "gloss": "これ.男 / 署名 / 〜した人 / 寄贈した.3男単 / 〜を-定-写本",
+        "memo": "署名と寄贈者を結ぶ線の上に疑問符を置く。",
+        "note": "illi itbarraʕ で「寄贈した人」。寄贈した物は bi- で続けます。質問にした段階では、誰の署名かは未確定です。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "مش شرط. ممكن يكون حدّ تاني.",
+        "lat": "miš šarṭ. mumkin yikūn ḥadd tāni.",
+        "ja": "そうとは限りません。別の人かもしれません。",
+        "wg": [
+          "否定",
+          "条件",
+          "可能性",
+          "〜である.3男単",
+          "誰か",
+          "別の.男単"
+        ],
+        "gloss": "否定 / 条件 / 可能性 / 〜である.3男単 / 誰か / 別の.男単",
+        "memo": "署名の横に二人分の候補を思い描く。",
+        "note": "miš šarṭ で断定を避け、mumkin yikūn で可能性を添えます。寄贈者の署名である可能性も残ります。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "الاسم واضح؟",
+        "lat": "il-ism wāḍiḥ?",
+        "ja": "名前ははっきり読めますか？",
+        "wg": [
+          "定-名前",
+          "明瞭.男単"
+        ],
+        "gloss": "定-名前 / 明瞭.男単",
+        "memo": "線の中から名前を探す。",
+        "note": "署名が見えることと名前を読めることを分けます。wāḍiḥ の ḍ は奥舌も引く d。最後は息を通す ḥ です。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لأ، مش واضح مين مضى.",
+        "lat": "laʔ, miš wāḍiḥ mīn maḍa.",
+        "ja": "いいえ、誰が署名したかはっきりしません。",
+        "wg": [
+          "いいえ",
+          "否定",
+          "明瞭.男単",
+          "誰",
+          "署名した.3男単"
+        ],
+        "gloss": "いいえ / 否定 / 明瞭.男単 / 誰 / 署名した.3男単",
+        "memo": "署名ありの欄だけに印を付ける。",
+        "note": "mīn maḍa は誰が署名したか。署名そのものがないとは言っていません。maḍa はここでは署名するという動詞です。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أكتب إيه في الملاحظات؟",
+        "lat": "aktib ēh fi l-mulāḥẓāt?",
+        "ja": "備考には何と書きましょうか？",
+        "wg": [
+          "書く.1単",
+          "何",
+          "〜に",
+          "定-備考"
+        ],
+        "gloss": "書く.1単 / 何 / 〜に / 定-備考",
+        "memo": "調査ノートの余白にペンを置く。",
+        "note": "書く内容を ēh で尋ねます。fi の直後では冠詞の母音が落ち、l をつなげます。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اكتبي إنّ فيه توقيع تحت الختم.",
+        "lat": "iktibi inn fīh tawʔīʕ taḥt il-ḫitm.",
+        "ja": "印の下に署名があると書いてください。",
+        "wg": [
+          "書いて.命令.女単",
+          "〜と",
+          "ある",
+          "署名",
+          "下",
+          "定-印"
+        ],
+        "gloss": "書いて.命令.女単 / 〜と / ある / 署名 / 下 / 定-印",
+        "memo": "メモに上下の位置だけを写す。",
+        "note": "iktibi は女性一人に対する指示。inn の後ろに観察した内容を置きます。寄贈者の名前は補いません。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "ممكن نراجع السجلّ؟",
+        "lat": "mumkin nirāgiʕ is-sigill?",
+        "ja": "台帳と照合してもいいですか？",
+        "wg": [
+          "許可を問う",
+          "照合する.1複",
+          "定-台帳"
+        ],
+        "gloss": "許可を問う / 照合する.1複 / 定-台帳",
+        "memo": "写本の隣に台帳を置くしぐさをする。",
+        "note": "nirāgiʕ は一緒に確認する提案。sigill は台帳です。閲覧や撮影を始める前に担当者の判断を仰ぎます。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "نسأل أمين المكتبة الأوّل.",
+        "lat": "nisʔal amīn il-maktaba l-awwil.",
+        "ja": "まず図書室の担当者に尋ねましょう。",
+        "wg": [
+          "尋ねる.1複",
+          "管理者",
+          "定-図書室",
+          "まず"
+        ],
+        "gloss": "尋ねる.1複 / 管理者 / 定-図書室 / まず",
+        "memo": "台帳を開く前に担当者に向き直る。",
+        "note": "amīn il-maktaba は図書室の管理担当者。文末の l-awwil は「まず」で、ここまでの応答で台帳の閲覧許可は出ていません。",
+        "protagonist": "female",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "この印はどこのものですか？",
+        "tip": "印の所属を答える。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "では、印の下にあるのは何ですか？",
+        "tip": "下の筆跡を指す。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "写本を寄贈した人の署名ですか？",
+        "tip": "署名者は未確定。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "名前ははっきり読めますか？",
+        "tip": "氏名の判読を保留する。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "備考には何と書きましょうか？",
+        "tip": "観察した位置を書く。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "台帳と照合してもいいですか？",
+        "tip": "台帳を見る前に尋ねる。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 1,
+        "question": "案内係によれば何の印ですか？",
+        "answers": [
+          "印刷所",
+          "修道院図書室",
+          "個人の印章"
+        ],
+        "correct": 1,
+        "why": "maktabit id-dēr は修道院の図書室。所属を聞き取ります。"
+      },
+      {
+        "n": 5,
+        "question": "案内係の返答から分かるのは？",
+        "answers": [
+          "別人の可能性もある",
+          "寄贈者で確定した",
+          "寄贈者ではないと確定した"
+        ],
+        "correct": 0,
+        "why": "mumkin yikūn は可能性。ḥadd tāni は別の人です。"
+      },
+      {
+        "n": 9,
+        "question": "備考に書くよう言われた内容は？",
+        "answers": [
+          "署名なし",
+          "寄贈者の氏名",
+          "印の下に署名あり"
+        ],
+        "correct": 2,
+        "why": "fīh は「ある」。taḥt il-ḫitm が署名の位置を示します。"
+      }
+    ]
+  },
+  {
+    "series": "coptic",
+    "title": "台帳の受入日と写本の書写日",
+    "goal": "台帳の日付が何を指すか尋ね、書写日が判読できない場合の記入を相談する。",
+    "pattern": "tārīḫ istilām il-maḫṭūṭ ／ tārīḫ in-nasḫ ／ miš wāḍiḥ",
+    "tip": "修道院図書室で、閲覧を許された資料の仮メモを作ります。日付を見たら「誰が何をした日？」と一度立ち止まりましょう。</p><details class=\"detail\"><summary>図で判定 ｜ 五月三日はどちらの欄へ？</summary>\n<svg role=\"img\" aria-label=\"架空の台帳には1984年5月3日受入。写本の末尾にはかすれた日付。\" viewBox=\"0 0 340 150\" style=\"width:100%;max-width:490px;display:block;margin:auto\"><rect width=\"340\" height=\"150\" rx=\"12\" fill=\"#f3ead4\"/><path fill=\"#145556\" d=\"M14 15h141v120H14z\"/><path fill=\"#fffcf2\" d=\"M25 20h125v109H25z\"/><path stroke=\"#adc8be\" d=\"M25 55h125M25 85h125M25 115h125M40 20v109\"/><path fill=\"#fff8e6\" stroke=\"#bd8549\" d=\"M177 26q34-14 74 0 36-14 75 0v98q-40-14-75 0-40-14-74 0z\"/><path stroke=\"#bd8549\" d=\"M251 26v98m-63-65h51m-51 10h51m-51 10h37m38-20h52m-52 10h52m-52 10h37\"/><g text-anchor=\"middle\" font-size=\"13\" fill=\"#143e40\"><text x=\"88\" y=\"44\">台帳</text><text x=\"94\" y=\"75\">1984年5月3日</text><text x=\"94\" y=\"106\" font-weight=\"bold\">受入</text><text x=\"251\" y=\"46\">写本の末尾</text><text x=\"287\" y=\"101\" fill=\"#8b4726\">？年？月</text></g></svg>\n<p>左の台帳を閉じたつもりで、右の写本だけから言えることを声に出します。</p><details><summary>① 末尾に日付はない？</summary><p>記載はあります。読めないので「不鮮明」。第8発話を復唱しましょう。</p></details><details><summary>② 1984年をどこに転記する？</summary><p>受入欄へ。第12発話の istilām が目印です。書写日欄には補いません。</p></details><details><summary>③ 翌日、末尾の数字が読めたら？</summary><p>書写の完了を指すのか、後世の書き込みなのか、周囲の語句を確認します。日付の位置だけでは決まりません。</p></details></details><p>架空の教材用会話と資料です。発話はカイロ口語で、コプト語の典礼文は含みません。閲覧・撮影・公開はそれぞれ施設に確認してください。音声は既存の語音をつないだ区切り読みです。",
+    "partner": "修道院図書室の案内係（架空・受入日と書写日）",
+    "scene": "台帳に一つ、写本の末尾にもう一つの日付。どの欄にどちらを記録するか確かめる。",
+    "focus": "tārīḫ（日付）・bitāʕ ēh（何の）・istilām（受入れ）・istalam（受け取った）・amīn（管理者）・maktabit id-dēr（修道院図書室）・in-nasḫ（書写）・āḫir（末尾）・miš wāḍiḥ（不鮮明）・ḫānit（～の欄）・iktibi（書いて）・sigill（台帳）",
+    "sources": [
+      [
+        "https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=318",
+        "Zaza-Gain・Cabon カイロ口語辞典｜日付"
+      ],
+      [
+        "https://www.bibalex.org/libraries/presentation/publications/WEB%202024%20Ba%20Manual%20Ar%20Final%20Oct%202024.pdf#page=199",
+        "アレクサンドリア図書館｜写本の書写日を示すアラビア語の用例"
+      ],
+      [
+        "https://copticorthodox.church/wp-content/uploads/2023/07/kiraza-26-July-2019-29-30.pdf#page=15",
+        "コプト正教会『キラーザ』｜修道院図書室と写本"
+      ],
+      [
+        "https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-acquisition.html",
+        "TEI P5｜受入れの経緯"
+      ],
+      [
+        "https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-origDate.html",
+        "TEI P5｜制作の年代"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "التاريخ ده بتاع إيه؟",
+        "lat": "it-tārīḫ da bitāʕ ēh?",
+        "ja": "この日付は何の日付ですか。",
+        "wg": [
+          "定・日付",
+          "この",
+          "～の",
+          "何"
+        ],
+        "gloss": "定・日付 / この / ～の / 何",
+        "memo": "台帳の数字に指を置き、最後に ēh。",
+        "note": "日付の値より先に、どの出来事を指すか確かめる。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "ده تاريخ استلام المخطوط.",
+        "lat": "da tārīḫ istilām il-maḫṭūṭ.",
+        "ja": "この写本を受け入れた日です。",
+        "wg": [
+          "これ",
+          "日付",
+          "受入れ",
+          "定・写本"
+        ],
+        "gloss": "これ / 日付 / 受入れ / 定・写本",
+        "memo": "本が書庫に入るところを想像する。",
+        "note": "「日付＋受入れ＋写本」。後ろから「写本の受入日」と読む。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "مين استلم المخطوط؟",
+        "lat": "mīn istalam il-maḫṭūṭ?",
+        "ja": "誰が写本を受け取りましたか。",
+        "wg": [
+          "誰",
+          "受け取った",
+          "定・写本"
+        ],
+        "gloss": "誰 / 受け取った / 定・写本",
+        "memo": "受け取りの手を描いて、持ち主を尋ねる。",
+        "note": "istilām は出来事を指す名詞。istalam は過去の動詞。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أمين مكتبة الدير.",
+        "lat": "amīn maktabit id-dēr.",
+        "ja": "修道院図書室の担当者です。",
+        "wg": [
+          "管理者",
+          "図書室",
+          "定・修道院"
+        ],
+        "gloss": "管理者 / 図書室 / 定・修道院",
+        "memo": "人、部屋、建物へと視野を広げる。",
+        "note": "所属を続けると maktaba の末尾に t が現れる。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني ده تاريخ النسخ؟",
+        "lat": "yaʕni da tārīḫ in-nasḫ?",
+        "ja": "つまり、これが書写日ですか。",
+        "wg": [
+          "つまり",
+          "これ",
+          "日付",
+          "定・書写"
+        ],
+        "gloss": "つまり / これ / 日付 / 定・書写",
+        "memo": "ペン先を思い浮かべて聞き返す。",
+        "note": "誤解をあえて口にして確認する場面。定冠詞の l は n に同化。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لأ، مش تاريخ النسخ.",
+        "lat": "laʔ, miš tārīḫ in-nasḫ.",
+        "ja": "いいえ、書写日ではありません。",
+        "wg": [
+          "いいえ",
+          "否定",
+          "日付",
+          "定・書写"
+        ],
+        "gloss": "いいえ / 否定 / 日付 / 定・書写",
+        "memo": "miš のところでペンを止める。",
+        "note": "否定の範囲は「書写日だ」という判断。日付自体は台帳にある。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "فيه تاريخ في آخر المخطوط؟",
+        "lat": "fīh tārīḫ fi āḫir il-maḫṭūṭ?",
+        "ja": "写本の末尾に日付がありますか。",
+        "wg": [
+          "ある",
+          "日付",
+          "～に",
+          "末尾",
+          "定・写本"
+        ],
+        "gloss": "ある / 日付 / ～に / 末尾 / 定・写本",
+        "memo": "最初の fīh で有無、次の fi で場所。",
+        "note": "末尾の記載が何を指すかは、文脈を読んで判断する。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "فيه تاريخ، بس مش واضح.",
+        "lat": "fīh tārīḫ, bass miš wāḍiḥ.",
+        "ja": "日付はありますが、はっきり読めません。",
+        "wg": [
+          "ある",
+          "日付",
+          "でも",
+          "否定",
+          "明瞭な"
+        ],
+        "gloss": "ある / 日付 / でも / 否定 / 明瞭な",
+        "memo": "数字の輪郭だけ見える。",
+        "note": "bass で逆接。「記載あり」と「判読可能」を分ける。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أكتب إيه في خانة تاريخ النسخ؟",
+        "lat": "aktib ēh fi ḫānit tārīḫ in-nasḫ?",
+        "ja": "書写日の欄には何と書けばいいですか。",
+        "wg": [
+          "私が書く",
+          "何",
+          "～に",
+          "欄",
+          "日付",
+          "定・書写"
+        ],
+        "gloss": "私が書く / 何 / ～に / 欄 / 日付 / 定・書写",
+        "memo": "空の欄に疑問符を置く。",
+        "note": "ḫāna に欄名を続けて ḫānit。aktib は自分の行動を相談する形。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اكتبي مش واضح.",
+        "lat": "iktibi miš wāḍiḥ.",
+        "ja": "「不鮮明」と書いてください。",
+        "wg": [
+          "書いて・女性単数",
+          "否定",
+          "明瞭な"
+        ],
+        "gloss": "書いて・女性単数 / 否定 / 明瞭な",
+        "memo": "語尾の i を聞いて自分への依頼と捉える。",
+        "note": "女性の調査者への返答。この作例の仮メモで使う表現。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "والتاريخ اللي في السجل؟",
+        "lat": "wit-tārīḫ illi fi s-sigill?",
+        "ja": "では、台帳にある日付のほうは？",
+        "wg": [
+          "それと・定・日付",
+          "～するところの",
+          "～に",
+          "定・台帳"
+        ],
+        "gloss": "それと・定・日付 / ～するところの / ～に / 定・台帳",
+        "memo": "台帳へ視線を戻す。",
+        "note": "illi 以下がどの日付かを絞る。fi の後で冠詞は s に同化してつながる。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "في خانة استلام المخطوط.",
+        "lat": "fi ḫānit istilām il-maḫṭūṭ.",
+        "ja": "写本の受入欄に。",
+        "wg": [
+          "～に",
+          "欄",
+          "受入れ",
+          "定・写本"
+        ],
+        "gloss": "～に / 欄 / 受入れ / 定・写本",
+        "memo": "台帳の数字を受入欄に一度だけ写す。",
+        "note": "書くという動作が共有されているので、欄だけを答えている。",
+        "protagonist": "female",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "この日付は何の日付ですか。",
+        "tip": "bitāʕ ēh で日付の意味を尋ねる。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "誰が写本を受け取りましたか。",
+        "tip": "mīn で受け取った人物に焦点を移す。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "つまり、これが書写日ですか。",
+        "tip": "yaʕni で自分の理解を確かめる。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "写本の末尾に日付がありますか。",
+        "tip": "有無を先に、位置を後に。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "書写日の欄には何と書けばいいですか。",
+        "tip": "自分なら aktib、女性への依頼は iktibi。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "では、台帳にある日付のほうは？",
+        "tip": "illi の後に記載場所を続ける。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 1,
+        "question": "台帳の日付が示すのは？",
+        "answers": [
+          "修復の日",
+          "写本の受入日",
+          "書写日"
+        ],
+        "correct": 1,
+        "why": "istilām は受け取ることです。"
+      },
+      {
+        "n": 5,
+        "question": "案内係は何を否定しましたか？",
+        "answers": [
+          "書写日だという解釈",
+          "写本の存在",
+          "受入れの事実"
+        ],
+        "correct": 0,
+        "why": "miš の後の tārīḫ in-nasḫ が否定されています。"
+      },
+      {
+        "n": 9,
+        "question": "仮メモにどう書きますか？",
+        "answers": [
+          "記載なし",
+          "台帳と同日",
+          "不鮮明"
+        ],
+        "correct": 2,
+        "why": "miš wāḍiḥ は、はっきりしないという意味です。"
+      }
+    ]
+  },
+  {
+    "series": "coptic",
+    "title": "写本の旧請求記号と現請求記号",
+    "goal": "旧番号と新番号が同じ写本を指すか確認し、請求欄と備考欄に書き分ける。",
+    "pattern": "ir-raʔmēn ／ il-ʔadīm ↔ ig-gidīd ／ aktib anhi raʔm?",
+    "tip": "修道院図書室で、閲覧申込書の請求欄にどちらの番号を書くか尋ねます。raʔm は広く「番号」。ここでは数字だけの請求記号を想定します。二つの番号なら raʔmēn。語中の ʔ で声を一度止め、m で唇を閉じてから ēn を続けます。</p><details class=\"detail\"><summary>二枚の札と一冊の写本 ｜ 申込書を完成させよう</summary><p>台帳では旧番号 42 と新番号 17 が同じ一冊に対応。第10・12発話を聞いて、どちらをどこに書くか決めてください。</p>\n<svg viewBox=\"0 0 320 132\" role=\"img\" aria-label=\"旧番号42と新番号17から中央の一冊に線が伸びる架空の台帳\" style=\"display:block;width:100%;max-width:470px;margin:auto\"><rect width=\"320\" height=\"132\" rx=\"14\" fill=\"#faf3e4\"/><path d=\"M82 68H235\" stroke=\"#8c603b\" stroke-width=\"3\" stroke-dasharray=\"5 4\"/><rect x=\"121\" y=\"21\" width=\"78\" height=\"96\" rx=\"6\" fill=\"#703026\"/><rect x=\"121\" y=\"16\" width=\"78\" height=\"96\" rx=\"6\" fill=\"#fff4cf\" stroke=\"#733925\" stroke-width=\"3\"/><rect x=\"121\" y=\"11\" width=\"78\" height=\"96\" rx=\"6\" fill=\"#90452f\"/><path d=\"M133 11V107M163 34L181 59 163 84 145 59Z\" fill=\"none\" stroke=\"#ffda83\" stroke-width=\"3\"/><circle cx=\"163\" cy=\"59\" r=\"6\" fill=\"#ffda83\"/><rect x=\"12\" y=\"35\" width=\"74\" height=\"64\" rx=\"6\" fill=\"#eed6ac\" stroke=\"#ae7745\" stroke-dasharray=\"4 3\"/><rect x=\"234\" y=\"35\" width=\"74\" height=\"64\" rx=\"6\" fill=\"#09685f\"/><g font-size=\"13\" text-anchor=\"middle\" font-weight=\"bold\"><text x=\"49\" y=\"55\" fill=\"#542e1a\">旧番号</text><text x=\"49\" y=\"85\" font-size=\"27\" fill=\"#542e1a\">42</text><text x=\"271\" y=\"55\" fill=\"white\">新番号</text><text x=\"271\" y=\"85\" font-size=\"27\" fill=\"white\">17</text></g></svg>\n<details><summary>① 請求欄に書くのは？</summary><p>17。ig-gidīd が新しい方です。新旧は数の大小から判断できません。</p></details><details><summary>② 備考欄には？</summary><p>旧番号 42。iktibīh の語末で前の質問の「古い方」を受けています。</p></details><details><summary>③ 同じ題名の本が二冊あり、対応表がなければ？</summary><p>同じ一冊かどうかは保留。第5・7発話で同一性と照合方法を順に尋ねます。TEI の altIdentifier は旧記号などを別に残せる要素です。</p></details></details><p>図と会話は教材用の架空例。カイロ口語の既存語音をつないだ区切り読みです。コプト語の典礼文は含みません。実際の記入法や閲覧・撮影・公開の許可はそれぞれ施設に確認してください。",
+    "partner": "修道院図書室の案内係（架空・請求記号）",
+    "scene": "台帳に番号が二つ。調査者が案内係と一緒に照合し、閲覧申込書の記入先を確かめる。",
+    "focus": "raʔmēn（番号二つ）・il-ʔadīm（古い方）・wit-tāni（もう一方は）・ig-gidīd（新しい方）・li-nafs（同じ～に）・il-maḫṭūṭ（写本）・itʔakkadtu（皆さんは確かめた）・izzāy（どうやって）・sigill（台帳）・anhi（どの）・iktibīh（それを書いて）・l-mulāḥẓāt（備考）",
+    "sources": [
+      [
+        "https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=73",
+        "Zaza-Gain・Cabon カイロ口語辞典｜番号（項目355）"
+      ],
+      [
+        "https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=487",
+        "同辞典｜新しい（項目114への参照）"
+      ],
+      [
+        "https://copticorthodox.church/wp-content/uploads/2023/07/kiraza-26-July-2019-29-30.pdf#page=15",
+        "コプト正教会『キラーザ』｜修道院の図書室と写本"
+      ],
+      [
+        "https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-altIdentifier.html",
+        "TEI P5｜写本の旧記号と別記号"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "ليه فيه رقمين؟",
+        "lat": "lēh fīh raʔmēn?",
+        "ja": "どうして番号が二つあるのですか。",
+        "wg": [
+          "なぜ",
+          "ある",
+          "番号・双数"
+        ],
+        "gloss": "なぜ / ある / 番号・双数",
+        "memo": "二枚の札を指で示して -ēn。",
+        "note": "fīh は存在を表す。raʔm の ʔ は ق。ここでは写本の請求記号の番号部分を指す。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "ده الرقم القديم.",
+        "lat": "da r-raʔm il-ʔadīm.",
+        "ja": "こちらが旧番号です。",
+        "wg": [
+          "これ",
+          "定・番号",
+          "定・古い"
+        ],
+        "gloss": "これ / 定・番号 / 定・古い",
+        "memo": "色あせた札を指す。",
+        "note": "da の後で冠詞の母音が落ち、r が重なる。番号も形容詞も定形。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "والتاني؟",
+        "lat": "wit-tāni?",
+        "ja": "もう一方は？",
+        "wg": [
+          "では・定・もう一方"
+        ],
+        "gloss": "では・定・もう一方",
+        "memo": "隣の札に指を移す。",
+        "note": "二つのうち残った一方。t の重なりを聞く。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "ده الرقم الجديد.",
+        "lat": "da r-raʔm ig-gidīd.",
+        "ja": "こちらが新番号です。",
+        "wg": [
+          "これ",
+          "定・番号",
+          "定・新しい"
+        ],
+        "gloss": "これ / 定・番号 / 定・新しい",
+        "memo": "新しい札で g を長く。",
+        "note": "この読みでは冠詞が g に同化。新旧と現在の使用可否は分けて確認する。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "الرقمين لنفس المخطوط؟",
+        "lat": "ir-raʔmēn li-nafs il-maḫṭūṭ?",
+        "ja": "二つとも同じ写本の番号ですか。",
+        "wg": [
+          "定・番号・双数",
+          "～に属する・同じ",
+          "定・写本"
+        ],
+        "gloss": "定・番号・双数 / ～に属する・同じ / 定・写本",
+        "memo": "二枚の札から一冊の本に指を寄せる。",
+        "note": "nafs の後に何が同じかを置く。題名の一致だけでは同一の冊子と判断しない。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، نفس المخطوط.",
+        "lat": "aywa, nafs il-maḫṭūṭ.",
+        "ja": "ええ、同じ写本です。",
+        "wg": [
+          "はい",
+          "同じ",
+          "定・写本"
+        ],
+        "gloss": "はい / 同じ / 定・写本",
+        "memo": "本を一冊だけ残す。",
+        "note": "前の問いを受け、前置詞を外して名詞句で答える。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "اتأكدتوا إزاي؟",
+        "lat": "itʔakkadtu izzāy?",
+        "ja": "皆さんはどうやって確かめたのですか。",
+        "wg": [
+          "確かめた・あなた方",
+          "どうやって"
+        ],
+        "gloss": "確かめた・あなた方 / どうやって",
+        "memo": "手のひらを上に向けて方法を尋ねる。",
+        "note": "語尾 -tu は図書室の担当者たちを指す。疑問詞は文末。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "من سجل مكتبة الدير.",
+        "lat": "min sigill maktabit id-dēr.",
+        "ja": "修道院図書室の台帳でです。",
+        "wg": [
+          "～から",
+          "台帳",
+          "図書室・連語形",
+          "定・修道院"
+        ],
+        "gloss": "～から / 台帳 / 図書室・連語形 / 定・修道院",
+        "memo": "台帳から図書室、修道院へ視野を広げる。",
+        "note": "maktaba の語末が後続名詞との連語で -it になる。情報源を min で示す。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أكتب أنهي رقم؟",
+        "lat": "aktib anhi raʔm?",
+        "ja": "どちらの番号を書けばいいですか。",
+        "wg": [
+          "書く・私",
+          "どの",
+          "番号"
+        ],
+        "gloss": "書く・私 / どの / 番号",
+        "memo": "ペン先を二枚の札の間で止める。",
+        "note": "架空の閲覧申込書の請求欄について尋ねる。anhi は選択肢を絞る。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اكتبي الرقم الجديد.",
+        "lat": "iktibi r-raʔm ig-gidīd.",
+        "ja": "新しい番号を書いてください。",
+        "wg": [
+          "書いて・女単",
+          "定・番号",
+          "定・新しい"
+        ],
+        "gloss": "書いて・女単 / 定・番号 / 定・新しい",
+        "memo": "申込書の本欄に新しい札を重ねる。",
+        "note": "女性の調査者への指示。iktibi の後は r-raʔm と続ける。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أكتب القديم فين؟",
+        "lat": "aktib il-ʔadīm fēn?",
+        "ja": "旧番号はどこに書けばいいですか。",
+        "wg": [
+          "書く・私",
+          "定・古い方",
+          "どこ"
+        ],
+        "gloss": "書く・私 / 定・古い方 / どこ",
+        "memo": "古い札を持って空欄を探す。",
+        "note": "既出の raʔm を省き、定形の形容詞で旧番号を指す。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اكتبيه في الملاحظات.",
+        "lat": "iktibīh fi l-mulāḥẓāt.",
+        "ja": "備考欄に書いてください。",
+        "wg": [
+          "書いて・女単・それを",
+          "～に",
+          "定・備考"
+        ],
+        "gloss": "書いて・女単・それを / ～に / 定・備考",
+        "memo": "欄外に小さく旧番号を添える。",
+        "note": "末尾の -h が男性名詞 raʔm を指す。この申込書での指示に限る。",
+        "protagonist": "female",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "どうして番号が二つあるのですか。",
+        "tip": "二枚の札を示して、なぜ二つか尋ねる。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "もう一方は？",
+        "tip": "もう一方を一語で尋ねる。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "二つとも同じ写本の番号ですか。",
+        "tip": "二つの番号を主題にして、同じ写本か確認する。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "皆さんはどうやって確かめたのですか。",
+        "tip": "方法を尋ねる izzāy を最後に。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "どちらの番号を書けばいいですか。",
+        "tip": "自分が書くときは aktib、女性一人に頼むときは iktibi。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "旧番号はどこに書けばいいですか。",
+        "tip": "旧番号を指して記入場所を尋ねる。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 1,
+        "question": "最初の札はどちら？",
+        "answers": [
+          "今の番号",
+          "旧番号",
+          "受入日"
+        ],
+        "correct": 1,
+        "why": "il-ʔadīm が「古い」の目印です。"
+      },
+      {
+        "n": 7,
+        "question": "何で照合しましたか？",
+        "answers": [
+          "修道院図書室の台帳",
+          "写本の表紙",
+          "写真のファイル名"
+        ],
+        "correct": 0,
+        "why": "min に続く sigill は台帳です。"
+      },
+      {
+        "n": 9,
+        "question": "請求欄に書くのは？",
+        "answers": [
+          "二つとも",
+          "古い番号",
+          "新しい番号"
+        ],
+        "correct": 2,
+        "why": "ig-gidīd と聞こえたら新しい方を選びます。"
+      }
+    ]
+  },
+  {
+    "series": "coptic",
+    "title": "写本の葉番号と画像の通し番号",
+    "goal": "第8葉の表を画像20番と照合し、葉番号と画像番号の記入先を確かめる。",
+    "pattern": "raʔm il-waraʔa ／ raʔm iṣ-ṣūra ／ lil-wišš walla liḍ-ḍahr?",
+    "tip": "修道院の図書室で、許可を得て開いた画像に「20」と出ています。写本のどこを見ているか、番号の前に「何の」を確認しましょう。</p><details class=\"detail\"><summary>図で照合 ｜ 見ているのは何葉のどちらの面？</summary><svg viewBox=\"0 0 320 146\" width=\"100%\" style=\"max-width:460px\" role=\"img\" aria-label=\"同じ第8葉の表と裏。画面の画像20はこの例で第8葉の表に対応する。\"><rect x=\"14\" y=\"26\" width=\"75\" height=\"94\" rx=\"5\" fill=\"#f8ecd0\" stroke=\"#a97938\"/><rect x=\"32\" y=\"14\" width=\"75\" height=\"94\" rx=\"4\" fill=\"#fffbec\" stroke=\"#926732\"/><path d=\"M43 48h50m-50 10h50m-50 10h40m-40 10h48\" stroke=\"#c89349\" stroke-width=\"3\"/><rect x=\"185\" y=\"10\" width=\"126\" height=\"112\" rx=\"9\" fill=\"#163f52\"/><rect x=\"219\" y=\"19\" width=\"58\" height=\"72\" rx=\"3\" fill=\"#fffbec\"/><path d=\"M226 47h43m-43 8h43m-43 8h33m-33 8h42\" stroke=\"#c89349\" stroke-width=\"2\"/><path d=\"M116 57h60m-9 -8 9 8 -9 8\" stroke=\"#138578\" stroke-width=\"3\" fill=\"none\"/><g font-size=\"13\" fill=\"#54402b\" text-anchor=\"middle\"><text x=\"68\" y=\"34\">8r ・ 表</text><text x=\"248\" y=\"37\">8r</text><text x=\"248\" y=\"111\" fill=\"white\">画像 20</text></g><g fill=\"currentColor\" font-size=\"12\" text-anchor=\"middle\"><text x=\"61\" y=\"139\">裏も同じ葉（8v）</text><text x=\"245\" y=\"139\">画面の通し番号</text></g></svg><p>紙を裏返しても葉番号は同じ。ここでは表を r（recto）、裏を v（verso）とメモします。画像番号から葉番号を計算せず、画面と目録を一組ずつ照合します。</p><details><summary>画面を閉じて、葉番号・面・備考を復唱</summary><p>葉番号は 8、面は表（r）、備考は画像 20。隣の画像の内容は未確認です。</p></details></details><p>会話はカイロ口語の教材用作例。r・v は整理記号です。コプト語の典礼文は含みません。閲覧・複写・公開の許可はそれぞれ所蔵先に確認します。音声は既存の語音をつないだ区切り読みです。",
+    "partner": "修道院図書室の案内係（架空・葉番号）",
+    "scene": "女性調査者が案内係と一緒に画像を見て、調査票の葉番号・面・備考を埋める。",
+    "focus": "raʔm il-waraʔa（葉番号）・raʔm iṣ-ṣūra（画像番号）・raʔm kām（何番）・ʕišrīn（二十）・ṭab（では）・tamānya（八）・lil-wišš（表の）・liḍ-ḍahr（裏の）・aktib ēh（何を書くか）・ḫānit（～欄）・aktibu fēn（どこにそれを書くか）・fi l-mulāḥẓāt（備考に）",
+    "sources": [
+      [
+        "https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=73",
+        "Zaza-Gain・Cabon カイロ口語辞典｜番号・画像・葉（PDF 73、104、187頁）"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/005.html",
+        "東京外国語大学｜エジプトのアラビア語・疑問文"
+      ],
+      [
+        "https://copticorthodox.church/wp-content/uploads/2023/07/kiraza-26-July-2019-29-30.pdf#page=15",
+        "コプト正教会『キラーザ』｜修道院の図書室と写本"
+      ],
+      [
+        "https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-foliation.html",
+        "TEI P5｜葉番号の付け方の記述"
+      ],
+      [
+        "https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-locus.html",
+        "TEI P5｜写本内の位置と画像への参照"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "ده رقم الورقة ولا رقم الصورة؟",
+        "lat": "da raʔm il-waraʔa walla raʔm iṣ-ṣūra?",
+        "ja": "これは葉番号ですか、それとも画像番号ですか。",
+        "wg": [
+          "これ",
+          "番号",
+          "定・葉",
+          "それとも",
+          "番号",
+          "定・画像"
+        ],
+        "gloss": "これ / 番号 / 定・葉 / それとも / 番号 / 定・画像",
+        "memo": "紙の端と画面の端を交互に指す。",
+        "note": "男性名詞 raʔm を da で指す。二つの連語を walla で結ぶ。どちらも後ろの名詞に定冠詞を付ける。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "ده رقم الصورة.",
+        "lat": "da raʔm iṣ-ṣūra.",
+        "ja": "これは画像番号です。",
+        "wg": [
+          "これ",
+          "番号",
+          "定・画像"
+        ],
+        "gloss": "これ / 番号 / 定・画像",
+        "memo": "画面を四角く囲み、ṣ を重ねる。",
+        "note": "ṣūra は写真や画像。ここでは画面上の画像。定冠詞の l が ṣ に同化する。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "الصورة رقم كام؟",
+        "lat": "iṣ-ṣūra raʔm kām?",
+        "ja": "画像は何番ですか。",
+        "wg": [
+          "定・画像",
+          "番号",
+          "いくつ"
+        ],
+        "gloss": "定・画像 / 番号 / いくつ",
+        "memo": "画面の番号に指を置いて kām。",
+        "note": "raʔm kām で番号の値を聞く。画像の総数を聞く文とは区別する。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "رقم عشرين.",
+        "lat": "raʔm ʕišrīn.",
+        "ja": "20番です。",
+        "wg": [
+          "番号",
+          "二十"
+        ],
+        "gloss": "番号 / 二十",
+        "memo": "画面の下に 20 と書く。",
+        "note": "raʔm の ʔ は声門を閉じる音。ʕišrīn の ʕ は咽頭を狭めて有声で始める。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "طب ورقم الورقة؟",
+        "lat": "ṭab wi-raʔm il-waraʔa?",
+        "ja": "では、葉番号の方は？",
+        "wg": [
+          "では",
+          "と・番号",
+          "定・葉"
+        ],
+        "gloss": "では / と・番号 / 定・葉",
+        "memo": "画面から紙へ視線を戻す。",
+        "note": "ṭab で次の確認へ。wi- は後ろと一語に書く。waraʔa は一枚の葉を指す。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "الورقة رقم تمانية.",
+        "lat": "il-waraʔa raʔm tamānya.",
+        "ja": "第8葉です。",
+        "wg": [
+          "定・葉",
+          "番号",
+          "八"
+        ],
+        "gloss": "定・葉 / 番号 / 八",
+        "memo": "一枚の紙に 8。裏返しても 8。",
+        "note": "番号を読み上げる形。葉を数えて「八枚」と言っているわけではない。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "دي صورة للوش ولا للضهر؟",
+        "lat": "di ṣūra lil-wišš walla liḍ-ḍahr?",
+        "ja": "これは表の画像ですか、裏の画像ですか。",
+        "wg": [
+          "これ",
+          "画像",
+          "～の・定・表",
+          "それとも",
+          "～の・定・裏"
+        ],
+        "gloss": "これ / 画像 / ～の・定・表 / それとも / ～の・定・裏",
+        "memo": "手のひらを見せ、手の甲へ返す。",
+        "note": "ṣūra は女性名詞なので di。li- と定冠詞を続け、ḍ の前では l が同化。表裏を日常語で尋ねる。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "للوش.",
+        "lat": "lil-wišš.",
+        "ja": "表です。",
+        "wg": [
+          "～の・定・表"
+        ],
+        "gloss": "～の・定・表",
+        "memo": "手のひらを上に戻す。",
+        "note": "wišš の語末は š を長く保つ。ここでの表を整理用の記号 r でメモする。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أكتب إيه في خانة رقم الورقة؟",
+        "lat": "aktib ēh fi ḫānit raʔm il-waraʔa?",
+        "ja": "葉番号欄には何を書けばよいですか。",
+        "wg": [
+          "書く・私",
+          "何",
+          "～に",
+          "欄・連語形",
+          "番号",
+          "定・葉"
+        ],
+        "gloss": "書く・私 / 何 / ～に / 欄・連語形 / 番号 / 定・葉",
+        "memo": "空欄の上でペンを止めて ēh。",
+        "note": "ḫāna は名詞が続くと ḫānit。疑問詞 ēh は動詞の目的語の位置に置く。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اكتبي تمانية.",
+        "lat": "iktibi tamānya.",
+        "ja": "8と書いてください。",
+        "wg": [
+          "書いて・女単",
+          "八"
+        ],
+        "gloss": "書いて・女単 / 八",
+        "memo": "紙の 8 をそのまま写す。",
+        "note": "iktibi は女性一人への依頼。この例では表裏を番号とは別に記録する。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "ورقم الصورة أكتبه فين؟",
+        "lat": "wi-raʔm iṣ-ṣūra aktibu fēn?",
+        "ja": "画像番号はどこに書けばよいですか。",
+        "wg": [
+          "と・番号",
+          "定・画像",
+          "書く・私・それを",
+          "どこ"
+        ],
+        "gloss": "と・番号 / 定・画像 / 書く・私・それを / どこ",
+        "memo": "画面の 20 から記入先を探す。",
+        "note": "先に話題にした男性名詞 raʔm を動詞の末尾 -u で受ける。fēn は場所を聞く。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اكتبيه في الملاحظات.",
+        "lat": "iktibīh fi l-mulāḥẓāt.",
+        "ja": "備考欄に書いてください。",
+        "wg": [
+          "書いて・女単・それを",
+          "～に",
+          "定・備考"
+        ],
+        "gloss": "書いて・女単・それを / ～に / 定・備考",
+        "memo": "備考に「画像20」と添える。",
+        "note": "女性に頼む iktibi に目的語が付く形。fi の母音から l- へ続ける。記入先はこの作例だけの指定。",
+        "protagonist": "female",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "これは葉番号ですか、それとも画像番号ですか。",
+        "tip": "番号を二度言い、間に walla。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "画像は何番ですか。",
+        "tip": "知りたい数を kām で置き換える。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "では、葉番号の方は？",
+        "tip": "紙の端に指を移して ṭab。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "これは表の画像ですか、裏の画像ですか。",
+        "tip": "表の šš を伸ばしてから裏の ḍḍ へ。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "葉番号欄には何を書けばよいですか。",
+        "tip": "何を書くかを先に尋ね、後で欄を指定。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "画像番号はどこに書けばよいですか。",
+        "tip": "番号を先に言い、動詞で受けて最後に場所を尋ねる。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 1,
+        "question": "最初に指した番号は？",
+        "answers": [
+          "葉番号",
+          "画像番号",
+          "請求記号"
+        ],
+        "correct": 1,
+        "why": "iṣ-ṣūra の ṣṣ に注目。画面の番号です。"
+      },
+      {
+        "n": 5,
+        "question": "紙の方は何番ですか？",
+        "answers": [
+          "第8葉",
+          "第20葉",
+          "第2葉"
+        ],
+        "correct": 0,
+        "why": "tamānya は 8。葉の番号です。"
+      },
+      {
+        "n": 11,
+        "question": "画像番号をどこに書きますか？",
+        "answers": [
+          "葉番号欄",
+          "表裏の欄",
+          "備考欄"
+        ],
+        "correct": 2,
+        "why": "fi に続く l-mulāḥẓāt は備考。この調査票での回答です。"
+      }
+    ]
+  },
+  {
+    "series": "coptic",
+    "title": "写本画像を拡大して欄外注と本文を分ける",
+    "goal": "画像の再表示と拡大を頼み、指定した一語を調査票のどの欄に記すか確かめる。",
+    "pattern": "tāni ／ it-tāni ／ min in-naṣṣ ／ fi l-hāmiš",
+    "tip": "架空の修道院図書室で、画像の閲覧と筆記の許可を得た場面です。画像をもう一度開き、まず場所を指してから、その語を本文に含めるか尋ねます。</p><details class=\"detail\"><summary>図で復習 ｜ 右の一語をどこに記す？</summary><svg viewBox=\"0 0 330 164\" width=\"100%\" style=\"max-width:480px\" role=\"img\" aria-label=\"左は写本画像の模式図。二行目の右に丸で囲んだ一語。右は調査票の本文欄と備考欄。\"><rect x=\"3\" y=\"5\" width=\"171\" height=\"153\" rx=\"6\" fill=\"#f6e5c6\"/><rect x=\"190\" y=\"5\" width=\"137\" height=\"153\" rx=\"6\" fill=\"#dcefeb\"/><g fill=\"#183f47\" text-anchor=\"middle\" font-size=\"13\"><text x=\"89\" y=\"28\">写本画像</text><text x=\"258\" y=\"28\">調査票</text><text x=\"254\" y=\"58\">① 本文</text><text x=\"260\" y=\"113\">② 備考欄</text></g><path stroke=\"#fff\" stroke-width=\"16\" d=\"M204 76H313M204 132H313\"/><path stroke=\"#735441\" stroke-width=\"6\" d=\"M19 51H116M19 70H110M19 89H115M19 108H102M19 127H114\"/><path stroke=\"#a13e24\" stroke-width=\"5\" d=\"M130 70H153\"/><circle cx=\"141\" cy=\"70\" r=\"19\" fill=\"none\" stroke=\"#a13e24\" stroke-width=\"2\"/></svg><p>指で丸を作って「2行目の横」と言い、係員の答えを思い出して記入欄を選んでください。</p><details><summary>答えと理由</summary><p>② 備考欄。係員は taʕlīʔ（注）と説明し、最後に fi l-mulāḥẓāt（備考欄に）と指定しました。hāmiš（余白）は写本上の場所だけを表します。書き手や年代を推測せず、別の画像でも個別に確かめましょう。</p></details></details><p>図は模式図です。会話はカイロ口語の教材用作例で、コプト語の翻刻や実在の施設の規則は示していません。再表示・拡大の了承から、保存や公開の許可は推定できません。音声は既存のカイロ口語音声を用いた区切り読みです。",
+    "partner": "修道院図書室の案内係（架空・欄外注）",
+    "scene": "男性調査者が案内係と画像を見直し、本文と欄外注を別々に記録する。",
+    "focus": "ṣūrit il-maḫṭūṭ（写本の画像）・tāni（もう一度）・il-ḫaṭṭ ṣuġayyar（字が小さい）・nikabbar（拡大する）・anhi ḥitta（どの部分）・ʕala l-yimīn（右に）・gamb is-saṭr it-tāni（2行目の横）・min in-naṣṣ（本文の一部）・taʕlīʔ（注）・fi l-hāmiš（欄外に）・li-waḥdu（単独で）・fi l-mulāḥẓāt（備考欄に）",
+    "sources": [
+      [
+        "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html",
+        "東京外国語大学｜エジプト口語で許可を尋ねる"
+      ],
+      [
+        "https://st-takla.org/books/helmy-elkommos/biblical-criticism/new-testament/116.html",
+        "聖タクラ教会の資料｜欄外と本文を区別するアラビア語の書き言葉"
+      ],
+      [
+        "https://hmml.org/collections/repositories/egypt/dayr-al-qidd%C4%ABs-anb%C4%81-maq%C4%81r/",
+        "HMML｜エジプトの聖マカリオス修道院の写本コレクション（背景資料）"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "لو سمحت، ممكن نشوف صورة المخطوط تاني؟",
+        "lat": "law samaḥt, mumkin nišūf ṣūrit il-maḫṭūṭ tāni?",
+        "ja": "すみません、写本の画像をもう一度一緒に見られますか。",
+        "wg": [
+          "もし",
+          "許した・あなた男単",
+          "可能",
+          "見る・私たち",
+          "画像・～の",
+          "定・写本",
+          "もう一度"
+        ],
+        "gloss": "もし / 許した・あなた男単 / 可能 / 見る・私たち / 画像・～の / 定・写本 / もう一度",
+        "memo": "画面に二人の視線を戻して nišūf。",
+        "note": "男性係員に依頼する例。ṣūra は後ろに持ち主・対象を続けると ṣūrit。tāni で再表示を頼む。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، اتفضّل.",
+        "lat": "aywa, itfaḍḍal.",
+        "ja": "はい、どうぞ。",
+        "wg": [
+          "はい",
+          "どうぞ・男単"
+        ],
+        "gloss": "はい / どうぞ・男単",
+        "memo": "画面を示す手に注目。",
+        "note": "男性一人に向けた応答。ここで認めたのは再閲覧だけ。画像の保存・複製・公開には別の確認が必要。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "الخطّ صغير. ممكن نكبّر الصورة؟",
+        "lat": "il-ḫaṭṭ ṣuġayyar. mumkin nikabbar iṣ-ṣūra?",
+        "ja": "字が小さいですね。画像を拡大できますか。",
+        "wg": [
+          "定・筆跡",
+          "小さい",
+          "可能",
+          "拡大する・私たち",
+          "定・画像"
+        ],
+        "gloss": "定・筆跡 / 小さい / 可能 / 拡大する・私たち / 定・画像",
+        "memo": "二本の指を開くときに bb を一度止める。",
+        "note": "ḫaṭṭ の ḫ は摩擦、語末の ṭṭ は厚い閉鎖。ここでは閲覧画面での拡大を頼む。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، أنهي حتّة؟",
+        "lat": "aywa, anhi ḥitta?",
+        "ja": "ええ、どの部分ですか。",
+        "wg": [
+          "はい",
+          "どの",
+          "部分"
+        ],
+        "gloss": "はい / どの / 部分",
+        "memo": "画面上で範囲を小さく囲む。",
+        "note": "ḥitta はここでは画像の一部分。ḥ と、直前の発話に出た ḫ の摩擦の位置を比べる。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "على اليمين، لو سمحت.",
+        "lat": "ʕala l-yimīn, law samaḥt.",
+        "ja": "ページの右側をお願いします。",
+        "wg": [
+          "～に",
+          "定・右",
+          "もし",
+          "許した・あなた男単"
+        ],
+        "gloss": "～に / 定・右 / もし / 許した・あなた男単",
+        "memo": "画面を見た自分の右手を動かす。",
+        "note": "ʕala l-yimīn で右側。前の母音から l に続ける。この図だけの配置。言語や文字の方向はここから決められない。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "جنب السطر التاني؟",
+        "lat": "gamb is-saṭr it-tāni?",
+        "ja": "2行目の横ですか。",
+        "wg": [
+          "～の隣",
+          "定・行",
+          "定・2番目"
+        ],
+        "gloss": "～の隣 / 定・行 / 定・2番目",
+        "memo": "上から二本目で指を横にずらす。",
+        "note": "it-tāni は定の名詞に合わせた序数。最初の依頼の tāni（もう一度）と区別する。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أيوه. الكلمة دي من النصّ؟",
+        "lat": "aywa. il-kilma di min in-naṣṣ?",
+        "ja": "はい。この単語は本文の一部ですか。",
+        "wg": [
+          "はい",
+          "定・単語",
+          "この",
+          "～の一部",
+          "定・本文"
+        ],
+        "gloss": "はい / 定・単語 / この / ～の一部 / 定・本文",
+        "memo": "一語だけを囲み、本文の枠に入るか聞く。",
+        "note": "kilma は女性名詞なので後ろに di。min はここで、本文という全体に含まれるかを尋ねる。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لأ، ده تعليق في الهامش.",
+        "lat": "laʔ, da taʕlīʔ fi l-hāmiš.",
+        "ja": "いいえ、これは欄外の注です。",
+        "wg": [
+          "いいえ",
+          "これ",
+          "注記",
+          "～に",
+          "定・余白"
+        ],
+        "gloss": "いいえ / これ / 注記 / ～に / 定・余白",
+        "memo": "中央の枠から指を外して hāmiš。",
+        "note": "taʕlīʔ が書き込みの役割、hāmiš が位置。da は今指したものを男性名詞 taʕlīʔ として説明する。余白にあるだけでは注と断定できない。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني مش من النصّ؟",
+        "lat": "yaʕni miš min in-naṣṣ?",
+        "ja": "つまり、本文には含まれないんですね。",
+        "wg": [
+          "つまり",
+          "否定",
+          "～の一部",
+          "定・本文"
+        ],
+        "gloss": "つまり / 否定 / ～の一部 / 定・本文",
+        "memo": "本文の枠の手前で miš。",
+        "note": "前置詞句の前に miš を置いて聞き返す。返事の冒頭だけで判断せず、続く語句も聞く。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "بالضبط، ده تعليق.",
+        "lat": "biẓ-ẓabṭ, da taʕlīʔ.",
+        "ja": "そのとおり、注です。",
+        "wg": [
+          "そのとおり",
+          "これ",
+          "注記"
+        ],
+        "gloss": "そのとおり / これ / 注記",
+        "memo": "答えの最後で注の枠を指す。",
+        "note": "taʕlīʔ の途中は喉を鳴らす ʕ、語末は声を止める ʔ。この発話では注と分かるだけで、書いた人物や時期は不明。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أكتب التعليق لوحده؟",
+        "lat": "aktib it-taʕlīʔ li-waḥdu?",
+        "ja": "注は単独で書き留めますか。",
+        "wg": [
+          "書く・私",
+          "定・注記",
+          "それだけで"
+        ],
+        "gloss": "書く・私 / 定・注記 / それだけで",
+        "memo": "調査票の別欄に指を置く。",
+        "note": "筆記の許可を得た後、調査票での書き分けを相談する。li-waḥdu の末尾は男性名詞 taʕlīʔ を受ける。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، في الملاحظات.",
+        "lat": "aywa, fi l-mulāḥẓāt.",
+        "ja": "はい、備考欄に。",
+        "wg": [
+          "はい",
+          "～に",
+          "定・備考"
+        ],
+        "gloss": "はい / ～に / 定・備考",
+        "memo": "本文と備考の二枠を別々に指す。",
+        "note": "ここでの備考は架空の調査票の欄。写本上の余白と、記録する用紙上の備考欄を分けて覚える。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "すみません、写本の画像をもう一度一緒に見られますか。",
+        "tip": "二人で見るので nišūf、最後に「もう一度」。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "字が小さいですね。画像を拡大できますか。",
+        "tip": "字の大きさを述べてから bb を重ねて拡大を依頼。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "ページの右側をお願いします。",
+        "tip": "ページの右を指して、最後に一言添える。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "はい。この単語は本文の一部ですか。",
+        "tip": "単語を指す di と、本文の一部を表す min。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "つまり、本文には含まれないんですね。",
+        "tip": "yaʕni の後で miš を使う。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "注は単独で書き留めますか。",
+        "tip": "書く、注、単独で、の順に。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 3,
+        "question": "拡大の依頼に対し何を尋ねましたか。",
+        "answers": [
+          "どの言語か",
+          "どの部分か",
+          "何枚か"
+        ],
+        "correct": 1,
+        "why": "anhi ḥitta が拡大する範囲を尋ねています。"
+      },
+      {
+        "n": 5,
+        "question": "係員はどこを指していますか。",
+        "answers": [
+          "2行目の横",
+          "1行目の横",
+          "2ページ目"
+        ],
+        "correct": 0,
+        "why": "gamb が横。it-tāni は saṭr の順番です。"
+      },
+      {
+        "n": 7,
+        "question": "係員は一語をどう説明しましたか。",
+        "answers": [
+          "本文の一部",
+          "写本の表題",
+          "欄外の注"
+        ],
+        "correct": 2,
+        "why": "taʕlīʔ は注、fi l-hāmiš はその場所。"
+      }
+    ]
+  },
+  {
+    "series": "coptic",
+    "title": "写本の見開きで左右の葉と記入順を確かめる",
+    "goal": "一枚の画像に写る二葉を指し分け、係員の訂正を聞いて二つの葉番号を記録する。",
+    "pattern": "illi ↔ willi ／ waraʔtēn ↔ ir-raʔmēn ／ bil-ʕaks",
+    "tip": "修道院図書室で閲覧と筆記の許可を得て、写本の見開き画像を見ています。係員に右の葉から番号を尋ねました。調査票にもその順で書いてよいでしょうか。</p><details class=\"detail\"><summary>見開きの記憶ゲーム ｜ 先に聞いたのはどちら？</summary><svg viewBox=\"0 0 330 148\" width=\"100%\" style=\"max-width:480px\" role=\"img\" aria-label=\"架空の見開き。左は第7葉、右は第8葉。先に右、次に左を尋ねた。\"><rect x=\"3\" y=\"3\" width=\"324\" height=\"142\" rx=\"12\" fill=\"#184754\"/><g stroke=\"#97592d\" stroke-width=\"2\"><path d=\"M18 25Q87 8 165 29V133Q91 114 18 129Z\" fill=\"#fff0c9\"/><path d=\"M312 25Q243 8 165 29V133Q239 114 312 129Z\" fill=\"#ffdcaf\"/></g><g stroke=\"#bc8d61\" stroke-width=\"2\"><path d=\"M34 45H141M34 54H141M34 63H141M34 72H141M34 81H141M34 90H141M34 99H108M188 45H295M188 54H295M188 63H295M188 72H295M188 81H295M188 90H295M188 99H262\"/></g><g text-anchor=\"middle\" fill=\"#164658\"><circle cx=\"88\" cy=\"72\" r=\"25\"/><circle cx=\"242\" cy=\"72\" r=\"25\"/><g fill=\"white\" font-size=\"26\"><text x=\"88\" y=\"81\">7</text><text x=\"242\" y=\"81\">8</text></g><g font-size=\"12\"><text x=\"88\" y=\"116\">左　質問②</text><text x=\"242\" y=\"116\">右　質問①</text></g></g></svg><p>左右を指しながら番号を言い、図を閉じます。右から記入しようとしたら bil-ʕaks と言われました。二つの欄を指で描き、最初に書く番号から声に出しましょう。</p><details><summary>記入順を確かめる</summary><p>① 左の7　② 右の8。sabʕa wi-baʕdēn tamānya と復唱します。指を一本ずつ別の枠へ。質問は右から、記入は左からでした。</p></details></details><p>一葉には表と裏があります。画像の左右だけで表裏や本文の順序を推定せず、目録と担当者の説明を確認します。図・番号・記入法は架空です。会話は調査用のカイロ口語で、コプト語本文や典礼文は含みません。音声は既存の語音をつないだ区切り読みです。",
+    "partner": "修道院図書室の男性係員（架空・見開き）",
+    "scene": "男性調査者が見開きの右の葉、左の葉の順に番号を尋ね、調査票への記入順を確認する。",
+    "focus": "waraʔtēn（二葉）・nafs il-maḫṭūṭ（同じ写本）・illi（～の方）・ʕala l-yimīn（右に）・raʔmaha kām（何番か）・willi（では～の方は）・ʕala š-šimāl（左に）・l-awwil（先に）・bil-ʕaks（逆に）・wi-baʕdēn（それから）・ir-raʔmēn（二つの番号）・ḫāna（欄）",
+    "sources": [
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/037.html",
+        "東京外国語大学｜名詞を伴わない関係代名詞の用法"
+      ],
+      [
+        "https://www.lisaanmasry.org/online/word.php?cn=3&id=5679",
+        "Lisaan Masry｜紙を表す waraʔ と関連語"
+      ],
+      [
+        "https://scalar.usc.edu/works/reflecting-medieval-manuscripts/folio",
+        "Spencer Research Library の写本教材｜一葉と表裏"
+      ],
+      [
+        "https://copticorthodox.church/entities/central-papal-library/",
+        "コプト正教会｜修道院の図書館と写本資料の背景"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "لو سمحت، الصورة دي فيها ورقتين؟",
+        "lat": "law samaḥt, iṣ-ṣūra di fīha waraʔtēn?",
+        "ja": "すみません、この画像には写本の葉が二枚写っていますか。",
+        "wg": [
+          "もし",
+          "許した・あなた男単",
+          "定・画像",
+          "この",
+          "その中に",
+          "葉・双数"
+        ],
+        "gloss": "もし / 許した・あなた男単 / 定・画像 / この / その中に / 葉・双数",
+        "memo": "両手を開いて一枚ずつの葉に見立て、最後に -tēn。",
+        "note": "男性係員への呼びかけ。fīha の -ha は画像を指す。ここで waraʔa は写本の一葉。二枚を数えるときは語末の t が現れ、waraʔtēn になる。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، من نفس المخطوط.",
+        "lat": "aywa, min nafs il-maḫṭūṭ.",
+        "ja": "はい、同じ写本のものです。",
+        "wg": [
+          "はい",
+          "～から",
+          "同じ",
+          "定・写本"
+        ],
+        "gloss": "はい / ～から / 同じ / 定・写本",
+        "memo": "開いた両手の小指を合わせて一冊にする。",
+        "note": "min は出どころを示す。maḫṭūṭ の ḫ は舌の奥で息をこする。後ろの二つの ṭ はどちらも強調音。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "اللي على اليمين رقمها كام؟",
+        "lat": "illi ʕala l-yimīn raʔmaha kām?",
+        "ja": "右の葉は何番ですか。",
+        "wg": [
+          "～のもの",
+          "～側に",
+          "定・右",
+          "その番号",
+          "いくつ"
+        ],
+        "gloss": "～のもの / ～側に / 定・右 / その番号 / いくつ",
+        "memo": "右手を上げ、番号を待つ。",
+        "note": "すでに葉を話題にしたので、illi から始めて「右にある方」と指定できる。raʔmaha の -ha は一枚の葉を受ける。ʕala の後の l は残す。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "رقم تمانية.",
+        "lat": "raʔm tamānya.",
+        "ja": "第8葉です。",
+        "wg": [
+          "番号",
+          "八"
+        ],
+        "gloss": "番号 / 八",
+        "memo": "右手の上に数字の8を思い描く。",
+        "note": "raʔm の ʔ でいったん息を止め、母音を足さず m で閉じる。ここでは画像の通し番号とは区別して葉番号を答える。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "واللي على الشمال؟",
+        "lat": "willi ʕala š-šimāl?",
+        "ja": "では、左の方は。",
+        "wg": [
+          "そして～のもの",
+          "～側に",
+          "定・左"
+        ],
+        "gloss": "そして～のもの / ～側に / 定・左",
+        "memo": "左手に移り、同じ質問の後半を省く。",
+        "note": "willi は接続の w と illi。前の問いの raʔmaha kām は省略できる。ʕala の後は定冠詞の l が š に同化し、š を重ねる。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "دي رقم سبعة.",
+        "lat": "di raʔm sabʕa.",
+        "ja": "こちらは第7葉です。",
+        "wg": [
+          "これ・女単",
+          "番号",
+          "七"
+        ],
+        "gloss": "これ・女単 / 番号 / 七",
+        "memo": "左の7に指を置く。",
+        "note": "di は女性名詞 waraʔa を指す。sabʕa の b の後に余分な母音を入れず、有声の ʕ に移る。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أكتب تمانية الأول؟",
+        "lat": "aktib tamānya l-awwil?",
+        "ja": "先に8と書きますか。",
+        "wg": [
+          "書く・私",
+          "八",
+          "先に"
+        ],
+        "gloss": "書く・私 / 八 / 先に",
+        "memo": "最初に聞いた8を指し、書く前に止まる。",
+        "note": "語尾を上げて提案を確かめる。l-awwil はここでは動作の順序。最初に質問した側から書くとは限らない。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لأ، بالعكس.",
+        "lat": "laʔ, bil-ʕaks.",
+        "ja": "いいえ、逆です。",
+        "wg": [
+          "いいえ",
+          "逆に"
+        ],
+        "gloss": "いいえ / 逆に",
+        "memo": "ペンを置き、両手を入れ替える。",
+        "note": "提案した記入順の訂正。画像を左右反転する指示と取り違えない。ʕaks の末尾は k と s を続ける。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني نبدأ من الشمال؟",
+        "lat": "yaʕni nibdaʔ min iš-šimāl?",
+        "ja": "つまり、左から始めるんですね。",
+        "wg": [
+          "つまり",
+          "始める・私たち",
+          "～から",
+          "定・左"
+        ],
+        "gloss": "つまり / 始める・私たち / ～から / 定・左",
+        "memo": "左手を先に上げ直して聞き返す。",
+        "note": "自分が書く aktib から、二人で手順を確かめる nibdaʔ へ。min は子音で終わるので、ここでは iš-šimāl の i が聞こえる。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، سبعة وبعدين تمانية.",
+        "lat": "aywa, sabʕa wi-baʕdēn tamānya.",
+        "ja": "はい、7、それから8です。",
+        "wg": [
+          "はい",
+          "七",
+          "そして次に",
+          "八"
+        ],
+        "gloss": "はい / 七 / そして次に / 八",
+        "memo": "左の7を指して一拍置き、右の8を指す。",
+        "note": "wi-baʕdēn を境に二つの番号を聞き分ける。これは調査票に書く順で、本文の読む向きを示すものではない。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "طب أكتب الرقمين في نفس الخانة؟",
+        "lat": "ṭab aktib ir-raʔmēn fi nafs il-ḫāna?",
+        "ja": "では、二つの番号を同じ欄に書きますか。",
+        "wg": [
+          "では",
+          "書く・私",
+          "定・番号・双数",
+          "～に",
+          "同じ",
+          "定・欄"
+        ],
+        "gloss": "では / 書く・私 / 定・番号・双数 / ～に / 同じ / 定・欄",
+        "memo": "一つの欄に二本の指をそろえ、返事を待つ。",
+        "note": "raʔm に双数の -ēn を付ける。定冠詞は r に同化する。冒頭の waraʔtēn と聞き比べ、何を二つ数えたか思い出す。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لأ، كل رقم في خانة لوحده.",
+        "lat": "laʔ, kull raʔm fi ḫāna li-waḥdu.",
+        "ja": "いいえ、番号ごとに一つずつ別の欄に。",
+        "wg": [
+          "いいえ",
+          "各",
+          "番号",
+          "～に",
+          "欄",
+          "それ単独で・男単"
+        ],
+        "gloss": "いいえ / 各 / 番号 / ～に / 欄 / それ単独で・男単",
+        "memo": "指を離し、別々の枠に一本ずつ置く。",
+        "note": "kull の後は単数の raʔm。li-waḥdu は男性名詞の番号を受ける。ここでの記入方法は架空の調査票の例。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "すみません、この画像には写本の葉が二枚写っていますか。",
+        "tip": "画像を示して fīha。葉は二枚。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "右の葉は何番ですか。",
+        "tip": "右側のものを illi で指す。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "では、左の方は。",
+        "tip": "willi で受け、今度は左だけ指定。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "先に8と書きますか。",
+        "tip": "仮に8を先に書くと提案。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "つまり、左から始めるんですね。",
+        "tip": "yaʕni で確かめ、左からと復唱。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "では、二つの番号を同じ欄に書きますか。",
+        "tip": "二つの番号を双数でまとめ、同じ欄でよいか聞く。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 3,
+        "question": "右の葉は何番ですか。",
+        "answers": [
+          "第7葉",
+          "第8葉",
+          "第9葉"
+        ],
+        "correct": 1,
+        "why": "tamānya は8。先に尋ねたのは右の葉です。"
+      },
+      {
+        "n": 7,
+        "question": "8を先に書くと提案しました。返事の意味は？",
+        "answers": [
+          "逆の順にする",
+          "そのまま進める",
+          "同じ番号を繰り返す"
+        ],
+        "correct": 0,
+        "why": "laʔ に続く bil-ʕaks が記入順を逆にする合図です。"
+      },
+      {
+        "n": 11,
+        "question": "二つの番号はどこに書きますか。",
+        "answers": [
+          "一つの欄にまとめる",
+          "欄外に書く",
+          "別々の欄に書く"
+        ],
+        "correct": 2,
+        "why": "kull raʔm は一つ一つの番号。li-waḥdu が別々にという指示です。"
+      }
+    ]
+  },
+  {
+    "series": "coptic",
+    "title": "写本の第12葉｜目録の記号で表裏を確かめる",
+    "goal": "同じ葉の画像2枚を照合し、表裏を表す文字を番号の前後どちらに書くか確認する。",
+    "pattern": "li-nafs il-waraʔa ／ lil-wišš walla liḍ-ḍahr? ／ baʕd ir-raʔm",
+    "tip": "修道院図書館で、閲覧を許された画像2枚と目録を照合します。第81課では見開きの左右を確かめました。今回は、葉を1枚ずつ数える目録で、同じ葉の表と裏を区別します。</p><details class=\"detail\"><summary>目録ゲーム ｜ 先に届いたのはどちらの面？</summary><p>目録の凡例は r が recto（表）、v が verso（裏）。画像を受け取った順に机に並べました。最初の画像を指し、「表ですか、それとも裏ですか」と言ってから、合う答えを開いてください。</p><svg viewBox=\"0 0 320 152\" style=\"max-width:460px\" width=\"100%\" role=\"img\" aria-label=\"架空の画像。1枚目の目録記号は12v、2枚目は12r。\"><rect width=\"320\" height=\"152\" rx=\"12\" fill=\"#153e45\"/><g fill=\"#f8eace\"><path d=\"M22 12H138V107H22Z\"/><path d=\"M182 12H298V107H182Z\"/></g><g stroke=\"#915434\" stroke-width=\"4\"><path d=\"M35 30H123M35 41H123M35 52H89M195 30H283M195 41H283M195 52H283M195 63H265\"/></g><g text-anchor=\"middle\" font-size=\"23\" fill=\"#173e47\"><text x=\"80\" y=\"96\">12<tspan fill=\"#a73728\">v</tspan></text><text x=\"240\" y=\"96\">12<tspan fill=\"#a73728\">r</tspan></text><g font-size=\"15\" fill=\"white\"><text x=\"80\" y=\"135\">1枚目</text><text x=\"240\" y=\"135\">2枚目</text></g></g></svg><details><summary>表から裏の順</summary><p>最初の画像の番号の後ろに注目。v は verso の頭文字です。先に届いても葉の表とは限りません。</p></details><details><summary>裏から表の順</summary><p>正解です。12v を指して liḍ-ḍahr、12r を指して lil-wišš。次に図を閉じ、番号と文字のどちらを先に書くか聞いてみましょう。</p></details></details><p>修道院の担当者と調査者によるカイロ口語の教材用作例。記号はラテン語由来の目録用略号で、コプト語の本文・典礼文ではありません。左右や画像の通し番号から表裏を決めず、各目録の凡例を確認します。閲覧・撮影・公開の許可は個別に確認してください。音声は既存の語音による区切り読みです。",
+    "partner": "修道院図書館の担当者（架空・写本画像）",
+    "scene": "男性調査者が閲覧許可を得た画像と目録の記号を照合する。",
+    "focus": "iṣ-ṣūritēn（画像2枚）・li-nafs il-waraʔa（同じ葉の）・l-ūla（最初の）・lil-wišš（表の）・liḍ-ḍahr（裏の）・il-ḥarf（文字）・fi l-fihris（目録に）・t-tānya（2番目の）・marratēn（2回）・li-waḥdaha（個別に）・ʔabl（前）・baʕd（後）",
+    "sources": [
+      [
+        "https://medimanus.chs.harvard.edu/app/en/the-fundamentals",
+        "Harvard MediManus｜葉番号・r と v・画像単位の違い"
+      ],
+      [
+        "https://copticorthodox.church/entities/المركز-البابوي-للمخطوطات/",
+        "コプト正教会公式｜教皇写本センターと目録作成"
+      ],
+      [
+        "https://eu.lisaanmasry.org/online/download.php?id=pg1.1&send=y#page=46",
+        "Lisaan Masry｜wišš の口語形"
+      ],
+      [
+        "https://eu.lisaanmasry.org/online/word.php?cn=3&id=1236&ui=",
+        "Lisaan Masry｜ḍahr の基本義"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/005.html",
+        "東京外国語大学｜選択疑問文"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "الصورتين دول لنفس الورقة؟",
+        "lat": "iṣ-ṣūritēn dōl li-nafs il-waraʔa?",
+        "ja": "この画像2枚は同じ葉のものですか。",
+        "wg": [
+          "定・画像・双数",
+          "これら",
+          "～のもの・同じ",
+          "定・葉"
+        ],
+        "gloss": "定・画像・双数 / これら / ～のもの・同じ / 定・葉",
+        "memo": "指を2本立て、紙1枚に重ねる。",
+        "note": "ṣūra の語末が双数で -itēn になる。2枚あるのは画像。waraʔa はここでは写本の葉を指し、素材が紙かどうかまでは示さない。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، الورقة رقم اتناشر.",
+        "lat": "aywa, il-waraʔa raʔm itnāšar.",
+        "ja": "はい、第12葉です。",
+        "wg": [
+          "はい",
+          "定・葉",
+          "番号",
+          "十二"
+        ],
+        "gloss": "はい / 定・葉 / 番号 / 十二",
+        "memo": "画像2枚に共通の数字を丸で囲む。",
+        "note": "itnāšar は葉番号。画像の通し番号やページ数と混同しない。raʔm の ʔ で声を一瞬止める。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "الصورة الأولى للوشّ ولّا للضهر؟",
+        "lat": "iṣ-ṣūra l-ūla lil-wišš walla liḍ-ḍahr?",
+        "ja": "1枚目の画像は表ですか、それとも裏ですか。",
+        "wg": [
+          "定・画像",
+          "定・最初の・女単",
+          "～の・定・表",
+          "それとも",
+          "～の・定・裏"
+        ],
+        "gloss": "定・画像 / 定・最初の・女単 / ～の・定・表 / それとも / ～の・定・裏",
+        "memo": "手のひらを見せ、walla で手の甲に返す。",
+        "note": "l-ūla は女性名詞 ṣūra に合わせる。lil-wišš では定冠詞の l が残り、liḍ-ḍahr では次の ḍ に同化する。表裏は担当者が画像を口頭で説明する言い方。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "للضهر. شوف الحرف اللي بعد الرقم.",
+        "lat": "liḍ-ḍahr. šūf il-ḥarf illi baʕd ir-raʔm.",
+        "ja": "裏です。番号の後ろの文字を見てください。",
+        "wg": [
+          "～の・定・裏",
+          "見て・男単命令",
+          "定・文字",
+          "～である",
+          "～の後",
+          "定・番号"
+        ],
+        "gloss": "～の・定・裏 / 見て・男単命令 / 定・文字 / ～である / ～の後 / 定・番号",
+        "memo": "12のすぐ後ろにある小さな v を指す。",
+        "note": "šūf は男性一人への指示。illi 以下が、見るべき文字を特定する。ḍahr は裏側。正午を表す ḍuhr と母音を聞き分ける。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "الحرف ده في الفهرس؟",
+        "lat": "il-ḥarf da fi l-fihris?",
+        "ja": "その文字は目録にありますか。",
+        "wg": [
+          "定・文字",
+          "この",
+          "～に",
+          "定・目録"
+        ],
+        "gloss": "定・文字 / この / ～に / 定・目録",
+        "memo": "画像から目録に視線を移す。",
+        "note": "指示詞 da は ḥarf の後ろ。fi の後の定冠詞は l- でつなぐ。ここでの文字は目録の記号で、写本本文の一字とは区別する。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، جنب الرقم.",
+        "lat": "aywa, gamb ir-raʔm.",
+        "ja": "はい、番号の隣です。",
+        "wg": [
+          "はい",
+          "～の隣",
+          "定・番号"
+        ],
+        "gloss": "はい / ～の隣 / 定・番号",
+        "memo": "12と文字を一組にして指で囲む。",
+        "note": "gamb の ج はカイロ口語の g。隣という位置だけでは前後が決まらないので、最後に書く順を再確認する。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "والصورة التانية؟",
+        "lat": "wiṣ-ṣūra t-tānya?",
+        "ja": "では、2枚目の画像は？",
+        "wg": [
+          "そして・定・画像",
+          "定・2番目の・女単"
+        ],
+        "gloss": "そして・定・画像 / 定・2番目の・女単",
+        "memo": "隣の画像に指を移す。",
+        "note": "wi- と定冠詞が画像の語に付く。ṣ と t の重なりを聞く。画像を替えたので、先ほどの「表か裏か」を省略できる。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "دي للوشّ.",
+        "lat": "di lil-wišš.",
+        "ja": "こちらは表です。",
+        "wg": [
+          "これ・女単",
+          "～の・定・表"
+        ],
+        "gloss": "これ・女単 / ～の・定・表",
+        "memo": "r のある札を手のひらに載せる。",
+        "note": "di は画像を受ける。wišš の最後の š を長めに保ち、母音を足さない。この例では2枚目が表。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني أكتب نفس الرقم مرّتين؟",
+        "lat": "yaʕni aktib nafs ir-raʔm marratēn?",
+        "ja": "つまり、同じ番号を2回書くのですか。",
+        "wg": [
+          "つまり",
+          "書く・私",
+          "同じ",
+          "定・番号",
+          "2回"
+        ],
+        "gloss": "つまり / 書く・私 / 同じ / 定・番号 / 2回",
+        "memo": "2行とも先に12だけ書く。",
+        "note": "nafs は共通する部分、marratēn は書く回数。画像の数 ṣūritēn と回数 marratēn の語末を比べる。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، بسّ كلّ صورة لوحدها.",
+        "lat": "aywa, bass kull ṣūra li-waḥdaha.",
+        "ja": "はい、ただし画像は1枚ずつ分けてください。",
+        "wg": [
+          "はい",
+          "ただし",
+          "各",
+          "画像",
+          "単独で・女単"
+        ],
+        "gloss": "はい / ただし / 各 / 画像 / 単独で・女単",
+        "memo": "表と裏の記録欄を別々に指す。",
+        "note": "ここでの bass は後に条件を足す。li-waḥdaha の -ha は ṣūra を受ける。区別するのは画像で、葉の番号は同じ。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أكتب الحرف قبل الرقم؟",
+        "lat": "aktib il-ḥarf ʔabl ir-raʔm?",
+        "ja": "文字を番号の前に書くのですか。",
+        "wg": [
+          "書く・私",
+          "定・文字",
+          "～の前",
+          "定・番号"
+        ],
+        "gloss": "書く・私 / 定・文字 / ～の前 / 定・番号",
+        "memo": "指で v12 と書く動作をして確認する。",
+        "note": "ʔabl の最初は声門を一瞬閉じる。この問いは書く順の確認。正解は次の返事で判断する。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لأ، بعد الرقم.",
+        "lat": "laʔ, baʕd ir-raʔm.",
+        "ja": "いいえ、番号の後です。",
+        "wg": [
+          "いいえ",
+          "～の後",
+          "定・番号"
+        ],
+        "gloss": "いいえ / ～の後 / 定・番号",
+        "memo": "12を書き、その後ろに v を置く。",
+        "note": "baʕd の ʕ は喉の奥で響かせ、最後の d に母音を加えない。目録例では1枚目が12v、2枚目が12r。別の目録ではその凡例を確認する。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "この画像2枚は同じ葉のものですか。",
+        "tip": "画像は2枚、葉は同じか尋ねる。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "1枚目の画像は表ですか、それとも裏ですか。",
+        "tip": "walla を挟んで表と裏。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "その文字は目録にありますか。",
+        "tip": "文字を指して da、目録の前は fi。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "では、2枚目の画像は？",
+        "tip": "画像だけを2枚目に替えて短く。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "つまり、同じ番号を2回書くのですか。",
+        "tip": "同じ番号と回数を組み合わせる。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "文字を番号の前に書くのですか。",
+        "tip": "文字を先に書くか ʔabl を使って確認。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 3,
+        "question": "先に示された画像に対応する記号は？",
+        "answers": [
+          "12r",
+          "12v",
+          "13r"
+        ],
+        "correct": 1,
+        "why": "liḍ-ḍahr は裏。この目録の凡例では v です。"
+      },
+      {
+        "n": 7,
+        "question": "2枚目の画像はどちら？",
+        "answers": [
+          "第12葉の表",
+          "第12葉の裏",
+          "第13葉の表"
+        ],
+        "correct": 0,
+        "why": "lil-wišš なら表。共通の葉番号12に r を添えます。"
+      },
+      {
+        "n": 11,
+        "question": "記号の文字を置く位置は？",
+        "answers": [
+          "番号の前",
+          "番号の代わり",
+          "番号の後"
+        ],
+        "correct": 2,
+        "why": "最初の laʔ で「前」を訂正し、baʕd で「後」を指定しています。"
+      }
+    ]
+  },
+  {
+    "series": "coptic",
+    "title": "写本の閲覧申請｜旧番号を現番号に直す",
+    "goal": "閲覧申請の記入欄を確かめ、訂正後の番号を先に言って復唱する。",
+    "pattern": "il-ʔadīm walla l-ḥāli? ／ ḫānit ir-raʔm ／ tisʕa badal sabʕa",
+    "tip": "修道院図書館で写本の閲覧を申請します。第78課では旧番号もメモに控えました。今回は別の架空の図書館です。手元のメモと、提出する用紙の番号欄を区別しましょう。</p><details class=\"detail\"><summary>番号を直すゲーム ｜ 申請欄に何を残す？</summary><p>担当者の返事は tisʕa miš sabʕa。下の申請欄を指して、訂正内容を badal で復唱してから選びましょう。</p><svg viewBox=\"0 0 320 134\" style=\"max-width:470px\" width=\"100%\" role=\"img\" aria-label=\"旧台帳7、現台帳9、申請書には7と記入済み\"><rect width=\"320\" height=\"134\" rx=\"12\" fill=\"#143f47\"/><path fill=\"#fac99e\" d=\"M12 12H156V68H12Z\"/><path fill=\"#99e0ce\" d=\"M164 12H308V68H164Z\"/><rect x=\"12\" y=\"80\" width=\"296\" height=\"42\" rx=\"6\" fill=\"#fff7df\"/><g font-size=\"15\" text-anchor=\"middle\" fill=\"#183c40\"><text x=\"84\" y=\"32\">旧台帳</text><text x=\"236\" y=\"32\">現台帳</text><text x=\"107\" y=\"107\">閲覧申請　番号欄</text><g font-size=\"26\" font-weight=\"bold\"><text x=\"84\" y=\"59\">7</text><text x=\"236\" y=\"59\">9</text><text x=\"236\" y=\"110\" fill=\"#953e27\">7</text></g></g></svg><details><summary>7 のまま</summary><p>miš のすぐ後は否定される数字です。返事の冒頭をもう一度聞きましょう。</p></details><details><summary>9 に直す</summary><p>正解。tisʕa badal sabʕa。「残す9、代わりに、外す7」の順です。今度は台帳を隠して確認してみましょう。</p></details><details><summary>7 と 9 を並べる</summary><p>二つともメモには残せます。今回は担当者が bass と言ったのは何の後でしたか。</p></details></details><p>会話はカイロ口語の教材用作例です。数字は架空の請求番号で、コプト語の本文や典礼文は含みません。施設ごとに記入方法を確認し、申請の受理と閲覧・撮影・公開の許可を区別します。",
+    "partner": "修道院図書館の担当者（架空・閲覧申請）",
+    "scene": "男性調査者が古い台帳を見て記入した申請書を男性担当者と確認する。",
+    "focus": "katabt（書いた）・kida ṣaḥḥ?（これで合う？）・il-ʔadīm（旧）・il-ḥāli（現）・ṭalab il-iṭṭilāʕ（閲覧申請）・aġayyar（替える）・kullu（丸ごと）・ʕaddil（直して）・ḫānit ir-raʔm（番号欄）・badal（～に代えて）・aʔaddim（提出する）・dilwaʔti（今）",
+    "sources": [
+      [
+        "https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-altIdentifier.html",
+        "TEI P5｜旧目録番号と代替識別子"
+      ],
+      [
+        "https://copticorthodox.church/entities/المركز-البابوي-للمخطوطات/",
+        "コプト正教会公式｜教皇写本センターの名称"
+      ],
+      [
+        "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html",
+        "東京外国語大学｜カイロ口語の選択疑問と抑揚"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "أنا كتبت سبعة في الطلب. كده صحّ؟",
+        "lat": "ana katabt sabʕa fi ṭ-ṭalab. kida ṣaḥḥ?",
+        "ja": "申請書に7と書きました。これで合っていますか。",
+        "wg": [
+          "私",
+          "書いた・私",
+          "7",
+          "～に",
+          "定・申請書",
+          "このように",
+          "正しい"
+        ],
+        "gloss": "私 / 書いた・私 / 7 / ～に / 定・申請書 / このように / 正しい",
+        "memo": "鉛筆の先を7で止め、kida ṣaḥḥ? と聞く。",
+        "note": "ṭalab はここでは閲覧申請書。fi の後で定冠詞の母音が落ち、l が ṭ に同化する。katabt の語末は bt。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لأ، سبعة ده الرقم القديم.",
+        "lat": "laʔ, sabʕa da r-raʔm il-ʔadīm.",
+        "ja": "いいえ、7は旧番号です。",
+        "wg": [
+          "いいえ",
+          "7",
+          "これ",
+          "定・番号",
+          "定・古い"
+        ],
+        "gloss": "いいえ / 7 / これ / 定・番号 / 定・古い",
+        "memo": "古い台帳に7を書き戻すつもりで。",
+        "note": "da の後では ir-raʔm の最初の母音が落ち、r が続く。7が間違いなのは今回の記入欄でのこと。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "طبّ الرقم الحالي كام؟",
+        "lat": "ṭabb ir-raʔm il-ḥāli kām?",
+        "ja": "では、現番号は何番ですか。",
+        "wg": [
+          "では",
+          "定・番号",
+          "定・現在の",
+          "いくつ"
+        ],
+        "gloss": "では / 定・番号 / 定・現在の / いくつ",
+        "memo": "今使う番号に指を移して kām。",
+        "note": "ḥāli は今有効なものを指す。定名詞に続く形容詞にも定冠詞を付ける。ḥ は喉の奥で息を絞る音。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "الرقم الحالي تسعة.",
+        "lat": "ir-raʔm il-ḥāli tisʕa.",
+        "ja": "現番号は9です。",
+        "wg": [
+          "定・番号",
+          "定・現在の",
+          "9"
+        ],
+        "gloss": "定・番号 / 定・現在の / 9",
+        "memo": "9で ti、7で sa。",
+        "note": "tisʕa と sabʕa は末尾の ʕa が共通。聞き分ける手掛かりはその前の tis と sab。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أكتب القديم ولّا الحالي في طلب الاطّلاع؟",
+        "lat": "aktib il-ʔadīm walla l-ḥāli fi ṭalab il-iṭṭilāʕ?",
+        "ja": "閲覧申請には旧番号と現番号のどちらを書きますか。",
+        "wg": [
+          "書く・私",
+          "定・古い方",
+          "それとも",
+          "定・現在の方",
+          "～に",
+          "申請",
+          "定・閲覧"
+        ],
+        "gloss": "書く・私 / 定・古い方 / それとも / 定・現在の方 / ～に / 申請 / 定・閲覧",
+        "memo": "古い台帳と今の台帳の間に walla。",
+        "note": "番号を省いた二択。最初の候補で声を上げ、次で下げる。ṭalab il-iṭṭilāʕ は書類の名称を会話に取り入れた表現。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اكتب الحالي بسّ.",
+        "lat": "iktib il-ḥāli bass.",
+        "ja": "現番号だけ書いてください。",
+        "wg": [
+          "書け・男単",
+          "定・現在の方",
+          "だけ"
+        ],
+        "gloss": "書け・男単 / 定・現在の方 / だけ",
+        "memo": "現番号一つを丸で囲む。",
+        "note": "自分が書くか尋ねる aktib と、男性一人に頼む iktib は最初の母音に注目。bass で範囲を限定する。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أغيّر الطلب كلّه؟",
+        "lat": "aġayyar iṭ-ṭalab kullu?",
+        "ja": "申請書を全部取り替えますか。",
+        "wg": [
+          "替える・私",
+          "定・申請書",
+          "全部・それの"
+        ],
+        "gloss": "替える・私 / 定・申請書 / 全部・それの",
+        "memo": "用紙全体を両手で囲む。",
+        "note": "kullu の -u は男性名詞 ṭalab を受ける。ġ は喉の奥で響かせ、y は重ねる。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لأ، عدّل خانة الرقم بسّ.",
+        "lat": "laʔ, ʕaddil ḫānit ir-raʔm bass.",
+        "ja": "いいえ、番号欄だけ直してください。",
+        "wg": [
+          "いいえ",
+          "直せ・男単",
+          "欄・連語形",
+          "定・番号",
+          "だけ"
+        ],
+        "gloss": "いいえ / 直せ・男単 / 欄・連語形 / 定・番号 / だけ",
+        "memo": "両手の幅を一つの欄まで狭める。",
+        "note": "ḫāna は後ろに「何の欄か」が続くと ḫānit になる。ʕaddil は最初の ʕ と長い dd を意識。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني أكتب تسعة بدل سبعة؟",
+        "lat": "yaʕni aktib tisʕa badal sabʕa?",
+        "ja": "つまり、7の代わりに9と書くんですね。",
+        "wg": [
+          "つまり",
+          "書く・私",
+          "9",
+          "～の代わりに",
+          "7"
+        ],
+        "gloss": "つまり / 書く・私 / 9 / ～の代わりに / 7",
+        "memo": "先に残す9を言い、badal の後に外す7を言う。",
+        "note": "日本語訳とは数字が逆順になる。最後に聞こえた数をそのまま転記しない。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، تسعة مش سبعة.",
+        "lat": "aywa, tisʕa miš sabʕa.",
+        "ja": "はい、9です。7ではありません。",
+        "wg": [
+          "はい",
+          "9",
+          "否定",
+          "7"
+        ],
+        "gloss": "はい / 9 / 否定 / 7",
+        "memo": "miš の向こう側の数字に斜線を引く。",
+        "note": "二つの数字を対比して言い直す。どちらも ʕa で終わるので、冒頭に耳を戻す。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "كده أقدّم الطلب؟",
+        "lat": "kida aʔaddim iṭ-ṭalab?",
+        "ja": "これで申請書を提出していいですか。",
+        "wg": [
+          "この状態で",
+          "提出する・私",
+          "定・申請書"
+        ],
+        "gloss": "この状態で / 提出する・私 / 定・申請書",
+        "memo": "用紙を差し出す前に一度止める。",
+        "note": "aʔaddim は「提出する」。ق の声門閉鎖 ʔ と ʕaddil の咽頭音 ʕ を混同しない。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، قدّمه دلوقتي.",
+        "lat": "aywa, ʔaddimu dilwaʔti.",
+        "ja": "はい、今出してください。",
+        "wg": [
+          "はい",
+          "提出せよ・男単・それを",
+          "今"
+        ],
+        "gloss": "はい / 提出せよ・男単・それを / 今",
+        "memo": "書類を手渡すところまでを思い浮かべる。",
+        "note": "末尾の -u は申請書を受ける。提出の案内だけでは、写本の閲覧・撮影・公開の許可は得られていない。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "申請書に7と書きました。これで合っていますか。",
+        "tip": "書いた数字を言って kida ṣaḥḥ?"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "では、現番号は何番ですか。",
+        "tip": "今使う番号を kām で聞く。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "閲覧申請には旧番号と現番号のどちらを書きますか。",
+        "tip": "旧と現を walla でつなぐ。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "申請書を全部取り替えますか。",
+        "tip": "用紙全体を指して kullu。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "つまり、7の代わりに9と書くんですね。",
+        "tip": "残す番号を先に言い、badal でつなぐ。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "これで申請書を提出していいですか。",
+        "tip": "提出する前に aʔaddim と確認。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 1,
+        "question": "7は何の番号？",
+        "answers": [
+          "部屋番号",
+          "旧番号",
+          "現番号"
+        ],
+        "correct": 1,
+        "why": "il-ʔadīm が「古い」。書いた7は旧台帳のもの。"
+      },
+      {
+        "n": 7,
+        "question": "どこを直す？",
+        "answers": [
+          "番号欄のみ",
+          "用紙全体",
+          "氏名欄のみ"
+        ],
+        "correct": 0,
+        "why": "ḫānit ir-raʔm は番号欄。bass がそれだけに絞る。"
+      },
+      {
+        "n": 9,
+        "question": "提出する用紙に残す番号は？",
+        "answers": [
+          "7",
+          "9と7",
+          "9"
+        ],
+        "correct": 2,
+        "why": "先に言った tisʕa が9。miš の後に出る7は否定されています。"
+      }
+    ]
+  },
+  {
+    "series": "coptic",
+    "title": "写本の閲覧申請｜受付番号と写本番号を聞き分ける",
+    "goal": "番号の種類を聞き分け、電話でどちらを伝えるか自分で尋ねる。",
+    "pattern": "raʔm iṭ-ṭalab ／ raʔm il-maḫṭūṭ ／ anhi raʔm?",
+    "tip": "第83課で申請書に書いた9は写本の番号。今日は申請の進み具合を電話で尋ねるため、窓口でどの番号を伝えるか確かめます。raʔm の次が聞こえたら、数字を待たずに本か紙を指しましょう。</p><details class=\"detail\"><summary>机の上の二択 ｜ 電話の前にどちらを手に取る？</summary><p>担当者の指定は raʔm iṭ-ṭalab。まず番号まで声に出し、答えを開きましょう。</p><svg viewBox=\"0 0 320 116\" width=\"100%\" style=\"max-width:460px\" role=\"img\" aria-label=\"写本9と受付票5\"><rect width=\"320\" height=\"116\" rx=\"13\" fill=\"#163d45\"/><path d=\"M33 12H129V104H33Q20 104 20 91V25Q20 12 33 12\" fill=\"#efb474\"/><path d=\"M36 12V104\" stroke=\"#80502d\" stroke-width=\"4\"/><path d=\"M188 13H296V105L282 97 268 105 254 97 240 105 226 97 212 105 200 97 188 105Z\" fill=\"#e7f6ed\"/><g fill=\"#143d44\" font-size=\"16\" text-anchor=\"middle\"><text x=\"82\" y=\"43\">写本</text><text x=\"242\" y=\"43\">受付票</text><g font-size=\"36\" font-weight=\"bold\"><text x=\"82\" y=\"83\">9</text><text x=\"242\" y=\"83\">5</text></g></g></svg><details><summary>本の9</summary><p>9が必要なのは raʔm il-maḫṭūṭ と言われたとき。電話の指定をもう一度聞きましょう。</p></details><details><summary>紙の5</summary><p>正解。raʔm iṭ-ṭalab ḫamsa。今度は図を隠し、写本の番号も言い分けてください。</p></details></details><p>数字も手続きも架空の教材用作例。会話はカイロ口語で、コプト語の本文・典礼文は含みません。受付票があっても閲覧・撮影・公開の可否はそれぞれ施設に確認します。",
+    "partner": "修道院図書館の担当者（架空・申請後の照会）",
+    "scene": "男性調査者が受付票を手に、電話での問い合わせ方法を男性担当者に確かめる。",
+    "focus": "asʔal ʕan（～について尋ねる）・raʔm iṭ-ṭalab（受付番号）・raʔm il-maḫṭūṭ（写本番号）・alāʔi（見つける）・ʕala l-waṣl（受付票に）・fōʔ（上の方）・il-ḫamsa di（この5）・raʔmu（その番号）・lamma attaṣil（電話するとき）・aʔūl（言う）・anhi raʔm（どの番号）・ʔūl（言って）",
+    "sources": [
+      [
+        "https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-msIdentifier.html",
+        "TEI P5｜写本自体を識別する情報"
+      ],
+      [
+        "https://copticorthodox.church/entities/المركز-البابوي-للمخطوطات/",
+        "コプト正教会公式｜教皇写本センターの名称と写本用語"
+      ],
+      [
+        "https://eao.gov.eg/order-tracking-form",
+        "エジプト政府機関｜申請の照会欄の語例（図書館の規則とは別）"
+      ],
+      [
+        "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html",
+        "東京外国語大学｜エジプトのアラビア語の疑問文"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "لو سمحت، عايز أسأل عن طلب الاطّلاع.",
+        "lat": "law samaḥt, ʕāyiz asʔal ʕan ṭalab il-iṭṭilāʕ.",
+        "ja": "すみません、閲覧申請について伺いたいのですが。",
+        "wg": [
+          "もし",
+          "許した・あなた男単",
+          "～したい・男単",
+          "尋ねる・私",
+          "～について",
+          "申請",
+          "定・閲覧"
+        ],
+        "gloss": "もし / 許した・あなた男単 / ～したい・男単 / 尋ねる・私 / ～について / 申請 / 定・閲覧",
+        "memo": "窓口で用件を先に。asʔal で尋ね、ʕan で話題へ。",
+        "note": "男性担当者への呼びかけ。samaḥt は ḥ の後に t。asʔal の ʔ は喉を一度閉じ、ʕan の ʕ は喉を狭めて響かせる。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "رقم الطلب كام؟",
+        "lat": "raʔm iṭ-ṭalab kām?",
+        "ja": "申請の受付番号は何番ですか。",
+        "wg": [
+          "番号",
+          "定・申請",
+          "いくつ"
+        ],
+        "gloss": "番号 / 定・申請 / いくつ",
+        "memo": "raʔm の後に用紙を思い浮かべる。",
+        "note": "「番号＋何の」の順。定冠詞の l が ṭ に同化して長い ṭṭ になる。raʔm の末尾は m で唇を閉じる。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "تسعة؟",
+        "lat": "tisʕa?",
+        "ja": "9ですか。",
+        "wg": [
+          "9"
+        ],
+        "gloss": "9",
+        "memo": "前回申請書に書いた9を思い出す。",
+        "note": "確認なので語尾を上げる。番号だけでは、何に付いた数字か伝わらない。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "تسعة ده رقم المخطوط.",
+        "lat": "tisʕa da raʔm il-maḫṭūṭ.",
+        "ja": "9は写本の番号です。",
+        "wg": [
+          "9",
+          "これ",
+          "番号",
+          "定・写本"
+        ],
+        "gloss": "9 / これ / 番号 / 定・写本",
+        "memo": "9は本の背に付ける。",
+        "note": "ここでは da が話題の9を受ける。maḫṭūṭ は摩擦音 ḫ から強勢音 ṭ へ母音を挟まず移り、最後も ṭ で止める。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "ألاقي رقم الطلب فين؟",
+        "lat": "alāʔi raʔm iṭ-ṭalab fēn?",
+        "ja": "受付番号はどこを見れば分かりますか。",
+        "wg": [
+          "見つける・私",
+          "番号",
+          "定・申請",
+          "どこ"
+        ],
+        "gloss": "見つける・私 / 番号 / 定・申請 / どこ",
+        "memo": "指で探しながら、最後に fēn。",
+        "note": "alāʔi は「見つける」。口語の ق を ʔ で示す。場所を聞く fēn と番号を聞く kām を使い分ける。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "على الوصل، فوق.",
+        "lat": "ʕala l-waṣl, fōʔ.",
+        "ja": "受付票の上の方です。",
+        "wg": [
+          "～の上に",
+          "定・受領票",
+          "上の方"
+        ],
+        "gloss": "～の上に / 定・受領票 / 上の方",
+        "memo": "票に触れてから上端へ。",
+        "note": "ʕala の後は定冠詞の母音が落ちる。waṣl はこの作例では申請を受け付けた控え。fōʔ は長い ō の後で声を切る。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "الخمسة دي؟",
+        "lat": "il-ḫamsa di?",
+        "ja": "この5ですか。",
+        "wg": [
+          "定・5",
+          "この・女単"
+        ],
+        "gloss": "定・5 / この・女単",
+        "memo": "票の上の数字を指す。",
+        "note": "数字の字形を指して il-ḫamsa di。後ろに置いた di は「この」。ḫ は日本語のハより奥を摩擦させる。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، رقم الطلب خمسة.",
+        "lat": "aywa, raʔm iṭ-ṭalab ḫamsa.",
+        "ja": "はい、受付番号は5です。",
+        "wg": [
+          "はい",
+          "番号",
+          "定・申請",
+          "5"
+        ],
+        "gloss": "はい / 番号 / 定・申請 / 5",
+        "memo": "紙が一枚、手の指は5本。",
+        "note": "iṭ-ṭalab の最後は b。次の ḫ と区切っても、間に日本語のウを足さない。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "طبّ المخطوط رقمه كام؟",
+        "lat": "ṭabb il-maḫṭūṭ raʔmu kām?",
+        "ja": "では、写本のほうは何番でしたか。",
+        "wg": [
+          "では",
+          "定・写本",
+          "番号・その",
+          "いくつ"
+        ],
+        "gloss": "では / 定・写本 / 番号・その / いくつ",
+        "memo": "本を指して「その番号」と聞き直す。",
+        "note": "写本を先に話題にし、raʔm に付いた -u でそれを受ける。番号を先に出す第2文と語順を比べる。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "رقمه تسعة.",
+        "lat": "raʔmu tisʕa.",
+        "ja": "その番号は9です。",
+        "wg": [
+          "番号・その",
+          "9"
+        ],
+        "gloss": "番号・その / 9",
+        "memo": "直前の話題を目で追ってから9を言う。",
+        "note": "単独では何の番号か分からない。-u が受けるのは直前に尋ねた男性名詞 maḫṭūṭ。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "لمّا أتّصل، أقول أنهي رقم؟",
+        "lat": "lamma attaṣil, aʔūl anhi raʔm?",
+        "ja": "電話するときは、どちらの番号を伝えますか。",
+        "wg": [
+          "～するとき",
+          "電話する・私",
+          "言う・私",
+          "どの",
+          "番号"
+        ],
+        "gloss": "～するとき / 電話する・私 / 言う・私 / どの / 番号",
+        "memo": "電話の前で二つの札を並べて anhi。",
+        "note": "lamma で場面を指定。anhi はここでは二つの番号のうちどちらかを尋ねる。aʔūl では喉を閉じてから ū を伸ばす。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "قول رقم الطلب، خمسة.",
+        "lat": "ʔūl raʔm iṭ-ṭalab, ḫamsa.",
+        "ja": "申請の受付番号、5を伝えてください。",
+        "wg": [
+          "言え・男単",
+          "番号",
+          "定・申請",
+          "5"
+        ],
+        "gloss": "言え・男単 / 番号 / 定・申請 / 5",
+        "memo": "電話には受付票。用件、番号の種類、数字の順に復唱。",
+        "note": "男性一人への依頼。aʔūl と ʔūl の冒頭を比べる。この返答が示すのは問い合わせの方法だけ。閲覧の許可は別に確認する。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "すみません、閲覧申請について伺いたいのですが。",
+        "tip": "用件は asʔal ʕan の後に。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "9ですか。",
+        "tip": "前回の9を上昇調で。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "受付番号はどこを見れば分かりますか。",
+        "tip": "どこで見つかるか最後に fēn。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "この5ですか。",
+        "tip": "5を指して di。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "では、写本のほうは何番でしたか。",
+        "tip": "写本を先に、番号は -u で受ける。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "電話するときは、どちらの番号を伝えますか。",
+        "tip": "電話の場面を lamma で示す。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 3,
+        "question": "9が指すものは？",
+        "answers": [
+          "受付番号",
+          "写本番号",
+          "葉番号"
+        ],
+        "correct": 1,
+        "why": "raʔm の後に il-maḫṭūṭ。写本を指しています。"
+      },
+      {
+        "n": 5,
+        "question": "どこを探す？",
+        "answers": [
+          "受付票の上の方",
+          "写本の背",
+          "受付票の裏"
+        ],
+        "correct": 0,
+        "why": "waṣl が控え、fōʔ が上の方です。"
+      },
+      {
+        "n": 11,
+        "question": "電話で伝えるよう言われたのは？",
+        "answers": [
+          "写本番号の9",
+          "両方",
+          "受付番号の5"
+        ],
+        "correct": 2,
+        "why": "iṭ-ṭalab を聞いたら受付票へ。ḫamsa は5です。"
+      }
+    ]
+  },
+  {
+    "series": "coptic",
+    "title": "閲覧申請の進み具合を聞く｜受領・審査中・閲覧可",
+    "goal": "受付番号を伝え、審査の進み具合と許可された行為を聞き分ける。",
+    "pattern": "istalamna ／ lissa binrāgiʕ ／ wafʔu ʕala ／ il-iṭṭilāʕ bass",
+    "tip": "修道院図書館への二度の電話です。最初の3往復でいったん電話を切り、後日もう一度問い合わせます。受付票5と写本9を手元に置き、返事を聞くたびに「受領」「審査中」「閲覧可」のどこまで確認できたか記しましょう。最後に日時と撮影を別々に確認します。カイロ口語の教材用作例です。コプト語の典礼文や実在の教会・修道院の規則、担当者の発言は含みません。",
+    "partner": "修道院図書館の担当者（架空・審査状況の照会）",
+    "scene": "男性調査者が男性担当者に電話で照会する。最初の3往復は審査中、後半の3往復は後日の再照会。",
+    "focus": "istalamna（受け取った）・wafʔu（承認した）・ʕalēh（それについて）・walla lissa（それともまだ）・binrāgiʕ（確認中）・astanna r-radd（返事を待つ）・muwāfaʔa（許可）・battiṣil tāni（再度電話する）・fīh radd（返事がある）・niḥaddid mīʕād（日時を決める）・it-taṣwīr kamān（撮影も）・il-iṭṭilāʕ bass（閲覧のみ）",
+    "sources": [
+      [
+        "https://copticorthodox.church/entities/المركز-البابوي-للمخطوطات/",
+        "コプト正教会公式｜写本の用語と保存事業"
+      ],
+      [
+        "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/064.html",
+        "東京外国語大学｜lissa の意味の幅"
+      ],
+      [
+        "https://yaanieh.com/word/lissa/",
+        "Yaani Eh｜まだ"
+      ],
+      [
+        "https://yaanieh.com/word/istalam/",
+        "Yaani Eh｜受け取る"
+      ],
+      [
+        "https://yaanieh.com/word/ragaa/",
+        "Yaani Eh｜確認する"
+      ],
+      [
+        "https://yaanieh.com/word/wafa/",
+        "Yaani Eh｜承認する"
+      ],
+      [
+        "https://yaanieh.com/word/muwafaqa/",
+        "Yaani Eh｜承認・許可"
+      ],
+      [
+        "https://yaanieh.com/word/ittasal/",
+        "Yaani Eh｜電話する"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "لو سمحت، عايز أسأل عن طلب رقم خمسة.",
+        "lat": "law samaḥt, ʕāyiz asʔal ʕan ṭalab raʔm ḫamsa.",
+        "ja": "すみません、受付番号5の申請について伺いたいのですが。",
+        "wg": [
+          "もし",
+          "許した・あなた男単",
+          "～したい・男単",
+          "尋ねる・私",
+          "～について",
+          "申請",
+          "番号",
+          "五"
+        ],
+        "gloss": "もし / 許した・あなた男単 / ～したい・男単 / 尋ねる・私 / ～について / 申請 / 番号 / 五",
+        "memo": "電話を取ったら、写本のメモを伏せて受付票の5を指す。",
+        "note": "最初の電話。law samaḥt は男性一人への丁寧な呼びかけ。asʔal の ʔ は ء、raʔm の ʔ は ق に対応する。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، استلمنا الطلب.",
+        "lat": "aywa, istalamna ṭ-ṭalab.",
+        "ja": "はい、申請は受け取りました。",
+        "wg": [
+          "はい",
+          "受け取った・私たち",
+          "定・申請"
+        ],
+        "gloss": "はい / 受け取った・私たち / 定・申請",
+        "memo": "書類が窓口のトレイに入る。許可欄は空けておく。",
+        "note": "istalamna の -na は受け取った側の私たち。後続する冠詞は母音が落ち、l が ṭ に同化する。aywa が何を肯定したか最後まで聞く。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "وافقوا عليه ولّا لسّه؟",
+        "lat": "wafʔu ʕalēh walla lissa?",
+        "ja": "もう承認されましたか、それともまだですか。",
+        "wg": [
+          "承認した・彼ら",
+          "～に・それ",
+          "それとも",
+          "まだ"
+        ],
+        "gloss": "承認した・彼ら / ～に・それ / それとも / まだ",
+        "memo": "親指を上げてから、手を開いて返事を待つ。",
+        "note": "wafʔu の主語は判断する人たち。ʕalēh は男性名詞 ṭalab を受ける。walla の前で上げ、lissa で下げる。ق の位置で声を一瞬切る。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لسّه بنراجع الطلب.",
+        "lat": "lissa binrāgiʕ iṭ-ṭalab.",
+        "ja": "まだ申請を審査しているところです。",
+        "wg": [
+          "まだ",
+          "確認中・私たち",
+          "定・申請"
+        ],
+        "gloss": "まだ / 確認中・私たち / 定・申請",
+        "memo": "虫眼鏡を申請書の上で動かし続ける。",
+        "note": "ここは lissa と進行中の動作。binrāgiʕ の ج は g、語末の ع は声を保つ。審査の結果はまだ伝えられていない。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني أستنى الردّ؟",
+        "lat": "yaʕni astanna r-radd?",
+        "ja": "では、返事を待てばいいですか。",
+        "wg": [
+          "つまり",
+          "待つ・私",
+          "定・返事"
+        ],
+        "gloss": "つまり / 待つ・私 / 定・返事",
+        "memo": "送信済みの申請書から、空の受信欄へ視線を移す。",
+        "note": "yaʕni で自分の理解を確かめる。astanna の後に冠詞が続き、r-radd は最初の r と最後の d がともに長い。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، لسّه مفيش موافقة.",
+        "lat": "aywa, lissa mafīš muwāfaʔa.",
+        "ja": "はい、まだ許可は出ていません。",
+        "wg": [
+          "はい",
+          "まだ",
+          "～がない",
+          "許可"
+        ],
+        "gloss": "はい / まだ / ～がない / 許可",
+        "memo": "最初の「はい」は「待つ」に付ける。",
+        "note": "lissa mafīš で今のところ存在しないと伝える。却下と決めつけない。muwāfaʔa は許可という名詞で、ق の音は ʔ。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أنا بتّصل تاني عن طلب رقم خمسة. فيه ردّ؟",
+        "lat": "ana battiṣil tāni ʕan ṭalab raʔm ḫamsa. fīh radd?",
+        "ja": "受付番号5の件で、もう一度お電話しています。返事はありましたか。",
+        "wg": [
+          "私",
+          "電話している・私",
+          "再び",
+          "～について",
+          "申請",
+          "番号",
+          "五",
+          "ある",
+          "返事"
+        ],
+        "gloss": "私 / 電話している・私 / 再び / ～について / 申請 / 番号 / 五 / ある / 返事",
+        "memo": "日付を変え、同じ5の札をもう一度取る。",
+        "note": "ここから後日の電話。tāni は電話をかけ直したことを表す。fīh radd は返事の有無を尋ね、許可を前提にしない。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، وافقوا على طلب الاطّلاع.",
+        "lat": "aywa, wafʔu ʕala ṭalab il-iṭṭilāʕ.",
+        "ja": "はい、閲覧申請は承認されました。",
+        "wg": [
+          "はい",
+          "承認した・彼ら",
+          "～に",
+          "申請",
+          "定・閲覧"
+        ],
+        "gloss": "はい / 承認した・彼ら / ～に / 申請 / 定・閲覧",
+        "memo": "許可欄に「閲覧」と書いてから丸を付ける。",
+        "note": "先ほどの ʕalēh を ʕala と申請の名称に戻した形。iṭṭilāʕ は書類にも使う語。最後の ʕ と wafʔu の ʔ を聞き分ける。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني ممكن أشوف المخطوط رقم تسعة؟",
+        "lat": "yaʕni mumkin ašūf il-maḫṭūṭ raʔm tisʕa?",
+        "ja": "では、写本番号9を見せていただけますか。",
+        "wg": [
+          "つまり",
+          "可能か",
+          "見る・私",
+          "定・写本",
+          "番号",
+          "九"
+        ],
+        "gloss": "つまり / 可能か / 見る・私 / 定・写本 / 番号 / 九",
+        "memo": "受付票の5を置き、写本の9を指す。",
+        "note": "許可された対象を確認する。maḫṭūṭ は写本を指すアラビア語。ḫ は舌の奥で摩擦を作り、そのまま ṭ に移る。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، بسّ لازم نحدّد ميعاد.",
+        "lat": "aywa, bass lāzim niḥaddid mīʕād.",
+        "ja": "はい、ただ日時を決める必要があります。",
+        "wg": [
+          "はい",
+          "ただし",
+          "必要",
+          "決める・私たち",
+          "日時"
+        ],
+        "gloss": "はい / ただし / 必要 / 決める・私たち / 日時",
+        "memo": "許可欄の横に空のカレンダーを置く。",
+        "note": "この bass は次の条件を導く。lāzim の後は b- のない動詞。許可が出ても具体的な日時はまだ決まっていない。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "فيه موافقة على التصوير كمان؟",
+        "lat": "fīh muwāfaʔa ʕala t-taṣwīr kamān?",
+        "ja": "撮影の許可も出ていますか。",
+        "wg": [
+          "ある",
+          "許可",
+          "～に",
+          "定・撮影",
+          "～も"
+        ],
+        "gloss": "ある / 許可 / ～に / 定・撮影 / ～も",
+        "memo": "カメラの欄には疑問符を置く。",
+        "note": "kamān で別の行為を追加する。ʕala の後の定冠詞は t に同化。撮影の可否を独立に尋ねる。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لأ، الاطّلاع بسّ.",
+        "lat": "laʔ, il-iṭṭilāʕ bass.",
+        "ja": "いいえ、閲覧だけです。",
+        "wg": [
+          "いいえ",
+          "定・閲覧",
+          "～だけ"
+        ],
+        "gloss": "いいえ / 定・閲覧 / ～だけ",
+        "memo": "閲覧の丸を残し、カメラはしまう。",
+        "note": "文末の bass は直前の閲覧に範囲を絞る。前の「ただし」と位置で区別する。この返答から撮影や公開の許可は得られない。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "すみません、受付番号5の申請について伺いたいのですが。",
+        "tip": "受付番号5を使って申請について尋ねる。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "もう承認されましたか、それともまだですか。",
+        "tip": "判断する人を複数とし、もう承認したか、まだかを聞く。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "では、返事を待てばいいですか。",
+        "tip": "返事を待つのか、yaʕni で確かめる。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "受付番号5の件で、もう一度お電話しています。返事はありましたか。",
+        "tip": "後日、同じ受付番号を伝えて返事の有無を聞く。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "では、写本番号9を見せていただけますか。",
+        "tip": "次は写本番号で対象を確かめる。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "撮影の許可も出ていますか。",
+        "tip": "撮影も許可されたかを kamān で尋ねる。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 1,
+        "question": "この返答で初めて分かったことは？",
+        "answers": [
+          "閲覧の許可",
+          "申請の受領",
+          "訪問日の確定"
+        ],
+        "correct": 1,
+        "why": "istalamna は受け取ったという完了形。許可の有無はまだ分かりません。"
+      },
+      {
+        "n": 3,
+        "question": "今の申請の状態は？",
+        "answers": [
+          "審査中",
+          "却下",
+          "閲覧可"
+        ],
+        "correct": 0,
+        "why": "lissa と binrāgiʕ で確認が続いています。却下という返事はありません。"
+      },
+      {
+        "n": 11,
+        "question": "この返答で許可の範囲はどこまで？",
+        "answers": [
+          "閲覧と撮影",
+          "写真の公開も可",
+          "閲覧のみ"
+        ],
+        "correct": 2,
+        "why": "文末の bass が許可を閲覧に限定しています。"
+      }
+    ]
+  },
+  {
+    "series": "coptic",
+    "title": "写本閲覧の日時を決める｜候補日と確定日",
+    "goal": "仮の曜日と折り返しの時刻を聞き分け、変更後の訪問日時を復唱する。",
+    "pattern": "mumkin yōm … ／ lissa miš akīd ／ yinfaʕ …？ ／ mīʕād … akīd",
+    "tip": "手帳を電話と訪問の二列に分けます。電話の列には明朝10時。訪問の列には土曜に「？」を置き、翌日の返事を聞いて日曜9時に丸を付けます。",
+    "partner": "修道院図書館の担当者（架空・閲覧日時の調整）",
+    "scene": "訪問編85の続き。受付票5で写本9の閲覧のみ承認された後の電話です。第4往復から翌朝の通話に移ります。男性同士のカイロ口語による教材用作例です。コプト語典礼文や実在の施設の開館日・撮影許可を示すものではありません。",
+    "focus": "mumkin yōm（〜日なら可能かも）・is-sabt（土曜）・lissa miš akīd（まだ未確定）・kallimni bukra（明日電話して）・akallim ḥaḍritak（お電話する）・ʕašara ṣ-ṣubḥ（午前10時）・yinfaʕ（都合がつく）・miš hayinfaʕ（都合がつかない）・il-ḥadd（日曜）・ḫalāṣ, āgi（では伺う）・mīʕād il-ḥadd（日曜の予定）・akīd（確か）",
+    "sources": [
+      [
+        "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html",
+        "東京外国語大学｜エジプトのアラビア語・確認疑問と選択疑問"
+      ],
+      [
+        "https://yaanieh.com/word/miad/",
+        "Yaani Eh｜日時・約束"
+      ],
+      [
+        "https://yaanieh.com/word/mumkin/",
+        "Yaani Eh｜可能性と依頼"
+      ],
+      [
+        "https://yaanieh.com/word/akid/",
+        "Yaani Eh｜確かに"
+      ],
+      [
+        "https://yaanieh.com/word/es-sabt/",
+        "Yaani Eh｜土曜"
+      ],
+      [
+        "https://copticorthodox.church/entities/المركز-البابوي-للمخطوطات/",
+        "コプト正教会｜写本に関する名称の参照。会話の日時は架空"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "ممكن نحدّد ميعاد عشان أشوف المخطوط رقم تسعة؟",
+        "lat": "mumkin niḥaddid mīʕād ʕašān ašūf il-maḫṭūṭ raʔm tisʕa?",
+        "ja": "写本9番を拝見する日時を決められますか。",
+        "wg": [
+          "可能",
+          "決める・私たち",
+          "日時",
+          "～するため",
+          "見る・私",
+          "定・写本",
+          "番号",
+          "九"
+        ],
+        "gloss": "可能 / 決める・私たち / 日時 / ～するため / 見る・私 / 定・写本 / 番号 / 九",
+        "memo": "受付票の5を伏せ、写本の9と手帳を並べます。",
+        "note": "ʕašān の後は閲覧する私が主語。raʔm の ق は声門を閉じる ʔ。語末 m に母音を足しません。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "ممكن يوم السبت، بسّ لسّه مش أكيد.",
+        "lat": "mumkin yōm is-sabt, bass lissa miš akīd.",
+        "ja": "土曜なら可能かもしれませんが、まだ確かではありません。",
+        "wg": [
+          "あり得る",
+          "日",
+          "定・土曜",
+          "ただ",
+          "まだ",
+          "否定",
+          "確か"
+        ],
+        "gloss": "あり得る / 日 / 定・土曜 / ただ / まだ / 否定 / 確か",
+        "memo": "土曜の欄には鉛筆で小さく疑問符を。",
+        "note": "ここでの mumkin は可能性。後半の miš を落とすと意味が逆になります。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني السبت لسّه مش أكيد؟",
+        "lat": "yaʕni s-sabt lissa miš akīd?",
+        "ja": "つまり、土曜はまだ未確定ですか。",
+        "wg": [
+          "つまり",
+          "定・土曜",
+          "まだ",
+          "否定",
+          "確か"
+        ],
+        "gloss": "つまり / 定・土曜 / まだ / 否定 / 確か",
+        "memo": "疑問符を指して、最後だけ声を上げます。",
+        "note": "yaʕni の後は冠詞の母音が落ち、s が重なります。sabt の末尾は b から t へ直結。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، كلّمني بكرة.",
+        "lat": "aywa, kallimni bukra.",
+        "ja": "そうです。明日、私に電話してください。",
+        "wg": [
+          "はい",
+          "連絡して・男単＝私に",
+          "明日"
+        ],
+        "gloss": "はい / 連絡して・男単＝私に / 明日",
+        "memo": "手帳の明日の欄には電話の絵だけを描きます。",
+        "note": "aywa は直前の「未確定」を肯定。kallimni の -ni は電話を受ける担当者です。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أكلّم حضرتك الساعة كام؟",
+        "lat": "akallim ḥaḍritak is-sāʕa kām?",
+        "ja": "何時にお電話しましょうか。",
+        "wg": [
+          "電話する・私",
+          "あなた・敬称男単",
+          "定・時",
+          "いくつ"
+        ],
+        "gloss": "電話する・私 / あなた・敬称男単 / 定・時 / いくつ",
+        "memo": "電話を持つ手を自分に向け、時計を指します。",
+        "note": "kallimni への返事では a- で話し手自身の行為に切り替えます。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "الساعة عشرة الصبح.",
+        "lat": "is-sāʕa ʕašara ṣ-ṣubḥ.",
+        "ja": "午前10時です。",
+        "wg": [
+          "定・時",
+          "十",
+          "定・朝"
+        ],
+        "gloss": "定・時 / 十 / 定・朝",
+        "memo": "10の横に受話器を描きましょう。",
+        "note": "直前の動詞を補うと電話の時刻。ṣ は舌の奥を引いて発音し、末尾の ḥ は息を通します。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "ألو، يوم السبت ينفع؟",
+        "lat": "alō, yōm is-sabt yinfaʕ?",
+        "ja": "もしもし、土曜日は大丈夫ですか。",
+        "wg": [
+          "もしもし",
+          "日",
+          "定・土曜",
+          "都合がつく"
+        ],
+        "gloss": "もしもし / 日 / 定・土曜 / 都合がつく",
+        "memo": "翌朝10時に、鉛筆の疑問符を見て電話します。",
+        "note": "ここからは翌日の通話。yinfaʕ の語末は有声の ʕ です。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لأ، السبت مش هينفع. ينفع يوم الحدّ؟",
+        "lat": "laʔ, is-sabt miš hayinfaʕ. yinfaʕ yōm il-ḥadd?",
+        "ja": "いいえ、土曜は無理です。日曜はいかがですか。",
+        "wg": [
+          "いいえ",
+          "定・土曜",
+          "否定",
+          "都合がつく予定",
+          "都合がつく",
+          "日",
+          "定・日曜"
+        ],
+        "gloss": "いいえ / 定・土曜 / 否定 / 都合がつく予定 / 都合がつく / 日 / 定・日曜",
+        "memo": "土曜の疑問符を消して日曜へ移します。",
+        "note": "miš と未来の ha- が付くのは土曜。日曜はまだ相手への提案です。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "ينفع. الساعة كام؟",
+        "lat": "yinfaʕ. is-sāʕa kām?",
+        "ja": "大丈夫です。何時ですか。",
+        "wg": [
+          "都合がつく",
+          "定・時",
+          "いくつ"
+        ],
+        "gloss": "都合がつく / 定・時 / いくつ",
+        "memo": "日曜の欄に時計の枠だけを描きます。",
+        "note": "ここでは日曜を承諾。今度の時刻は訪問についてです。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "يوم الحدّ الساعة تسعة الصبح.",
+        "lat": "yōm il-ḥadd is-sāʕa tisʕa ṣ-ṣubḥ.",
+        "ja": "日曜の午前9時です。",
+        "wg": [
+          "日",
+          "定・日曜",
+          "定・時",
+          "九",
+          "定・朝"
+        ],
+        "gloss": "日 / 定・日曜 / 定・時 / 九 / 定・朝",
+        "memo": "受話器の10と写本の横の時計の9を分けます。",
+        "note": "il-ḥadd は日曜。ḥ は喉を狭めて息を出し、dd は一度閉じたまま長く保ちます。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "خلاص، آجي يوم الحدّ الساعة تسعة؟",
+        "lat": "ḫalāṣ, āgi yōm il-ḥadd is-sāʕa tisʕa?",
+        "ja": "では、日曜の9時に伺えばいいですね。",
+        "wg": [
+          "それでは",
+          "来る・私",
+          "日",
+          "定・日曜",
+          "定・時",
+          "九"
+        ],
+        "gloss": "それでは / 来る・私 / 日 / 定・日曜 / 定・時 / 九",
+        "memo": "足で一歩踏み出し、来る日の曜日と時刻を復唱します。",
+        "note": "āgi は自分が相手の所へ行くこと。ج はカイロ口語の g です。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، ميعاد الحدّ أكيد.",
+        "lat": "aywa, mīʕād il-ḥadd akīd.",
+        "ja": "はい、日曜の予定で確定です。",
+        "wg": [
+          "はい",
+          "日時",
+          "定・日曜",
+          "確か"
+        ],
+        "gloss": "はい / 日時 / 定・日曜 / 確か",
+        "memo": "今度は日曜の9時にペンで丸を付けます。",
+        "note": "akīd の前に miš がありません。日程が決まっても、前課の閲覧のみという範囲は変わりません。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "写本9番を拝見する日時を決められますか。",
+        "tip": "写本番号を添えて日程を相談します。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "つまり、土曜はまだ未確定ですか。",
+        "tip": "土曜はまだ仮か、確認します。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "何時にお電話しましょうか。",
+        "tip": "電話する時刻を聞きます。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "もしもし、土曜日は大丈夫ですか。",
+        "tip": "翌日、土曜の都合を再確認します。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "大丈夫です。何時ですか。",
+        "tip": "日曜を受け入れ、時間を尋ねます。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "では、日曜の9時に伺えばいいですね。",
+        "tip": "訪問の曜日と時刻を復唱します。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 1,
+        "question": "最初の返事での土曜の扱いは？",
+        "answers": [
+          "確定済み",
+          "まだ候補",
+          "すでに不可"
+        ],
+        "correct": 1,
+        "why": "mumkin に続けて lissa miš akīd と留保しています。"
+      },
+      {
+        "n": 5,
+        "question": "電話をかけ直すのはいつ？",
+        "answers": [
+          "午後10時",
+          "午前9時",
+          "午前10時"
+        ],
+        "correct": 2,
+        "why": "ʕašara が10、ṣ-ṣubḥ が朝。訪問時刻は次の通話で相談します。"
+      },
+      {
+        "n": 11,
+        "question": "確定したのはどの予定？",
+        "answers": [
+          "日曜の閲覧",
+          "土曜の閲覧",
+          "日曜の撮影"
+        ],
+        "correct": 0,
+        "why": "mīʕād il-ḥadd が日曜の予定。akīd の前に否定はありません。"
+      }
+    ]
+  },
+  {
+    "series": "coptic",
+    "title": "写本閲覧の予約変更｜日曜9時から木曜10時へ",
+    "goal": "元の予約を伝え、曜日と時刻を変えて、取消と新しい予約を別々に確認する。",
+    "pattern": "ʕandi mīʕād ／ mumkin aġayyar …？ ／ A badal B ／ nilġi ／ alġēna",
+    "tip": "手帳に日曜9時と木曜10時を書きます。badal の前に残す予定、後に消す予定。nilġi で鉛筆を止めて、alġēna を聞いてから線を引きましょう。",
+    "partner": "修道院図書館の担当者（架空・閲覧予約の変更）",
+    "scene": "訪問編86の続き。受付票5で写本9番の閲覧を予約した研究者が、別の日に電話します。男性同士のカイロ口語による教材用作例です。コプト語の典礼文は含みません。日時と手続きは架空で、実際の閲覧条件や変更の可否は所蔵先に確認します。",
+    "focus": "ʕandi mīʕād（予約がある）・ṣaḥḥ（ですね）・aġayyar il-mīʕād（日時を変える）・tīgi imta（いつ来る）・yinfaʕ āgi（伺える）・il-ḫamīs（木曜）・badal（～の代わりに）・nilġi（取り消す）・niḫalli（残す）・alġēna（取り消した）・yibʔa（では）・il-mīʕād il-gidīd（新しい予約日時）",
+    "sources": [
+      [
+        "https://yaanieh.com/word/andi-miad/",
+        "Yaani Eh｜予約がある"
+      ],
+      [
+        "https://yaanieh.com/word/ghayyar/",
+        "Yaani Eh｜変える"
+      ],
+      [
+        "https://yaanieh.com/word/el-khamis/",
+        "Yaani Eh｜木曜"
+      ],
+      [
+        "https://yaanieh.com/word/badal-instead-of/",
+        "Yaani Eh｜～の代わりに"
+      ],
+      [
+        "https://yaanieh.com/word/algha/",
+        "Yaani Eh｜取り消す・活用"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/005.html",
+        "東京外国語大学｜疑問文と選択疑問"
+      ],
+      [
+        "https://copticorthodox.church/entities/central-papal-library/",
+        "コプト正教会｜図書館・写本の用語のみ"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "عندي ميعاد عشان أشوف المخطوط رقم تسعة.",
+        "lat": "ʕandi mīʕād ʕašān ašūf il-maḫṭūṭ raʔm tisʕa.",
+        "ja": "写本9番を拝見する予約をしています。",
+        "wg": [
+          "～の所に＝私",
+          "予約",
+          "～するため",
+          "見る・私",
+          "定・写本",
+          "番号",
+          "九"
+        ],
+        "gloss": "～の所に＝私 / 予約 / ～するため / 見る・私 / 定・写本 / 番号 / 九",
+        "memo": "本を開くしぐさをして、背の番号を指します。",
+        "note": "ʕandi で予約があると伝えます。raʔm の ق はここで ʔ。喉を一瞬閉じ、母音を挟まず m で唇を閉じます。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "ميعاد حضرتك يوم الحدّ الساعة تسعة الصبح، صحّ؟",
+        "lat": "mīʕād ḥaḍritak yōm il-ḥadd is-sāʕa tisʕa ṣ-ṣubḥ, ṣaḥḥ?",
+        "ja": "ご予約は日曜の朝9時ですね。",
+        "wg": [
+          "予約・～の",
+          "あなた・敬男単",
+          "日",
+          "定・日曜",
+          "定・時",
+          "九",
+          "定・朝",
+          "正しい"
+        ],
+        "gloss": "予約・～の / あなた・敬男単 / 日 / 定・日曜 / 定・時 / 九 / 定・朝 / 正しい",
+        "memo": "今度の9は時計の針。直前の語を聞きます。",
+        "note": "is-sāʕa の後の tisʕa は時刻。ṣaḥḥ は相手に確認する一言で、最後の ḥ は長く息を通します。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أيوه، ممكن أغيّر الميعاد؟",
+        "lat": "aywa, mumkin aġayyar il-mīʕād?",
+        "ja": "はい、日時を変更できますか。",
+        "wg": [
+          "はい",
+          "可能",
+          "変更する・私",
+          "定・予約日時"
+        ],
+        "gloss": "はい / 可能 / 変更する・私 / 定・予約日時",
+        "memo": "手帳を開き、まだ元の予定には線を引きません。",
+        "note": "mumkin に b- のない動詞を続けます。aġayyar の主語は私。ġ は喉の奥で声を伴う摩擦音です。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "تحبّ تيجي إمتى؟",
+        "lat": "tiḥibb tīgi imta?",
+        "ja": "いつお越しになりたいですか。",
+        "wg": [
+          "望む・あなた男単",
+          "来る・あなた男単",
+          "いつ"
+        ],
+        "gloss": "望む・あなた男単 / 来る・あなた男単 / いつ",
+        "memo": "手帳の空いた欄を示して文末で尋ねます。",
+        "note": "tiḥibb に続く tīgi も同じ相手の動作。imta は希望する日時を尋ねます。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "ينفع آجي يوم الخميس بدل يوم الحدّ؟",
+        "lat": "yinfaʕ āgi yōm il-ḫamīs badal yōm il-ḥadd?",
+        "ja": "日曜の代わりに木曜に伺えますか。",
+        "wg": [
+          "差し支えない",
+          "来る・私",
+          "日",
+          "定・木曜",
+          "～の代わりに",
+          "日",
+          "定・日曜"
+        ],
+        "gloss": "差し支えない / 来る・私 / 日 / 定・木曜 / ～の代わりに / 日 / 定・日曜",
+        "memo": "先に空いた木曜を指し、badal で元の日曜へ戻ります。",
+        "note": "新しい希望を先に言い、badal の後に差し替える日を置きます。ḫamīs の ḫ は舌の奥、ḥadd の ḥ は咽頭で息をこすります。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "ينفع، بسّ الساعة عشرة الصبح.",
+        "lat": "yinfaʕ, bass is-sāʕa ʕašara ṣ-ṣubḥ.",
+        "ja": "大丈夫ですが、朝10時になります。",
+        "wg": [
+          "可能",
+          "ただし",
+          "定・時",
+          "十",
+          "定・朝"
+        ],
+        "gloss": "可能 / ただし / 定・時 / 十 / 定・朝",
+        "memo": "うなずいた後も、bass の後の条件まで聞きます。",
+        "note": "ここでの bass は後ろに条件を足します。ʕašara の ʕ では咽頭を狭めて声を通します。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني عشرة بدل تسعة؟",
+        "lat": "yaʕni ʕašara badal tisʕa?",
+        "ja": "つまり、9時の代わりに10時ですね。",
+        "wg": [
+          "つまり",
+          "十",
+          "～の代わりに",
+          "九"
+        ],
+        "gloss": "つまり / 十 / ～の代わりに / 九",
+        "memo": "木曜と日曜を、今度は数字に置き換えます。",
+        "note": "時刻だと分かっているので is-sāʕa を省いた聞き返しです。二つの数字の順に注意。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "بالظبط. نلغي ميعاد الحدّ؟",
+        "lat": "biẓ-ẓabṭ. nilġi mīʕād il-ḥadd?",
+        "ja": "そのとおりです。日曜の予約は取り消しましょうか。",
+        "wg": [
+          "そのとおり",
+          "取り消す・私たち",
+          "予約・～の",
+          "定・日曜"
+        ],
+        "gloss": "そのとおり / 取り消す・私たち / 予約・～の / 定・日曜",
+        "memo": "鉛筆を日曜の枠で止めます。",
+        "note": "nilġi の n- は担当者側の「私たち」。ここでは提案で、取消処理が済んだという報告ではありません。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أيوه، ونخلّي ميعاد الخميس.",
+        "lat": "aywa, wi-niḫalli mīʕād il-ḫamīs.",
+        "ja": "はい、木曜の予約を残しましょう。",
+        "wg": [
+          "はい",
+          "そして＝残す・私たち",
+          "予約・～の",
+          "定・木曜"
+        ],
+        "gloss": "はい / そして＝残す・私たち / 予約・～の / 定・木曜",
+        "memo": "木曜だけに丸を付けます。",
+        "note": "nilġi と niḫalli を取り消す手と残す手で覚えます。ḫa に続く l を重ねます。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "خلاص، ألغينا ميعاد الحدّ.",
+        "lat": "ḫalāṣ, alġēna mīʕād il-ḥadd.",
+        "ja": "はい、日曜の予約を取り消しました。",
+        "wg": [
+          "これで完了",
+          "取り消した・私たち",
+          "予約・～の",
+          "定・日曜"
+        ],
+        "gloss": "これで完了 / 取り消した・私たち / 予約・～の / 定・日曜",
+        "memo": "返事を聞いてから日曜に線を引きます。",
+        "note": "alġēna は過去形。語末の -na から、窓口側がすでに行った処理だと分かります。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يبقى آجي يوم الخميس الساعة عشرة الصبح؟",
+        "lat": "yibʔa āgi yōm il-ḫamīs is-sāʕa ʕašara ṣ-ṣubḥ?",
+        "ja": "では、木曜の朝10時に伺えばいいですね。",
+        "wg": [
+          "そうすると",
+          "来る・私",
+          "日",
+          "定・木曜",
+          "定・時",
+          "十",
+          "定・朝"
+        ],
+        "gloss": "そうすると / 来る・私 / 日 / 定・木曜 / 定・時 / 十 / 定・朝",
+        "memo": "手帳を伏せ、曜日と時刻を一息で復唱します。",
+        "note": "yibʔa はこれまでの話をまとめる合図。ق のところで声門を閉じます。b の後にウを足さず ʔa へ。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، الميعاد الجديد يوم الخميس الساعة عشرة.",
+        "lat": "aywa, il-mīʕād il-gidīd yōm il-ḫamīs is-sāʕa ʕašara.",
+        "ja": "はい、新しいご予約は木曜10時です。",
+        "wg": [
+          "はい",
+          "定・予約日時",
+          "定・新しい",
+          "日",
+          "定・木曜",
+          "定・時",
+          "十"
+        ],
+        "gloss": "はい / 定・予約日時 / 定・新しい / 日 / 定・木曜 / 定・時 / 十",
+        "memo": "新しい欄だけを見て担当者の返事と照合します。",
+        "note": "gidīd は mīʕād を後ろから修飾します。日時の変更から、撮影や複製の許可までは読み取れません。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "写本9番を拝見する予約をしています。",
+        "tip": "写本の番号を言います。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "はい、日時を変更できますか。",
+        "tip": "変更できるか尋ねます。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "日曜の代わりに木曜に伺えますか。",
+        "tip": "希望の曜日を先に言います。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "つまり、9時の代わりに10時ですね。",
+        "tip": "時刻だけを聞き返します。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "はい、木曜の予約を残しましょう。",
+        "tip": "取消に同意し、残す曜日を言います。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "では、木曜の朝10時に伺えばいいですね。",
+        "tip": "新しい日時を復唱します。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 1,
+        "question": "変更前の予約はいつ？",
+        "answers": [
+          "日曜9時",
+          "日曜10時",
+          "木曜9時"
+        ],
+        "correct": 0,
+        "why": "il-ḥadd が日曜、is-sāʕa tisʕa が9時です。"
+      },
+      {
+        "n": 7,
+        "question": "日曜の予約について何をしていますか。",
+        "answers": [
+          "新たに予約",
+          "取消の提案",
+          "取消済みの報告"
+        ],
+        "correct": 1,
+        "why": "nilġi と問いかけ、まだ相手の返事を待っています。"
+      },
+      {
+        "n": 11,
+        "question": "新しい予約はいつ？",
+        "answers": [
+          "木曜10時",
+          "日曜9時",
+          "木曜9時"
+        ],
+        "correct": 0,
+        "why": "il-ḫamīs に続いて ʕašara。曜日と時刻の両方が変わりました。"
       }
     ]
   }

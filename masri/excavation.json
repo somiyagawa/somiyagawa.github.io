@@ -16684,8 +16684,8 @@
       {"ar":"أيوه، نكتب: ممكن يكون أثر خيط.","lat":"aywa, niktib mumkin yikūn ʔasar ḫēṭ.","ja":"はい、「紐の痕かもしれない」と書きます。","wg":["はい","書く.1複","可能","〜である.3男単","痕","紐"],"gloss":"はい / 書く.1複 / 可能 / 〜である.3男単 / 痕 / 紐","memo":"推定欄では必ず mumkin から始める。","note":"記録する文そのものを復唱する。断定形 ʔasar ḫēṭ だけにはしない。","protagonist":"female","speaker":"staff"},
       {"ar":"وأثر الختم نرسمه مع الجزء الناقص؟","lat":"wi-ʔasar il-ḫitm nirsimu maʕ il-guzʔ in-nāʔiṣ?","ja":"印章の痕は、欠けた部分も含めて描きますか？","wg":["そして-痕","定-印章","描く.1複-それ.男単","〜と","定-部分","定-欠けた"],"gloss":"そして-痕 / 定-印章 / 描く.1複-それ.男単 / 〜と / 定-部分 / 定-欠けた","memo":"見える輪郭の先で鉛筆を止める。","note":"-u は ʔasar を受ける。問いは復元の可否を確認するためで、補描を勧めない。","protagonist":"female","speaker":"researcher"},
       {"ar":"لأ، نرسم اللي باين بس.","lat":"laʔ, nirsim illi bāyin bass.","ja":"いいえ、見えている部分だけを描きます。","wg":["いいえ","描く.1複","関係詞","見えている","だけ"],"gloss":"いいえ / 描く.1複 / 関係詞 / 見えている / だけ","memo":"bāyin の範囲だけ実線にする。","note":"illi bāyin は直接見える範囲。欠損部を想像で閉じない。","protagonist":"female","speaker":"staff"},
-      {"ar":"نسمّي القطعة ختم؟","lat":"nisammi l-giṭʕa ḫitm?","ja":"この小片を「印章」と呼びますか？","wg":["名付ける.1複","定-小片","印章"],"gloss":"名付ける.1複 / 定-小片 / 印章","memo":"物体名と痕跡名を別の札にする。","note":"痕があっても物体そのものが印章とは限らない。名称を専門家の確認前に固定しない。","protagonist":"female","speaker":"researcher"},
-      {"ar":"لأ، نكتب: قطعة طينة عليها أثر ختم، لحدّ ما المتخصّص يراجعها.","lat":"laʔ, niktib giṭʕit ṭīna ʕalēha ʔasar ḫitm, liḥadd ma l-mutḫaṣṣiṣ yirāgiʕha.","ja":"いいえ、「印章の痕がある粘土の小片」と書き、専門家が確認するまで待ちます。","wg":["いいえ","書く.1複","小片.連語","粘土","その上に.女単","痕","印章","〜まで","接続","定-専門家","確認する.3男単-それ.女単"],"gloss":"いいえ / 書く.1複 / 小片.連語 / 粘土 / その上に.女単 / 痕 / 印章 / 〜まで / 接続 / 定-専門家 / 確認する.3男単-それ.女単","memo":"仮の記述に鉛筆、専門家の確認に虫眼鏡。","note":"giṭʕit ṭīna は材質の暫定記述。-ha は女性名詞 giṭʕa を受ける。","protagonist":"female","speaker":"staff"}
+      {"ar":"نسمّي القطعة ختم؟","lat":"nisammi l-ʔiṭʕa ḫitm?","ja":"この小片を「印章」と呼びますか？","wg":["名付ける.1複","定-小片","印章"],"gloss":"名付ける.1複 / 定-小片 / 印章","memo":"物体名と痕跡名を別の札にする。","note":"痕があっても物体そのものが印章とは限らない。名称を専門家の確認前に固定しない。","protagonist":"female","speaker":"researcher"},
+      {"ar":"لأ، نكتب: قطعة طينة عليها أثر ختم، لحدّ ما المتخصّص يراجعها.","lat":"laʔ, niktib ʔiṭʕit ṭīna ʕalēha ʔasar ḫitm, liḥadd ma l-mutḫaṣṣiṣ yirāgiʕha.","ja":"いいえ、「印章の痕がある粘土の小片」と書き、専門家が確認するまで待ちます。","wg":["いいえ","書く.1複","小片.連語","粘土","その上に.女単","痕","印章","〜まで","接続","定-専門家","確認する.3男単-それ.女単"],"gloss":"いいえ / 書く.1複 / 小片.連語 / 粘土 / その上に.女単 / 痕 / 印章 / 〜まで / 接続 / 定-専門家 / 確認する.3男単-それ.女単","memo":"仮の記述に鉛筆、専門家の確認に虫眼鏡。","note":"ʔiṭʕit ṭīna は材質の暫定記述。-ha は女性名詞 ʔiṭʕa を受ける。","protagonist":"female","speaker":"staff"}
     ],
     "turns": [
       {"ask":0,"reply":1,"cue":"この表面に印章の痕が見えますか？","tip":"線は見えますが、図形は完全ではありません。"},
@@ -16698,7 +16698,4763 @@
     "listen": [
       {"n":3,"question":"裏面に直接見えるものは？","answers":["くぼんだ線","完全な紐","結び目"],"correct":0,"why":"fīh ḫaṭṭ ġāṭis は直接観察。紐の痕という判断には mumkin を付けています。"},
       {"n":7,"question":"推定欄に書く内容は？","answers":["紐の痕である","紐の痕かもしれない","紐ではない"],"correct":1,"why":"mumkin yikūn ʔasar ḫēṭ と可能性として記録します。"},
-      {"n":11,"question":"専門家の確認前の名称は？","answers":["印章","完全な封泥","印章の痕がある粘土の小片"],"correct":2,"why":"物体を印章と決めず、giṭʕit ṭīna ʕalēha ʔasar ḫitm と暫定記録します。"}
+      {"n":11,"question":"専門家の確認前の名称は？","answers":["印章","完全な封泥","印章の痕がある粘土の小片"],"correct":2,"why":"物体を印章と決めず、ʔiṭʕit ṭīna ʕalēha ʔasar ḫitm と暫定記録します。"}
+    ]
+  },
+  {
+    "series": "dig",
+    "title": "三次元記録｜未撮影の裏と撮り直す縁",
+    "goal": "写真の有無と鮮明さを聞き分け、別角度からの再撮影と、裏返す許可を別々に確認する。",
+    "pattern": "lissa ／ mafīš ṣuwar ／ bāyna, bass miš wāḍḥa ／ tāni ／ min zāwya tānya",
+    "tip": "前課の封泥小片を写真測量で三次元記録する架空の場面。重なりのある写真を集める途中です。まず図で三つの状態を覚え、次に図を隠して聞き取りへ。<svg viewBox=\"0 0 330 138\" role=\"img\" aria-label=\"模式図。表は撮影済み、裏は画像なし、縁は不鮮明。\" style=\"display:block;width:100%;max-width:520px;margin:1em auto;font-size:12px;text-anchor:middle\"><rect width=\"330\" height=\"138\" rx=\"12\" fill=\"#f7f2e8\"/><g fill=\"#173c45\"><text x=\"55\" y=\"20\">表</text><text x=\"165\" y=\"20\">裏</text><text x=\"275\" y=\"20\">縁</text></g><g fill=\"white\" stroke-width=\"2\"><rect x=\"10\" y=\"30\" width=\"90\" height=\"70\" rx=\"6\" stroke=\"#20756c\"/><rect x=\"120\" y=\"30\" width=\"90\" height=\"70\" rx=\"6\" stroke=\"#677683\" stroke-dasharray=\"4 3\"/><rect x=\"230\" y=\"30\" width=\"90\" height=\"70\" rx=\"6\" stroke=\"#af591c\"/></g><path d=\"M19 66L32 44 65 37 92 57 83 85 45 93 22 82Z\" fill=\"#ce8052\" stroke=\"#623721\" stroke-width=\"2\"/><g fill=\"none\" stroke=\"#783a20\" stroke-width=\"2\"><ellipse cx=\"56\" cy=\"65\" rx=\"16\" ry=\"20\"/><path d=\"M45 57L67 74M45 74L67 57M56 48V82\"/></g><path d=\"M139 65h52\" stroke=\"#677683\" stroke-width=\"3\"/><path d=\"M239 72L243 55 275 49 308 59 311 70 271 78Z\" fill=\"#c98455\" style=\"filter:blur(2px)\"/><g font-weight=\"bold\"><text x=\"55\" y=\"121\" fill=\"#165950\">鮮明</text><text x=\"165\" y=\"121\" fill=\"#374653\">未撮影</text><text x=\"275\" y=\"121\" fill=\"#8c420f\">撮り直し</text></g></svg>手のひら、手の甲、手の側面で順に復唱します。図は状態の覚え方で、実物の復元図ではありません。撮影担当者が縁の撮り直しに同意しても、資料を動かせるとは限りません。実際の撮影・取り扱いは担当者に個別に確認します。",
+    "partner": "発掘チームの撮影担当者（教材用の架空会話）",
+    "scene": "封泥の三次元記録で足りない写真を確かめる",
+    "focus": "ṣawwarna 撮影した、wišš 表、ḍahr 裏、ḥāfa 縁、ṣuwar 写真複数、bāyna 見える、wāḍḥa 鮮明、tāni もう一度、zāwya tānya 別の角度、izn 許可",
+    "sources": [
+      [
+        "https://www.floridamuseum.ufl.edu/digital-lab/resources/photogrammetry/",
+        "フロリダ博物館・写真の重なりと三次元モデル"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/instances/064.html",
+        "東京外国語大学・lissa の用法"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/004.html",
+        "東京外国語大学・語句の否定"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/dmod/class/ja_27_p.html",
+        "東京外国語大学・mumkin を使う依頼"
+      ],
+      [
+        "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html",
+        "東京外国語大学・疑問詞の位置と選択疑問"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "صوّرنا الوشّ؟",
+        "lat": "ṣawwarna l-wišš?",
+        "ja": "表は撮りましたか？",
+        "wg": [
+          "撮影した.1複",
+          "定-表"
+        ],
+        "gloss": "撮影した.1複 / 定-表",
+        "memo": "手のひらをレンズに向けて wišš。",
+        "note": "ṣawwarna の -na は「私たち」。後続の定冠詞は直前の母音につなげる。wišš の最後は š を重ねる。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، الصور واضحة.",
+        "lat": "aywa, iṣ-ṣuwar wāḍḥa.",
+        "ja": "はい、写真は鮮明です。",
+        "wg": [
+          "はい",
+          "定-写真.複",
+          "鮮明な.女単"
+        ],
+        "gloss": "はい / 定-写真.複 / 鮮明な.女単",
+        "memo": "一枚の ṣūra を重ねて ṣuwar。",
+        "note": "物の複数 ṣuwar をここでは女性単数の形容詞で受ける。写真が鮮明でも三次元モデルの完成までは言っていない。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "والضهر؟",
+        "lat": "wiḍ-ḍahr?",
+        "ja": "じゃあ、裏は？",
+        "wg": [
+          "そして-定-裏"
+        ],
+        "gloss": "そして-定-裏",
+        "memo": "手の甲を見せて ḍahr。",
+        "note": "前の質問の動詞を省いた聞き返し。冠詞の l が ḍ に同化する。最後の r に母音を付けない。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لسّه، مفيش صور للضهر.",
+        "lat": "lissa, mafīš ṣuwar liḍ-ḍahr.",
+        "ja": "まだです。裏の写真はありません。",
+        "wg": [
+          "まだ",
+          "ない",
+          "写真.複",
+          "〜用の-定-裏"
+        ],
+        "gloss": "まだ / ない / 写真.複 / 〜用の-定-裏",
+        "memo": "空の枠を指して lissa。",
+        "note": "撮ったかという質問への lissa は「まだ」。mafīš は写真そのものがないと補足する。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "والحافّة باينة؟",
+        "lat": "wil-ḥāfa bāyna?",
+        "ja": "では、縁は写っていますか？",
+        "wg": [
+          "そして-定-縁",
+          "見えている.女単"
+        ],
+        "gloss": "そして-定-縁 / 見えている.女単",
+        "memo": "指先で輪郭をなぞって bāyna。",
+        "note": "ḥāfa はここでは小片の縁。見えるかどうかと、細部が鮮明かどうかは別の問い。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "باينة، بسّ مش واضحة.",
+        "lat": "bāyna, bass miš wāḍḥa.",
+        "ja": "写っていますが、鮮明ではありません。",
+        "wg": [
+          "見えている.女単",
+          "でも",
+          "否定",
+          "鮮明な.女単"
+        ],
+        "gloss": "見えている.女単 / でも / 否定 / 鮮明な.女単",
+        "memo": "輪郭が見えたら一度うなずき、細部で首を振る。",
+        "note": "否定の miš は直後の wāḍḥa にかかる。写真が一枚もない場合の mafīš と区別する。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "ممكن نصوّر الحافّة تاني؟",
+        "lat": "mumkin niṣawwar il-ḥāfa tāni?",
+        "ja": "縁をもう一度撮ってもいいですか？",
+        "wg": [
+          "可能",
+          "撮影する.1複",
+          "定-縁",
+          "もう一度"
+        ],
+        "gloss": "可能 / 撮影する.1複 / 定-縁 / もう一度",
+        "memo": "レンズを同じ縁へ戻す動作と tāni を結ぶ。",
+        "note": "mumkin に b- を付けない動詞形を続けて相談する。許可の範囲はこの縁の再撮影だけ。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، بسّ من زاوية تانية.",
+        "lat": "aywa, bass min zāwya tānya.",
+        "ja": "ええ、ただし別の角度からです。",
+        "wg": [
+          "はい",
+          "ただし",
+          "〜から",
+          "角度",
+          "別の.女単"
+        ],
+        "gloss": "はい / ただし / 〜から / 角度 / 別の.女単",
+        "memo": "カメラだけを横へずらすしぐさで tānya。",
+        "note": "tāni は前の問いで「もう一度」。ここでは女性名詞 zāwya に続く tānya が「別の」を表す。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "والضهر نصوّره إمتى؟",
+        "lat": "wiḍ-ḍahr niṣawwaru imta?",
+        "ja": "裏の方はいつ撮りますか？",
+        "wg": [
+          "そして-定-裏",
+          "撮影する.1複-それを",
+          "いつ"
+        ],
+        "gloss": "そして-定-裏 / 撮影する.1複-それを / いつ",
+        "memo": "裏側を指し、次に時計を見る。",
+        "note": "先に出した ḍahr を動詞末の -u でもう一度受ける。時点は imta で尋ねる。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "بعد ما نسأل المسؤول.",
+        "lat": "baʕd ma nisʔal il-masʔūl.",
+        "ja": "責任者に尋ねた後です。",
+        "wg": [
+          "後",
+          "接続辞",
+          "尋ねる.1複",
+          "定-責任者"
+        ],
+        "gloss": "後 / 接続辞 / 尋ねる.1複 / 定-責任者",
+        "memo": "質問の札を撮影の札より前に置く。",
+        "note": "baʕd ma の後に行為を置く。質問しただけでは許可は確定しないので、次に返答を確かめる。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني نستنى الردّ؟",
+        "lat": "yaʕni nistanna r-radd?",
+        "ja": "つまり、返事を待つんですね？",
+        "wg": [
+          "つまり",
+          "待つ.1複",
+          "定-返答"
+        ],
+        "gloss": "つまり / 待つ.1複 / 定-返答",
+        "memo": "両手を止めて r-radd。",
+        "note": "nistanna の最後から、冠詞が r に同化した r-radd へ続ける。語末の dd を保つ。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، من غير إذن مش هنقلبها.",
+        "lat": "aywa, min ġēr izn miš haniʔlibha.",
+        "ja": "はい。許可なしには小片を裏返しません。",
+        "wg": [
+          "はい",
+          "〜から",
+          "〜以外",
+          "許可",
+          "否定",
+          "未来-裏返す.1複-それを"
+        ],
+        "gloss": "はい / 〜から / 〜以外 / 許可 / 否定 / 未来-裏返す.1複-それを",
+        "memo": "許可の札が空なら手は止めたまま。",
+        "note": "min ġēr izn は「許可なしに」。-ha は女性名詞の小片を指し、男性名詞の裏を受ける -u と対照的。",
+        "protagonist": "female",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "表は撮りましたか？",
+        "tip": "一枚の ṣūra を重ねて ṣuwar。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "じゃあ、裏は？",
+        "tip": "空の枠を指して lissa。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "では、縁は写っていますか？",
+        "tip": "輪郭が見えたら一度うなずき、細部で首を振る。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "縁をもう一度撮ってもいいですか？",
+        "tip": "カメラだけを横へずらすしぐさで tānya。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "裏の方はいつ撮りますか？",
+        "tip": "質問の札を撮影の札より前に置く。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "つまり、返事を待つんですね？",
+        "tip": "許可の札が空なら手は止めたまま。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 3,
+        "question": "裏の写真はどの状態？",
+        "answers": [
+          "不鮮明",
+          "未撮影",
+          "撮影済みで鮮明"
+        ],
+        "correct": 1,
+        "why": "mafīš ṣuwar で写真がない。lissa は撮影したかという問いへの「まだ」。"
+      },
+      {
+        "n": 5,
+        "question": "縁について何が分かった？",
+        "answers": [
+          "見えるが不鮮明",
+          "全く写っていない",
+          "十分鮮明"
+        ],
+        "correct": 0,
+        "why": "bāyna で写っていると答え、bass の後で鮮明さだけを否定。"
+      },
+      {
+        "n": 11,
+        "question": "許可が出るまで何を控える？",
+        "answers": [
+          "撮影済みの表を確認すること",
+          "返答を待つこと",
+          "小片を裏返すこと"
+        ],
+        "correct": 2,
+        "why": "min ġēr izn と未来の否定を続ける。-ha は小片を指す。"
+      }
+    ]
+  },
+  {
+    "series": "dig",
+    "title": "写真台帳｜元の24番と撮り直しの42番",
+    "goal": "同じ小片の元写真と再撮影の番号を聞き分け、記入位置を確認する。",
+    "pattern": "arbaʕa w-ʕišrīn ／ itnēn w-arbiʕīn ／ li-nafs … ／ zayy ma huwwa",
+    "tip": "発掘56の続き。封泥の縁を別角度から撮り直し、架空の写真台帳を二人で照合します。調査者は一度、元の写真と撮り直しを取り違えます。係員の訂正を聞いてから、下の台帳を開きましょう。</p><details class=\"detail\"><summary>写真台帳を開く ｜ 同じ小片、違う番号</summary><div style=\"background:#f6f0df;color:#193d44;padding:12px;border-radius:12px;text-align:center\"><b>封泥の縁　資料は一点</b><div style=\"display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px\"><div style=\"background:#fffdf8;border:1px solid #987e61;padding:10px 2px;border-radius:6px\">元の写真<svg viewBox=\"0 0 130 82\" style=\"width:100%;max-width:156px;display:block;margin:auto\" aria-label=\"同じ小片の縁を強調した模式図\" role=\"img\"><g transform=\"rotate(-8 65 41)\" stroke-linejoin=\"round\"><path d=\"M18 29 L59 11 108 22 116 49 91 65 43 70 14 49Z\" fill=\"#da9165\" stroke=\"#6b4431\" stroke-width=\"2\"/><path d=\"M43 41Q54 19 87 32Q111 49 71 56Q45 57 43 41Z M55 40L81 48 M68 34L89 41\" fill=\"none\" stroke=\"#935133\" stroke-width=\"3\"/><path d=\"M59 11L108 22 116 49\" fill=\"none\" stroke=\"#01736d\" stroke-width=\"6\"/></g></svg><b dir=\"ltr\" style=\"font:700 30px sans-serif\"><span style=\"color:#8a471b\">2</span><span style=\"color:#007068\">4</span></b><div dir=\"ltr\"><strong style=\"color:#007068\">4</strong> ＋ <strong style=\"color:#8a471b\">20</strong></div></div><div style=\"background:#fffdf8;border:1px solid #987e61;padding:10px 2px;border-radius:6px\">撮り直し<svg viewBox=\"0 0 130 82\" style=\"width:100%;max-width:156px;display:block;margin:auto\" aria-label=\"同じ小片の縁を強調した模式図\" role=\"img\"><g transform=\"rotate(8 65 41)\" stroke-linejoin=\"round\"><path d=\"M18 29 L59 11 108 22 116 49 91 65 43 70 14 49Z\" fill=\"#da9165\" stroke=\"#6b4431\" stroke-width=\"2\"/><path d=\"M43 41Q54 19 87 32Q111 49 71 56Q45 57 43 41Z M55 40L81 48 M68 34L89 41\" fill=\"none\" stroke=\"#935133\" stroke-width=\"3\"/><path d=\"M59 11L108 22 116 49\" fill=\"none\" stroke=\"#01736d\" stroke-width=\"6\"/></g></svg><b dir=\"ltr\" style=\"font:700 30px sans-serif\"><span style=\"color:#8a471b\">4</span><span style=\"color:#007068\">2</span></b><div dir=\"ltr\"><strong style=\"color:#007068\">2</strong> ＋ <strong style=\"color:#8a471b\">40</strong></div></div></div></div><p>ドイツ語の vierundzwanzig と同じ順序です。聞こえた一の位を右に置き、次に十の位を左へ。写真を隠して、元の番号と新しい番号を逆の順でも言ってみましょう。</p></details><p>番号・図・会話は教材用の作例です。実際の資料番号や撮影許可、保存規程を示しません。音声は発掘現場で使うカイロ口語です。",
+    "partner": "発掘チームの写真記録担当者（架空・再撮影の照合）",
+    "scene": "撮り直した縁の写真を台帳と照合する",
+    "focus": "nirāgiʕ（照合する）・raʔm iṣ-ṣūra（写真番号）・fi s-sigill（台帳で）・arbaʕa w-ʕišrīn（24）・ṣawwarnāha tāni（撮り直した）・itnēn w-arbiʕīn（42）・iṣ-ṣūritēn（二枚の写真）・li-nafs il-ʔiṭʕa（同じ小片の）・aġayyar（変える）・sībīh（残して）・zayy ma huwwa（そのまま）・gamb il-ʔadīm（元の隣に）",
+    "sources": [
+      [
+        "https://archaeologydataservice.ac.uk/archiveDS/archiveDownload?t=arch-3010-1%2Fdissemination%2Fpdf%2FXSK10_ms02.pdf#page=7",
+        "MOLA・発掘調査の写真記録票で画像番号と被写体を別々に記す例（§2.2）"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/card/091.html",
+        "東京外国語大学・20〜90"
+      ],
+      [
+        "https://www.arabic.desert-sky.net/g_numbers.html",
+        "Numbers in Egyptian Arabic・21〜99の語順"
+      ],
+      [
+        "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html",
+        "東京外国語大学・疑問詞の位置"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/instances/068.html",
+        "東京外国語大学・動詞と接尾代名詞目的語"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "نراجع رقم الصورة القديمة في السجلّ؟",
+        "lat": "nirāgiʕ raʔm iṣ-ṣūra l-ʔadīma fi s-sigill?",
+        "ja": "元の写真の番号を台帳で確認しましょうか？",
+        "wg": [
+          "確認する.1複",
+          "番号",
+          "定-写真",
+          "定-古い.女単",
+          "〜で",
+          "定-台帳"
+        ],
+        "gloss": "確認する.1複 / 番号 / 定-写真 / 定-古い.女単 / 〜で / 定-台帳",
+        "memo": "指を台帳の元の欄に置く。",
+        "note": "写真は女性名詞。iṣ-ṣūra‿l-ʔadīma と続け、形容詞の前の l を残します。raʔm の ʔ は声を止め、nirāgiʕ の ʕ は喉を狭めて響かせます。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أربعة وعشرين.",
+        "lat": "arbaʕa w-ʕišrīn.",
+        "ja": "24番です。",
+        "wg": [
+          "四",
+          "と-二十"
+        ],
+        "gloss": "四 / と-二十",
+        "memo": "まず右の桁に4、次に左の桁に2を置く。",
+        "note": "番号を一つの数として読みます。arbaʕa は4。後ろが ʕišrīn なので十の位は2です。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "والصورة اللي صوّرناها تاني؟",
+        "lat": "wiṣ-ṣūra lli ṣawwarnāha tāni?",
+        "ja": "では、撮り直した写真は？",
+        "wg": [
+          "そして-定-写真",
+          "関係詞",
+          "撮影した.1複-それを",
+          "再び"
+        ],
+        "gloss": "そして-定-写真 / 関係詞 / 撮影した.1複-それを / 再び",
+        "memo": "同じ縁にもう一度レンズを向ける。",
+        "note": "ṣawwarnāha の -na は私たち、-ha はその写真を指します。tāni は撮影という動作を繰り返したことを示します。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اتنين وأربعين.",
+        "lat": "itnēn w-arbiʕīn.",
+        "ja": "42番です。",
+        "wg": [
+          "二",
+          "と-四十"
+        ],
+        "gloss": "二 / と-四十",
+        "memo": "まず右の桁に2、次に左の桁に4を置く。",
+        "note": "最初の itnēn は2。十の位は後ろの arbiʕīn で決まります。語末の長い ī を保ちます。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني اتنين وأربعين للقديمة؟",
+        "lat": "yaʕni itnēn w-arbiʕīn lil-ʔadīma?",
+        "ja": "つまり、42番が元の写真のほうですか？",
+        "wg": [
+          "つまり",
+          "二",
+          "と-四十",
+          "〜用の-定-古い方.女単"
+        ],
+        "gloss": "つまり / 二 / と-四十 / 〜用の-定-古い方.女単",
+        "memo": "取り違えた番号を問い返し、書く前に待つ。",
+        "note": "ここでは調査者が対応を逆に覚えています。lil-ʔadīma の女性形が省略された写真を受けます。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لأ، ده رقم الصورة الجديدة.",
+        "lat": "laʔ, da raʔm iṣ-ṣūra g-gidīda.",
+        "ja": "いいえ、それは新しい写真の番号です。",
+        "wg": [
+          "いいえ",
+          "それ.男単",
+          "番号",
+          "定-写真",
+          "定-新しい.女単"
+        ],
+        "gloss": "いいえ / それ.男単 / 番号 / 定-写真 / 定-新しい.女単",
+        "memo": "否定を聞いたら番号札を新しい写真へ移す。",
+        "note": "da は男性名詞 raʔm を指します。gidīda は写真に一致。カイロ口語の g と冠詞の同化は話者差があり、ここでは重ねて読みます。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "الصورتين لنفس القطعة؟",
+        "lat": "iṣ-ṣūritēn li-nafs il-ʔiṭʕa?",
+        "ja": "二枚とも同じ小片の写真ですか？",
+        "wg": [
+          "定-写真.双数",
+          "〜の-同じ",
+          "定-小片"
+        ],
+        "gloss": "定-写真.双数 / 〜の-同じ / 定-小片",
+        "memo": "左右の写真から中央の小片を指す。",
+        "note": "ṣūra の末尾が -itēn に変わって二枚。写真番号が違っても、資料が二点とは限りません。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، ونفس الحافّة كمان.",
+        "lat": "aywa, wi-nafs il-ḥāfa kamān.",
+        "ja": "はい、しかも同じ縁です。",
+        "wg": [
+          "はい",
+          "そして-同じ",
+          "定-縁",
+          "さらに"
+        ],
+        "gloss": "はい / そして-同じ / 定-縁 / さらに",
+        "memo": "二枚の写真で同じ輪郭をなぞる。",
+        "note": "kamān はここでは情報の追加。資料の一致に加えて撮影した部分も同じだと述べます。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أغيّر الرقم القديم؟",
+        "lat": "aġayyar ir-raʔm il-ʔadīm?",
+        "ja": "元の番号を書き換えますか？",
+        "wg": [
+          "変える.1単",
+          "定-番号",
+          "定-古い.男単"
+        ],
+        "gloss": "変える.1単 / 定-番号 / 定-古い.男単",
+        "memo": "消しゴムを持つ前に一度止まる。",
+        "note": "il-ʔadīm は番号に合わせた男性形。写真を修飾する l-ʔadīma と聞き比べます。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لأ، سيبيه زيّ ما هو.",
+        "lat": "laʔ, sībīh zayy ma huwwa.",
+        "ja": "いいえ、そのまま残してください。",
+        "wg": [
+          "いいえ",
+          "残して.命令女単-それを",
+          "〜のように",
+          "〜であるところの",
+          "それ.男単"
+        ],
+        "gloss": "いいえ / 残して.命令女単-それを / 〜のように / 〜であるところの / それ.男単",
+        "memo": "元の番号の上に透明な覆いを置く。",
+        "note": "女性一人への指示。sībīh の最後の h と huwwa が元の番号を受けます。zayy ma huwwa を「そのまま」で覚えます。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أكتب الرقم الجديد فين؟",
+        "lat": "aktib ir-raʔm ig-gidīd fēn?",
+        "ja": "新しい番号はどこに書きますか？",
+        "wg": [
+          "書く.1単",
+          "定-番号",
+          "定-新しい.男単",
+          "どこ"
+        ],
+        "gloss": "書く.1単 / 定-番号 / 定-新しい.男単 / どこ",
+        "memo": "鉛筆を空欄の上で止める。",
+        "note": "尋ねているのは番号の値ではなく記入位置です。fēn を最後に置きます。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اكتبيه جنب القديم.",
+        "lat": "iktibīh gamb il-ʔadīm.",
+        "ja": "元の番号の隣に書いてください。",
+        "wg": [
+          "書いて.命令女単-それを",
+          "隣に",
+          "定-古い方.男単"
+        ],
+        "gloss": "書いて.命令女単-それを / 隣に / 定-古い方.男単",
+        "memo": "二つの番号を一本の線で結ぶ。",
+        "note": "iktibīh は女性一人への依頼。-h は新しい番号、il-ʔadīm は元の番号です。実際の記入方法は調査隊の台帳に合わせます。",
+        "protagonist": "female",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "元の写真の番号を台帳で確認しましょうか？",
+        "tip": "まず右の桁に4、次に左の桁に2を置く。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "では、撮り直した写真は？",
+        "tip": "まず右の桁に2、次に左の桁に4を置く。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "つまり、42番が元の写真のほうですか？",
+        "tip": "否定を聞いたら番号札を新しい写真へ移す。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "二枚とも同じ小片の写真ですか？",
+        "tip": "二枚の写真で同じ輪郭をなぞる。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "元の番号を書き換えますか？",
+        "tip": "元の番号の上に透明な覆いを置く。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "新しい番号はどこに書きますか？",
+        "tip": "二つの番号を一本の線で結ぶ。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 1,
+        "question": "元の写真の番号は？",
+        "answers": [
+          "42番",
+          "24番",
+          "44番"
+        ],
+        "correct": 1,
+        "why": "arbaʕa は4、w-ʕišrīn で20を足して24番。"
+      },
+      {
+        "n": 3,
+        "question": "撮り直した写真の番号は？",
+        "answers": [
+          "42番",
+          "24番",
+          "22番"
+        ],
+        "correct": 0,
+        "why": "itnēn が一の位の2、arbiʕīn が40です。"
+      },
+      {
+        "n": 11,
+        "question": "新しい番号を書く位置は？",
+        "answers": [
+          "元の番号に上書き",
+          "資料の裏側",
+          "元の番号の隣"
+        ],
+        "correct": 2,
+        "why": "gamb が「隣」。元の番号を残し、隣に新番号を書くという作例です。"
+      }
+    ]
+  },
+  {
+    "series": "dig",
+    "title": "写真台帳｜北から撮る、南を向く",
+    "goal": "北矢印を基準に、カメラの位置とレンズの向きを別々に聞いて記録する。",
+    "pattern": "min iš-šamāl ／ nāḥyit il-ganūb ／ … walla …?",
+    "tip": "写真42番の撮影位置とレンズの向きを復元します。聞き取りを先に済ませ、指先をレンズに見立てて、どこからどちらへ向けたか再現してください。</p><details class=\"detail\"><summary>図面を開く ｜ 北矢印とレンズの向き</summary><svg role=\"img\" aria-label=\"右上の北矢印は上向き。北側のカメラから南の小片にレンズを向ける。\" viewBox=\"0 0 320 185\" style=\"display:block;max-width:440px;width:100%;margin:10px auto;background:#fff8e8;border-radius:12px\"><g stroke=\"#dccda9\" stroke-width=\"1\"><path d=\"M10 45H310M10 90H310M10 135H310M80 10V175M160 10V175M240 10V175\"/></g><g fill=\"#143f48\"><path d=\"M276 66V25h-9l11-18 11 18h-9v41Z\"/><rect x=\"92\" y=\"22\" width=\"56\" height=\"25\" rx=\"5\"/><rect x=\"108\" y=\"44\" width=\"24\" height=\"14\" rx=\"3\"/><circle cx=\"100\" cy=\"29\" r=\"4\" fill=\"#ffc652\"/></g><path fill=\"#b3451c\" d=\"M117 63h6v52h9l-12 17-12-17h9Z\"/><path d=\"M96 149l17-12 29 5 4 18-42 6Z\" fill=\"#d48a51\" stroke=\"#61341d\" stroke-width=\"2\"/><g font-size=\"13\" fill=\"#143f48\"><text x=\"20\" y=\"38\">42番</text><text x=\"163\" y=\"37\">北から</text><text x=\"270\" y=\"83\">北</text><text x=\"163\" y=\"111\" fill=\"#a33515\">南を向く</text><text x=\"163\" y=\"156\">小片</text></g></svg><p>青い北矢印で図面の方位を先に確認。赤い矢印は根元で min、先端で nāḥyit。台帳の「撮影位置」には北、「撮影方向」には南と記入します。今度は図を閉じて逆向きに撮る場合を言ってみましょう。</p><details><summary>逆向きなら？</summary><p>南から北へ。min の直後が南、nāḥyit の直後が北です。</p></details></details><p>発掘編57から続く教材用の架空例です。図面と台帳の欄は練習用です。実際の現場では、撮影方向が撮影地点側か視線の先かを記録要領で確認します。会話はカイロ口語で、地域語やノビーン語の作例は含みません。",
+    "partner": "発掘チームの写真記録担当者（架空・撮影方向）",
+    "scene": "写真42番の撮影方向を図面と照合する",
+    "focus": "ittigāh it-taṣwīr（撮影方向）・sahm（矢印）・iš-šamāl（北）・ir-rasm（図面）・fōʔ（上）・kānit（あった）・nāḥya（側）・ṣawwarna（撮った）・min（〜から）・nāḥyit（〜へ）・il-ganūb（南）・ḫāna（欄）",
+    "sources": [
+      [
+        "https://www.qub.ac.uk/sites/uas/UASfilestore/CoAntrim/Filetoupload545565en.pdf#page=16",
+        "Ulster Archaeological Society・写真記録票の撮影位置と視線方向の例"
+      ],
+      [
+        "https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=96",
+        "Zaza-Gain & Cabon・カイロ口語の北と左"
+      ],
+      [
+        "https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=525",
+        "同辞書・南 ganūb"
+      ],
+      [
+        "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html",
+        "東京外国語大学・選択疑問の抑揚"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/instances/068.html",
+        "東京外国語大学・接尾代名詞目的語"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "نراجع اتّجاه التصوير؟",
+        "lat": "nirāgiʕ ittigāh it-taṣwīr?",
+        "ja": "撮影方向を確認しましょうか？",
+        "wg": [
+          "見直す.1複",
+          "方向",
+          "定-撮影"
+        ],
+        "gloss": "見直す.1複 / 方向 / 定-撮影",
+        "memo": "台帳の番号欄から方角欄へ指をずらす。",
+        "note": "ittigāh は方向。最後の h は息だけ。it-taṣwīr の t は冠詞の同化で重ねます。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، نبدأ بالصورة رقم اتنين وأربعين.",
+        "lat": "aywa, nibdaʔ biṣ-ṣūra raʔm itnēn w-arbiʕīn.",
+        "ja": "ええ、42番の写真から始めましょう。",
+        "wg": [
+          "はい",
+          "始める.1複",
+          "〜から-定-写真",
+          "番号",
+          "二",
+          "そして-四十"
+        ],
+        "gloss": "はい / 始める.1複 / 〜から-定-写真 / 番号 / 二 / そして-四十",
+        "memo": "前課で撮り直した方を開く。",
+        "note": "nibdaʔ bi- は「〜から始める」。数字の一の位を先に聞きます。24番と取り違えないようにしましょう。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "فين سهم الشمال في الرسم؟",
+        "lat": "fēn sahm iš-šamāl fi r-rasm?",
+        "ja": "図面の北矢印はどこですか？",
+        "wg": [
+          "どこ",
+          "矢印",
+          "定-北",
+          "〜で",
+          "定-図面"
+        ],
+        "gloss": "どこ / 矢印 / 定-北 / 〜で / 定-図面",
+        "memo": "北を探す前に矢印の根元を探す。",
+        "note": "この課の読みは šamāl「北」。šimāl「左」と書き方が同じなので、母音と場面を一緒に覚えます。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "فوق على اليمين.",
+        "lat": "fōʔ ʕala l-yimīn.",
+        "ja": "右上です。",
+        "wg": [
+          "上",
+          "〜に",
+          "定-右"
+        ],
+        "gloss": "上 / 〜に / 定-右",
+        "memo": "紙の右上に目を移す。",
+        "note": "矢印が印刷された場所の答えです。矢印の先がどちらを向くかは別に見ます。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "والكاميرا كانت فين؟",
+        "lat": "wil-kāmira kānit fēn?",
+        "ja": "では、カメラはどこにありましたか？",
+        "wg": [
+          "そして-定-カメラ",
+          "あった.3女単",
+          "どこ"
+        ],
+        "gloss": "そして-定-カメラ / あった.3女単 / どこ",
+        "memo": "レンズの先を隠し、カメラ本体を見る。",
+        "note": "kānit は女性名詞 kāmira に対応。ここでは撮影時の位置を尋ねています。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "كانت في الناحية الشماليّة.",
+        "lat": "kānit fi n-nāḥya š-šamāliyya.",
+        "ja": "北側にありました。",
+        "wg": [
+          "あった.3女単",
+          "〜に",
+          "定-側",
+          "定-北の.女単"
+        ],
+        "gloss": "あった.3女単 / 〜に / 定-側 / 定-北の.女単",
+        "memo": "撮影位置に丸を描く。",
+        "note": "nāḥya は「側」。後ろの形容詞も女性形で、冠詞の母音が落ちて š が重なります。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني صوّرنا من الشمال؟",
+        "lat": "yaʕni ṣawwarna min iš-šamāl?",
+        "ja": "つまり北から撮ったんですね？",
+        "wg": [
+          "つまり",
+          "撮影した.1複",
+          "〜から",
+          "定-北"
+        ],
+        "gloss": "つまり / 撮影した.1複 / 〜から / 定-北",
+        "memo": "矢印の根元で min と言う。",
+        "note": "ṣawwarna の -na は「私たち」。min は出発点です。北に向けたという意味にはなりません。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "بالظبط، من الشمال ناحية الجنوب.",
+        "lat": "biẓ-ẓabṭ, min iš-šamāl nāḥyit il-ganūb.",
+        "ja": "そのとおり。北から南に向けてです。",
+        "wg": [
+          "そのとおり",
+          "〜から",
+          "定-北",
+          "〜の方へ",
+          "定-南"
+        ],
+        "gloss": "そのとおり / 〜から / 定-北 / 〜の方へ / 定-南",
+        "memo": "根元で北、先端で南と唱える。",
+        "note": "nāḥya の後ろに名詞が来ると nāḥyit。ganūb は最初を g で、最後は b で唇を閉じます。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أكتب الشمال ولّا الجنوب في خانة اتّجاه التصوير؟",
+        "lat": "aktib iš-šamāl walla l-ganūb fi ḫānit ittigāh it-taṣwīr?",
+        "ja": "撮影方向の欄には北と南のどちらを書きますか？",
+        "wg": [
+          "書く.1単",
+          "定-北",
+          "それとも",
+          "定-南",
+          "〜に",
+          "欄.連語形",
+          "方向",
+          "定-撮影"
+        ],
+        "gloss": "書く.1単 / 定-北 / それとも / 定-南 / 〜に / 欄.連語形 / 方向 / 定-撮影",
+        "memo": "欄の見出しを指してから二択で聞く。",
+        "note": "walla の前で上げ、後ろで下げます。ḫānit は欄を表す ḫāna の連語形。台帳ごとに見出しの意味を確かめます。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اكتبي الجنوب، مش الشمال.",
+        "lat": "iktibi l-ganūb, miš iš-šamāl.",
+        "ja": "南と書いてください。北ではありません。",
+        "wg": [
+          "書く.命令女単",
+          "定-南",
+          "否定",
+          "定-北"
+        ],
+        "gloss": "書く.命令女単 / 定-南 / 否定 / 定-北",
+        "memo": "レンズの向きだけを矢印の先に書く。",
+        "note": "女性調査者一人への依頼。ここではレンズを向けた方角を記す欄です。miš の直後が退けた候補です。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "ومكان الكاميرا أكتبه فين؟",
+        "lat": "wi-makān il-kāmira aktibu fēn?",
+        "ja": "カメラの位置はどこに書きますか？",
+        "wg": [
+          "そして-位置",
+          "定-カメラ",
+          "書く.1単-それを",
+          "どこ"
+        ],
+        "gloss": "そして-位置 / 定-カメラ / 書く.1単-それを / どこ",
+        "memo": "カメラの丸に戻り、別の欄を探す。",
+        "note": "aktibu の -u は男性名詞 makān を受けます。女性名詞のカメラそのものを指してはいません。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "في خانة تانية، جنب رقم الصورة.",
+        "lat": "fi ḫāna tānya, gamb raʔm iṣ-ṣūra.",
+        "ja": "写真番号の隣の、別の欄です。",
+        "wg": [
+          "〜に",
+          "欄",
+          "別の.女単",
+          "隣",
+          "番号",
+          "定-写真"
+        ],
+        "gloss": "〜に / 欄 / 別の.女単 / 隣 / 番号 / 定-写真",
+        "memo": "42番の隣に丸を写し、北と書く。",
+        "note": "ḫāna tānya は「別の欄」。この練習用の台帳だけの配置です。",
+        "protagonist": "female",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "撮影方向を確認しましょうか？",
+        "tip": "一の位を先に聞く。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "図面の北矢印はどこですか？",
+        "tip": "印刷位置と向きを区別。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "では、カメラはどこにありましたか？",
+        "tip": "カメラ本体を指す。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "つまり北から撮ったんですね？",
+        "tip": "根元から先へなぞる。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "撮影方向の欄には北と南のどちらを書きますか？",
+        "tip": "採用する候補を聞く。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "カメラの位置はどこに書きますか？",
+        "tip": "番号の隣を指す。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 3,
+        "question": "北矢印が印刷された位置は？",
+        "answers": [
+          "右下",
+          "右上",
+          "左上"
+        ],
+        "correct": 1,
+        "why": "fōʔ が上、il-yimīn が右です。"
+      },
+      {
+        "n": 7,
+        "question": "撮影位置からレンズの先へ順にたどると？",
+        "answers": [
+          "北から南へ",
+          "南から北へ",
+          "北から北へ"
+        ],
+        "correct": 0,
+        "why": "min の後が出発点。nāḥyit の後がレンズの向きです。"
+      },
+      {
+        "n": 9,
+        "question": "この台帳の撮影方向の欄に書くのは？",
+        "answers": [
+          "北",
+          "記入しない",
+          "南"
+        ],
+        "correct": 2,
+        "why": "miš の直後の北は否定されます。撮影地点の側と区別します。"
+      }
+    ]
+  },
+  {
+    "series": "dig",
+    "title": "平面図の縮尺と写真の物差し",
+    "goal": "図上の長さを現地の長さに換算し、写真に写した物差しの長さと別々に伝える。",
+    "pattern": "ʕala l-waraʔ ／ ʕala l-arḍ ／ fi ṣ-ṣūra",
+    "tip": "平面図と記録写真を机に並べた架空の調査会話。縮尺どおりの原図で長さを換算してから、写真に写した物差しの長さを記録します。</p><details class=\"detail\"><summary>図を指でたどる ｜ 3、20、10 のどれを使う？</summary><p>平面図の線は何センチに相当し、写真の物差しは何センチですか？　画面は模式図なので、下の数値を読んで答えます。</p><svg viewBox=\"0 0 320 130\" style=\"display:block;width:100%;max-width:520px;margin:auto\" role=\"img\" aria-label=\"縮尺1対20の平面図には3センチの線。写真には0から10センチの物差し。\"><rect width=\"155\" height=\"130\" rx=\"9\" fill=\"#fff1cf\"/><rect x=\"165\" width=\"155\" height=\"130\" rx=\"9\" fill=\"#dcece7\"/><g text-anchor=\"middle\" fill=\"#193d41\" font-size=\"13\"><text x=\"77\" y=\"22\">平面図　1 : 20</text><text x=\"242\" y=\"22\">記録写真</text><text x=\"77\" y=\"114\">図上 3 cm</text><text x=\"192\" y=\"114\">0</text><text x=\"288\" y=\"114\">10 cm</text></g><path d=\"M24 80V41H130V80\" fill=\"none\" stroke=\"#b28f58\" stroke-width=\"3\" stroke-dasharray=\"4 3\"/><path d=\"M24 80H129M24 71V89M59 71V89M94 71V89M129 71V89\" stroke=\"#a33717\" stroke-width=\"4\"/><path d=\"M203 42Q235 26 279 41L264 58L246 53L232 72Z\" fill=\"#b65f38\" stroke=\"#783b1c\" stroke-width=\"2\"/><path d=\"M213 47Q236 37 269 45\" stroke=\"#f9ce91\" fill=\"none\" stroke-width=\"3\"/><path d=\"M192 85H292\" stroke=\"white\" stroke-width=\"12\"/><path d=\"M192 85H292\" stroke=\"#183439\" stroke-width=\"12\" stroke-dasharray=\"10 10\"/><rect x=\"192\" y=\"79\" width=\"100\" height=\"12\" fill=\"none\" stroke=\"#183439\"/></svg><details><summary>原図の線を換算する</summary><p>一目盛りが現地で20 cm。3 × 20 ＝ 60 cm。sittīn と言ってから、地面を指します。</p></details><details><summary>写真台帳の欄を開く</summary><p>物差しは 10 cm。ʕašara と言って写真番号の横に記入。図の倍率は写真に掛けません。破片の長さはこの会話では未測定です。</p></details></details><p>カイロ口語の教材用作例。新しい文の音声には既存の語をつないだ区切り読みを含みます。実際の撮影許可や記録方法は各調査隊に確認してください。",
+    "partner": "記録担当者（架空・平面図と写真台帳）",
+    "scene": "平面図の縮尺と写真の物差しを区別する",
+    "focus": "miʔyās ir-rasm（図の縮尺）・kull（それぞれ）・santi（センチ）・ʕala l-waraʔ（紙の上）・ʕala l-arḍ（現地で）・ḫaṭṭ（線）・bil-masṭara（定規で）・sittīn（60）・bāyna（見える）・ṣifr（ゼロ）・ṭūl（長さ）・ḫāna tānya（別欄）",
+    "sources": [
+      [
+        "https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=83",
+        "Zaza-Gain・Cabon カイロ口語辞典｜masṭara と rasm（PDF 83・72頁）"
+      ],
+      [
+        "https://portal.guldu.uz/download-edfiles-14078.pdf#page=148",
+        "Field Archaeology p.134｜縮尺1対20の平面図"
+      ],
+      [
+        "https://www.bajr.org/wp-content/uploads/2024/08/Photography-for-Archaeologists-2024.pdf#page=10",
+        "BAJR Photography for Archaeologists｜写真用スケールの長さの記録"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "مقياس الرسم كام؟",
+        "lat": "miʔyās ir-rasm kām?",
+        "ja": "図の縮尺はいくつですか？",
+        "wg": [
+          "縮尺",
+          "定-図",
+          "いくつ"
+        ],
+        "gloss": "縮尺 / 定-図 / いくつ",
+        "memo": "図の隅の比を指す。",
+        "note": "発掘現場の平面図を見ながらの質問。miʔyās の ʔ でいったん声を切ります。ir-rasm の r は重ねて発音。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "كلّ سنتي على الورق بعشرين سنتي على الأرض.",
+        "lat": "kull santi ʕala l-waraʔ bi-ʕišrīn santi ʕala l-arḍ.",
+        "ja": "紙の上の1センチが、現地の20センチに当たります。",
+        "wg": [
+          "各",
+          "センチ",
+          "〜上に",
+          "定-紙",
+          "〜に相当-20",
+          "センチ",
+          "〜上に",
+          "定-地面"
+        ],
+        "gloss": "各 / センチ / 〜上に / 定-紙 / 〜に相当-20 / センチ / 〜上に / 定-地面",
+        "memo": "図の一目盛りを足元の20センチへ広げる。",
+        "note": "kull で一単位ずつ取り出し、bi- で対応する長さを示します。ʕala の後で冠詞の母音が落ちます。arḍ の最後は奥舌も引く ḍ。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أقيس أنهي خط على الورق؟",
+        "lat": "aʔīs anhi ḫaṭṭ ʕala l-waraʔ?",
+        "ja": "紙の上のどの線を測りましょうか？",
+        "wg": [
+          "測る.1単",
+          "どの",
+          "線",
+          "〜上に",
+          "定-紙"
+        ],
+        "gloss": "測る.1単 / どの / 線 / 〜上に / 定-紙",
+        "memo": "二本の候補の間で指を止める。",
+        "note": "anhi の直後に選ぶ対象を置きます。ḫaṭṭ の語末は舌の奥を引いたまま長めに閉じます。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "قيسي الخط ده بالمسطرة.",
+        "lat": "ʔīsi l-ḫaṭṭ da bil-masṭara.",
+        "ja": "この線を定規で測ってください。",
+        "wg": [
+          "測って.命令.女単",
+          "定-線",
+          "この.男",
+          "〜で-定-定規"
+        ],
+        "gloss": "測って.命令.女単 / 定-線 / この.男 / 〜で-定-定規",
+        "memo": "定規のゼロと線の端を重ねる。",
+        "note": "女性一人への指示。ʔīsi の後は l-ḫaṭṭ とつなぎます。bil- はここでは道具を示します。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "تلاتة سنتي على الورق.",
+        "lat": "talāta santi ʕala l-waraʔ.",
+        "ja": "紙の上で3センチです。",
+        "wg": [
+          "3",
+          "センチ",
+          "〜上に",
+          "定-紙"
+        ],
+        "gloss": "3 / センチ / 〜上に / 定-紙",
+        "memo": "指で三つの区間をたどる。",
+        "note": "talāta の t は ḫaṭṭ の ṭ と区別。長い ā を保ち、測った場所を後ろに添えます。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "يعني ستين سنتي على الأرض.",
+        "lat": "yaʕni sittīn santi ʕala l-arḍ.",
+        "ja": "つまり現地では60センチですね。",
+        "wg": [
+          "つまり",
+          "60",
+          "センチ",
+          "〜上に",
+          "定-地面"
+        ],
+        "gloss": "つまり / 60 / センチ / 〜上に / 定-地面",
+        "memo": "20、40、60と三歩で数える。",
+        "note": "sittīn の重なる t と長い ī を聞き取ります。yaʕni の後ろに換算結果を置きます。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "المسطرة باينة في الصورة؟",
+        "lat": "il-masṭara bāyna fi ṣ-ṣūra?",
+        "ja": "写真に物差しは写っていますか？",
+        "wg": [
+          "定-物差し",
+          "見えている.女単",
+          "〜に",
+          "定-写真"
+        ],
+        "gloss": "定-物差し / 見えている.女単 / 〜に / 定-写真",
+        "memo": "視線を平面図から写真の下端へ移す。",
+        "note": "ここからは写し込んだ目盛り付きの物差しです。女性名詞 masṭara に合わせて bāyna。fi の後で冠詞が ṣ に同化します。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، من الصفر لعشرة.",
+        "lat": "aywa, min iṣ-ṣifr li-ʕašara.",
+        "ja": "はい、ゼロから10まで。",
+        "wg": [
+          "はい",
+          "〜から",
+          "定-ゼロ",
+          "〜まで-10"
+        ],
+        "gloss": "はい / 〜から / 定-ゼロ / 〜まで-10",
+        "memo": "目盛りの両端を親指と人差し指で挟む。",
+        "note": "min と li- で範囲を示します。数だけでは単位が分からないので、次に聞き返します。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "عشرة سنتي؟",
+        "lat": "ʕašara santi?",
+        "ja": "10センチですか？",
+        "wg": [
+          "10",
+          "センチ"
+        ],
+        "gloss": "10 / センチ",
+        "memo": "10の横に単位を書き足す。",
+        "note": "ʕ は喉を狭めて声を響かせます。santi まで言って、何の単位で数えたか確認します。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، ده طول المسطرة.",
+        "lat": "aywa, da ṭūl il-masṭara.",
+        "ja": "はい。それが物差しの長さです。",
+        "wg": [
+          "はい",
+          "これ.男",
+          "長さ",
+          "定-物差し"
+        ],
+        "gloss": "はい / これ.男 / 長さ / 定-物差し",
+        "memo": "写真の中の物差しだけを囲む。",
+        "note": "da が受けるのは男性名詞 ṭūl。遺物の実長を答えたわけではありません。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أكتب طول المسطرة فين؟",
+        "lat": "aktib ṭūl il-masṭara fēn?",
+        "ja": "物差しの長さはどこに書きましょうか？",
+        "wg": [
+          "書く.1単",
+          "長さ",
+          "定-物差し",
+          "どこ"
+        ],
+        "gloss": "書く.1単 / 長さ / 定-物差し / どこ",
+        "memo": "写真台帳の空欄で鉛筆を止める。",
+        "note": "記録する内容を先に言い、場所を尋ねる fēn を文末へ。ṭūl の末尾の l に母音を足さないようにします。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "في خانة تانية، جنب رقم الصورة.",
+        "lat": "fi ḫāna tānya, gamb raʔm iṣ-ṣūra.",
+        "ja": "写真番号の隣の別の欄に。",
+        "wg": [
+          "〜に",
+          "欄",
+          "別の.女単",
+          "隣",
+          "番号",
+          "定-写真"
+        ],
+        "gloss": "〜に / 欄 / 別の.女単 / 隣 / 番号 / 定-写真",
+        "memo": "写真番号の横にもう一枠。",
+        "note": "tānya はここでは別の欄を選ぶ意味。gamb は隣。架空の台帳での位置です。",
+        "protagonist": "female",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "図の縮尺はいくつですか？",
+        "tip": "縮尺の比を聞く。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "紙の上のどの線を測りましょうか？",
+        "tip": "線を選び、道具を指定する。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "紙の上で3センチです。",
+        "tip": "3を20倍する。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "写真に物差しは写っていますか？",
+        "tip": "物差しの両端を見る。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "10センチですか？",
+        "tip": "単位と対象を確かめる。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "物差しの長さはどこに書きましょうか？",
+        "tip": "別の欄に分ける。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 1,
+        "question": "紙の上の1センチは現地で何センチ？",
+        "answers": [
+          "10センチ",
+          "20センチ",
+          "60センチ"
+        ],
+        "correct": 1,
+        "why": "bi-ʕišrīn の部分が20。紙から現地への換算です。"
+      },
+      {
+        "n": 5,
+        "question": "換算後の実長は？",
+        "answers": [
+          "3センチ",
+          "10センチ",
+          "60センチ"
+        ],
+        "correct": 2,
+        "why": "sittīn は60。ʕala l-arḍ で現地の長さだと分かります。"
+      },
+      {
+        "n": 9,
+        "question": "いま確認した長さは何の長さ？",
+        "answers": [
+          "物差し",
+          "出土品",
+          "図上の線"
+        ],
+        "correct": 0,
+        "why": "ṭūl の後に il-masṭara が続きます。"
+      }
+    ]
+  },
+  {
+    "series": "dig",
+    "title": "割れ口と推定復元線｜底まで描く？",
+    "goal": "実測図で割れ口の位置を確かめ、推定で補う輪郭と形が分からない底部を言い分ける。",
+    "pattern": "makān il-kasr ／ taʔdīr ／ ma niʕrafš šaklu",
+    "tip": "土器片と図を並べて相談する、カイロ口語の架空会話です。音声は既存の語音をつないだ区切り読みを含みます。</p><details class=\"detail\"><summary>割れ口を探す ｜ A・B・C のどこまで描く？</summary><p>この図では、褐色が現存する破片、破線が推定した輪郭です。実際の調査では各図の凡例を確かめます。</p><svg viewBox=\"0 0 340 196\" style=\"display:block;width:100%;max-width:470px;margin:auto\" role=\"img\" aria-label=\"土器片の模式図。Aは破片の下端のぎざぎざ。Bは外側を下へ延ばす破線。Cは底の空白。\"><rect width=\"340\" height=\"196\" rx=\"12\" fill=\"#f9edda\"/><path d=\"M57 28H283L276 41H65Z\" fill=\"#e2a676\" stroke=\"#6d4029\" stroke-width=\"2\"/><path d=\"M65 41H276L259 88L219 71L205 86L175 70L159 100L116 82L90 104Z\" fill=\"#cd8551\" stroke=\"#713f2b\" stroke-width=\"2\"/><path d=\"M72 54H269M74 60H267\" stroke=\"#ffe3ad\" stroke-width=\"3\"/><path d=\"M90 104L116 82L159 100L175 70L205 86L219 71L259 88\" fill=\"none\" stroke=\"#71321b\" stroke-width=\"4\"/><path d=\"M90 104Q99 127 117 144M259 88Q247 125 223 144\" fill=\"none\" stroke=\"#006c70\" stroke-width=\"3\" stroke-dasharray=\"7 5\"/><path d=\"M38 94H70L89 103M296 124H248M168 172V150\" stroke=\"#223d42\" fill=\"none\"/><g font-size=\"16\" font-weight=\"bold\" fill=\"#163d42\"><text x=\"21\" y=\"99\">A</text><text x=\"301\" y=\"129\">B</text><text x=\"162\" y=\"188\">C</text></g></svg><p>① 割れ口はどれ？　② 仮説はどれ？　③ 形が分からず描かないのは？　先に声で答えましょう。</p><details><summary>答えと根拠</summary><p>A は il-kasr。ギザギザは破片で確かめられます。B は taʔdīr。残った曲線の続きを仮に描きました。C は il-ʔaʕr。底部の資料がないので、平底か丸底かは保留します。</p></details></details><p>",
+    "partner": "実測担当者（架空・土器片と復元図）",
+    "scene": "割れ口と推定復元線を区別し、底を描かない理由を伝える",
+    "focus": "maʕnāh（その意味）・makān il-kasr（割れ口の位置）・bāyin（見える）・it-tāni（もう一つ）・taʔdīr（推定）・in-nāʔiṣ（欠けた）・bi-ḫaṭṭ mitʔaṭṭaʕ（破線で）・iftirāḍ（仮説）・il-ʔaʕr（底）・šaklu（その形）・taḥt ir-rasm（図の下）・miš mawgūd（残っていない）",
+    "sources": [
+      [
+        "https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=411",
+        "Zaza-Gain・Cabon カイロ口語辞典｜ḫaṭṭ と rasm（PDF 411・72頁）"
+      ],
+      [
+        "https://www.archaeologists.net/sites/default/files/2017_CIfA-A5%20pottery%20paper_final_web.pdf",
+        "CIfA 土器実測入門 §3.5・図17｜推定復元部分を破線で示す例"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/card/014.html",
+        "東京外国語大学｜動詞の否定"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "الخطّ ده معناه إيه؟",
+        "lat": "il-ḫaṭṭ da maʕnāh ēh?",
+        "ja": "この線は何を表していますか？",
+        "wg": [
+          "定-線",
+          "この.男",
+          "意味-その",
+          "何"
+        ],
+        "gloss": "定-線 / この.男 / 意味-その / 何",
+        "memo": "まず図のAを指でなぞる。",
+        "note": "線を先に示してから maʕnāh の -h で受け直します。ḫ は喉の奥で息をこすり、ṭṭ は舌の奥も引いて閉鎖を保ちます。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "ده مكان الكسر.",
+        "lat": "da makān il-kasr.",
+        "ja": "割れ口の位置です。",
+        "wg": [
+          "これ.男",
+          "場所",
+          "定-破損"
+        ],
+        "gloss": "これ.男 / 場所 / 定-破損",
+        "memo": "破片のぎざぎざに指を止める。",
+        "note": "makān の後に何の位置かを続けます。kasr の最後は s から r へ母音を足さずに移ります。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "الكسر باين على القطعة؟",
+        "lat": "il-kasr bāyin ʕala l-ʔiṭʕa?",
+        "ja": "破片で割れ口が見えますか？",
+        "wg": [
+          "定-破損",
+          "見える.男単",
+          "〜上に",
+          "定-破片"
+        ],
+        "gloss": "定-破損 / 見える.男単 / 〜上に / 定-破片",
+        "memo": "図と破片を交互に見る。",
+        "note": "bāyin は男性名詞 kasr と一致。ʕala の後で冠詞の母音が落ちます。ʔ で声を切り、ʕ では喉を狭めます。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، بصّي هنا.",
+        "lat": "aywa, buṣṣi hina.",
+        "ja": "はい、ここを見てください。",
+        "wg": [
+          "はい",
+          "見て.命令.女単",
+          "ここ"
+        ],
+        "gloss": "はい / 見て.命令.女単 / ここ",
+        "memo": "左手で図を押さえ右手で現物を指す。",
+        "note": "女性一人への呼びかけ。buṣṣi の ṣṣ は舌の奥を引き、摩擦を長く保ちます。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "والخطّ التاني؟",
+        "lat": "wil-ḫaṭṭ it-tāni?",
+        "ja": "では、もう一本の線は？",
+        "wg": [
+          "そして-定-線",
+          "定-二番目の.男単"
+        ],
+        "gloss": "そして-定-線 / 定-二番目の.男単",
+        "memo": "視線をBに移す。",
+        "note": "最初の質問の後半を省いた聞き返し。tāni の前の冠詞は t に同化します。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "ده تقدير لشكل الجزء الناقص.",
+        "lat": "da taʔdīr li-šakl il-guzʔ in-nāʔiṣ.",
+        "ja": "欠けた部分の形を推定したものです。",
+        "wg": [
+          "これ.男",
+          "推定",
+          "〜について-形",
+          "定-部分",
+          "定-欠けた.男単"
+        ],
+        "gloss": "これ.男 / 推定 / 〜について-形 / 定-部分 / 定-欠けた.男単",
+        "memo": "空中で欠けた輪郭を補う。",
+        "note": "欠けたのは guzʔ。in-nāʔiṣ はこの名詞を修飾します。taʔdīr の語中で一度声を切ります。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني أرسمه بخطّ متقطّع؟",
+        "lat": "yaʕni arsimu bi-ḫaṭṭ mitʔaṭṭaʕ?",
+        "ja": "では、破線で描きましょうか？",
+        "wg": [
+          "つまり",
+          "描く.1単-それを",
+          "〜で-線",
+          "途切れた.男単"
+        ],
+        "gloss": "つまり / 描く.1単-それを / 〜で-線 / 途切れた.男単",
+        "memo": "短い線を描くたびに指を上げる。",
+        "note": "arsim-u の -u は「その形を」。bi- は描き方を示します。mitʔaṭṭaʕ は声を切る ʔ と語末の ʕ を分けます。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، عشان ده افتراض.",
+        "lat": "aywa, ʕašān da iftirāḍ.",
+        "ja": "はい。これは仮説ですから。",
+        "wg": [
+          "はい",
+          "なぜなら",
+          "これ.男",
+          "仮説"
+        ],
+        "gloss": "はい / なぜなら / これ.男 / 仮説",
+        "memo": "Bのそばに小さな疑問符を思い浮かべる。",
+        "note": "ʕašān の後に理由を一文で続けます。破線の意味はこの作例でだけ通用する約束です。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "والقعر شكله واضح؟",
+        "lat": "wil-ʔaʕr šaklu wāḍiḥ?",
+        "ja": "底の形も分かりますか？",
+        "wg": [
+          "そして-定-底",
+          "形-その",
+          "明瞭.男単"
+        ],
+        "gloss": "そして-定-底 / 形-その / 明瞭.男単",
+        "memo": "底にあたる白い部分を見る。",
+        "note": "底を話題にし、šakl-u の -u で受けます。最初の maʕnā-h と同じく「その」の働きです。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لأ، ما نعرفش شكله.",
+        "lat": "laʔ, ma niʕrafš šaklu.",
+        "ja": "いいえ、底の形は分かりません。",
+        "wg": [
+          "いいえ",
+          "否定",
+          "知る.1複-否定",
+          "形-その"
+        ],
+        "gloss": "いいえ / 否定 / 知る.1複-否定 / 形-その",
+        "memo": "白い部分で鉛筆を止める。",
+        "note": "ma と -š が niʕraf を挟みます。その直後の šaklu も š で始まります。語境界で母音を足さずに練習しましょう。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أكتب إيه تحت الرسم؟",
+        "lat": "aktib ēh taḥt ir-rasm?",
+        "ja": "図の下には何と書きましょうか？",
+        "wg": [
+          "書く.1単",
+          "何",
+          "下",
+          "定-図"
+        ],
+        "gloss": "書く.1単 / 何 / 下 / 定-図",
+        "memo": "鉛筆を図の下に運ぶ。",
+        "note": "書く内容を ēh で尋ねます。ir-rasm では冠詞が r に同化し、語末の m は唇を閉じて終えます。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اكتبي إنّ القعر مش موجود.",
+        "lat": "iktibi inn il-ʔaʕr miš mawgūd.",
+        "ja": "底部が残っていないと書いてください。",
+        "wg": [
+          "書いて.命令.女単",
+          "〜と",
+          "定-底",
+          "否定",
+          "存在する.男単"
+        ],
+        "gloss": "書いて.命令.女単 / 〜と / 定-底 / 否定 / 存在する.男単",
+        "memo": "底の輪郭は描かずに注記する。",
+        "note": "この資料には底が残っていないという報告です。元の器に底がなかったとは言えません。第10声の「形が分からない」と区別します。",
+        "protagonist": "female",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "この線は何を表していますか？",
+        "tip": "Aを指し、どの位置か聞く。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "破片で割れ口が見えますか？",
+        "tip": "現物で確かめる。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "では、もう一本の線は？",
+        "tip": "Bの根拠を聞く。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "では、破線で描きましょうか？",
+        "tip": "破線にする理由を言う。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "底の形も分かりますか？",
+        "tip": "Cの形は分かる？"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "図の下には何と書きましょうか？",
+        "tip": "残存状況を注記する。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 1,
+        "question": "最初の線が示すのは？",
+        "answers": [
+          "推定した輪郭",
+          "割れ口の位置",
+          "底の幅"
+        ],
+        "correct": 1,
+        "why": "makān il-kasr は破片で確認できる位置です。"
+      },
+      {
+        "n": 5,
+        "question": "もう一本は何を表す？",
+        "answers": [
+          "欠損部の形の推定",
+          "底部の実測値",
+          "写真の縮尺"
+        ],
+        "correct": 0,
+        "why": "taʔdīr と in-nāʔiṣ を組にして聞きます。"
+      },
+      {
+        "n": 11,
+        "question": "図の下に書くのは？",
+        "answers": [
+          "底は丸い",
+          "底は平ら",
+          "底部は残存しない"
+        ],
+        "correct": 2,
+        "why": "miš mawgūd は底部の不在。形は決められません。"
+      }
+    ]
+  },
+  {
+    "series": "dig",
+    "title": "図面の訂正｜幅の数字を直す理由",
+    "goal": "実測値と転記した値を比べ、どこを何に直すのか、理由と日付をどう記すか確かめる。",
+    "pattern": "aʕaddil ēh ／ tamānya badal sitta ／ il-ʔiyās ṣaḥḥ",
+    "tip": "実測表から図に数値を転記した記録係と担当者の会話です。単位は cm。訂正する前に、左右の図を指さして、食い違う値を一つ探しましょう。</p>\n<details class=\"detail\"><summary>図で照合 ｜ 測り直す？　数字を直す？</summary>\n<svg role=\"img\" aria-label=\"実測表の幅は8、長さは12。図の幅は6、長さは12。単位はセンチメートル。\" viewBox=\"0 0 344 198\" style=\"display:block;max-width:490px;width:100%;margin:auto\">\n<rect width=\"344\" height=\"198\" rx=\"12\" fill=\"#faf3df\"/><path fill=\"#fffcf5\" stroke=\"#ccb99b\" d=\"M12 54h141v99H12Z\"/><path d=\"M12 103h141M85 54v99\" stroke=\"#ccb99b\"/>\n<path fill=\"#dd9865\" stroke=\"#713e2f\" stroke-width=\"2\" d=\"M208 52l54 1 14 12-1 80-8 10-55-1-5-28Z\"/><path d=\"M213 63l31 1 11 8-5 12 12 20M212 135l22-4 13 11\" stroke=\"#f4cf97\" fill=\"none\" stroke-width=\"3\"/>\n<path d=\"M207 163v16m0-8h69m0-8v16M284 52h16m-8 0v103m-8 0h16\" fill=\"none\" stroke=\"#164d54\" stroke-width=\"2\"/>\n<g text-anchor=\"middle\" font-size=\"15\" fill=\"#153f45\"><text x=\"83\" y=\"31\">実測表（cm）</text><text x=\"246\" y=\"31\">図の下書き</text><text x=\"49\" y=\"84\">幅</text><text x=\"49\" y=\"134\">長さ</text><g font-size=\"18\" font-weight=\"bold\"><text x=\"119\" y=\"84\">8</text><text x=\"119\" y=\"134\">12</text><text x=\"316\" y=\"110\">12</text><text x=\"242\" y=\"191\">6</text></g></g></svg>\n<p>両手で幅を示し、担当者の指示を声に出してから、答えを一つずつ開きます。</p>\n<details><summary>① 「幅だけ」と答えられたら？</summary><p>横の6を直します。両方で一致する縦の12はそのまま。第4声で bass の直前の語を聞きます。</p></details>\n<details><summary>② 6と8、どちらを先に言う？</summary><p>第6声では「8、代わりに、6」の順。badal の前を新しい値として、横の寸法線を指でたどります。</p></details>\n<details><summary>③ 備考に「測定ミス」と書く？</summary><p>第8声では測定は正しいと答えています。この例の記入は「幅の転記誤り。図の6を実測表の8に訂正。訂正日を併記」。資料間の違いだけで原因は決められません。</p></details></details><p>カイロ口語の架空の作例です。図は模式図で、数値と記入方法は練習用です。実際の記録では所属する調査隊の手順を確認してください。音声は既存の語音をつないだ区切り読みです。",
+    "partner": "実測担当者（架空・図面の訂正）",
+    "scene": "実測表と図の下書きを照合し、数値の訂正理由を記録する。",
+    "focus": "aʕaddil（直す）・rasma（一枚の図）・raʔm（数字）・ʕarḍ（幅）・ṭūl（長さ）・badal（～の代わりに）・ʔiyās（測定）・ṣaḥḥ（正しい）・ġalaṭ（誤り）・sabab（理由）・mulāḥẓāt（備考）・tārīḫ it-taʕdīl（訂正日）",
+    "sources": [
+      [
+        "https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=72",
+        "Zaza-Gain・Cabon カイロ口語辞典｜rasm と rasma（PDF 72頁）、幅（116頁）"
+      ],
+      [
+        "https://historicengland.org.uk/content/docs/research/historic-england-archaeological-recording-manual-2018#page=133",
+        "Historic England 発掘記録マニュアル｜図面を調査記録として扱う背景"
+      ],
+      [
+        "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html",
+        "東京外国語大学｜疑問文と選択疑問"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "أعدّل إيه في الرسمة؟",
+        "lat": "aʕaddil ēh fi r-rasma?",
+        "ja": "図のどこを直せばいいですか。",
+        "wg": [
+          "直す.1単",
+          "何",
+          "～で",
+          "定・図"
+        ],
+        "gloss": "直す.1単 / 何 / ～で / 定・図",
+        "memo": "図を一周指で囲み、ēh で手を止める。",
+        "note": "一枚の具体的な図は rasma。fi の後で冠詞の母音が落ち、l が r に同化します。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "عدّلي رقم العرض.",
+        "lat": "ʕaddili raʔm il-ʕarḍ.",
+        "ja": "幅の数値を直してください。",
+        "wg": [
+          "直して.女単",
+          "数字",
+          "定・幅"
+        ],
+        "gloss": "直して.女単 / 数字 / 定・幅",
+        "memo": "左右に指を開いて横幅を示す。",
+        "note": "女性の記録係に頼むので語末に -i。raʔm の中央で声門を閉じ、ʕarḍ の語頭では喉を狭めて声を出します。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "العرض ولّا الطول؟",
+        "lat": "il-ʕarḍ walla ṭ-ṭūl?",
+        "ja": "幅ですか、それとも長さですか。",
+        "wg": [
+          "定・幅",
+          "それとも",
+          "定・長さ"
+        ],
+        "gloss": "定・幅 / それとも / 定・長さ",
+        "memo": "横へ指を動かし、walla で縦へ切り替える。",
+        "note": "この図では横が幅。長さの ṭ は舌の奥も引き、定冠詞と一続きに発音します。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "العرض بسّ. الطول صحّ.",
+        "lat": "il-ʕarḍ bass. iṭ-ṭūl ṣaḥḥ.",
+        "ja": "幅だけです。長さは合っています。",
+        "wg": [
+          "定・幅",
+          "だけ",
+          "定・長さ",
+          "正しい"
+        ],
+        "gloss": "定・幅 / だけ / 定・長さ / 正しい",
+        "memo": "幅に丸、長さにチェック。",
+        "note": "名詞の後の bass が訂正対象を一つに絞ります。次の文はひと息おいて始めます。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أكتب كام؟",
+        "lat": "aktib kām?",
+        "ja": "いくつと書けばいいですか。",
+        "wg": [
+          "書く.1単",
+          "いくつ"
+        ],
+        "gloss": "書く.1単 / いくつ",
+        "memo": "記入欄に数字の空席を一つ作る。",
+        "note": "何を直すかは ēh、数値を聞くなら kām。単位を共有している場面です。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اكتبي تمانية بدل ستّة.",
+        "lat": "iktibi tamānya badal sitta.",
+        "ja": "6の代わりに8と書いてください。",
+        "wg": [
+          "書いて.女単",
+          "八",
+          "～の代わりに",
+          "六"
+        ],
+        "gloss": "書いて.女単 / 八 / ～の代わりに / 六",
+        "memo": "新しい数字を先に言い、古い数字を後ろに置く。",
+        "note": "badal の直後は取り替えられる値。数字を二つ聞いたら、前の値を復唱します。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "ليه؟ القياس غلط؟",
+        "lat": "lēh? il-ʔiyās ġalaṭ?",
+        "ja": "どうしてですか。測定が間違っていたのですか。",
+        "wg": [
+          "なぜ",
+          "定・測定",
+          "間違い"
+        ],
+        "gloss": "なぜ / 定・測定 / 間違い",
+        "memo": "測った手と書いた手を分けて考える。",
+        "note": "lēh で理由を求めます。次の問いは測定ミスの可能性を出しただけで、まだ判断していません。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لأ، القياس صحّ. الرقم في الرسمة غلط.",
+        "lat": "laʔ, il-ʔiyās ṣaḥḥ. ir-raʔm fi r-rasma ġalaṭ.",
+        "ja": "いいえ、測定は合っています。図の数字が違います。",
+        "wg": [
+          "いいえ",
+          "定・測定",
+          "正しい",
+          "定・数字",
+          "～で",
+          "定・図",
+          "間違い"
+        ],
+        "gloss": "いいえ / 定・測定 / 正しい / 定・数字 / ～で / 定・図 / 間違い",
+        "memo": "物差しにチェック、図の数字に丸。",
+        "note": "ṣaḥḥ と ġalaṭ がどの名詞に対応するか聞き取ります。ġ は喉の奥で声を伴う摩擦音です。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أكتب السبب فين؟",
+        "lat": "aktib is-sabab fēn?",
+        "ja": "理由はどこに書けばいいですか。",
+        "wg": [
+          "書く.1単",
+          "定・理由",
+          "どこ"
+        ],
+        "gloss": "書く.1単 / 定・理由 / どこ",
+        "memo": "ノートの欄を指して最後に fēn。",
+        "note": "理由そのものを聞く lēh と、書く場所を聞く fēn を区別します。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "في الملاحظات.",
+        "lat": "fi l-mulāḥẓāt.",
+        "ja": "備考欄に。",
+        "wg": [
+          "～に",
+          "定・備考"
+        ],
+        "gloss": "～に / 定・備考",
+        "memo": "余白に小さなメモを描く。",
+        "note": "共有済みの動作は省略。m の前では定冠詞の l が聞こえます。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "والتاريخ؟",
+        "lat": "wit-tārīḫ?",
+        "ja": "それから日付は？",
+        "wg": [
+          "それと・定・日付"
+        ],
+        "gloss": "それと・定・日付",
+        "memo": "備考の横にカレンダーを描く。",
+        "note": "接続の wi- と定冠詞がつながり、後続の t が長く聞こえます。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اكتبي تاريخ التعديل كمان.",
+        "lat": "iktibi tārīḫ it-taʕdīl kamān.",
+        "ja": "訂正した日付も書いてください。",
+        "wg": [
+          "書いて.女単",
+          "日付",
+          "定・訂正",
+          "～も"
+        ],
+        "gloss": "書いて.女単 / 日付 / 定・訂正 / ～も",
+        "memo": "測った日と直した日を別の丸で囲む。",
+        "note": "tārīḫ の次で何の日付かを指定。kamān はここでは項目の追加を表します。",
+        "protagonist": "female",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "図のどこを直せばいいですか。",
+        "tip": "自分の作業を相談する形で、何を直すか聞く。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "幅ですか、それとも長さですか。",
+        "tip": "幅と長さの間に walla。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "いくつと書けばいいですか。",
+        "tip": "数値を尋ねる一語を文末に。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "どうしてですか。測定が間違っていたのですか。",
+        "tip": "まず理由を聞き、測定ミスかを確かめる。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "理由はどこに書けばいいですか。",
+        "tip": "記載場所を fēn で聞く。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "それから日付は？",
+        "tip": "日付も必要か、短く付け加える。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 3,
+        "question": "直すのはどの数値？",
+        "answers": [
+          "長さだけ",
+          "幅だけ",
+          "幅と長さの両方"
+        ],
+        "correct": 1,
+        "why": "bass の前は il-ʕarḍ。長さは ṣaḥḥ と聞こえます。"
+      },
+      {
+        "n": 5,
+        "question": "古い値をどの値に直す？",
+        "answers": [
+          "6を8に",
+          "8を6に",
+          "12を8に"
+        ],
+        "correct": 0,
+        "why": "badal の後は旧値の sitta。新しい値は tamānya です。"
+      },
+      {
+        "n": 7,
+        "question": "担当者によると何が間違っていますか？",
+        "answers": [
+          "測った値",
+          "測った日",
+          "図に書いた数字"
+        ],
+        "correct": 2,
+        "why": "il-ʔiyās は ṣaḥḥ、図の ir-raʔm は ġalaṭ です。"
+      }
+    ]
+  },
+  {
+    "series": "dig",
+    "title": "図面の引き継ぎ｜訂正後の版だけを送る",
+    "goal": "幅の数字で旧版と訂正版を見分け、保存する目的と送付対象を確認する。",
+    "pattern": "ʔabl it-taʕdīl ↔ baʕd it-taʕdīl ／ in-nusḫa l-gidīda bass",
+    "tip": "第61課で、幅の転記を6から8に直しました。図の形も長さも同じです。二枚を見分け、記録係としてどちらを残し、どちらを送るか決めましょう。ʔabl と baʕd の後ろはどちらも名詞 it-taʕdīl「訂正」です。</p>\n<details class=\"detail\"><summary>図面の引き継ぎ ｜ 封筒に入れるのは A と B のどちら？</summary>\n<svg viewBox=\"0 0 340 185\" style=\"display:block;width:100%;max-width:510px;margin:auto\" role=\"img\" aria-label=\"架空の図面。Aの幅は8、Bの幅は6、長さはどちらも12。単位はセンチメートル。\">\n<rect width=\"340\" height=\"185\" rx=\"12\" fill=\"#e4edea\"/>\n<g stroke=\"#aac4be\" fill=\"#fffef7\"><rect x=\"10\" y=\"10\" width=\"155\" height=\"165\" rx=\"6\"/><rect x=\"175\" y=\"10\" width=\"155\" height=\"165\" rx=\"6\"/></g>\n<g fill=\"#153f49\" font-size=\"16\" font-weight=\"bold\"><text x=\"21\" y=\"32\">A</text><text x=\"186\" y=\"32\">B</text></g>\n<g transform=\"translate(0 0)\" text-anchor=\"middle\" fill=\"#193e45\" font-size=\"13\"><path fill=\"#e4c99a\" stroke=\"#674a34\" stroke-width=\"2\" d=\"M42 55H106V151H42Z\"/><path d=\"M50 62H98V144H50ZM54 71L78 89 67 123 91 141M78 89L97 82M67 123L50 133\" fill=\"none\" stroke=\"#937149\" stroke-width=\"1.7\"/><path d=\"M42 37V48M42 43H106M106 37V48M119 55H130M124 55V151M119 151H130\" fill=\"none\" stroke=\"#133e47\" stroke-width=\"1.6\"/><rect x=\"54\" y=\"15\" width=\"40\" height=\"23\" rx=\"6\" fill=\"#075d59\"/><text x=\"74\" y=\"32\" fill=\"white\" font-weight=\"bold\" font-size=\"18\">8</text><text x=\"141\" y=\"108\">12</text><text x=\"141\" y=\"165\">cm</text></g><g transform=\"translate(165 0)\" text-anchor=\"middle\" fill=\"#193e45\" font-size=\"13\"><path fill=\"#e4c99a\" stroke=\"#674a34\" stroke-width=\"2\" d=\"M42 55H106V151H42Z\"/><path d=\"M50 62H98V144H50ZM54 71L78 89 67 123 91 141M78 89L97 82M67 123L50 133\" fill=\"none\" stroke=\"#937149\" stroke-width=\"1.7\"/><path d=\"M42 37V48M42 43H106M106 37V48M119 55H130M124 55V151M119 151H130\" fill=\"none\" stroke=\"#133e47\" stroke-width=\"1.6\"/><rect x=\"54\" y=\"15\" width=\"40\" height=\"23\" rx=\"6\" fill=\"#075d59\"/><text x=\"74\" y=\"32\" fill=\"white\" font-weight=\"bold\" font-size=\"18\">6</text><text x=\"141\" y=\"108\">12</text><text x=\"141\" y=\"165\">cm</text></g></svg><p>第4・6発話を聞いて図を選び、送付前に第11発話を声に出します。</p><details><summary>A を送る</summary><p>正解。幅が8の A が訂正後です。ラベルの最初は baʕd。旧版も残す理由は第8発話で確かめましょう。</p></details><details><summary>B を送る</summary><p>B は幅が6の旧版です。第10発話の ʔabl を聞き直し、旧版に「訂正前」と記して照合用に残しましょう。</p></details><details><summary>二枚とも送る</summary><p>第11発話の末尾は bass「だけ」。二枚を保管しても、送るのは新版一枚です。</p></details></details><p>架空の発掘班でのカイロ口語の教材用作例です。図は模式図です。実際の保存・送付方法は所属する調査班に確認してください。音声は既存の語音をつないだ区切り読みです。",
+    "partner": "発掘班の実測担当者（架空・図面の引き継ぎ）",
+    "scene": "記録係が訂正前後の図面を手に、ラベルの文言と次の班に送る版を確認する。",
+    "focus": "nibʕat（送ろうか）・anhi nusḫa（どの版）・rasma（一枚の図）・l-gidīda（新しい）・l-ʔadīma（古い）・ʔabl（前）・baʕd（後）・it-taʕdīl（訂正）・fīha（その中に）・aḫallīha（取っておく）・ʕašān il-murāgʕa（照合のため）・ʕalēha（その上に）",
+    "sources": [
+      [
+        "https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=72",
+        "Zaza-Gain・Cabon カイロ口語辞典｜rasm と rasma（項目339）"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/card/085.html",
+        "東京外国語大学｜前と後を表す前置詞"
+      ],
+      [
+        "https://archaeologydataservice.ac.uk/help-guidance/how-to-prepare-data/file-naming-and-versioning/",
+        "Archaeology Data Service｜ファイル名と版管理"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "نبعت أنهي نسخة من الرسمة؟",
+        "lat": "nibʕat anhi nusḫa min ir-rasma?",
+        "ja": "図面のどちらの版を送りましょうか。",
+        "wg": [
+          "送る・私たち",
+          "どの",
+          "版",
+          "～の",
+          "定・図"
+        ],
+        "gloss": "送る・私たち / どの / 版 / ～の / 定・図",
+        "memo": "二枚の図を並べて anhi、封筒を指して nibʕat。",
+        "note": "nusḫa は一部の写し。ここでは訂正前後の版を指す。rasma は一枚の図。班として何を送るか相談する。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "النسخة الجديدة.",
+        "lat": "in-nusḫa l-gidīda.",
+        "ja": "新しい版です。",
+        "wg": [
+          "定・版",
+          "定・新しい・女単"
+        ],
+        "gloss": "定・版 / 定・新しい・女単",
+        "memo": "新しい版に丸い印。語尾の a を二度聞く。",
+        "note": "女性名詞 nusḫa に形容詞 gidīda を合わせる。語頭の n は定冠詞と重なる。後ろの冠詞は母音が落ちる読み。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "دي اللي بعد التعديل؟",
+        "lat": "di illi baʕd it-taʕdīl?",
+        "ja": "これが訂正後のものですか。",
+        "wg": [
+          "これ・女単",
+          "～のもの",
+          "後",
+          "定・訂正"
+        ],
+        "gloss": "これ・女単 / ～のもの / 後 / 定・訂正",
+        "memo": "訂正の時点から右へ一歩進む。",
+        "note": "di で手元の一枚を示し、illi 以下でどの版かを確かめる。baʕd の ʕ は喉を狭めて有声で。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، العرض فيها تمانية.",
+        "lat": "aywa, il-ʕarḍ fīha tamānya.",
+        "ja": "ええ、そちらでは幅が8です。",
+        "wg": [
+          "はい",
+          "定・幅",
+          "その中で・女単",
+          "八"
+        ],
+        "gloss": "はい / 定・幅 / その中で・女単 / 八",
+        "memo": "新しい図の横の寸法線をなぞって8。",
+        "note": "fīha の -ha は版を指す。単位は前課と同じセンチメートルで、この会話では省略。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "والنسخة القديمة؟",
+        "lat": "win-nusḫa l-ʔadīma?",
+        "ja": "では古い版は？",
+        "wg": [
+          "では・定・版",
+          "定・古い・女単"
+        ],
+        "gloss": "では・定・版 / 定・古い・女単",
+        "memo": "もう一枚へ指を戻す。",
+        "note": "wi- と冠詞が続く。ʔadīma の ق はここでは声門閉鎖音。アインとは区別する。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "العرض فيها ستة.",
+        "lat": "il-ʕarḍ fīha sitta.",
+        "ja": "そちらでは幅が6です。",
+        "wg": [
+          "定・幅",
+          "その中で・女単",
+          "六"
+        ],
+        "gloss": "定・幅 / その中で・女単 / 六",
+        "memo": "同じ横の寸法線でも、古い方は6。",
+        "note": "sitta の t を一拍分閉じる。指す版が変わったので、同じ fīha でも旧版のこと。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أخلّيها؟",
+        "lat": "aḫallīha?",
+        "ja": "これは取っておきますか。",
+        "wg": [
+          "残す・私・それを"
+        ],
+        "gloss": "残す・私・それを",
+        "memo": "旧版を手元に引き寄せる。",
+        "note": "いま話題の古い版を -ha で受ける。自分がすることを短く相談する。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، عشان المراجعة.",
+        "lat": "aywa, ʕašān il-murāgʕa.",
+        "ja": "はい、照合のために。",
+        "wg": [
+          "はい",
+          "～のため",
+          "定・照合"
+        ],
+        "gloss": "はい / ～のため / 定・照合",
+        "memo": "二枚を重ね、違う数字を透かして見る。",
+        "note": "ʕašān の後ろに目的を表す名詞を置く。保管の目的を答えている。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أكتب عليها إيه؟",
+        "lat": "aktib ʕalēha ēh?",
+        "ja": "これに何と書きますか。",
+        "wg": [
+          "書く・私",
+          "その上に・女単",
+          "何"
+        ],
+        "gloss": "書く・私 / その上に・女単 / 何",
+        "memo": "旧版のラベルにペン先を置き、ēh で止める。",
+        "note": "図そのものの内容を示す fīha と、ラベルを付ける面を示す ʕalēha を使い分ける。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اكتبي عليها قبل التعديل.",
+        "lat": "iktibi ʕalēha ʔabl it-taʕdīl.",
+        "ja": "「訂正前」と書いてください。",
+        "wg": [
+          "書いて・女単",
+          "その上に・女単",
+          "前",
+          "定・訂正"
+        ],
+        "gloss": "書いて・女単 / その上に・女単 / 前 / 定・訂正",
+        "memo": "訂正の時点より左に旧版を置く。",
+        "note": "女性の記録係に依頼。ʔabl の ʔ は声を一度止める。二つの版で共通する it-taʕdīl の直前に注目。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني أبعت النسخة الجديدة بسّ؟",
+        "lat": "yaʕni abʕat in-nusḫa l-gidīda bass?",
+        "ja": "つまり、私が送るのは新版だけですね。",
+        "wg": [
+          "つまり",
+          "送る・私",
+          "定・版",
+          "定・新しい・女単",
+          "だけ"
+        ],
+        "gloss": "つまり / 送る・私 / 定・版 / 定・新しい・女単 / だけ",
+        "memo": "封筒に一枚だけ滑り込ませ、bass で閉じる。",
+        "note": "班で相談した nibʕat から自分が担当する abʕat へ。文末の bass で送付対象を絞る。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، واكتبي عليها بعد التعديل.",
+        "lat": "aywa, w-iktibi ʕalēha baʕd it-taʕdīl.",
+        "ja": "はい、それに「訂正後」と書いてください。",
+        "wg": [
+          "はい",
+          "そして・書いて・女単",
+          "その上に・女単",
+          "後",
+          "定・訂正"
+        ],
+        "gloss": "はい / そして・書いて・女単 / その上に・女単 / 後 / 定・訂正",
+        "memo": "新しい版のラベルを最後に読み上げる。",
+        "note": "直前に話題が新版に移ったので -ha は新版。担当者が求めたのはラベルの追記。",
+        "protagonist": "female",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "図面のどちらの版を送りましょうか。",
+        "tip": "班で決めるので nibʕat。選択は anhi で。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "これが訂正後のものですか。",
+        "tip": "訂正後を指す baʕd と女性形の di。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "では古い版は？",
+        "tip": "語頭に wi- を添えて旧版を話題に。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "これは取っておきますか。",
+        "tip": "取っておく対象を -ha にまとめる。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "これに何と書きますか。",
+        "tip": "何を書くかは最後に ēh。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "つまり、私が送るのは新版だけですね。",
+        "tip": "自分の担当は abʕat。最後に bass。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 3,
+        "question": "訂正後の図の幅は？",
+        "answers": [
+          "6 cm",
+          "8 cm",
+          "12 cm"
+        ],
+        "correct": 1,
+        "why": "幅 il-ʕarḍ に続く tamānya は8。単位は図の cm です。"
+      },
+      {
+        "n": 7,
+        "question": "旧版を残す理由は？",
+        "answers": [
+          "照合に使うため",
+          "送付するため",
+          "印刷するため"
+        ],
+        "correct": 0,
+        "why": "ʕašān に続く il-murāgʕa が目的です。"
+      },
+      {
+        "n": 11,
+        "question": "送る図に付けるラベルは？",
+        "answers": [
+          "訂正前",
+          "照合中",
+          "訂正後"
+        ],
+        "correct": 2,
+        "why": "baʕd が「後」。訂正前の ʔabl と区別します。"
+      }
+    ]
+  },
+  {
+    "series": "dig",
+    "title": "図面の受領｜番号と訂正日を読み返す",
+    "goal": "幅と図面番号を区別し、受領日と訂正日のどちらを記録するか確かめて復唱する。",
+    "pattern": "raʔmaha kām? ／ tārīḫ ēh? ／ it-taʕdīl kān imta?",
+    "tip": "前課で送った訂正版が届きました。記録係は右上の番号を読むつもりで、横幅の 8 を読んでしまいます。訂正を聞いてから、受領日とは別に訂正日を尋ねます。</p><details class=\"detail\"><summary>受領した図を照合 ｜ 4つの数字を指でたどる</summary><svg viewBox=\"0 0 324 172\" style=\"max-width:485px\" width=\"100%\" role=\"img\" aria-label=\"練習用図面。右上に番号10、断面の幅8センチ、訂正は1月7日、受領は1月9日。\"><rect x=\"4\" y=\"4\" width=\"316\" height=\"164\" rx=\"8\" fill=\"#fff9e9\" stroke=\"#956d46\"/><rect x=\"199\" y=\"14\" width=\"108\" height=\"36\" rx=\"4\" fill=\"#153f52\"/><text x=\"253\" y=\"37\" font-size=\"14\" text-anchor=\"middle\" fill=\"white\">図面 No. 10</text><path d=\"M65 51H121V135H65Z\" stroke=\"#8d5133\" stroke-width=\"2\" fill=\"#efb880\"/><path d=\"M72 57H114V129H72ZM76 66L96 82 87 111 108 127M96 82L114 76M87 111L72 120M65 47V34M121 47V34M65 41H121M72 37L65 41 72 45M114 37L121 41 114 45\" fill=\"none\" stroke=\"#8d5133\" stroke-width=\"1.6\"/><text x=\"93\" y=\"31\" text-anchor=\"middle\" fill=\"#7c3b23\" font-size=\"14\">幅 8 cm</text><g fill=\"#115e59\" font-size=\"13\"><path d=\"M197 69H307M197 100H307M197 131H307\" stroke=\"#799995\"/><text x=\"202\" y=\"90\">訂正　1月7日</text><text x=\"202\" y=\"121\">受領　1月9日</text></g><text x=\"94\" y=\"153\" text-anchor=\"middle\" font-size=\"12\" fill=\"#7c3b23\">訂正版 A</text></svg><p>横に広げる指は幅、右上を指す指は番号。鉛筆で直してから、手で受け取る順に日付を覚えます。図を閉じ、番号と訂正日だけを声に出しましょう。</p></details><p>カイロ口語による架空の発掘班の作例。図・数値・日付・記録様式は練習用です。音声は既存の語音をつないだ区切り読みです。",
+    "partner": "発掘班の実測担当者（架空・受領照合）",
+    "scene": "図面を受け取った女性記録係が男性の実測担当者と数字を照合する。",
+    "focus": "arāgiʕ（照合する）・maʕāk（あなたと）・raʔmaha（その番号）・il-ʕarḍ（幅）・ʕašara（十）・maẓbūṭ（正確な）・tārīḫ ēh（何の日付）・istilām（受領）・kān imta（いつだったか）・sabʕa（七）・yanāyir（一月）・kida ṣaḥḥ（これで合っている）",
+    "sources": [
+      [
+        "https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=72",
+        "Zaza-Gain・Cabon カイロ口語辞典｜図・番号・日付（PDF 72、73、13頁）"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/card/005.html",
+        "東京外国語大学｜エジプトのアラビア語・疑問文"
+      ],
+      [
+        "https://archaeologydataservice.ac.uk/help-guidance/how-to-prepare-data/file-naming-and-versioning/",
+        "Archaeology Data Service｜版とファイルの識別"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "ممكن أراجع معاك رقم الرسمة؟",
+        "lat": "mumkin arāgiʕ maʕāk raʔm ir-rasma?",
+        "ja": "図面の番号を一緒に確認してもいいですか。",
+        "wg": [
+          "可能",
+          "照合する・私",
+          "あなたと・男単",
+          "番号",
+          "定・図面"
+        ],
+        "gloss": "可能 / 照合する・私 / あなたと・男単 / 番号 / 定・図面",
+        "memo": "受領した紙と台帳を寄せて maʕāk。",
+        "note": "男性の実測担当者に照合を依頼する。raʔm の ʔ は ق、arāgiʕ の最後は喉を狭める ʕ。ir-rasma は定冠詞の l が r に同化する。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، رقمها كام؟",
+        "lat": "aywa, raʔmaha kām?",
+        "ja": "ええ、何番ですか。",
+        "wg": [
+          "はい",
+          "番号・その",
+          "いくつ"
+        ],
+        "gloss": "はい / 番号・その / いくつ",
+        "memo": "図の隅を指して kām。",
+        "note": "raʔmaha の -ha は女性名詞 rasma を指す。番号の値を文末の kām で聞く。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "الرسمة رقم تمانية؟",
+        "lat": "ir-rasma raʔm tamānya?",
+        "ja": "図面は8番ですか。",
+        "wg": [
+          "定・図面",
+          "番号",
+          "八"
+        ],
+        "gloss": "定・図面 / 番号 / 八",
+        "memo": "目に入った 8 を疑問の調子で読む。",
+        "note": "記録係は寸法の数字を読みかけている。ここではまだ番号を確定しない。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لأ، العرض تمانية. الرسمة رقم عشرة.",
+        "lat": "laʔ, il-ʕarḍ tamānya. ir-rasma raʔm ʕašara.",
+        "ja": "いいえ、8は幅です。図面は10番です。",
+        "wg": [
+          "いいえ",
+          "定・幅",
+          "八",
+          "定・図面",
+          "番号",
+          "十"
+        ],
+        "gloss": "いいえ / 定・幅 / 八 / 定・図面 / 番号 / 十",
+        "memo": "横幅に沿って 8、紙の隅で 10。",
+        "note": "il-ʕarḍ「幅」と ʕašara「十」はどちらも ʕ を含む。図の幅の単位は cm。発話では省略している。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "رقم عشرة، صحّ؟",
+        "lat": "raʔm ʕašara, ṣaḥḥ?",
+        "ja": "10番で合っていますね。",
+        "wg": [
+          "番号",
+          "十",
+          "正しい"
+        ],
+        "gloss": "番号 / 十 / 正しい",
+        "memo": "紙の隅に指を留めて ṣaḥḥ。",
+        "note": "訂正された数字だけを復唱する。ṣ は強調音、語末の ḥḥ は重ねたまま息を通す。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، مظبوط.",
+        "lat": "aywa, maẓbūṭ.",
+        "ja": "ええ、そのとおりです。",
+        "wg": [
+          "はい",
+          "正確な"
+        ],
+        "gloss": "はい / 正確な",
+        "memo": "番号欄に一つチェックを入れる。",
+        "note": "肯定は直前の番号について。日付の確認はまだ残っている。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "التاريخ ده تاريخ إيه؟",
+        "lat": "it-tārīḫ da tārīḫ ēh?",
+        "ja": "この日付は何の日付ですか。",
+        "wg": [
+          "定・日付",
+          "この",
+          "日付",
+          "何"
+        ],
+        "gloss": "定・日付 / この / 日付 / 何",
+        "memo": "日付の横に空の見出しを置く。",
+        "note": "男性名詞 tārīḫ の後に da。日付の値を聞く前に、何の出来事を示すかを ēh で尋ねる。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "ده تاريخ استلام الرسمة، يوم تسعة يناير.",
+        "lat": "da tārīḫ istilām ir-rasma, yōm tisʕa yanāyir.",
+        "ja": "これは図面を受け取った日で、1月9日です。",
+        "wg": [
+          "これ",
+          "日付",
+          "受領",
+          "定・図面",
+          "日",
+          "九",
+          "一月"
+        ],
+        "gloss": "これ / 日付 / 受領 / 定・図面 / 日 / 九 / 一月",
+        "memo": "受け取る手に 9 と書く。",
+        "note": "日付・受領・図面を順につなぐ。yōm の後は日、月の順に聞く。日本語でメモするときは月を先にする。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "طب التعديل كان إمتى؟",
+        "lat": "ṭab it-taʕdīl kān imta?",
+        "ja": "では、訂正はいつでしたか。",
+        "wg": [
+          "では",
+          "定・訂正",
+          "だった",
+          "いつ"
+        ],
+        "gloss": "では / 定・訂正 / だった / いつ",
+        "memo": "紙から訂正の鉛筆へ目を移す。",
+        "note": "ṭab で話題を切り替える。kān は男性単数の taʕdīl を受ける過去形。最後の imta で時点を聞く。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "يوم سبعة يناير.",
+        "lat": "yōm sabʕa yanāyir.",
+        "ja": "1月7日です。",
+        "wg": [
+          "日",
+          "七",
+          "一月"
+        ],
+        "gloss": "日 / 七 / 一月",
+        "memo": "鉛筆の先に 7。手に渡るのはその後。",
+        "note": "sabʕa の b から ʕ へ余計な母音を入れずにつなぐ。受領日の tisʕa と語頭から区別する。",
+        "protagonist": "female",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني رقم عشرة، تاريخ التعديل سبعة يناير؟",
+        "lat": "yaʕni raʔm ʕašara, tārīḫ it-taʕdīl sabʕa yanāyir?",
+        "ja": "つまり10番、訂正日は1月7日ですね。",
+        "wg": [
+          "つまり",
+          "番号",
+          "十",
+          "日付",
+          "定・訂正",
+          "七",
+          "一月"
+        ],
+        "gloss": "つまり / 番号 / 十 / 日付 / 定・訂正 / 七 / 一月",
+        "memo": "図面の隅と鉛筆の先を順に指す。",
+        "note": "yaʕni で要点をまとめる。数字だけを並べず、二つ目の前に tārīḫ it-taʕdīl を添える。",
+        "protagonist": "female",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، كده صحّ.",
+        "lat": "aywa, kida ṣaḥḥ.",
+        "ja": "ええ、それで合っています。",
+        "wg": [
+          "はい",
+          "こう",
+          "正しい"
+        ],
+        "gloss": "はい / こう / 正しい",
+        "memo": "二つの欄を指でたどってから丸を付ける。",
+        "note": "kida は直前の読み返し全体を受ける。この例では図面番号と訂正日を確認できた。",
+        "protagonist": "female",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "図面の番号を一緒に確認してもいいですか。",
+        "tip": "確認を申し出て、男性の相手を maʕāk で示す。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "図面は8番ですか。",
+        "tip": "記録係の読み違いを再現し、訂正を聞き取る。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "10番で合っていますね。",
+        "tip": "番号を言い直し、最後に ṣaḥḥ。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "この日付は何の日付ですか。",
+        "tip": "出来事を尋ねるときは日付の語を繰り返す。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "では、訂正はいつでしたか。",
+        "tip": "訂正に話を移し、最後に imta。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "つまり10番、訂正日は1月7日ですね。",
+        "tip": "yaʕni、番号、訂正日。この順で二つの欄を復唱する。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 3,
+        "question": "図面は何番ですか。",
+        "answers": [
+          "8番",
+          "10番",
+          "7番"
+        ],
+        "correct": 1,
+        "why": "幅は tamānya、raʔm の後の ʕašara が番号です。"
+      },
+      {
+        "n": 7,
+        "question": "1月9日は何の日ですか。",
+        "answers": [
+          "図面の受領日",
+          "訂正日",
+          "作図日"
+        ],
+        "correct": 0,
+        "why": "istilām は受け取ること。訂正は taʕdīl です。"
+      },
+      {
+        "n": 9,
+        "question": "訂正したのはいつですか。",
+        "answers": [
+          "1月9日",
+          "7月1日",
+          "1月7日"
+        ],
+        "correct": 2,
+        "why": "sabʕa が日、yanāyir が月。聞こえた順に日、月です。"
+      }
+    ]
+  },
+  {
+    "series": "dig",
+    "title": "遺物番号で図面と写真を照合する",
+    "goal": "図面と写真の管理番号が一致しても、同じ遺物を示すか台帳で確かめてから正しい組を復唱する。",
+    "pattern": "li-nafs il-ʔiṭʕa? ／ raʔm il-ʔiṭʕa ／ anhi ṣūra?",
+    "tip": "架空の発掘班で、図面10番に対応する写真を探します。二枚の写真にはよく似た鉢が写っています。どちらを選ぶか、まず数字を声に出してみましょう。</p><details class=\"detail\"><summary>台帳クイズ ｜ 図面10番と組にする写真は？</summary><svg width=\"100%\" style=\"max-width:490px\" viewBox=\"0 0 308 133\" role=\"img\" aria-label=\"架空台帳。図面10は遺物7、写真10は遺物8、写真9は遺物7。\" fill=\"#143943\" text-anchor=\"middle\" font-size=\"14\"><g transform=\"translate(5 3)\"><rect width=\"90\" height=\"125\" rx=\"7\" fill=\"#fff3d7\"/><text x=\"45\" y=\"23\">図面 10</text><path d=\"M20 46H70Q69 70 50 74H40Q21 70 20 46ZM45 46V74M21 50H69\" stroke=\"#224a50\" stroke-width=\"1.6\" fill=\"none\"/><rect x=\"7\" y=\"94\" width=\"76\" height=\"24\" rx=\"5\" fill=\"#a5ded4\"/><text x=\"45\" y=\"111\">遺物 7</text></g><g transform=\"translate(109 3)\"><rect width=\"90\" height=\"125\" rx=\"7\" fill=\"#fff3d7\"/><text x=\"45\" y=\"23\">写真 10</text><rect x=\"8\" y=\"33\" width=\"74\" height=\"54\" rx=\"3\" fill=\"#314956\"/><ellipse cx=\"45\" cy=\"74\" rx=\"23\" ry=\"4\" fill=\"#132936\"/><path d=\"M18 46H72Q66 75 45 75T18 46\" fill=\"#cd794a\"/><ellipse cx=\"45\" cy=\"46\" rx=\"27\" ry=\"6\" fill=\"#834c39\" stroke=\"#efbd8c\" stroke-width=\"3\"/><path d=\"M22 56Q45 64 68 56\" stroke=\"#f2b35b\" stroke-width=\"3\" fill=\"none\"/><rect x=\"7\" y=\"94\" width=\"76\" height=\"24\" rx=\"5\" fill=\"#a5ded4\"/><text x=\"45\" y=\"111\">遺物 8</text></g><g transform=\"translate(213 3)\"><rect width=\"90\" height=\"125\" rx=\"7\" fill=\"#fff3d7\"/><text x=\"45\" y=\"23\">写真 9</text><rect x=\"8\" y=\"33\" width=\"74\" height=\"54\" rx=\"3\" fill=\"#314956\"/><ellipse cx=\"45\" cy=\"74\" rx=\"23\" ry=\"4\" fill=\"#132936\"/><path d=\"M18 46H72Q66 75 45 75T18 46\" fill=\"#cd794a\"/><ellipse cx=\"45\" cy=\"46\" rx=\"27\" ry=\"6\" fill=\"#834c39\" stroke=\"#efbd8c\" stroke-width=\"3\"/><path d=\"M22 56Q45 64 68 56\" stroke=\"#f2b35b\" stroke-width=\"3\" fill=\"none\"/><rect x=\"7\" y=\"94\" width=\"76\" height=\"24\" rx=\"5\" fill=\"#a5ded4\"/><text x=\"45\" y=\"111\">遺物 7</text></g></svg><p>① 上の番号を指で隠し、下の「遺物」の欄を読み比べます。② 同じ遺物の二枚を指で押さえ、上の番号を復唱します。</p><details><summary>写真10番を選んだ</summary><p>図面も写真も10番ですが、遺物は7番と8番です。7番の sabʕa を探して、もう一度選びましょう。</p></details><details><summary>写真9番を選んだ</summary><p>正解。両方とも遺物7番です。図を閉じ、図面、写真、遺物の順に「10・9・7」をカイロ口語で言えますか。最後の一往復で確かめましょう。</p></details></details><p>図は教材用の模式図です。番号は同一の架空台帳内での対応を示します。実在の遺物の同定や発掘現場共通の採番規則は示していません。会話はカイロ口語の作例。音声は既存の語音をつないだ区切り読みです。",
+    "partner": "発掘班の台帳担当者（架空・遺物照合）",
+    "scene": "調査者が図面10番に対応する写真を男性の台帳担当者と探す。",
+    "focus": "ir-rasma（図面）・wiṣ-ṣūra（そして写真）・li-nafs（同じ対象の）・nirāgiʕ（照合しよう）・is-sigill（台帳）・raʔm il-ʔiṭʕa（遺物番号）・kām（いくつ）・ṣūrit（～の写真）・ʔiṭʕa tānya（別の遺物）・muḫtalif（異なる）・anhi ṣūra（どの写真）・il-itnēn（両方）",
+    "sources": [
+      [
+        "https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=72",
+        "Zaza-Gain・Cabon カイロ口語辞典｜図と写真（PDF 72、104頁）"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/card/088.html",
+        "東京外国語大学｜エジプト口語の数詞3〜10の単独形"
+      ],
+      [
+        "https://archaeologydataservice.ac.uk/archiveDS/archiveDownload?t=arch-870-1%2Fdissemination%2Fcsv%2Fdocumentation%2Fdatabase_documentation.pdf#page=8",
+        "Archaeology Data Service｜英国 Piercebridge の記録項目。図面番号と出土品番号を分ける比較例"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "الرسمة رقم عشرة والصورة رقم عشرة لنفس القطعة؟",
+        "lat": "ir-rasma raʔm ʕašara wiṣ-ṣūra raʔm ʕašara li-nafs il-ʔiṭʕa?",
+        "ja": "図面10番と写真10番は同じ遺物のものですか。",
+        "wg": [
+          "定・図面",
+          "番号",
+          "十",
+          "そして・定・写真",
+          "番号",
+          "十",
+          "同じ～に属する",
+          "定・遺物"
+        ],
+        "gloss": "定・図面 / 番号 / 十 / そして・定・写真 / 番号 / 十 / 同じ～に属する / 定・遺物",
+        "memo": "二つの10を指してから、疑問を込めて li-nafs。",
+        "note": "wiṣ-ṣūra の wi- は「そして」。冠詞が ṣ に同化する。li-nafs は同じ対象に属するかという問い。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "مش متأكّد. نراجع السجلّ.",
+        "lat": "miš mitʔakkid. nirāgiʕ is-sigill.",
+        "ja": "確かではありません。台帳を確認しましょう。",
+        "wg": [
+          "否定",
+          "確信している・男単",
+          "照合する・私たち",
+          "定・台帳"
+        ],
+        "gloss": "否定 / 確信している・男単 / 照合する・私たち / 定・台帳",
+        "memo": "二枚の間に台帳を置くしぐさで nirāgiʕ。",
+        "note": "男性担当者の発話。mitʔakkid の ʔ で一度声を切り、その後に kk の閉鎖を保つ。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "رقم القطعة في الرسمة كام؟",
+        "lat": "raʔm il-ʔiṭʕa fi r-rasma kām?",
+        "ja": "図面にある遺物番号は何番ですか。",
+        "wg": [
+          "番号・～の",
+          "定・遺物",
+          "～に",
+          "定・図面",
+          "いくつ"
+        ],
+        "gloss": "番号・～の / 定・遺物 / ～に / 定・図面 / いくつ",
+        "memo": "遺物の欄を先に指し、数字を kām に置き換える。",
+        "note": "raʔm の直後に来る語を聞く。il-ʔiṭʕa なら遺物の番号。fi から重なった r に続ける。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "القطعة رقم سبعة.",
+        "lat": "il-ʔiṭʕa raʔm sabʕa.",
+        "ja": "遺物は7番です。",
+        "wg": [
+          "定・遺物",
+          "番号",
+          "七"
+        ],
+        "gloss": "定・遺物 / 番号 / 七",
+        "memo": "7の折れ目で喉を鳴らす sabʕa。",
+        "note": "番号の読み上げなので単独形。ʔiṭʕa の初めは声を止める ʔ、ṭ のすぐ後は喉の奥を狭めて声を出す ʕ。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "وفي الصورة رقم عشرة؟",
+        "lat": "wi-fi ṣ-ṣūra raʔm ʕašara?",
+        "ja": "では、写真10番では？",
+        "wg": [
+          "そして・～に",
+          "定・写真",
+          "番号",
+          "十"
+        ],
+        "gloss": "そして・～に / 定・写真 / 番号 / 十",
+        "memo": "指を図面から写真へ移すときに wi-fi。",
+        "note": "前の質問の「遺物番号は何番」を省いた問い。ここでの10は写真の管理番号。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "دي صورة القطعة رقم تمانية.",
+        "lat": "di ṣūrit il-ʔiṭʕa raʔm tamānya.",
+        "ja": "これは遺物8番の写真です。",
+        "wg": [
+          "これ・女単",
+          "写真・～の",
+          "定・遺物",
+          "番号",
+          "八"
+        ],
+        "gloss": "これ・女単 / 写真・～の / 定・遺物 / 番号 / 八",
+        "memo": "写真の枠の中に8を置く。",
+        "note": "di は女性名詞 ṣūra に対応。後ろに対象を続けると ṣūrit と t が現れる。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني دي قطعة تانية؟",
+        "lat": "yaʕni di ʔiṭʕa tānya?",
+        "ja": "つまり、これは別の遺物ですね。",
+        "wg": [
+          "つまり",
+          "これ・女単",
+          "遺物",
+          "別の・女単"
+        ],
+        "gloss": "つまり / これ・女単 / 遺物 / 別の・女単",
+        "memo": "7と8を左右に離して tānya。",
+        "note": "ここでは「もう一つの、別の」という意味。女性名詞 ʔiṭʕa に合わせて tānya。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، رقم القطعة مختلف.",
+        "lat": "aywa, raʔm il-ʔiṭʕa muḫtalif.",
+        "ja": "はい。遺物番号が違います。",
+        "wg": [
+          "はい",
+          "番号・～の",
+          "定・遺物",
+          "異なる・男単"
+        ],
+        "gloss": "はい / 番号・～の / 定・遺物 / 異なる・男単",
+        "memo": "先頭の raʔm に視線を戻す。",
+        "note": "異なっているのは男性名詞 raʔm。直前の女性名詞 il-ʔiṭʕa に引かれて muḫtalifa としない。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "طب أنهي صورة للقطعة رقم سبعة؟",
+        "lat": "ṭab anhi ṣūra lil-ʔiṭʕa raʔm sabʕa?",
+        "ja": "では、遺物7番の写真はどれですか。",
+        "wg": [
+          "では",
+          "どの",
+          "写真",
+          "定・遺物の",
+          "番号",
+          "七"
+        ],
+        "gloss": "では / どの / 写真 / 定・遺物の / 番号 / 七",
+        "memo": "探す候補を指で順になぞり anhi。",
+        "note": "番号そのものを聞く kām と、候補を選ぶ anhi を使い分ける。lil- は前置詞と定冠詞。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "الصورة رقم تسعة.",
+        "lat": "iṣ-ṣūra raʔm tisʕa.",
+        "ja": "写真9番です。",
+        "wg": [
+          "定・写真",
+          "番号",
+          "九"
+        ],
+        "gloss": "定・写真 / 番号 / 九",
+        "memo": "9の輪を指で描き、s の後の ʕ で声を響かせる。",
+        "note": "sabʕa と tisʕa はどちらも最後が ʕa。語頭の sa と ti で区別する。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني الرسمة عشرة والصورة تسعة؟",
+        "lat": "yaʕni r-rasma ʕašara wiṣ-ṣūra tisʕa?",
+        "ja": "つまり、図面が10で写真が9ですね。",
+        "wg": [
+          "つまり",
+          "定・図面",
+          "十",
+          "そして・定・写真",
+          "九"
+        ],
+        "gloss": "つまり / 定・図面 / 十 / そして・定・写真 / 九",
+        "memo": "左右を指しながら十、九と復唱する。",
+        "note": "yaʕni から r-rasma へ母音を足さずにつなぐ。番号を照合し終えたので raʔm を省いて復唱。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، الاتنين للقطعة رقم سبعة.",
+        "lat": "aywa, il-itnēn lil-ʔiṭʕa raʔm sabʕa.",
+        "ja": "はい、どちらも遺物7番のものです。",
+        "wg": [
+          "はい",
+          "両方",
+          "定・遺物の",
+          "番号",
+          "七"
+        ],
+        "gloss": "はい / 両方 / 定・遺物の / 番号 / 七",
+        "memo": "二本の指を一本に重ねて sabʕa。",
+        "note": "il-itnēn が受けるのは図面10と写真9。この台帳での対応だけを述べる。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "図面10番と写真10番は同じ遺物のものですか。",
+        "tip": "両方の10を言ってから li-nafs で同一性を問う。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "図面にある遺物番号は何番ですか。",
+        "tip": "何の番号かを先に言い、文末を kām に。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "では、写真10番では？",
+        "tip": "図面の次は写真へ。wi-fi で続ける。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "つまり、これは別の遺物ですね。",
+        "tip": "別物なら ʔiṭʕa tānya。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "では、遺物7番の写真はどれですか。",
+        "tip": "選択肢があるので anhi。最後は遺物の番号。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "つまり、図面が10で写真が9ですね。",
+        "tip": "yaʕni から図面、写真の順に復唱する。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 3,
+        "question": "図面10番で示す遺物は何番？",
+        "answers": [
+          "8番",
+          "7番",
+          "10番"
+        ],
+        "correct": 1,
+        "why": "sabʕa は7。図面の管理番号と区別します。"
+      },
+      {
+        "n": 5,
+        "question": "写真10番に写る遺物は？",
+        "answers": [
+          "8番",
+          "9番",
+          "7番"
+        ],
+        "correct": 0,
+        "why": "ṣūrit の後の il-ʔiṭʕa に続く番号は tamānya。"
+      },
+      {
+        "n": 9,
+        "question": "遺物7番を確認するために開く写真は？",
+        "answers": [
+          "10番",
+          "7番",
+          "9番"
+        ],
+        "correct": 2,
+        "why": "tisʕa は9。今度は写真の管理番号を答えています。"
+      }
+    ]
+  },
+  {
+    "series": "dig",
+    "title": "写真番号の空欄を調べる｜未撮影か記入漏れか",
+    "goal": "遺物票の空欄を見つけ、撮影の有無と写真番号を別々に確かめ、未撮影の欄の扱いを相談する。",
+    "pattern": "ṣawwarnāha walla lissa? ／ miš maktūb ／ li-ḥadd ma",
+    "tip": "遺物票の写真番号欄が二行とも空いています。5番と6番について別々に尋ね、写真台帳と照合します。番号欄が空いているだけで「未撮影」と決めないのがポイントです。</p><details class=\"detail\"><summary>台帳クイズ ｜ 写真12をどちらの行に入れる？</summary><svg viewBox=\"0 0 330 156\" width=\"100%\" style=\"max-width:460px\" role=\"img\" aria-label=\"架空の遺物票。遺物5と6の写真番号欄がともに空欄。別に写真番号12のカード。\"><rect x=\"4\" y=\"5\" width=\"202\" height=\"146\" rx=\"10\" fill=\"#f6ead0\"/><path d=\"M4 43H206M4 97H206M92 5V151\" stroke=\"#866854\" stroke-width=\"1.5\"/><g fill=\"#fffef9\" stroke=\"#865636\" stroke-width=\"2\" stroke-dasharray=\"5 3\"><rect x=\"111\" y=\"52\" rx=\"5\" width=\"76\" height=\"36\"/><rect x=\"111\" y=\"106\" rx=\"5\" width=\"76\" height=\"36\"/></g><rect x=\"225\" y=\"32\" width=\"98\" height=\"97\" rx=\"8\" fill=\"#c4ece4\"/><path d=\"M240 52H256L262 44H284L290 52H308V90H240Z\" fill=\"#205763\"/><circle cx=\"274\" cy=\"70\" r=\"13\" fill=\"#e7fff6\"/><g fill=\"#173e47\" font-size=\"14\" text-anchor=\"middle\"><text x=\"48\" y=\"30\">遺物</text><text x=\"148\" y=\"30\">写真番号</text><text x=\"48\" y=\"80\" font-size=\"26\">5</text><text x=\"48\" y=\"134\" font-size=\"26\">6</text><text x=\"274\" y=\"117\" font-size=\"20\">12</text></g></svg><p>二つの空欄を順に指し、撮ったかどうかをカイロ口語で尋ねます。ṣawwarnāha と lissa のどちらを聞いたら、写真台帳の12と結びつけますか。</p><details><summary>照合結果を見る</summary><p>5番は ṣawwarnāha「撮りました」。写真台帳で12番と確認できました。6番は di lissa「こちらはまだ」。この作例では撮影まで空欄を残します。図を閉じ、二行を逆の順で説明してみましょう。</p></details></details><p>調査者と記録担当者によるカイロ口語の教材用作例。番号・記入手順は架空です。実際の記録方法や撮影許可は現場の担当者に確認してください。音声は既存の語音をつないだ区切り読みです。",
+    "partner": "発掘現場の記録担当者（架空・写真番号の空欄）",
+    "scene": "男性調査者が遺物5と6の写真番号を記録担当者と照合する。",
+    "focus": "ḫānit（～の欄）・raʔm iṣ-ṣūra（写真番号）・fāḍya（空の）・anhi ʔiṭʕa（どの遺物）・ṣawwarnāha（それを撮った）・walla lissa（それともまだ）・miš maktūb（書かれていない）・sigill iṣ-ṣuwar（写真台帳）・raʔmaha kām（何番か）・kamān（～も）・nisīb（そのままにする）・li-ḥadd ma（～するまで）",
+    "sources": [
+      [
+        "https://doi.org/10.1515/opli-2024-0009",
+        "Request for confirmation sequences in Egyptian Arabic｜walla lissa を使う確認"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/014.html",
+        "東京外国語大学｜分詞の否定"
+      ],
+      [
+        "https://nhmu.utah.edu/sites/default/files/attachments/2022.July_Anthro.PhotoTemplateInstructions.pdf#page=1",
+        "ユタ自然史博物館｜写真番号を現場の写真記録と照合する例。エジプトの規則とは区別"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "خانة رقم الصورة فاضية.",
+        "lat": "ḫānit raʔm iṣ-ṣūra fāḍya.",
+        "ja": "写真番号の欄が空いています。",
+        "wg": [
+          "欄・～の",
+          "番号・～の",
+          "定・写真",
+          "空の・女単"
+        ],
+        "gloss": "欄・～の / 番号・～の / 定・写真 / 空の・女単",
+        "memo": "空欄の四隅を指でなぞる。",
+        "note": "ḫāna に「何の欄か」を続けると語末に t が現れる。fāḍya が説明するのは女性名詞の欄。空欄を見ただけでは撮影の有無は分からない。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أنهي قطعة؟",
+        "lat": "anhi ʔiṭʕa?",
+        "ja": "どの遺物ですか。",
+        "wg": [
+          "どの",
+          "遺物"
+        ],
+        "gloss": "どの / 遺物",
+        "memo": "二つの行を交互に指す。",
+        "note": "候補の中から一つを選ぶ anhi。ʔiṭʕa の最初は声門で息を止め、ṭ の後の ʕ は喉の奥で声を響かせる。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "القطعة رقم خمسة. صوّرناها ولّا لسّه؟",
+        "lat": "il-ʔiṭʕa raʔm ḫamsa. ṣawwarnāha walla lissa?",
+        "ja": "遺物5番です。もう撮りましたか、それともまだですか。",
+        "wg": [
+          "定・遺物",
+          "番号",
+          "五",
+          "撮影した・私たち・それを",
+          "それとも",
+          "まだ"
+        ],
+        "gloss": "定・遺物 / 番号 / 五 / 撮影した・私たち・それを / それとも / まだ",
+        "memo": "5本の指を立て、シャッターを押す動作をしてから、手を止める。",
+        "note": "ṣawwar-nā-ha の -nā は撮った私たち、-ha は遺物。walla lissa は撮影がまだかどうかを問う。写真番号を尋ねる文とは区別する。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، صوّرناها.",
+        "lat": "aywa, ṣawwarnāha.",
+        "ja": "はい、撮りました。",
+        "wg": [
+          "はい",
+          "撮影した・私たち・それを"
+        ],
+        "gloss": "はい / 撮影した・私たち・それを",
+        "memo": "シャッターを一度だけ押す。",
+        "note": "完了した動作を動詞ごと復唱する。-nā の母音を長く保ち、-ha の h は軽く息を出す。ここではまだ写真番号は分からない。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني الرقم بسّ اللي مش مكتوب؟",
+        "lat": "yaʕni r-raʔm bass illi miš maktūb?",
+        "ja": "つまり、書いていないのは番号だけですか。",
+        "wg": [
+          "つまり",
+          "定・番号",
+          "だけ",
+          "～であるもの",
+          "否定",
+          "書かれた・男単"
+        ],
+        "gloss": "つまり / 定・番号 / だけ / ～であるもの / 否定 / 書かれた・男単",
+        "memo": "写真を伏せ、番号欄だけを指す。",
+        "note": "bass の直前が限定される。miš は受動分詞 maktūb を否定する。撮影が済んだかどうかと、番号の記入が済んだかどうかは別の問い。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "بالضبط. نراجع سجلّ الصور.",
+        "lat": "biẓ-ẓabṭ. nirāgiʕ sigill iṣ-ṣuwar.",
+        "ja": "そのとおり。写真台帳を確認しましょう。",
+        "wg": [
+          "そのとおり",
+          "照合する・私たち",
+          "台帳・～の",
+          "定・写真複数"
+        ],
+        "gloss": "そのとおり / 照合する・私たち / 台帳・～の / 定・写真複数",
+        "memo": "手元の遺物票から写真台帳に視線を移す。",
+        "note": "一枚の ṣūra と複数の ṣuwar。sigill の l は重ね、nirāgiʕ の最後の ʕ には母音を足さない。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "رقمها كام في السجلّ؟",
+        "lat": "raʔmaha kām fi s-sigill?",
+        "ja": "台帳ではその写真は何番ですか。",
+        "wg": [
+          "その番号",
+          "いくつ",
+          "～に",
+          "定・台帳"
+        ],
+        "gloss": "その番号 / いくつ / ～に / 定・台帳",
+        "memo": "写真を指してから、数字の位置を空けて kām。",
+        "note": "今の話題は写真。-ha が指すものを遺物番号と取り違えないよう、写真台帳を見ながら尋ねる。fi の後で定冠詞の l が s に同化し、s が重なる。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "رقم اتناشر.",
+        "lat": "raʔm itnāšar.",
+        "ja": "12番です。",
+        "wg": [
+          "番号",
+          "十二"
+        ],
+        "gloss": "番号 / 十二",
+        "memo": "遺物5の行にだけ、写真12を結びつける。",
+        "note": "itnāšar は一つの数。語中の š と末尾の r を聞く。12は写真の番号で、枚数ではない。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "طب القطعة رقم ستّة، صوّرناها كمان؟",
+        "lat": "ṭab il-ʔiṭʕa raʔm sitta, ṣawwarnāha kamān?",
+        "ja": "では、遺物6番も撮りましたか。",
+        "wg": [
+          "では",
+          "定・遺物",
+          "番号",
+          "六",
+          "撮影した・私たち・それを",
+          "～も"
+        ],
+        "gloss": "では / 定・遺物 / 番号 / 六 / 撮影した・私たち・それを / ～も",
+        "memo": "指を一行下にずらし、最後に kamān。",
+        "note": "sitta の t を重ねる。kamān で、5番にしたことを6番にもしたか確かめる。写真番号が連続するとは仮定しない。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لأ، دي لسّه.",
+        "lat": "laʔ, di lissa.",
+        "ja": "いいえ、こちらはまだです。",
+        "wg": [
+          "いいえ",
+          "これ・女単",
+          "まだ"
+        ],
+        "gloss": "いいえ / これ・女単 / まだ",
+        "memo": "6の行ではシャッターの手を止める。",
+        "note": "di は遺物6を指す。ここで省略されているのは撮影。lissa はこの答えでは「まだ済んでいない」を表す。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "نسيب الخانة فاضية؟",
+        "lat": "nisīb il-ḫāna fāḍya?",
+        "ja": "欄は空けておきますか。",
+        "wg": [
+          "そのままにする・私たち",
+          "定・欄",
+          "空の・女単"
+        ],
+        "gloss": "そのままにする・私たち / 定・欄 / 空の・女単",
+        "memo": "数字を書かず、ペンを少し浮かせる。",
+        "note": "冒頭の ḫānit raʔm と違い、ここでは il-ḫāna だけで何の欄か分かる。nisīb の長い ī を保つ。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، لحدّ ما نصوّرها.",
+        "lat": "aywa, li-ḥadd ma niṣawwarha.",
+        "ja": "はい、それを撮るまでです。",
+        "wg": [
+          "はい",
+          "～まで",
+          "後続節を導く",
+          "撮影する・私たち・それを"
+        ],
+        "gloss": "はい / ～まで / 後続節を導く / 撮影する・私たち・それを",
+        "memo": "一時的に空ける期限を、カメラの絵で思い出す。",
+        "note": "li-ḥadd ma に動作を続けて期限を示す。ṣawwarnāha の「撮った」と niṣawwarha の「撮る」を比較する。これは撮影許可を与える発言ではない。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "写真番号の欄が空いています。",
+        "tip": "欄、番号、写真の順。空だという説明は最後に。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "遺物5番です。もう撮りましたか、それともまだですか。",
+        "tip": "遺物番号を先に。最後に「それともまだ」。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "つまり、書いていないのは番号だけですか。",
+        "tip": "番号だけを bass で限定。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "台帳ではその写真は何番ですか。",
+        "tip": "台帳を見ながら kām で尋ねる。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "では、遺物6番も撮りましたか。",
+        "tip": "次の遺物に移り、最後に「～も」。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "欄は空けておきますか。",
+        "tip": "そのまま残す nisīb に欄とその状態を続ける。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 3,
+        "question": "遺物5の撮影についての返答は？",
+        "answers": [
+          "まだ撮っていない",
+          "撮影済み",
+          "撮り直しが必要"
+        ],
+        "correct": 1,
+        "why": "ṣawwarnāha は「私たちがそれを撮った」。番号が書いてあるかは別の確認です。"
+      },
+      {
+        "n": 7,
+        "question": "写真台帳で確認した写真番号は？",
+        "answers": [
+          "5番",
+          "6番",
+          "12番"
+        ],
+        "correct": 2,
+        "why": "itnāšar は12。5と6は遺物の番号です。"
+      },
+      {
+        "n": 9,
+        "question": "遺物6はどうでしたか。",
+        "answers": [
+          "まだ撮っていない",
+          "撮影済みで未記入",
+          "番号が重複した"
+        ],
+        "correct": 0,
+        "why": "di lissa が直前の撮影についての質問に答えています。"
+      }
+    ]
+  },
+  {
+    "series": "dig",
+    "title": "写真台帳｜表裏の写真番号を逆に書いたら",
+    "goal": "表と裏の写真番号を入れ替え、遺物番号は残して読み返す。",
+    "pattern": "bil-ʕaks ／ baddil ir-raʔmēn ／ sīb raʔm il-ʔiṭʕa",
+    "tip": "発掘現場の写真台帳を直す架空の会話。遺物は1点、写真は2枚です。担当者と表裏を決めてあるものとし、実在の遺物の同定や記録規則は示しません。再生はカイロ口語の語音をつないだ区切り読みです。</p><details class=\"detail\"><summary>台帳クイズ ｜ 直す番号と残す番号</summary><p>下は訂正前のメモ。写真の説明を聞いてから、正しい行を選んでください。表は線が3本、裏は無地です。</p><svg viewBox=\"0 0 300 146\" style=\"max-width:430px\" width=\"100%\" role=\"img\" aria-label=\"訂正前。遺物番号31、表の写真7、裏の写真8\"><rect width=\"300\" height=\"146\" rx=\"12\" fill=\"#143f47\"/><text x=\"150\" y=\"24\" fill=\"white\" font-size=\"15\" text-anchor=\"middle\">遺物番号 31</text><g fill=\"#efa867\" stroke=\"#fff2d2\" stroke-width=\"2\"><path d=\"M40 47L92 36 115 61 94 100 44 88Z\"/><path d=\"M260 47L208 36 185 61 206 100 256 88Z\"/></g><path stroke=\"#773f25\" stroke-width=\"4\" d=\"M59 55L76 84M71 52L88 81M83 49L100 78\"/><g text-anchor=\"middle\" font-size=\"17\" fill=\"white\"><text x=\"77\" y=\"129\">表　7</text><text x=\"223\" y=\"129\">裏　8</text></g></svg><details><summary>遺物31　表8・裏7</summary><p>正解。baddil で写真番号を入れ替え、sīb で遺物番号を残します。今度は図を閉じて表から読み返しましょう。</p></details><details><summary>遺物13　表8・裏7</summary><p>写真は合っています。sīb の直後が「そのままにするもの」。遺物番号の桁は入れ替えません。</p></details><details><summary>遺物31　表7・裏8</summary><p>これは訂正前。sabʕa の次に聞こえるのは liḍ-ḍahr。7を手の甲に、8を手のひらに置いてみましょう。</p></details></details><p>記憶の鍵は、変えるときは両手を交差、残すときは片手で欄を押さえること。",
+    "partner": "発掘現場の記録担当者（架空・表裏の写真番号）",
+    "scene": "男性調査者と男性担当者が、同じ遺物の写真2枚を台帳と照合する。",
+    "focus": "li-nafs il-ʔiṭʕa（同じ遺物の）・sabʕa（7）・tamānya（8）・lil-wišš（表の）・liḍ-ḍahr（裏の）・katabt（書いた）・ir-raʔmēn（二つの番号）・bil-ʕaks（逆に）・baddil（入れ替えて）・bass（だけ）・sīb（そのままにして）・kida tamām（これでよい）",
+    "sources": [
+      [
+        "https://www.lisaanmasry.org/online/word.php?cn=3&id=6775",
+        "Lisaan Masry｜ʕaks の語義"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/005.html",
+        "東京外国語大学｜選択疑問と確認の抑揚"
+      ],
+      [
+        "https://nhmu.utah.edu/sites/default/files/attachments/2022.July_Anthro.PhotoTemplateInstructions.pdf#page=1",
+        "ユタ自然史博物館｜写真記録との照合例。番号は教材用"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "الصورتين دول لنفس القطعة؟",
+        "lat": "iṣ-ṣūritēn dōl li-nafs il-ʔiṭʕa?",
+        "ja": "この写真2枚は同じ遺物のものですか。",
+        "wg": [
+          "定・写真・双数",
+          "これら",
+          "～のもの・同じ",
+          "定・遺物"
+        ],
+        "gloss": "定・写真・双数 / これら / ～のもの・同じ / 定・遺物",
+        "memo": "2枚の写真を1つの輪で囲む。",
+        "note": "双数の写真を dōl で指す。ʔiṭʕa はここでは遺物1点。最初の ʔ は一瞬閉じ、ṭ の次の ʕ は喉の奥で響かせる。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، نفس القطعة.",
+        "lat": "aywa, nafs il-ʔiṭʕa.",
+        "ja": "はい、同じ遺物です。",
+        "wg": [
+          "はい",
+          "同じ",
+          "定・遺物"
+        ],
+        "gloss": "はい / 同じ / 定・遺物",
+        "memo": "共通する遺物番号に指を置く。",
+        "note": "nafs の後ろに「何が同じか」を置く。写真の番号まで同じという意味にはならない。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "رقم سبعة للوشّ ولّا للضهر؟",
+        "lat": "raʔm sabʕa lil-wišš walla liḍ-ḍahr?",
+        "ja": "7番は表ですか、それとも裏ですか。",
+        "wg": [
+          "番号",
+          "七",
+          "～の・定・表",
+          "それとも",
+          "～の・定・裏"
+        ],
+        "gloss": "番号 / 七 / ～の・定・表 / それとも / ～の・定・裏",
+        "memo": "手のひらと甲を walla で切り替える。",
+        "note": "walla の直前で上げ、後ろの案で下げる練習。lil-wišš の l と、ḍ に同化する liḍ-ḍahr を比べよう。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "سبعة للضهر.",
+        "lat": "sabʕa liḍ-ḍahr.",
+        "ja": "7番が裏です。",
+        "wg": [
+          "七",
+          "～の・定・裏"
+        ],
+        "gloss": "七 / ～の・定・裏",
+        "memo": "7と書いた札を手の甲に当てる。",
+        "note": "sabʕa の b と ʕ の間に母音を入れない。ḍahr は背中から連想できる裏側。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "ورقم تمانية؟",
+        "lat": "wi-raʔm tamānya?",
+        "ja": "では8番は？",
+        "wg": [
+          "そして・番号",
+          "八"
+        ],
+        "gloss": "そして・番号 / 八",
+        "memo": "8の札に指を移す。",
+        "note": "接続詞 wi- を次の語に続ける。前の質問から、どちらの面かを尋ねていると分かる。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "تمانية للوشّ.",
+        "lat": "tamānya lil-wišš.",
+        "ja": "8番が表です。",
+        "wg": [
+          "八",
+          "～の・定・表"
+        ],
+        "gloss": "八 / ～の・定・表",
+        "memo": "8と書いた札を手のひらに置く。",
+        "note": "wišš は顔。模様のある側をこの例では表と決めている。語末の š を長く保つ。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أنا كتبت الرقمين بالعكس؟",
+        "lat": "ana katabt ir-raʔmēn bil-ʕaks?",
+        "ja": "私、番号を二つ逆に書きましたか。",
+        "wg": [
+          "私",
+          "書いた・私",
+          "定・番号・双数",
+          "逆に"
+        ],
+        "gloss": "私 / 書いた・私 / 定・番号・双数 / 逆に",
+        "memo": "両手の人差し指を交差させる。",
+        "note": "katabt の最後は b と t の連続。ir-raʔmēn は二つの番号をまとめて指す。bil-ʕaks はここでは記入の順序が逆という意味。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، بدّل الرقمين.",
+        "lat": "aywa, baddil ir-raʔmēn.",
+        "ja": "はい、その二つの番号を入れ替えてください。",
+        "wg": [
+          "はい",
+          "入れ替えて・男単",
+          "定・番号・双数"
+        ],
+        "gloss": "はい / 入れ替えて・男単 / 定・番号・双数",
+        "memo": "札を左右で交換する。",
+        "note": "baddil は男性1人への指示。真ん中の d を1拍分しっかり閉じる。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أبدّل الرقمين بسّ؟",
+        "lat": "abaddil ir-raʔmēn bass?",
+        "ja": "入れ替えるのはその二つの番号だけですか。",
+        "wg": [
+          "入れ替える・私",
+          "定・番号・双数",
+          "だけ"
+        ],
+        "gloss": "入れ替える・私 / 定・番号・双数 / だけ",
+        "memo": "遺物番号を指で覆って残す。",
+        "note": "相手の baddil に a- を付けて自分の作業を確認。最後の bass で範囲を絞る。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، سيب رقم القطعة.",
+        "lat": "aywa, sīb raʔm il-ʔiṭʕa.",
+        "ja": "はい、遺物番号はそのままにしてください。",
+        "wg": [
+          "はい",
+          "そのままにして・男単",
+          "番号・～の",
+          "定・遺物"
+        ],
+        "gloss": "はい / そのままにして・男単 / 番号・～の / 定・遺物",
+        "memo": "遺物番号の欄からペンを離す。",
+        "note": "sīb の後ろは残しておく対象。raʔm il-ʔiṭʕa 全体で「遺物の番号」。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "تمانية للوشّ، سبعة للضهر؟",
+        "lat": "tamānya lil-wišš, sabʕa liḍ-ḍahr?",
+        "ja": "表が8番、裏が7番でいいですか。",
+        "wg": [
+          "八",
+          "～の・定・表",
+          "七",
+          "～の・定・裏"
+        ],
+        "gloss": "八 / ～の・定・表 / 七 / ～の・定・裏",
+        "memo": "表から裏へ札を読み返す。",
+        "note": "番号と面を一組ずつ発音する。最後を上げ、訂正後の対応が合っているか確認する。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، كده تمام. شكرًا.",
+        "lat": "aywa, kida tamām. šukran.",
+        "ja": "はい、これで合っています。ありがとう。",
+        "wg": [
+          "はい",
+          "これで",
+          "問題ない",
+          "ありがとう"
+        ],
+        "gloss": "はい / これで / 問題ない / ありがとう",
+        "memo": "訂正した二つの欄を指でなぞる。",
+        "note": "kida は目の前の訂正後の状態。最初に書いた対応を肯定しているわけではない。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "この写真2枚は同じ遺物のものですか。",
+        "tip": "写真は2枚。遺物が同じかを確認。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "7番は表ですか、それとも裏ですか。",
+        "tip": "7番を先に言い、表と裏を walla で結ぶ。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "では8番は？",
+        "tip": "質問を縮め、8番だけを追加。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "私、番号を二つ逆に書きましたか。",
+        "tip": "書いた二つの番号を双数で。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "入れ替えるのはその二つの番号だけですか。",
+        "tip": "最後に「だけ」と絞る。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "表が8番、裏が7番でいいですか。",
+        "tip": "今度は表を先に読み返す。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 3,
+        "question": "7番の写真はどの面？",
+        "answers": [
+          "表",
+          "裏",
+          "側面"
+        ],
+        "correct": 1,
+        "why": "liḍ-ḍahr は裏。7番の札を甲に置く。"
+      },
+      {
+        "n": 7,
+        "question": "何をするよう言われた？",
+        "answers": [
+          "二つの番号を入れ替える",
+          "二つとも消す",
+          "写真を撮り直す"
+        ],
+        "correct": 0,
+        "why": "baddil は入れ替えの指示。-ēn が二つをまとめて指す。"
+      },
+      {
+        "n": 9,
+        "question": "そのままにするのは何？",
+        "answers": [
+          "表の写真番号",
+          "裏の写真番号",
+          "遺物番号"
+        ],
+        "correct": 2,
+        "why": "sīb に続く raʔm il-ʔiṭʕa が変更しない対象。"
+      }
+    ]
+  },
+  {
+    "series": "dig",
+    "title": "発掘写真の説明｜手前と奥の遺物を区別する",
+    "goal": "1枚に写る2点のうち主対象を確認し、遺物番号と写真内の位置を組み合わせて伝える。",
+    "pattern": "illi ʔuddām ／ illi wara ／ makān kull ʔiṭʕa",
+    "tip": "1枚の発掘写真に遺物が2点写っています。写真台帳に説明を添える前に、どちらを撮ったのかを記録担当者に確認しましょう。</p><details class=\"detail\"><summary>写真を読むゲーム ｜ どちらが主役？</summary><p>図の下端がカメラ側です。担当者の返事は lil-ʔiṭʕa lli ʔuddām。「手前」なら手を引き、「奥」なら向こうへ伸ばしながら、説明の冒頭に置く番号を選びましょう。</p><svg viewBox=\"0 0 320 195\" width=\"100%\" style=\"max-width:470px\" role=\"img\" aria-label=\"架空の撮影図。カメラは下端。上側に6番、下側に4番の破片。\"><rect width=\"320\" height=\"195\" rx=\"12\" fill=\"#173f47\"/><path fill=\"#f6e1b9\" d=\"M67 12H253L308 153H12Z\"/><g stroke=\"#c7ac83\" stroke-width=\"1.5\"><path d=\"M55 43H265M40 82H280M25 121H295M160 12V153M113 12L85 153M207 12L235 153\"/></g><g fill=\"#a85338\" stroke=\"#6a3727\" stroke-width=\"2\"><path d=\"M186 28L220 21 229 38 207 56 193 50Z\"/><path d=\"M61 109Q89 117 137 90L128 119 98 143 77 137Z\"/></g><path d=\"M68 118Q91 124 128 103M195 34L217 28\" stroke=\"#ffd496\" stroke-width=\"4\" fill=\"none\"/><g fill=\"#fff\" stroke=\"#1b4946\" stroke-width=\"2\"><rect x=\"141\" y=\"23\" width=\"34\" height=\"30\" rx=\"5\"/><rect x=\"148\" y=\"105\" width=\"42\" height=\"36\" rx=\"5\"/></g><g fill=\"#173f47\" font-size=\"23\" text-anchor=\"middle\"><text x=\"158\" y=\"46\">6</text><text x=\"169\" y=\"131\">4</text><text x=\"160\" y=\"181\" fill=\"white\" font-size=\"16\">カメラ ↑</text></g></svg><details><summary>4番を先に書く</summary><p>正解です。手前の4が主対象。奥の6も写っています。図を閉じて、数字と位置を二組続けて言ってみましょう。</p></details><details><summary>6番を先に書く</summary><p>6はカメラから離れた位置。illi wara と聞こえたときはこちらです。語頭で一度喉が閉じ、そのあと dd が続いたら、手を自分の方へ引いてみてください。</p></details></details><p>カイロ口語による教材用の架空会話と模式図です。ここでの前後は撮影者から見た位置です。写真だけで遺物の同定・出土位置・層位や年代の前後を決めることはできません。",
+    "partner": "発掘現場の記録担当者（架空・写真の前後）",
+    "scene": "男性調査者と男性担当者が、撮影済みの写真の説明欄を一緒に確認する。",
+    "focus": "li-anhi（どの～の）・ʔiṭʕa（遺物一点）・lli（～にある）・ʔuddām（手前）・fīh（ある）・tānya（もう一つの）・waḥda（一つ）・wara（奥）・willi（それで～の方は）・ir-raʔmēn（両番号）・il-waṣf（説明）・makān（位置）",
+    "sources": [
+      [
+        "https://yaanieh.com/word/uddam/",
+        "Yaani Eh｜ʔuddām の語形・位置の意味"
+      ],
+      [
+        "https://www.lisaanmasry.org/grammar/prepositions.html",
+        "Lisaan Masry｜位置を表す wara"
+      ],
+      [
+        "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/037.html",
+        "東京外国語大学｜定名詞と lli の用法"
+      ],
+      [
+        "https://nhmu.utah.edu/sites/default/files/attachments/2022.July_Anthro.PhotoTemplateInstructions.pdf#page=2",
+        "ユタ自然史博物館｜写真ごとの説明欄の一例"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "الصورة دي لأنهي قطعة؟",
+        "lat": "iṣ-ṣūra di li-anhi ʔiṭʕa?",
+        "ja": "この写真はどの遺物を撮ったものですか。",
+        "wg": [
+          "定・写真",
+          "この",
+          "～の・どの",
+          "遺物"
+        ],
+        "gloss": "定・写真 / この / ～の・どの / 遺物",
+        "memo": "写真の枠をなぞり、二つの破片に指を移す。",
+        "note": "ʔiṭʕa はここでは遺物一点。語頭の ʔ は声門を閉じ、ṭ の直後の ʕ は喉の奥を狭める。間に母音を足さない。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "للقطعة اللي قدّام.",
+        "lat": "lil-ʔiṭʕa lli ʔuddām.",
+        "ja": "手前の遺物です。",
+        "wg": [
+          "～の・定・遺物",
+          "関係詞",
+          "手前に"
+        ],
+        "gloss": "～の・定・遺物 / 関係詞 / 手前に",
+        "memo": "自分の側に手を引きながら ʔuddām。",
+        "note": "li と定冠詞がまとまって lil-。母音の後の illi は lli と続ける。ʔuddām の dd は長く保つ。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "طبّ فيه قطعة تانية في الصورة؟",
+        "lat": "ṭabb fīh ʔiṭʕa tānya fi ṣ-ṣūra?",
+        "ja": "では、写真にはもう一点写っていますか。",
+        "wg": [
+          "では",
+          "ある",
+          "遺物",
+          "別の",
+          "～に",
+          "定・写真"
+        ],
+        "gloss": "では / ある / 遺物 / 別の / ～に / 定・写真",
+        "memo": "一枚の枠の中に指を二本立てる。",
+        "note": "fīh は存在を示す。fi ṣ-ṣūra の fi は場所。後ろの定冠詞は母音が落ち、l が ṣ に同化する。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، فيه واحدة ورا.",
+        "lat": "aywa, fīh waḥda wara.",
+        "ja": "ええ、奥に一つあります。",
+        "wg": [
+          "はい",
+          "ある",
+          "一つ・女",
+          "奥に"
+        ],
+        "gloss": "はい / ある / 一つ・女 / 奥に",
+        "memo": "指を奥へ伸ばして wara。",
+        "note": "waḥda は女性名詞 ʔiṭʕa を受ける。wara はここではカメラから遠い側。遺物自体の裏面を指す語とは区別する。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أنهي واحدة رقم أربعة؟",
+        "lat": "anhi waḥda raʔm arbaʕa?",
+        "ja": "どちらが4番ですか。",
+        "wg": [
+          "どの",
+          "一つ・女",
+          "番号",
+          "4"
+        ],
+        "gloss": "どの / 一つ・女 / 番号 / 4",
+        "memo": "4の札を手に、行き先を尋ねる。",
+        "note": "anhi waḥda で候補から一点を選んでもらう。raʔm は番号。これは写真の通し番号ではない。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اللي قدّام رقم أربعة.",
+        "lat": "illi ʔuddām raʔm arbaʕa.",
+        "ja": "手前のが4番です。",
+        "wg": [
+          "～のもの",
+          "手前に",
+          "番号",
+          "4"
+        ],
+        "gloss": "～のもの / 手前に / 番号 / 4",
+        "memo": "近くの札に4と書く。",
+        "note": "文頭では illi と母音から始める。名詞を繰り返さずに「手前にあるもの」と言える。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "واللي ورا رقم كام؟",
+        "lat": "willi wara raʔm kām?",
+        "ja": "では、奥のは何番ですか。",
+        "wg": [
+          "そして・～のもの",
+          "奥に",
+          "番号",
+          "いくつ"
+        ],
+        "gloss": "そして・～のもの / 奥に / 番号 / いくつ",
+        "memo": "奥の札を指し、数字のところだけ声で尋ねる。",
+        "note": "接続の wi- と illi がつながって willi。番号を聞く kām を最後に置く。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اللي ورا رقم ستّة.",
+        "lat": "illi wara raʔm sitta.",
+        "ja": "奥のが6番です。",
+        "wg": [
+          "～のもの",
+          "奥に",
+          "番号",
+          "6"
+        ],
+        "gloss": "～のもの / 奥に / 番号 / 6",
+        "memo": "奥で指を二度止め、sitta の tt を保つ。",
+        "note": "sitta の tt は重子音。語頭の s は ṣūra の強勢音 ṣ と区別する。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أكتب الرقمين في الوصف؟",
+        "lat": "aktib ir-raʔmēn fi l-waṣf?",
+        "ja": "説明欄には両方の番号を書きますか。",
+        "wg": [
+          "書く・私",
+          "定・番号・双数",
+          "～に",
+          "定・説明"
+        ],
+        "gloss": "書く・私 / 定・番号・双数 / ～に / 定・説明",
+        "memo": "二本の指と語尾の ēn を結ぶ。",
+        "note": "二つをまとめて指す双数形。waṣf の末尾 ṣf は子音が二つ続く。ここでは写真の説明欄を指す。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، اكتب مكان كلّ قطعة كمان.",
+        "lat": "aywa, iktib makān kull ʔiṭʕa kamān.",
+        "ja": "はい、それぞれの遺物の位置も書いてください。",
+        "wg": [
+          "はい",
+          "書け・男単",
+          "位置",
+          "各",
+          "遺物",
+          "～も"
+        ],
+        "gloss": "はい / 書け・男単 / 位置 / 各 / 遺物 / ～も",
+        "memo": "番号の横に手前・奥の印を足す。",
+        "note": "kull の後は単数の ʔiṭʕa。makān はこの会話では写真の中の位置で、出土地点は別の情報。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني أربعة قدّام وستّة ورا؟",
+        "lat": "yaʕni arbaʕa ʔuddām wi-sitta wara?",
+        "ja": "つまり、4番が手前で6番が奥ですね。",
+        "wg": [
+          "つまり",
+          "4",
+          "手前に",
+          "そして・6",
+          "奥に"
+        ],
+        "gloss": "つまり / 4 / 手前に / そして・6 / 奥に",
+        "memo": "4は手を引き、6は伸ばして復唱。",
+        "note": "各番号の直後に位置を置いて二組に分ける。sitta の重子音を保ち、二つの番号を別々に聞かせる。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "بالظبط، والصورة للقطعة رقم أربعة.",
+        "lat": "biẓ-ẓabṭ, wiṣ-ṣūra lil-ʔiṭʕa raʔm arbaʕa.",
+        "ja": "その通り。撮影の主対象は4番です。",
+        "wg": [
+          "その通り",
+          "そして・定・写真",
+          "～の・定・遺物",
+          "番号",
+          "4"
+        ],
+        "gloss": "その通り / そして・定・写真 / ～の・定・遺物 / 番号 / 4",
+        "memo": "二点を記したら、主対象の4だけを丸で囲む。",
+        "note": "写真に写るものと、撮影の主対象を区別する。手前が主対象と分かるのは、この担当者がそう答えたから。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "この写真はどの遺物を撮ったものですか。",
+        "tip": "写真を di で指し、li-anhi で尋ねる。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "では、写真にはもう一点写っていますか。",
+        "tip": "別の一つを tānya で示す。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "どちらが4番ですか。",
+        "tip": "女性名詞に合わせて waḥda。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "では、奥のは何番ですか。",
+        "tip": "奥の一点を willi で取り上げる。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "説明欄には両方の番号を書きますか。",
+        "tip": "二つの番号を双数でまとめる。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "つまり、4番が手前で6番が奥ですね。",
+        "tip": "番号、位置の順で二組言う。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 1,
+        "question": "撮影の主対象はどちら？",
+        "answers": [
+          "奥の遺物",
+          "手前の遺物",
+          "遺物の裏面"
+        ],
+        "correct": 1,
+        "why": "ʔuddām が手前。カメラ側に手を引きます。"
+      },
+      {
+        "n": 7,
+        "question": "奥に写った遺物の番号は？",
+        "answers": [
+          "6番",
+          "4番",
+          "番号不明"
+        ],
+        "correct": 0,
+        "why": "wara の後に raʔm sitta。写真の通し番号とは区別します。"
+      },
+      {
+        "n": 9,
+        "question": "番号のほかに書き加えるのは？",
+        "answers": [
+          "年代",
+          "撮影者名",
+          "各遺物の位置"
+        ],
+        "correct": 2,
+        "why": "makān が位置、kull が一つ一つ。写真の中での位置を両方書きます。"
+      }
+    ]
+  },
+  {
+    "series": "dig",
+    "title": "発掘写真の説明｜全景と部分拡大を照合する",
+    "goal": "遺物番号と写真番号を区別し、印の位置と拡大元を説明できる。",
+    "pattern": "il-ʔiṭʕa kullaha ／ takbīr lil-ʕalāma ／ min nafs iṣ-ṣūra",
+    "tip": "発掘写真の台帳に「遺物4」とだけ書いたら、同じ遺物の全景と拡大をどう区別できるでしょう。写真8の説明欄に、何を拡大したかと元の写真番号を書き足します。</p><details class=\"detail\"><summary>写真台帳の照合 ｜ 印を見つけて説明を選ぶ</summary><p>写真7の右上を指してから、8の印と比べましょう。数字を隠して「写真8は何の拡大ですか」に答え、説明を一つ開いてください。</p><svg viewBox=\"0 0 340 165\" width=\"100%\" style=\"max-width:510px\" role=\"img\" aria-label=\"写真7の破片の右上に二重の山形。写真8はその印を拡大した図。\"><rect width=\"340\" height=\"165\" fill=\"#173f47\" rx=\"10\"/><g fill=\"#f5e4c7\"><rect x=\"10\" y=\"10\" width=\"150\" height=\"119\" rx=\"5\"/><rect x=\"180\" y=\"10\" width=\"150\" height=\"119\" rx=\"5\"/></g><path d=\"M20 38Q68 50 139 20L148 72L103 117L55 110Z\" fill=\"#af5032\"/><path d=\"M27 48Q74 58 140 30\" fill=\"none\" stroke=\"#f9cd8b\" stroke-width=\"4\"/><g fill=\"none\" stroke=\"#ffefd1\" stroke-width=\"3\"><path d=\"M105 60L115 52L125 60M105 70L115 62L125 70\"/></g><path d=\"M98 44H132V78H98Z\" stroke=\"#153e47\" stroke-width=\"2\" stroke-dasharray=\"4 2\" fill=\"none\"/><path d=\"M132 44L180 10M132 78L180 129\" stroke=\"#228777\" stroke-width=\"2\"/><rect x=\"180\" y=\"10\" width=\"150\" height=\"119\" rx=\"5\" fill=\"#af5032\"/><path d=\"M215 66L255 34L295 66M215 106L255 74L295 106\" fill=\"none\" stroke=\"#ffefd1\" stroke-width=\"12\"/><g fill=\"white\" font-size=\"16\" text-anchor=\"middle\"><text x=\"85\" y=\"152\">写真 7</text><text x=\"255\" y=\"152\">写真 8</text></g></svg><details><summary>遺物4の印を写真7から拡大</summary><p>正解。takbīr の後で対象を、min の後で元画像を言います。今度は図を閉じて二つを続けてみましょう。</p></details><details><summary>遺物7の印を写真4から拡大</summary><p>番号の種類を逆にしています。ʔiṭʕa は遺物、ṣūra は写真。担当者の返答で min の後の名詞をもう一度聞きましょう。</p></details></details><p>カイロ口語の架空会話と模式図です。前課と別の台帳です。図の印の意味、年代や用途は推定しません。見た目だけで同一性を判断せず、元画像や記録を担当者と照合します。",
+    "partner": "発掘現場の記録担当者（架空・拡大元の照合）",
+    "scene": "男性調査者と男性担当者が写真台帳の説明欄を埋める。",
+    "focus": "kullaha（その全体）・bāyna（見えている）・takbīr（拡大）・ʕalāma（印）・bass（だけ）・l-ūla（最初の）・fōʔ（上）・ʕala l-yimīn（右に）・min nafs（同じ～から）・waṣf（説明）・raʔm il-ʔiṭʕa（遺物番号）・ṣ-ṣūritēn（写真二枚）",
+    "sources": [
+      [
+        "https://historicengland.org.uk/content/docs/research/historic-england-archaeological-recording-manual-2018#page=167",
+        "Historic England｜写真台帳の記載例。全景と細部の区別"
+      ],
+      [
+        "https://yaanieh.com/word/sura/",
+        "Yaani Eh｜写真の語形と意味"
+      ],
+      [
+        "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html",
+        "東京外国語大学｜エジプト口語の疑問詞と確認の抑揚"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "الصورة رقم سبعة للقطعة كلّها؟",
+        "lat": "iṣ-ṣūra raʔm sabʕa lil-ʔiṭʕa kullaha?",
+        "ja": "写真7は遺物全体を写したものですか。",
+        "wg": [
+          "定・写真",
+          "番号",
+          "7",
+          "～の・定・遺物",
+          "全部・その"
+        ],
+        "gloss": "定・写真 / 番号 / 7 / ～の・定・遺物 / 全部・その",
+        "memo": "指で大きな枠を作ってから kullaha。",
+        "note": "番号は直前の ṣūra に付く。ここでの kullaha は女性名詞 ʔiṭʕa を受け、写った範囲を示す。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، القطعة باينة كلّها.",
+        "lat": "aywa, il-ʔiṭʕa bāyna kullaha.",
+        "ja": "ええ、遺物が全部見えています。",
+        "wg": [
+          "はい",
+          "定・遺物",
+          "見えている・女単",
+          "全部・その"
+        ],
+        "gloss": "はい / 定・遺物 / 見えている・女単 / 全部・その",
+        "memo": "枠の中に輪郭が全部入るか目でたどる。",
+        "note": "bāyna は「見えている」の女性単数形。写っている遺物が完形か破片かは別の話。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "والصورة رقم تمانية؟",
+        "lat": "wiṣ-ṣūra raʔm tamānya?",
+        "ja": "では、写真8はどうですか。",
+        "wg": [
+          "それで・定・写真",
+          "番号",
+          "8"
+        ],
+        "gloss": "それで・定・写真 / 番号 / 8",
+        "memo": "枠を隣へ移し、wi で話をつなぐ。",
+        "note": "接続詞と定冠詞が続き、定冠詞の l が ṣ に同化する。前の質問の述語を省いた形。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "دي تكبير للعلامة بسّ.",
+        "lat": "di takbīr lil-ʕalāma bass.",
+        "ja": "こちらは印だけを拡大したものです。",
+        "wg": [
+          "これ・女単",
+          "拡大",
+          "～の・定・印",
+          "だけ"
+        ],
+        "gloss": "これ・女単 / 拡大 / ～の・定・印 / だけ",
+        "memo": "大きな枠を印一つまで絞って bass。",
+        "note": "di は写真を指す。takbīr の k と b の間に母音を入れない。語末の r も短く切る。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "العلامة دي فين في الصورة الأولى؟",
+        "lat": "il-ʕalāma di fēn fi ṣ-ṣūra l-ūla?",
+        "ja": "この印は最初の写真のどこにありますか。",
+        "wg": [
+          "定・印",
+          "この・女単",
+          "どこ",
+          "～の中に",
+          "定・写真",
+          "定・最初の・女単"
+        ],
+        "gloss": "定・印 / この・女単 / どこ / ～の中に / 定・写真 / 定・最初の・女単",
+        "memo": "拡大図の印を押さえ、もう一方の手で全景を探す。",
+        "note": "di はここでは名詞の後ろで「この」。fi の後で定冠詞の母音が落ち、続く ṣ が重なる。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "العلامة فوق على اليمين.",
+        "lat": "il-ʕalāma fōʔ ʕala l-yimīn.",
+        "ja": "印は右上です。",
+        "wg": [
+          "定・印",
+          "上",
+          "～の側に",
+          "定・右"
+        ],
+        "gloss": "定・印 / 上 / ～の側に / 定・右",
+        "memo": "まず上、そこから右へ指を滑らせる。",
+        "note": "ここでの左右は写真を見る人の側から。fōʔ は長い ō の直後で喉を閉じ、次の ʕ は声を響かせる。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني التكبير من الصورة رقم سبعة؟",
+        "lat": "yaʕni t-takbīr min iṣ-ṣūra raʔm sabʕa?",
+        "ja": "つまり、拡大の元は写真7ですか。",
+        "wg": [
+          "つまり",
+          "定・拡大",
+          "～から",
+          "定・写真",
+          "番号",
+          "7"
+        ],
+        "gloss": "つまり / 定・拡大 / ～から / 定・写真 / 番号 / 7",
+        "memo": "小さな枠から元の写真へ、min で戻る。",
+        "note": "yaʕni の後では定冠詞の母音が落ち、t が重なる。min の後で拡大元を明示する。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، من نفس الصورة.",
+        "lat": "aywa, min nafs iṣ-ṣūra.",
+        "ja": "ええ、その同じ写真からです。",
+        "wg": [
+          "はい",
+          "～から",
+          "同じ",
+          "定・写真"
+        ],
+        "gloss": "はい / ～から / 同じ / 定・写真",
+        "memo": "二つの枠を重ね、同じ印が重なるか見る。",
+        "note": "nafs の後の名詞が何と同じかを示す。ここでは元画像が同じと担当者が確認した。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أكتب إيه في وصف الصورة رقم تمانية؟",
+        "lat": "aktib ēh fi waṣf iṣ-ṣūra raʔm tamānya?",
+        "ja": "写真8の説明欄には何と書きますか。",
+        "wg": [
+          "書く・私",
+          "何",
+          "～に",
+          "説明",
+          "定・写真",
+          "番号",
+          "8"
+        ],
+        "gloss": "書く・私 / 何 / ～に / 説明 / 定・写真 / 番号 / 8",
+        "memo": "8の欄に鉛筆を置き、ēh で内容を尋ねる。",
+        "note": "waṣf の語末は ṣ と f。写真8を説明する欄の話で、遺物8番という意味にはならない。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اكتب تكبير للعلامة من الصورة رقم سبعة.",
+        "lat": "iktib takbīr lil-ʕalāma min iṣ-ṣūra raʔm sabʕa.",
+        "ja": "「写真7の印を拡大」と書いてください。",
+        "wg": [
+          "書け・男単",
+          "拡大",
+          "～の・定・印",
+          "～から",
+          "定・写真",
+          "番号",
+          "7"
+        ],
+        "gloss": "書け・男単 / 拡大 / ～の・定・印 / ～から / 定・写真 / 番号 / 7",
+        "memo": "拡大したものを先に言ってから元の番号へ。",
+        "note": "自分が書く aktib と、男性一人に書いてもらう iktib を語頭の母音で区別する。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "ورقم القطعة أربعة في الصورتين؟",
+        "lat": "wi-raʔm il-ʔiṭʕa arbaʕa fi ṣ-ṣūritēn?",
+        "ja": "それで、遺物番号は両方の写真で4ですか。",
+        "wg": [
+          "それで・番号",
+          "定・遺物",
+          "4",
+          "～で",
+          "定・写真・双数"
+        ],
+        "gloss": "それで・番号 / 定・遺物 / 4 / ～で / 定・写真・双数",
+        "memo": "二本の指で二枚を指し、遺物の札は一枚だけ置く。",
+        "note": "ṣ-ṣūritēn の -ēn は二枚を表す。写真の番号は違っても、同じものなら遺物番号は共通。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "بالظبط، نفس القطعة.",
+        "lat": "biẓ-ẓabṭ, nafs il-ʔiṭʕa.",
+        "ja": "そのとおり、同じ遺物です。",
+        "wg": [
+          "そのとおり",
+          "同じ",
+          "定・遺物"
+        ],
+        "gloss": "そのとおり / 同じ / 定・遺物",
+        "memo": "写真を二枚重ねて一つの遺物に戻る。",
+        "note": "第8文の nafs iṣ-ṣūra と聞き比べる。同じ写真からの拡大か、別撮りで同じ遺物なのかを分けて確かめる。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "写真7は遺物全体を写したものですか。",
+        "tip": "番号の後に遺物全体を添える。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "では、写真8はどうですか。",
+        "tip": "wi で隣の写真に移る。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "この印は最初の写真のどこにありますか。",
+        "tip": "印を先に示し fēn で位置を聞く。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "つまり、拡大の元は写真7ですか。",
+        "tip": "min で拡大元を確認。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "写真8の説明欄には何と書きますか。",
+        "tip": "aktib ēh で内容を尋ねる。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "それで、遺物番号は両方の写真で4ですか。",
+        "tip": "遺物番号を先に、写真二枚を最後に。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 3,
+        "question": "写真8で拡大したものは？",
+        "answers": [
+          "遺物の全体",
+          "印だけ",
+          "番号札"
+        ],
+        "correct": 1,
+        "why": "lil-ʕalāma が印を指し、bass が範囲を絞る。"
+      },
+      {
+        "n": 5,
+        "question": "全景のどこに印がある？",
+        "answers": [
+          "右上",
+          "左上",
+          "右下"
+        ],
+        "correct": 0,
+        "why": "fōʔ で上、ʕala l-yimīn で右。写真を見る側からの位置です。"
+      },
+      {
+        "n": 9,
+        "question": "拡大元として説明に書くのは？",
+        "answers": [
+          "遺物4番",
+          "写真8",
+          "写真7"
+        ],
+        "correct": 2,
+        "why": "min の後は元画像。ṣūra が写真、sabʕa が7です。"
+      }
+    ]
+  },
+  {
+    "series": "dig",
+    "title": "写真台帳｜別角度の接写と元画像からの拡大",
+    "goal": "印が大きく写る二枚について、撮り直したか、どの画像から拡大したかを聞いて記録する。",
+    "pattern": "ṣawwart … tāni? ／ min ʔurayyib ／ min zāwiya tānya ／ takbīr min …",
+    "tip": "前課の遺物4にある同じ印を見ます。写真7は全景、8はその印の拡大。手元に写真9が来ました。見た目だけで判断せず、撮影した担当者に確認して、8と9の説明を一行ずつ書きましょう。番号・人物・台帳は架空で、許可を得て撮影済みの写真について話すカイロ口語の教材用作例です。",
+    "partner": "発掘現場の記録担当者（架空・接写と拡大の区別）",
+    "scene": "男性調査者が撮影を担当した男性と写真台帳を照合する。写真9の撮影方法を聞き、写真8の出所を確認して9の説明を記す。",
+    "focus": "barḍu（～も）・gidīda（新しい）・ṣawwart（撮った）・tāni（再び）・ṣawwartaha（それを撮った）・min ʔurayyib（近くから）・nafs iz-zāwiya（同じ角度）・zāwiya tānya（別角度）・min anhi ṣūra（どの写真から）・takbīr min（～から拡大）・waṣf（説明）・iktib（書いて）",
+    "sources": [
+      [
+        "https://yaanieh.com/word/sura/",
+        "Yaani Eh｜写真"
+      ],
+      [
+        "https://yaanieh.com/word/sawwar/",
+        "Yaani Eh｜撮影する"
+      ],
+      [
+        "https://yaanieh.com/word/urayyib/",
+        "Yaani Eh｜近い"
+      ],
+      [
+        "https://yaanieh.com/word/zawiya/",
+        "Yaani Eh｜角度"
+      ],
+      [
+        "https://yaanieh.com/word/haga/",
+        "Yaani Eh｜女性名詞に付く「別の」"
+      ],
+      [
+        "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html",
+        "東京外国語大学｜疑問詞と確認の抑揚"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "الصورة رقم تسعة دي تكبير برضه؟",
+        "lat": "iṣ-ṣūra raʔm tisʕa di takbīr barḍu?",
+        "ja": "この写真9も拡大ですか。",
+        "wg": [
+          "定・写真",
+          "番号",
+          "九",
+          "この女単",
+          "拡大",
+          "～も"
+        ],
+        "gloss": "定・写真 / 番号 / 九 / この女単 / 拡大 / ～も",
+        "memo": "8と9を並べ、似ていると思ったら barḍu と聞いてみる。",
+        "note": "di は番号を添えた写真全体を指す。barḍu は直前の写真8と同じ作り方かを問う。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لأ، دي صورة جديدة.",
+        "lat": "laʔ, di ṣūra gidīda.",
+        "ja": "いいえ、これは新たに撮った写真です。",
+        "wg": [
+          "いいえ",
+          "これ女単",
+          "写真",
+          "新しい・女単"
+        ],
+        "gloss": "いいえ / これ女単 / 写真 / 新しい・女単",
+        "memo": "否定を聞いたら9の札を8から離す。",
+        "note": "gidīda は女性名詞 ṣūra に一致。ここでの新規撮影という解釈は次のやり取りで確かめる。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "صوّرت العلامة تاني؟",
+        "lat": "ṣawwart il-ʕalāma tāni?",
+        "ja": "印をもう一度撮ったんですか。",
+        "wg": [
+          "撮影した・あなた男単",
+          "定・印",
+          "もう一度"
+        ],
+        "gloss": "撮影した・あなた男単 / 定・印 / もう一度",
+        "memo": "もう一度シャッターを押す動きで tāni。",
+        "note": "男性一人への質問。語末の t で止め、次の定冠詞へ。答えと動詞の形を比べる。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، صوّرتها من قريب.",
+        "lat": "aywa, ṣawwartaha min ʔurayyib.",
+        "ja": "はい、印を近くから撮りました。",
+        "wg": [
+          "はい",
+          "撮影した・私＝それ女単を",
+          "～から",
+          "近く"
+        ],
+        "gloss": "はい / 撮影した・私＝それ女単を / ～から / 近く",
+        "memo": "レンズを印に近づける。",
+        "note": "ṣawwart は私と男性単数のあなたで同形。ここでは話者が撮影者で、目的語の -ha は印を受ける。ʔurayyib の ق は声門で一度閉じる。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "من نفس الزاوية؟",
+        "lat": "min nafs iz-zāwiya?",
+        "ja": "同じ角度からですか。",
+        "wg": [
+          "～から",
+          "同じ",
+          "定・角度"
+        ],
+        "gloss": "～から / 同じ / 定・角度",
+        "memo": "手をレンズに見立て、位置を保って質問する。",
+        "note": "撮った距離が分かっても、角度はまだ分からない。定冠詞の l は z に同化する。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لأ، من زاوية تانية.",
+        "lat": "laʔ, min zāwiya tānya.",
+        "ja": "いいえ、別の角度からです。",
+        "wg": [
+          "いいえ",
+          "～から",
+          "角度",
+          "別の・女単"
+        ],
+        "gloss": "いいえ / ～から / 角度 / 別の・女単",
+        "memo": "手を横にずらし、印に向け直す。",
+        "note": "ここでは tānya が女性名詞 zāwiya を修飾する。動作を繰り返す tāni と聞き比べる。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "طبّ، والتكبير ده من أنهي صورة؟",
+        "lat": "ṭabb, wit-takbīr da min anhi ṣūra?",
+        "ja": "では、こちらの拡大はどの写真からですか。",
+        "wg": [
+          "では",
+          "それで・定・拡大",
+          "これ男単",
+          "～から",
+          "どの",
+          "写真"
+        ],
+        "gloss": "では / それで・定・拡大 / これ男単 / ～から / どの / 写真",
+        "memo": "8を指して、そこから矢印を逆にたどる。",
+        "note": "話題を8に戻す。takbīr は男性名詞なので da。anhi の後は写真を表す名詞。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "من الصورة رقم سبعة.",
+        "lat": "min iṣ-ṣūra raʔm sabʕa.",
+        "ja": "写真7からです。",
+        "wg": [
+          "～から",
+          "定・写真",
+          "番号",
+          "七"
+        ],
+        "gloss": "～から / 定・写真 / 番号 / 七",
+        "memo": "7から8へ矢印を描く。",
+        "note": "ここで min の後に来るのは画像の出所。min ʔurayyib なら距離、min zāwiya なら角度。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني رقم تمانية تكبير من سبعة؟",
+        "lat": "yaʕni raʔm tamānya takbīr min sabʕa?",
+        "ja": "つまり8番は7番から拡大したものですね。",
+        "wg": [
+          "つまり",
+          "番号",
+          "八",
+          "拡大",
+          "～から",
+          "七"
+        ],
+        "gloss": "つまり / 番号 / 八 / 拡大 / ～から / 七",
+        "memo": "まず結果の8、次に元の7を指す。",
+        "note": "番号を二つ続けるときは min の直後が元画像。数字は写真の識別番号。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "بالظبط، ده تكبير للعلامة بسّ.",
+        "lat": "biẓ-ẓabṭ, da takbīr lil-ʕalāma bass.",
+        "ja": "その通りです。印だけを拡大しています。",
+        "wg": [
+          "その通り",
+          "これ男単",
+          "拡大",
+          "～の・定・印",
+          "～だけ"
+        ],
+        "gloss": "その通り / これ男単 / 拡大 / ～の・定・印 / ～だけ",
+        "memo": "指で印の周りだけ枠を作る。",
+        "note": "lil-ʕalāma で拡大対象を補い、bass で範囲を限定する。語末の ṭ には母音を足さない。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أكتب إيه في وصف الصورة رقم تسعة؟",
+        "lat": "aktib ēh fi waṣf iṣ-ṣūra raʔm tisʕa?",
+        "ja": "写真9の説明欄には何と書きますか。",
+        "wg": [
+          "書く・私",
+          "何",
+          "～に",
+          "説明",
+          "定・写真",
+          "番号",
+          "九"
+        ],
+        "gloss": "書く・私 / 何 / ～に / 説明 / 定・写真 / 番号 / 九",
+        "memo": "9の欄を指して、記入する前に聞く。",
+        "note": "waṣf iṣ-ṣūra は写真の説明。説明の語末 ṣ と f の間に母音を足さない。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اكتب صورة للعلامة من قريب، من زاوية تانية.",
+        "lat": "iktib ṣūra lil-ʕalāma min ʔurayyib, min zāwiya tānya.",
+        "ja": "「印の接写、別角度から」と書いてください。",
+        "wg": [
+          "書いて・男単",
+          "写真",
+          "～の・定・印",
+          "～から",
+          "近く",
+          "～から",
+          "角度",
+          "別の・女単"
+        ],
+        "gloss": "書いて・男単 / 写真 / ～の・定・印 / ～から / 近く / ～から / 角度 / 別の・女単",
+        "memo": "二つの min を合図に「距離」「角度」と二欄に書き込む。",
+        "note": "aktib は私が書く、iktib は男性一人への指示。説明はこの作例の言い方で、現場共通の登録用語ではない。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "この写真9も拡大ですか。",
+        "tip": "9も拡大なのかを尋ねる。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "印をもう一度撮ったんですか。",
+        "tip": "もう一度撮影したかを聞く。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "同じ角度からですか。",
+        "tip": "同じ角度かだけを短く確認する。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "では、こちらの拡大はどの写真からですか。",
+        "tip": "8の元画像を anhi で尋ねる。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "つまり8番は7番から拡大したものですね。",
+        "tip": "結果の番号を先に、出所を後に言う。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "写真9の説明欄には何と書きますか。",
+        "tip": "9の説明欄に何と書くかを聞く。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 3,
+        "question": "撮影した人がこの返事で明かしたのは？",
+        "answers": [
+          "元画像の番号",
+          "近くから撮ったこと",
+          "写真の枚数"
+        ],
+        "correct": 1,
+        "why": "min ʔurayyib は距離の情報です。角度はここでは分かりません。"
+      },
+      {
+        "n": 5,
+        "question": "直前に尋ねた角度は同じ？",
+        "answers": [
+          "別の角度",
+          "同じ角度",
+          "角度は不明"
+        ],
+        "correct": 0,
+        "why": "laʔ の後に zāwiya tānya。語末の -a まで聞きます。"
+      },
+      {
+        "n": 7,
+        "question": "印を拡大した元画像は？",
+        "answers": [
+          "写真9",
+          "写真8",
+          "写真7"
+        ],
+        "correct": 2,
+        "why": "min の後に出所が続き、sabʕa が元画像の番号です。"
+      }
+    ]
+  },
+  {
+    "series": "dig",
+    "title": "写真台帳の شمال｜レンズは北向き、印は左",
+    "goal": "無母音表記で同じつづりになる「北」と「左」を聞き分け、撮影方向と写真内の位置を別々に記録する。",
+    "pattern": "nāḥyit iš-šamāl ／ ʕala š-šimāl ／ ʕala šimāl … ／ ʕala šimālha",
+    "tip": "シャと口を開いたら方位磁針の北、シと横に引いたら画面の左。どちらも後半は長い māl です。前後の語も手掛かりにしましょう。",
+    "partner": "発掘チームの撮影担当者（架空・写真台帳の記入）",
+    "scene": "発掘編69に続き、別の写真10番を撮影者と台帳に記入します。ここではレンズの向きを撮影方向欄に、写真を見る人から見た印の位置を備考欄に書きます。男性同士のカイロ口語による教材用作例で、実在の調査記録や共通の記入規則を示すものではありません。",
+    "focus": "nāḥyit fēn（どちら向き）・iš-šamāl（北）・ʕala š-šimāl（左側に）・ʕala šimāl ēh（何の左に）・il-masṭara（物差し）・guwwa ṣ-ṣūra（写真の中）・ḫānit ittigāh it-taṣwīr（撮影方向欄）・il-mulāḥẓāt（備考）・makān il-ʕalāma（印の位置）・ʕala yimīn（～の右に）・šimālha（その左）・yimīnha（その右）",
+    "sources": [
+      [
+        "https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=96",
+        "Zaza-Gain & Cabon『カイロ方言辞典』北と左の短母音"
+      ],
+      [
+        "https://yaanieh.com/word/shamal-wind/",
+        "Yaani Eh｜北・北風"
+      ],
+      [
+        "https://yaanieh.com/word/shimal/",
+        "Yaani Eh｜左と前置詞"
+      ],
+      [
+        "https://yaanieh.com/word/yimin/",
+        "Yaani Eh｜右"
+      ],
+      [
+        "https://yaanieh.com/word/nahyit/",
+        "Yaani Eh｜～の方に"
+      ],
+      [
+        "https://yaanieh.com/word/alama/",
+        "Yaani Eh｜印"
+      ],
+      [
+        "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html",
+        "東京外国語大学｜エジプトのアラビア語・選択疑問"
+      ],
+      [
+        "https://archaeologydataservice.ac.uk/archiveDS/archiveDownload?t=arch-941-1%2Fdissemination%2Fpdf%2Farchaeol11-537713_233346.pdf#page=71",
+        "Archaeology Data Service｜撮影位置・方向・対象の記録例"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "في الصورة رقم عشرة، صوّرت ناحية فين؟",
+        "lat": "fi ṣ-ṣūra raʔm ʕašara, ṣawwart nāḥyit fēn?",
+        "ja": "写真10番は、どちらを向いて撮りましたか。",
+        "wg": [
+          "～で",
+          "定・写真",
+          "番号",
+          "十",
+          "撮った・あなた男単",
+          "～の方へ",
+          "どこ"
+        ],
+        "gloss": "～で / 定・写真 / 番号 / 十 / 撮った・あなた男単 / ～の方へ / どこ",
+        "memo": "人さし指をレンズに見立て、向きを尋ねます。",
+        "note": "nāḥyit は向かう先。min で尋ねる撮影者の立ち位置とは別です。raʔm の ʔ では声門を閉じてから m へ。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "ناحية الشَّمال.",
+        "lat": "nāḥyit iš-šamāl.",
+        "ja": "北に向けてです。",
+        "wg": [
+          "～の方へ",
+          "定・北"
+        ],
+        "gloss": "～の方へ / 定・北",
+        "memo": "方位磁針の N に向けて、シャと口を開けます。",
+        "note": "šamāl は北。最初の短母音は a、後ろの ā は長く。冠詞の l は直後の š に同化します。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "والعلامة فين في الصورة؟",
+        "lat": "wil-ʕalāma fēn fi ṣ-ṣūra?",
+        "ja": "では、印は写真のどこにありますか。",
+        "wg": [
+          "それで＝定・印",
+          "どこ",
+          "～の中に",
+          "定・写真"
+        ],
+        "gloss": "それで＝定・印 / どこ / ～の中に / 定・写真",
+        "memo": "両手で四角い枠を作ってから印を探します。",
+        "note": "今度の fēn は枠の中の位置です。ʕ は喉を狭めて声を通します。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "على الشِّمال.",
+        "lat": "ʕala š-šimāl.",
+        "ja": "左側です。",
+        "wg": [
+          "～側に",
+          "定・左"
+        ],
+        "gloss": "～側に / 定・左",
+        "memo": "左手を挙げて、シと短く言ってからマール。",
+        "note": "šimāl の最初は i。ʕala の後で冠詞の母音が落ち、š が重なります。二つの š の間に母音を入れません。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "على شمال إيه؟",
+        "lat": "ʕala šimāl ēh?",
+        "ja": "何の左側ですか。",
+        "wg": [
+          "～の",
+          "左",
+          "何"
+        ],
+        "gloss": "～の / 左 / 何",
+        "memo": "指を一度止め、基準を尋ねます。",
+        "note": "šimāl の直後に基準になる語を置きます。ここでは ēh がその場所を占めます。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "على شمال المسطرة، جوّه الصورة.",
+        "lat": "ʕala šimāl il-masṭara, guwwa ṣ-ṣūra.",
+        "ja": "写真の中で、物差しの左です。",
+        "wg": [
+          "～の",
+          "左",
+          "定・物差し",
+          "内側に",
+          "定・写真"
+        ],
+        "gloss": "～の / 左 / 定・物差し / 内側に / 定・写真",
+        "memo": "物差しを縦に置き、その左に丸を描きます。",
+        "note": "左は見る人からの位置。物差しの左が現場のどの方角かは、この説明だけで決めません。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أكتب إيه في خانة اتّجاه التصوير؟",
+        "lat": "aktib ēh fi ḫānit ittigāh it-taṣwīr?",
+        "ja": "撮影方向の欄には何と書きますか。",
+        "wg": [
+          "書く・私",
+          "何",
+          "～に",
+          "欄・～の",
+          "方向・～の",
+          "定・撮影"
+        ],
+        "gloss": "書く・私 / 何 / ～に / 欄・～の / 方向・～の / 定・撮影",
+        "memo": "台帳の一列目にレンズの向きを示す矢印を描きます。",
+        "note": "ḫāna は後ろに欄の名称が続くと ḫānit。ittigāh it-taṣwīr は台帳の項目名です。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اكتب ناحية الشَّمال.",
+        "lat": "iktib nāḥyit iš-šamāl.",
+        "ja": "北向きと書いてください。",
+        "wg": [
+          "書いて・男単",
+          "～の方へ",
+          "定・北"
+        ],
+        "gloss": "書いて・男単 / ～の方へ / 定・北",
+        "memo": "一列目には N へ伸びる矢印。",
+        "note": "iktib は男性一人への指示です。自分の質問 aktib と最初の母音を比べましょう。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "وفي خانة الملاحظات؟",
+        "lat": "wi-fi ḫānit il-mulāḥẓāt?",
+        "ja": "では、備考欄には？",
+        "wg": [
+          "それで＝～に",
+          "欄・～の",
+          "定・備考"
+        ],
+        "gloss": "それで＝～に / 欄・～の / 定・備考",
+        "memo": "指を台帳の二列目に移します。",
+        "note": "直前の「何と書きますか」を省いた質問です。項目だけを入れ替えて尋ねられます。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اكتب مكان العلامة في الصورة.",
+        "lat": "iktib makān il-ʕalāma fi ṣ-ṣūra.",
+        "ja": "写真の中での印の位置を書いてください。",
+        "wg": [
+          "書いて・男単",
+          "位置・～の",
+          "定・印",
+          "～の中に",
+          "定・写真"
+        ],
+        "gloss": "書いて・男単 / 位置・～の / 定・印 / ～の中に / 定・写真",
+        "memo": "二列目には写真の枠と印を描きます。",
+        "note": "makān il-ʕalāma は印の位置。何の中かを fi ṣ-ṣūra で限定します。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "العلامة على يمين المسطرة ولّا على شمالها؟",
+        "lat": "il-ʕalāma ʕala yimīn il-masṭara walla ʕala šimālha?",
+        "ja": "印は物差しの右ですか、それとも左ですか。",
+        "wg": [
+          "定・印",
+          "～の",
+          "右",
+          "定・物差し",
+          "それとも",
+          "～の",
+          "左＝それの女単"
+        ],
+        "gloss": "定・印 / ～の / 右 / 定・物差し / それとも / ～の / 左＝それの女単",
+        "memo": "右手から左手へ視線を移しながら二択を言います。",
+        "note": "walla の前で声を上げ、後半で下げます。-ha は女性名詞の物差しを受けます。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "على شمالها، مش على يمينها.",
+        "lat": "ʕala šimālha, miš ʕala yimīnha.",
+        "ja": "左側です。右側ではありません。",
+        "wg": [
+          "～の",
+          "左＝それの女単",
+          "否定",
+          "～の",
+          "右＝それの女単"
+        ],
+        "gloss": "～の / 左＝それの女単 / 否定 / ～の / 右＝それの女単",
+        "memo": "左の丸を残し、右の丸を消します。",
+        "note": "miš の後ろが退けられた位置です。šimālha と yimīnha は同じ物差しを基準にしています。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "写真10番は、どちらを向いて撮りましたか。",
+        "tip": "写真番号を添えて撮影方向を尋ねます。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "では、印は写真のどこにありますか。",
+        "tip": "印の位置に話を移します。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "何の左側ですか。",
+        "tip": "何を基準にした左かを確かめます。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "撮影方向の欄には何と書きますか。",
+        "tip": "撮影方向の欄に何と書くか尋ねます。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "では、備考欄には？",
+        "tip": "備考欄の内容も聞きます。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "印は物差しの右ですか、それとも左ですか。",
+        "tip": "物差しの左右を二択で確認します。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 1,
+        "question": "レンズを向けた先は？",
+        "answers": [
+          "左側",
+          "北",
+          "南"
+        ],
+        "correct": 1,
+        "why": "nāḥyit の後が šamāl。短い a に続くのが北です。"
+      },
+      {
+        "n": 5,
+        "question": "印は何のどちら側？",
+        "answers": [
+          "物差しの左",
+          "物差しの右",
+          "写真の外"
+        ],
+        "correct": 0,
+        "why": "šimāl の直後の il-masṭara が基準です。"
+      },
+      {
+        "n": 11,
+        "question": "どの情報が否定されましたか。",
+        "answers": [
+          "北向き",
+          "印が左",
+          "印が右"
+        ],
+        "correct": 2,
+        "why": "miš の後ろは ʕala yimīnha。右を否定し、左を残します。"
+      }
+    ]
+  },
+  {
+    "series": "dig",
+    "title": "写真10番の原版と左右反転したコピーを見分ける",
+    "goal": "台帳に残した印の位置を手がかりに、原版と作業用のコピーを照合し、反転の有無を備考欄に記す。",
+    "pattern": "anhi ṣūra …？ ／ ʕirift izzāy？ ／ ʕala šimāl … ／ ʕala yimīnha ／ nusḫa maʕkūsa",
+    "tip": "二枚の上辺をそろえ、物差しのどちら側に印があるかを見ます。台帳の「左」と一致したのは一枚目。二枚目の右は画像上の位置で、撮影方位は変わりません。",
+    "partner": "発掘チームの撮影担当者（架空・作業用画像の照合）",
+    "scene": "発掘編70で北向きに撮影した写真10番です。撮影時の画像と、その左右だけを反転したコピーが一枚ずつあります。この二択を前提とする架空の練習です。実際には画像だけで原版を断定せず、保存元や作業履歴も確かめます。会話は男性同士のカイロ口語です。",
+    "focus": "anhi ṣūra（どの写真）・l-aṣliyya（原版）・ʕirift izzāy（どう分かった）・sigill iṣ-ṣuwar（写真台帳）・raʔm（番号）・ʕala šimāl（～の左に）・ʕala yimīnha（その右に）・nusḫa liš-šuġl（作業用の写し）・maʕkūsa（反転した）・zayy il-mirāya（鏡のように）・baʔa（～になった）・il-mulāḥẓāt（備考）",
+    "sources": [
+      [
+        "https://yaanieh.com/word/asli/",
+        "Yaani Eh｜オリジナルを表す形容詞と女性形"
+      ],
+      [
+        "https://yaanieh.com/word/nuskha/",
+        "Yaani Eh｜写し"
+      ],
+      [
+        "https://yaanieh.com/word/shimal/",
+        "Yaani Eh｜左"
+      ],
+      [
+        "https://yaanieh.com/word/yimin/",
+        "Yaani Eh｜右"
+      ],
+      [
+        "https://yaanieh.com/word/miraya/",
+        "Yaani Eh｜鏡"
+      ],
+      [
+        "https://yaanieh.com/word/ragaa/","Yaani Eh｜照合する・過去形"],["https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/021.html",
+        "東京外国語大学｜指示詞の位置"
+      ],
+      [
+        "https://archaeologydataservice.ac.uk/arches/Wiki.jsp?page=Standards+for+archaeological+archives",
+        "ARCHES｜記録写真のスケールと方位"
+      ],
+      [
+        "https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/crop-straighten/rotate-or-flip-entire-images.html",
+        "Adobe｜左右反転と上下反転の区別"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "أنهي صورة هي الأصلية؟",
+        "lat": "anhi ṣūra hiyya l-aṣliyya?",
+        "ja": "どちらの写真が原版ですか。",
+        "wg": [
+          "どの",
+          "写真",
+          "それ・女単",
+          "定・オリジナルの女単"
+        ],
+        "gloss": "どの / 写真 / それ・女単 / 定・オリジナルの女単",
+        "memo": "二枚を見比べ、まず原版を尋ねます。",
+        "note": "ṣūra は女性名詞。hiyya で受け、aṣliyya も女性形にします。ここでの原版は撮影時の画像ファイルです。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "الصورة الأولى هي الأصلية.",
+        "lat": "iṣ-ṣūra l-ūla hiyya l-aṣliyya.",
+        "ja": "一枚目が原版です。",
+        "wg": [
+          "定・写真",
+          "定・一番目の女単",
+          "それ・女単",
+          "定・オリジナルの女単"
+        ],
+        "gloss": "定・写真 / 定・一番目の女単 / それ・女単 / 定・オリジナルの女単",
+        "memo": "一枚目の札に指を置いて ū を伸ばします。",
+        "note": "ūla は女性形。ṣūra の後では次の冠詞の母音を省き、l をつなぎます。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "عرفت إزّاي؟",
+        "lat": "ʕirift izzāy?",
+        "ja": "どうやって分かったんですか。",
+        "wg": [
+          "分かった・あなた男単",
+          "どうやって"
+        ],
+        "gloss": "分かった・あなた男単 / どうやって",
+        "memo": "見た目で決めず、根拠を聞きましょう。",
+        "note": "ここでは男性一人への質問。ʕirift の ʕ は声を通し、末尾の f と t の間に母音を入れません。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "راجعت سجلّ الصور.",
+        "lat": "ragiʕt sigill iṣ-ṣuwar.",
+        "ja": "写真台帳を確認しました。",
+        "wg": [
+          "照合した・私",
+          "台帳・～の",
+          "定・写真複数"
+        ],
+        "gloss": "照合した・私 / 台帳・～の / 定・写真複数",
+        "memo": "指で台帳の行をなぞり、十番で止めます。",
+        "note": "rāgiʕ に -t が付くと強勢が移り、ここでは ragiʕt。ṣūra の複数は ṣuwar。sigill の語末の l は重ね、続く冠詞の l は ṣ に同化します。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "في صورة رقم عشرة، العلامة فين؟",
+        "lat": "fi ṣūrit raʔm ʕašara, il-ʕalāma fēn?",
+        "ja": "写真10番では、印はどこですか。",
+        "wg": [
+          "～で",
+          "写真・～の",
+          "番号",
+          "十",
+          "定・印",
+          "どこ"
+        ],
+        "gloss": "～で / 写真・～の / 番号 / 十 / 定・印 / どこ",
+        "memo": "台帳の10番と写真の印を順に指します。",
+        "note": "ṣūra は後に番号が続き、ここでは ṣūrit。raʔm の ق は声門閉鎖音。声を一度止めてから唇を閉じて m へ。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "على شمال المسطرة.",
+        "lat": "ʕala šimāl il-masṭara.",
+        "ja": "物差しの左です。",
+        "wg": [
+          "～の",
+          "左",
+          "定・物差し"
+        ],
+        "gloss": "～の / 左 / 定・物差し",
+        "memo": "左手を上げてシ、口を横に引きます。",
+        "note": "šimāl は左。前課の šamāl は北です。ここでは写真を見る人を基準にします。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "وفي الصورة التانية؟",
+        "lat": "wi-fi ṣ-ṣūra t-tānya?",
+        "ja": "では、二枚目では？",
+        "wg": [
+          "それで＝～で",
+          "定・写真",
+          "定・二番目の女単"
+        ],
+        "gloss": "それで＝～で / 定・写真 / 定・二番目の女単",
+        "memo": "二枚目に指を移して、同じ質問の前半だけ言います。",
+        "note": "後半の「印はどこ」を省略。冠詞はそれぞれ ṣ と t に同化し、二つの音を長めに保ちます。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "على يمينها. دي نسخة للشغل.",
+        "lat": "ʕala yimīnha. di nusḫa liš-šuġl.",
+        "ja": "物差しの右です。こちらは作業用のコピーです。",
+        "wg": [
+          "～の",
+          "右＝それの女単",
+          "これ・女単",
+          "コピー",
+          "～用＝定・作業"
+        ],
+        "gloss": "～の / 右＝それの女単 / これ・女単 / コピー / ～用＝定・作業",
+        "memo": "同じ物差しの反対側を指し、コピーの札を添えます。",
+        "note": "yimīnha の -ha は物差しを受けます。nusḫa の ḫ は無声、šuġl の ġ は有声。どちらも口の奥を狭めます。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني النسخة دي معكوسة زيّ المراية؟",
+        "lat": "yaʕni n-nusḫa di maʕkūsa zayy il-mirāya?",
+        "ja": "つまりこのコピーは鏡のように反転しているんですね。",
+        "wg": [
+          "つまり",
+          "定・コピー",
+          "この女単",
+          "反転した女単",
+          "～のように",
+          "定・鏡"
+        ],
+        "gloss": "つまり / 定・コピー / この女単 / 反転した女単 / ～のように / 定・鏡",
+        "memo": "手のひらを裏返し、上辺を上に保ちます。",
+        "note": "in-nusḫa di は「このコピー」。指示詞を定名詞の後ろに置きます。maʕkūsa の ʕ は声を保ち、k は舌の奥で閉じます。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، اليمين بقى شمال والشمال بقى يمين.",
+        "lat": "aywa, il-yimīn baʔa šimāl wiš-šimāl baʔa yimīn.",
+        "ja": "はい、右が左に、左が右になりました。",
+        "wg": [
+          "はい",
+          "定・右",
+          "なった",
+          "左",
+          "そして＝定・左",
+          "なった",
+          "右"
+        ],
+        "gloss": "はい / 定・右 / なった / 左 / そして＝定・左 / なった / 右",
+        "memo": "両手を胸の前で交差してから開きます。",
+        "note": "baʔa の ق は声門を一度閉じる ʔ。左右が入れ替わり、上と下はそのままです。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أكتب إيه في الملاحظات؟",
+        "lat": "aktib ēh fi l-mulāḥẓāt?",
+        "ja": "備考には何と書けばいいですか。",
+        "wg": [
+          "書く・私",
+          "何",
+          "～に",
+          "定・備考"
+        ],
+        "gloss": "書く・私 / 何 / ～に / 定・備考",
+        "memo": "二枚目の備考欄にペン先を置きます。",
+        "note": "aktib は自分の行動を相談する形。相手が言う iktib との違いを語頭の母音で聞き取ります。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اكتب إنّ الصورة التانية نسخة معكوسة.",
+        "lat": "iktib inn iṣ-ṣūra t-tānya nusḫa maʕkūsa.",
+        "ja": "二枚目は反転したコピーだと書いてください。",
+        "wg": [
+          "書いて・男単",
+          "～と",
+          "定・写真",
+          "定・二番目の女単",
+          "コピー",
+          "反転した女単"
+        ],
+        "gloss": "書いて・男単 / ～と / 定・写真 / 定・二番目の女単 / コピー / 反転した女単",
+        "memo": "二枚目の欄だけに鏡の印を描きます。",
+        "note": "inn 以下が書く内容。nusḫa maʕkūsa は女性単数でそろえます。原版の撮影方向の記載は変えません。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "どちらの写真が原版ですか。",
+        "tip": "二枚のうちどちらが原版か尋ねます。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "どうやって分かったんですか。",
+        "tip": "判定の根拠を尋ねます。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "写真10番では、印はどこですか。",
+        "tip": "台帳の写真番号を添えて印の位置を聞きます。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "では、二枚目では？",
+        "tip": "二枚目についても短く尋ねます。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "つまりこのコピーは鏡のように反転しているんですね。",
+        "tip": "鏡にたとえて確認します。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "備考には何と書けばいいですか。",
+        "tip": "何を記録するか相談します。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 1,
+        "question": "どちらが原版ですか。",
+        "answers": [
+          "二枚目",
+          "一枚目",
+          "両方"
+        ],
+        "correct": 1,
+        "why": "ūla が一枚目。aṣliyya が原版です。"
+      },
+      {
+        "n": 7,
+        "question": "二枚目で印が見える位置は？",
+        "answers": [
+          "物差しの右",
+          "物差しの左",
+          "物差しの下"
+        ],
+        "correct": 0,
+        "why": "yimīnha の -ha は物差しです。撮影方位を述べているわけではありません。"
+      },
+      {
+        "n": 11,
+        "question": "備考欄に書くのは？",
+        "answers": [
+          "一枚目は反転",
+          "二枚目は原版",
+          "二枚目は反転"
+        ],
+        "correct": 2,
+        "why": "t-tānya は二枚目、nusḫa maʕkūsa は反転したコピー。"
+      }
     ]
   }
 ]
