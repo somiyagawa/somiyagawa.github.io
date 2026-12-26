@@ -423,6 +423,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[237].tip+='</p><details class="detail"><summary>迎えの電話 ｜ 声に出す3問</summary><p>左手の親指を坂の下の車、右手の人さし指を坂の上の自分に見立てます。相手の返事を聞いたら、動く方だけを移してください。</p>'+
+    quiz(237,6,'① 下りてほしいと言われました。車で上がってきてもらえないか頼みましょう。','提案は mumkin で。tiṭlaʕ の語末では声を保ちます。')+
+    quiz(237,8,'② どちらの薬局かは決まりました。中か外かを尋ねましょう。','自分が待つので astanna。walla をはさんで二択にします。')+
+    quiz(237,10,'③ 上の薬局の前ですね、と最後に確かめましょう。','薬局の後に lli fōʔ を続け、ṣaḥḥ で確認します。')+
+    '</details><p><a class="textbtn" href="#travellisten/237">現在地と合流地点を聞く</a>　<a class="textbtn" href="#quest/pictures">坂の絵札へ</a>　<a class="textbtn" href="#lesson/158/0">行きの降車場所を復習</a>　<a class="textbtn" href="#lesson/234/0">集合時刻を復習</a>　<a class="textbtn" href="#sounds/0">q と ʔ</a>';
+  lessons[158].tip+='</p><p><a class="textbtn" href="#lesson/237/0">帰りの迎えを電話で頼む</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>読み合わせを終える ｜ 3つの発話</summary><p>調査者が男性一人に話すカイロ口語の作例です。ノビーン語の返答は含みません。保留語に戻る意向があれば確認後に③へ。終了を希望されたら再度質問せず、お礼で終えます。</p>'+
+    quiz(10,276,'① 最後の確認を希望されたときだけ、保留した語に戻るか、ここで終えるかを一度尋ねる。','tiḥibb から始め、walla の後は終了も選べるようにします。')+
+    quiz(10,277,'② 今回は保留と決まったら、扱いを一言で伝える。','hanisībha の最初は予定、最後はその語を指します。')+
+    quiz(10,278,'③ 時間を割いてくれたことに感謝し、今日はここまでと告げる。','最後は n-nahārda に向けて声を下げます。')+
+    '</details><p><a class="textbtn" href="#lesson/10/276">終了時の確認</a>　<a class="textbtn" href="#lesson/10/273">途中での保留を復習</a>';
   lessons[236].tip+='</p><details class="detail"><summary>写真台帳の照合 ｜ 3問</summary><p>7・8・9の札を作りましょう。画像から拡大したら元画像に矢印の始点を置き、新規撮影ならカメラから矢印を引きます。回答を開く前に声に出してください。</p>'+
     quiz(236,2,'① 9の印が大きく見えます。もう一度撮ったのかを尋ねましょう。','動作の繰り返しは tāni。')+
     quiz(236,4,'② 撮影距離は分かりました。同じ角度か短く確認してください。','min nafs に続く冠詞は z と一緒に伸ばします。')+
