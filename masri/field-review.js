@@ -423,6 +423,17 @@
   lessons[10].tip+=readRecord;
   lessons[10].tip+=field;
   lessons[142].tip+=church;
+  lessons[234].tip+='</p><details class="detail"><summary>車のそばで ｜ 声に出す3問</summary><p>見本を聞く前に、手帳に描いた印を指して尋ねましょう。</p>'+
+    quiz(234,2,'① 集合時刻を聞いたら、次は場所だけを尋ねる。','動詞の後に fēn。')+
+    quiz(234,4,'② 車がいつ出発するかを尋ねる。','車は女性名詞。hatitḥarrak と imta をつなげる。')+
+    quiz(234,10,'③ 集合は3時15分、出発は3時半。両方を確認する。','集合は ʔ、出発は ḥ。wi-rubʕ と wi-nuṣṣ を動詞と組にする。')+
+    '</details><p><a class="textbtn" href="#travellisten/234">二つの時刻を聞く</a>　<a class="textbtn" href="#quest/pictures">時計の絵札へ</a>　<a class="textbtn" href="#lesson/231/0">入口と出口を復習</a>　<a class="textbtn" href="#sounds/0">q と ʔ</a>';
+  lessons[231].tip+='</p><p><a class="textbtn" href="#lesson/234/0">ベニハサンで集合時刻を確認する</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>読み合わせを再開する3問</summary><p>相手が続けたいときの候補です。二行のメモを指し、調査者のカイロ口語で尋ねます。ノビーン語の回答は収録していません。</p>'+
+    quiz(10,267,'① 今の行をもう一度読むか尋ねる。','nafs で行を固定し、最後に tāni。')+
+    quiz(10,268,'② 一つ前の行に戻るか尋ねる。','ʔablu の -u は今の行。')+
+    quiz(10,269,'③ 再開する行が決まった。途中のこの語からか、行頭からか。','min を二回使って二択にする。')+
+    '</details><p><a class="textbtn" href="#lesson/10/267">再開位置を決める</a>　<a class="textbtn" href="#lesson/10/264">どこで止めるかを復習</a>';
   lessons[233].tip+='</p><details class="detail"><summary>写真を伏せて説明する3問</summary><p>7と8の札を用意し、番号を指しながら台帳を確認しましょう。</p>'+
     quiz(233,0,'① 写真7に遺物全体が写っているか確かめる。','遺物の後に kullaha を置く。')+
     quiz(233,4,'② 最初の写真で印がどこにあるか聞く。','印を di で指して fēn。')+
