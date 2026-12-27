@@ -536,6 +536,50 @@
     '<p>次は日付のない紙です。「つまり、これは訂正前の控えですか、それとも訂正後ですか」と確認しましょう。</p><details><summary>発話例と語ごとの音声</summary>'+speakBack(date287)+
     '<p>ʔabl は声門を閉じて始めます。baʕd は母音の後に喉を狭めて声を出し、最後は d で止めます。語末の l と d に母音を足さず、時間の前後を言い分けましょう。</p></details>'+
     '<p>語義の確認　<a href="https://yaanieh.com/word/tarikh/">日付</a>・<a href="https://yaanieh.com/word/nuskha/">控え</a>・<a href="https://yaanieh.com/word/abl/">前</a></p></details><p><a class="textbtn" href="#lesson/10/312">返却と保管を復習</a>　<a class="textbtn" href="#lesson/10/315">日付を再確認</a>';
+  // 290 • Keep the location of a mark separate from an inferred reference.
+  const [mark290,again290,where290,before290,which290]=[{"ar":"فيه نفس العلامة في النصّ كمان؟","lat":"fīh nafs il-ʕalāma fi n-naṣṣ kamān?","wg":["ある","同じ","定・印","〜に","定・本文","〜も"]},{"ar":"ممكن نسمع المرّة التانية بسّ؟","lat":"mumkin nismaʕ il-marra t-tānya bass?","wg":["よいか","聞く・私たち","定・回","定・２番目・女単","だけ"]},{"ar":"العلامة دي جنب التعليق ولّا جنب النصّ؟","lat":"il-ʕalāma di gamb it-taʕlīʔ walla gamb in-naṣṣ?","wg":["定・印","この・女単","〜の隣","定・注記","それとも","〜の隣","定・本文"]},{"ar":"قبل السؤال ولّا بعده؟","lat":"ʔabl is-suʔāl walla baʕdu?","wg":["〜の前","定・質問","それとも","後・それ男単の"]},{"ar":"المرّة الأولى ولّا التانية؟","lat":"il-marra l-ʔūla walla t-tānya?","wg":["定・回","定・１番目・女単","それとも","定・２番目・女単"]}];
+  const page290='<figure style="margin:1em auto;max-width:460px"><svg viewBox="0 0 340 172" role="img" aria-label="第８葉裏の模式図。左の欄外注に星形。右の本文２行目の脇には細部がぼやけた印。３行目の脇は四角形。" style="width:100%;height:auto">'+
+    '<defs><filter id="soft290" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.1"/></filter></defs>'+
+    '<rect x="1" y="1" width="338" height="170" rx="9" fill="#fbf2dd" stroke="#aa8d62"/><path d="M108 15V157" stroke="#a18b6e" stroke-dasharray="3 4"/>'+
+    '<g font-size="13" fill="#584730" text-anchor="middle"><text x="53" y="26">欄外</text><text x="211" y="26">本文</text><text x="316" y="156">8v</text></g>'+
+    '<path d="M128 46h144M128 72h144M128 98h144M128 124h82" stroke="#735642" stroke-width="6" stroke-linecap="round"/><path d="M17 73h47M17 84h47M17 95h29" stroke="#75614c" stroke-width="3"/>'+
+    '<g fill="#943724"><path d="M83 60l3 8 9 1-7 5 2 9-7-5-8 5 3-9-7-5 9-1Z"/><path filter="url(#soft290)" opacity=".66" d="M296 63l4 6 7 1-6 4 1 7-6-4-6 4 1-8-5-4 7-1Z"/></g><rect x="291" y="93" width="10" height="10" fill="none" stroke="#725342" stroke-width="2"/></svg>'+
+    '<figcaption>第８葉裏の練習図。線は文字列の位置だけを示します。星形と四角形は作例用の印です。</figcaption></figure>';
+  const form290='<fieldset data-sign290 style="min-width:0;padding:.8em;border:1px solid #af9270;border-radius:12px"><legend>写真から調査票へ</legend>'+
+    '<div style="display:flex;flex-wrap:wrap;gap:.7em;margin-bottom:.8em">'+field284('欄外の文',['祈りの本文','注記','葉番号'])+field284('照合する印の位置',['右上・２行目の脇','右下・４行目の脇','左上・１行目の脇'])+field284('印の輪郭',['見えない','鮮明','不鮮明'])+field284('注の参照先',['２行目に確定','未確定','３行目に確定'])+'</div>'+
+    '<button type="button" class="soft" data-check290>調査票を確認</button> <button type="button" class="textbtn" data-reset290>やり直す</button><output aria-live="polite" style="display:block;margin-top:.6em"></output></fieldset>';
+  document.addEventListener('click',e=>{
+    const btn=e.target.closest('[data-check290],[data-reset290]');
+    if(!btn)return;
+    const box=btn.closest('[data-sign290]'),fields=Array.from(box.querySelectorAll('select')),out=box.querySelector('output');
+    if(btn.hasAttribute('data-reset290')){fields.forEach(f=>f.selectedIndex=0);out.textContent='';return}
+    const [kind,pos,shape,ref]=fields.map(f=>f.value);
+    out.textContent=[kind,pos,shape,ref].includes('選択')?'４欄を選んでください。':
+      kind!=='注記'?'最初の返事で taʕlīʔ と呼んでいます。':
+      pos!=='右上・２行目の脇'?'fōʔ と il-yimīn で方向を決め、確認した行を上から数えます。':
+      shape!=='不鮮明'?'bāyna は見えていること。bass の後も聞きましょう。':
+      ref!=='未確定'?'位置は記録できます。似ているというだけで、どの行を指すか決められますか。':
+      '正解。右上の２行目脇に薄い印。欄外注の印との対応は未確定。次は、別の葉で同じ組合せが繰り返されるか確かめます。';
+  });
+  lessons[253].tip+='</p><details class="detail"><summary>第８葉裏　対になる印を探す</summary>'+
+    '<p>本文と欄外に対応する印を置き、追記を挿入する位置を示す写本があります。ここでは架空の写真を使います。印の形だけから用途や年代を決めず、まず位置を記録します。</p>'+page290+
+    '<p>担当者に「本文にも同じ印がありますか」と聞きましょう。</p><details><summary>発話例と語ごとの音声</summary>'+speakBack(mark290)+'<p>fi n-naṣṣ では冠詞が n に同化します。kamān で「本文にも」と範囲を広げます。</p></details>'+
+    quiz(253,1,'① 欄外の文は何？','taʕlīʔ は注記、hāmiš はその場所です。')+
+    quiz(253,3,'② 写真のどの辺り？','上下を先に、左右を後に聞きます。')+
+    quiz(253,5,'③ ２行目を示すと、どう答えた？','この行を見て、という指示までです。')+
+    quiz(253,7,'④ 細部まで読める？','見えていることと鮮明なことを分けます。')+
+    quiz(253,9,'⑤ 形の類似だけで決められる？','十分な証拠があるかに注目します。')+
+    quiz(253,11,'⑥ 記録に残す結論は？','まだ分からない、と記録できます。')+form290+
+    '<p>今度は「この印は注のそばですか、それとも本文のそばですか」と位置だけを尋ねます。</p><details><summary>発話例と語ごとの音声</summary>'+speakBack(where290)+'<p>taʕlīʔ の最後で声門を閉じます。前半で上げ、walla の後は下げて一息で言い直します。</p></details></details><p><a class="textbtn" href="#lesson/250/0">本文と欄外の区別</a>　<a class="textbtn" href="#talk/247">６往復で練習</a>　<a class="textbtn" href="#copticlisten/253">聞き取り３問</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>同じ発話を録音内の位置で区別する</summary>'+
+    '<p>前後の語まで同じ発話が１本の録音に２回あります。図の３記号は各語の位置だけを示します。時刻は架空の経過分・秒。再生するのは打ち合わせ用のカイロ口語で、ノビーン語の回答は補いません。</p>'+
+    quiz(10,324,'① 録音内の位置を尋ねる','fēn は録音のどの辺りかを聞くときにも使えます。')+
+    quiz(10,325,'② 回数を聞き取る','２本のファイルを指すわけではありません。')+
+    '<div dir="ltr" style="display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:4px;padding:.7em;background:#f7edd6;color:#392c22;border-radius:9px"><div>00:12<br>○ ◆ △</div><div style="border-inline:1px solid #af9270">00:20<br>質問</div><div>00:36<br>○ ◆ △</div></div>'+
+    '<p>「１回目ですか、それとも２回目ですか」。次に「質問の前ですか、後ですか」と聞いてください。</p><details><summary>２通りの聞き方と語ごとの音声</summary>'+speakBack(which290)+speakBack(before290)+'<p>ʔabl の ʔ は ق、suʔāl の ʔ はハムザです。baʕdu の -u は男性名詞 suʔāl を受けます。</p></details>'+
+    choices283('質問の後に出た方を、頭からもう一度聞きます。どこを選びますか。',[['00:12','これは質問より前の１回目です。記号列は同じです。'],['00:20','ここは目印にした質問の開始点です。'],['00:36','正解。１本の録音の２回目。経過36秒を控えに書き添えます。']])+
+    quiz(10,326,'③ その部分の再生を頼む','最後の tāni は再度という意味です。')+
+    '<p>次は「２回目だけ聞いてもいいですか」と範囲を絞ります。</p><details><summary>発話例と語ごとの音声</summary>'+speakBack(again290)+'<p>２本の指で marratēn。２本目だけを指して il-marra t-tānya。最後に指を回して tāni と覚えます。</p></details></details><p><a class="textbtn" href="#lesson/10/321">前後の語を比べる</a>　<a class="textbtn" href="#lesson/10/324">今回の３枚</a>';
   // 289 • Unloading a bag and taking it to the next car are separate actions.
   const [carry289,compare289]=[{"ar":"لمّا أغيّر عربيّة، لازم آخد الشنطة معايا بنفسي؟","lat":"lamma aġayyar ʕarabiyya, lāzim āḫud iš-šanṭa maʕāya bi-nafsi?","wg":["〜するとき","替える・私","車","必要","持っていく・私","定・鞄","私と一緒に","自分で・私"]},{"ar":"ممكن نقارن الكلمة اللي قبلها واللي بعدها؟","lat":"mumkin niʔārin il-kilma illi ʔablaha willi baʕdaha?","wg":["よいか","比べる・私たち","定・語","関係詞","前に・それ女単の","そして・関係詞","後に・それ女単の"]}];
   const bags289='<fieldset data-bags289 style="min-width:0;padding:.8em;border:1px solid #af9270;border-radius:12px"><legend>１台目を降りた直後</legend>'+
