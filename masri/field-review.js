@@ -434,6 +434,52 @@
   function speakBack(c){
     return '<div class="inter several" dir="rtl">'+wordParts(c).map(w=>'<button type="button" dir="ltr" class="iw" data-act="wordAudio" data-lat="'+w.lat+'" data-rate="1"><bdi class="ia" lang="ar-EG" dir="rtl">'+w.ar+'</bdi><bdi class="ir">'+w.lat+'</bdi><span class="ik">'+Kana.html(w.lat)+'</span><span class="ig">'+w.gloss+'</span></button>').join('')+'</div>'+sequenceButtons(c);
   }
+  // 292 • Two locations on the phone. Separate replay from transcription.
+  const prompts292=[{"ar":"العربية واقفة فين؟","lat":"il-ʕarabiyya wāʔfa fēn?","ja":"車はどこに停まっていますか。","wg":["定・車","停まっている・女単","どこ"]},{"ar":"العربية عند المدخل ولّا قدّام البنك؟","lat":"il-ʕarabiyya ʕand il-madḫal walla ʔuddām il-bank?","ja":"車は入口の所ですか、銀行の前ですか。","wg":["定・車","～の所に","定・入口","それとも","～の前に","定・銀行"]},{"ar":"أروح المكان اللي فيه العربيات؟","lat":"arūḥ il-makān illi fīh il-ʕarabiyyāt?","ja":"車が何台もある所へ行きましょうか。","wg":["行く・私","定・場所","関係詞","そこにある","定・車・複"]},{"ar":"استنّاني قدّام البنك.","lat":"istannāni ʔuddām il-bank.","ja":"銀行の前で私を待ってください。","wg":["待って・男単＝私を","～の前で","定・銀行"]},{"ar":"أستنّاك جنب الشجرة؟","lat":"astannāk gamb iš-šagara?","ja":"木のそばであなたを待ちましょうか。","wg":["待つ・私＝あなた男単を","～のそばに","定・木"]},{"ar":"الشجرة اللي عند المدخل؟","lat":"iš-šagara lli ʕand il-madḫal?","ja":"入口の所の木ですか。","wg":["定・木","関係詞","～の所に","定・入口"]},{"ar":"هنتقابل مع السوّاق فين؟","lat":"hanitʔābil maʕ is-sawwāʔ fēn?","ja":"運転手さんとどこで落ち合いますか。","wg":["未来・会う・私たち","～と","定・運転手","どこ"]},{"ar":"هنرجع للفندق من هنا؟","lat":"hanirgaʕ lil-funduʔ min hina?","ja":"ここから宿へ戻るんですか。","wg":["未来・戻る・私たち","～へ＝定・ホテル","～から","ここ"]},{"ar":"ممكن أكتب الجزء ده؟","lat":"mumkin aktib il-guzʔ da?","ja":"この部分を文字に起こしてもいいですか。","wg":["よいか","書く・私","定・部分","この・男単"]},{"ar":"أكتب الكلمة دي بسّ؟","lat":"aktib il-kilma di bass?","ja":"この語だけ書きましょうか。","wg":["書く・私","定・語","この・女単","だけ"]},{"ar":"ممكن أكتب الجملة كلها؟","lat":"mumkin aktib il-gumla kullaha?","ja":"文全体を書いてもいいですか。","wg":["よいか","書く・私","定・文","全部＝それ女単"]},{"ar":"مش هكتب الكلام اللي بعدها.","lat":"miš haktib il-kalām illi baʕdaha.","ja":"この語の後のことばは書きません。","wg":["否定","未来・書く・私","定・話されたこと","関係詞","後に＝それ女単"]}];
+  function practice292(first,last){
+    return '<p>日本語を見て声に出し、開いて答え合わせ。応用文ではカイロ口語の単語音声を順に再生します。抑揚は会話の文音声で確認してください。</p>'+prompts292.slice(first,last).map(c=>'<details class="detail"><summary>'+c.ja+'</summary>'+speakBack(c)+'</details>').join('');
+  }
+  const map292='<svg viewBox="0 0 360 196" role="img" aria-label="架空の見取図。入口側にＡの門とＢの木。道を隔てて銀行の前にＣの駐車場。" style="width:100%;max-width:490px;display:block;margin:1em auto" dir="ltr">'+
+    '<rect width="360" height="196" rx="12" fill="#f3e8cd"/><path d="M187 0v196" stroke="#475763" stroke-width="41"/><path d="M187 0v196" stroke="white" stroke-dasharray="9 8" stroke-width="2"/>'+
+    '<path d="M12 93V47h37V33h53v14h52v46H89V68a14 14 0 0 0-28 0v25Z" fill="#a74c31"/><path d="M117 105v52" stroke="#68432c" stroke-width="7"/><circle cx="117" cy="119" r="23" fill="#276e58"/>'+
+    '<path d="M229 47l53-26 54 26Z M231 79h104v7H231Z" fill="#24455c"/><path d="M245 50v25m25-25v25m25-25v25m25-25v25" stroke="#24455c" stroke-width="10"/>'+
+    '<rect x="225" y="98" width="116" height="57" rx="5" fill="#316074"/><path d="M259 104v43m20-43v43m20-43v43m20-43v43" stroke="#fff" stroke-width="2"/>'+
+    '<g font-size="14" fill="#183846" text-anchor="middle" font-weight="bold"><text x="76" y="22">入口</text><text x="42" y="122">Ａ 門</text><text x="117" y="178">Ｂ 木</text><text x="281" y="66" fill="white" stroke="#24455c" stroke-width="5" paint-order="stroke">銀行</text><text x="242" y="133" fill="white" font-size="21">P</text><text x="282" y="178">Ｃ 駐車場</text></g></svg>';
+  function place292(k,title){
+    return '<section style="padding:.6em 0"><strong>'+title+'</strong><div class="line">'+['Ａ 門','Ｂ 木','Ｃ 駐車場'].map((name,i)=>'<button type="button" class="soft" data-pin292="'+k+i+'" aria-pressed="false">'+name+'</button>').join('')+'</div></section>';
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-pin292],[data-reset292]');
+    if(!b)return;
+    const box=b.closest('[data-map292]'),out=box.querySelector('output'),value=b.dataset.pin292;
+    for(const pin of box.querySelectorAll('[data-pin292]')){
+      if(!value||pin.dataset.pin292[0]===value[0]){
+        const on=pin===b;
+        pin.setAttribute('aria-pressed',String(on));pin.style.outline=on?'3px solid currentColor':'';
+      }
+    }
+    if(!value){out.textContent='もう一度、２つの場所を選んでください。';return}
+    const chosen=k=>box.querySelector('[data-pin292^="'+k+'"][aria-pressed="true"]')?.dataset.pin292[1];
+    const a=chosen('p'),c=chosen('c');
+    out.textContent=!a?'次に人の位置を選びます。':!c?'次に車の位置を選びます。':a==='1'&&c==='2'?'正解。Ｂの木で合流し、２人でＣの車へ。電話を切る前に、木の所ですね、と復唱しましょう。':a==='2'?'駐車場は車の位置です。istannāni に続く目印を聞きましょう。':a==='0'?'入口には門と木があります。iš-šagara はどちら？':'人の位置は合っています。車の位置は ʔuddām の後で確認しましょう。';
+  });
+  lessons[255].tip+='</p><details class="detail" open><summary>電話で聞き分ける ｜ 人と車を地図に置く</summary><p>架空の見取図です。まず２つの返事を聞き、場所を一つずつ選びます。地図のＰは銀行の正面です。</p>'+map292+
+    quiz(255,3,'車　どの建物が目印？','「銀行の前」が手がかり。駐車場は図にある設定で、音声に駐車場という名詞は出ません。')+
+    quiz(255,5,'人　誰をどこで待つ？','-ni は電話の相手。木の所で同行者を待ちます。')+
+    '<div data-map292>'+place292('p','あなたの待ち場所')+place292('c','車の待機場所')+'<output aria-live="polite" style="display:block;margin:.5em 0">人と車の両方を選びましょう。</output><button type="button" class="soft" data-reset292>最初から</button></div>'+
+    quiz(255,9,'白い車が２台。番号はどこで確認する？','数字を聞いたつもりにならず、確認先を答えましょう。')+
+    '<p><a class="textbtn" href="#talk/249">同行者と電話する</a>　<a class="textbtn" href="#travellisten/255">音声だけで３問</a></p></details>'+
+    '<details class="detail"><summary>場所を替えて言う８文 ｜ 銀行前で待つ場合も練習</summary><p>４番目の文では、今度はあなたが同行者を銀行前に呼びます。車の集まっている所を土地の呼び名が分からないまま指すときには、３番目の文が使えます。</p>'+practice292(0,8)+'</details><p><a class="textbtn" href="#lesson/210/0">市場の門での待ち合わせを復習</a>　<a class="textbtn" href="#sounds/0">q と ʔ の聞き分け</a>';
+  lessons[210].tip+='</p><p><a class="textbtn" href="#lesson/255/0">次は帰りの車と待ち合わせ場所を区別する</a>';
+  const transcript292='</p><details class="detail"><summary>再生の次に ｜ どこまで書いていいですか</summary><p>前回は36〜39秒の２語に、続く１語を加えて41秒まで聞きました。いま得ているのは一緒に聞く許可だけ。調査者が使うカイロ口語の架空の練習で、ノビーン語の語形や実際の回答は含みません。</p>'+
+    choices283('ペンを取る前に、何を確かめる？',[['書いてよいか','そのとおり。まず許可を尋ね、承諾があれば書く範囲を相談します。'],['どの文字で書くか','書き方を決める前に、書き取り自体の許可を確かめましょう。']])+
+    '<h4>① 許可を尋ねる</h4>'+practice292(8,9)+quiz(10,330,'② 承諾を得てから、何を書くか相談する。','aktib は自分がすることを相手に相談する形。書いてよいかと、何を書くかは別の問いです。')+
+    '<h4>③ 違う範囲を提案する</h4>'+practice292(9,12)+
+    '<h4>④ 返事に合わせて一つだけ選ぶ</h4><p>今度は39〜41秒の１語だけ書き取ってよいという設定です。２文を聞き比べましょう。</p>'+
+    quiz(10,332,'Ａ　書く単位を聞き取る。','gumla は文。文の書き取りに同意があるときの例です。')+quiz(10,331,'Ｂ　書く単位を聞き取る。','kilma は語。最後に bass を足すと「だけ」を強調できます。')+
+    choices283('合意に合うのは？',[['Ａ','文全体は対象外です。'],['Ｂ','正解。39〜41秒だけを書きます。保存と公開は別に相談します。'],['両方','広い方に合わせず、許可された１語だけを選びましょう。']])+
+    '<p>覚え方は「ペンを置いて aktib、合意を復唱して haktib」。先頭の h に耳を向けます。許可が不明なら書かずに保留します。</p><p><a class="textbtn" href="#lesson/10/327">再生範囲へ戻る</a>　<a class="textbtn" href="#lesson/10/330">書き取りの３枚を復習</a></p></details><p>';
+  lessons[10].tip='録音を聞く範囲と書く範囲を分けて練習します。'+transcript292+lessons[10].tip;
   // 291 • Anchor each crop to its source, then check the playback interval.
   const extra291=[{"ja":"この印は上ですか、下ですか。","ar":"العلامة دي فوق ولّا تحت؟","lat":"il-ʕalāma di fōʔ walla taḥt?","wg":["定・印","この・女単","上","それとも","下"]},{"ja":"１つ目の印は物差しの右です。","ar":"العلامة الأولى على يمين المسطرة.","lat":"il-ʕalāma l-ūla ʕala yimīn il-masṭara.","wg":["定・印","定・第１の・女単","～の側に","右・～の","定・物差し"]},{"ja":"２つ目の印は物差しの左です。","ar":"العلامة التانية على شمال المسطرة.","lat":"il-ʕalāma t-tānya ʕala šimāl il-masṭara.","wg":["定・印","定・第２の・女単","～の側に","左・～の","定・物差し"]},{"ja":"この印は元写真のどこですか。","ar":"العلامة دي فين في الصورة الأصلية؟","lat":"il-ʕalāma di fēn fi ṣ-ṣūra l-aṣliyya?","wg":["定・印","この・女単","どこ","～の中に","定・写真","定・元の・女単"]},{"ja":"２枚目も写真９番からですか。","ar":"الصورة التانية من الصورة رقم تسعة برضه؟","lat":"iṣ-ṣūra t-tānya min iṣ-ṣūra raʔm tisʕa barḍu?","wg":["定・画像","定・第２の・女単","～から","定・写真","番号","九","～も"]},{"ja":"印は物差しの左ですか。","ar":"العلامة على شمال المسطرة؟","lat":"il-ʕalāma ʕala šimāl il-masṭara?","wg":["定・印","～の側に","左・～の","定・物差し"]},{"ja":"この２枚は同じ写真からですか。","ar":"الصورتين دول من نفس الصورة؟","lat":"iṣ-ṣūritēn dōl min nafs iṣ-ṣūra?","wg":["定・写真・双数","これら","～から","同じ","定・写真"]},{"ja":"物差しは写真のどこですか。","ar":"المسطرة فين في الصورة؟","lat":"il-masṭara fēn fi ṣ-ṣūra?","wg":["定・物差し","どこ","～の中に","定・写真"]},{"ja":"この語の少し前から始めてもいいですか。","ar":"ممكن نبدأ قبل الكلمة دي بشوية؟","lat":"mumkin nibdaʔ ʔabl il-kilma di bi-šwayya?","wg":["よいか","始める・私たち","～の前","定・語","この・女単","少しだけ"]},{"ja":"最後の語の後で止めましょうか。","ar":"نوقّف بعد آخر كلمة؟","lat":"niwaʔʔaf baʕd āḫir kilma?","wg":["止める・私たち","～の後","最後の","語"]},{"ja":"その後の語も一緒に聞いていいですか。","ar":"ممكن نسمع الكلمة اللي بعدها كمان؟","lat":"mumkin nismaʕ il-kilma lli baʕdaha kamān?","wg":["よいか","聞く・私たち","定・語","関係詞","後に＝それ女単","～も"]}];
   function say291(from,to){
