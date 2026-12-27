@@ -536,6 +536,43 @@
     '<p>次は日付のない紙です。「つまり、これは訂正前の控えですか、それとも訂正後ですか」と確認しましょう。</p><details><summary>発話例と語ごとの音声</summary>'+speakBack(date287)+
     '<p>ʔabl は声門を閉じて始めます。baʕd は母音の後に喉を狭めて声を出し、最後は d で止めます。語末の l と d に母音を足さず、時間の前後を言い分けましょう。</p></details>'+
     '<p>語義の確認　<a href="https://yaanieh.com/word/tarikh/">日付</a>・<a href="https://yaanieh.com/word/nuskha/">控え</a>・<a href="https://yaanieh.com/word/abl/">前</a></p></details><p><a class="textbtn" href="#lesson/10/312">返却と保管を復習</a>　<a class="textbtn" href="#lesson/10/315">日付を再確認</a>';
+  // 289 • Unloading a bag and taking it to the next car are separate actions.
+  const [carry289,compare289]=[{"ar":"لمّا أغيّر عربيّة، لازم آخد الشنطة معايا بنفسي؟","lat":"lamma aġayyar ʕarabiyya, lāzim āḫud iš-šanṭa maʕāya bi-nafsi?","wg":["〜するとき","替える・私","車","必要","持っていく・私","定・鞄","私と一緒に","自分で・私"]},{"ar":"ممكن نقارن الكلمة اللي قبلها واللي بعدها؟","lat":"mumkin niʔārin il-kilma illi ʔablaha willi baʕdaha?","wg":["よいか","比べる・私たち","定・語","関係詞","前に・それ女単の","そして・関係詞","後に・それ女単の"]}];
+  const bags289='<fieldset data-bags289 style="min-width:0;padding:.8em;border:1px solid #af9270;border-radius:12px"><legend>１台目を降りた直後</legend>'+
+    '<div style="display:flex;flex-wrap:wrap;gap:.7em;margin-bottom:.8em">'+field284('小さい鞄を持つ人',['調査者','運転手','市場の人'])+field284('大きい鞄を車から降ろす人',['調査者','運転手','市場の人'])+field284('大きい鞄の中身',['本','カメラ','マイク'])+field284('次に乗る場所',['市場の前','市場の中','市場の裏'])+'</div>'+
+    '<button type="button" class="soft" data-check289>動作を照合</button> <button type="button" class="textbtn" data-reset289>やり直す</button><output aria-live="polite" style="display:block;margin-top:.6em"></output></fieldset>';
+  document.addEventListener('click',e=>{
+    const btn=e.target.closest('[data-check289],[data-reset289]');
+    if(!btn)return;
+    const box=btn.closest('[data-bags289]'),fields=Array.from(box.querySelectorAll('select')),out=box.querySelector('output');
+    if(btn.hasAttribute('data-reset289')){fields.forEach(f=>f.selectedIndex=0);out.textContent='';return}
+    const [small,big,inside,place]=fields.map(f=>f.value);
+    out.textContent=[small,big,inside,place].includes('選択')?'４欄を埋めましょう。':
+      small!=='調査者'?'ḫudi は女性一人への指示。maʕāki の相手を探します。':
+      big!=='運転手'?'anazzilha の a- は申し出ている人自身です。':
+      inside!=='マイク'?'そっと降ろす理由を聞きます。fīha の次の語です。':
+      place!=='市場の前'?'最後の返事で、市場を表す語の直前に注目しましょう。':
+      '正解。小さい鞄は調査者の手に。運転手はマイクの入った鞄を降ろして足元に置きます。次に乗るのは市場の前です。';
+  });
+  lessons[252].tip+='</p><details class="detail"><summary>乗換実習　２個の鞄を追い、運ぶ人を確認する</summary>'+
+    '<p>教材用の架空の乗換です。音声だけで次の４欄を埋めてから、まだ決まっていないことを質問しましょう。</p>'+
+    quiz(252,5,'① 小さい鞄を手にするのは？','ḫudi と maʕāki は同じ人を指します。')+
+    quiz(252,7,'② もう一つを車から降ろすのは？','語頭の a- は「私」、末尾の -ha は鞄です。')+
+    quiz(252,8,'③ そっと扱う理由は？','ʕašān の後に理由が続きます。')+
+    quiz(252,9,'④ 置くのはどこまで？','hina は話し手のそばです。')+
+    quiz(252,11,'⑤ 次の車に乗る地点は？','ʔuddām と is-sūʔ の声門閉鎖を一つずつ聞き取ります。')+bags289+
+    choices283('大きい鞄を次の車まで運ぶ人は？',[['運転手','haḥuṭṭaha hina は「ここに置きます」。その先はまだ聞いていません。'],['調査者','小さい鞄への指示だけで、大きい方の扱いは決められません。'],['まだ未確認','正解。今度は大きい鞄を指して、次の質問をします。']])+
+    '<p><b>声に出す</b>　「車を乗り換えるとき、鞄は私が自分で持っていく必要がありますか」。相手の答えを待つように、最後を上げます。</p><details><summary>発話例と語ごとの音声</summary>'+speakBack(carry289)+
+    '<p>lamma から「乗り換えるとき」までを一息で。続く maʕāya は「私と一緒に」、bi-nafsi は「私自身が」。最初は後者を強めて言い、次は普通の速さで言い直します。</p></details></details><p><a class="textbtn" href="#talk/246">運転手と６往復</a>　<a class="textbtn" href="#travellisten/252">聞き取り３問</a>　<a class="textbtn" href="#lesson/182/6">車内に残った鞄</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>改行の位置が違う控えで、同じ語の出現箇所を探す</summary>'+
+    '<p>ノビーン語調査に使うカイロ口語の作例です。図形はそれぞれ一語に対応する記号です。ノビーン語の語形や発音を示しません。左から右へ、行をまたいで読みます。</p>'+
+    quiz(10,321,'① 一語を指して尋ねる','同じ語が何度現れるか数えましょう。')+
+    quiz(10,322,'② まとまり全体について尋ねる','nafs の後が一語から文言全体に変わります。')+
+    quiz(10,323,'③ 控えＢの行数を聞く','-ēn が二つを表します。')+
+    '<div dir="ltr" style="padding:.8em;background:#faf0db;color:#392e24;border-radius:10px;line-height:2"><b>控えＡ</b>　○ ◆ □ △ <mark>◆</mark> ☆<hr><b>控えＢ</b><br>○ ◆ □ △<br>◆ ☆</div>'+
+    choices283('Ａで色を付けた２回目の◆は、Ｂのどこ？',[['１行目の２語目','その◆は前が○、後ろが□。同じ形が出る別の箇所です。'],['２行目の１語目','正解。前は上の行末の△、後ろは☆です。改行を越えて左右が一致しました。'],['該当なし','△の次を探します。行末に来たら、次の行の先頭へ移ります。']])+
+    '<p>「その前の語と後ろの語を比べてもいいですか」と相談しましょう。</p><details><summary>発話例と語ごとの音声</summary>'+speakBack(compare289)+
+    '<p>２回の -ha はどちらも目印の語を指します。ʔablaha の ق は声門を閉じ、baʕdaha の ʕ は喉を狭めて声を保ちます。前後まで同じときは、もう一語ずつ範囲を広げます。</p></details></details><p><a class="textbtn" href="#lesson/10/318">行がそろう場合</a>　<a class="textbtn" href="#lesson/10/212">前後の語を聞く</a>　<a class="textbtn" href="#lesson/10/321">今回の３枚</a>';
   // 288 • Link a photo to its source without using a date as an identifier.
   const [dates288,copy288]=[{"ar":"تاريخ المراجعة تمانية يناير ولّا سبعة يناير؟","lat":"tārīḫ il-murāgʕa tamānya yanāyir walla sabʕa yanāyir?","wg":["日付","定・再照合","八","一月","それとも","七","一月"]},{"ar":"ممكن نقارن السطر التاني في النسختين؟","lat":"mumkin niʔārin is-saṭr it-tāni fi n-nusḫitēn?","wg":["可能","比べる・私たち","定・行","定・２番目の","〜で","定・控え・双数"]}];
   const sheet288='<fieldset data-log288 style="min-width:0;padding:.8em;border:1px solid #af9270;border-radius:12px"><legend>１月８日　台帳を再点検</legend>'+
