@@ -536,6 +536,43 @@
     '<p>次は日付のない紙です。「つまり、これは訂正前の控えですか、それとも訂正後ですか」と確認しましょう。</p><details><summary>発話例と語ごとの音声</summary>'+speakBack(date287)+
     '<p>ʔabl は声門を閉じて始めます。baʕd は母音の後に喉を狭めて声を出し、最後は d で止めます。語末の l と d に母音を足さず、時間の前後を言い分けましょう。</p></details>'+
     '<p>語義の確認　<a href="https://yaanieh.com/word/tarikh/">日付</a>・<a href="https://yaanieh.com/word/nuskha/">控え</a>・<a href="https://yaanieh.com/word/abl/">前</a></p></details><p><a class="textbtn" href="#lesson/10/312">返却と保管を復習</a>　<a class="textbtn" href="#lesson/10/315">日付を再確認</a>';
+  // 288 • Link a photo to its source without using a date as an identifier.
+  const [dates288,copy288]=[{"ar":"تاريخ المراجعة تمانية يناير ولّا سبعة يناير؟","lat":"tārīḫ il-murāgʕa tamānya yanāyir walla sabʕa yanāyir?","wg":["日付","定・再照合","八","一月","それとも","七","一月"]},{"ar":"ممكن نقارن السطر التاني في النسختين؟","lat":"mumkin niʔārin is-saṭr it-tāni fi n-nusḫitēn?","wg":["可能","比べる・私たち","定・行","定・２番目の","〜で","定・控え・双数"]}];
+  const sheet288='<fieldset data-log288 style="min-width:0;padding:.8em;border:1px solid #af9270;border-radius:12px"><legend>１月８日　台帳を再点検</legend>'+
+    '<p>旧メモ　元番号は空欄。備考に「７？　印が似ている」。追記用の欄を埋めましょう。</p>'+
+    '<div style="display:flex;flex-wrap:wrap;gap:.7em;margin-bottom:.8em">'+field284('元写真番号',['７','８','９'])+field284('根拠',['印が似ている','写真台帳と照合','今日の日付'])+field284('訂正日',['１月７日','１月８日','１月９日'])+field284('再照合日',['１月７日','１月８日','１月９日'])+'</div>'+
+    '<button type="button" class="soft" data-check288>追記を確認</button> <button type="button" class="textbtn" data-reset288>やり直す</button><output aria-live="polite" style="display:block;margin-top:.6em"></output></fieldset>';
+  document.addEventListener('click',e=>{
+    const btn=e.target.closest('[data-check288],[data-reset288]');
+    if(!btn)return;
+    const box=btn.closest('[data-log288]'),fields=Array.from(box.querySelectorAll('select')),out=box.querySelector('output');
+    if(btn.hasAttribute('data-reset288')){fields.forEach(f=>f.selectedIndex=0);out.textContent='';return}
+    const [num,reason,edit,check]=fields.map(f=>f.value);
+    out.textContent=[num,reason,edit,check].includes('選択')?'４欄を埋めましょう。':
+      num!=='９'?'旧メモの７には疑問符があります。raʔm の直後の数をもう一度。':
+      reason!=='写真台帳と照合'?'担当者が ragiʕt の後に挙げた資料は何でしたか。':
+      edit!=='１月７日'?'訂正日を尋ねた直後の yōm に続く数字を聞きます。':
+      check!=='１月８日'?'in-nahārda は今日。練習用の暦で確かめましょう。':
+      '正解。１月７日に元写真９番と追記。根拠は写真台帳との照合。１月８日に再点検しました。元の７は未確定の候補でした。';
+  });
+  lessons[251].tip+='</p><details class="detail"><summary>写真台帳に４項目を追記する</summary>'+
+    '<p>作業票が見つかり、台帳を更新した後の会話です。架空の整理手順で練習します。旧メモは残します。</p>'+
+    quiz(251,1,'① 元写真は何番？','raʔm の次が写真番号です。')+
+    quiz(251,3,'② 確認に使った資料は？','班の担当者本人が照合した資料です。')+
+    quiz(251,7,'③ 日付の一つ目は？','iktibi の語尾は女性一人への呼びかけです。')+
+    quiz(251,9,'④ その日は何日？','日と月を聞き取ります。')+
+    quiz(251,11,'⑤ 二つ目の日付は？','今日の日付は練習用の暦から補います。')+sheet288+
+    '<p>「再照合日は１月８日ですか、それとも１月７日ですか」と声に出しましょう。</p><details><summary>発話例と語ごとの音声</summary>'+speakBack(dates288)+
+    '<p>最初の yanāyir で上げ、walla の後の月名で下げます。語ごとの再生後に、一息で言い直してみましょう。</p></details></details><p><a class="textbtn" href="#lesson/248/0">元番号を保留した場面</a>　<a class="textbtn" href="#diglisten/251">聞き取り３問</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>日付のない控えを２行目で見分ける</summary>'+
+    '<p>ノビーン語調査の写真整理をカイロ口語で相談する作例です。調査協力者とは「２行目の写真番号を６から８に直した」と確認済み。ノビーン語の発話は示しません。</p>'+
+    quiz(10,318,'① ２枚のどこを探す？','同じ見出しを探し、行をそろえます。')+
+    quiz(10,319,'② 自分から照合を申し出る','saṭr を繰り返して一行ずつ。')+
+    quiz(10,320,'③ どの行を指示された？','tāni はここでは順序を表します。')+
+    '<table style="width:100%;text-align:center"><caption>調査写真の番号</caption><thead><tr><th>行</th><th>控えＡ</th><th>控えＢ</th></tr></thead><tbody><tr><th>１</th><td>８</td><td>８</td></tr><tr><th>２</th><td>６</td><td>８</td></tr></tbody></table>'+
+    choices283('訂正が反映されたのは？',[['Ａ','２行目の６は訂正前の番号です。'],['Ｂ','正解。２行目が８です。訂正が反映されたことだけが分かります。作成日や旧版の廃棄可否は別に確認します。'],['どちらも','１行目は同じです。指定された２行目を横に読みましょう。']])+
+    '<p>今度は相手を誘い「両方の控えの２行目を一緒に比べてもいいですか」と言いましょう。</p><details><summary>発話例と語ごとの音声</summary>'+speakBack(copy288)+
+    '<p>aʔārin の a- を ni- に替えると「私たち」。どちらも ق の位置で声門を閉じてから ā を伸ばします。地名 il-qāhira の q は舌の奥で閉じます。ʔ も q も子音です。</p></details></details><p><a class="textbtn" href="#lesson/10/318">控えの３枚</a>　<a class="textbtn" href="#lesson/10/315">日付がある場合</a>';
   const folio284='<fieldset style="min-width:0;border:1px solid #96805e;border-radius:12px;padding:.9em" data-folio284><legend>閲覧メモ　IMG_020.tif</legend>'+
     '<div style="display:flex;gap:.7em;flex-wrap:wrap;margin-bottom:.8em">'+field284('画像番号',['8','20'])+field284('葉番号',['8','20'])+field284('面',['r（表）','v（裏）'])+'</div>'+
     '<button class="soft" type="button" data-mark284>対応を確認</button> <button type="button" class="textbtn" data-clear284>もう一度</button><output aria-live="polite" style="display:block;padding-top:.6em"></output></fieldset>';
