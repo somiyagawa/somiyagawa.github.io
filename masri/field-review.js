@@ -497,6 +497,45 @@
   // 284 • Record only the fields supported by the conversation.
   const [folioCheck,blankCheck]=[{"ar":"يعني الصورة رقم عشرين، ورقم الورقة تمانية؟","lat":"yaʕni iṣ-ṣūra raʔm ʕišrīn, wi-raʔm il-waraʔa tamānya?","wg":["つまり","定・画像","番号","二十","そして＝番号","定・葉","八"]},{"ar":"نراجع الجزء ده سوا بعدين ولّا أدّيك النسخة كده؟","lat":"nirāgiʕ il-guzʔ da sawa baʕdēn walla addīk in-nusḫa kida?","wg":["確認する・私たち","定・部分","この・男単","一緒に","後で","それとも","渡す・私＝あなた男単に","定・控え","このまま"]}];
   const field284=(name,options)=>'<label style="display:grid;gap:.3em">'+name+'<select style="font:inherit;padding:.45em;border:1px solid currentColor;border-radius:8px;background:#fff;color:#22343d">'+['選択',...options].map(o=>'<option>'+o+'</option>').join('')+'</select></label>';
+  // 287 • Distinguish the position of a note from the identity of its writer.
+  const [note287,date287]=[{"ar":"أكتب التعليق في خانة تانية ولّا مع النصّ؟","lat":"aktib it-taʕlīʔ fi ḫāna tānya walla maʕ in-naṣṣ?","wg":["書く・私","定・注記","〜に","欄","別の・女単","それとも","〜と一緒に","定・本文"]},{"ar":"يعني دي النسخة اللي قبل التعديل ولّا بعد التعديل؟","lat":"yaʕni di n-nusḫa lli ʔabl it-taʕdīl walla baʕd it-taʕdīl?","wg":["つまり","これ・女単","定・控え","関係詞","前","定・訂正","それとも","後","定・訂正"]}];
+  const sheet287='<fieldset data-margin287 style="min-width:0;padding:.8em;border:1px solid #af9270;border-radius:12px"><legend>画像20番　調査メモ</legend>'+
+    '<div style="display:grid;grid-template-columns:2fr 1fr;gap:.6em;padding:.7em;background:#faf0db;color:#392e24;border-radius:.5em;text-align:center;margin-bottom:1em"><div style="background:#fffaf1;border:1px solid #997947;padding:1.4em .3em"><b>Ａ</b><br>中央の文字列</div><div style="align-self:start;padding:.35em;border:1px dashed #997947"><b>Ｂ</b><br>余白の小字</div></div>'+
+    '<div style="display:flex;flex-wrap:wrap;gap:.7em;margin-bottom:.8em">'+field284('葉と面',['20v','8r','8v'])+field284('本文の転記欄',['Ａのみ','Ｂのみ','Ａの後にＢ'])+field284('備考欄',['空欄','Ｂの内容と位置','Ａを再掲'])+field284('筆者',['同じ','別人','未判定'])+field284('記入時期',['同時','後筆と確定','未判定'])+'</div>'+
+    '<button type="button" class="soft" data-check287>メモを照合</button> <button type="button" class="textbtn" data-reset287>やり直す</button><output aria-live="polite" style="display:block;margin-top:.6em"></output></fieldset>';
+  document.addEventListener('click',e=>{
+    const btn=e.target.closest('[data-check287],[data-reset287]');
+    if(!btn)return;
+    const box=btn.closest('[data-margin287]'),fields=Array.from(box.querySelectorAll('select')),out=box.querySelector('output');
+    if(btn.hasAttribute('data-reset287')){fields.forEach(f=>f.selectedIndex=0);out.textContent='';return}
+    const [leaf,body,note,hand,time]=fields.map(f=>f.value);
+    out.textContent=[leaf,body,note,hand,time].includes('選択')?'５欄を選んでみましょう。':
+      leaf!=='8v'?'20は画像番号。tamānya は８、ḍahr は裏（v）です。':
+      body!=='Ａのみ'?'中央に見える文字列だけを本文として写します。':
+      note!=='Ｂの内容と位置'?'注記を落とさず、備考に書き込みの位置も残します。':
+      hand!=='未判定'?'lissa miš mitʔakkid はまだ確信がないという返事です。同筆と別筆のどちらも保留します。':
+      time!=='未判定'?'mumkin は可能性を認めただけです。後筆と確定はできません。':
+      '正解。第８葉裏のＡを本文、Ｂを欄外注として別に記録できました。筆者と時期は保留し、次は字形を比較します。';
+  });
+  lessons[250].tip+='</p><details class="detail"><summary>閲覧実習　５欄のメモを完成させる</summary>'+
+    '<p>修道院の写本閲覧室を想定した作例です。音声を聞いて、画像上の位置と判断の根拠を分けて記入しましょう。ＡとＢは配置を示す記号です。コプト語の原文は示していません。</p>'+
+    quiz(250,1,'① 画像20番は何葉？','画像番号と葉番号を区別します。')+
+    quiz(250,3,'② 表か裏か','表は r、裏は v と略記します。')+
+    quiz(250,5,'③ 本文の位置を聞く','win-naṣṣ から後に注目。')+
+    quiz(250,7,'④ 欄外注を転記する先は？','写本の余白と、手元の記録用紙の欄を区別します。')+
+    quiz(250,9,'⑤ 同じ書き手？','lissa の後の否定に注意。')+
+    quiz(250,11,'⑥ 注記の時期は？','可能性と確認できたことを分けます。')+sheet287+
+    '<p>「注記は別の欄に書きますか、それとも本文と一緒ですか」と尋ねましょう。</p><details><summary>発話例と語ごとの音声</summary>'+speakBack(note287)+
+    '<p>ḫāna は女性名詞なので tānya。ここで上げ、walla の後は下げます。taʕlīʔ の ʕ は声を出し、末尾の ʔ は声門を閉じます。地名 il-qāhira の q は舌の後部で閉じます。</p></details></details><p><a class="textbtn" href="#lesson/247/0">画像と葉番号を復習</a>　<a class="textbtn" href="#lesson/220/0">拡大して確認</a>　<a class="textbtn" href="#copticlisten/250">聞き取り３問</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>日付で新旧の控えを区別する</summary>'+
+    '<p>旧版が返却され、手元に２枚あります。Ａは１月５日作成、Ｂは１月７日に訂正を反映した控えです。日付は架空です。調査用のカイロ口語で練習し、ノビーン語の回答は補いません。</p>'+
+    quiz(10,315,'① 日付の意味を確かめる','数字を読む前に、何を記録した日なのか聞きます。')+
+    quiz(10,316,'② 今度は何の日を聞いていますか。','it-taʕdīl が訂正、imta がいつ。')+
+    quiz(10,317,'③ ②に対する返事です。何月何日？','日、月の順に聞きます。')+
+    choices283('返却日が書かれていないとき、メモに残せるのは？',[['Ａの返却日は１月５日','５日はＡの作成日です。返却日には別の確認が必要です。'],['Ｂの訂正日は１月７日、Ａの返却日は不明','正解。日付には出来事の種類も添えます。'],['Ａの返却日も１月７日','７日は②で尋ねた出来事への返事です。']])+
+    '<p>次は日付のない紙です。「つまり、これは訂正前の控えですか、それとも訂正後ですか」と確認しましょう。</p><details><summary>発話例と語ごとの音声</summary>'+speakBack(date287)+
+    '<p>ʔabl は声門を閉じて始めます。baʕd は母音の後に喉を狭めて声を出し、最後は d で止めます。語末の l と d に母音を足さず、時間の前後を言い分けましょう。</p></details>'+
+    '<p>語義の確認　<a href="https://yaanieh.com/word/tarikh/">日付</a>・<a href="https://yaanieh.com/word/nuskha/">控え</a>・<a href="https://yaanieh.com/word/abl/">前</a></p></details><p><a class="textbtn" href="#lesson/10/312">返却と保管を復習</a>　<a class="textbtn" href="#lesson/10/315">日付を再確認</a>';
   const folio284='<fieldset style="min-width:0;border:1px solid #96805e;border-radius:12px;padding:.9em" data-folio284><legend>閲覧メモ　IMG_020.tif</legend>'+
     '<div style="display:flex;gap:.7em;flex-wrap:wrap;margin-bottom:.8em">'+field284('画像番号',['8','20'])+field284('葉番号',['8','20'])+field284('面',['r（表）','v（裏）'])+'</div>'+
     '<button class="soft" type="button" data-mark284>対応を確認</button> <button type="button" class="textbtn" data-clear284>もう一度</button><output aria-live="polite" style="display:block;padding-top:.6em"></output></fieldset>';
