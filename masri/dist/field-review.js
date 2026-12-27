@@ -434,6 +434,32 @@
   function speakBack(c){
     return '<div class="inter several" dir="rtl">'+wordParts(c).map(w=>'<button type="button" dir="ltr" class="iw" data-act="wordAudio" data-lat="'+w.lat+'" data-rate="1"><bdi class="ia" lang="ar-EG" dir="rtl">'+w.ar+'</bdi><bdi class="ir">'+w.lat+'</bdi><span class="ik">'+Kana.html(w.lat)+'</span><span class="ig">'+w.gloss+'</span></button>').join('')+'</div>'+sequenceButtons(c);
   }
+  // 291 • Anchor each crop to its source, then check the playback interval.
+  const extra291=[{"ja":"この印は上ですか、下ですか。","ar":"العلامة دي فوق ولّا تحت؟","lat":"il-ʕalāma di fōʔ walla taḥt?","wg":["定・印","この・女単","上","それとも","下"]},{"ja":"１つ目の印は物差しの右です。","ar":"العلامة الأولى على يمين المسطرة.","lat":"il-ʕalāma l-ūla ʕala yimīn il-masṭara.","wg":["定・印","定・第１の・女単","～の側に","右・～の","定・物差し"]},{"ja":"２つ目の印は物差しの左です。","ar":"العلامة التانية على شمال المسطرة.","lat":"il-ʕalāma t-tānya ʕala šimāl il-masṭara.","wg":["定・印","定・第２の・女単","～の側に","左・～の","定・物差し"]},{"ja":"この印は元写真のどこですか。","ar":"العلامة دي فين في الصورة الأصلية؟","lat":"il-ʕalāma di fēn fi ṣ-ṣūra l-aṣliyya?","wg":["定・印","この・女単","どこ","～の中に","定・写真","定・元の・女単"]},{"ja":"２枚目も写真９番からですか。","ar":"الصورة التانية من الصورة رقم تسعة برضه؟","lat":"iṣ-ṣūra t-tānya min iṣ-ṣūra raʔm tisʕa barḍu?","wg":["定・画像","定・第２の・女単","～から","定・写真","番号","九","～も"]},{"ja":"印は物差しの左ですか。","ar":"العلامة على شمال المسطرة؟","lat":"il-ʕalāma ʕala šimāl il-masṭara?","wg":["定・印","～の側に","左・～の","定・物差し"]},{"ja":"この２枚は同じ写真からですか。","ar":"الصورتين دول من نفس الصورة؟","lat":"iṣ-ṣūritēn dōl min nafs iṣ-ṣūra?","wg":["定・写真・双数","これら","～から","同じ","定・写真"]},{"ja":"物差しは写真のどこですか。","ar":"المسطرة فين في الصورة؟","lat":"il-masṭara fēn fi ṣ-ṣūra?","wg":["定・物差し","どこ","～の中に","定・写真"]},{"ja":"この語の少し前から始めてもいいですか。","ar":"ممكن نبدأ قبل الكلمة دي بشوية؟","lat":"mumkin nibdaʔ ʔabl il-kilma di bi-šwayya?","wg":["よいか","始める・私たち","～の前","定・語","この・女単","少しだけ"]},{"ja":"最後の語の後で止めましょうか。","ar":"نوقّف بعد آخر كلمة؟","lat":"niwaʔʔaf baʕd āḫir kilma?","wg":["止める・私たち","～の後","最後の","語"]},{"ja":"その後の語も一緒に聞いていいですか。","ar":"ممكن نسمع الكلمة اللي بعدها كمان؟","lat":"mumkin nismaʕ il-kilma lli baʕdaha kamān?","wg":["よいか","聞く・私たち","定・語","関係詞","後に＝それ女単","～も"]}];
+  function say291(from,to){
+    return '<p>日本語を見て先に発話し、開いて音を確認。応用例はカイロ口語の単語音声を順に再生します。文の抑揚は会話の音声で練習してください。</p>'+extra291.slice(from,to).map(c=>'<details class="detail"><summary>'+c.ja+'</summary>'+speakBack(c)+'</details>').join('');
+  }
+  const plan291='<svg role="img" aria-label="元写真９番の模式図。縦の物差しを挟んで右上に１、左下寄りに２。３は１の真下で物差しの右。いずれも写真の右半分。" style="display:block;width:100%;max-width:500px;margin:1em auto" viewBox="0 0 360 190" dir="ltr">'+
+    '<rect width="360" height="190" fill="#203f48" rx="10"/><path d="M35 79L117 19 276 14 340 32 326 136 265 172 98 155Z" fill="#daaa76" stroke="#fff0ce" stroke-width="2"/>'+
+    '<path d="M50 82Q105 120 178 80T318 99M83 57L122 49 151 57M121 121L164 132" fill="none" stroke="#965f37" stroke-width="3"/>'+
+    '<path d="M245 23V165" stroke="#fffdf4" stroke-width="15"/><path d="M245 24V165" stroke="#182c36" stroke-width="13" stroke-dasharray="10 10"/>'+
+    '<g font-size="15" fill="white" font-weight="bold"><text x="13" y="24">09</text>'+
+    [[305,48],[204,126],[294,127]].map(([x,y],i)=>'<g transform="translate('+x+' '+y+')"><rect x="-19" y="-19" width="38" height="38" fill="#ffe4ab" stroke="#30545b" stroke-width="2"/><path d="M-11 -7L-1 10 12 -10M-11 1H12" fill="none" stroke="#67381b" stroke-width="3"/><circle cx="-20" cy="-19" r="12" fill="#143949"/><text x="-20" y="-14" text-anchor="middle">'+(i+1)+'</text></g>').join('')+'</g></svg>';
+  lessons[254].tip+='</p><details class="detail"><summary>写真９番のどこ？　音を聞いて拡大枠を選ぶ</summary><p>黒白の縦棒は物差しです。数字はこの練習で選ぶ枠の番号。元写真の番号は全て９です。枠は画面の右半分に集まっています。</p>'+plan291+
+    quiz(254,7,'Ａ　写真の枠を基準に、縦と横を聞く。','fōʔ と l-yimīn を組み合わせます。')+
+    choices283('Ａの元の位置は？',[['１','正解。上と右が両方そろいます。'],['２','物差しの左にあります。上という手がかりも探しましょう。'],['３','右は合っています。fōʔ で上へ。']])+
+    quiz(254,9,'Ｂ　物差しを基準に、否定の前を聞く。','-ha が物差し。最後の方角は miš で否定されました。')+
+    choices283('Ｂの元の位置は？',[['１','物差しから見ると右にあります。'],['２','正解。写真の右半分にあり、物差しの左です。'],['３','下にありますが、物差しの右です。']])+
+    '<p>覚え方は「額縁に手を置いてＡ、縦棒に指を置いてＢ」。台帳の備考を声に出し、次の８文では指さす相手と交代してください。</p>'+say291(0,8)+
+    '<p><a class="textbtn" href="#diglisten/254">３問を音だけで解く</a>　<a class="textbtn" href="#talk/248">写真班と６往復</a>　<a class="textbtn" href="#lesson/251/0">９番に訂正した経緯</a>　<a class="textbtn" href="#sounds/0">q と ʔ の聞き分け</a></p></details><p>２枚の備考を残す前に、番号を隠して位置だけで言い分けましょう。';
+  lessons[251].tip+='</p><p><a class="textbtn" href="#lesson/254/0">続き ｜ ９番の中の拡大位置を探す</a>';
+  lessons[10].tip+='</p><details class="detail"><summary>録音の２回目　どの語からどの語まで？</summary><p>前回の２回目を選んだ後の作例です。相談にはカイロ口語を使います。次の記号は仮の区間を示し、ノビーン語の語形・実録を含みません。</p>'+
+    '<p dir="ltr" style="display:flex;flex-wrap:wrap;text-align:center;gap:4px">'+['前の語<br>34–36秒','対象の初め<br>36–37秒','対象の終わり<br>37–39秒','次の語<br>39–41秒'].map((t,i)=>'<span style="flex:1 0 5.8em;padding:.6em .1em;border-radius:.4em;background:'+(i===1||i===2?'#165554;color:white':'#f2e7cc;color:#273c42')+'">'+t+'</span>').join('')+'</p>'+
+    quiz(10,327,'左手を開く　開始位置を尋ねる。','min の後に開始点を置きます。')+quiz(10,328,'右手を閉じる　停止位置を尋ねる。','ʕand で位置を聞きます。「最後まで含める」場合の言い方を下の応用例で確認。')+quiz(10,329,'両手で囲う　この区間だけに絞る。','liwaḥdu で範囲を限定します。')+
+    choices283('対象の２語のみを聞くと合意しました。どこからどこまで？',[['34–39秒','前の語まで入ります。開始点を２秒進めます。'],['36–41秒','次の語を含みます。そこまで聞くには再確認します。'],['36–39秒','正解。最後の語が終わる所で止めます。']])+
+    '<p>前後を足したいときは、一つずつ提案して返事を待ちます。許可された範囲でだけ再生し、録音や公開の可否は別に確認します。</p>'+say291(8,11)+
+    choices283('次の語だけ追加してよいとの返事です。どこを変えますか。',[['開始を34秒へ','それでは前の語が入ります。'],['終了を41秒へ','正解。開始は36秒に据え置きます。'],['両端を広げる','前の語は対象外です。']])+
+    '<p><a class="textbtn" href="#lesson/10/324">録音中の２箇所を復習</a>　<a class="textbtn" href="#lesson/10/327">再生範囲を相談する</a></p></details><p>開始点と終了点を分けて尋ねます。';
   // 283 • Pick a meeting point, then match the car. Keep practice local to the open panel.
   const [marketGate,resumeWriting]=[{"ar":"أستنى عند باب السوق ولّا عند اليافطة؟","lat":"astanna ʕand bāb is-sūʔ walla ʕand il-yāfṭa?","wg":["待つ・私","～の所で","入口・～の","定・市場","それとも","～の所で","定・看板"]},{"ar":"ممكن أكمّل من الكلمة اللي بعدها؟","lat":"mumkin akammil min il-kilma lli baʕdaha?","wg":["よいか","続ける・私","～から","定・語","関係詞","後に＝それ女単"]}];
   const map283='<svg viewBox="0 0 320 150" role="img" aria-label="練習地図。Ａは市場の門の前、Ｂは薬局の隣の看板、Ｃは薬局の扉の前。" style="display:block;width:100%;max-width:480px;margin:1em auto">'+
