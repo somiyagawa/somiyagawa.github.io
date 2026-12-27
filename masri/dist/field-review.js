@@ -1809,4 +1809,27 @@
     choices283('手帳に確定として書けるのは？',[['木曜の午前３時','朝は聞き返す時の選択肢です。'],['木曜の15時に面談','正解。面談の日時まで決まりました。'],['木曜の15時に録音開始','調査参加も録音も別に同意を確かめます。']])+
     '<p>手帳の曜日に１本目の指、時計に２本目、正午の位置に３本目。正午を通り過ぎたら baʕd iḍ-ḍuhr。次は下の日本語だけを見て、曜日を替えたり、午前の候補を出したりしてみましょう。</p>'+drills309(4,8)+
     '</details><p><a class="textbtn" href="#lesson/10/392">折り返しの６枚</a>　<a class="textbtn" href="#lesson/10/386">日程の保留に戻る</a></p><p>'+lessons[10].tip;
+
+  const ex310=[{"ar":"أنزل قبل ما أعدّي؟","lat":"anzil ʔabl ma aʕaddi?","ja":"渡る前に降りますか。","wg":["降りる・私","～の前","節を導く","渡る・私"]},{"ar":"بعد ما تعدّي، كلّمني.","lat":"baʕd ma tiʕaddi, kallimni.","ja":"渡ったら私に電話してください。","wg":["～の後","節を導く","渡る・あなた男単","電話して・男単＝私に"]},{"ar":"السوّاق التاني فين؟","lat":"is-sawwāʔ it-tāni fēn?","ja":"もう一人の運転手はどこですか。","wg":["定・運転手","定・別の","どこ"]},{"ar":"أنا قدّام الكشك الأزرق.","lat":"ana ʔuddām il-kušk il-azraʔ.","ja":"私は青い売店の前にいます。","wg":["私","～の前","定・売店","定・青い"]},{"ar":"أستنى جوّه ولّا برّه؟","lat":"astanna guwwa walla barra?","ja":"中で待ちますか、それとも外ですか。","wg":["待つ・私","中","それとも","外"]},{"ar":"مدخل المكتبة فين؟","lat":"madḫal il-maktaba fēn?","ja":"図書館の入口はどこですか。","wg":["入口","定・図書館","どこ"]},{"ar":"أنا برّه، مش جوّه.","lat":"ana barra, miš guwwa.","ja":"私は外です。中にはいません。","wg":["私","外","否定","中"]},{"ar":"هستنّاك قدّام المدخل.","lat":"hastannāk ʔuddām il-madḫal.","ja":"入口の前でお待ちします。","wg":["未来・待つ・私＝あなた男単を","～の前","定・入口"]}];
+  const drills310=(a,b)=>ex310.slice(a,b).map(c=>'<details class="detail"><summary>'+c.ja+'</summary>'+speakBack(c)+'</details>').join('');
+  lessons[273].tip+='</p><details class="detail" open><summary>二つの岸 ｜ 降りる手と会う手</summary>'+
+    '<p>右手を東岸、左手を西岸にします。車を降りる時に右手を開き、川を渡ったら左手で迎えの人と握手。まず図を開かずに音を聞きます。</p>'+
+    quiz(273,3,'① 降りる時、どちらの手を開く？','右手です。š を重ねて iš-šarqi。')+
+    quiz(273,7,'② 運転手は同じ？　替わる？','tāni で指を替えます。hayistannāk の最初の hayi- にも注目。')+
+    quiz(273,9,'③ 青いのは何？　どちら側で待つ？','売店の前。kušk は最後の š と k の間に母音を入れません。')+
+    '<details class="detail"><summary>答えを図で確認する</summary><svg viewBox="0 0 340 150" role="img" aria-label="架空の移動図。右の東岸で降車、左の西岸の青い売店前で別の運転手と会う" style="width:100%;max-width:510px;display:block;margin:auto"><rect width="340" height="150" rx="14" fill="#faf1dc"/><path d="M130 0H210V150H130Z" fill="#b8dfed"/><g fill="#153b48" font-size="13" text-anchor="middle"><text x="65" y="24">西岸　② 会う</text><text x="275" y="24">東岸　① 降りる</text><text x="65" y="45">il-ġarbi</text><text x="275" y="45">iš-šarqi</text><text x="170" y="45">ナイル</text><text x="170" y="106">渡る</text><text x="65" y="132">別の運転手</text><text x="275" y="132">今の運転手</text></g><rect x="25" y="61" width="72" height="35" rx="4" fill="#175f9e"/><text x="61" y="84" fill="white" font-size="14" text-anchor="middle">売店</text><circle cx="61" cy="108" r="6" fill="#ad441d"/><path d="M255 77H111m13-10-13 10 13 10" stroke="#163946" fill="none" stroke-width="3"/><rect x="255" y="63" width="43" height="23" rx="6" fill="#ad441d"/><circle cx="264" cy="88" r="5"/><circle cx="290" cy="88" r="5"/></svg><p>北を上にした教材用の図です。実際の乗り場や経路は示していません。</p></details>'+
+    choices283('迎えの人に電話で伝える場所は？',[['東岸の渡し船の所','今の車を降りた場所です。'],['西岸の青い売店前','正解。別の運転手と会う場所です。'],['西岸の青い売店の裏','miš warāh で裏を取り消しました。']])+
+    '<p>この課の šarqi は辞書の読みを採り、q は舌の奥で閉じます。sawwāʔ と ʔuddām の ق は声門を閉じる ʔ。上エジプトの発音を推定する例ではありません。下の日本語を先に声に出しましょう。</p>'+drills310(0,4)+
+    '</details><p><a class="textbtn" href="#travellisten/273">耳で３問</a>　<a class="textbtn" href="#talk/267">車内の６往復</a>　<a class="textbtn" href="#lesson/270/0">旅行84の集合場所</a>';
+  lessons[270].tip+='</p><p><a class="textbtn" href="#lesson/273/0">旅行85 ｜ ルクソールの二つの岸</a>';
+  lessons[10].tip='木曜午後３時の約束に、今度は待つ場所を書き添えます。二人が知っている図書館を使う架空の場面です。ノビーン語調査の連絡に使うカイロ口語で、ノビーン語の発話は含みません。</p><details class="detail" open><summary>面談場所 ｜ 図書館の中か、入口の前か</summary>'+
+    quiz(10,398,'調査者 ｜ 曜日を添えて場所を聞きます。','fēn が場所、yōm il-ḫamīs が曜日です。')+
+    quiz(10,399,'相手 ｜ 建物はどこ？','図書館です。ʕand だけでは内外を決めません。')+
+    quiz(10,400,'調査者 ｜ 中かどうか聞き直します。','guwwa の後を l-maktaba へ続けます。')+
+    quiz(10,401,'相手 ｜ 外のどこ？','barra と聞いたら指を外に出し、ʔuddām で入口の前に止めます。')+
+    quiz(10,402,'調査者 ｜ 場所と時刻を一息で復唱。','建物、入口、前の順を頭に置き、口では ʔuddām から始めます。')+
+    quiz(10,403,'相手 ｜ 誰が待ちますか。','話し手が待ちます。旅行85の hayistannāk は「彼があなたを待つ」、ここは hastannāk で「私があなたを待つ」。')+
+    choices283('木曜15時の手帳に付け足すのは？',[['図書館の中','中は質問に出た候補です。'],['図書館の入口前で面談','正解。調査への参加や録音の許可は別に確かめます。']])+
+    '<p>手で小さな屋根を作り、指が下に入れば guwwa、外に出れば barra。入口の前に指を止め、下の日本語から声に出しましょう。</p>'+drills310(4,8)+
+    '</details><p><a class="textbtn" href="#lesson/10/398">面談場所の６枚</a>　<a class="textbtn" href="#lesson/10/392">曜日と時刻の復習</a>　<a class="textbtn" href="#lesson/273/7">彼が待つを聞く</a></p><p>'+lessons[10].tip;
 })();
