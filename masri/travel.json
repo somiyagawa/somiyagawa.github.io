@@ -26588,5 +26588,297 @@
         "why": "iš-šanṭitēn の最後の -ēn は双数。ここでは番号を一度も言っていません。"
       }
     ]
+  },
+  {
+    "series": "travel",
+    "title": "ソハーグ｜アビドスの帰り、私は駅前、同僚はホテルへ",
+    "goal": "２人の降車場所を分けて伝え、駅前で降ろす鞄を１つだけ指定する。",
+    "pattern": "ana hanzil ／ huwwa haykammil ／ anazzil anhi šanṭa? ／ sībha maʕāh",
+    "tip": "アビドスからソハーグに戻る車の中です。自分は列車に乗る予定で、同僚は宿に戻ります。鞄が２個。どちらを駅で受け取りますか。",
+    "partner": "車の運転手（架空の男性）",
+    "scene": "帰りの車で降りる人と降ろす鞄を伝える",
+    "focus": "rāgʕīn（帰る途中）・hatinzilu（皆さんは降りますか）・hanzil（私は降りる）・ʔuddām（～の前）・zamīlak（あなたの同僚）・haykammil（彼は続けて行く）・liwaḥdak（１人で）・anazzil（私が降ろす）・anhi（どの）・bass（だけ）・sībha（それを残して）・maʕāh（彼と一緒に）",
+    "sources": [
+      [
+        "https://egymonuments.gov.eg/ar/news/completion-of-the-restoration-of-a-chapel-dedicated-to-the-god-amun-ra-in-the-temple-of-seti-i-at-abydos/",
+        "エジプト観光考古省｜アビドスとソハーグ県の地名"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/052.html",
+        "東京外国語大学｜未来の意志・予想"
+      ],
+      [
+        "https://yaanieh.com/word/uddam/",
+        "Yaani Eh｜～の前に"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/050.html",
+        "東京外国語大学｜現在形でこれからの行為を表す"
+      ],
+      [
+        "https://fsi-languages.yojik.eu/languages/DLI/Arabic-Egyptian/Books/Mod%2003.pdf#page=90",
+        "DLI Egyptian Arabic 第３部｜降りる・降ろす"
+      ],
+      [
+        "https://yaanieh.com/word/el-qahira/",
+        "Yaani Eh｜地名カイロの q"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "إحنا راجعين من أبيدوس.",
+        "lat": "iḥna rāgʕīn min abīdūs.",
+        "ja": "私たちはアビドスからの帰りです。",
+        "wg": [
+          "私たち",
+          "戻る途中・複",
+          "～から",
+          "アビドス"
+        ],
+        "gloss": "私たち / 戻る途中・複 / ～から / アビドス",
+        "memo": "２人を指して iḥna、親指で後ろを示して min。",
+        "note": "rāgʕīn は複数の能動分詞。いま帰る途中だと伝えます。abīdūs は地名です。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "هتنزلوا فين في سوهاج؟",
+        "lat": "hatinzilu fēn fi sōhāg?",
+        "ja": "ソハーグでは皆さんどこで降りますか。",
+        "wg": [
+          "未来・降りる・あなたたち",
+          "どこ",
+          "～で",
+          "ソハーグ"
+        ],
+        "gloss": "未来・降りる・あなたたち / どこ / ～で / ソハーグ",
+        "memo": "運転手が２人を見て語尾の u まで言います。",
+        "note": "質問の相手は複数。fēn は降りる場所、fi sōhāg はその範囲です。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أنا هنزل قدّام المحطّة.",
+        "lat": "ana hanzil ʔuddām il-maḥaṭṭa.",
+        "ja": "私は駅前で降ります。",
+        "wg": [
+          "私",
+          "未来・降りる・私",
+          "～の前で",
+          "定・駅"
+        ],
+        "gloss": "私 / 未来・降りる・私 / ～の前で / 定・駅",
+        "memo": "自分の胸を指し、駅の手前で人差し指を止めます。",
+        "note": "anzil に未来の ha- が付くと hanzil。ʔuddām の初めで声門を閉じ、dd は長く止めます。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "وزميلك؟",
+        "lat": "wi-zamīlak?",
+        "ja": "では、あなたの同僚は？",
+        "wg": [
+          "そして・同僚＝あなた男単の"
+        ],
+        "gloss": "そして・同僚＝あなた男単の",
+        "memo": "隣の人に視線を移すだけで短く一言。",
+        "note": "前の質問の「どこで降りますか」を省いて人だけ替えます。-ak は聞き手の男性を指します。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "هوّ هيكمّل للفندق.",
+        "lat": "huwwa haykammil lil-funduʔ.",
+        "ja": "彼はそのままホテルまで行きます。",
+        "wg": [
+          "彼",
+          "未来・続ける・彼",
+          "～へ・定・ホテル"
+        ],
+        "gloss": "彼 / 未来・続ける・彼 / ～へ・定・ホテル",
+        "memo": "中指だけ駅を通過させ、ホテルで止めます。",
+        "note": "huwwa は男性の同僚。li- と定冠詞がつながり lil-。funduʔ の最後の ق は一瞬声門を閉じます。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "يعني إنت لوحدك؟",
+        "lat": "yaʕni inta liwaḥdak?",
+        "ja": "つまり、あなただけですか。",
+        "wg": [
+          "つまり",
+          "あなた男単",
+          "一人で＝あなた男単"
+        ],
+        "gloss": "つまり / あなた男単 / 一人で＝あなた男単",
+        "memo": "駅で立てる指は１本。",
+        "note": "ここでは駅で降りる人を確認しています。乗っていた人数を尋ねているのではありません。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أيوه، أنا بسّ.",
+        "lat": "aywa, ana bass.",
+        "ja": "はい、私だけです。",
+        "wg": [
+          "はい",
+          "私",
+          "だけ"
+        ],
+        "gloss": "はい / 私 / だけ",
+        "memo": "自分の指だけを残して bass。",
+        "note": "限定する語を bass の直前に置きます。ここでは ana で人を限定します。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أنزّل أنهي شنطة؟",
+        "lat": "anazzil anhi šanṭa?",
+        "ja": "どの鞄を降ろしましょうか。",
+        "wg": [
+          "降ろす・私",
+          "どの",
+          "鞄"
+        ],
+        "gloss": "降ろす・私 / どの / 鞄",
+        "memo": "運転手が荷物に両手をかける動作で zz。",
+        "note": "anzil は自分が降りる、anazzil は何かを降ろす。母音の数と z を閉じずに長く響かせるところを聞きます。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "الكبيرة بسّ، لو سمحت.",
+        "lat": "il-kibīra bass, law samaḥt.",
+        "ja": "大きいほうだけお願いします。",
+        "wg": [
+          "定・大きい・女単",
+          "だけ",
+          "もし",
+          "許す・あなた男単・完了"
+        ],
+        "gloss": "定・大きい・女単 / だけ / もし / 許す・あなた男単・完了",
+        "memo": "大きな四角を描き、その１個だけ囲みます。",
+        "note": "女性名詞 šanṭa が分かるので形容詞だけで指せます。law samaḥt は男性１人への丁寧な依頼。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "والصغيّرة؟",
+        "lat": "wiṣ-ṣuġayyara?",
+        "ja": "小さいほうはどうしますか。",
+        "wg": [
+          "そして・定・小さい・女単"
+        ],
+        "gloss": "そして・定・小さい・女単",
+        "memo": "両手を近づけて小さい鞄の幅を作ります。",
+        "note": "wi- の後で定冠詞の母音が落ち、l が強調音 ṣ に同化します。小さい鞄の扱いを聞き返しています。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "سيبها معاه.",
+        "lat": "sībha maʕāh.",
+        "ja": "それは彼のところに置いておいてください。",
+        "wg": [
+          "残して・男単＝それ女単を",
+          "～と一緒に＝彼"
+        ],
+        "gloss": "残して・男単＝それ女単を / ～と一緒に＝彼",
+        "memo": "小さい鞄から同僚に向かって指を動かします。",
+        "note": "sībha の -ha は鞄。maʕāh の -h は同僚です。後者の長母音 ā と最後の息を聞きましょう。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "تمام، المحطّة الأوّل وبعدين الفندق.",
+        "lat": "tamām, il-maḥaṭṭa l-awwil wi-baʕdēn il-funduʔ.",
+        "ja": "了解です。まず駅、それからホテルですね。",
+        "wg": [
+          "了解",
+          "定・駅",
+          "最初に",
+          "そして・その後",
+          "定・ホテル"
+        ],
+        "gloss": "了解 / 定・駅 / 最初に / そして・その後 / 定・ホテル",
+        "memo": "駅とホテルの絵を順番に指します。",
+        "note": "l-awwil はここでは「まず」。駅を修飾する「最初の駅」と区別します。wi-baʕdēn の ʕ は声を保ちます。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "私たちはアビドスからの帰りです。",
+        "tip": "アビドスを出て帰る途中だと伝えます。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "私は駅前で降ります。",
+        "tip": "自分の降車場所を伝えます。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "彼はそのままホテルまで行きます。",
+        "tip": "男性の同僚がそのまま行く先を言います。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "はい、私だけです。",
+        "tip": "ここで降りるのは自分だけです。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "大きいほうだけお願いします。",
+        "tip": "大きい鞄に限定してお願いします。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "それは彼のところに置いておいてください。",
+        "tip": "小さい鞄を同僚の所に残してもらいます。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 4,
+        "question": "この先も車でホテルへ行くのは？",
+        "answers": [
+          "話し手だけ",
+          "男性の同僚",
+          "乗客２人とも"
+        ],
+        "correct": 1,
+        "why": "huwwa が同僚。haykammil はその人が先へ進むことを表します。"
+      },
+      {
+        "n": 7,
+        "question": "いま運転手が尋ねたのは？",
+        "answers": [
+          "どの鞄を降ろすか",
+          "どの駅で降りるか",
+          "鞄はいくつか"
+        ],
+        "correct": 0,
+        "why": "anazzil の zz と、anhi šanṭa「どの鞄」を聞き取りましょう。"
+      },
+      {
+        "n": 10,
+        "question": "小さい鞄はどうしますか。",
+        "answers": [
+          "駅に置く",
+          "大きい鞄と一緒に降ろす",
+          "同僚の所に残す"
+        ],
+        "correct": 2,
+        "why": "sībha の -ha は小さい鞄。maʕāh の -h が男性の同僚を指しています。"
+      }
+    ]
   }
 ]
