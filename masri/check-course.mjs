@@ -3709,7 +3709,7 @@ console.log('Coptic lesson menu, listening and separate categories passed')
  const original=JSON.stringify(state)
  assert.equal(digTalk(196),190);assert.equal(DATA.dialogues[190].turns.length,6);assert.deepEqual(less[196].listen.map(q=>q.answers[q.correct]),["司祭","挿入の条件","コンマ"]);for(const [id,j] of [[196,0],[196,4],[196,8],[10,153],[10,154],[10,155]])for(const rate of [1,0.68])assert(less[id].tip.includes('data-lat="'+less[id].cards[j].lat+'" data-rate="'+rate+'"'))
  const ids=digList()
- assert.deepEqual(ids,[12,13,14,36,41,49,57,66,69,84,85,88,91,94,97,100,103,106,109,112,115,118,121,124,127,130,133,134,135,138,141,144,147,150,153,156,159,162,165,168,171,174,177,180,183,184,185,186,187,188,189,190,191,192,195,197,200,203,206,209,212,215,218,221,224,227,230,233,236,239,242,245,248,251,254]);assert.equal(digTalk(165),159);assert.equal(less[165].cards.length,10);assert.equal(digTalk(69),63);assert.equal(less[69].cards.length,12);assert.equal(DATA.dialogues[63].turns.length,6);assert.equal(digTalk(66),60);assert.equal(less[66].cards.length,12);assert.equal(DATA.dialogues[60].turns.length,6);assert.equal(digTalk(57),51);assert.equal(less[57].cards.length,12);assert.equal(DATA.dialogues[51].turns.length,6);assert.equal(digTalk(49),43);assert.equal(less[49].cards.length,12);assert.equal(DATA.dialogues[43].turns.length,6);assert.equal(digTalk(41),35);assert.equal(less[41].cards.length,12);assert.equal(DATA.dialogues[35].turns.length,6);assert.equal(digTalk(36),30);assert.equal(less[36].cards.length,12);assert.equal(DATA.dialogues[30].turns.length,6)
+ assert.deepEqual(ids,[12,13,14,36,41,49,57,66,69,84,85,88,91,94,97,100,103,106,109,112,115,118,121,124,127,130,133,134,135,138,141,144,147,150,153,156,159,162,165,168,171,174,177,180,183,184,185,186,187,188,189,190,191,192,195,197,200,203,206,209,212,215,218,221,224,227,230,233,236,239,242,245,248,251,254,257]);assert.equal(digTalk(165),159);assert.equal(less[165].cards.length,10);assert.equal(digTalk(69),63);assert.equal(less[69].cards.length,12);assert.equal(DATA.dialogues[63].turns.length,6);assert.equal(digTalk(66),60);assert.equal(less[66].cards.length,12);assert.equal(DATA.dialogues[60].turns.length,6);assert.equal(digTalk(57),51);assert.equal(less[57].cards.length,12);assert.equal(DATA.dialogues[51].turns.length,6);assert.equal(digTalk(49),43);assert.equal(less[49].cards.length,12);assert.equal(DATA.dialogues[43].turns.length,6);assert.equal(digTalk(41),35);assert.equal(less[41].cards.length,12);assert.equal(DATA.dialogues[35].turns.length,6);assert.equal(digTalk(36),30);assert.equal(less[36].cards.length,12);assert.equal(DATA.dialogues[30].turns.length,6)
  assert.equal(digTalk(94),88);assert.equal(less[94].cards.length,12);assert.equal(DATA.dialogues[88].turns.length,6);assert(less[94].cards.every(c=>c.protagonist==='female'));
  assert.equal(digTalk(97),91);assert.equal(less[97].cards.length,12);assert.equal(DATA.dialogues[91].turns.length,6);assert(less[97].cards.every(c=>c.protagonist==='female'));assert.equal(DATA.dialogues[91].partner,"発掘現場の担当者（架空・保存修復担当者への連絡）");
  assert.equal(digTalk(100),94);assert.equal(less[100].cards.length,12);assert.equal(DATA.dialogues[94].turns.length,6);assert(less[100].cards.every(c=>c.protagonist==='female'));assert.equal(DATA.dialogues[94].partner,"発掘チームの記録担当者（架空・日報と翌日の予定）");
@@ -4412,6 +4412,27 @@ console.log('Coptic lesson menu, listening and separate categories passed')
  }
  assert.equal(digRun.right,2);assert(digQuestion().includes('2 / 3'));assert(digQuestion().includes('href="#talk/250"'));digAction('digRetry');assert.equal(digRun.right,0)
  assert.equal(JSON.stringify(state),original)
+}
+{
+ const snapshot=JSON.stringify(state),i=257
+ assert.equal(digTalk(i),251);assert.equal(less[i].series,'dig');assert.equal(DATA.dialogues[251].turns.length,6)
+ for(const r of ['lesson/257/0','talk/251','diglisten/257'])assert(digHome().includes('href="#'+r+'"'))
+ assert.deepEqual(less[i].listen.map(q=>q.answers[q.correct]),['元写真の番号','わずかに差がある','写真番号の隣の別欄'])
+ for(const [id,j] of [[i,3],[i,5],[i,7],[i,8],[10,87],[10,88],[10,89],[10,90]]){
+   const card=less[id].cards[j]
+   for(const rate of [1,0.68])assert(less[id].tip.includes('data-lat="'+card.lat+'" data-rate="'+rate+'"'))
+   const cells=lineWords(card,'major',true).split('class="iw"').slice(1)
+   assert.equal(cells.length,card.wg.length)
+   for(const cell of cells){const order=['ia','ir','ik','ig'].map(cls=>cell.indexOf('class="'+cls+'"'));assert(order.every((v,j)=>v>0&&(!j||v>order[j-1])))}
+   for(const k of [card.lat,...wordParts(card).map(w=>w.lat)])assert.equal(window.CairoAudio[k].length,2)
+ }
+ for(const [id,keys] of [[257,"mumkin niʔārin ṭūl il-masṭara fi ṣ-ṣūritēn"],[257,"il-masṭara bāyna fi ṣ-ṣūritēn"],[257,"il-ʕalāma fi nafs il-makān fi ṣ-ṣūritēn"],[257,"anhi ṣūra fīha t-takbīr akbar"],[257,"il-ʕalāma bāyna akbar fi ṣ-ṣūra t-tānya"],[257,"il-ʕalāma hina akbar min hināk"],[257,"ṭūl il-masṭara kām santi"],[257,"nisaggil il-farʔ fi ḫāna tānya"],[10,"aḫallīha li-ḥadd āḫir l-usbūʕ da"],[10,"araggaʕha imta"],[10,"araggaʕha li-mīn lamma l-mudda tiḫlaṣ"],[10,"amsaḥ il-malaff dilwaʔti walla baʕdēn"]]){
+   for(const rate of [1,0.68])assert(less[id].tip.includes('data-sequence="'+keys+'" data-rate="'+rate+'"'))
+   for(const key of keys.split(' '))assert.equal(window.CairoAudio[key].length,2)
+ }
+ assert(less[i].tip.includes('data-board294')&&less[i].tip.includes('#lesson/254/0'))
+ assert(less[10].tip.includes('#lesson/10/333')&&less[10].tip.includes('紙の受取人'))
+ assert.equal(JSON.stringify(state),snapshot)
 }
 console.log({lessons:less.length,grammar:grammar.length,chapters:chapters.length,examples:usageCards.length,words:vocab.length,topics:groups.length,forms:formCards.length,all:all.length})
 `

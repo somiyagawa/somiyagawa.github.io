@@ -508,6 +508,43 @@
     quiz(10,335,'③ 控えを指して、残す許可を尋ねる。','-ha の指す紙が明らかでないときは次の文を使います。')+practice293(10,11)+
     choices283('「１文字を直す」まで合意。控えの扱いは？',[['訂正後の控えは当然残せる','訂正の許可は保管に及びません。③を声に出しましょう。'],['残す前に相談する','正解。承諾があれば期間を尋ね、なければ控えを作りません。']])+
     '<p>口に指を当てて読む、鉛筆で直す、封筒を示して保管する。動作が変わるたびにいったん止まり、返事を待ちます。</p><p><a class="textbtn" href="#lesson/10/330">書く範囲に戻る</a>　<a class="textbtn" href="#lesson/10/333">３枚を復習</a>　<a class="textbtn" href="#lesson/10/87">保管期間を尋ねる</a></p></details><p>'+lessons[10].tip;
+  // 294 • Compare display scales at a fixed point and confirm retention terms.
+  const ex294=[{"ar":"ممكن نقارن طول المسطرة في الصورتين؟","lat":"mumkin niʔārin ṭūl il-masṭara fi ṣ-ṣūritēn?","ja":"２枚の写真で物差しの長さを比べてもいいですか。","wg":["よいか","比べる・私たち","長さ・～の","定・物差し","～に","定・写真・双数"]},{"ar":"المسطرة باينة في الصورتين؟","lat":"il-masṭara bāyna fi ṣ-ṣūritēn?","ja":"物差しは両方の写真に写っていますか。","wg":["定・物差し","見えている・女単","～に","定・写真・双数"]},{"ar":"العلامة في نفس المكان في الصورتين؟","lat":"il-ʕalāma fi nafs il-makān fi ṣ-ṣūritēn?","ja":"印は２枚とも同じ場所にありますか。","wg":["定・印","～に","同じ","定・場所","～に","定・写真・双数"]},{"ar":"أنهي صورة فيها التكبير أكبر؟","lat":"anhi ṣūra fīha t-takbīr akbar?","ja":"拡大率が高いのはどの写真ですか。","wg":["どの","写真","その中で・女単","定・拡大","より大きい"]},{"ar":"العلامة باينة أكبر في الصورة التانية؟","lat":"il-ʕalāma bāyna akbar fi ṣ-ṣūra t-tānya?","ja":"２枚目で印が大きく見えますか。","wg":["定・印","見えている・女単","より大きく","～に","定・写真","定・２番目の・女単"]},{"ar":"العلامة هنا أكبر من هناك؟","lat":"il-ʕalāma hina akbar min hināk?","ja":"こちらの印はあちらの印より大きいですか。","wg":["定・印","ここで","より大きい","～より","あそこで"]},{"ar":"طول المسطرة كام سنتي؟","lat":"ṭūl il-masṭara kām santi?","ja":"物差しは何センチですか。","wg":["長さ・～の","定・物差し","いくつ","センチ"]},{"ar":"نسجّل الفرق في خانة تانية؟","lat":"nisaggil il-farʔ fi ḫāna tānya?","ja":"差は別の欄に記録しましょうか。","wg":["記録する・私たち","定・差","～に","欄","別の・女単"]},{"ar":"أخلّيها لحدّ آخر الأسبوع ده؟","lat":"aḫallīha li-ḥadd āḫir l-usbūʕ da?","ja":"今週末まで残しておきましょうか。","wg":["残す・私＝それ女単を","～まで","終わり・～の","定・週","この・男単"]},{"ar":"أرجّعها إمتى؟","lat":"araggaʕha imta?","ja":"それをいつ返しましょうか。","wg":["返す・私＝それ女単を","いつ"]},{"ar":"أرجّعها لمين لما المدّة تخلص؟","lat":"araggaʕha li-mīn lamma l-mudda tiḫlaṣ?","ja":"期間が終わったら誰に返しましょうか。","wg":["返す・私＝それ女単を","誰に","～するとき","定・期間","終わる・３女単"]},{"ar":"أمسح الملفّ دلوقتي ولّا بعدين؟","lat":"amsaḥ il-malaff dilwaʔti walla baʕdēn?","ja":"ファイルを今消しましょうか、それとも後で？","wg":["消す・私","定・ファイル","今","それとも","後で"]}];
+  function practice294(a,b){
+    return '<p>日本語から声に出して、開いて確認。応用はカイロ口語の単語音声を順に再生します。文の抑揚は会話で聞いてください。</p>'+ex294.slice(a,b).map(c=>'<details class="detail"><summary>'+c.ja+'</summary>'+speakBack(c)+'</details>').join('');
+  }
+  function scale294(x,name,scale){
+    return '<g transform="translate('+x+' 2)"><rect width="158" height="152" rx="7" fill="#eee4d1"/><text x="79" y="21" fill="#493b26" font-size="15" text-anchor="middle">'+name+'</text><g transform="translate(79 62) scale('+scale+')"><path d="M-46 6L-42 -18 -18 -21 -6 -16 3 -20 33 -19 42 -8 38 21 -36 18Z" fill="#bb6946" stroke="#813e27"/><path d="M-9 -5L0 7 9 -5M-10 0H10" fill="none" stroke="#fff4d8" stroke-width="2.5"/><rect x="-50" y="30" width="100" height="13" fill="#fff"/><path d="M-50 30h100v13h-100Z M-40 30v13m10 0v-13m10 0v13m10 0v-13m10 0v13m10 0v-13m10 0v13m10 0v-13m10 0v13" fill="none" stroke="#263e40"/><path d="M-50 36.5h100" stroke="#263e40" stroke-width="12" stroke-dasharray="10 10"/></g><g fill="#263e40" font-size="13" text-anchor="middle"><text x="'+(79-50*scale)+'" y="138">0</text><text x="79" y="138">cm</text><text x="'+(79+50*scale)+'" y="138">10</text></g></g>';
+  }
+  function board294(flip){
+    return '<svg viewBox="0 0 332 158" role="img" aria-label="同じ印を中心にした模式図。０～10の目盛り幅は'+(flip?'Ａ':'Ｂ')+'の方が長い。" style="display:block;width:100%;max-width:520px;margin:1em auto">'+scale294(3,'Ａ',flip?1.2:1)+scale294(171,'Ｂ',flip?1:1.2)+'</svg><p>０〜10の間隔に注目。どちらの表示倍率が高いですか。</p><div class="line">'+['Ａ','Ｂ','同じ'].map((s,i)=>'<button type="button" class="soft" data-scale294="'+i+'">'+s+'</button>').join('')+'<output style="display:block;margin:.6em 0" aria-live="polite"></output><button type="button" class="soft" data-scale294="swap">左右を入れ替える</button>';
+  }
+  function answer294(flip,pick){
+    const big=flip?'Ａ':'Ｂ',small=flip?'Ｂ':'Ａ';
+    return pick===(flip?0:1)?'正解。元写真９番、実物の物差し10 cm。'+small+'を100%とした相対表示は'+big+'が120%。どちらの印も同じものです。':pick===2?'実物の長さは同じです。画面で黒い１区間が長い方を選びましょう。':'印と一緒に目盛りも大きくなる方を探します。０と10の両端を指で挟んで比べましょう。';
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-scale294]');if(!b)return;
+    const box=b.closest('[data-board294]'),flip=box.dataset.board294==='1',key=b.dataset.scale294;
+    if(key==='swap'){
+      box.dataset.board294=flip?'0':'1';box.innerHTML=board294(!flip);box.querySelector('button').focus();
+    }else box.querySelector('output').textContent=answer294(flip,Number(key));
+  });
+  lessons[257].tip+='</p><details class="detail" open><summary>写真台帳 ｜ 目盛りで拡大率を見分ける</summary><p>① 音だけで台帳の空欄を埋めます。元写真は何番で、実物の物差しは何センチですか。</p>'+
+    quiz(257,3,'元写真の番号','raʔm の後が番号です。')+quiz(257,5,'画面に見える数字の範囲','単位まで聞こえたか、次の質問と比べましょう。')+quiz(257,8,'実物の長さを確認する問い','santi と単位を添えています。')+
+    '<p>② 同じ元画像から作った架空の拡大図です。２枚の中心は同じ印です。物差しは遺物と同じ面に置き、画像全体を縦横同じ比率で拡大した設定です。</p><div data-board294="0">'+board294(false)+'</div>'+
+    quiz(257,7,'担当者は、どちらが大きいかまで言いましたか。','少し差があるとだけ述べました。具体的な倍率は図の設定です。')+
+    choices283('③ ９の隣の「物差し」欄に何を入れる？',[['120%','画面での相対倍率です。表示の欄に分けます。'],['10 cm','正解。物差しの実長は両方とも10 cm です。'],['12 cm','画面を拡大しても目盛りの数は変わりません。']])+
+    '<p>覚え方は「枠の９、棒の10、画面の％」。写真番号は枠、実長は物差し、表示倍率は画面に指を置いて復唱します。</p></details>'+
+    '<details class="detail"><summary>２枚を指して尋ねる８文 ｜ akbar min</summary><p>akbar は「より大きい」。min の後に比較の基準を置きます。５文目と６文目は画面の見え方を尋ねます。拡大の前後で、人に見せる順番を逆にして言ってみましょう。</p>'+practice294(0,8)+
+    '<p>ق は地名 il-qāhira で舌の奥を使う [q]。raʔm、farʔ、niʔārin は声門を閉じる [ʔ]。閉鎖も子音です。farʔ の後に母音を足しません。</p></details><p><a class="textbtn" href="#talk/251">担当者と６往復</a>　<a class="textbtn" href="#diglisten/257">音だけで３問</a>　<a class="textbtn" href="#lesson/254/0">発掘75で印の位置を復習</a>　<a class="textbtn" href="#sounds/0">q と ʔ</a>';
+  lessons[254].tip+='</p><p><a class="textbtn" href="#lesson/257/0">同じ印を違う倍率で比べる</a>';
+  lessons[10].tip='訂正した１語の控えについて、期限と、その後の扱いを相談します。</p><details class="detail"><summary>紙は返す？　ファイルは消す？</summary><p>39〜41秒の１語を訂正し、控えを残す許可が出たとします。紙と電子版は別々の仮定です。調査者のカイロ口語だけを使い、ノビーン語の回答は作りません。</p>'+
+    quiz(10,87,'① 保管できる期限を聞く。','「いつ」の前に li-ḥadd を置くと「いつまで」。')+quiz(10,88,'② 月末という提案を聞き返す。','月は šahr。週と聞き違えないよう、応用の最初の文と比べます。')+
+    quiz(10,90,'Ａ　返却を決めた紙の控え。何を聞いていますか。','li-mīn で受取人を尋ねます。')+quiz(10,89,'Ｂ　期限後の電子ファイル。何を相談していますか。','lamma の後に「期間が終わる」が続きます。')+
+    choices283('紙の受取人は決まったが、返す日はまだ。次の問いの最後は？',[['li-mīn','それは誰に。受取人はもう決まっています。'],['imta','正解。返す時点を尋ねます。'],['li-ḥadd imta','それはいつまで。保管の終点を聞くときに使います。']])+
+    '<p>期限は線の終わり、返却日は点、受取人は封筒の宛名。削除も返却も、対象と方法を確認してから行います。</p>'+practice294(8,12)+
+    '<p><a class="textbtn" href="#lesson/10/333">読み返しの許可に戻る</a>　<a class="textbtn" href="#lesson/10/87">期限の４枚を復習</a></p></details><p>'+lessons[10].tip;
   // 291 • Anchor each crop to its source, then check the playback interval.
   const extra291=[{"ja":"この印は上ですか、下ですか。","ar":"العلامة دي فوق ولّا تحت؟","lat":"il-ʕalāma di fōʔ walla taḥt?","wg":["定・印","この・女単","上","それとも","下"]},{"ja":"１つ目の印は物差しの右です。","ar":"العلامة الأولى على يمين المسطرة.","lat":"il-ʕalāma l-ūla ʕala yimīn il-masṭara.","wg":["定・印","定・第１の・女単","～の側に","右・～の","定・物差し"]},{"ja":"２つ目の印は物差しの左です。","ar":"العلامة التانية على شمال المسطرة.","lat":"il-ʕalāma t-tānya ʕala šimāl il-masṭara.","wg":["定・印","定・第２の・女単","～の側に","左・～の","定・物差し"]},{"ja":"この印は元写真のどこですか。","ar":"العلامة دي فين في الصورة الأصلية؟","lat":"il-ʕalāma di fēn fi ṣ-ṣūra l-aṣliyya?","wg":["定・印","この・女単","どこ","～の中に","定・写真","定・元の・女単"]},{"ja":"２枚目も写真９番からですか。","ar":"الصورة التانية من الصورة رقم تسعة برضه؟","lat":"iṣ-ṣūra t-tānya min iṣ-ṣūra raʔm tisʕa barḍu?","wg":["定・画像","定・第２の・女単","～から","定・写真","番号","九","～も"]},{"ja":"印は物差しの左ですか。","ar":"العلامة على شمال المسطرة؟","lat":"il-ʕalāma ʕala šimāl il-masṭara?","wg":["定・印","～の側に","左・～の","定・物差し"]},{"ja":"この２枚は同じ写真からですか。","ar":"الصورتين دول من نفس الصورة؟","lat":"iṣ-ṣūritēn dōl min nafs iṣ-ṣūra?","wg":["定・写真・双数","これら","～から","同じ","定・写真"]},{"ja":"物差しは写真のどこですか。","ar":"المسطرة فين في الصورة؟","lat":"il-masṭara fēn fi ṣ-ṣūra?","wg":["定・物差し","どこ","～の中に","定・写真"]},{"ja":"この語の少し前から始めてもいいですか。","ar":"ممكن نبدأ قبل الكلمة دي بشوية؟","lat":"mumkin nibdaʔ ʔabl il-kilma di bi-šwayya?","wg":["よいか","始める・私たち","～の前","定・語","この・女単","少しだけ"]},{"ja":"最後の語の後で止めましょうか。","ar":"نوقّف بعد آخر كلمة؟","lat":"niwaʔʔaf baʕd āḫir kilma?","wg":["止める・私たち","～の後","最後の","語"]},{"ja":"その後の語も一緒に聞いていいですか。","ar":"ممكن نسمع الكلمة اللي بعدها كمان؟","lat":"mumkin nismaʕ il-kilma lli baʕdaha kamān?","wg":["よいか","聞く・私たち","定・語","関係詞","後に＝それ女単","～も"]}];
   function say291(from,to){
