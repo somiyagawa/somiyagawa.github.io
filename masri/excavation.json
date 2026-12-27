@@ -23290,5 +23290,310 @@
         "why": "talāta は３。santi が単位です。図Ａの８から５を引いた値と一致します。"
       }
     ]
+  },
+  {
+    "series": "dig",
+    "title": "物差しが斜めに写ったら｜数値を保留して撮り直す",
+    "goal": "物差しが見えても数字が読めないとき、記入を止め、担当者に別角度からの再撮影を相談する。",
+    "pattern": "bāyna? ／ miš wāḍḥa ／ ma tiktibš ／ niṣawwar tāni ／ min zāwya tānya",
+    "tip": "写真９番を見直すと、縁の印の横に物差しが斜めに写り、数字がぼやけています。台帳の「写真番号」「長さ」「備考」のうち、今書けるのはどこでしょう。",
+    "partner": "記録係 → 撮影担当者（いずれも架空の男性）",
+    "scene": "写真９番の縁にある印を撮り直す",
+    "focus": "raʔmaha（その番号）・il-masṭara（物差し）・bāyna（見える）・il-arʔām（数字）・miš wāḍḥa（不鮮明）・ma tiktibš（書かないで）・niṣawwar tāni（撮り直す）・il-masʔūl（担当者）・ʔabl ma（～する前に）・il-ḥāfa（縁）・min ʔurayyib（近くから）・zāwya tānya（別の角度）",
+    "sources": [
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/card/053.html",
+        "東京外国語大学｜禁止の形"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/004.html",
+        "東京外国語大学｜否定辞 miš"
+      ],
+      [
+        "https://www.bajr.org/wp-content/uploads/2024/08/Photography-for-Archaeologists-2024.pdf#page=10",
+        "BAJR｜Photography for Archaeologists 物差しの向きと遠近"
+      ],
+      [
+        "https://cidoc.mini.icom.museum/wp-content/uploads/sites/6/2020/03/CIDOC_Fact_Sheet_No_3_-_Recommendations_for_identity_photographs.pdf#page=1",
+        "ICOM CIDOC｜資料写真の尺度と対象の位置"
+      ],
+      [
+        "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html",
+        "東京外国語大学｜可能・許可と依頼"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "رقمها كام في السجلّ؟",
+        "lat": "raʔmaha kām fi s-sigill?",
+        "ja": "台帳ではこの写真は何番ですか。",
+        "wg": [
+          "番号＝それ女単の",
+          "いくつ",
+          "～に",
+          "定・台帳"
+        ],
+        "gloss": "番号＝それ女単の / いくつ / ～に / 定・台帳",
+        "memo": "写真を指し、台帳に視線を移して kām。",
+        "note": "raʔmaha の -ha は女性名詞 ṣūra を指します。fi の後では定冠詞が s と重なり、fi s-sigill と続きます。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "الصورة رقم تسعة.",
+        "lat": "iṣ-ṣūra raʔm tisʕa.",
+        "ja": "写真９番です。",
+        "wg": [
+          "定・写真",
+          "番号",
+          "九"
+        ],
+        "gloss": "定・写真 / 番号 / 九",
+        "memo": "写真番号の欄を指してから９を言います。",
+        "note": "raʔm は番号。母音の後で声門を閉じ、最後は唇を閉じて m で止めます。tisʕa の ʕ は喉を狭めて声を通します。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "المسطرة باينة في الصورة؟",
+        "lat": "il-masṭara bāyna fi ṣ-ṣūra?",
+        "ja": "写真に物差しが写っていますか。",
+        "wg": [
+          "定-定規",
+          "見えている.女",
+          "〜に",
+          "定-写真"
+        ],
+        "gloss": "定-定規 / 見えている.女 / 〜に / 定-写真",
+        "memo": "物差しの輪郭を指でなぞって bāyna。",
+        "note": "masṭara は女性単数なので bāyna。物差しが見えるかだけを尋ねています。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، بس الأرقام مش واضحة.",
+        "lat": "aywa, bass il-arʔām miš wāḍḥa.",
+        "ja": "はい。でも数字がはっきりしません。",
+        "wg": [
+          "はい",
+          "しかし",
+          "定-数字.複",
+          "否定",
+          "明瞭な.女"
+        ],
+        "gloss": "はい / しかし / 定-数字.複 / 否定 / 明瞭な.女",
+        "memo": "aywa で輪郭、bass で数字へ指を移します。",
+        "note": "人以外の複数 arʔām を女性単数の wāḍḥa で受ける例。状態の否定は miš を前に置きます。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "عشرة سنتي؟",
+        "lat": "ʕašara santi?",
+        "ja": "（縁の線の長さは）10センチですか。",
+        "wg": [
+          "十",
+          "センチ"
+        ],
+        "gloss": "十 / センチ",
+        "memo": "台帳の番号欄から長さの欄へ指を動かします。",
+        "note": "単位 santi が聞こえたら長さです。ここでは聞き手に確かめる仮の値です。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لأ، ما تكتبش الرقم دلوقتي.",
+        "lat": "laʔ, ma tiktibš ir-raʔm dilwaʔti.",
+        "ja": "いいえ、今は数値を書かないでください。",
+        "wg": [
+          "いいえ",
+          "否定",
+          "書く・２男単＝否定",
+          "定・数値",
+          "今"
+        ],
+        "gloss": "いいえ / 否定 / 書く・２男単＝否定 / 定・数値 / 今",
+        "memo": "ma でペンを浮かせ、š まで紙に触れません。",
+        "note": "ma＋２人称の動詞＋š で禁止。ir-raʔm はここでは長さの数値です。dilwaʔti は「今」で、後の記入の可否はまだ決まりません。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "ممكن نصور تاني بالمسطرة؟",
+        "lat": "mumkin niṣawwar tāni bil-masṭara?",
+        "ja": "物差しを入れてもう一度撮ってもいいですか。",
+        "wg": [
+          "可能・許可",
+          "撮影する.1複",
+          "もう一度",
+          "〜で-定-定規"
+        ],
+        "gloss": "可能・許可 / 撮影する.1複 / もう一度 / 〜で-定-定規",
+        "memo": "シャッターを押す動作を２回。２回目に tāni。",
+        "note": "niṣawwar は「私たちが撮る」。動詞の後の tāni は撮影の繰り返しを表します。bil-masṭara で物差しを入れる条件を添えます。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اسأل المسؤول قبل ما تصور تاني.",
+        "lat": "isʔal il-masʔūl ʔabl ma tiṣawwar tāni.",
+        "ja": "撮り直す前に担当者に聞いてください。",
+        "wg": [
+          "尋ねる.命令.男",
+          "定-担当者",
+          "〜の前",
+          "従属節標識",
+          "撮影する.2男",
+          "もう一度"
+        ],
+        "gloss": "尋ねる.命令.男 / 定-担当者 / 〜の前 / 従属節標識 / 撮影する.2男 / もう一度",
+        "memo": "シャッターに置く指を止め、先に担当者を指します。",
+        "note": "isʔal は男性１人への命令。ʔabl ma の後の動作より先に、尋ねることを求めています。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "ممكن نصوّر الحافّة تاني؟",
+        "lat": "mumkin niṣawwar il-ḥāfa tāni?",
+        "ja": "（撮影担当者に）縁をもう一度撮っていただけますか。",
+        "wg": [
+          "可能",
+          "撮影する.1複",
+          "定-縁",
+          "もう一度"
+        ],
+        "gloss": "可能 / 撮影する.1複 / 定-縁 / もう一度",
+        "memo": "縁を一周なぞり、撮りたい範囲を絞ります。",
+        "note": "直訳は「私たちでもう一度、縁を撮れますか」。担当者と一緒に進める依頼です。ḥ は喉の奥を狭めて息を出します。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، بسّ من زاوية تانية.",
+        "lat": "aywa, bass min zāwya tānya.",
+        "ja": "ええ。ただし別の角度からです。",
+        "wg": [
+          "はい",
+          "ただし",
+          "〜から",
+          "角度",
+          "別の.女単"
+        ],
+        "gloss": "はい / ただし / 〜から / 角度 / 別の.女単",
+        "memo": "片手を被写体に見立て、もう片方の手の向きを変えます。",
+        "note": "zāwya は女性名詞。後ろの tānya は「別の」。どの角度なら測れるかはこの返事だけでは分かりません。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أكتب إيه في الملاحظات؟",
+        "lat": "aktib ēh fi l-mulāḥẓāt?",
+        "ja": "備考欄には何と書きましょうか。",
+        "wg": [
+          "書く・私",
+          "何",
+          "～に",
+          "定・備考"
+        ],
+        "gloss": "書く・私 / 何 / ～に / 定・備考",
+        "memo": "ペン先を備考欄に合わせて ēh。",
+        "note": "aktib は「私が書く」。相手に書くよう求める iktib とは最初の母音で区別します。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اكتب صورة للعلامة من قريب، من زاوية تانية.",
+        "lat": "iktib ṣūra lil-ʕalāma min ʔurayyib, min zāwiya tānya.",
+        "ja": "「印の接写、別角度から」と書いてください。",
+        "wg": [
+          "書いて・男単",
+          "写真",
+          "～の・定・印",
+          "～から",
+          "近く",
+          "～から",
+          "角度",
+          "別の・女単"
+        ],
+        "gloss": "書いて・男単 / 写真 / ～の・定・印 / ～から / 近く / ～から / 角度 / 別の・女単",
+        "memo": "近づく動作と回り込む動作に、一つずつ min を添えます。",
+        "note": "min ʔurayyib は近くから、min zāwiya tānya は別の角度から。zāwya と zāwiya は同じ語です。備考に撮影条件だけを残します。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "台帳ではこの写真は何番ですか。",
+        "tip": "台帳の写真番号を聞く。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "写真に物差しが写っていますか。",
+        "tip": "物差しが写っているか確認する。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "（縁の線の長さは）10センチですか。",
+        "tip": "長さの候補を単位つきで聞く。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "物差しを入れてもう一度撮ってもいいですか。",
+        "tip": "物差しを入れた再撮影を提案する。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "（撮影担当者に）縁をもう一度撮っていただけますか。",
+        "tip": "ここから撮影担当者に、縁を撮り直したいと伝える。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "備考欄には何と書きましょうか。",
+        "tip": "備考に残す撮影条件を確認する。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 5,
+        "question": "今、止められたのはどの作業ですか。",
+        "answers": [
+          "台帳を閉じる",
+          "数値を記入する",
+          "写真を拡大する"
+        ],
+        "correct": 1,
+        "why": "ma tiktibš が「書かないで」。dilwaʔti で今の作業を止めています。"
+      },
+      {
+        "n": 7,
+        "question": "次に何をしますか。",
+        "answers": [
+          "担当者に尋ねる",
+          "すぐに撮り直す",
+          "古い写真を消す"
+        ],
+        "correct": 0,
+        "why": "先にするのは isʔal。ʔabl ma の後に来る撮影はその後です。"
+      },
+      {
+        "n": 9,
+        "question": "撮影担当者が付けた条件は？",
+        "answers": [
+          "同じ方向から２回",
+          "物差しを外す",
+          "別の角度から"
+        ],
+        "correct": 2,
+        "why": "bass の後の zāwya tānya が角度を指定します。撮影回数は指定していません。"
+      }
+    ]
   }
 ]
