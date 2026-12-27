@@ -26880,5 +26880,307 @@
         "why": "sībha の -ha は小さい鞄。maʕāh の -h が男性の同僚を指しています。"
       }
     ]
+  },
+  {
+    "series": "travel",
+    "title": "ケナ｜デンデラ出発前に集合場所の変更を復唱する",
+    "goal": "変更前の駅、目印の薬局、実際に待つ銀行の入口を聞き分け、時刻も確かめる。",
+    "pattern": "nitʔābil … badal … ／ il-bank illi gamb … ／ zayy ma hiyya ／ yibʔa …",
+    "tip": "ケナからデンデラへ向かう朝。駅前で８時の約束でしたが、出発前に電話が来ました。２人のカイロ口語による教材用の作例です。建物の位置や時刻は架空で、現地の交通案内や上エジプト方言の記録ではありません。",
+    "partner": "同行者（架空の男性）",
+    "scene": "集合場所と目印を区別して電話で確認する",
+    "focus": "rāyḥīn（向かう・複数）・itġayyar（変わった）・yaʕni（つまり）・ʔuddām（～の前）・nitʔābil（会おう）・badal（～の代わりに）・anhi（どの）・illi（～するところの）・gamb（～の隣）・bāb（入口）・zayy ma hiyya（そのまま）・yibʔa（それなら）",
+    "sources": [
+      [
+        "https://www.coelang.tufs.ac.jp/modules/ar-eg/dmod/class/ja_10.html",
+        "東京外国語大学 会話10｜待ち合わせと時刻、場所"
+      ],
+      [
+        "https://www.danielpipes.org/books/an-arabists-guide-to-egyptian-colloquial.pdf#page=54",
+        "An Arabist’s Guide to Egyptian Colloquial｜badal と名詞"
+      ],
+      [
+        "https://yaanieh.com/word/gamb/",
+        "Yaani Eh｜隣を表す gamb"
+      ],
+      [
+        "https://yaanieh.com/word/el-qahira/",
+        "Yaani Eh｜カイロの地名の q"
+      ],
+      [
+        "https://egymonuments.gov.eg/ar/news/the-ministry-of-tourism-and-antiquities-completes-the-second-phase-of-the-restoration-and-developing-project-at-the-dendera-temple-in-qena/",
+        "エジプト観光考古省｜ケナとデンデラの地名表記"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "إحنا رايحين دندرة، صح؟",
+        "lat": "iḥna rāyḥīn dandara, ṣaḥḥ?",
+        "ja": "デンデラに行くんですよね。",
+        "wg": [
+          "私たち",
+          "向かう途中・複",
+          "デンデラ",
+          "正しい？"
+        ],
+        "gloss": "私たち / 向かう途中・複 / デンデラ / 正しい？",
+        "memo": "地図の目的地を指して、最後に短く確認。",
+        "note": "rāyḥīn は複数の能動分詞。これから行く予定にも使います。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، بس المكان اتغيّر.",
+        "lat": "aywa, bass il-makān itġayyar.",
+        "ja": "はい。ただ、場所が変わりました。",
+        "wg": [
+          "はい",
+          "ただ",
+          "定・場所",
+          "変わった・三男単"
+        ],
+        "gloss": "はい / ただ / 定・場所 / 変わった・三男単",
+        "memo": "目的地の丸は残し、集合の丸だけ動かします。",
+        "note": "ここでの il-makān は待ち合わせ場所。itġayyar の主語は場所です。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني مش قدّام المحطّة؟",
+        "lat": "yaʕni miš ʔuddām il-maḥaṭṭa?",
+        "ja": "ということは、駅前じゃないんですか。",
+        "wg": [
+          "つまり",
+          "否定",
+          "～の前",
+          "定・駅"
+        ],
+        "gloss": "つまり / 否定 / ～の前 / 定・駅",
+        "memo": "駅の絵の前に手でバツを作ります。",
+        "note": "miš で場所を表す句を否定。ʔuddām の最初で声門を閉じ、dd を長く保ちます。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لأ، نتقابل قدّام البنك بدل المحطّة.",
+        "lat": "laʔ, nitʔābil ʔuddām il-bank badal il-maḥaṭṭa.",
+        "ja": "ええ、駅の代わりに銀行の前で会いましょう。",
+        "wg": [
+          "いいえ",
+          "会う・私たち",
+          "～の前",
+          "定・銀行",
+          "～の代わりに",
+          "定・駅"
+        ],
+        "gloss": "いいえ / 会う・私たち / ～の前 / 定・銀行 / ～の代わりに / 定・駅",
+        "memo": "badal の後ろに古い場所を置きます。",
+        "note": "laʔ は「駅前か」に対する否定。nitʔābil は一緒にすることを提案する形です。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أنهي بنك في قنا؟",
+        "lat": "anhi bank fi ʔina?",
+        "ja": "ケナのどの銀行ですか。",
+        "wg": [
+          "どの",
+          "銀行",
+          "～にある",
+          "ケナ"
+        ],
+        "gloss": "どの / 銀行 / ～にある / ケナ",
+        "memo": "候補を２つ指し、anhi で選んでもらいます。",
+        "note": "ケナは既習の広い転写 ʔina を使用。現地の上エジプト方言の発音を示すものではありません。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "البنك اللي جنب الصيدلية.",
+        "lat": "il-bank illi gamb iṣ-ṣaydaliyya.",
+        "ja": "薬局の隣の銀行です。",
+        "wg": [
+          "定・銀行",
+          "関係詞",
+          "～の隣",
+          "定・薬局"
+        ],
+        "gloss": "定・銀行 / 関係詞 / ～の隣 / 定・薬局",
+        "memo": "銀行と薬局を２本の指で並べます。",
+        "note": "illi 以下でどの銀行かを限定。gamb の最後は唇を閉じて b で止めます。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أستنى قدّام الصيدلية؟",
+        "lat": "astanna ʔuddām iṣ-ṣaydaliyya?",
+        "ja": "薬局の前で待つんですか。",
+        "wg": [
+          "待つ・私",
+          "～の前",
+          "定・薬局"
+        ],
+        "gloss": "待つ・私 / ～の前 / 定・薬局",
+        "memo": "わざと目印の方を指し、訂正を聞きます。",
+        "note": "目印と集合地点を取り違えた場面。astanna で自分がどうするか尋ねます。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لأ، قدّام باب البنك.",
+        "lat": "laʔ, ʔuddām bāb il-bank.",
+        "ja": "いえ、銀行の入口の前です。",
+        "wg": [
+          "いいえ",
+          "～の前",
+          "入口",
+          "定・銀行"
+        ],
+        "gloss": "いいえ / ～の前 / 入口 / 定・銀行",
+        "memo": "銀行のドアに指を置いてから、一歩手前へ。",
+        "note": "bāb il-bank は「銀行の入口」。前の名詞 bāb に定冠詞を付けません。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "والساعة اتغيّرت كمان؟",
+        "lat": "wis-sāʕa itġayyarit kamān?",
+        "ja": "時刻も変わりましたか。",
+        "wg": [
+          "それで・定・時刻",
+          "変わった・三女単",
+          "～も"
+        ],
+        "gloss": "それで・定・時刻 / 変わった・三女単 / ～も",
+        "memo": "場所のカードに時計を並べ、語尾の it を聞きます。",
+        "note": "is-sāʕa は女性名詞。場所が変わったときの itġayyar と比べます。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لأ، الساعة تمانية زيّ ما هي.",
+        "lat": "laʔ, is-sāʕa tamānya zayy ma hiyya.",
+        "ja": "いいえ、８時のままです。",
+        "wg": [
+          "いいえ",
+          "定・時",
+          "八",
+          "～のように",
+          "～のとおり",
+          "それ・女単"
+        ],
+        "gloss": "いいえ / 定・時 / 八 / ～のように / ～のとおり / それ・女単",
+        "memo": "時計の針は８のままにします。",
+        "note": "zayy ma hiyya で「そのまま」。hiyya は女性名詞の時刻を受けます。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يبقى قدّام باب البنك الساعة تمانية.",
+        "lat": "yibʔa ʔuddām bāb il-bank is-sāʕa tamānya.",
+        "ja": "では、銀行の入口前に８時ですね。",
+        "wg": [
+          "それなら",
+          "～の前",
+          "入口",
+          "定・銀行",
+          "定・時",
+          "八"
+        ],
+        "gloss": "それなら / ～の前 / 入口 / 定・銀行 / 定・時 / 八",
+        "memo": "指でドア、時計の順に触れて復唱します。",
+        "note": "yibʔa が話をまとめる合図。場所と時刻を一息で伝えます。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "بالضبط، هشوفك هناك.",
+        "lat": "biẓ-ẓabṭ, hašūfak hināk.",
+        "ja": "そのとおり。ではそこで会いましょう。",
+        "wg": [
+          "そのとおり",
+          "未来・会う・私＝あなた男単に",
+          "そこで"
+        ],
+        "gloss": "そのとおり / 未来・会う・私＝あなた男単に / そこで",
+        "memo": "復唱が合ったらうなずき、同じ場所を指します。",
+        "note": "hašūfak の -ak は男性１人へ。直訳は「そこであなたに会います」。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "デンデラに行くんですよね。",
+        "tip": "行き先を先に確認。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "ということは、駅前じゃないんですか。",
+        "tip": "元の約束の場所を否定疑問で聞き返します。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "ケナのどの銀行ですか。",
+        "tip": "どの銀行かを確認。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "薬局の前で待つんですか。",
+        "tip": "薬局の前かどうか、念のため聞き返します。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "時刻も変わりましたか。",
+        "tip": "時刻にも変更があるか聞きます。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "では、銀行の入口前に８時ですね。",
+        "tip": "待つ場所と時刻を両方言います。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 3,
+        "question": "元の待ち合わせ場所はどこ？",
+        "answers": [
+          "銀行前",
+          "駅前",
+          "薬局前"
+        ],
+        "correct": 1,
+        "why": "badal の後が元の場所。先に聞こえた銀行は新しい場所です。"
+      },
+      {
+        "n": 7,
+        "question": "実際に待つのはどこ？",
+        "answers": [
+          "薬局の前",
+          "駅の入口前",
+          "銀行の入口前"
+        ],
+        "correct": 2,
+        "why": "bāb il-bank が銀行の入口。薬局は銀行を特定する目印です。"
+      },
+      {
+        "n": 9,
+        "question": "時刻はどうなりましたか。",
+        "answers": [
+          "８時のまま",
+          "９時に変更",
+          "まだ未定"
+        ],
+        "correct": 0,
+        "why": "tamānya は８。zayy ma hiyya で元の時刻を維持します。"
+      }
+    ]
   }
 ]
