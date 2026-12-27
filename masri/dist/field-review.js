@@ -545,6 +545,57 @@
     choices283('紙の受取人は決まったが、返す日はまだ。次の問いの最後は？',[['li-mīn','それは誰に。受取人はもう決まっています。'],['imta','正解。返す時点を尋ねます。'],['li-ḥadd imta','それはいつまで。保管の終点を聞くときに使います。']])+
     '<p>期限は線の終わり、返却日は点、受取人は封筒の宛名。削除も返却も、対象と方法を確認してから行います。</p>'+practice294(8,12)+
     '<p><a class="textbtn" href="#lesson/10/333">読み返しの許可に戻る</a>　<a class="textbtn" href="#lesson/10/87">期限の４枚を復習</a></p></details><p>'+lessons[10].tip;
+  // 295 • Choosing the ticket before and after an exchange.
+  const ex295=[{"ar":"إحنا في محطّة بني سويف؟","lat":"iḥna fi maḥaṭṭit bani swēf?","ja":"ここはベニ・スエフ駅ですか。","wg":["私たち","～に","駅・～の","バニ〔地名の前半〕","スエフ〔地名の後半〕"]},{"ar":"شبّاك التذاكر فين؟","lat":"šibbāk it-tazākir fēn?","ja":"切符売り場はどこですか。","wg":["窓口・～の","定・切符・複","どこ"]},{"ar":"أورّيك تذكرة الرجوع؟","lat":"awarrīk tazkarit ir-rugūʕ?","ja":"帰りの切符をお見せしましょうか。","wg":["見せる・私＝あなた男単に","切符・～の","定・帰り"]},{"ar":"أورّيك التذكرة دي ولّا التانية؟","lat":"awarrīk it-tazkara di walla t-tānya?","ja":"この切符をお見せしますか、それとももう１枚ですか。","wg":["見せる・私＝あなた男単に","定・切符","この・女単","それとも","定・もう一方・女単"]},{"ar":"ورّي الموظّف التذكرة الجديدة.","lat":"warri l-muwaẓẓaf it-tazkara l-gidīda.","ja":"係員に新しい切符を見せてください。","wg":["見せて・男単","定・係員","定・切符","定・新しい・女単"]},{"ar":"رقم القطر كام؟","lat":"raʔm il-ʔaṭr kām?","ja":"列車番号は何番ですか。","wg":["番号・～の","定・列車","いくつ"]},{"ar":"القطر ده رايح القاهرة؟","lat":"il-ʔaṭr da rāyiḥ il-qāhira?","ja":"この列車はカイロ行きですか。","wg":["定・列車","この・男単","行く・男単","定・カイロ"]},{"ar":"يعني أركب من رصيف واحد؟","lat":"yaʕni arkab min raṣīf wāḥid?","ja":"では、１番ホームから乗るんですね。","wg":["つまり","乗る・私","～から","ホーム","一"]},{"ar":"المعاد كان يوم تسعة يناير؟","lat":"il-mīʕād kān yōm tisʕa yanāyir?","ja":"もとの約束は１月９日でしたか。","wg":["定・約束の日時","だった","日","九","一月"]},{"ar":"يعني لحدّ يوم سبعة يناير، مش تسعة؟","lat":"yaʕni li-ḥadd yōm sabʕa yanāyir, miš tisʕa?","ja":"つまり１月７日までで、９日ではないのですね。","wg":["つまり","～まで","日","七","一月","否定","九"]},{"ar":"أرجّع النسخة الورق يوم سبعة يناير؟","lat":"araggaʕ in-nusḫa l-waraʔ yōm sabʕa yanāyir?","ja":"紙の控えは１月７日に返しましょうか。","wg":["返す・私","定・控え","定・紙","日","七","一月"]},{"ar":"أمسح الملفّ في نفس اليوم؟","lat":"amsaḥ il-malaff fi nafs il-yōm?","ja":"ファイルも同じ日に削除しましょうか。","wg":["消す・私","定・ファイル","～に","同じ","定・日"]}];
+  function practice295(a,b){
+    return '<p>日本語を見て、口に出してから開きます。応用文ではカイロ口語の単語音声を順に再生します。文の抑揚は会話で確認してください。</p>'+ex295.slice(a,b).map(c=>'<details class="detail"><summary>'+c.ja+'</summary>'+speakBack(c)+'</details>').join('');
+  }
+  const stages295=[
+    ['窓口で変更を相談します。手元の切符と変更候補のメモがあります。今の切符を見せるなら？','手元にある帰りの切符を見せます。候補の番号を控えただけでは変更は済んでいません。'],
+    ['窓口で空席を調べてもらっています。変更後の切符として乗り場に示せるのは？','空席を調べている段階です。新しい切符はまだありません。'],
+    ['変更が成立し、旧券には無効の印が付きました。乗り場で有効な切符を示しましょう。','新しい券面の列車番号と案内を照合します。次に係員の返事でホームを確かめましょう。']
+  ];
+  function ticket295(stage,flip){
+    const labels=stage===2?['旧券・無効','変更後の切符']:['帰りの切符','候補のメモ'];
+    const tiles=[0,1].map(j=>{
+      const n=flip?1-j:j;
+      return '<button type="button" data-pick295="'+n+'" style="flex:1;min-width:105px;padding:.8em .3em;color:#153f40;background:#fdf5dc;border:1px solid #96734b;border-radius:9px"><b>'+labels[n]+'</b><span style="display:block;margin-top:.55em;padding-top:.35em;border-top:1px dashed #96734b">列車番号</span><strong style="display:block;font-size:1.6em">'+(n?'42':'24')+'</strong></button>';
+    }).join('');
+    return '<p><b>'+(stage+1)+' / 3</b>　'+stages295[stage][0]+'</p><div style="display:flex;gap:.55em;flex-wrap:wrap;margin:.65em 0">'+tiles+'</div><button class="soft" type="button" data-pick295="2">まだ提示できない</button><output aria-live="polite" style="display:block;margin:.7em 0"></output><button class="soft" type="button" data-pick295="next" disabled>'+(stage<2?'次の場面へ':'左右を替えてもう一度')+'</button>';
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-pick295]');if(!b)return;
+    const box=b.closest('[data-station295]'),stage=Number(box.dataset.station295),key=b.dataset.pick295;
+    if(key==='next'){
+      if(b.disabled)return;
+      const next=(stage+1)%3;
+      if(!next)box.dataset.flip=box.dataset.flip==='1'?'0':'1';
+      box.dataset.station295=String(next);box.innerHTML=ticket295(next,box.dataset.flip==='1');
+      box.querySelector('button').focus();return;
+    }
+    const ok=Number(key)===[0,2,1][stage];
+    box.querySelector('output').textContent=(ok?'正解。':'もう一度。')+stages295[stage][1];
+    box.querySelector('[data-pick295="next"]').disabled=!ok;
+  });
+  lessons[258].tip+='</p><details class="detail" open><summary>切符を選ぶ ｜ 変更の前と後</summary><p>切符の数字はこの練習のための架空の設定です。会話の録音では列車番号の数字は言いません。実際の変更条件や提示方法は現地で確認してください。</p>'+
+    quiz(258,3,'① まず切符の何を見る？','raʔm il-ʔaṭr のまとまりを探します。')+
+    quiz(258,5,'② 窓口で空席を尋ねるように言われました。変更はもう成立した？','isʔal は「尋ねて」。係員からの回答はこれからです。')+
+    '<div data-station295="0" data-flip="0">'+ticket295(0,false)+'</div>'+
+    quiz(258,11,'③ 変更後の列車は42番。係員は何番ホームと答えた？','音声の wāḥid は１。券面の42は列車番号です。')+
+    choices283('この作例で向かうホームは？',[['42番','変更後の列車番号です。raṣīf に続く数に注目。'],['１番','正解。券の42で列車を探し、案内の１でホームを探します。'],['24番','変更前の列車番号です。']])+
+    '<p>覚え方は「手・目・足」。手の中の券で列車番号を押さえ、目で画面のホーム番号を探し、係員に確かめてから足を動かします。</p></details>'+
+    '<details class="detail"><summary>窓口と乗り場で言う８文 ｜ カイロと列車の ق</summary>'+practice295(0,5)+
+    '<p>６文目は二つの声門閉鎖。７文目は列車の [ʔ] とカイロの [q] を一息で。ʔaṭr は声門を一瞬閉じてから a、il-qāhira は舌の奥を口蓋垂の近くで閉じてから ā。どちらも子音で、発音する場所が違います。</p>'+practice295(5,8)+
+    '</details><p><a class="textbtn" href="#talk/252">駅で６往復</a>　<a class="textbtn" href="#travellisten/258">聞き取り３問</a>　<a class="textbtn" href="#lesson/58/8">ベニ・スエフで帰り方を尋ねる</a>　<a class="textbtn" href="#sounds/0">q と ʔ を復習</a>';
+  lessons[58].tip+='</p><p><a class="textbtn" href="#lesson/258/0">旅行80で切符を見分ける</a>';
+  lessons[10].tip='保管の期限を早める相談です。</p><details class="detail"><summary>１月９日から７日に変更 ｜ 紙と電子版を別々に確認</summary><p>架空の練習です。訂正した１語の控えについて、協力者から保管を２日短くしたいとの申し出がありました。調査者が使うカイロ口語だけを練習します。ノビーン語の回答は収録していません。</p>'+
+    quiz(10,336,'① メモには日付が二つ。もう一方は何の日かを尋ねる。','二つ目という順序だけでは、どちらが新しい期限か分かりません。')+
+    quiz(10,337,'② 新しい約束を一緒に確かめる。','mīʕād は約束した日時です。何をする日時かも確かめましょう。')+
+    '<p>旧期限を先に読み、変更後の期限を復唱します。日、月の順です。</p>'+practice295(8,10)+
+    choices283('２日早めた新しい期限と、これから相談することは？',[['９日・返却先','９日は旧期限です。７日と９日で共通する ʕ の前の音を聞き比べましょう。'],['７日・紙の返却とファイルの削除','正解。期限が決まっても対象を分けて手順を確認します。'],['７日・全資料を一括削除','日付は合っています。対象は１語の控えです。原録音には範囲を広げません。']])+
+    '<p>紙の封筒と電子ファイルを一つずつ指し、別々に尋ねます。同じ日を提案する場合も、それぞれの返答を待ちます。</p>'+practice295(10,12)+
+    quiz(10,338,'③ 日付をメモする許可を求める。','-ēn は二つ。残せる場合は旧と新を区別し、新しい期限を実行用の欄にも反映します。')+
+    '<p>記憶の手がかりは「９から左へ２マス」。日付を聞いたら、カレンダーで旧期限から２日戻ります。</p><p><a class="textbtn" href="#lesson/10/87">保管の期限を復習</a>　<a class="textbtn" href="#lesson/10/336">変更の３枚を復習</a></p></details><p>'+lessons[10].tip;
   // 291 • Anchor each crop to its source, then check the playback interval.
   const extra291=[{"ja":"この印は上ですか、下ですか。","ar":"العلامة دي فوق ولّا تحت؟","lat":"il-ʕalāma di fōʔ walla taḥt?","wg":["定・印","この・女単","上","それとも","下"]},{"ja":"１つ目の印は物差しの右です。","ar":"العلامة الأولى على يمين المسطرة.","lat":"il-ʕalāma l-ūla ʕala yimīn il-masṭara.","wg":["定・印","定・第１の・女単","～の側に","右・～の","定・物差し"]},{"ja":"２つ目の印は物差しの左です。","ar":"العلامة التانية على شمال المسطرة.","lat":"il-ʕalāma t-tānya ʕala šimāl il-masṭara.","wg":["定・印","定・第２の・女単","～の側に","左・～の","定・物差し"]},{"ja":"この印は元写真のどこですか。","ar":"العلامة دي فين في الصورة الأصلية؟","lat":"il-ʕalāma di fēn fi ṣ-ṣūra l-aṣliyya?","wg":["定・印","この・女単","どこ","～の中に","定・写真","定・元の・女単"]},{"ja":"２枚目も写真９番からですか。","ar":"الصورة التانية من الصورة رقم تسعة برضه؟","lat":"iṣ-ṣūra t-tānya min iṣ-ṣūra raʔm tisʕa barḍu?","wg":["定・画像","定・第２の・女単","～から","定・写真","番号","九","～も"]},{"ja":"印は物差しの左ですか。","ar":"العلامة على شمال المسطرة؟","lat":"il-ʕalāma ʕala šimāl il-masṭara?","wg":["定・印","～の側に","左・～の","定・物差し"]},{"ja":"この２枚は同じ写真からですか。","ar":"الصورتين دول من نفس الصورة؟","lat":"iṣ-ṣūritēn dōl min nafs iṣ-ṣūra?","wg":["定・写真・双数","これら","～から","同じ","定・写真"]},{"ja":"物差しは写真のどこですか。","ar":"المسطرة فين في الصورة؟","lat":"il-masṭara fēn fi ṣ-ṣūra?","wg":["定・物差し","どこ","～の中に","定・写真"]},{"ja":"この語の少し前から始めてもいいですか。","ar":"ممكن نبدأ قبل الكلمة دي بشوية؟","lat":"mumkin nibdaʔ ʔabl il-kilma di bi-šwayya?","wg":["よいか","始める・私たち","～の前","定・語","この・女単","少しだけ"]},{"ja":"最後の語の後で止めましょうか。","ar":"نوقّف بعد آخر كلمة؟","lat":"niwaʔʔaf baʕd āḫir kilma?","wg":["止める・私たち","～の後","最後の","語"]},{"ja":"その後の語も一緒に聞いていいですか。","ar":"ممكن نسمع الكلمة اللي بعدها كمان؟","lat":"mumkin nismaʕ il-kilma lli baʕdaha kamān?","wg":["よいか","聞く・私たち","定・語","関係詞","後に＝それ女単","～も"]}];
   function say291(from,to){
