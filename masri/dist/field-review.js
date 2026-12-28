@@ -2055,4 +2055,70 @@
     '<h4>１回のまま条件を替える</h4><p>単独、文中の順に、それぞれ独立の案として発話します。最後は相手役で２回かどうかを聞き返します。見出しを開くと単語音声を確認できます。</p>'+phrases318(5,8)+
     '<h4>応用 ｜ 順番と回数</h4><p>１文目は最初の案の順番を逆にした例。残りの３文は、単独１回でよいと決めた後、文中でも必要かを聞き返す別の会話です。</p>'+drills318(4,8)+
     '</details><p><a class="textbtn" href="#lesson/10/446">回数を相談する６枚</a>　<a class="textbtn" href="#lesson/10/440">目的と方法を復習</a></p><p>'+lessons[10].tip;
+  // 319. Audio directions on a fictional sketch. Practice scores stay in the exercise.
+  const extra319=[{"ar":"عند المدخل ولّا عند المخرج؟","lat":"ʕand il-madḫal walla ʕand il-maḫrag?","ja":"入口のところですか、出口のところですか。","wg":["～で","定・入口","それとも","～で","定・出口"]},{"ar":"أيوه، استنّى برّه عند المخرج.","lat":"aywa, istanna barra ʕand il-maḫrag.","ja":"はい、出口の外で待ってください。","wg":["はい","待て・男単","外","～で","定・出口"]},{"ar":"ممكن تقول لي رقم اللوحة؟","lat":"mumkin tiʔūl li raʔm il-lōḥa?","ja":"ナンバープレートの番号を教えていただけますか。","wg":["可能","言う・あなた男単","私に","番号","定・プレート"]},{"ar":"أكتبهم عندي، سبعة اتنين خمسة.","lat":"aktibhum ʕandi, sabʕa itnēn ḫamsa.","ja":"手元に控えますね。７、２、５。","wg":["書く・私・それらを","私の手元に","７","２","５"]},{"ar":"ممكن تحكي لي من غير ما أقول لك مثال؟","lat":"mumkin tiḥki li min ġēr ma aʔūl lak misāl?","ja":"私が例を挙げずに、お話しいただけますか。","wg":["可能","話す・あなた男単","私に","～から","～なしで","接続","言う・私","あなたに・男単","例"]},{"ar":"قلت الكلمة دي بعد ما قلت لك المثال؟","lat":"ʔult il-kilma di baʕd ma ʔult lak il-misāl?","ja":"私が例を言った後に、この語を言いましたか。","wg":["言った・あなた男単","定・語","この・女単","～の後","接続","言った・私","あなたに・男単","定・例"]},{"ar":"ممكن نكتب إنّك سمعت المثال منّي الأوّل؟","lat":"mumkin niktib innak simiʕt il-misāl minni l-awwil?","ja":"先に私の例を聞いたことを書いてもいいですか。","wg":["可能","書く・私たち","～ということ・あなた男単","聞いた・あなた男単","定・例","私から","先に"]},{"ar":"مش عايز أجاوب.","lat":"miš ʕāyiz agāwib.","ja":"答えるのは控えたいです。","wg":["否定","望む・男単","答える・私"]}];
+  const drill319=(a,b)=>extra319.slice(a,b).map(c=>'<details class="detail"><summary>'+c.ja+'</summary>'+speakBack(c)+'</details>').join('');
+  const parts319=[{"ar":"في أبو سمبل، هنتقابل فين؟","lat":"fi ʔabū simbel, hanitʔābil fēn?","ja":"アブシンベルでは、どこで会いますか。","wg":["～で","アブ","シンベル","未来・会う・私たち","どこ"]},{"ar":"أركب من نفس المكان؟","lat":"arkab min nafs il-makān?","ja":"同じ場所から乗りますか。","wg":["乗る・私","～から","同じ","定・場所"]},{"ar":"نتقابل عند المربّع.","lat":"nitʔābil ʕand il-murabbaʕ.","ja":"四角い印のところで会いましょう。","wg":["会う・私たち","～で","定・四角"]},{"ar":"أركب من عند النجمة.","lat":"arkab min ʕand in-nigma.","ja":"星印のところから乗ります。","wg":["乗る・私","～から","～のところ","定・星"]},{"ar":"تحبّ تقول جملة من عندك ولّا أقول لك مثال؟","lat":"tiḥibb tiʔūl gumla min ʕandak walla aʔūl lak misāl?","ja":"ご自分で文を作って言いますか、それとも私が例を挙げましょうか。","wg":["望む・あなた男単","言う・あなた男単","文","～から","あなたのところ・男単","それとも","言う・私","あなたに・男単","例"]},{"ar":"أقول جملة من عندي.","lat":"aʔūl gumla min ʕandi.","ja":"自分で文を作って言います。","wg":["言う・私","文","～から","私のところ"]},{"ar":"عايز أسمع مثال الأوّل.","lat":"ʕāyiz asmaʕ misāl il-awwil.","ja":"先に例を聞きたいです。","wg":["望む・男単","聞く・私","例","先に"]},{"ar":"جملة واحدة، مرّة واحدة.","lat":"gumla waḥda, marra waḥda.","ja":"１文を、１回だけです。","wg":["文","一つ・女単","回","一つ・女単"]}];
+  const say319=(a,b)=>build317(a,b,parts319);
+  const stops319=[
+    [1,'同行者と会うのはどちらですか。','door','il-maḫrag は出口。まず扉のそばの四角を選びます。'],
+    [5,'車に乗るのはどちらですか。','tree','min ʕand in-nigma なら、木の横の星から乗ります。'],
+    [9,'今すぐ星へ向かおうとしたところです。最初の行き先は？','door','nitʔābil il-awwil は先に合流しようという返事。車へ直行せず四角へ戻ります。']
+  ];
+  function stopPrompt319(n){
+    const [id,question]=stops319[n],lat=lessons[282].cards[id].lat;
+    return '<b>耳で案内図を読む　'+(n+1)+' / 3</b><p>'+question+'</p><div class="line">'+[1,0.68].map((rate,k)=>'<button type="button" class="soft voice" data-act="play" data-rate="'+rate+'" data-lat="'+lat+'">'+(k?'低速':'返事を聞く')+'</button>').join('')+'</div>';
+  }
+  const map319='<section data-map319 data-step="0" data-score="0" style="padding:1em 0"><div data-prompt319>'+stopPrompt319(0)+'</div>'+
+    '<svg viewBox="0 0 320 123" role="img" aria-label="練習用の架空図。左の扉の横に四角、右の木の横に星。" style="display:block;width:100%;max-width:420px;margin:.7em auto;background:#f7f0dc;border-radius:12px">'+
+    '<path fill="#d3ad76" d="M14 95V24H94V95H72V46H36V95Z"/><path d="M24 35H84M14 59H36M72 59H94M14 77H36M72 77H94" stroke="#986943" stroke-width="2"/>'+
+    '<path d="M269 96V54" stroke="#855234" stroke-width="9"/><path d="M269 62Q245 65 233 46Q237 28 255 30Q266 9 284 26Q306 25 304 46Q295 64 269 62" fill="#40806e"/>'+
+    '<path d="M15 96H305" stroke="#aa8e6a" stroke-width="2"/><rect x="105" y="66" width="24" height="24" fill="#1f647a"/><path fill="#ae481e" d="M206 55L211 68L226 68L215 77L219 91L206 83L193 91L197 77L186 68L201 68Z"/>'+
+    '<g font-size="12" text-anchor="middle" fill="#302c24"><text x="73" y="114">扉と四角</text><text x="249" y="114">木と星</text></g></svg>'+
+    '<div class="line" data-picks319><button type="button" class="soft" data-stop319="door">■ 扉の横</button><button type="button" class="soft" data-stop319="tree">★ 木の横</button></div><p><output aria-live="polite"></output></p><button type="button" class="soft" data-stop319="next" hidden>次の返事へ</button> <button type="button" class="soft" data-stop319="reset">最初から</button></section>';
+  function step319(box,cmd){
+    const state=box.dataset,n=Number(state.step),prompt=box.querySelector('[data-prompt319]'),choices=box.querySelector('[data-picks319]'),out=box.querySelector('output'),next=box.querySelector('[data-stop319="next"]');
+    if(cmd==='reset'||cmd==='next'){
+      if(cmd==='next'&&state.solved!=='yes')return;
+      const k=cmd==='reset'?0:n+1;
+      if(!k)state.score='0';
+      state.step=String(k);state.tried='';state.solved='';next.hidden=true;out.textContent='';
+      choices.hidden=k===stops319.length;
+      prompt.innerHTML=choices.hidden?'<b>初回正解　'+state.score+' / 3</b><p>今度は案内役になり、会う場所と乗る場所を続けて言ってみましょう。</p>':stopPrompt319(k);
+      return;
+    }
+    if(n>=stops319.length||state.solved==='yes')return;
+    const [,,goal,why]=stops319[n];
+    if(cmd!==goal){state.tried='yes';out.textContent='もう一度聞きましょう。'+why;return}
+    if(!state.tried)state.score=String(Number(state.score)+1);
+    state.solved='yes';out.textContent='正解。'+why;next.hidden=false;
+    next.textContent=n===stops319.length-1?'結果を見る':'次の返事へ';
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-stop319]');
+    if(b)step319(b.closest('[data-map319]'),b.dataset.stop319);
+  });
+  lessons[282].tip+='</p><details class="detail" open><summary>旅行88 ｜ 出口から帰りの車まで</summary>'+
+    '<p>扉と木が描かれた架空の案内図です。同行者の返事を聞いて、行き先を選びます。最初の返事では扉が出口です。</p>'+map319+
+    '<h4>同じ「そこ」を指し分ける</h4><p>最初は扉に指を置いて「そこから乗る？」。次は木を指して「今そこへ行く？」。同じ hināk でも、何を指して話したかで場所が変わります。</p>'+
+    quiz(282,3,'内か外か、車との距離も聞く。','barra の後の主語は車。baʕīd と聞いたら、両手を少し離して覚えます。')+
+    quiz(282,5,'乗る位置を特定する。','min ʕand の ʕ は声を切らず、in-nigma の n に向けてつなげます。')+
+    quiz(282,11,'末尾を一桁ずつ復唱する。','数字は教材用です。talat は桁数、次の sabʕa からが番号です。')+
+    '<h4>日本語から案内する</h4><p>扉は四角、木の上には星。四角で指を合わせ、星へ動かしながら声に出します。各見出しを開くと単語音声で確認できます。</p>'+say319(0,4)+
+    '<h4>言い換え４文</h4><p>入口と出口を選び、出口の外で待つように念を押します。続いて車の番号を尋ね、聞こえた部分を控えます。</p>'+drill319(0,4)+
+    '</details><p><a class="textbtn" href="#travellisten/282">聞き取り３問</a>　<a class="textbtn" href="#talk/276">６往復で練習</a>　<a class="textbtn" href="#lesson/63/10">旅行16の帰りの相談</a>　<a class="textbtn" href="#lesson/279/0">旅行87の船着き場</a>';
+  lessons[279].tip+='</p><p><a class="textbtn" href="#lesson/282/0">旅行88 ｜ アブシンベルで帰りの車を探す</a>';
+  lessons[63].tip+='</p><p><a class="textbtn" href="#lesson/282/0">旅行88で集合場所と乗車場所を聞き分ける</a>';
+  lessons[10].tip='電話で話している相手は、語を文の中で１回だけ言う方法を希望しました。例を誰が用意するか決めます。相談はカイロ口語の教材用作例です。ノビーン語は調査対象で、ここにその発話は含みません。</p><details class="detail" open><summary>電話 ｜ 例を先に聞きますか</summary>'+
+    quiz(10,452,'調査者 ｜ 文の中で言う方法を提案する。','語を受ける -ha の後ろに fi gumla を添えます。')+
+    quiz(10,453,'相手 ｜ 何を一つに絞りましたか。','marra は回数。先に語だけでもう１回言ってもらう必要はありません。')+
+    quiz(10,454,'調査者 ｜ 回数の希望を受け入れる。','この返事で決まったのは回数です。次は例を出す人を選んでもらいます。')+
+    '<h4>ここで調査者が二択を出す</h4><p>相手を指す代わりに相手側に手のひらを向け、walla の後で自分の胸へ戻します。tiʔūl はあなたが言う、aʔūl は私が言う。前半の終わりで声を上げ、後半で下げます。単語音声で語順を確かめてから、一息で問いかけましょう。</p>'+say319(4,5)+
+    quiz(10,455,'相手 ｜ どちらを希望していますか。','例を求めています。自分で文を作ると決めたわけではありません。')+
+    choices283('例を聞いた後で答えてもらった場合、どのように区別しますか。',[['自分で作った文と同じ扱いにする','先に聞いた例が応答に影響した可能性を後から検討できなくなります。'],['記録の許可を得た範囲で、先に例を聞いたと添える','正解。例と同じ表現を使ったかどうかは別に確かめます。']])+
+    quiz(10,456,'調査者 ｜ 示す例の長さを相談する。','ʔuṣayyara の最初で声を切り、ṣ は舌の奥も引きます。')+
+    quiz(10,457,'相手 ｜ 短い例をお願いする。','ここで希望したのは例を聞くことです。録音や書き取りの許可とは別です。')+
+    '<h4>役を替えて答える</h4><p>最初の２文は別々の希望です。最後は１文と１回を聞き分けます。</p>'+say319(5,8)+
+    '<h4>後日の調査で使う４文</h4><p>①は例を出す前、②③は例を示した後の別場面です。②では同じ ʔult が前半で「あなた」、後半で「私」。④の返事なら追及せず、その質問を終えます。</p>'+drill319(4,8)+
+    '</details><p><a class="textbtn" href="#lesson/10/452">例の出し方を相談する６枚</a>　<a class="textbtn" href="#lesson/10/446">回数の復習</a></p><p>'+lessons[10].tip;
 })();
