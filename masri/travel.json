@@ -27816,5 +27816,330 @@
         "why": "hināk が次の町を指し、最後が il-bank。hatinzil なので降車です。"
       }
     ]
+  },
+  {
+    "series": "travel",
+    "title": "アスワン｜帰りの船に乗るのはどちらの岸？",
+    "goal": "乗船前に帰路の船着き場の名前を聞き返し、どの岸で乗り、どの岸で降りるかを復唱する。",
+    "pattern": "fi r-rugūʕ ／ marsa ēh? ／ minēn? ／ min … li-…",
+    "tip": "東岸から西岸の調査先へ渡る前に、帰りの船のことを尋ねます。船着き場の名前、航路、会話はすべて架空です。実際の運航や利用条件は現地で確認してください。ここで話すのはカイロ口語です。アスワンの地域方言やノビーン語は扱いません。",
+    "partner": "船の案内をする男性（架空）",
+    "scene": "アスワンで、行きの船に乗る前に帰りの乗り場を聞く",
+    "focus": "ʔabl ma（～する前に）・fi r-rugūʕ（帰りに）・arkab（乗る）・markib（船）・minēn（どこから）・marsa（船着き場）・maktaba（図書館）・madrasa（学校）・barr（岸）・ġarbi（西の）・šarqi（東の）・anzil（降りる）",
+    "sources": [
+      [
+        "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html",
+        "東京外国語大学｜疑問詞と選択疑問"
+      ],
+      [
+        "https://yaanieh.com/word/rikib/",
+        "Yaani Eh｜乗る"
+      ],
+      [
+        "https://yaanieh.com/word/markib/",
+        "Yaani Eh｜船"
+      ],
+      [
+        "https://yaanieh.com/word/marsa/",
+        "Yaani Eh｜船を留める場所"
+      ],
+      [
+        "https://yaanieh.com/word/maktaba/",
+        "Yaani Eh｜図書館"
+      ],
+      [
+        "https://yaanieh.com/word/madrasa/",
+        "Yaani Eh｜学校"
+      ],
+      [
+        "https://yaanieh.com/word/sharqi/",
+        "Yaani Eh｜東の"
+      ],
+      [
+        "https://yaanieh.com/word/gharbi/",
+        "Yaani Eh｜西の"
+      ],
+      [
+        "https://yaanieh.com/word/sharq/",
+        "Yaani Eh｜東"
+      ],
+      [
+        "https://yaanieh.com/word/gharb/",
+        "Yaani Eh｜西"
+      ],
+      [
+        "https://yaanieh.com/word/nizil/",
+        "Yaani Eh｜降りる"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "لو سمحت، ممكن أسأل قبل ما أركب؟",
+        "lat": "law samaḥt, mumkin asʔal ʔabl ma arkab?",
+        "ja": "すみません、乗る前にお聞きしてもいいですか。",
+        "wg": [
+          "もし",
+          "許した・あなた男単",
+          "可能",
+          "尋ねる・私",
+          "前",
+          "接続",
+          "乗る・私"
+        ],
+        "gloss": "もし / 許した・あなた男単 / 可能 / 尋ねる・私 / 前 / 接続 / 乗る・私",
+        "memo": "乗ろうとした足を止め、手を上げます。",
+        "note": "ʔabl ma の後に動作を置きます。asʔal の ʔ はハムザ、ʔabl の ʔ は ق の口語音です。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، اتفضّل.",
+        "lat": "aywa, itfaḍḍal.",
+        "ja": "ええ、どうぞ。",
+        "wg": [
+          "はい",
+          "どうぞ・男単"
+        ],
+        "gloss": "はい / どうぞ・男単",
+        "memo": "相手が手のひらを開く向きを想像します。",
+        "note": "この場面では質問を促す一言です。ḍḍ の閉鎖を短くし過ぎないようにします。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "في الرجوع، أركب المركب منين؟",
+        "lat": "fi r-rugūʕ, arkab il-markib minēn?",
+        "ja": "帰りはどこから船に乗りますか。",
+        "wg": [
+          "～で",
+          "定・帰り",
+          "乗る・私",
+          "定・船",
+          "どこから"
+        ],
+        "gloss": "～で / 定・帰り / 乗る・私 / 定・船 / どこから",
+        "memo": "帰り道の始点を指し、語末を ēn と伸ばします。",
+        "note": "fi の後で冠詞が r に同化します。arkab と markib はどちらも r・k・b を含みます。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "من مرسى المكتبة.",
+        "lat": "min marsa l-maktaba.",
+        "ja": "図書館船着き場からです。",
+        "wg": [
+          "～から",
+          "船着き場",
+          "定・図書館"
+        ],
+        "gloss": "～から / 船着き場 / 定・図書館",
+        "memo": "開いた本を船の形にして覚えます。",
+        "note": "min が出発点を示します。前の母音から冠詞の l に続けます。名称は架空です。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "معلش، مرسى إيه؟",
+        "lat": "maʕlēš, marsa ēh?",
+        "ja": "すみません、何船着き場ですか。",
+        "wg": [
+          "すみません",
+          "船着き場",
+          "何"
+        ],
+        "gloss": "すみません / 船着き場 / 何",
+        "memo": "聞こえた marsa まで復唱し、その先だけ尋ねます。",
+        "note": "ここでの ēh は名前の聞き取れなかった部分を置き換えます。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "مرسى المكتبة، مش مرسى المدرسة.",
+        "lat": "marsa l-maktaba, miš marsa l-madrasa.",
+        "ja": "図書館船着き場です。学校船着き場とは別です。",
+        "wg": [
+          "船着き場",
+          "定・図書館",
+          "否定",
+          "船着き場",
+          "定・学校"
+        ],
+        "gloss": "船着き場 / 定・図書館 / 否定 / 船着き場 / 定・学校",
+        "memo": "本を開いてから、学校の絵には横線を引きます。",
+        "note": "どちらも ma で始まります。直後の k と d を聞き分け、miš の後の候補を外します。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "في البرّ الشرقي ولّا الغربي؟",
+        "lat": "fi l-barr iš-šarqi walla l-ġarbi?",
+        "ja": "東岸ですか、それとも西岸ですか。",
+        "wg": [
+          "～に",
+          "定・岸",
+          "定・東の",
+          "それとも",
+          "定・西の"
+        ],
+        "gloss": "～に / 定・岸 / 定・東の / それとも / 定・西の",
+        "memo": "東で右手、西で左手を上げます。",
+        "note": "šarqi の ق はこの語では q として練習します。後半では共通の barr を省いています。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "في البرّ الغربي.",
+        "lat": "fi l-barr il-ġarbi.",
+        "ja": "西岸です。",
+        "wg": [
+          "～に",
+          "定・岸",
+          "定・西の"
+        ],
+        "gloss": "～に / 定・岸 / 定・西の",
+        "memo": "左手に本を載せて、図書館と西を結びます。",
+        "note": "ġ は声を出しながら舌の奥で摩擦させます。冠詞の l は ġ の前で残ります。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "طيّب، أنزل فين؟",
+        "lat": "ṭayyib, anzil fēn?",
+        "ja": "では、どこで降りますか。",
+        "wg": [
+          "では",
+          "降りる・私",
+          "どこ"
+        ],
+        "gloss": "では / 降りる・私 / どこ",
+        "memo": "船を降りる動作に合わせて指を下ろします。",
+        "note": "今度は到着する場所を聞きます。minēn の min がない fēn に注目します。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "عند مرسى المدرسة في البرّ الشرقي.",
+        "lat": "ʕand marsa l-madrasa fi l-barr iš-šarqi.",
+        "ja": "東岸の学校船着き場で降ります。",
+        "wg": [
+          "～の所で",
+          "船着き場",
+          "定・学校",
+          "～に",
+          "定・岸",
+          "定・東の"
+        ],
+        "gloss": "～の所で / 船着き場 / 定・学校 / ～に / 定・岸 / 定・東の",
+        "memo": "学校の絵を右手で指し、足を止めます。",
+        "note": "乗り場の候補から外した学校が、今度は下船地点です。š の前で冠詞も š になります。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني من المكتبة للمدرسة؟",
+        "lat": "yaʕni min il-maktaba li-l-madrasa?",
+        "ja": "つまり、図書館から学校までですね。",
+        "wg": [
+          "つまり",
+          "～から",
+          "定・図書館",
+          "～へ・定・学校"
+        ],
+        "gloss": "つまり / ～から / 定・図書館 / ～へ・定・学校",
+        "memo": "本を持った左手から、右手の学校へ移します。",
+        "note": "min と li- で起点と終点を挟みます。両方とも船着き場の名前を短く言っています。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "بالظبط، من الغرب للشرق.",
+        "lat": "biẓ-ẓabṭ, min il-ġarb li-š-šarq.",
+        "ja": "その通り。西から東へです。",
+        "wg": [
+          "その通り",
+          "～から",
+          "定・西",
+          "～へ・定・東"
+        ],
+        "gloss": "その通り / ～から / 定・西 / ～へ・定・東",
+        "memo": "左から右へ、今度は方角だけを言います。",
+        "note": "ġarbi と šarqi から末尾の i を取ると方角名になります。šarq の q の後には母音を足しません。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "すみません、乗る前にお聞きしてもいいですか。",
+        "tip": "ʔabl ma の次にこれからする動作を置きます。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "帰りはどこから船に乗りますか。",
+        "tip": "最初に帰りの話だと伝えてから、出発点を尋ねます。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "すみません、何船着き場ですか。",
+        "tip": "聞き取れた部分に ēh を続け、名前の続きを聞き返します。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "東岸ですか、それとも西岸ですか。",
+        "tip": "walla の前で声を上げ、後ろで下げます。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "では、どこで降りますか。",
+        "tip": "minēn から fēn に替え、降りる場所を聞きます。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "つまり、図書館から学校までですね。",
+        "tip": "乗る所と降りる所を、名前と方角の２通りで復唱します。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 3,
+        "question": "帰りの船に乗る場所の名前は？",
+        "answers": [
+          "学校船着き場",
+          "市場船着き場",
+          "図書館船着き場"
+        ],
+        "correct": 2,
+        "why": "min に続く marsa が船着き場です。maktaba の k を聞き取りましょう。"
+      },
+      {
+        "n": 7,
+        "question": "帰りの船に乗る岸は？",
+        "answers": [
+          "西岸",
+          "東岸",
+          "島の南岸"
+        ],
+        "correct": 0,
+        "why": "ġarbi は西の。最初の ġ は喉の奥の摩擦音です。"
+      },
+      {
+        "n": 9,
+        "question": "帰りの船を降りる場所は？",
+        "answers": [
+          "西岸の学校船着き場",
+          "東岸の学校船着き場",
+          "東岸の図書館船着き場"
+        ],
+        "correct": 1,
+        "why": "madrasa で学校、šarqi で東と分かります。二つを組にして聞きます。"
+      }
+    ]
   }
 ]
