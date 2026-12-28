@@ -2366,4 +2366,29 @@
    quiz(10,341,'⑥ いずれも不要なら、送信も電話もしない。','二つの未来形を否定し、希望を尊重します。')+
    '<h4>内容と媒体を別々に尋ねる</h4><p>①一緒にメモを読む、②送る前に見直す、③録音も要るか聞かれた相手役になりメモだけと答える、④メールという候補を提案する。日本語から声に出し、逐語連続音声で確認します。メール希望だけで宛先や送付を決定せず、実際の送付は本人との確認後に。外来語 īmēl は辞書の imēl と母音長の表記差があります。</p>'+build317(4,8,practice329)+
    '<p><a href="https://yaanieh.com/word/ara/">読むの活用</a>　<a href="https://yaanieh.com/word/imel/">メール</a>　<a href="https://yaanieh.com/word/risala/">メッセージ</a></p><p><a class="textbtn" href="#lesson/10/250">内容確認を復習</a>　<a class="textbtn" href="#lesson/10/340">連絡方法を復習</a>　<a class="textbtn" href="#lesson/10/231">前回の希望確認</a></p></details><p>'+lessons[10].tip;
+
+  // 330: separate the old pickup, proposed replacement and confirmation from driver.
+  const practice330=[{"ar":"الميعاد القديم الساعة تسعة.","lat":"il-mīʕād il-ʔadīm is-sāʕa tisʕa.","ja":"元の予約は９時です。","wg":["定・予約時刻","定・古い","定・時","九"]},{"ar":"الميعاد الجديد الساعة عشرة.","lat":"il-mīʕād il-gidīd is-sāʕa ʕašara.","ja":"新しい予約は10時です。","wg":["定・予約時刻","定・新しい","定・時","十"]},{"ar":"المكان زيّ ما هوّ؟","lat":"il-makān zayy ma huwwa?","ja":"場所はそのままですか。","wg":["定・場所","～と同じ","補文標識","それ・男単"]},{"ar":"نتأكد من الميعاد الجديد مع السواق؟","lat":"nitʔakkid min il-mīʕād il-gidīd maʕ is-sawwāʔ?","ja":"新しい時刻を運転手と確認しましょうか。","wg":["確認する・私たち","～について","定・約束日時","定・新しい","～と","定・運転手"]},{"ar":"أبعت الملاحظة إمتى؟","lat":"abʕat il-mulāḥẓa imta?","ja":"メモをいつ送ればいいですか。","wg":["送る・私","定・メモ","いつ"]},{"ar":"آخر ميعاد إمتى؟","lat":"āḫir mīʕād imta?","ja":"期限はいつですか。","wg":["最後の","日時","いつ"]},{"ar":"أبعتها قبل يوم الخميس؟","lat":"abʕatha ʔabl yōm il-ḫamīs?","ja":"木曜より前にそれ（メモ）を送ればいいですか。","wg":["送る・私＝それ女単を","～より前","日","定・木曜"]},{"ar":"مش هبعت دلوقتي.","lat":"miš habʕat dilwaʔti.","ja":"今は送りません。","wg":["否定","未来・送る・私","今"]}];
+  const schedule330='<table style="width:100%;text-align:left;border-collapse:collapse" aria-label="架空の予約メモ"><thead><tr><th scope="col">欄</th><th scope="col">記入する内容</th></tr></thead><tbody><tr><th scope="row">旧予約</th><td>木曜日・朝９時</td></tr><tr><th scope="row">変更後の候補</th><td>木曜日・朝10時</td></tr><tr><th scope="row">迎えの場所</th><td>宿の前・通り側</td></tr><tr><th scope="row">運転手への確認</th><td>まだ連絡待ち</td></tr></tbody></table>';
+  lessons[291].tip+='</p><details open class="detail"><summary>迎車の変更メモ｜旧時刻・新時刻・確認状況</summary><p>会話の途中で記入する架空の手帳です。旧時刻は消さずに履歴として残す。新しい時刻を聞いた後も、運転手との確認が済むまで確定としない。</p>'+schedule330+
+  quiz(291,3,'① 条件を聞く。','lāzim の後の行為は運転手への連絡。架空の条件です。')+
+  quiz(291,5,'② 新しい時刻を聞く。','bass の後に新時刻10時を聞く。')+
+  choose322(291,7,'③ 新しい予約時刻は？',[['木曜・朝10時','正解。il-mīʕād il-gidīd。'],['木曜・朝９時','旧時刻です。']])+
+  quiz(291,9,'④ メッセージが来るのは？','lamma atʔakkid：確認したら。まだ送ったとは言いません。')+
+  choices283('⑤ 今の時点で予約確認欄に書くのは？',[['新時刻を提案・担当者から最終確認待ち','正解。旧時刻と新候補は記録しました。確認済みの連絡かどうかは別欄。'],['運転手の配車・到着時刻が確定','そこまでは会話にありません。']])+
+  '<h4>時計と手帳を指して発話する</h4><p>旧時刻、変更後の時刻、集合場所の確認、運転手との確認という順で自分から言いましょう。下の４文は新しい組合せで、通し音声ではなくカイロ口語の逐語連続音声です。</p>'+build317(0,4,practice330)+
+  '</details><p><a class="textbtn" href="#travellisten/291">聞き取り３問</a>　<a class="textbtn" href="#talk/285">担当者と６往復</a>　<a class="textbtn" href="#lesson/70/0">ハルガダの迎車・予約変更を復習</a>　<a class="textbtn" href="#lesson/270/0">場所と時刻の変更を復習</a>';
+  lessons[70].tip+='</p><p><a class="textbtn" href="#lesson/291/0">旅行91 ｜ 帰りの迎車の新旧時刻</a>';
+  lessons[10].cards[237].note+=' 要点メモの送付を希望する相手が指定した宛先を、画面で本人と確認する場合にも用います。実際のアドレスを教材に記録しない。';
+  lessons[10].cards[240].note+=' 宛先が違っていれば送信を止める。期限や受け取り方法の希望が変わったときも本人と確認し直す。';
+  lessons[10].cards[242].note+=' 送付前の宛先の確認。内容や期日も本人と別に確認し、送付先を第三者へ変更する場合は自動的に共有しない。';
+  lessons[10].tip='</p><details open class="detail"><summary>要点メモの送付前 ｜ 宛先・希望の時刻・期限</summary><p>書面の内容と送付方法を確認した後。ここでは本人の希望する宛先を確かめ、訂正があれば送付を止め、希望時刻と期限を相談します。すべて架空の会話。カイロ口語によるノビーン語調査の媒介会話であり、ノビーン語の発話や調査同意ではありません。実在の宛先・個人情報・連絡先は示しません。</p>'+
+  quiz(10,237,'① 本人と画面で宛先を確認する。','ʕinwān il-īmēl はメールアドレス。')+
+  quiz(10,238,'② どのように確認する？','min ġēr ma＋裸の非過去形。声に出して読まないことを提案。')+
+  quiz(10,239,'③ 正しい宛先かを尋ねる。','ṣaḥḥ は合っている、正しい。')+
+  quiz(10,240,'④ 違う場合はどうする？','miš habʕat dilwaʔti：今は送らない。')+
+  quiz(10,241,'⑤ 直す箇所を聞く。','aʕaddil は修正する・私。ēh で対象を聞く。')+
+  quiz(10,242,'⑥ 送信前に再確認する。','ʔabl ma の後が送信。実際に送信したとは言いません。')+
+  '<h4>希望日時と期限を分けて尋ねる</h4><p>いつ送る希望か、最後の期限はいつか、木曜より前という条件でよいかを順に尋ねます。希望が変わったり宛先が不明だったりしたら④のように保留します。miʕād（約束時刻・期限；既存表記 mīʕād）と imta（いつ）の使い分け。以下は逐語連続音声です。</p>'+build317(4,8,practice330)+
+  '<p><a href="https://yaanieh.com/word/inwan/">宛先</a>　<a href="https://yaanieh.com/word/miad/">約束日時・期限</a>　<a href="https://yaanieh.com/word/imta/">いつ</a>　<a href="https://yaanieh.com/word/baat/">送るの活用</a></p><p><a class="textbtn" href="#lesson/10/237">宛先確認へ</a>　<a class="textbtn" href="#lesson/10/250">内容確認へ</a>　<a class="textbtn" href="#lesson/10/340">渡し方へ</a></p></details><p>'+lessons[10].tip;
 })();
