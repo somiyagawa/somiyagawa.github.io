@@ -24503,5 +24503,307 @@
         "why": "ismi の -i は私の。ana lli ʔist と自分が測ったことを伝えています。"
       }
     ]
+  },
+  {
+    "series": "dig",
+    "title": "横線をもう一度測る｜前回の値を残す",
+    "goal": "同じ両端を指し、短い枝を除くことを確認する。今回と前回の値を聞き分けて別々に記す。",
+    "pattern": "min hina li-hina? ／ il-marra di ／ il-marra lli fātit ／ ma timsaḥš",
+    "tip": "写真12番の横線を現物でもう一度測ります。横線と短い枝が交わる点で止めるか、右端まで進むか、指で確かめてから聞きましょう。",
+    "partner": "前回の測定を担当した男性（架空）",
+    "scene": "前回と同じ担当者と現物を再測定する。資料・数値・台帳は架空で、会話はカイロ口語の教材用作例。",
+    "focus": "niʔīs（私たちが測る）・tāni（もう一度）・li-hina（ここまで）・in-nuʔṭitēn（２点）・farʕ（枝）・bass（だけ）・il-marra di（今回）・wāḥid wi-talatīn（31）・il-marra lli fātit（前回）・amsaḥ（私が消す）・ma timsaḥš（消さないで）・gambu（その横に）",
+    "sources": [
+      [
+        "https://yaanieh.com/word/aas/",
+        "Yaani Eh｜測る"
+      ],
+      [
+        "https://yaanieh.com/word/tani/",
+        "Yaani Eh｜もう一度"
+      ],
+      [
+        "https://yaanieh.com/word/masah/",
+        "Yaani Eh｜消す"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/014.html",
+        "東京外国語大学｜動詞の否定"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/card/091.html",
+        "東京外国語大学｜20〜90"
+      ],
+      [
+        "https://www.ithacaboundlanguages.com/thirty-one-31-in-egyptian-arabic/",
+        "Ithaca Bound｜31"
+      ],
+      [
+        "https://collectionstrust.org.uk/resource/dimension-value/",
+        "Collections Trust｜寸法の数値"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "ممكن نقيس الخطّ تاني؟",
+        "lat": "mumkin niʔīs il-ḫaṭṭ tāni?",
+        "ja": "線をもう一度測ってもいいですか。",
+        "wg": [
+          "可能",
+          "測る・私たち",
+          "定・線",
+          "もう一度"
+        ],
+        "gloss": "可能 / 測る・私たち / 定・線 / もう一度",
+        "memo": "二人で物差しの両端を持つつもりで、手を広げます。",
+        "note": "aʔīs の私を niʔīs の私たちに替えます。ق はここでは [ʔ]。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، على القطعة نفسها.",
+        "lat": "aywa, ʕala l-ʔiṭʕa nafsaha.",
+        "ja": "ええ、現物で測りましょう。",
+        "wg": [
+          "はい",
+          "～の上で",
+          "定・資料片",
+          "それ自体・女単"
+        ],
+        "gloss": "はい / ～の上で / 定・資料片 / それ自体・女単",
+        "memo": "写真を横に置き、現物を指します。",
+        "note": "nafsaha の -ha は女性名詞の資料片を指します。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "من هنا لهنا؟",
+        "lat": "min hina li-hina?",
+        "ja": "ここからここまでですか。",
+        "wg": [
+          "～から",
+          "ここ",
+          "～まで・ここ"
+        ],
+        "gloss": "～から / ここ / ～まで・ここ",
+        "memo": "左端で指を止め、右端にもう一本の指を置きます。",
+        "note": "同じ hina を二度、別々の場所を指して言います。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، نفس النقطتين.",
+        "lat": "aywa, nafs in-nuʔṭitēn.",
+        "ja": "はい、前と同じ２点です。",
+        "wg": [
+          "はい",
+          "同じ",
+          "定・点・双数"
+        ],
+        "gloss": "はい / 同じ / 定・点・双数",
+        "memo": "二本の指を動かさずに -ēn と伸ばします。",
+        "note": "nuʔṭa の双数。冠詞の l は n に同化します。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "والفرع القصير؟",
+        "lat": "wi-l-farʕ il-ʔuṣayyar?",
+        "ja": "短い枝の方はどうしますか。",
+        "wg": [
+          "それで・定・枝",
+          "定・短い"
+        ],
+        "gloss": "それで・定・枝 / 定・短い",
+        "memo": "枝へ指を動かす前に質問します。",
+        "note": "farʕ の最後は有声の ʕ、次の形容詞の ق は声門を閉じる ʔ。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لأ، الخطّ الطويل بسّ.",
+        "lat": "laʔ, il-ḫaṭṭ iṭ-ṭawīl bass.",
+        "ja": "いえ、長い線だけです。",
+        "wg": [
+          "いいえ",
+          "定・線",
+          "定・長い",
+          "だけ"
+        ],
+        "gloss": "いいえ / 定・線 / 定・長い / だけ",
+        "memo": "長い線に沿って指を一本だけ動かします。",
+        "note": "最後の bass で測る範囲を限ります。ṭ は t よりも舌の奥を引きます。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "طلع كام المرّة دي؟",
+        "lat": "ṭiliʕ kām il-marra di?",
+        "ja": "今回はいくつになりましたか。",
+        "wg": [
+          "出た・男単",
+          "いくつ",
+          "定・回",
+          "この・女単"
+        ],
+        "gloss": "出た・男単 / いくつ / 定・回 / この・女単",
+        "memo": "台帳の二つ目の欄を指します。",
+        "note": "il-marra di で今回。di は女性名詞の後ろです。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "واحد وتلاتين ملّي.",
+        "lat": "wāḥid wi-talatīn milli.",
+        "ja": "31ミリです。",
+        "wg": [
+          "一",
+          "と・三十",
+          "ミリ"
+        ],
+        "gloss": "一 / と・三十 / ミリ",
+        "memo": "一本の指を先に立て、30を後から足します。",
+        "note": "wāḥid の ḥ はのどを狭めて出す息の音。milli の l は長く保ちます。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "والمرّة اللي فاتت؟",
+        "lat": "wi-l-marra lli fātit?",
+        "ja": "では、前回はどうでしたか。",
+        "wg": [
+          "それで・定・回",
+          "関係詞",
+          "過ぎた・女単"
+        ],
+        "gloss": "それで・定・回 / 関係詞 / 過ぎた・女単",
+        "memo": "先ほどの欄から一つ戻ります。",
+        "note": "fātit は il-marra に合わせた女性単数。先ほどの質問を省いています。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اتنين وتلاتين ملّي.",
+        "lat": "itnēn wi-talatīn milli.",
+        "ja": "32ミリです。",
+        "wg": [
+          "二",
+          "と・三十",
+          "ミリ"
+        ],
+        "gloss": "二 / と・三十 / ミリ",
+        "memo": "二本指に替えて同じ後半を言います。",
+        "note": "比べるのは最初の一語です。itnēn の t の後に母音を入れません。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أمسح الرقم الأوّل؟",
+        "lat": "amsaḥ ir-raʔm il-awwil?",
+        "ja": "最初の数値を消しますか。",
+        "wg": [
+          "消す・私",
+          "定・数値",
+          "定・最初の"
+        ],
+        "gloss": "消す・私 / 定・数値 / 定・最初の",
+        "memo": "消す前に手を止めて、返答を待ちます。",
+        "note": "amsaḥ は自分がすることを相談する形。raʔm の ʔ から直接 m へ。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لأ، ما تمسحش حاجة. اكتب الجديد جنبه.",
+        "lat": "laʔ, ma timsaḥš ḥāga. iktib ig-gidīd gambu.",
+        "ja": "いえ、何も消さずに、新しい値をその横に書いてください。",
+        "wg": [
+          "いいえ",
+          "否定の始め",
+          "消す・男単・否定末尾",
+          "何か",
+          "書いて・男単",
+          "定・新しいもの",
+          "横＝その"
+        ],
+        "gloss": "いいえ / 否定の始め / 消す・男単・否定末尾 / 何か / 書いて・男単 / 定・新しいもの / 横＝その",
+        "memo": "消しゴムを置き、ペンで右の空欄を指します。",
+        "note": "ma と末尾の š で動詞を挟む禁止。否定の中で ḥāga は「何も」。gambu の -u は最初の数値を指します。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "線をもう一度測ってもいいですか。",
+        "tip": "niʔīs で一緒に測ることを提案します。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "ここからここまでですか。",
+        "tip": "二つの hina に合わせ、両端を指します。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "短い枝の方はどうしますか。",
+        "tip": "枝を指し、短いという語を添えます。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "今回はいくつになりましたか。",
+        "tip": "今回を文の最後に置きます。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "では、前回はどうでしたか。",
+        "tip": "前の質問から時を表す部分を入れ替えます。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "最初の数値を消しますか。",
+        "tip": "最初の数値を指して、消す前に聞きます。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 3,
+        "question": "担当者は測る位置をどう指定しましたか。",
+        "answers": [
+          "前と同じ２点",
+          "右端だけ同じ",
+          "新しい２点"
+        ],
+        "correct": 0,
+        "why": "nafs は同じ。続く in-nuʔṭitēn の -ēn から２点と分かります。"
+      },
+      {
+        "n": 7,
+        "question": "今回の実測欄に記す値はどれですか。",
+        "answers": [
+          "32ミリ",
+          "31センチ",
+          "31ミリ"
+        ],
+        "correct": 2,
+        "why": "wāḥid が一の位、talatīn が30。最後に単位の milli が聞こえます。"
+      },
+      {
+        "n": 11,
+        "question": "前回の値をどう扱いますか。",
+        "answers": [
+          "消して書き直す",
+          "残して横に新しい値を書く",
+          "前回の値だけ残す"
+        ],
+        "correct": 1,
+        "why": "ma timsaḥš は消さないで。次に iktib で書くように言い、gambu で位置を指定します。"
+      }
+    ]
   }
 ]
