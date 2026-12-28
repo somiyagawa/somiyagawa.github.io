@@ -2291,4 +2291,31 @@
    choose322(10,441,'④ 別の返事です。何を頼んでいますか。',[['調査の開始','bass はここで依頼の範囲を絞ります。'],['調査の説明だけ','正解。説明を聞くことと参加の承諾は別です。']])+
    '<h4>指１本の bass と、手を広げる kamān</h4><p>調査者として最初の問いを言い、次の２文では相手役になって別々の希望を伝えます。最後は録音しない条件で話せるかを尋ねます。</p>'+build317(4,8,practice324)+
    '<p><a href="https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html">東京外国語大学の選択疑問</a>　<a href="https://yaanieh.com/word/bass/">bass の意味</a></p></details><p><a class="textbtn" href="#lesson/10/428">電話を通して復習</a>　<a class="textbtn" href="#lesson/10/434">返答後の確認へ</a></p><p>'+lessons[10].tip;
+
+  // 327: Field travel; same existing voices and storage model.
+  const practice327=[{"ar":"ممكن العربية تيجي تاخدني من المحطّة؟","lat":"mumkin il-ʕarabiyya tīgi tāḫudni min il-maḥaṭṭa?","ja":"駅まで迎えに来てもらえますか。","wg":["可能・依頼","定・車","来る・3女単","連れていく・3女単・私を","～から","定・駅"]},{"ar":"هستنّى قدّام الفندق.","lat":"hastanna ʔuddām il-funduʔ.","ja":"ホテルの前で待ちます。","wg":["未来・待つ・私","～の前","定・ホテル"]},{"ar":"هتنزّلنا عند المدخل اللي على الشمال؟","lat":"hatinazzilna ʕand il-madḫal illi ʕala š-šimāl?","ja":"左側の入口で私たちを降ろしてもらえますか。","wg":["未来・降ろす・2男単/3女単・私たちを","～のところ","定・入口","関係詞","～の側","定・左"]},{"ar":"هبعت لك رسالة لما أتأكد.","lat":"habʕat lak risāla lamma atʔakkid.","ja":"確認できたらメッセージを送ります。","wg":["未来・送る・私","あなた男単に","メッセージ","～したら","確かめる・私"]},{"ar":"عندك سؤال تاني؟","lat":"ʕandak suʔāl tāni?","ja":"ほかにご質問はありますか。","wg":["あなた男単にある","質問","もう一つの"]},{"ar":"لأ، كده كفاية. شكرًا.","lat":"laʔ, kida kifāya. šukran.","ja":"いいえ、これで十分です。ありがとうございます。","wg":["いいえ","こうして・これで","十分","ありがとう"]},{"ar":"ماشي، نكمّل.","lat":"māši, nikammil.","ja":"分かりました、続けましょう。","wg":["了解","続ける・私たち"]},{"ar":"تمام، نقفل دلوقتي.","lat":"tamām, niʔfil dilwaʔti.","ja":"分かりました、今ここで電話を切りましょう。","wg":["了解","切る・私たち","今"]}];
+  lessons[288].tip+='</p><details open class="detail"><summary>出発点・到着点・時刻の三欄を埋める</summary><p>紙を3欄に分け、Ａ宿（通り側） → Ｂ宿（左の入口）と矢印を引きます。時刻は「？」のまま。練習用の地図で、実在の宿や交通案内ではありません。</p>'+
+   quiz(288,1,'① 配車は確定しましたか。','運転手が空いているか調べるとの返事です。確定とは言っていません。')+
+   choose322(288,3,'② どこで乗車するか選ぶ。',[['宿Ａの前・通り側','正解。現在の宿の前。'],['駅前','駅は質問した候補。返答はホテルです。'],['宿Ｂの左入口','こちらは到着側です。']])+
+   choose322(288,5,'③ 降車地点の印は？',[['宿Ｂの左側の入口','正解。š-šimāl が左側。'],['宿Ａの前','そこは乗車地点です。']])+
+   choose322(288,7,'④ 時間と連絡について引き継ぐメモは？',[['時刻未確定・決まったら連絡','正解。lissa miš ʕārif に注目します。'],['すぐに迎えが来る','時刻は聞き取れていません。']])+
+   quiz(288,9,'⑤ 誰が確認後にメッセージを送る？','係の人が habʕat「私が送る」と答えています。運転手への連絡依頼と区別します。')+
+   '<h4>日本語を先に見て、自分で言う</h4><p>地点を差し替えたり、返事をする役になって復唱します。下の4文は既存のカイロ口語単語音声を順につなぐ練習で、通し録音ではありません。</p>'+build317(0,4,practice327)+
+   '</details><p><a class="textbtn" href="#travellisten/288">聞き取り３問</a>　<a class="textbtn" href="#talk/282">宿へ電話・６往復</a>　<a class="textbtn" href="#lesson/68/0">シーワの宿・車の手配を復習</a>';
+  lessons[68].tip+='</p><p><a class="textbtn" href="#lesson/288/0">旅行90 ｜ 迎車地点と降車地点を分ける</a>';
+  lessons[10].cards[434].note+=' 質問に答えたかという問い。理解の返答だけでは調査への参加も録音も承認されていません。';
+  lessons[10].cards[435].note+=' 今理解したという返事。ほかの疑問が残っている可能性があります。';
+  lessons[10].cards[436].note+=' walla で説明を続ける選択と電話を終える選択を等しく示します。';
+  function extra327(c,prompt,why){
+    return '<section style="padding:1em 0;border-top:1px solid #887e6433"><b>'+prompt+'</b><div class="line">'+[1,0.68].map((r,i)=>'<button type="button" class="soft voice" data-act="play" data-lat="'+c.lat+'" data-rate="'+r+'">'+(i?'低速':'聞く')+'</button>').join('')+'</div><details class="detail"><summary>読みと答え</summary>'+'<span class="inter several" dir="rtl">'+wordParts(c).map(w=>'<button type="button" dir="ltr" class="iw" data-act="wordAudio" data-lat="'+w.lat+'" data-rate="1"><bdi class="ia" lang="ar-EG" dir="rtl">'+w.ar+'</bdi><bdi class="ir">'+w.lat+'</bdi><span class="ik">'+Kana.html(w.lat)+'</span><span class="ig">'+w.gloss+'</span></button>').join('')+'</span>'+'<strong>'+c.ja+'</strong><p>'+why+'</p></details></section>';
+  }
+  lessons[10].tip='</p><details open class="detail"><summary>質問に答えた後 ｜ 残る疑問を確かめる</summary><p>ノビーン語調査についてカイロ口語で説明する架空の電話です。ノビーン語の発話はありません。質問への回答、説明を続ける希望、調査参加・録音同意を別々に扱います。</p>'+
+   quiz(10,434,'① 答えた後、理解できたか尋ねる。','kida がこれで、suʔālak があなたの質問。')+
+   quiz(10,435,'② 何が確認できた？','今分かった、という理解の返事だけです。')+
+   extra327(practice327[4],'③ ほかの質問があるか尋ねてみる。','tāni はもう一つ。相手が話し終えるまで待ちます。')+
+   extra327(practice327[5],'④ この返事なら？','十分という返事。選択を尊重し、無理に説明を続けない。')+
+   quiz(10,436,'⑤ 続けるか、電話を切るか尋ねる。','walla を挟み、どちらでもよいことを伝えます。')+
+   extra327(practice327[6],'⑥ 相手役：説明の続きを選ぶ。','続けたいのは説明。調査への参加の同意とは別です。')+
+   extra327(practice327[7],'⑦ 相手役：今は電話を切る。','niʔfil はここでは電話を切る。終える希望を尊重します。')+
+   '<p><a class="textbtn" href="#lesson/10/434">既存の電話会話で復習</a></p></details><p>'+lessons[10].tip;
 })();

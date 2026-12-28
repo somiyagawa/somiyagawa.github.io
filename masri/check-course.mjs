@@ -4004,10 +4004,10 @@ console.log('Coptic lesson menu, listening and separate categories passed')
 }
 {
  const original=JSON.stringify(state),ids=travelList(),html=travelHome()
- assert.deepEqual(ids,[38,39,40,42,44,45,47,48,50,52,54,56,58,60,62,63,65,68,70,71,73,75,77,79,81,83,87,90,93,96,99,102,105,108,111,114,117,120,123,126,129,132,137,140,143,146,149,152,155,158,161,164,167,170,173,176,179,182,194,198,201,204,207,210,213,216,219,222,225,228,231,234,237,240,243,246,249,252,255,258,261,264,267,270,273,276,279,282,285]);const began=state.began;state.began=day();assert(home().includes('href="#travel"'));if(began===undefined)delete state.began;else state.began=began;htmlCheck(html)
- page='field';category=-5;query='';starOnly=false;assert.equal(filtered().length,1062);assert(filtered().every(c=>less[c.group].series==='travel'))
+ assert.deepEqual(ids,[38,39,40,42,44,45,47,48,50,52,54,56,58,60,62,63,65,68,70,71,73,75,77,79,81,83,87,90,93,96,99,102,105,108,111,114,117,120,123,126,129,132,137,140,143,146,149,152,155,158,161,164,167,170,173,176,179,182,194,198,201,204,207,210,213,216,219,222,225,228,231,234,237,240,243,246,249,252,255,258,261,264,267,270,273,276,279,282,285,288]);const began=state.began;state.began=day();assert(home().includes('href="#travel"'));if(began===undefined)delete state.began;else state.began=began;htmlCheck(html)
+ page='field';category=-5;query='';starOnly=false;assert.equal(filtered().length,1074);assert(filtered().every(c=>less[c.group].series==='travel'))
  for(const [k,i] of ids.entries()){
-  const talk=[32,33,34,36,38,39,41,42,44,46,48,50,52,54,56,57,59,62,64,65,67,69,71,73,75,77,81,84,87,90,93,96,99,102,105,108,111,114,117,120,123,126,131,134,137,140,143,146,149,152,155,158,161,164,167,170,173,176,188,192,195,198,201,204,207,210,213,216,219,222,225,228,231,234,237,240,243,246,249,252,255,258,261,264,267,270,273,276,279][k],turns=k>=3?6:5;assert.equal(less[i].cards.length,2*turns);assert.equal(digTalk(i),talk);assert.equal(DATA.dialogues[talk].turns.length,turns)
+  const talk=[32,33,34,36,38,39,41,42,44,46,48,50,52,54,56,57,59,62,64,65,67,69,71,73,75,77,81,84,87,90,93,96,99,102,105,108,111,114,117,120,123,126,131,134,137,140,143,146,149,152,155,158,161,164,167,170,173,176,188,192,195,198,201,204,207,210,213,216,219,222,225,228,231,234,237,240,243,246,249,252,255,258,261,264,267,270,273,276,279,282][k],turns=k>=3?6:5;assert.equal(less[i].cards.length,2*turns);assert.equal(digTalk(i),talk);assert.equal(DATA.dialogues[talk].turns.length,turns)
   for(const route of ['lesson/'+i+'/0','talk/'+talk,'travellisten/'+i])assert(html.includes('href="#'+route+'"'))
   if(i===258){
    assert.equal(talk,252);assert(html.includes(less[i].title))
@@ -5638,7 +5638,7 @@ console.log('Coptic lesson menu, listening and separate categories passed')
   const h=MasriReference.verbPage(i);htmlCheck(h);assert(h.includes('id="referenceVerb"'));assert.equal((h.match(/<td>/g)||[]).length,32);
   for(const [ar,lat] of [...v[i].forms.flat(),...v[i].cmd]){
    assert(ar&&lat);assert(h.includes(esc(ar)));assert(h.includes(esc(lat)));assert(Kana.html(lat).length>0);
-   if(MasriReference.have(lat)){assert(h.includes('data-lat="'+lat+'" data-rate="1"'));assert(h.includes('data-lat="'+lat+'" data-rate="0.68"'))}
+   if(MasriReference.have(lat)){assert(h.includes('data-lat="'+lat+'" data-cairo-only="1" data-rate="1"'),'normal '+lat+' '+i);assert(h.includes('data-lat="'+lat+'" data-cairo-only="1" data-rate="0.68"'),'slow '+lat+' '+i)}
   }
  }
  assert.equal(v[0].forms[0][0][1],'katabt');
@@ -5662,7 +5662,7 @@ console.log('Coptic lesson menu, listening and separate categories passed')
  for(let i=0;i<forms.length+actor.length;i++){const h=compareForms(i);htmlCheck(h);assert(h.includes('id="formType"')&&h.includes('id="formPerson"'));}
  page='words';const wordHtml=finder();assert(wordHtml.includes('href="#plurals"')&&wordHtml.includes('href="#verbs"'));
  
- for(const [fn,count,series] of [[copticHome,102,'coptic'],[digHome,86,'dig'],[travelHome,89,'travel']]){
+ for(const [fn,count,series] of [[copticHome,102,'coptic'],[digHome,86,'dig'],[travelHome,90,'travel']]){
   const h=fn();htmlCheck(h);
   const ids=DATA.lessons.map((l,i)=>i).filter(i=>DATA.lessons[i].series===series);
   assert.equal((h.match(/data-series-item=/g)||[]).length,count);
@@ -5676,6 +5676,35 @@ console.log('Coptic lesson menu, listening and separate categories passed')
  }
  for(const [ja,parts] of MasriReference.fieldSentences){for(const [ar,lat,gloss] of parts){assert(ar&&lat&&gloss);assert(Kana.html(lat));}assert(plist.includes(ja));}
  assert.equal(JSON.stringify(state),before);
+}
+
+
+{
+ const saved=JSON.stringify(state),i=288,l=less[i];
+ assert.equal(l.series,'travel');assert.equal(l.cards.length,12);assert.equal(digTalk(i),282);assert.equal(DATA.dialogues[282].turns.length,6);
+ const html=travelHome();for(const link of ['lesson/288/0','talk/282','travellisten/288'])assert(html.includes('href="#'+link+'"'));
+ for(const c of l.cards){
+  const parts=wordParts(c);assert.equal(parts.length,c.wg.length);
+  assert.equal(window.CairoAudio[c.lat].length,2);
+  for(const w of parts)assert.equal(window.CairoAudio[w.lat].length,2);
+  const cells=lineWords(c,'compactwords','audio').split('class="iw"').slice(1);
+  assert.equal(cells.length,parts.length);
+  for(const cell of cells){const p=['ia','ir','ik','ig'].map(k=>cell.indexOf('class="'+k+'"'));assert(p.every((v,j)=>v>=0&&(!j||v>p[j-1])))}
+ }
+ const ps=[{"ar":"ممكن العربية تيجي تاخدني من المحطّة؟","lat":"mumkin il-ʕarabiyya tīgi tāḫudni min il-maḥaṭṭa?","ja":"駅まで迎えに来てもらえますか。","wg":["可能・依頼","定・車","来る・3女単","連れていく・3女単・私を","～から","定・駅"]},{"ar":"هستنّى قدّام الفندق.","lat":"hastanna ʔuddām il-funduʔ.","ja":"ホテルの前で待ちます。","wg":["未来・待つ・私","～の前","定・ホテル"]},{"ar":"هتنزّلنا عند المدخل اللي على الشمال؟","lat":"hatinazzilna ʕand il-madḫal illi ʕala š-šimāl?","ja":"左側の入口で私たちを降ろしてもらえますか。","wg":["未来・降ろす・2男単/3女単・私たちを","～のところ","定・入口","関係詞","～の側","定・左"]},{"ar":"هبعت لك رسالة لما أتأكد.","lat":"habʕat lak risāla lamma atʔakkid.","ja":"確認できたらメッセージを送ります。","wg":["未来・送る・私","あなた男単に","メッセージ","～したら","確かめる・私"]},{"ar":"عندك سؤال تاني؟","lat":"ʕandak suʔāl tāni?","ja":"ほかにご質問はありますか。","wg":["あなた男単にある","質問","もう一つの"]},{"ar":"لأ، كده كفاية. شكرًا.","lat":"laʔ, kida kifāya. šukran.","ja":"いいえ、これで十分です。ありがとうございます。","wg":["いいえ","こうして・これで","十分","ありがとう"]},{"ar":"ماشي، نكمّل.","lat":"māši, nikammil.","ja":"分かりました、続けましょう。","wg":["了解","続ける・私たち"]},{"ar":"تمام، نقفل دلوقتي.","lat":"tamām, niʔfil dilwaʔti.","ja":"分かりました、今ここで電話を切りましょう。","wg":["了解","切る・私たち","今"]}];
+ for(const [j,c] of ps.entries()){
+  const rows=wordParts(c);for(const w of rows)assert.equal(window.CairoAudio[w.lat].length,2);
+  if(j<4){for(const r of [1,0.68])assert(l.tip.includes('data-sequence="'+rows.map(w=>w.lat).join(' ')+'" data-rate="'+r+'"'))}
+  else{for(const r of [1,0.68])assert(less[10].tip.includes('data-lat="'+c.lat+'" data-rate="'+r+'"'))}
+ }
+ assert(l.tip.includes('#lesson/68/0'));assert(less[68].tip.includes('#lesson/288/0'));
+ page='travellisten';htmlCheck(startDigListen(i));assert.equal(digRun.order.length,3);
+ for(const [j,q] of digRun.order.entries()){
+  const h=digQuestion();assert(h.includes('data-rate="0.68"'));assert(h.includes('data-lat="'+phrase(i,q.n).lat+'"'));
+  if(!j){digAction('digAnswer',(q.correct+1)%3);assert(!digRun.passed)}
+  digAction('digAnswer',q.correct);assert(digRun.passed);assert(digQuestion().includes(q.why));digAction('digNext');
+ }
+ assert.equal(digRun.right,2);assert(digQuestion().includes('2 / 3'));digAction('digRetry');assert.equal(digRun.right,0);assert.equal(JSON.stringify(state),saved);
 }
 
 console.log({lessons:less.length,grammar:grammar.length,chapters:chapters.length,examples:usageCards.length,words:vocab.length,topics:groups.length,forms:formCards.length,all:all.length})
