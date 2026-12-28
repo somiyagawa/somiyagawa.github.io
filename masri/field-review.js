@@ -2416,4 +2416,31 @@
    quiz(10,341,'⑥ 送付も電話も希望されないとき。','否定未来を２回使って両方を保留します。')+
    '<h4>変更前と変更後を復唱</h4><p>「これが新しい宛先？」→「今日の代わりに明日？」→「今は送らない」→「もう一度確認？」の順で、相手の返事を待ちながら声に出します。badal の前が新、後が旧。明日という相対日付は実際の場面では年月日も確認します。下は逐語連続音声です。</p>'+build317(4,8,practice331)+
    '<p><a href="https://yaanieh.com/word/inwan/">宛先</a>　<a href="https://yaanieh.com/word/badal-instead-of/">代わりに</a>　<a href="https://yaanieh.com/word/itakkid/">確認する</a></p><p><a class="textbtn" href="#lesson/10/240">宛先訂正を復習</a>　<a class="textbtn" href="#lesson/10/337">日時確認を復習</a>　<a class="textbtn" href="#lesson/10/237">前の場面へ</a></p></details><p>'+lessons[10].tip;
+
+  // 332: preserve reference frames when moving from original image to a cropped detail.
+  const practice332=[{"ar":"تكبير من الصورة رقم اتناشر.","lat":"takbīr min iṣ-ṣūra raʔm itnāšar.","ja":"写真12番からの拡大です。","wg":["拡大","～から","定・写真","番号","12"]},{"ar":"العلامة فوق على اليمين في الصورة الأصلية.","lat":"il-ʕalāma fōʔ ʕala l-yimīn fi ṣ-ṣūra l-aṣliyya.","ja":"元画像では印は右上です。","wg":["定・印","上","～の側に","定・右","～の中に","定・画像","定・元の・女単"]},{"ar":"العلامة تحت على الشمال في الصورة التانية.","lat":"il-ʕalāma taḥt ʕala š-šimāl fi ṣ-ṣūra t-tānya.","ja":"２枚目では印は左下です。","wg":["定・印","下","～の側に","定・左","～の中に","定・画像","定・２番目の・女単"]},{"ar":"أكتب رقم الصورة الأصلية؟","lat":"aktib raʔm iṣ-ṣūra l-aṣliyya?","ja":"元画像の番号を書きますか。","wg":["書く・私","番号","定・画像","定・元の・女単"]},{"ar":"خلّينا نستنى.","lat":"ḫallīna nistanna.","ja":"待ちましょう。","wg":["～しよう・私たち","待つ・私たち"]},{"ar":"مش هبعت النسخة دلوقتي.","lat":"miš habʕat in-nusḫa dilwaʔti.","ja":"今は控えを送りません。","wg":["否定","未来・送る・私","定・控え","今"]},{"ar":"بلاش رسالة دلوقتي.","lat":"balāš risāla dilwaʔti.","ja":"今はメッセージをやめてください。","wg":["よして","メッセージ","今"]},{"ar":"حاضر، مش هبعت الملاحظة.","lat":"ḥāḍir, miš habʕat il-mulāḥẓa.","ja":"承知しました。メモは送りません。","wg":["承知した・男単","否定","未来・送る・私","定・メモ"]}];
+  const cropGrid332=(cells,caption)=>'<table style="border-collapse:collapse;margin:.5rem 0;text-align:center;table-layout:fixed;width:min(100%,18rem)" aria-label="'+caption+'"><caption>'+caption+'</caption><tbody>'+cells.map((row,r)=>'<tr><th scope="row">'+(r+1)+'</th>'+row.map(x=>'<td style="border:1px solid #887e64;padding:.6rem">'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  const diagrams332='<p>各行の区画番号は画面上から１、列は左から１。Ａの右上２×２区画（１〜２行、３〜４列）をそのままＢに切り出します。記号★と△は同じ印です。</p><div style="display:flex;gap:1rem;flex-wrap:wrap">'+cropGrid332([['・','・','・','△'],['・','・','★','・'],['・','・','・','・'],['・','・','・','・']],'Ａ｜元画像12番（全景）')+cropGrid332([['・','△'],['★','・']],'Ｂ｜12番からの切り出し')+'</div>';
+  lessons[293].tip+='</p><details class="detail" open><summary>全景→部分拡大｜座標の基準を変える</summary>'+diagrams332+
+   choose322(293,3,'① Ｂの元画像は何番？',[['12番','正解。raʔm itnāšar。'],['15番','15番は別撮影。']])+
+   quiz(293,5,'② Ａで星があるのはどこ？','上 fōʔ、右 yimīn。全景の２行３列。')+
+   quiz(293,7,'③ Ｂで星の横位置は？','šimāl は左。上下はまだ未指定です。')+
+   choose322(293,9,'④ Ｂの左側の星は上か下か？',[['下','正解。taḥt。Ｂでは２行１列。'],['上','taḥt は下。']])+
+   '<details class="detail"><summary>⑤ 自分で対応表を作る｜答え</summary><p>★：Ａ（２行３列）→Ｂ（２行１列）、△：Ａ（１行４列）→Ｂ（１行２列）。この模式図ではＢの行＝Ａの行、Ｂの列＝Ａの列−２。画像変換一般の式ではなく、拡大と切り出しを混同しないための区画番号。元画像、処理履歴、作業用コピーを別記します。</p></details>'+
+   quiz(293,11,'⑥ 備考に何を書く？','makān il-ʕalāma（印の位置）。どの画像での位置かも必ず記録します。')+
+   '<h4>能動発話｜参照元と位置を復唱</h4><p>元画像の番号を言い、全景と部分拡大の位置を別々に述べましょう。語ごとのカイロ口語音声を順に再生します。自然な文全体の音声ではありません。</p>'+build317(0,4,practice332)+
+   '</details><p><a class="textbtn" href="#diglisten/293">聞き取り３問</a>　<a class="textbtn" href="#talk/287">担当者と６往復</a>　<a class="textbtn" href="#lesson/290/0">発掘87｜回転コピーと比較</a>　<a class="textbtn" href="#lesson/287/0">発掘86｜別撮影と比較</a>';
+  lessons[290].tip+='</p><p><a class="textbtn" href="#lesson/293/0">発掘88 ｜ 全景と切り出しの位置</a>';
+  lessons[10].cards[240].note+=' 宛先・期限が未確認であれば送付は保留し、返答を急かさない。';
+  lessons[10].cards[422].note+=' 相手が受け取りを取りやめた場合に返答を要求しない。待機と中止を分ける。';
+  lessons[10].cards[341].note+=' 受け取り取り消しの希望がある場合は送信・電話を行わない。調査への参加や録音の扱いは別に確認する。';
+  lessons[10].tip='</p><details class="detail" open><summary>要点メモ｜再確認できない場合の保留と取り消し</summary><p>架空のノビーン語調査の媒介会話。受取方法を変更した相手との再確認が済まなければ保留。本人が受け取りを取りやめた場合は中止し、別の手段で連絡を試みません。書面の送付希望・調査参加・録音・公開についての意思は別に扱います。ノビーン語の語形や実在の相手・連絡先は扱いません。</p>'+
+   quiz(10,240,'① 宛先が違う場合、今は？','miš habʕat dilwaʔti：送らない。')+
+   quiz(10,242,'② 送付前に必要な確認は？','宛先をもう一度確認。返事を急かさない。')+
+   quiz(10,422,'③ 待つか、ここで相談を止めるかを尋ねる。','astanna と nuʔaf の主語が異なります。')+
+   quiz(10,459,'④ 相手が取りやめたいと答えたら？','balāš は取りやめの希望。受け入れます。')+
+   quiz(10,341,'⑤ 中止をどう伝える？','メッセージも電話もしない。')+
+   quiz(10,364,'⑥ 待つという返事はどれ？','hastanna はこれから待つ。中止の希望があれば待つ返答も要求しません。')+
+   '<h4>自分で保留・中止を言い分ける</h4><p>先に自分で言ってから音声で確認する。ḫallīna＋裸の未完了形で提案、miš＋ha-で今後の行動の否定、balāš で取りやめ。語ごとのカイロ口語音声です。</p>'+build317(4,8,practice332)+
+   '<p><a href="https://yaanieh.com/word/istanna/">待つ</a>　<a href="https://yaanieh.com/word/baat/">送る</a>　<a href="https://yaanieh.com/word/balash/">やめておく</a></p><p><a class="textbtn" href="#lesson/10/240">宛先確認へ</a>　<a class="textbtn" href="#lesson/10/422">待機・中止へ</a>　<a class="textbtn" href="#lesson/10/341">連絡不要へ</a></p></details><p>'+lessons[10].tip;
 })();
