@@ -2443,4 +2443,28 @@
    quiz(10,364,'⑥ 待つという返事はどれ？','hastanna はこれから待つ。中止の希望があれば待つ返答も要求しません。')+
    '<h4>自分で保留・中止を言い分ける</h4><p>先に自分で言ってから音声で確認する。ḫallīna＋裸の未完了形で提案、miš＋ha-で今後の行動の否定、balāš で取りやめ。語ごとのカイロ口語音声です。</p>'+build317(4,8,practice332)+
    '<p><a href="https://yaanieh.com/word/istanna/">待つ</a>　<a href="https://yaanieh.com/word/baat/">送る</a>　<a href="https://yaanieh.com/word/balash/">やめておく</a></p><p><a class="textbtn" href="#lesson/10/240">宛先確認へ</a>　<a class="textbtn" href="#lesson/10/422">待機・中止へ</a>　<a class="textbtn" href="#lesson/10/341">連絡不要へ</a></p></details><p>'+lessons[10].tip;
+  // 333: confirmation of revised pickup and closure after withdrawing a copy request.
+  const practice333=[{"ar":"اتأكدتوا من الميعاد الجديد؟","lat":"itʔakkadtu min il-mīʕād il-gidīd?","ja":"皆さん、新しい予約日時を確認しましたか。","wg":["確認する・完了・２複","～について","定・予約時刻","定・新しい"]},{"ar":"الميعاد الجديد أكيد؟","lat":"il-mīʕād il-gidīd akīd?","ja":"新しい日時は確定していますか。","wg":["定・予約日時","定・新しい","確かな・男単"]},{"ar":"نفس المكان، صح؟","lat":"nafs il-makān, ṣaḥḥ?","ja":"同じ場所ですね。","wg":["同じ","定・場所","正しい"]},{"ar":"قدّام الفندق الساعة عشرة الصبح؟","lat":"ʔuddām il-funduʔ is-sāʕa ʕašara ṣ-ṣubḥ?","ja":"ホテルの前、午前10時ですね。","wg":["～の前","定・ホテル","定・時","十","定・朝"]},{"ar":"بلاش الملاحظة.","lat":"balāš il-mulāḥẓa.","ja":"メモは要りません。","wg":["不要・よして","定・メモ"]},{"ar":"مش هتصل تاني.","lat":"miš hattiṣil tāni.","ja":"こちらからもう電話はしません。","wg":["否定","未来・電話する・私","再び"]},{"ar":"مش هبعت رسالة تاني.","lat":"miš habʕat risāla tāni.","ja":"もうメッセージは送りません。","wg":["否定","未来・送る・私","メッセージ","再び"]},{"ar":"خلّينا نقف هنا. شكرًا.","lat":"ḫallīna nuʔaf hina. šukran.","ja":"ここまでにしましょう。ありがとう。","wg":["～しよう・私たち","止める・私たち","ここ","ありがとう"]}];
+  lessons[294].tip+='</p><details class="detail" open><summary>迎車メモ｜確認済み・旧時刻・新時刻・場所を分ける</summary><p>架空の予約メモ。確認連絡以前は旧予約９時、新候補10時、運転手との確認は未了。担当者の返事を聞いたら、次の４欄を点検する。</p><table style="border-collapse:collapse;width:100%;max-width:34rem"><thead><tr><th>確認項目</th><th>聞き取った内容</th></tr></thead><tbody><tr><td>旧予約</td><td>朝９時（変更前）</td></tr><tr><td>新予約</td><td>木曜朝10時</td></tr><tr><td>待ち合わせ</td><td>ホテル前・通り側</td></tr><tr><td>運転手との確認</td><td>昨日確認済み（担当者の返答）</td></tr></tbody></table>'+
+   quiz(294,1,'① 担当チームはいつ確認した？','imbāriḥ は昨日。itʔakkadna の -na は私たち。')+
+   choose322(294,2,'② 時刻はどちらが新しい？',[['10時','正解。badal の前が新。'],['９時','badal の後は変更前。']])+
+   quiz(294,3,'③ 曜日と時刻を復唱。','il-ḫamīs＝木曜。10時。朝は次の往復で確認する。')+
+   quiz(294,5,'④ 午前の確認に応じた返事は？','aywa, kida tamām は直前の問いに肯定。')+
+   choose322(294,7,'⑤ 迎車場所は？',[['ホテルの前、通り側','正解。宿の入口の詳細が必要なら確認する。'],['駅前','今回はホテル前。']])+
+   quiz(294,9,'⑥ 住所の送付は済んだ？','māši は了承で、送付完了ではない。')+
+   '<h4>能動発話｜新時刻と場所を一息ずつ確認</h4><p>確認する相手、旧時刻から新時刻への変更、午前かどうか、乗車地点を声に出す。以下は既存カイロ口語の単語音声を順に再生する応用で、自然な新規通し音声ではありません。</p>'+build317(0,4,practice333)+
+   '</details><p><a class="textbtn" href="#travellisten/294">聞き取り３問</a>　<a class="textbtn" href="#talk/288">６往復の会話</a>　<a class="textbtn" href="#lesson/291/0">旅行91｜変更依頼へ</a>';
+  lessons[291].tip+='</p><p><a class="textbtn" href="#lesson/294/0">旅行92 ｜ 確定連絡と復唱</a>';
+  lessons[10].cards[424].note+=' 受け取り取り消し後、相手から希望がない限りこちらから再連絡しない。';
+  lessons[10].cards[425].note+=' 相手本人が自発的に再連絡すると申し出た場合。相手に連絡を求める文ではない。';
+  lessons[10].cards[426].note+=' 控えの希望を取り下げた相手にも、お礼を述べて相談を終える。';
+  lessons[10].tip='</p><details class="detail" open><summary>要点メモ｜受け取りを取り消した相手に再連絡せず終える</summary><p>架空のノビーン語調査で使用するカイロ口語。控えを希望しなくなった相手に、連絡手段を変えて再度尋ねたり返信を求めたりしない。控えの受け取り取り消しと、研究参加・録音の保存・公開の意思はそれぞれ別に扱い、ノビーン語の発話や実際の連絡先は扱わない。</p>'+
+   quiz(10,459,'① メモの受け取りを取りやめたと答えられたら？','balāš。希望を受け入れ、送付しない。')+
+   quiz(10,341,'② メッセージと電話の両方を控える返答。','miš habʕat と miš hattiṣil を聞き分ける。')+
+   quiz(10,424,'③ こちらから再度電話する？','miš hattiṣil tāni はもう電話しない。')+
+   quiz(10,425,'④ 誰が希望すれば連絡できる？','ana は相手自身。相手の自発的な申し出であり、再連絡を要求しない。')+
+   quiz(10,426,'⑤ お礼を伝える。','ʕala waʔtak はお時間をいただいて。')+
+   quiz(10,427,'⑥ 別れの挨拶を聞く。','maʕa s-salāma で相談を終了。')+
+   '<h4>発話｜取りやめを受け入れ、連絡を終える</h4><p>メモ不要・電話しない・メッセージを送らない・お礼、の順で自分で答えてから逐語連続音声で確認します。</p>'+build317(4,8,practice333)+
+   '<p><a href="https://yaanieh.com/word/balash/">取りやめる</a>　<a href="https://yaanieh.com/word/ittasal/">電話する</a>　<a href="https://yaanieh.com/word/tani/">再び</a></p><p><a class="textbtn" href="#lesson/10/459">取り消し</a>　<a class="textbtn" href="#lesson/10/424">再連絡なし</a>　<a class="textbtn" href="#lesson/10/426">お礼</a></p></details><p>'+lessons[10].tip;
 })();
