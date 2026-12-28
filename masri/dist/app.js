@@ -118,7 +118,7 @@ let page='',idx=0,sub=0,session=null,query='',category=-1,starOnly=false,dailyIn
 const nav=[['home','home','ホーム'],['talk','mic','会話'],['sounds','sound','発音'],['grammar','book','文法'],['words','cards','単語帳'],['review','review','復習'],['quest','target','ゲーム']];
 const logo=`<a class="logo" href="#home" aria-label="Masri ホーム"><img src="assets/mark.svg" width="47" height="47" alt="">Masri<span dir="rtl" lang="ar">مصري</span></a>`;
 function header(){
- const a=({lesson:'home',dig:'home',diglisten:'sounds',copticlisten:'sounds',coptic:'home',travel:'home',travellisten:'sounds',nubia:'talk',sim:'talk',listen:'sounds',train:'review',forms:'grammar',levels:'grammar',letters:'sounds'})[page]||page;
+ const a=({lesson:'home',dig:'home',diglisten:'sounds',copticlisten:'sounds',coptic:'home',travel:'home',travellisten:'sounds',nubia:'talk',sim:'talk',listen:'sounds',train:'review',forms:'grammar',verbs:'grammar',plurals:'words',levels:'grammar',letters:'sounds'})[page]||page;
  $('#header').innerHTML=`<div class="wrap head">${logo}<nav>${nav.map(([key,id,title])=>`<a href="#${key}" ${a===key?'aria-current="page"':''}>${ic(id,20)}${title}${key==='review'&&due().length?`<span class="count">${due().length}</span>`:''}</a>`).join('')}</nav><div class="tools"><a class="fieldLink ${page==='field'?'active':''}" href="#field">${ic('map')}現地フレーズ</a><a href="#saved" aria-label="保存したカード" class="icon ${page==='saved'?'active':''}" title="保存したカード">${ic('mark',22,page==='saved')}</a><button class="avatar" data-act="profile" title="学習記録・音声設定" aria-label="宮川先生の学習記録と音声設定">SM</button></div></div>${voiceDock()}`;
  $('#footer').innerHTML=`<div class="wrap foot"><span>Masri　/　宮川創のフィールドノート</span><div class="line"><button data-act="guide">使い方と参考資料</button><button data-act="profile">学習記録・音声設定</button></div></div>`
 }
@@ -183,7 +183,7 @@ function home(nubia=false){
  ${nubia?`<div class="space"></div>${lead('調査のリハーサル','chat')}${simLinks()}<div class="space"></div>${noteBox('この実習ではカイロ口語を調査の媒介語として使います。ヌビア諸語を一括りにせず、ノビーン語とケンジ語（マットキ）を区別します。アスワンの現地アラビア語には、ここで学ぶ発音や語形と異なるものもあります。')}`:`<a class="trip" href="#nubia"><span class="over">ASWAN</span><h3>ノビーン語調査編</h3><p>聞き取りの実習へ</p></a>`}</div>
  <aside class="stack"><section id="daily" class="panel">${daily(nubia)}</section>
  <div class="panel sidebox">${lead(nubia?'調査の準備':'練習メニュー','target')}
- ${[['levels','レベル別に学ぶ','compass'],['letters','アラビア文字28字','note'],['talk','音声ロールプレイ','mic'],['grammar','文法の目次　'+grammar.length+'課','book'],['words','単語帳　'+vocab.length+'語','vocab'],['forms','人称別の活用表','list'],[nubia?'lesson/2/0':'sim/0',nubia?'録音と同意を確認':'調査のリハーサル',nubia?'mic':'chat'],['voices','カイロ口語の声を選ぶ','speaker'],['listen','録音で聞き取り','phones'],['field','現地フレーズを探す','map']].map(([k,t,id])=>link(k,ic(id)+t,'sidelink')).join('')}</div>
+ ${[['levels','レベル別に学ぶ','compass'],['letters','アラビア文字28字','note'],['talk','音声ロールプレイ','mic'],['grammar','文法の目次　'+grammar.length+'課','book'],['words','単語帳　'+vocab.length+'語','vocab'],['forms','人称別の活用表','list'],['verbs','動詞活用一覧','book'],['plurals','不規則複数形','vocab'],[nubia?'lesson/2/0':'sim/0',nubia?'録音と同意を確認':'調査のリハーサル',nubia?'mic':'chat'],['voices','カイロ口語の声を選ぶ','speaker'],['listen','録音で聞き取り','phones'],['field','現地フレーズを探す','map']].map(([k,t,id])=>link(k,ic(id)+t,'sidelink')).join('')}</div>
  ${nubia?`<div class="panel sidebox"><h3>声調と長さを分けて記す</h3><p>同じ語を単独形と文中で聞き、音の高さと母音の長さを別々の欄に。単数・複数を替えると、語幹の声調も変わり得ます。比較するときは数をそろえましょう。</p>${btn('guide','参考資料を読む','textbtn')}</div>`:''}</aside></div>`;
 }
 
@@ -214,9 +214,9 @@ function digHome(){
  return head('FIELDWORK　/　文字資料担当','発掘現場で文字資料を読む','出土品の受け取りから暫定読みの報告まで、発掘チームとカイロ口語でやりとりします。',link('home','ホーム','outline'))+
  `<div class="columns digGrid"><section class="stack">
  <div class="sectionrow">${lead('発掘実習','book')}<div class="line progress">${bar(complete,ids.length)}${complete} / ${ids.length} 完了</div></div>
- <nav class="panel sidebox" aria-label="発掘実習 第45〜54課"><h2>記録から引き継ぎまで ｜ 第45〜54課</h2>
- <div class="line">${['接合の追記','測量の起点','煉瓦の段数','入口の石','炉の前の粒','紙とパピルス','裏面の墨痕','人名の末字','線の交差','箱と鍵'].map((label,k)=>link('lesson/'+(183+k)+'/'+(state.done.includes(183+k)?0:state.seen[183+k]||0),(45+k)+'　'+label,'outline')).join('')}</div></nav>
- ${ids.map((i,n)=>{const l=less[i],j=state.done.includes(i)?0:state.seen[i]||0;return `<article class="panel digUnit"><a class="digMain" href="#lesson/${i}/${j}"><div class="line"><span class="over">${sceneName(i)}　/　${DATA.dialogues[digTalk(i)].partner}</span>${state.done.includes(i)?ic('check'):''}</div><h2>${l.title}</h2><p>${l.goal}</p><span class="textbtn">${ic('play',16)}${j?'続きから学ぶ（'+(j+1)+'枚目）':l.cards.length+'枚のカードで学ぶ'}</span></a>${digLinks(i)}</article>`}).join('')}
+ <details class="panel sidebox"><summary>特集：記録から引き継ぎまで（第45〜54課）</summary>
+ <div class="line">${['接合の追記','測量の起点','煉瓦の段数','入口の石','炉の前の粒','紙とパピルス','裏面の墨痕','人名の末字','線の交差','箱と鍵'].map((label,k)=>link('lesson/'+(183+k)+'/'+(state.done.includes(183+k)?0:state.seen[183+k]||0),(45+k)+'　'+label,'outline')).join('')}</div></details>
+ ${MasriReference.seriesTools(ids.length)}<div id="seriesItems" class="stack">${ids.map((i,n)=>{const l=less[i],j=state.done.includes(i)?0:state.seen[i]||0;return `<article class="panel digUnit" ${MasriReference.seriesAttr(i,n)}><a class="digMain" href="#lesson/${i}/${j}"><div class="line"><span class="over">${sceneName(i)}　/　${DATA.dialogues[digTalk(i)].partner}</span>${state.done.includes(i)?ic('check'):''}</div><h2>${l.title}</h2><p>${l.goal}</p><span class="textbtn">${ic('play',16)}${j?'続きから学ぶ（'+(j+1)+'枚目）':l.cards.length+'枚のカードで学ぶ'}</span></a>${digLinks(i)}</article>`}).join('')}</div>${MasriReference.seriesEnd(ids.length)}
  <p class="notebox">会話は教材用の作例です。資料番号・層番号・出土状況は架空です。音声は現代のエジプト・アラビア語です。古代エジプト語の復元音やノビーン語の発話は含みません。</p>
  <details class="detail"><summary>会話と記録の参考資料</summary><ul>
  <li>${ext('https://sea.lisaanmasry.org/online/verb.php?cn=4&id=4037','Lisaan Masry・「見つける」の完了形')} ／ ${ext('https://www.lisaanmasry.org/online/verb.php?id=7814&ui=','「読む」の活用')} ／ ${ext('https://www.lisaanmasry.org/online/word.php?cn=2&id=11749&ui=','「確信している」')}</li>
@@ -264,13 +264,13 @@ function travelHome(){
  const ids=travelList(),complete=ids.filter(i=>state.done.includes(i)).length;
  return head('TRAVEL　/　エジプト各地','エジプト各地の旅','列車・車・街歩き・博物館・遺跡。研究旅行でそのまま使えるカイロ口語を練習しましょう。',link('home','ホーム','outline'))+
  `<section class="stack"><div class="sectionrow">${lead('都市別の旅行レッスン','book')}<div class="line progress">${bar(complete,ids.length)}${complete} / ${ids.length} 完了</div></div>
- ${ids.map(i=>{const l=less[i],j=state.done.includes(i)?0:state.seen[i]||0;return `<article class="panel digUnit"><a class="digMain" href="#lesson/${i}/${j}"><span class="over">${sceneName(i)}　/　${DATA.dialogues[digTalk(i)].partner}</span><h2>${l.title}</h2><p>${l.goal}</p><span class="textbtn">${ic('play',16)}${j?'続きから学ぶ（'+(j+1)+'枚目）':l.cards.length+'枚のカードで学ぶ'}</span></a>${digLinks(i)}<details class="detail"><summary>照合した資料と注意</summary><p>${l.sources.map(([url,label])=>ext(url,label)).join('／')}</p><p>${l.tip}</p></details></article>`}).join('')}
+ ${MasriReference.seriesTools(ids.length)}<div id="seriesItems" class="stack">${ids.map((i,n)=>{const l=less[i],j=state.done.includes(i)?0:state.seen[i]||0;return `<article class="panel digUnit" ${MasriReference.seriesAttr(i,n)}><a class="digMain" href="#lesson/${i}/${j}"><span class="over">${sceneName(i)}　/　${DATA.dialogues[digTalk(i)].partner}</span><h2>${l.title}</h2><p>${l.goal}</p><span class="textbtn">${ic('play',16)}${j?'続きから学ぶ（'+(j+1)+'枚目）':l.cards.length+'枚のカードで学ぶ'}</span></a>${digLinks(i)}<details class="detail"><summary>照合した資料と注意</summary><p>${l.sources.map(([url,label])=>ext(url,label)).join('／')}</p><p>${l.tip}</p></details></article>`}).join('')}</div>${MasriReference.seriesEnd(ids.length)}
  <div class="panel sidebox"><h2>旅行編をまとめて復習</h2><p>目的地・料金・時刻・許可を、聞く → 思い出す → 発話する。各地域の方言・ノビーン語とは区別したカイロ口語です。会話の返答は架空で、実際の交通・料金・開館・許可を保証するものではありません。</p>${btn('practice','旅行編から5枚','primary','data-set="travel"')} ${link('field','現地フレーズを探す','outline')}</div></section>`;
 }
 function copticHome(){
+ const ids=less.map((l,i)=>i).filter(i=>less[i].series==='coptic'),complete=ids.filter(i=>state.done.includes(i)).length;
  return head('CAIRO / COPTIC ORTHODOX','コプト正教会・修道院訪問','カイロ口語で教会・修道院の訪問と調査に備えます。',link('home','ホーム','outline'))+
- listLessons('coptic')+
- less.map((l,i)=>({l,i})).filter(({l})=>l.series==='coptic'&&l.listen).map(({l,i})=>`<section class="panel sidebox"><h3>${sceneName(i)}　${l.title}</h3><p>${l.focus}</p>${digLinks(i)}<details class="detail"><summary>照合した資料と注意</summary><p>${l.sources?l.sources.map(([url,label])=>ext(url,label)).join('／'):`${ext('https://coelang.tufs.ac.jp/modules/ar-eg/dmod/class/ja_04.html','東京外国語大学：自己紹介と丁寧な呼称')}／${ext('https://opentext.uoregon.edu/introarabic/open/download?type=print_pdf#page=327','オレゴン大学：b-による習慣表現')}／${ext('https://guidetoarabic.net/assets/media/abdel-massih-et-egyptian-arabic-a-comprehensive-study-v4-lexicon3561.pdf#page=67','Abdel-Massih ほか・エジプト口語辞書：研究、学ぶ、教える')}／${ext('https://sea.lisaanmasry.org/online/word.php?cn=3&id=4935&ui=','Lisaan Masry：初対面の挨拶')}／${ext('https://copticorthodox.church/en/coptic-church/coptic-language/','コプト正教会公式：コプト語')}`}。発話は全て架空のカイロ口語作例。質問への承諾は録音・公開の許可と区別します。</p></details></section>`).join('')+
+ `<div class="sectionrow">${lead('訪問レッスン','book')}<div class="line progress">${bar(complete,ids.length)}${complete} / ${ids.length} 完了</div></div>${MasriReference.seriesTools(ids.length)}<div id="seriesItems" class="stack">${ids.map((i,n)=>{const l=less[i],j=state.done.includes(i)?0:state.seen[i]||0;return `<article class="panel digUnit" ${MasriReference.seriesAttr(i,n)}><a class="digMain" href="#lesson/${i}/${j}"><span class="over">${sceneName(i)}${state.done.includes(i)?'　✓ 学習済み':''}</span><h2>${l.title}</h2><p>${l.goal}</p><span class="textbtn">${ic('play',16)}${j?'続きから学ぶ（'+(j+1)+'枚目）':l.cards.length+'枚のカードで学ぶ'}</span></a>${l.listen?digLinks(i):`<div class="line digActions">${link('talk/'+digTalk(i),ic('mic',17)+'会話練習','primary')}${btn('practice','復習','outline',`data-set="lesson" data-i="${i}"`)}</div>`}<details class="detail"><summary>照合した資料と注意</summary><p>${l.focus||''}</p><p>${l.sources?l.sources.map(([url,label])=>ext(url,label)).join('／'):`${ext('https://coelang.tufs.ac.jp/modules/ar-eg/dmod/class/ja_04.html','東京外国語大学：自己紹介と丁寧な呼称')}／${ext('https://opentext.uoregon.edu/introarabic/open/download?type=print_pdf#page=327','オレゴン大学：b-による習慣表現')}／${ext('https://guidetoarabic.net/assets/media/abdel-massih-et-egyptian-arabic-a-comprehensive-study-v4-lexicon3561.pdf#page=67','Abdel-Massih ほか・エジプト口語辞書：研究、学ぶ、教える')}／${ext('https://sea.lisaanmasry.org/online/word.php?cn=3&id=4935&ui=','Lisaan Masry：初対面の挨拶')}／${ext('https://copticorthodox.church/en/coptic-church/coptic-language/','コプト正教会公式：コプト語')}`}。発話は全て架空のカイロ口語作例。質問への承諾は録音・公開の許可と区別します。</p></details></article>`}).join('')}</div>${MasriReference.seriesEnd(ids.length)}`+
  `<div class="panel sidebox"><h2>音声会話・復習</h2><p>教材用の架空の会話。コプト語やノビーン語の発話ではありません。第1課の質問と案内の4文はエジプト口語合成音声の分かち読み（語単位接続）です。通常・低速で再生できます。</p>${link('talk/5','入口で道を尋ねる','primary')} ${btn('practice','訪問編の復習','outline','data-set="coptic"')}<h3>聞き取り：教会？ 修道院？ 左？</h3><p>音声を聞き、日本語で答えてから答えを開きます。</p>${[2,3,5].map(i=>{const c=phrase(11,i);return `<div class="notebox">${btn('play',ic('speaker',20)+'聞く','voice soft',`data-lat="${esc(c.lat)}" data-rate="1" aria-label="問題の音声を聞く"`)} ${btn('play',ic('turtle',20)+'低速','voice soft',`data-lat="${esc(c.lat)}" data-rate="0.68" aria-label="問題の低速音声を聞く"`)}<details class="detail"><summary>答えを確認</summary>${lineWords(c,'exwords',true)}<p>${c.ja}</p></details></div>`}).join('')}<details class="detail"><summary>照合資料と訪問時の注意</summary><p>${ext('https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/006.html','東京外国語大学：存在文')}／${ext('https://coelang.tufs.ac.jp/modules/ar-eg/dmod/class/ja_33.html','東京外国語大学：場所の疑問と丁寧な依頼')}／${ext('https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=66','カイロ方言辞書：dēr')}／${ext('https://eu.lisaanmasry.org/online/dictionary.php/word.php?cn=321&id=2964&ui=','Lisaan Masry：kinīsa')}／${ext('https://copticorthodox.church/dioceses/old-cairo-manial/','コプト正教会公式：教会の名称')}。作例は施設の公式な訪問規則を示すものではありません。</p></details></div>`;
 }
 function lessonVoiceContent(c){
@@ -2009,7 +2009,7 @@ function filtered(){
 function finder(){
  const word=page==='words',saved=page==='saved';
  return head(saved?'BOOKMARKS':word?'VOCABULARY':'FIELD GUIDE',saved?'保存したカード':word?'単語帳':'現地フレーズ',saved?'持ち歩きたい表現を、まとめて復習できます。':word?groups.length+'分野・'+vocab.length+'語。分野を絞って、まずは10語ずつ思い出しましょう。':'調査中に探して、聞いて、大きな文字で相手に見せられます。',word?btn('practice',ic('cards')+'この範囲から10語','primary practiceButton','data-set="ten"'):saved?'':btn('offline',ic('download',19)+'持ち出し用に保存','outline'))+
- `${word?'<div id="wordBack">'+wordBack()+'</div>'+lexMenu():''}<div class="filters"><label class="search">${ic('search')}<input type="search" id="search" placeholder="日本語・アラビア語・翻字・カナで検索" aria-label="検索" value="${esc(query)}"></label>
+ `${word?'<div class="line ref-links">'+link('plurals','不規則複数形一覧','outline')+link('verbs','動詞活用一覧','outline')+'</div><div id="wordBack">'+wordBack()+'</div>'+lexMenu():''}<div class="filters"><label class="search">${ic('search')}<input type="search" id="search" placeholder="日本語・アラビア語・翻字・カナで検索" aria-label="検索" value="${esc(query)}"></label>
  ${saved?'':`<select aria-label="分野を選択" id="category">${word?wordOptions():`<option value="-1">${word?'すべての分野':'すべての場面'}</option>${word?'':'<option value="-2">ノビーン語調査編・全3課</option><option value="-3">コプト正教会・修道院訪問編</option><option value="-4">発掘・文字資料判読編</option><option value="-5">エジプト各地の旅</option>'}${(word?groups:less.map(x=>x.title)).map((n,i)=>`<option value="${i}">${n}</option>`).join('')}`}</select>${btn('only',ic('mark',18)+'保存のみ','outline','aria-pressed="false"')}`}</div>
  ${page==='field'?`<div class="chips">${[[2,'録音と同意'],[3,'聞き返し'],[4,'意味の確認'],[-2,'ノビーン語調査'],[-3,'教会・修道院'],[-4,'発掘・文字資料'],[-5,'エジプト各地の旅']].map(([k,n])=>btn('cat',n,'chip',`data-i="${k}"`)).join('')}${btn('photos','島の写真','chip')}</div>`:''}
  <div id="found">${results()}</div>`
@@ -2383,7 +2383,7 @@ async function record(b){
  }catch{release();area.textContent="録音できませんでした。ブラウザのマイクの許可をご確認ください。"}finally{b.disabled=false}
 }
 function route(){
- Quest.leave();Talk.leave();pauseMedia();stop();release();
+ MasriReference.resetSeries();Quest.leave();Talk.leave();pauseMedia();stop();release();
  detailNav=null;
  if(modal.open)modal.close();
  const parts=location.hash.slice(1).split('/');
@@ -2411,6 +2411,8 @@ function route(){
    }
    return finder();
   case 'field':case 'saved':return finder();
+  case 'plurals':return MasriReference.pluralPage();
+  case 'verbs':return MasriReference.verbPage(idx);
   case 'forms':return compareForms(idx<forms.length+actor.length?idx:0);
   case 'grammar':if(!parts[1])return courseMenu();return lab(page,idx);
   case 'sounds':return lab(page,idx);

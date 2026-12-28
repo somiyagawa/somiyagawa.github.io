@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import vm from 'node:vm'
-const bundle=['content','audio-index','audio','cairo-index','kana','reading','course','levels','letters','quest','field-review','app'].map(n=>readFileSync('./'+n+'.js','utf8')).join('\n').replace(/\nroute\(\);\s*$/,'\n')
+const bundle=['content','audio-index','audio','cairo-index','kana','reading','course','levels','letters','quest','field-review','talk','reference-tables','app'].map(n=>readFileSync('./'+n+'.js','utf8')).join('\n').replace(/\nroute\(\);\s*$/,'\n')
 const dummy={setAttribute(){},addEventListener(){},querySelector:()=>dummy,focus(){},scrollIntoView(){},classList:{toggle(){}}}
 const dialog={...dummy,events:{},addEventListener(name,fn){this.events[name]=fn},showModal(){this.open=true}}
 const context={console,clearTimeout,assert,location:{hash:'#words'},window:dummy,document:{...dummy,body:{append(){}},documentElement:dummy,querySelector:key=>key==='#modal'?dialog:dummy,querySelectorAll:()=>[]},localStorage:{getItem(){return '{"stars":["w2-0","p1-0"],"grammar":[0],"levels":{"w2-0":{"stage":3,"due":0}}}'}}}
@@ -5622,6 +5622,62 @@ console.log('Coptic lesson menu, listening and separate categories passed')
  assert.equal(digRun.right,2);assert(digQuestion().includes('2 / 3'));assert(digQuestion().includes('href="#talk/281"'));digAction('digRetry');assert.equal(digRun.right,0)
  assert.equal(JSON.stringify(state),original)
 }
+
+{
+ const before=JSON.stringify(state);
+ const n=MasriReference.nouns.flatMap(g=>g[2]);
+ assert.equal(n.length,47);assert.equal(new Set(n.map(r=>r[0])).size,47);
+ const plist=MasriReference.pluralPage();htmlCheck(plist);
+ assert.equal((plist.match(/data-reference-noun=/g)||[]).length,47);
+ assert(MasriReference.match(n[0],"kutub"));assert(MasriReference.match(n[0],"本"));assert(!MasriReference.match(n[0],"病院"));
+ const v=MasriReference.verbList;
+ assert.equal(v.length,24);
+ for(let i=0;i<v.length;i++){
+  assert.equal(v[i].forms.length,8);
+  assert(v[i].forms.every(row=>row.length===4));assert.equal(v[i].cmd.length,3);
+  const h=MasriReference.verbPage(i);htmlCheck(h);assert(h.includes('id="referenceVerb"'));assert.equal((h.match(/<td>/g)||[]).length,32);
+  for(const [ar,lat] of [...v[i].forms.flat(),...v[i].cmd]){
+   assert(ar&&lat);assert(h.includes(esc(ar)));assert(h.includes(esc(lat)));assert(Kana.html(lat).length>0);
+   if(MasriReference.have(lat)){assert(h.includes('data-lat="'+lat+'" data-rate="1"'));assert(h.includes('data-lat="'+lat+'" data-rate="0.68"'))}
+  }
+ }
+ assert.equal(v[0].forms[0][0][1],'katabt');
+ assert.equal(v.find(x=>x.slug==='shaf').forms[0][0][1],'šuft');
+ assert.equal(v.find(x=>x.slug==='geh').cmd[0][1],'taʕāla');
+ for(const key of ['nubia','coptic','dig','travel']){
+  const all=DATA.dialogues.map((s,i)=>[s,i]).filter(([s])=>Talk.seriesKey(s)===key);
+  const options=Talk.sceneOptions(key,all[0][1]);
+  assert.equal((options.match(/<option /g)||[]).length,all.length);
+  assert(options.includes('value="'+all[0][1]+'" selected'));
+  for(const [,i] of all)assert(options.includes('value="'+i+'"'));
+ }
+ page='talk';
+ for(let i=0;i<DATA.dialogues.length;i++){
+  const h=Talk.start(i);htmlCheck(h);
+  assert(h.includes('id="talkSeries"')&&h.includes('id="talkScene"')&&h.includes('id="talkMethod"'));
+  assert(!h.includes('class="talkNav"')&&h.includes('class="talk-options"'));
+  assert(h.includes('data-act="respond"')&&h.includes('data-act="againTurn"'));
+ }
+ page='grammar';assert(courseMenu().includes('href="#verbs"')&&courseMenu().includes('href="#plurals"'));
+ for(let i=0;i<forms.length+actor.length;i++){const h=compareForms(i);htmlCheck(h);assert(h.includes('id="formType"')&&h.includes('id="formPerson"'));}
+ page='words';const wordHtml=finder();assert(wordHtml.includes('href="#plurals"')&&wordHtml.includes('href="#verbs"'));
+ 
+ for(const [fn,count,series] of [[copticHome,102,'coptic'],[digHome,86,'dig'],[travelHome,89,'travel']]){
+  const h=fn();htmlCheck(h);
+  const ids=DATA.lessons.map((l,i)=>i).filter(i=>DATA.lessons[i].series===series);
+  assert.equal((h.match(/data-series-item=/g)||[]).length,count);
+  assert.equal((h.match(/data-series-number="\d+" hidden/g)||[]).length,count-12);
+  assert(h.includes('id="seriesOrder"')&&h.includes('id="seriesMore"')&&h.includes('id="seriesQuery"'));
+  assert.deepEqual(MasriReference.seriesMatches(ids,'','new',[]),ids.slice().reverse());
+  assert.deepEqual(MasriReference.seriesMatches(ids,'','unfinished',[ids[0]]),ids.slice(1));
+  assert(MasriReference.seriesMatches(ids,DATA.lessons[ids.at(-1)].title,'old',[]).includes(ids.at(-1)));
+  assert.equal(MasriReference.seriesMatches(ids,'存在しない検索語123','old',[]).length,0);
+  for(const id of ids)assert(h.includes('href="#lesson/'+id+'/'));
+ }
+ for(const [ja,parts] of MasriReference.fieldSentences){for(const [ar,lat,gloss] of parts){assert(ar&&lat&&gloss);assert(Kana.html(lat));}assert(plist.includes(ja));}
+ assert.equal(JSON.stringify(state),before);
+}
+
 console.log({lessons:less.length,grammar:grammar.length,chapters:chapters.length,examples:usageCards.length,words:vocab.length,topics:groups.length,forms:formCards.length,all:all.length})
 `
 vm.runInNewContext(bundle+'\n'+checks,context)

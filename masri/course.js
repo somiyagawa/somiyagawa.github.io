@@ -12,7 +12,7 @@ const pageSize=24;
 function courseMenu(){
  const count=state.grammar.length,first=courseNext();
  unseenOnly=false;grammarTerm='';
- return head('GRAMMAR','文法を学ぶ',`全${chapters.length}章・${grammar.length}課。例文を聞いてから、語を並べて一文を作ります。`,'<div class="line">'+link('levels',ic('compass')+'レベル別に学ぶ','outline')+link('forms',ic('list')+'人称別の活用表','outline')+'</div>')+
+ return head('GRAMMAR','文法を学ぶ',`全${chapters.length}章・${grammar.length}課。例文を聞いてから、語を並べて一文を作ります。`,'<div class="line">'+link('levels',ic('compass')+'レベル別に学ぶ','outline')+link('forms',ic('list')+'人称別の活用表','outline')+link('verbs','動詞活用一覧','outline')+link('plurals','不規則複数形','outline')+'</div>')+
  `<section class="courseResume panel"><div><div class="over">${count===grammar.length?'もう一度':'次のレッスン'}</div><h2>${pad(first+1)}　${grammar[first].title}</h2></div><div class="progressSmall">${bar(count,grammar.length)}<small>${count} / ${grammar.length} 課を完了</small></div>${link('grammar/'+first,ic('play',15)+(count?'続きから学ぶ':'学習を始める'))}</section>
  <div class="filters"><label class="search">${ic('search')}<input type="search" id="gramQuery" aria-label="文法を検索" placeholder="文法や例文を検索　例　所有、否定、illi"></label>
  ${btn('notDone','未習のみ','outline','aria-pressed="false"')}${btn('guide','表記と参考資料','outline')}</div>
@@ -61,8 +61,8 @@ function compareForms(i){
  const byPerson=i>=forms.length,row=byPerson?i-forms.length:i;
  const title=byPerson?actor[row]+' の形':forms[row].title;
  const current=formCards.filter(c=>byPerson?c.person===row:c.form===row);
- return head('REFERENCE','人称別の活用表','語形を一つずつ聞いて、変わった部分だけを声に出しましょう。',link('grammar',ic('list',17)+'文法の目次','outline'))+
- `<div class="panel formSwitch"><div class="line"><b>形を選ぶ</b>${forms.map((t,k)=>tab('forms/'+k,t.title,i===k)).join('')}</div><div class="line"><b>人を選ぶ</b>${actor.map((a,k)=>tab('forms/'+(k+forms.length),a,i===k+forms.length)).join('')}</div></div>
+ return head('REFERENCE','人称別の活用表','語形を一つずつ聞いて、変わった部分だけを声に出しましょう。',link('grammar',ic('list',17)+'文法の目次','outline'))+ '<div class="line ref-links">'+link('verbs','動詞活用一覧','outline')+link('plurals','不規則複数形','outline')+'</div>'+
+ `<div class="panel compact-forms"><label>形を選ぶ<select id="formType"><option value="">選択してください</option>${forms.map((t,k)=>`<option value="${k}" ${i===k?'selected':''}>${esc(t.title)}</option>`).join('')}</select></label><label>人を選ぶ<select id="formPerson"><option value="">選択してください</option>${actor.map((a,k)=>`<option value="${k+forms.length}" ${i===k+forms.length?'selected':''}>${esc(a)}</option>`).join('')}</select></label></div>
  <div class="sectionrow formLead"><div><h2>${title}</h2><p>${byPerson?'同じ人が主語・所有者・目的語になるときの形を比べます。':forms[i].note}</p></div>${btn('practice',ic('cards',17)+current.length+'枚を練習','primary',`data-set="forms" data-i="${i}"`)}</div>
  ${readingButtons()}<div class="formCards">${current.map(c=>`<article class="panel"><div class="sectionrow"><span>${byPerson?forms[c.form].title:actor[c.person]}</span>${mark(c)}</div>${lineWords(c,'formWord',true)}
  <div class="line middle">${sound(c)}${sound(c,true)}${link(byPerson?'forms/'+c.form:'forms/'+(forms.length+c.person),byPerson?'この形を比較':'この人で比較','textbtn')}</div></article>`).join('')}</div>
@@ -168,3 +168,5 @@ document.addEventListener('click',e=>{
  }
 });
 
+
+document.addEventListener('change',e=>{if(['formType','formPerson'].includes(e.target.id)&&e.target.value!=='')location.hash='#forms/'+e.target.value;});

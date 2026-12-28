@@ -1,0 +1,223 @@
+
+const Talk=(()=>{
+ const pool=DATA.dialogues;
+ const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ let rec=null,recTimer=null,token=0,at=0,pos=0,branch=0,done=false,history=[],phase='ask',method=Recognition?'voice':'local',via='',heard='',cued=true,caption=true;
+ const data=x=>Array.isArray(x)?{ar:x[0],lat:x[1],wg:x[2].split('|'),ja:x[3]}:get('p'+x);
+ // Named male interlocutors keep their role, even in practice with a female learner.
+ const replyFor=x=>{
+  let c=data(x);const s=pool[at],fixed=!s.series||/（男性）|司祭|修道士/.test(s.partner||'');
+  if(typeof genderCard==='function'&&typeof currentVoice==='function'&&typeof GenderData!=='undefined'&&GenderData[c.id]?.kind==='recipient'){
+   c=genderCard(c,currentVoice()==='cairo-f'?'f':'m'); // reply addresses learner, independent of partner voice
+  }
+  if(!fixed||typeof genderCard!=='function')return c;
+  if(c.id&&typeof GenderData!=='undefined'&&GenderData[c.id]?.kind==='speaker'){
+   const [i,j]=c.id.slice(1).split('-');
+   return {...genderCard({...c,...DATA.lessons[i].cards[j]},'m'),voice:'cairo-m',genderLabel:'固定の男性役'};
+  }
+  return {...c,voice:'cairo-m'};
+ };
+ function turn(){
+  const base=pool[at].turns[pos];
+  return branch&&base?.alternative?{...base,accept:[],...base.alternative}:base
+ }
+ const end=()=>!!turn().end||pos===pool[at].turns.length-1;
+ const script=(c)=>`<div class="talkLine">${typeof genderTag==='function'?genderTag(c):''}${lineWords(c,'spoken',true)}<div class="tFull latin">${c.lat}</div><p class="translation">${c.ja}</p></div>`;
+ const compare=c=>typeof recipientComparison==='function'&&typeof recipientForms==='function'&&recipientForms(c).length?`<details class="detail recipientTalkCompare"><summary>男性・女性に聞く形を比べる（練習用）</summary>${recipientComparison(c,'exwords',true)}<p class="fine">この会話では上の相手役に合う例文を使ってください。</p></details>`:'';
+ const pron=(c,history=false)=>`<div class="listenbar">${sound(c,false,true)}${sound(c,true,true)}${typeof inlineVoicePicker==='function'?inlineVoicePicker(c,history):''}</div>`;
+ const seriesKey=s=>s.series||'nubia';
+ const seriesLabels={nubia:'ノビーン語調査',coptic:'教会・修道院訪問',dig:'発掘・文字資料',travel:'旅行'};
+ const sceneOptions=(key,selected)=>pool.map((s,i)=>seriesKey(s)===key?'<option value="'+i+'"'+(i===selected?' selected':'')+'>'+esc((state.talks?.includes(i)?'✓ ':'')+s.title)+'</option>':'').join('');
+ const nav=()=>'<section class="talk-switch panel"><div class="talk-current"><div><small>現在の場面</small><h2>'+esc(pool[at].title)+'</h2></div></div><details class="talk-chooser"><summary>場面を変更</summary><div class="talk-chooser-grid"><label>系列<select id="talkSeries">'+Object.entries(seriesLabels).map(([k,v])=>'<option value="'+k+'"'+(k===seriesKey(pool[at])?' selected':'')+'>'+v+'</option>').join('')+'</select></label><label>会話の場面<select id="talkScene">'+sceneOptions(seriesKey(pool[at]),at)+'</select></label>'+btn('openTalkScene','開く','outline')+'</div></details></section>';
+ const length=()=>{const last=pool[at].turns.findIndex(r=>branch&&r.alternative?.end);return last<0?pool[at].turns.length:last+1};
+ const church=()=>pool[at].series==='coptic';
+ const digging=()=>pool[at].series==='dig';
+ const travelling=()=>pool[at].series==='travel';
+ const person=()=>digging()||travelling()?pool[at].partner:church()?(pool[at].partner||'教会の案内役'):'ハサンさん';
+ function portrait(){
+  if(digging())return `<div class="partner"><div><b>${person()}</b><small>発掘チームの同僚役・架空の人物</small></div></div>`;
+  if(church()||travelling())return `<div class="partner"><div><b>${person()}</b><small>教材用の架空の人物</small></div></div>`;
+  return `<div class="partner"><img src="assets/hassan.webp" width="74" height="74" alt="協力者役のイラスト"><div><b>ハサンさん</b><small>ノビーン語話者役・架空の人物</small></div></div>`
+ }
+ function start(i){
+  at=i;pos=0;branch=0;done=false;history=[];phase='ask';via='';heard='';
+  cued=state.talkCue!==false;caption=state.talkCap!==false;
+  return render()
+ }
+ function render(){
+  const s=pool[at],t=turn(),c=data(t.ask),r=replyFor(t.reply);
+  return `<div class="voicetop"><div><div class="over">${ic('pin',17)} ${digging()?'発掘現場　/　文字資料担当':travelling()?'TRAVEL　/　エジプト各地':church()?'CAIRO　/　教会・修道院訪問':'ASWAN　/　ノビーン語調査'}</div><h1>音声ロールプレイ</h1></div>${digging()?link('dig','発掘編に戻る','outline'):travelling()?link('travel','旅行編に戻る','outline'):link(church()?'coptic':'nubia',church()?'訪問編に戻る':'調査編に戻る','outline')}</div>
+  ${nav()}
+  ${done?summary():`<div class="columns speakGrid">
+  <div class="panel session" id="askPane">
+  <div class="sectionrow"><span class="over">あなたの番　${pos+1} / ${length()}</span>${btn('cueSwitch',cued?'例文を隠す':'例文を見る','textbtn')}</div>
+  ${bar(pos+1,length())}
+  <h2>${t.cue}</h2>
+  ${t.photo!=null?`<div class="talkpic">${photo(t.photo)}</div>`:''}
+  <div id="promptScript" ${cued?'':'hidden'}>${script(c)}${pron(c)}${compare(c)}</div>
+  <div class="sourceHint voiceStatus" ${cued?'hidden':''}>${voiceLabel()}</div>
+  <label class="talk-method">練習方法<select id="talkMethod" aria-label="練習方法">${[['voice','音声認識'],['local','録音のみ（認識なし）'],['type','手入力']].map(([k,label])=>'<option value="'+k+'"'+(method===k?' selected':'')+(k==='voice'&&!Recognition?' disabled':'')+'>'+label+'</option>').join('')}</select></label>
+  <div id="micro">${micro()}</div>
+  <div id="response" role="status">${via==='voice'||via==='type'?`<span>${via==='type'?'入力した文':'認識した文'}</span>${ar(esc(heard))}`:''}</div>
+  <div class="switchLine">${btn('respond',ic('phones',17)+(phase==='answer'?'返答をもう一度聞く':'声に出したら返答を聞く'),'outline')}</div>
+  <details class="talk-options"><summary>表示設定・やり直し</summary><div class="line">${btn('againTurn','この問をやり直す','textbtn')}</div>${readingButtons()}</details></div>
+  <aside class="stack"><section id="partnerPane" class="panel partnerPane">${portrait()}
+  <div id="theirSide">${phase==='answer'?replyBody(r,t):`<div class="waiting">${ic('sound',34)}<h3>${digging()?"あなたの発話を待っています":"質問を待っています"}</h3><p>アラビア語で話しかけましょう。音声認識か手入力で例文に近い表現が届くと、返答が流れます。声に出してから「返答を聞く」を押しても進めます。</p></div>`}</div>
+  </section>
+  <div class="panel talkNotes"><h3>${ic('book',19)} この場面の目標</h3><p>${s.goal}。</p>
+  <div class="line">${link('lesson/'+s.lesson+'/0','関連カードを確認','textbtn')}${at===4?link('sounds/13','録音と写真を聞き分ける','textbtn')+link('sounds/12','残す・消すと保存条件を聞く','textbtn')+link('sounds/11','削除を頼まれたら　h・ḥ・ḫ','textbtn')+link('sounds/10','「あなたの・あなたに」を練習','textbtn'):''}</div>
+  ${history.length?`<details class="detail"><summary>これまでのやりとり（${history.length}）</summary>${historyHtml()}</details>`:''}</div></aside></div>`}
+  <p class="talkNotice">協力者の返答は練習用に作成したエジプト・アラビア語の会話例です。${digging()?'出土状況・読みは練習用の設定です。音声は現代のカイロ口語です。':church()?(at===5?'実在する教会関係者の発言ではありません。第1課の4文の音声はカイロ口語の分かち読みです。':'架空の会話です。音声はカイロ口語の文単位合成です。') :travelling()?'旅行会話は架空。実際の料金・時刻・許可は公式情報で確認してください。音声はカイロ口語です。':'ノビーン語の実録音声ではありません。'}<button data-act="profile" class="textbtn voiceStatus">${voiceLabel()}</button>　発音は${link('listen','大学の録音教材','textbtn')}でも確認できます。</p>`
+ }
+ function micro(){
+  if(method==='voice')return Recognition?`<div class="micAction">${btn('speak',ic('mic',21)+'話しかける','primary','id="speak"')}<small>アラビア語（エジプト）・最長15秒</small></div>
+  <small>音声認識を使うと、ブラウザの外部サービスに音声が送られる場合があります。ご自身の練習音声だけにお使いください。</small>`:`<p>このブラウザは音声認識に未対応です。録音のみ、手入力、または声に出してから返答を聞く方法で進められます。</p>`;
+  if(method==='local')return `${recorder()}<small>ブラウザ内で聞き直す練習です。音声認識は使いません。録音後に「返答を聞く」を押してください。</small>`;
+  return `<form id="utterance"><label for="whatISaid">アラビア文字または教材の翻字で入力</label><div class="line"><input type="text" dir="auto" id="whatISaid" maxlength="200" value="${esc(heard)}" autocomplete="off" autocapitalize="off" required><button type="submit" class="primary">応答を確認</button></div></form>`
+ }
+ function replyBody(c,t){
+  return `<div class="replyBox"><div class="sectionrow"><span class="over">${digging()||travelling()?person()+'の返答':'協力者の返答'}</span>${btn('capSwitch',caption?'字幕を隠す':'字幕を表示','textbtn')}</div>
+   <div id="theirScript" ${caption?'':'hidden'}>${script(c)}</div>${pron(c)}
+   <div id="takeaway" ${caption?'':'hidden'}>${memory(t.tip,'ここに注目')}</div>
+   <div class="line">${btn('continue',end()?'会話を振り返る':digging()?'次の発話へ':'次の質問へ','primary')}${(pool[at].turns[pos].alternative&&!pool[at].turns[pos].alternative.ask)?btn('variant','別の返答を試す','outline'):''}</div></div>`
+ }
+ function historyHtml(){return history.map(({ask,reply},i)=>`<div class="past"><div class="over">${pad(i+1)}　宮川先生</div>${script(ask)}${pron(ask,true)}<div class="over">${person()}</div>${script(reply)}${pron(reply,true)}</div>`).join('')}
+ function summary(){
+  return `<div class="panel session recap"><div class="over">会話の振り返り</div><h2>「${pool[at].title}」の${history.length}往復を練習しました</h2><p>今度は例文を隠し、${person()}の返答だけを聞いてみましょう。</p>
+  <div class="line">${at===3?link('sounds/24','六つの返事を聞き分ける','outline'):''}${btn('retryTalk','例文を隠して再挑戦','primary')}${pool.findIndex((v,j)=>j>at&&v.series===pool[at].series)>=0?link('talk/'+pool.findIndex((v,j)=>j>at&&v.series===pool[at].series),'次の場面','outline'):digging()?link('dig','発掘編へ','outline'):travelling()?link('travel','旅行編へ','outline'):link(church()?'coptic':'nubia',church()?'訪問編へ':'調査編へ','outline')}</div>
+  ${historyHtml()}</div>`
+ }
+ function leave(){
+  token++;clearTimeout(recTimer);const old=rec;rec=null;
+  if(old){old.onresult=old.onerror=old.onend=old.onstart=null;try{old.abort()}catch{}}
+  heard='';via=''
+ }
+ function ready(){
+  if(rec){toast('音声認識を止めてから再生してください。');return false}
+  if(page==='talk'&&recording?.state==='recording'){toast('録音を止めてから操作してください。');return false}
+  return true
+ }
+ function refresh(scroll=true){
+  stop();pauseMedia();release();leave();main.innerHTML=render();applyKana();
+  if(scroll)$('#askPane')?.scrollIntoView({block:'start'})
+ }
+ function answer(auto=true){
+  if(!ready()||done)return;
+  const c=replyFor(turn().reply),el=$('#theirSide');
+  phase='answer';el.innerHTML=replyBody(c,turn());
+  $('[data-act=respond]').innerHTML=ic('phones',17)+'返答をもう一度聞く';
+  if(auto)play($('.voice',el));
+  $('#partnerPane').scrollIntoView({block:'nearest'})
+ }
+ function clean(s){
+  return s.toLowerCase().normalize('NFD').replace(/[٠-٩]/g,x=>'0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(x)]).replace(/[\p{M}\u0640]/gu,'').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/تلات|ثلاث|3/g,'تلات').replace(/[^a-zء-يʔʕ]/gu,'')
+ }
+ function ratio(a,b){
+  const row=Array.from({length:b.length+1},(_,j)=>j);
+  for(let i=1;i<=a.length;i++){
+   let prev=row[0];row[0]=i;
+   for(let j=1;j<=b.length;j++){
+    let saved=row[j];row[j]=Math.min(row[j]+1,row[j-1]+1,prev+Number(a[i-1]!==b[j-1]));prev=saved
+   }
+  }return 1-row[b.length]/Math.max(1,a.length,b.length)
+ }
+ function closeTo(input,t){
+  const ask=data(t.ask),x=clean(input);
+  if(!x||x.length>200)return false;
+  // Do not treat a positive identification as a match for a tentative reading.
+  if(ask.lat.startsWith('yimkin yikūn ism ')&&!/^(يمكن|yimkin)/.test(x))return false;
+  const neg=/^(مش|لا(?!حظ)|بلاش|ممنوع|mis|laʔ)/.test(x);
+  return [ask.ar,ask.lat,...(ask.genderLabel?[]:(t.accept||[]))].some(z=>{
+   const ref=clean(z);if(ref===x)return true;
+   if(neg!==/^(مش|لا(?!حظ)|بلاش|ممنوع|mis|laʔ)/.test(ref))return false;
+   if(x.includes('mis')!==ref.includes('mis')||x.includes('مش')!==ref.includes('مش')||x.includes('مختلف')!==ref.includes('مختلف'))return false;
+   return ref.length>=6&&ratio(x,ref)>=(ref.length<10?.87:.81)
+  })
+ }
+ function evaluate(alts,source){
+  if(page!=='talk'||done)return;
+  const ok=alts.find(x=>closeTo(x,turn()));
+  heard=ok||alts[0]||'';via=source;
+  const result=$('#response');
+  result.innerHTML=`<small>${source==='voice'?'音声認識':'入力'}</small><bdi dir="auto" class="${/[ء-ي]/.test(heard)?'arab':'latin'}">${esc(heard)}</bdi><p>${ok?'例文に近い表現です。発音の採点は行いません。':'例文と異なる部分があります。別の自然な言い方や認識違いもあります。もう一度試すか、そのまま返答を聞けます。'}</p>`;
+  if(ok)answer();else result.scrollIntoView({block:'nearest'})
+ }
+ function micButton(active){
+  const b=$('#speak');if(!b)return;
+  b.innerHTML=active?ic('stop',18)+'聞き取りを止める':ic('mic',21)+'話しかける';b.classList.toggle('onair',active)
+ }
+ function speak(){
+  if(rec){try{rec.stop()}catch{leave();micButton(false)}return}
+  if(!Recognition||!ready())return;
+  stop();pauseMedia();leave();
+  const current=token,el=$('#response');
+  el.textContent='マイクを準備しています…';micButton(true);
+  const fail=msg=>{
+   if(current!==token)return;
+   leave();micButton(false);el.textContent=msg+' 手入力または「返答を聞く」でも進められます。'
+  };
+  try{
+   const r=new Recognition();rec=r;r.lang='ar-EG';r.maxAlternatives=4;r.interimResults=false;r.continuous=false;
+   r.onstart=()=>{if(token===current)el.textContent='聞き取り中です。アラビア語で一文話してください。'};
+   r.onresult=e=>{
+    if(token!==current)return;
+    const alts=Array.from(e.results[e.resultIndex]||[],x=>x.transcript.trim()).filter(Boolean);
+    if(!alts.length)return fail('聞き取れませんでした。');
+    leave();micButton(false);evaluate(alts,'voice')
+   };
+   r.onerror=e=>fail(({'not-allowed':'音声認識を使えません。マイクの許可をご確認ください。','no-speech':'声を検出できませんでした。','audio-capture':'マイクを利用できません。',network:'音声認識サービスに接続できません。','language-not-supported':'この端末でアラビア語の認識ができません。'})[e.error]||'音声認識を利用できませんでした。');
+   r.onend=()=>fail('聞き取りを終了しました。');
+   r.start();recTimer=setTimeout(()=>fail('15秒で聞き取りを終了しました。'),15000)
+  }catch{fail('音声認識を開始できません。')}
+ }
+ function handle(e){
+  if(page!=='talk')return;
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const op=b.dataset.act;
+  if(op==='speak'){speak();return}
+  if(op==='openTalkScene'){if(ready()){const n=Number($('#talkScene').value);if(Number.isInteger(n)&&pool[n]&&n!==at)location.hash='#talk/'+n;}return}
+  if(op==='profile'||op==='syllables'){if(rec){leave();micButton(false);$('#response').textContent='聞き取りを終了しました。'}return}
+  if(!['method','respond','continue','cueSwitch','capSwitch','againTurn','variant','retryTalk'].includes(op)||!ready())return;
+  switch(op){
+   case 'method':
+    if(b.dataset.method===method)return;
+    leave();release();stop();pauseMedia();method=b.dataset.method;
+    $$('.method button').forEach(x=>{x.classList.toggle('sel',b===x);x.setAttribute('aria-pressed',b===x)});$('#micro').innerHTML=micro();$('#response').textContent='';break;
+   case 'respond':answer();break;
+   case 'cueSwitch':
+    state.talkCue=cued=!cued;save();$('#promptScript').hidden=!cued;b.textContent=cued?'例文を隠す':'例文を見る';break;
+   case 'capSwitch':
+    state.talkCap=caption=!caption;save();$('#theirScript').hidden=$('#takeaway').hidden=!caption;b.textContent=caption?'字幕を隠す':'字幕を表示';break;
+   case 'variant':branch=1-branch;answer();break;
+   case 'againTurn':phase='ask';refresh();break;
+   case 'continue':
+    if(phase!=='answer')return;
+    const remember=c=>({...c,voice:typeof genderVoice==='function'?(genderVoice(c)||currentVoice()):c.voice});
+    history.push({ask:remember(data(turn().ask)),reply:remember(replyFor(turn().reply))});
+    if(end()){done=true;state.talks??=[];if(!state.talks.includes(at))state.talks.push(at);save(true)}
+    else{pos++;phase='ask'}
+    refresh();if(done)window.scrollTo(0,0);break;
+   case 'retryTalk':cued=false;caption=false;pos=0;done=false;phase='ask';branch=0;history=[];refresh();break
+  }
+ }
+ document.addEventListener('change',e=>{
+  if(page!=='talk')return;
+  const t=e.target;
+  if(t.id==='talkSeries'){$('#talkScene').innerHTML=sceneOptions(t.value,at);return}
+  if(t.id!=='talkMethod')return;
+  if(!ready()||!['voice','local','type'].includes(t.value)||(t.value==='voice'&&!Recognition)){t.value=method;return}
+  if(t.value===method)return;
+  leave();release();stop();pauseMedia();method=t.value;$('#micro').innerHTML=micro();$('#response').textContent='';
+ });
+ document.addEventListener('click',handle);
+ document.addEventListener('submit',e=>{if(e.target.id==='utterance'){e.preventDefault();if(ready())evaluate([$('#whatISaid').value.trim()],'type')}});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&page==='talk'){if(rec){leave();micButton(false);$('#response').textContent='聞き取りを中止しました。'}stopRec();stop()}});
+ return {start,leave,ready,closeTo,data,sceneOptions,seriesKey,refreshGender:()=>{
+  if(done)return;
+  const t=turn(),prompt=$('#promptScript');
+  if(prompt)prompt.innerHTML=script(data(t.ask))+pron(data(t.ask))+compare(data(t.ask));
+  if(phase==='answer'&&$('#theirSide'))$('#theirSide').innerHTML=replyBody(replyFor(t.reply),t);
+  applyKana();
+ }}
+})();
+
