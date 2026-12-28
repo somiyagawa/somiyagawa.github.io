@@ -2391,4 +2391,29 @@
   quiz(10,242,'⑥ 送信前に再確認する。','ʔabl ma の後が送信。実際に送信したとは言いません。')+
   '<h4>希望日時と期限を分けて尋ねる</h4><p>いつ送る希望か、最後の期限はいつか、木曜より前という条件でよいかを順に尋ねます。希望が変わったり宛先が不明だったりしたら④のように保留します。miʕād（約束時刻・期限；既存表記 mīʕād）と imta（いつ）の使い分け。以下は逐語連続音声です。</p>'+build317(4,8,practice330)+
   '<p><a href="https://yaanieh.com/word/inwan/">宛先</a>　<a href="https://yaanieh.com/word/miad/">約束日時・期限</a>　<a href="https://yaanieh.com/word/imta/">いつ</a>　<a href="https://yaanieh.com/word/baat/">送るの活用</a></p><p><a class="textbtn" href="#lesson/10/237">宛先確認へ</a>　<a class="textbtn" href="#lesson/10/250">内容確認へ</a>　<a class="textbtn" href="#lesson/10/340">渡し方へ</a></p></details><p>'+lessons[10].tip;
+
+  // 331: separate established identifiers from a pending shelfmark and prepare handover.
+  const practice331=[{"ar":"رقم الفهرس اتنين وأربعين.","lat":"raʔm il-fihris itnēn w-arbiʕīn.","ja":"目録項目は42番です。","wg":["番号","定・目録","２","と・40"]},{"ar":"رقم الصورة تسعة.","lat":"raʔm iṣ-ṣūra tisʕa.","ja":"画像番号は９です。","wg":["番号","定・画像","９"]},{"ar":"رقم الحفظ لسه مش مؤكّد.","lat":"raʔm il-ḥifẓ lissa miš muʔakkad.","ja":"所蔵記号はまだ確認されていません。","wg":["番号","定・保管","まだ","否定","確認済み・男単"]},{"ar":"مين المسؤول عن السجل؟","lat":"mīn il-masʔūl ʕan is-sigill?","ja":"台帳の担当者はどなたですか。","wg":["誰","定・担当者","～について","定・台帳"]},{"ar":"ده العنوان الجديد؟","lat":"da l-ʕinwān il-gidīd?","ja":"これが新しい宛先ですか。","wg":["これ・男単","定・宛先","定・新しい・男単"]},{"ar":"يعني بكرة بدل النهارده؟","lat":"yaʕni bukra badal in-nahārda?","ja":"つまり今日ではなく明日ですね。","wg":["つまり","明日","～の代わりに","今日"]},{"ar":"مش هبعت الملاحظة دلوقتي.","lat":"miš habʕat il-mulāḥẓa dilwaʔti.","ja":"今はメモを送りません。","wg":["否定","未来・送る・私","定・メモ","今"]},{"ar":"نتأكد من العنوان تاني؟","lat":"nitʔakkid min il-ʕinwān tāni?","ja":"宛先をもう一度確認しましょうか。","wg":["確認する・私たち","～について","定・宛先","再び"]}];
+  const handover331='<table style="width:100%;text-align:left;border-collapse:collapse" aria-label="架空の写本Ｂ引継ぎ用メモ"><thead><tr><th scope="col">欄</th><th scope="col">記入内容</th></tr></thead><tbody><tr><th scope="row">目録項目</th><td>42（確認済み）</td></tr><tr><th scope="row">画像</th><td>9（確認済み）</td></tr><tr><th scope="row">所蔵記号</th><td>空欄・未確認</td></tr><tr><th scope="row">次の質問</th><td>現行の所蔵記号か、どの台帳・項目が根拠か</td></tr><tr><th scope="row">担当者と連絡方法</th><td>紹介・連絡方法を確認待ち</td></tr></tbody></table>';
+  lessons[292].tip+='</p><details open class="detail"><summary>引継ぎ用の自分のメモ｜確認済みと保留を分ける</summary><p>以前の架空資料を探せるように、番号の意味と確認状況を別々の欄に整理します。相手への資料送付や紹介成立を意味しません。</p>'+handover331+
+   choose322(292,1,'① 二つの番号はどう記録する？',[['番号ごとに別の欄','正解。kull raʔm fi ḫāna li-waḥdu。'],['同じ欄','どの番号か分かりにくくなります。']])+
+   quiz(292,3,'② 次に照合するものは？','lāzim nirāgiʕ is-sigill が台帳の照合。')+
+   choose322(292,5,'③ 所蔵記号の確かさは？',[['まだ未確認','正解。lissa miš mitʔakkidīn。'],['存在しない','確認ができていないだけです。']])+
+   quiz(292,7,'④ 紹介依頼に対する返答は？','hašūf はこれから確認するという意味。紹介成立はまだ。')+
+   quiz(292,11,'⑤ 返答の後で何をする？','itʔakkid min il-maṣdar。返答を確認済みの根拠にし直す前に、出典を尋ねます。')+
+   '<h4>次の担当者への質問を準備する</h4><p>手元のメモを指して目録番号・画像番号を言う、所蔵記号の未確認を伝える、台帳の担当者を尋ねる。下の新しい組合せはカイロ口語の逐語連続音声です。音声の自然な連続発話ではなく語の復習用です。</p>'+build317(0,4,practice331)+
+   '</details><p><a class="textbtn" href="#copticlisten/292">聞き取り３問</a>　<a class="textbtn" href="#talk/286">担当者と６往復</a>　<a class="textbtn" href="#lesson/289/0">訪問103を復習</a>　<a class="textbtn" href="#lesson/26/0">図書館の基本会話</a>';
+  lessons[289].tip+='</p><p><a class="textbtn" href="#lesson/292/0">訪問104 ｜ 未確認の所蔵記号と引継ぎメモ</a>';
+  lessons[10].cards[240].note+=' 希望する送付先・時刻が変わった場合も、確認が済むまで送信しない。';
+  lessons[10].cards[242].note+=' 新しい宛先・媒体・期限をそれぞれ本人と確認する。変更前の宛先には自動的に送付しない。';
+  lessons[10].cards[337].note+=' 要点メモを渡す日時の変更にも応用できる。日時を聞いたことと送付を承諾されたことは別。';
+  lessons[10].tip='</p><details open class="detail"><summary>要点メモの希望が変わったとき｜宛先と期限の復唱</summary><p>ノビーン語調査の説明に関する要点メモの受け取りを希望した架空の相手が、後で宛先と期限を変更する場面。旧宛先への送付は止め、新しい方法・宛先・期限を本人と確認します。カイロ口語による調査の媒介会話であってノビーン語の表現ではありません。実際の宛先や送信は扱わず、参加・録音・公開の同意とも区別します。</p>'+
+   quiz(10,240,'① 宛先が変わったら？','今は送らない。')+
+   quiz(10,241,'② 修正箇所を聞く。','aʕaddil ēh。')+
+   quiz(10,232,'③ 受け取り方法を確認する。','-ha はメモの控え。')+
+   quiz(10,242,'④ 送る前に宛先を再確認する。','ʔabl ma abʕat。')+
+   quiz(10,337,'⑤ 新しい日時を一緒に確認する。','ḫallīna＋裸の非過去形で提案。')+
+   quiz(10,341,'⑥ 送付も電話も希望されないとき。','否定未来を２回使って両方を保留します。')+
+   '<h4>変更前と変更後を復唱</h4><p>「これが新しい宛先？」→「今日の代わりに明日？」→「今は送らない」→「もう一度確認？」の順で、相手の返事を待ちながら声に出します。badal の前が新、後が旧。明日という相対日付は実際の場面では年月日も確認します。下は逐語連続音声です。</p>'+build317(4,8,practice331)+
+   '<p><a href="https://yaanieh.com/word/inwan/">宛先</a>　<a href="https://yaanieh.com/word/badal-instead-of/">代わりに</a>　<a href="https://yaanieh.com/word/itakkid/">確認する</a></p><p><a class="textbtn" href="#lesson/10/240">宛先訂正を復習</a>　<a class="textbtn" href="#lesson/10/337">日時確認を復習</a>　<a class="textbtn" href="#lesson/10/237">前の場面へ</a></p></details><p>'+lessons[10].tip;
 })();
