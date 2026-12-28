@@ -5662,7 +5662,7 @@ console.log('Coptic lesson menu, listening and separate categories passed')
  for(let i=0;i<forms.length+actor.length;i++){const h=compareForms(i);htmlCheck(h);assert(h.includes('id="formType"')&&h.includes('id="formPerson"'));}
  page='words';const wordHtml=finder();assert(wordHtml.includes('href="#plurals"')&&wordHtml.includes('href="#verbs"'));
  
- for(const [fn,count,series] of [[copticHome,102,'coptic'],[digHome,86,'dig'],[travelHome,90,'travel']]){
+ for(const [fn,count,series] of [[copticHome,103,'coptic'],[digHome,86,'dig'],[travelHome,90,'travel']]){
   const h=fn();htmlCheck(h);
   const ids=DATA.lessons.map((l,i)=>i).filter(i=>DATA.lessons[i].series===series);
   assert.equal((h.match(/data-series-item=/g)||[]).length,count);
@@ -5699,6 +5699,39 @@ console.log('Coptic lesson menu, listening and separate categories passed')
  }
  assert(l.tip.includes('#lesson/68/0'));assert(less[68].tip.includes('#lesson/288/0'));
  page='travellisten';htmlCheck(startDigListen(i));assert.equal(digRun.order.length,3);
+ for(const [j,q] of digRun.order.entries()){
+  const h=digQuestion();assert(h.includes('data-rate="0.68"'));assert(h.includes('data-lat="'+phrase(i,q.n).lat+'"'));
+  if(!j){digAction('digAnswer',(q.correct+1)%3);assert(!digRun.passed)}
+  digAction('digAnswer',q.correct);assert(digRun.passed);assert(digQuestion().includes(q.why));digAction('digNext');
+ }
+ assert.equal(digRun.right,2);assert(digQuestion().includes('2 / 3'));digAction('digRetry');assert.equal(digRun.right,0);assert.equal(JSON.stringify(state),saved);
+}
+
+
+{
+ const saved=JSON.stringify(state),i=289,l=less[i];
+ assert.equal(l.series,'coptic');assert.equal(l.cards.length,12);assert.equal(digTalk(i),283);assert.equal(DATA.dialogues[283].turns.length,6);
+ const html=copticHome();for(const link of ['lesson/289/0','talk/283','copticlisten/289'])assert(html.includes('href="#'+link+'"'));
+ for(const c of l.cards){
+  const rows=wordParts(c);assert.equal(rows.length,c.wg.length);assert.equal(window.CairoAudio[c.lat].length,2);
+  for(const w of rows)assert.equal(window.CairoAudio[w.lat].length,2);
+  const cells=lineWords(c,'compactwords','audio').split('class="iw"').slice(1);
+  assert.equal(cells.length,rows.length);
+  for(const cell of cells){const p=['ia','ir','ik','ig'].map(k=>cell.indexOf('class="'+k+'"'));assert(p.every((v,j)=>v>=0&&(!j||v>p[j-1])))}
+ }
+ const ps=[{"ar":"ده رقم الحفظ؟","lat":"da raʔm il-ḥifẓ?","ja":"これは所蔵記号ですか。","wg":["これ・男単","番号","定・保管"]},{"ar":"لازم نراجع السجل.","lat":"lāzim nirāgiʕ is-sigill.","ja":"台帳を照合する必要があります。","wg":["必要","照合する・私たち","定・台帳"]},{"ar":"الخانة فاضية دلوقتي.","lat":"il-ḫāna fāḍya dilwaʔti.","ja":"今のところ欄は空白です。","wg":["定・欄","空の・女単","今"]},{"ar":"لسه مش متأكدين من الرقم.","lat":"lissa miš mitʔakkidīn min ir-raʔm.","ja":"私たちはまだ番号が確かではありません。","wg":["まだ","否定","確信している・複","～について","定・番号"]},{"ar":"تحبّ نسخة من الملاحظات؟","lat":"tiḥibb nusḫa min il-mulāḥẓāt?","ja":"メモの控えをご希望ですか。","wg":["望む・2男単","写し","～の","定・メモ・複"]},{"ar":"أيوه، عايز نسخة.","lat":"aywa, ʕāyiz nusḫa.","ja":"はい、控えが欲しいです。","wg":["はい","欲しい・男単","写し"]},{"ar":"أبعت لك الملاحظة من غير اسمك؟","lat":"abʕat lak il-mulāḥẓa min ġēr ismak?","ja":"お名前なしでメモをお送りしましょうか。","wg":["送る・私","あなた男単に","定・メモ","～から","～以外","名前・あなた男単の"]},{"ar":"حاضر، مش هبعت رسالة.","lat":"ḥāḍir, miš habʕat risāla.","ja":"承知しました。メッセージは送りません。","wg":["承知","否定","未来・送る・私","メッセージ"]}];
+ for(const [j,c] of ps.entries()){
+  const rows=wordParts(c);assert.equal(rows.length,c.wg.length);
+  for(const w of rows)assert.equal(window.CairoAudio[w.lat].length,2);
+  const h=j<4?l.tip:less[10].tip;
+  for(const r of [1,0.68])assert(h.includes('data-sequence="'+rows.map(w=>w.lat).join(' ')+'" data-rate="'+r+'"'));
+  const markup=h.split('<summary>'+c.ja+'</summary>')[1].split('</details>')[0];const cells=markup.split('class="iw"').slice(1);assert.equal(cells.length,rows.length);
+  for(const [k,w] of rows.entries())for(const s of [w.ar,w.lat,Kana.html(w.lat),c.wg[k]])assert(cells[k].includes(s));
+ }
+ assert(l.tip.includes('#lesson/286/0'));assert(less[286].tip.includes('#lesson/289/0'));
+ for(const j of [231,308,234,293])for(const r of [1,0.68])assert(less[10].tip.includes('data-lat="'+less[10].cards[j].lat+'" data-rate="'+r+'"'));
+ assert(less[10].tip.includes('書面の要点を希望するか尋ねる'));
+ page='copticlisten';htmlCheck(startDigListen(i));assert.equal(digRun.order.length,3);
  for(const [j,q] of digRun.order.entries()){
   const h=digQuestion();assert(h.includes('data-rate="0.68"'));assert(h.includes('data-lat="'+phrase(i,q.n).lat+'"'));
   if(!j){digAction('digAnswer',(q.correct+1)%3);assert(!digRun.passed)}
