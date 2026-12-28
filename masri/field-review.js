@@ -1974,8 +1974,8 @@
   const ex317=[{"ar":"الورقة مقطوعة في السطر التالت.","lat":"il-waraʔa maʔṭūʕa fi s-saṭr it-tālit.","ja":"紙葉が３行目の所で破れています。","wg":["定・紙葉","切れた・女単","～で","定・行","定・３番目の"]},{"ar":"عشان كده العدد مش أكيد.","lat":"ʕašān kida l-ʕadad miš akīd.","ja":"だから字数は不確かです。","wg":["～のため","こう","定・数","否定","確かな"]},{"ar":"أكتب السبب فين؟","lat":"aktib is-sabab fēn?","ja":"理由はどこに書きましょうか。","wg":["書く・私","定・理由","どこ"]},{"ar":"اكتب الملاحظة في خانة لوحدها.","lat":"iktib il-mulāḥẓa fi ḫāna li-waḥdaha.","ja":"注記は独立した欄に書いてください。","wg":["書け・男単","定・注記","～に","欄","それだけで・女単"]},{"ar":"ممكن تقول الكلمة دي لوحدها؟","lat":"mumkin tiʔūl il-kilma di liwaḥdaha?","ja":"「この語だけ言っていただけますか」と頼む例です。","wg":["可能","言う・あなた男単","定・語","この・女単","それだけで・女単"]},{"ar":"ممكن تقول نفس الكلمة في جملة؟","lat":"mumkin tiʔūl nafs il-kilma fi gumla?","ja":"「同じ語を文の中で言っていただけますか」と頼む例です。","wg":["可能","言う・あなた男単","同じ","定・語","～で","文"]},{"ar":"بسمع تاني عشان أفهم.","lat":"basmaʕ tāni ʕašān afham.","ja":"理解するためにもう一度聞きます。","wg":["聞く・私","再び","～するため","理解する・私"]},{"ar":"تحبّ نتكلّم بسّ، من غير كتابة ولا تسجيل؟","lat":"tiḥibb nitkallim bass, min ġēr kitāba wala tasgīl?","ja":"メモも録音もせず、お話だけにしますか。","wg":["望む・あなた男単","話す・私たち","だけ","～から","～なしで","書くこと","～もなく","録音"]}];
   const drills317=(a,b)=>ex317.slice(a,b).map(c=>'<details class="detail"><summary>'+c.ja+'</summary>'+speakBack(c)+'</details>').join('');
   const parts317=[{"ar":"الصورة التانية رقم تسعة.","lat":"iṣ-ṣūra t-tānya raʔm tisʕa.","ja":"２枚目は画像９番です。","wg":["定・画像","定・２番目の","番号","９"]},{"ar":"العدد مش أكيد.","lat":"il-ʕadad miš akīd.","ja":"字数は確かではありません。","wg":["定・数","否定","確かな"]},{"ar":"أنا عايز أفهم النطق.","lat":"ana ʕāyiz afham in-nuṭʔ.","ja":"私は発音を理解したいのです。","wg":["私","望む・男単","理解する・私","定・発音"]},{"ar":"بسمع الكلمة لوحدها.","lat":"basmaʕ il-kilma liwaḥdaha.","ja":"その語を単独で聞きます。","wg":["聞く・私","定・語","それだけで・女単"]},{"ar":"بسمع نفس الكلمة في جملة.","lat":"basmaʕ nafs il-kilma fi gumla.","ja":"同じ語を文の中で聞きます。","wg":["聞く・私","同じ","定・語","～で","文"]}];
-  function build317(a,b){
-    return parts317.slice(a,b).map(c=>{
+  function build317(a,b,items=parts317){
+    return items.slice(a,b).map(c=>{
       const words=wordParts(c),keys=words.map(w=>w.lat).join(' ');
       return '<details class="detail"><summary>'+c.ja+'</summary><div class="inter several" dir="rtl">'+
         words.map(w=>'<button type="button" dir="ltr" class="iw" data-act="wordAudio" data-lat="'+w.lat+'" data-rate="1"><bdi class="ia" lang="ar-EG" dir="rtl">'+w.ar+'</bdi><bdi class="ir">'+w.lat+'</bdi><span class="ik">'+Kana.html(w.lat)+'</span><span class="ig">'+w.gloss+'</span></button>').join('')+
@@ -2003,4 +2003,56 @@
     '<h4>電話で返す３文</h4><p>目的は胸に手を当て、手順は指１本で単語、手を広げて文。日本語を見て発話してから開き、単語音声で確認しましょう。２、３文目の冒頭は同じです。</p>'+build317(2,5)+
     '<h4>説明の中で使う４例</h4><p>初めの２文は今後の依頼の例として引用します。今ここで語を言ってもらう必要はありません。後半は聞き直す目的と、記録しない選択肢です。説明への同意を、調査参加や記録の承諾と取り違えないようにしましょう。</p>'+drills317(4,8)+
     '</details><p><a class="textbtn" href="#lesson/10/440">説明を続ける６枚</a>　<a class="textbtn" href="#lesson/10/434">電話を終える場合</a></p><p>'+lessons[10].tip;
+  // 318. Two measurement fields, two ways to count an utterance.
+  const ex318=[{"ar":"الطول مش خمسة سنتي.","lat":"iṭ-ṭūl miš ḫamsa santi.","ja":"横線の長さは５センチではありません。","wg":["定・長さ","否定","５","センチ"]},{"ar":"من أوّل الخطّ لآخره.","lat":"min awwil il-ḫaṭṭ li-āḫru.","ja":"線の始まりからその終わりまでです。","wg":["～から","始め","定・線","～まで・末尾・その"]},{"ar":"اتأكّد من وحدة القياس الأوّل.","lat":"itʔakkid min wiḥdit il-ʔiyās il-awwil.","ja":"先に測定単位を確認してください。","wg":["確かめよ・男単","～を","単位・連語形","定・測定","先に"]},{"ar":"لأ، ملّي، مش سنتي.","lat":"laʔ, milli, miš santi.","ja":"いいえ、ミリです。センチではありません。","wg":["いいえ","ミリ","否定","センチ"]},{"ar":"ممكن تقولها مرّة في جملة ومرّة لوحدها؟","lat":"mumkin tiʔulha marra fi gumla wi-marra liwaḥdaha?","ja":"文の中で１回、それから単独で１回言ってもらえますか。","wg":["可能","言う・あなた男単・それを","１回","～で","文","と・１回","それだけで・女単"]},{"ar":"ومرّة في جملة؟","lat":"wi-marra fi gumla?","ja":"それから文の中でもう１回ですか。","wg":["と・１回","～で","文"]},{"ar":"لأ، كده كفاية. شكراً.","lat":"laʔ, kida kifāya. šukran.","ja":"いいえ、これだけで十分です。ありがとうございます。","wg":["いいえ","このように","十分","ありがとう"]},{"ar":"ماشي، فهمت.","lat":"māši, fihimt.","ja":"はい、分かりました。","wg":["了解","理解した・私"]}];
+  const drills318=(a,b)=>ex318.slice(a,b).map(c=>'<details class="detail"><summary>'+c.ja+'</summary>'+speakBack(c)+'</details>').join('');
+  const parts318=[{"ar":"عرض القطعة كلّها كام؟","lat":"ʕarḍ il-ʔiṭʕa kullaha kām?","ja":"資料片全体の幅はいくつですか。","wg":["幅","定・資料片","全体・それの女単","いくつ"]},{"ar":"عرض القطعة خمسة سنتي.","lat":"ʕarḍ il-ʔiṭʕa ḫamsa santi.","ja":"資料片の幅は５センチです。","wg":["幅","定・資料片","５","センチ"]},{"ar":"طول الخطّ واحد وتلاتين ملّي.","lat":"ṭūl il-ḫaṭṭ wāḥid wi-talatīn milli.","ja":"線の長さは31ミリです。","wg":["長さ","定・線","１","と・30","ミリ"]},{"ar":"عرض القطعة خمسين ملّي.","lat":"ʕarḍ il-ʔiṭʕa ḫamsīn milli.","ja":"資料片の幅は50ミリです。","wg":["幅","定・資料片","50","ミリ"]},{"ar":"أقول نفس الكلمة كام مرّة؟","lat":"aʔūl nafs il-kilma kām marra?","ja":"同じ語を何回言えばいいですか。","wg":["言う・私","同じ","定・語","いくつ","回"]},{"ar":"مرّة واحدة بسّ، لوحدها.","lat":"marra waḥda bass, liwaḥdaha.","ja":"１回だけ、語を単独でお願いします。","wg":["回","一つ・女単","だけ","それだけで・女単"]},{"ar":"مرّة واحدة في جملة.","lat":"marra waḥda fi gumla.","ja":"文の中で１回です。","wg":["回","一つ・女単","～で","文"]},{"ar":"أقول نفس الكلمة مرّتين؟","lat":"aʔūl nafs il-kilma marratēn?","ja":"同じ語を２回言うのですか。","wg":["言う・私","同じ","定・語","回・双数"]}];
+  const phrases318=(a,b)=>build317(a,b,parts318);
+  const slip318='<section data-slip318 style="padding:1em 0"><h4>下書きを直す</h4>'+
+    '<svg viewBox="0 0 320 160" role="img" aria-label="架空の資料片。上のかっこは横線の端から端、下のかっこは資料片の左右の縁まで。枝は測らない。" style="width:100%;max-width:400px;display:block;margin:auto">'+
+    '<path d="M35 67L63 41L170 44L236 36L285 61L261 102L208 112L71 106Z" fill="#e6d2ae" stroke="#987951" stroke-width="2"/>'+
+    '<path d="M83 77H238M161 77L144 57" fill="none" stroke="#513122" stroke-width="4" stroke-linecap="round"/>'+
+    '<path d="M83 70V27H238V70M35 78V131H285V78" fill="none" stroke="currentColor" stroke-width="1.5"/>'+
+    '<g text-anchor="middle" font-size="13" fill="currentColor"><text x="160" y="18">横線の長さ</text><text x="160" y="150">資料片全体の幅</text></g></svg>'+
+    '<p>上は横線の両端、下は資料片の左右の縁です。短い枝は含めません。図は練習用です。画面上で実測せず、担当者の返事と別紙の値を使います。</p>'+
+    '<div style="display:flex;flex-wrap:wrap;gap:1em;margin:1em 0"><strong>横線の長さ　<span data-length318>5 cm</span></strong><strong>資料片の幅　<span data-width318>31 mm</span></strong></div>'+
+    '<div class="line"><button type="button" class="soft" data-swap318="swap">単位ごと入れ替える</button><button type="button" class="soft" data-swap318="check">照合する</button><button type="button" class="soft" data-swap318="reset">下書きに戻す</button></div><output aria-live="polite"></output></section>';
+  function mark318(box,action){
+    const line=box.querySelector("[data-length318]"),width=box.querySelector("[data-width318]"),out=box.querySelector("output");
+    if(action==="check"){
+      out.textContent=line.textContent==="31 mm"&&width.textContent==="5 cm"?"正解。幅をミリに直すと50 mm。横線はそれより19 mm短くなります。":"長さの欄をもう一度。今回の横線は31ミリです。単位も一緒に動かしましょう。";
+      return;
+    }
+    if(action==="swap")[line.textContent,width.textContent]=[width.textContent,line.textContent];
+    if(action==="reset"){line.textContent="5 cm";width.textContent="31 mm"}
+    out.textContent=action==="reset"?"下書きに戻しました。":"欄名から単位まで、２行を声に出してから照合しましょう。";
+  }
+  document.addEventListener("click",event=>{
+    const b=event.target.closest("[data-swap318]");
+    if(b)mark318(b.closest("[data-slip318]"),b.dataset.swap318);
+  });
+  lessons[281].tip+='</p><details class="detail" open><summary>発掘84 ｜ 数値と単位を一緒に動かす</summary>'+
+    quiz(281,1,'① 今回の横線 ｜ 実測値を聞き取る。','前回は32ミリ。今回は二人で測った値を採ります。前回の欄はそのまま残します。')+
+    quiz(281,3,'② センチでの言い直し ｜ ぴったりですか。','発掘80の写真からの概算と似ていますが、今回は現物の値を丸めて言い直しています。')+
+    '<h4>別紙を読み上げる</h4><p>３往復目の前に、幅の問いと答えを発話しましょう。見出しを開くと一語ずつ聞けます。ʕarḍ の初めで喉を狭め、語末の ḍ に母音を足しません。ʔiṭʕa では初めに声を切り、途中の ʕ で声を保ちます。</p>'+phrases318(0,2)+
+    quiz(281,7,'③ 記入先 ｜ 欄はいくつ必要ですか。','同じ対象の２回の測定と違い、ここでは対象も違います。')+
+    quiz(281,9,'④ 訂正 ｜ 担当者の指示に従って下の札を動かす。','baddil が交換の合図です。')+slip318+
+    quiz(281,11,'⑤ 最後の確認 ｜ 数の隣に何を置きますか。','wiḥdit の最後は t。次の il-ʔiyās とつなげます。')+
+    '<h4>両方ともミリで読み返す</h4><p>上のかっこを指して ṭūl、下を両手で挟んで ʕarḍ。５センチを換算してから答えを開きます。</p>'+phrases318(2,4)+
+    '<h4>聞き直すときの４文</h4><p>「５センチは線の長さですか」「どこからどこまでですか」「何を確認しますか」「31センチですか」に順に答えます。</p>'+drills318(0,4)+
+    '</details><p><a class="textbtn" href="#diglisten/281">耳で３問</a>　<a class="textbtn" href="#talk/275">台帳を見ながら６往復</a>　<a class="textbtn" href="#lesson/278/0">発掘83で二人の測定を確認</a>';
+  lessons[278].tip+='</p><p><a class="textbtn" href="#lesson/281/0">発掘84 ｜ 横線の長さと資料片の幅</a>';
+  lessons[10].tip='前回の説明を聞いた相手から、同じ語を何回言うのか質問されました。電話で手順を相談するカイロ口語の架空会話です。ノビーン語は調査対象で、この練習にノビーン語の発話はありません。ここでは録音も調査も始めません。</p><details class="detail" open><summary>電話 ｜ １語と１回を区別する</summary>'+
+    '<p>同じ語のカードを１枚置き、発話するたびに机を１回たたきます。カードの枚数と、たたく回数は別々に数えます。</p>'+phrases318(4,5)+
+    quiz(10,446,'相手 ｜ 質問の最後を聞き取る。','kām marra は何回。kām の後の marra は単数です。')+
+    quiz(10,447,'調査者 ｜ 単独と文中。予定の回数だけ机をたたく。','marra と wi-marra で２回。語は１種類のままです。')+
+    choices283('最初の提案では、同じ語を何回言いますか。',[['１回','単独で１回です。その後の wi-marra の分も数えましょう。'],['２回','正解。文の中にも同じ語が１回出てきます。']])+
+    quiz(10,448,'相手 ｜ 回数をどう変えたいのでしょう。','marra waḥda bass なら全体で１回だけにしたいという希望です。')+
+    choices283('ここでどう応じますか。',[['単独で１回、文中でも１回ずつお願いする','それでは計２回です。最初の提案を繰り返す前に bass を聞き直しましょう。'],['１回でよいと伝え、どちらにするか相談する','正解。回数と発話の環境を分けて相談します。']])+
+    quiz(10,449,'調査者 ｜ 回数の変更を受け入れる。','声に出して返事をし、指を１本に戻します。')+
+    quiz(10,450,'相手 ｜ 単独と文中のどちらを提案しましたか。','liwaḥdaha は語だけで。回数を表す marra waḥda とは区別しましょう。')+
+    quiz(10,451,'調査者 ｜ その手順で十分と伝え、お礼で結ぶ。','この場の合意は手順についてだけです。実施や録音の同意は別に確かめます。')+
+    '<h4>１回のまま条件を替える</h4><p>単独、文中の順に、それぞれ独立の案として発話します。最後は相手役で２回かどうかを聞き返します。見出しを開くと単語音声を確認できます。</p>'+phrases318(5,8)+
+    '<h4>応用 ｜ 順番と回数</h4><p>１文目は最初の案の順番を逆にした例。残りの３文は、単独１回でよいと決めた後、文中でも必要かを聞き返す別の会話です。</p>'+drills318(4,8)+
+    '</details><p><a class="textbtn" href="#lesson/10/446">回数を相談する６枚</a>　<a class="textbtn" href="#lesson/10/440">目的と方法を復習</a></p><p>'+lessons[10].tip;
 })();
