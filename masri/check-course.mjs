@@ -3709,7 +3709,7 @@ console.log('Coptic lesson menu, listening and separate categories passed')
  const original=JSON.stringify(state)
  assert.equal(digTalk(196),190);assert.equal(DATA.dialogues[190].turns.length,6);assert.deepEqual(less[196].listen.map(q=>q.answers[q.correct]),["司祭","挿入の条件","コンマ"]);for(const [id,j] of [[196,0],[196,4],[196,8],[10,153],[10,154],[10,155]])for(const rate of [1,0.68])assert(less[id].tip.includes('data-lat="'+less[id].cards[j].lat+'" data-rate="'+rate+'"'))
  const ids=digList()
- assert.deepEqual(ids,[12,13,14,36,41,49,57,66,69,84,85,88,91,94,97,100,103,106,109,112,115,118,121,124,127,130,133,134,135,138,141,144,147,150,153,156,159,162,165,168,171,174,177,180,183,184,185,186,187,188,189,190,191,192,195,197,200,203,206,209,212,215,218,221,224,227,230,233,236,239,242,245,248,251,254,257,260,263,266,269,272,275,278,281,284]);assert.equal(digTalk(165),159);assert.equal(less[165].cards.length,10);assert.equal(digTalk(69),63);assert.equal(less[69].cards.length,12);assert.equal(DATA.dialogues[63].turns.length,6);assert.equal(digTalk(66),60);assert.equal(less[66].cards.length,12);assert.equal(DATA.dialogues[60].turns.length,6);assert.equal(digTalk(57),51);assert.equal(less[57].cards.length,12);assert.equal(DATA.dialogues[51].turns.length,6);assert.equal(digTalk(49),43);assert.equal(less[49].cards.length,12);assert.equal(DATA.dialogues[43].turns.length,6);assert.equal(digTalk(41),35);assert.equal(less[41].cards.length,12);assert.equal(DATA.dialogues[35].turns.length,6);assert.equal(digTalk(36),30);assert.equal(less[36].cards.length,12);assert.equal(DATA.dialogues[30].turns.length,6)
+ assert.deepEqual(ids,[12,13,14,36,41,49,57,66,69,84,85,88,91,94,97,100,103,106,109,112,115,118,121,124,127,130,133,134,135,138,141,144,147,150,153,156,159,162,165,168,171,174,177,180,183,184,185,186,187,188,189,190,191,192,195,197,200,203,206,209,212,215,218,221,224,227,230,233,236,239,242,245,248,251,254,257,260,263,266,269,272,275,278,281,284,287]);assert.equal(digTalk(165),159);assert.equal(less[165].cards.length,10);assert.equal(digTalk(69),63);assert.equal(less[69].cards.length,12);assert.equal(DATA.dialogues[63].turns.length,6);assert.equal(digTalk(66),60);assert.equal(less[66].cards.length,12);assert.equal(DATA.dialogues[60].turns.length,6);assert.equal(digTalk(57),51);assert.equal(less[57].cards.length,12);assert.equal(DATA.dialogues[51].turns.length,6);assert.equal(digTalk(49),43);assert.equal(less[49].cards.length,12);assert.equal(DATA.dialogues[43].turns.length,6);assert.equal(digTalk(41),35);assert.equal(less[41].cards.length,12);assert.equal(DATA.dialogues[35].turns.length,6);assert.equal(digTalk(36),30);assert.equal(less[36].cards.length,12);assert.equal(DATA.dialogues[30].turns.length,6)
  assert.equal(digTalk(94),88);assert.equal(less[94].cards.length,12);assert.equal(DATA.dialogues[88].turns.length,6);assert(less[94].cards.every(c=>c.protagonist==='female'));
  assert.equal(digTalk(97),91);assert.equal(less[97].cards.length,12);assert.equal(DATA.dialogues[91].turns.length,6);assert(less[97].cards.every(c=>c.protagonist==='female'));assert.equal(DATA.dialogues[91].partner,"発掘現場の担当者（架空・保存修復担当者への連絡）");
  assert.equal(digTalk(100),94);assert.equal(less[100].cards.length,12);assert.equal(DATA.dialogues[94].turns.length,6);assert(less[100].cards.every(c=>c.protagonist==='female'));assert.equal(DATA.dialogues[94].partner,"発掘チームの記録担当者（架空・日報と翌日の予定）");
@@ -5579,6 +5579,47 @@ console.log('Coptic lesson menu, listening and separate categories passed')
   digAction('digAnswer',q.correct);assert(digRun.passed);assert(digQuestion().includes(q.why));digAction('digNext')
  }
  assert.equal(digRun.right,2);assert(digQuestion().includes('2 / 3'));assert(digQuestion().includes('href="#talk/280"'));digAction('digRetry');assert.equal(digRun.right,0)
+ assert.equal(JSON.stringify(state),original)
+}
+{
+ const original=JSON.stringify(state),i=287,html=digHome()
+ assert.equal(less[i].series,'dig');assert.equal(less[i].cards.length,12);assert.equal(digTalk(i),281)
+ assert.equal(DATA.dialogues[281].turns.length,6)
+ htmlCheck(html);assert(html.includes(less[i].title))
+ for(const route of ['lesson/287/0','talk/281','diglisten/287'])assert(html.includes('href="#'+route+'"'))
+ assert(!listLessons(true).includes('lesson/287/'));assert(!copticHome().includes('lesson/287/'))
+ assert.equal(endlink(i),'dig')
+ for(const c of [...less[i].cards,...([428,429,430,431,432,433,440,441].map(k=>less[10].cards[k]))]){
+  const words=lineWords(c,'major',true).split('class="iw"').slice(1)
+  assert.equal(words.length,c.wg.length)
+  for(const cell of words){const row=['ia','ir','ik','ig'].map(cls=>cell.indexOf('class="'+cls+'"'));assert(row.every((v,j)=>v>0&&(!j||v>row[j-1])))}
+  for(const lat of [c.lat,...wordParts(c).map(w=>w.lat)])assert.equal(window.CairoAudio[lat].length,2)
+ }
+ assert.deepEqual(less[i].listen.map(q=>q.n),[3,5,9])
+ assert.deepEqual(less[i].listen.map(q=>q.answers[q.correct]),["撮影角度","右上","左右が入れ替わった"])
+ for(const [id,j] of [[i,3],[i,7],[i,9],[10,428],[10,429],[10,430],[10,431],[10,432],[10,433],[10,440],[10,441]])for(const rate of [1,0.68])assert(less[id].tip.includes('data-lat="'+less[id].cards[j].lat+'" data-rate="'+rate+'"'))
+ for(const [id,c] of [[287,{"ar":"العلامة فوق على اليمين في صورة رقم اتناشر.","lat":"il-ʕalāma fōʔ ʕala l-yimīn fi ṣūra raʔm itnāšar.","ja":"12番の写真では星印は右上です。","wg":["定・印","上","～の側に","定・右","～の中に","写真","番号","12"]}],[287,{"ar":"العلامة تحت على الشمال في صورة رقم خمستاشر.","lat":"il-ʕalāma taḥt ʕala š-šimāl fi ṣūra raʔm ḫamastāšar.","ja":"15番の写真では星印は左下です。","wg":["定・印","下","～の側に","定・左","～の中に","写真","番号","15"]}],[287,{"ar":"على اليمين، ملّي واحد؟","lat":"ʕala l-yimīn, milli wāḥid?","ja":"右側は１ミリですか。","wg":["～の側に","定・右","ミリ","１"]}],[287,{"ar":"أيوه، على اليمين في الصورة التانية.","lat":"aywa, ʕala l-yimīn fi ṣ-ṣūra t-tānya.","ja":"はい、２枚目では右です。","wg":["はい","～の側に","定・右","～の中に","定・写真","定・２番目の・女単"]}],[10,{"ar":"عندك سؤال بسّ، ولّا تحبّ نتكلّم عن البحث كمان؟","lat":"ʕandak suʔāl bass, walla tiḥibb nitkallim ʕan il-baḥs kamān?","ja":"ご質問だけですか。それとも調査のこともお話ししましょうか。","wg":["あなた男単にある","質問","だけ","それとも","望む・あなた男単","話す・私たち","～について","定・調査","～も"]}],[10,{"ar":"دلوقتي عندي سؤال بسّ.","lat":"dilwaʔti ʕandi suʔāl bass.","ja":"今は質問だけです。","wg":["今","私にある","質問","だけ"]}],[10,{"ar":"ممكن نتكلّم عن البحث كمان؟","lat":"mumkin nitkallim ʕan il-baḥs kamān?","ja":"調査についてもお話しできますか。","wg":["可能","話す・私たち","～について","定・調査","～も"]}],[10,{"ar":"ممكن نتكلّم عن البحث من غير تسجيل؟","lat":"mumkin nitkallim ʕan il-baḥs min ġēr tasgīl?","ja":"録音せずに調査の話をしてもいいですか。","wg":["可能","話す・私たち","～について","定・調査","～から","～なし","録音"]}]]){
+  const words=wordParts(c),keys=words.map(w=>w.lat).join(' ')
+  const h=less[id].tip.split(c.ja)[1].split('</details>')[0]
+  for(const rate of [1,0.68])assert(h.includes('data-sequence="'+keys+'" data-rate="'+rate+'"'))
+  const cells=h.split('class="iw"').slice(1)
+  assert.equal(cells.length,c.wg.length)
+  words.forEach((w,k)=>{
+   assert.equal(window.CairoAudio[w.lat].length,2)
+   for(const t of [w.ar,w.lat,Kana.html(w.lat),c.wg[k]])assert(cells[k].includes(t))
+  })
+ }
+ assert(less[i].tip.includes('#lesson/284/0'));assert(less[284].tip.includes('#lesson/287/0'))
+ assert(less[10].tip.includes('再連絡 ｜ 質問だけですか、相談もしますか'))
+ assert(less[i].tip.includes('data-rotate324'));assert(less[i].tip.includes('rotate(180 160 58)'));assert(less[i].tip.includes('２・２・１'));
+ page='diglisten';const h=startDigListen(i);htmlCheck(h);assert(h.includes('href="#dig"'));assert.equal(digRun.order.length,3)
+ for(const [k,q] of digRun.order.entries()){
+  const markup=digQuestion();assert(!markup.includes('class="ia"'));assert(markup.includes('data-rate="0.68"'))
+  assert(markup.includes('data-lat="'+phrase(i,q.n).lat+'"'))
+  if(!k){digAction('digAnswer',(q.correct+1)%3);assert(!digRun.passed)}
+  digAction('digAnswer',q.correct);assert(digRun.passed);assert(digQuestion().includes(q.why));digAction('digNext')
+ }
+ assert.equal(digRun.right,2);assert(digQuestion().includes('2 / 3'));assert(digQuestion().includes('href="#talk/281"'));digAction('digRetry');assert.equal(digRun.right,0)
  assert.equal(JSON.stringify(state),original)
 }
 console.log({lessons:less.length,grammar:grammar.length,chapters:chapters.length,examples:usageCards.length,words:vocab.length,topics:groups.length,forms:formCards.length,all:all.length})

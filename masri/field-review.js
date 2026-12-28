@@ -2244,4 +2244,51 @@
     choose322(10,391,'③ こちらの返事で電話をかけるのは？',[['話している相手','正解。ana は話し手、-ak は聞き手です。調査への参加は未定です。'],['調査者','相手の口から出る「私」は相手自身です。']])+
     '<p>受話器を持つ手を交替し、発信する側は胸、受ける側は耳を指します。ḥabbēt は一人称単数と二人称男性単数が同形です。次の２文目では law の直後に ana を置き、誰の希望か明示します。</p><h4>役を替えて発話する</h4><p>別の会話で、連絡方法を決める前から練習します。１文目は調査者、２文目は相手、最後の２文は調査者です。</p>'+build317(4,8,practice323)+
     '<p><a href="https://yaanieh.com/word/kallim/">電話する</a>　<a href="https://yaanieh.com/word/habb/">ḥabbēt の活用</a>　<a href="https://coelang.tufs.ac.jp/modules/ar-eg/dmod/class/ja_23_p.html">東京外国語大学の条件表現</a></p></details><p><a class="textbtn" href="#lesson/10/422">折り返しの相談を復習</a>　<a class="textbtn" href="#lesson/10/431">説明だけで終える電話</a></p><p>'+lessons[10].tip;
+
+  const practice324=[{"ar":"العلامة فوق على اليمين في صورة رقم اتناشر.","lat":"il-ʕalāma fōʔ ʕala l-yimīn fi ṣūra raʔm itnāšar.","ja":"12番の写真では星印は右上です。","wg":["定・印","上","～の側に","定・右","～の中に","写真","番号","12"]},{"ar":"العلامة تحت على الشمال في صورة رقم خمستاشر.","lat":"il-ʕalāma taḥt ʕala š-šimāl fi ṣūra raʔm ḫamastāšar.","ja":"15番の写真では星印は左下です。","wg":["定・印","下","～の側に","定・左","～の中に","写真","番号","15"]},{"ar":"على اليمين، ملّي واحد؟","lat":"ʕala l-yimīn, milli wāḥid?","ja":"右側は１ミリですか。","wg":["～の側に","定・右","ミリ","１"]},{"ar":"أيوه، على اليمين في الصورة التانية.","lat":"aywa, ʕala l-yimīn fi ṣ-ṣūra t-tānya.","ja":"はい、２枚目では右です。","wg":["はい","～の側に","定・右","～の中に","定・写真","定・２番目の・女単"]},{"ar":"عندك سؤال بسّ، ولّا تحبّ نتكلّم عن البحث كمان؟","lat":"ʕandak suʔāl bass, walla tiḥibb nitkallim ʕan il-baḥs kamān?","ja":"ご質問だけですか。それとも調査のこともお話ししましょうか。","wg":["あなた男単にある","質問","だけ","それとも","望む・あなた男単","話す・私たち","～について","定・調査","～も"]},{"ar":"دلوقتي عندي سؤال بسّ.","lat":"dilwaʔti ʕandi suʔāl bass.","ja":"今は質問だけです。","wg":["今","私にある","質問","だけ"]},{"ar":"ممكن نتكلّم عن البحث كمان؟","lat":"mumkin nitkallim ʕan il-baḥs kamān?","ja":"調査についてもお話しできますか。","wg":["可能","話す・私たち","～について","定・調査","～も"]},{"ar":"ممكن نتكلّم عن البحث من غير تسجيل؟","lat":"mumkin nitkallim ʕan il-baḥs min ġēr tasgīl?","ja":"録音せずに調査の話をしてもいいですか。","wg":["可能","話す・私たち","～について","定・調査","～から","～なし","録音"]}];
+  function plate324(second){
+    const label=second?'15番　星は左下、細い端は右':'12番　星は右上、細い端は左';
+    return '<svg role="img" aria-label="'+label+'" viewBox="0 0 320 116" style="display:block;width:100%;max-width:430px;margin:auto;background:#faf3df;border-radius:12px">'+
+      '<g transform="rotate('+(second?180:0)+' 160 58)"><path fill="#e8cca1" stroke="#a97240" d="M16 24L62 10H273L304 32V89L268 106H40L16 90Z"/>'+
+      '<path fill="#55351e" d="M65 55L160 52H255V64H160L65 61Z"/><path stroke="#00645b" stroke-width="2" d="M70 40V76M160 40V76M250 40V76"/><circle fill="none" stroke="#00645b" stroke-width="2" cx="160" cy="58" r="14"/>'+
+      '<path fill="#982d17" d="M250 14l3 9h10l-8 6 3 9-8-6-8 6 3-9-8-6h10Z"/></g></svg>';
+  }
+  function rotate324(box){
+    const b=box.querySelector("button"),aligned=b.getAttribute("aria-pressed")!=="true",svg=box.querySelector("svg");
+    svg.querySelector("g").setAttribute("transform","rotate("+(aligned?0:180)+" 160 58)");
+    svg.setAttribute("aria-label",aligned?"15番　比較用に回転。星は右上、細い端は左":"15番　星は左下、細い端は右");
+    b.setAttribute("aria-pressed",String(aligned));
+    box.querySelector("output").textContent=aligned?"比較中 ｜ 星が右上に重なります。もう一度押すと元に戻ります。":"元の15番 ｜ 星は左下です。";
+  }
+  document.addEventListener("click",e=>{
+    const button=e.target.closest("[data-rotate324]");
+    if(button)rotate324(button.closest("[data-photo324]"));
+  });
+  lessons[287].tip+='</p><details open class="detail"><summary>星を合わせて、細い端を追う</summary>'+
+   '<p>この模式図では資料片を真上から見て、カメラの向きだけを半回転させました。横線の長さは31ミリです。３本の縦線の位置で太さを比べます。図の縮尺は任意です。</p>'+
+   '<h4>12番 ｜ 基準の測定票</h4>'+plate324(false)+'<p style="text-align:center">左 1 mm　／　中央 2 mm　／　右 2 mm</p>'+
+   '<section data-photo324><h4>15番 ｜ 比較用の図</h4>'+plate324(true)+'<div class="line"><button type="button" class="soft" aria-pressed="false" data-rotate324>15番を180°回す</button> <output aria-live="polite">元の15番</output></div></section>'+
+   '<p>12番の細い端に指を置き、15番を回して同じ点を探します。もう一度回し、指でその点を追ってください。左右だけの鏡映なら、右上の星は左上に来ます。</p>'+
+   choices283('元の15番を左から読むと、太さは何ミリですか。',[['１・２・２','これは12番と、向きをそろえた比較用の図の順です。'],['２・１・２','中央の丸は回転の中心です。中央の値は２のままです。'],['２・２・１','正解。12番の左端が15番の右端です。備考には「12番は星が右上、15番は左下」と記します。']])+
+   quiz(287,3,'角度について、どこまで聞き取れますか。','角度が違うとだけ答えています。180°は図の条件です。')+
+   choose322(287,7,'元の15番で、声だけから分かるのは？',[['左側','正解。上下の情報は図を見て補います。'],['左下','星は確かに左下ですが、taḥt とは言っていません。']])+
+   quiz(287,9,'右と左を交互に指しながら復唱する','baʔa を２回、左右が入れ替わるところで言います。')+
+   '<h4>台帳を閉じて言い直す</h4><p>写真ごとに星の位置を伝え、15番の端の太さを確認します。先に声に出してから、各文を開いて逐語音声で確かめます。</p>'+build317(0,4,practice324)+
+   '</details><p><a class="textbtn" href="#diglisten/287">聞き取り３問</a>　<a class="textbtn" href="#talk/281">写真を見ながら６往復</a>　<a class="textbtn" href="#lesson/284/0">発掘85の３点測定へ</a>';
+  lessons[284].tip+='</p><p><a class="textbtn" href="#lesson/287/0">発掘86 ｜ もう１枚の写真と照合する</a>';
+  function call324(j,prompt,hint){
+    const reply={440:"では、何について話しましょうか。",429:"こんにちは。調査の説明をしましょうか。それとも質問がありますか。",431:"どうぞ。ご質問は何ですか。",433:"いいえ。録音なしでもお話しできます。"};
+    return quiz(10,j,prompt,hint).replace(lessons[10].cards[j].ja,reply[j]);
+  }
+  lessons[10].tip='前回の相談後、相手から電話がありました。質問に答えるか、調査についても話すか、今回の希望を聞きます。ノビーン語調査の連絡に使うカイロ口語の架空例です。ノビーン語の発話は含みません。</p><details open class="detail"><summary>再連絡 ｜ 質問だけですか、相談もしますか</summary>'+
+   choose322(10,428,'① 電話の第一声から分かることは？',[['調査に参加したい','参加への希望はまだ聞いていません。'],['調査の件で電話した','正解。ʕašān の後で用件の大枠を伝えています。']])+
+   call324(440,'まずは話題を自由に尋ねる','ʕan ēh と言ったら、相手の返事を待ちます。')+
+   call324(429,'希望が曖昧なときに二つの選択肢を示す','walla の前で声を上げ、後半で下げます。両方を希望する場合もあります。')+
+   choose322(10,430,'② この返事なら、次の一言は？',[['質問をどうぞ','正解。wāḥid bass で一つだけと分かります。'],['調査の説明を始めます','まず質問を聞きます。説明が必要かはその後で確かめます。']])+
+   call324(431,'相手に質問を促す','語末の -ak は男性１人への「あなたの」。')+
+   choose322(10,432,'③ 相手は何を確認していますか。',[['自分の声の録音が必要か','正解。必要性を問う lāzim に注目します。'],['録音を始めてよいと伝えている','録音への同意は得ていません。']])+
+   call324(433,'この作例では録音せず話せると答える','この後は疑問が解けたか尋ね、続けたいかを確認します。')+
+   choose322(10,441,'④ 別の返事です。何を頼んでいますか。',[['調査の開始','bass はここで依頼の範囲を絞ります。'],['調査の説明だけ','正解。説明を聞くことと参加の承諾は別です。']])+
+   '<h4>指１本の bass と、手を広げる kamān</h4><p>調査者として最初の問いを言い、次の２文では相手役になって別々の希望を伝えます。最後は録音しない条件で話せるかを尋ねます。</p>'+build317(4,8,practice324)+
+   '<p><a href="https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html">東京外国語大学の選択疑問</a>　<a href="https://yaanieh.com/word/bass/">bass の意味</a></p></details><p><a class="textbtn" href="#lesson/10/428">電話を通して復習</a>　<a class="textbtn" href="#lesson/10/434">返答後の確認へ</a></p><p>'+lessons[10].tip;
 })();
