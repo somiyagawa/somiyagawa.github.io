@@ -3709,7 +3709,7 @@ console.log('Coptic lesson menu, listening and separate categories passed')
  const original=JSON.stringify(state)
  assert.equal(digTalk(196),190);assert.equal(DATA.dialogues[190].turns.length,6);assert.deepEqual(less[196].listen.map(q=>q.answers[q.correct]),["司祭","挿入の条件","コンマ"]);for(const [id,j] of [[196,0],[196,4],[196,8],[10,153],[10,154],[10,155]])for(const rate of [1,0.68])assert(less[id].tip.includes('data-lat="'+less[id].cards[j].lat+'" data-rate="'+rate+'"'))
  const ids=digList()
- assert.deepEqual(ids,[12,13,14,36,41,49,57,66,69,84,85,88,91,94,97,100,103,106,109,112,115,118,121,124,127,130,133,134,135,138,141,144,147,150,153,156,159,162,165,168,171,174,177,180,183,184,185,186,187,188,189,190,191,192,195,197,200,203,206,209,212,215,218,221,224,227,230,233,236,239,242,245,248,251,254,257,260,263,266,269,272,275,278,281,284,287]);assert.equal(digTalk(165),159);assert.equal(less[165].cards.length,10);assert.equal(digTalk(69),63);assert.equal(less[69].cards.length,12);assert.equal(DATA.dialogues[63].turns.length,6);assert.equal(digTalk(66),60);assert.equal(less[66].cards.length,12);assert.equal(DATA.dialogues[60].turns.length,6);assert.equal(digTalk(57),51);assert.equal(less[57].cards.length,12);assert.equal(DATA.dialogues[51].turns.length,6);assert.equal(digTalk(49),43);assert.equal(less[49].cards.length,12);assert.equal(DATA.dialogues[43].turns.length,6);assert.equal(digTalk(41),35);assert.equal(less[41].cards.length,12);assert.equal(DATA.dialogues[35].turns.length,6);assert.equal(digTalk(36),30);assert.equal(less[36].cards.length,12);assert.equal(DATA.dialogues[30].turns.length,6)
+ assert.deepEqual(ids,[12,13,14,36,41,49,57,66,69,84,85,88,91,94,97,100,103,106,109,112,115,118,121,124,127,130,133,134,135,138,141,144,147,150,153,156,159,162,165,168,171,174,177,180,183,184,185,186,187,188,189,190,191,192,195,197,200,203,206,209,212,215,218,221,224,227,230,233,236,239,242,245,248,251,254,257,260,263,266,269,272,275,278,281,284,287,290]);assert.equal(digTalk(165),159);assert.equal(less[165].cards.length,10);assert.equal(digTalk(69),63);assert.equal(less[69].cards.length,12);assert.equal(DATA.dialogues[63].turns.length,6);assert.equal(digTalk(66),60);assert.equal(less[66].cards.length,12);assert.equal(DATA.dialogues[60].turns.length,6);assert.equal(digTalk(57),51);assert.equal(less[57].cards.length,12);assert.equal(DATA.dialogues[51].turns.length,6);assert.equal(digTalk(49),43);assert.equal(less[49].cards.length,12);assert.equal(DATA.dialogues[43].turns.length,6);assert.equal(digTalk(41),35);assert.equal(less[41].cards.length,12);assert.equal(DATA.dialogues[35].turns.length,6);assert.equal(digTalk(36),30);assert.equal(less[36].cards.length,12);assert.equal(DATA.dialogues[30].turns.length,6)
  assert.equal(digTalk(94),88);assert.equal(less[94].cards.length,12);assert.equal(DATA.dialogues[88].turns.length,6);assert(less[94].cards.every(c=>c.protagonist==='female'));
  assert.equal(digTalk(97),91);assert.equal(less[97].cards.length,12);assert.equal(DATA.dialogues[91].turns.length,6);assert(less[97].cards.every(c=>c.protagonist==='female'));assert.equal(DATA.dialogues[91].partner,"発掘現場の担当者（架空・保存修復担当者への連絡）");
  assert.equal(digTalk(100),94);assert.equal(less[100].cards.length,12);assert.equal(DATA.dialogues[94].turns.length,6);assert(less[100].cards.every(c=>c.protagonist==='female'));assert.equal(DATA.dialogues[94].partner,"発掘チームの記録担当者（架空・日報と翌日の予定）");
@@ -5662,7 +5662,7 @@ console.log('Coptic lesson menu, listening and separate categories passed')
  for(let i=0;i<forms.length+actor.length;i++){const h=compareForms(i);htmlCheck(h);assert(h.includes('id="formType"')&&h.includes('id="formPerson"'));}
  page='words';const wordHtml=finder();assert(wordHtml.includes('href="#plurals"')&&wordHtml.includes('href="#verbs"'));
  
- for(const [fn,count,series] of [[copticHome,103,'coptic'],[digHome,86,'dig'],[travelHome,90,'travel']]){
+ for(const [fn,count,series] of [[copticHome,103,'coptic'],[digHome,87,'dig'],[travelHome,90,'travel']]){
   const h=fn();htmlCheck(h);
   const ids=DATA.lessons.map((l,i)=>i).filter(i=>DATA.lessons[i].series===series);
   assert.equal((h.match(/data-series-item=/g)||[]).length,count);
@@ -5738,6 +5738,23 @@ console.log('Coptic lesson menu, listening and separate categories passed')
   digAction('digAnswer',q.correct);assert(digRun.passed);assert(digQuestion().includes(q.why));digAction('digNext');
  }
  assert.equal(digRun.right,2);assert(digQuestion().includes('2 / 3'));digAction('digRetry');assert.equal(digRun.right,0);assert.equal(JSON.stringify(state),saved);
+}
+
+
+{
+ const saved=JSON.stringify(state),i=290,l=less[i];assert.equal(l.series,'dig');assert.equal(l.cards.length,12);assert.equal(digTalk(i),284);assert.equal(DATA.dialogues[284].turns.length,6);
+ const html=digHome();for(const link of ['lesson/290/0','talk/284','diglisten/290'])assert(html.includes('href="#'+link+'"'));
+ assert(l.tip.includes('180度回転'));assert(l.tip.includes('★')&&l.tip.includes('△'));assert(l.tip.includes('#lesson/242/0'));assert(l.tip.includes('#lesson/287/0'));assert(less[287].tip.includes('#lesson/290/0'));
+ const ps=[{"ar":"العلامة تحت على الشمال.","lat":"il-ʕalāma taḥt ʕala š-šimāl.","ja":"印は左下です。","wg":["定・印","下","～の側に","定・左"]},{"ar":"أكتب مكان العلامة في الصورة الأصلية؟","lat":"aktib makān il-ʕalāma fi ṣ-ṣūra l-aṣliyya?","ja":"元画像での印の位置を書きますか。","wg":["書く・私","位置・～の","定・印","～の中に","定・画像","定・元の・女単"]},{"ar":"اكتب فوق على اليمين في الصورة الأصلية.","lat":"iktib fōʔ ʕala l-yimīn fi ṣ-ṣūra l-aṣliyya.","ja":"元画像では右上と書いてください。","wg":["書いて・2男単","上","～の側に","定・右","～の中に","定・画像","定・元の・女単"]},{"ar":"أكتب إنّ دي نسخة للشغل؟","lat":"aktib inn di nusḫa liš-šuġl?","ja":"これは作業用コピーだと書きますか。","wg":["書く・私","～ということ","これ・女単","写し","作業用"]},{"ar":"ممكن نقرا الملاحظة سوا؟","lat":"mumkin niʔra l-mulāḥẓa sawa?","ja":"このメモを一緒に読んでもいいですか。","wg":["可能・依頼","読む・私たち","定・メモ","一緒に"]},{"ar":"نراجع الملاحظة قبل ما أبعتها؟","lat":"nirāgiʕ il-mulāḥẓa ʔabl ma abʕatha?","ja":"メモを送る前に確認しませんか。","wg":["確認する・私たち","定・メモ","～の前","補文標識","送る・私＝それ女単を"]},{"ar":"لأ، الملاحظة بسّ.","lat":"laʔ, il-mulāḥẓa bass.","ja":"いいえ、メモだけで結構です。","wg":["いいえ","定・メモ","だけ"]},{"ar":"أبعتلك الملاحظات بالإيميل؟","lat":"abʕatlak il-mulāḥẓāt bil-īmēl?","ja":"メモをメールでお送りしましょうか。","wg":["送る・私＝あなた男単に","定・メモ・複","～で・定・メール"]}];
+ for(const [j,c] of ps.entries()){
+  const rows=wordParts(c);assert.equal(rows.length,c.wg.length);for(const w of rows)assert.equal(window.CairoAudio[w.lat].length,2);
+  const h=j<4?l.tip:less[10].tip;for(const r of [1,0.68])assert(h.includes('data-sequence="'+rows.map(w=>w.lat).join(' ')+'" data-rate="'+r+'"'));
+  const markup=h.split('<summary>'+c.ja+'</summary>')[1].split('</details>')[0],cells=markup.split('class="iw"').slice(1);assert.equal(cells.length,rows.length);
+  for(const [k,w] of rows.entries())for(const s of [w.ar,w.lat,Kana.html(w.lat),c.wg[k]])assert(cells[k].includes(s));
+ }
+ for(const j of [243,245,250,251,340,341])for(const r of [1,0.68])assert(less[10].tip.includes('data-lat="'+less[10].cards[j].lat+'" data-rate="'+r+'"'));
+ assert(less[10].tip.includes('要点メモを希望された後'));
+ assert.equal(JSON.stringify(state),saved);
 }
 
 console.log({lessons:less.length,grammar:grammar.length,chapters:chapters.length,examples:usageCards.length,words:vocab.length,topics:groups.length,forms:formCards.length,all:all.length})
