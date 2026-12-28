@@ -2210,4 +2210,38 @@
     choose322(10,437,'③ 次にすることは？',[['お礼を言って切る','正解。通話を終えます。次回の連絡も未定です。'],['次の通話を予約する','時を示す dilwaʔti は今を指します。']])+
     '<h4>電話をかけた人の役でもう一度</h4><p>録音について切り出し、いつ決めるのか聞きます。３文目だけ調査者に交替。lāzim の手前で首を横に振る動作を加えると、miš lāzim「しなくてもよい」が思い出せます。最後は相手役に戻り、自分から話を終えます。各文を開いて逐語で確認しましょう。</p>'+build317(4,8,practice322)+
     '<p><a href="https://yaanieh.com/word/fihim/">理解する</a>　<a href="https://yaanieh.com/word/arrar/">決める</a>　<a href="https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/075.html">必要とその否定</a></p></details><p><a class="textbtn" href="#lesson/10/431">電話の冒頭へ</a>　<a class="textbtn" href="#lesson/10/419">返事を保留する練習</a></p><p>'+lessons[10].tip;
+
+  // 323 • Only the reader's draft changes. Reopening starts a fresh exercise.
+  const practice323=[{"ar":"رقم المخطوطة في الفهرس اتنين وأربعين.","lat":"raʔm il-maḫṭūṭa fi l-fihris itnēn w-arbiʕīn.","ja":"写本の目録項目は42番です。","wg":["番号","定・写本","～で","定・目録","２","と・40"]},{"ar":"رقم الفهرس اتنين وأربعين، ورقم الصورة تسعة.","lat":"raʔm il-fihris itnēn w-arbiʕīn, wi-raʔm iṣ-ṣūra tisʕa.","ja":"目録番号は42、画像番号は９です。","wg":["番号","定・目録","２","と・40","そして・番号","定・画像","９"]},{"ar":"الخطّ القصير فوق السطر الخامس.","lat":"il-ḫaṭṭ il-ʔuṣayyar fōʔ is-saṭr il-ḫāmis.","ja":"短い線は５行目の上にあります。","wg":["定・線","定・短い","～の上","定・行","定・５番目"]},{"ar":"ده رقم الفهرس، مش رقم الحفظ.","lat":"da raʔm il-fihris, miš raʔm il-ḥifẓ.","ja":"これは目録の番号です。所蔵記号とは別です。","wg":["これ","番号","定・目録","否定","番号","定・保管"]},{"ar":"إنت هتكلّمني ولّا أنا أكلّمك؟","lat":"inta hatkallimni walla ana akallimak?","ja":"そちらから電話しますか、それとも私からかけましょうか。","wg":["あなた男単","未来・電話する・あなた男単・私に","それとも","私","電話する・私・あなた男単に"]},{"ar":"لو أنا حبّيت، هكلّمك.","lat":"law ana ḥabbēt, hakallimak.","ja":"私がそうしたくなったら、そちらに電話します。","wg":["もし","私","望んだ・私","未来・電話する・私・あなた男単に"]},{"ar":"حاضر، مش هتّصل بيك.","lat":"ḥāḍir, miš hattiṣil bīk.","ja":"分かりました。私からはお電話しません。","wg":["承知・男単","否定","未来・電話する・私","あなた男単に"]},{"ar":"شكرًا على وقتك، مع السلامة.","lat":"šukran ʕala waʔtak, maʕa s-salāma.","ja":"お時間をありがとうございました。さようなら。","wg":["ありがとう","～に対して","時間・あなたの男単","～とともに","定・無事"]}];
+  const slip323='<section data-slip323 style="padding:1em;background:#f7f0de;color:#332f27;border-radius:12px"><b>仮メモ　写本Ｂ</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;margin:.8em 0">'+
+    ['目録の項目','画像'].map((label,i)=>'<div style="background:#fffdf7;padding:.7em;border-radius:8px">'+label+'<div style="font-size:1.65em;font-weight:bold" data-number323>'+(i?'42':'９')+'</div></div>').join('')+
+    '</div><p>所蔵記号・葉番号　未確認<br>観察　５行目の上に短い線</p><div class="line"><button type="button" class="soft" data-slipaction323="swap">番号を入れ替える</button><button type="button" class="soft" data-slipaction323="check">照合する</button></div><output aria-live="polite"></output></section>';
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-slipaction323]');
+    if(!b)return;
+    const box=b.closest('[data-slip323]'),[cat,img]=box.querySelectorAll('[data-number323]'),out=box.querySelector('output');
+    if(b.dataset.slipaction323==='swap'){
+      [cat.textContent,img.textContent]=[img.textContent,cat.textContent];
+      out.textContent='目録の項目 '+cat.textContent+'、画像 '+img.textContent+'。欄名と一緒に声に出してから照合しましょう。';
+    }else out.textContent=cat.textContent==='42'&&img.textContent==='９'?'正解。写本Ｂを目録42番で探し、その写本の画像９番を開きます。葉番号はまだ分かりません。':'２つが逆です。目録の返事で聞こえる２と40を１つの番号にしてみましょう。';
+  });
+  lessons[286].tip+='</p><details open class="detail"><summary>写本Ｂ ｜ ２つの番号を聞いてメモを直す</summary>'+
+    '<p>目録で写本を選び、その写本の画像を開きます。本を開くしぐさの後に指でレンズの輪を作り、順番を覚えましょう。</p>'+
+    quiz(286,3,'① 目録を開く。何番の項目ですか。','２から始まる返事です。十の位は後ろにあります。')+
+    quiz(286,5,'② その写本の画像を選ぶ。何番を開きますか。','番号の前の名詞に耳を澄ませます。')+
+    '<p>③ 閲覧室の担当者が、仮メモを見てこう言いました。聞こえたとおりに直してください。</p><div class="line">'+listen321(286,11)+'</div>'+slip323+
+    choose322(286,7,'④ 同じだと確認できたのは？',[['番号','nafs の直後の名詞をもう一度聞きましょう。'],['写本','正解。１点の写本に由来する異なる番号です。']])+
+    '<h4>画像を見ずに参照先を伝える</h4><p>相手が同じ目録と画像集を見ているとします。まず目録だけ、次に画像も加えて声に出します。３文目で線の位置、最後に番号の種類を補います。各文を開くと語ごとに聞けます。</p>'+build317(0,4,practice323)+
+    '</details><p><a class="textbtn" href="#copticlisten/286">聞き取り３問</a>　<a class="textbtn" href="#talk/280">６往復でメモを直す</a>　<a class="textbtn" href="#lesson/283/0">訪問101の写本Ｂを見る</a>';
+  lessons[283].tip+='</p><p><a class="textbtn" href="#lesson/286/0">訪問102 ｜ 目録と画像を照合する</a>';
+  lessons[10].tip='電話で調査の説明を終えました。今度は相手が、連絡するかどうかを自分で決めたい場面です。会話は調査に使うカイロ口語の架空例です。ノビーン語そのものの発話は含みません。</p><details open class="detail"><summary>折り返し ｜ 誰が誰にかける？</summary>'+
+    quiz(10,422,'調査者から、返事を待つか相談を終えるか尋ねる','返事を求め続けず、ここで終える選択肢も示します。')+
+    choose322(10,423,'① どちらが選ばれましたか。',[['ここで終える','正解。nuʔaf hina が後半の選択肢です。'],['返事の期限を決める','いつまでに、という話は出ていません。']])+
+    quiz(10,424,'調査者として、こちらからはもう電話しないと応じる','相手の希望を受け止め、発信する指を止めて miš と言います。')+
+    choose322(10,425,'② 相手が続けてこう言いました。次にすることは？',[['明日こちらからかける','明日という指定はありません。'],['折り返しを予定に入れる','law が付いているので、電話が必ず来るとは限りません。'],['こちらからは連絡を控える','正解。相手の判断に委ね、連絡がなければそのまま終えます。']])+
+    quiz(10,426,'短くお礼を言って終える','相手の時間へのお礼だけを伝えます。')+
+    '<h4>別の返事と聞き比べる</h4>'+
+    choose322(10,391,'③ こちらの返事で電話をかけるのは？',[['話している相手','正解。ana は話し手、-ak は聞き手です。調査への参加は未定です。'],['調査者','相手の口から出る「私」は相手自身です。']])+
+    '<p>受話器を持つ手を交替し、発信する側は胸、受ける側は耳を指します。ḥabbēt は一人称単数と二人称男性単数が同形です。次の２文目では law の直後に ana を置き、誰の希望か明示します。</p><h4>役を替えて発話する</h4><p>別の会話で、連絡方法を決める前から練習します。１文目は調査者、２文目は相手、最後の２文は調査者です。</p>'+build317(4,8,practice323)+
+    '<p><a href="https://yaanieh.com/word/kallim/">電話する</a>　<a href="https://yaanieh.com/word/habb/">ḥabbēt の活用</a>　<a href="https://coelang.tufs.ac.jp/modules/ar-eg/dmod/class/ja_23_p.html">東京外国語大学の条件表現</a></p></details><p><a class="textbtn" href="#lesson/10/422">折り返しの相談を復習</a>　<a class="textbtn" href="#lesson/10/431">説明だけで終える電話</a></p><p>'+lessons[10].tip;
 })();
