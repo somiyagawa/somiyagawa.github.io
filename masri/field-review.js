@@ -2153,4 +2153,37 @@
     '<h4>ペンを置く練習</h4><p>１・３番は相手役、２・４番は調査者役。役を替えて２回、声に出してから逐語音声で確かめます。</p>'+build317(4,8,prompts320)+
     '<h4>断りの範囲を聞き分ける</h4><p>以下は別々の２場面。前の組は録音、後ろの組は名前に限ったやり取りです。どちらも別の記録の許可を意味しません。</p>'+recite320(4)+
     '</details><p><a class="textbtn" href="#lesson/10/458">書かずに終える６枚</a>　<a class="textbtn" href="#lesson/10/452">例を出す前の相談へ</a></p><p>'+lessons[10].tip;
+  // 321. Read positions relative to the photograph. No persistent exercise data.
+  const sentences321=[{"ar":"عرض الحتّة دي كام؟","lat":"ʕarḍ il-ḥitta di kām?","ja":"この資料片の幅はいくつですか。","wg":["幅","定-破片","この.女単","いくつ"]},{"ar":"وسمك الحتّة كام؟","lat":"wi-somk il-ḥitta kām?","ja":"では、資料片の厚さはいくつですか。","wg":["と-厚さ.連語","定-破片","いくつ"]},{"ar":"فيه فرق بين الرقمين، أراجع القياس؟","lat":"fīh farʔ bēn ir-raʔmēn, arāgiʕ il-ʔiyās?","ja":"二つの数値に差があります。測定を見直しましょうか。","wg":["ある","差","〜の間","定-数値.双数","照合する.1単","定-測定"]},{"ar":"اتأكّد من وحدة القياس الأوّل.","lat":"itʔakkid min wiḥdit il-ʔiyās il-awwil.","ja":"まず測定単位を確認してください。","wg":["確かめて・男単","～を","単位","定・測定","まず"]},{"ar":"أهلاً، تحبّ أشرح لك البحث، ولّا عندك سؤال؟","lat":"ahlan, tiḥibb ašraḥ lak il-baḥs, walla ʕandak suʔāl?","ja":"こんにちは。調査の説明をお聞きになりますか。それともご質問ですか。","wg":["こんにちは","望む・あなた男単","説明する・私","～に・あなた男単","定・調査","それとも","～にある・あなた男単","質問"]},{"ar":"ممكن نكمّل من غير تسجيل؟","lat":"mumkin nikammil min ġēr tasgīl?","ja":"録音なしで続けてもいいですか。","wg":["可能","続ける・私たち","～から","～なしで","録音"]},{"ar":"طبعًا، من غير تسجيل.","lat":"ṭabʕan, min ġēr tasgīl.","ja":"もちろん、録音なしで。","wg":["もちろん","～から","～なしで","録音"]},{"ar":"خلاص، نتكلّم وقت تاني.","lat":"ḫalāṣ, nitkallim waʔt tāni.","ja":"では、また別のときにお話ししましょう。","wg":["それでは","話す・私たち","時","別の"]}];
+  const words321=[{"ar":"عرض الخطّ كام؟","lat":"ʕarḍ il-ḫaṭṭ kām?","ja":"線の太さはいくつですか。","wg":["幅","定・線","いくつ"]},{"ar":"أقيس في النُصّ؟","lat":"aʔīs fi n-nuṣṣ?","ja":"中央で測りますか。","wg":["測る・私","～で","定・中央"]},{"ar":"عرض الخطّ على الشِّمال ملّي واحد.","lat":"ʕarḍ il-ḫaṭṭ ʕala š-šimāl milli wāḥid.","ja":"左側の線の太さは１ミリです。","wg":["幅","定・線","～側で","定・左","ミリ","１・男単"]},{"ar":"عرض القطعة خمسة سنتي.","lat":"ʕarḍ il-ʔiṭʕa ḫamsa santi.","ja":"資料片の幅は５センチです。","wg":["幅","定・資料片","５","センチ"]},{"ar":"تحبّ نتكلّم كلام عادي ولّا عن البحث؟","lat":"tiḥibb nitkallim kalām ʕādi walla ʕan il-baḥs?","ja":"雑談にしますか、それとも調査の話をしますか。","wg":["望む・あなた男単","話す・私たち","話","普通の","それとも","～について","定・調査"]},{"ar":"خلّينا نتكلّم كلام عادي بسّ.","lat":"ḫallīna nitkallim kalām ʕādi bass.","ja":"雑談だけにしましょう。","wg":["～しよう","話す・私たち","話","普通の","だけ"]},{"ar":"عندي سؤال عن البحث.","lat":"ʕandi suʔāl ʕan il-baḥs.","ja":"調査について質問があります。","wg":["私にある","質問","～について","定・調査"]},{"ar":"مش عايز نتكلّم عن البحث دلوقتي.","lat":"miš ʕāyiz nitkallim ʕan il-baḥs dilwaʔti.","ja":"今は調査の話をしたくありません。","wg":["否定","望む・男単","話す・私たち","～について","定・調査","今"]}];
+  const speak321=i=>sentences321.slice(i,i+4).map(c=>'<details class="detail"><summary>'+c.ja+'</summary>'+speakBack(c)+'</details>').join('');
+  const listen321=(i,j)=>[1,.68].map((r,k)=>'<button type="button" class="soft voice" data-act="play" data-lat="'+lessons[i].cards[j].lat+'" data-rate="'+r+'">'+(k?'低速':'聞く')+'</button>').join(' ');
+  const point321=(q,n,k)=>'<div class="line">'+listen321(284,n)+'</div>'+choices283(q,['左端側','中央','右端側'].map((s,j)=>[s,j===k?['正解。š-šimāl から始めます。','正解。nuṣṣaha の丸印が２点目です。','正解。最後は l-yimīn です。'][k]:'もう一度聞いて、š、n、y のどれが聞こえるか確かめましょう。']));
+  lessons[284].tip+='</p><details class="detail" open><summary>測定票 ｜ 横線の太さを３点で比べる</summary>'+
+   '<p>写真12番の模式図です。線を横切る３本の短い縦線が測定位置です。担当者の返事を聞いて、どこを測るか選んでください。</p>'+
+   '<svg role="img" aria-label="横線の左端側、中央、右端側に測定位置。中央に丸印。横線全長31ミリ、下の資料片全幅５センチ。" viewBox="0 0 330 170" style="display:block;width:100%;max-width:460px;margin:auto;background:#f9f2df;border-radius:12px"><path fill="#e8cca1" d="M16 45L50 35H289L314 51V114L288 132H38L16 120Z"/><path fill="#56341e" d="M71 78L165 75H259V87H165L71 84Z"/><path fill="none" stroke="#036458" stroke-width="2" d="M75 58V103M165 58V103M255 58V103"/><circle cx="165" cy="81" r="16" fill="none" stroke="#036458" stroke-width="2"/><path d="M71 45V34H259V45M16 132V143H314V132" fill="none" stroke="#763b18" stroke-width="1.5"/><g text-anchor="middle" fill="#43290f" font-size="13"><text x="165" y="22">横線の長さ　31 mm</text><text x="165" y="161">資料片の幅　5 cm</text></g></svg>'+
+   point321('① どこから始めますか。',3,0)+point321('② 印があるのはどこですか。',5,1)+point321('③ 最後はどちら側ですか。',7,2)+
+   '<p><b>測定票（架空）</b>　左端側 1 mm ／ 中央 2 mm ／ 右端側 2 mm。長さは指でなぞり、太さは指を横切らせて覚えます。</p>'+
+   choices283('両端の差として備考欄に転記するのは？',[['0 mm','中央と右端の差です。左端も確認します。'],['1 mm','正解。右端側の２ミリから左端側の１ミリを引きます。'],['19 mm','資料片の幅50ミリと線の長さ31ミリを比べています。']])+
+   quiz(284,1,'測る対象を聞き直す','ʕarḍ の対象は今指している線です。')+
+   quiz(284,9,'返事の単位を確かめる','質問に出たセンチのまま書くと10倍になります。')+
+   '<h4>日本語から測定位置を伝える</h4><p>右手で資料片全体を囲み、左手で線を指して言い分けます。声に出したら開いて、単語を順に聞きます。</p>'+build317(0,4,words321)+
+   '<h4>資料片そのものに話を戻す</h4><p>幅は表面の端から端、厚さは表から裏です。３文目と４文目は、数値が違ったときのやり取りです。</p>'+speak321(0)+
+   '</details><p><a class="textbtn" href="#diglisten/284">聞き取り３問</a>　<a class="textbtn" href="#talk/278">６往復で測定票を照合</a>　<a class="textbtn" href="#lesson/281/0">発掘84の台帳へ</a>';
+  lessons[281].tip+='</p><p><a class="textbtn" href="#lesson/284/0">発掘85 ｜ 同じ横線の太さを比べる</a>';
+  const reply321=(i,prompt,options)=>{
+    const keys=wordParts(words321[i]).map(w=>w.lat).join(' ');
+    return '<div class="line">'+[1,.68].map((r,j)=>'<button type="button" class="soft voice" data-act="play" data-sequence="'+keys+'" data-rate="'+r+'">'+(j?'低速':'返事を逐語で聞く')+'</button>').join(' ')+'</div>'+choices283(prompt,options)+build317(i,i+1,words321).replace('<summary>'+words321[i].ja+'</summary>','<summary>返事と読みを確認</summary><p>'+words321[i].ja+'</p>');
+  };
+  lessons[10].tip='別の日に相手から電話がありました。前回は希望に従って何も記録せずに終えました。今回はどんな話をしたいのか、相手に選んでもらいます。会話はカイロ口語の架空例です。調査対象のノビーン語の発話は含みません。</p><details class="detail" open><summary>再連絡 ｜ 雑談ですか、調査のご相談ですか</summary>'+
+    quiz(10,440,'調査者から、話題を決めずに尋ねる','tiḥibb は相手、nitkallim は二人。最後の ēh の後で答えを待ちます。')+
+    '<h4>選択肢を求められたら</h4><p>手のひらを一方ずつ開き、walla の前で声を上げ、後ろで下げます。逐語再生で単語を確認した後、自分の声で一息に尋ねます。</p>'+build317(4,5,words321)+
+    '<p>以下は別々の３通りの返事です。返事を聞いてから問いに答え、下の見出しを開いて読みを確認します。</p>'+
+    reply321(5,'Ａ　話したいことは？',[['調査の再開','最後の bass は直前の話題に範囲を絞ります。'],['雑談だけ','正解。質問票は閉じたままにします。']])+
+    reply321(6,'Ｂ　先に何をしますか。',[['質問を聞く','正解。質問があるという申し出です。調査参加は未定です。'],['調査を始める','suʔāl は質問です。まず相手の用件を聞きます。']])+
+    reply321(7,'Ｃ　どう応じますか。',[['今は調査の話をしない','正解。dilwaʔti は今のことです。後日の約束もまだありません。'],['次回の調査日を決める','日程の希望までは述べていません。']])+
+    quiz(10,282,'Ａの続き ｜ 書き取りと録音をどうしますか。','選択肢を分ける walla と、min ġēr の後で二つとも除外する wala を聞き分けます。')+
+    quiz(10,433,'別の返事 ｜ 録音以外のことも決まりましたか。','録音なしで話せるという返事だけです。書き取りも調査参加も許可されたとは受け取りません。')+
+    '<h4>立場を替えて発話する</h4><p>１文目は相手が調査の相談を希望した場合の問いです。２・３文目は録音なしでの会話を希望する側と受け入れる側。最後は別の機会に話そうと提案します。</p>'+speak321(4)+
+    '<p><a href="https://yaanieh.com/word/itkallim/">話す</a>　<a href="https://yaanieh.com/word/adi/">普通の</a>　<a href="https://yaanieh.com/word/bass/">～だけ</a></p></details><p><a class="textbtn" href="#lesson/10/440">話題を尋ねる</a>　<a class="textbtn" href="#lesson/10/458">前回の断りを復習</a></p><p>'+lessons[10].tip;
 })();
