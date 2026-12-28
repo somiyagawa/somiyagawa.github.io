@@ -1431,7 +1431,7 @@ assert.equal(endlink(10),'nubia')
 assert.equal(less[11].cards.length,10)
 page='field';category=-3;query='';starOnly=false
 assert.equal(filtered().length,less.filter(l=>l.series==='coptic').reduce((sum,l)=>sum+l.cards.length,0))
-category=-2;assert.equal(filtered().length,474);for(const id of [457,456,455,454,453,452,451,450,449,448,447,446,445,444,443,442,441,440,439,438,437,436,435,434,433,432,431,430,429,428,427,426,425,424,423,422,421,420,419,418,417,416,415,414,413,412,411,410,409,408,407,406,405,404,403,402,401,400,399,398,397,396,395,394,393,392,391,390,389,388,387,386,385,384,383,382,381,380,379,378,377,376,375,374,373,372,371,370,369,368,367,366,365,364,363,362,361,360,359,358,357,356,355,354,353,352,351,350,349,348,347,346,345,344,343,342,341,340,339,338,337,336,335,334,333,332,331,330,329,328,327,326,325,324,323,322,321,320,319,318,317,316,315,314,313,312,311,310,309,308,307,306,305,304,303,302,301,300,299,298,297,296,295,294,293,292,291,290,289,288,287,286,285,284,283,282,281,280,279,278,277,276,275,274,273,272,271,270,269,268,267,266,265,264,263,262,261,260,259,258,257,256,255,254,253,252,251,250,249,248,247,246,245,244,243,242,241,240,239,238,237,236,235,234,233,232,231,230,229,228,227,226,225,224,223,222,221,220,219,218,217,216,215,214,213,212,211,210,209,208,207,206,205,204,203,202,201,200,199,198,197,196,195,194,193,192,191,190,189,188,187,186,185,184,183,182,181,180,179,178,177,176,175,174,173,172,171,170,169,168,167,166,165,164,163,162,161,160,159,158,157,156,155,154,153,152,151,150,149,148,147,146,145,144,143,140,137,134,131,128,125,122,119,116,113,110,107,104,101,98,96,94,90,86,82,78,74,70,66,62,58,54,50,46,42,38,34,30,26,22,19,13])assert(filtered().some(c=>c.id==="p10-"+id))
+category=-2;assert.equal(filtered().length,480);for(const id of [463,462,461,460,459,458,457,456,455,454,453,452,451,450,449,448,447,446,445,444,443,442,441,440,439,438,437,436,435,434,433,432,431,430,429,428,427,426,425,424,423,422,421,420,419,418,417,416,415,414,413,412,411,410,409,408,407,406,405,404,403,402,401,400,399,398,397,396,395,394,393,392,391,390,389,388,387,386,385,384,383,382,381,380,379,378,377,376,375,374,373,372,371,370,369,368,367,366,365,364,363,362,361,360,359,358,357,356,355,354,353,352,351,350,349,348,347,346,345,344,343,342,341,340,339,338,337,336,335,334,333,332,331,330,329,328,327,326,325,324,323,322,321,320,319,318,317,316,315,314,313,312,311,310,309,308,307,306,305,304,303,302,301,300,299,298,297,296,295,294,293,292,291,290,289,288,287,286,285,284,283,282,281,280,279,278,277,276,275,274,273,272,271,270,269,268,267,266,265,264,263,262,261,260,259,258,257,256,255,254,253,252,251,250,249,248,247,246,245,244,243,242,241,240,239,238,237,236,235,234,233,232,231,230,229,228,227,226,225,224,223,222,221,220,219,218,217,216,215,214,213,212,211,210,209,208,207,206,205,204,203,202,201,200,199,198,197,196,195,194,193,192,191,190,189,188,187,186,185,184,183,182,181,180,179,178,177,176,175,174,173,172,171,170,169,168,167,166,165,164,163,162,161,160,159,158,157,156,155,154,153,152,151,150,149,148,147,146,145,144,143,140,137,134,131,128,125,122,119,116,113,110,107,104,101,98,96,94,90,86,82,78,74,70,66,62,58,54,50,46,42,38,34,30,26,22,19,13])assert(filtered().some(c=>c.id==="p10-"+id))
 assert.equal(JSON.stringify(state),beforeNav)
 console.log('Coptic lesson menu, listening and separate categories passed')
 {
@@ -3971,7 +3971,7 @@ console.log('Coptic lesson menu, listening and separate categories passed')
  }
  console.log('Dig 71 and Nobiin review: new audio, answers, diagram, turns, 4 rows passed')
  assert(digHome().includes('#lesson/242/0') && digHome().includes('#talk/236') && digHome().includes('#diglisten/242'))
- assert.equal(digTalk(254),248);assert.equal(DATA.dialogues[248].turns.length,6);assert.equal(less[10].cards.length,458);assert(less[254].tip.includes('写真９番のどこ'));assert(less[10].tip.includes('36–39秒'));
+ assert.equal(digTalk(254),248);assert.equal(DATA.dialogues[248].turns.length,6);assert.equal(less[10].cards.length,464);assert(less[254].tip.includes('写真９番のどこ'));assert(less[10].tip.includes('36–39秒'));
  const digHtml=digHome();htmlCheck(digHtml);assert(!digHtml.includes('教会・修道院訪問編'))
  for(const m of [0,1])for(const side of [0,1]){
   const html=digGallery(m,side);htmlCheck(html);assert(html.includes('met-09.184.'+(m?'205':'707')+'-'+(side?'b':'a')+'.jpg'))
@@ -5395,6 +5395,58 @@ console.log('Coptic lesson menu, listening and separate categories passed')
   digAction('digAnswer',q.correct);assert(digRun.passed);assert(digQuestion().includes(q.why));digAction('digNext')
  }
  assert.equal(digRun.right,2);assert(digQuestion().includes('2 / 3'));assert(digQuestion().includes('href="#talk/276"'));digAction('digRetry');assert.equal(digRun.right,0)
+ assert.equal(JSON.stringify(state),original)
+}
+{
+ const original=JSON.stringify(state),i=283,html=copticHome()
+ assert.equal(less[i].series,'coptic');assert.equal(less[i].cards.length,12);assert.equal(digTalk(i),277)
+ assert.equal(DATA.dialogues[277].turns.length,6)
+ htmlCheck(html);assert(html.includes(less[i].title))
+ for(const route of ['lesson/283/0','talk/277','copticlisten/283'])assert(html.includes('href="#'+route+'"'))
+ assert(!listLessons(true).includes('lesson/283/'));assert(!digHome().includes('lesson/283/'))
+ assert.equal(endlink(i),'coptic')
+ for(const c of [...less[i].cards,...less[10].cards.slice(458,464),...less[10].cards.filter(c=>c.lat.includes("nuʔaf"))]){
+  const words=lineWords(c,'major',true).split('class="iw"').slice(1)
+  assert.equal(words.length,c.wg.length)
+  for(const cell of words){const row=['ia','ir','ik','ig'].map(cls=>cell.indexOf('class="'+cls+'"'));assert(row.every((v,j)=>v>0&&(!j||v>row[j-1])))}
+  for(const lat of [c.lat,...wordParts(c).map(w=>w.lat)])assert.equal(window.CairoAudio[lat].length,2)
+ }
+ assert.deepEqual(less[i].listen.map(q=>q.n),[1,3,7])
+ assert.deepEqual(less[i].listen.map(q=>q.answers[q.correct]),["目録","目録にそうあると聞いた","まだ判断できない"])
+ for(const [id,j] of [[i,1],[i,3],[i,7],[10,458],[10,459],[10,460],[10,461],[10,462],[10,463]])for(const rate of [1,0.68])assert(less[id].tip.includes('data-lat="'+less[id].cards[j].lat+'" data-rate="'+rate+'"'))
+ for(const [id,c] of [[283,{"ar":"الوصف ده من الفهرس ولّا من المخطوط نفسه؟","lat":"il-waṣf da min il-fihris walla min il-maḫṭūṭ nafsu?","ja":"この記述は目録に基づきますか、それとも写本そのものに基づきますか。","wg":["定-記述","この.男","〜から","定-目録","それとも","〜から","定-写本","自身.3男単"]}],[283,{"ar":"ده من الفهرس، لسه ما شفناش الأصل.","lat":"da min il-fihris, lissa ma šufnāš il-aṣl.","ja":"目録からです。私たちはまだ原物を見ていません。","wg":["これ.男","〜から","定-目録","まだ","否定","見る.完了.1複-否定","定-原物"]}],[283,{"ar":"شفت رقم الصفحة في الصورة.","lat":"šuft raʔm iṣ-ṣafḥa fi ṣ-ṣūra.","ja":"画像でページ番号を見ました。","wg":["見た・私","番号","定・ページ","～で","定・画像"]}],[283,{"ar":"أكتب التعليق في خانة تانية ولّا مع النصّ؟","lat":"aktib it-taʕlīʔ fi ḫāna tānya walla maʕ in-naṣṣ?","ja":"注釈は別の欄に書きますか、それとも本文と一緒に書きますか。","wg":["書く・私","定・注釈","～に","欄","別の・女単","それとも","～と","定・本文"]}],[10,{"ar":"لأ، بلاش تسجيل.","lat":"laʔ, balāš tasgīl.","ja":"いいえ、録音はやめてください。","wg":["いいえ","やめよう","録音"]}],[10,{"ar":"حاضر، مش هسجّل.","lat":"ḥāḍir, miš hasaggil.","ja":"承知しました。録音しません。","wg":["承知した","否定","未来・録音する・私"]}],[10,{"ar":"ما تكتبش الاسم.","lat":"ma tiktibš il-ism.","ja":"名前は書かないでください。","wg":["否定","書く・あなた男単・否定","定・名前"]}],[10,{"ar":"مش هكتب الاسم.","lat":"miš haktib il-ism.","ja":"名前は書きません。","wg":["否定","未来・書く・私","定・名前"]}]]){
+  const words=wordParts(c),keys=words.map(w=>w.lat).join(' ')
+  const h=less[id].tip.split('<summary>'+c.ja+'</summary>')[1].split('</details>')[0]
+  for(const rate of [1,0.68])for(const attr of ['data-sequence="'+keys+'"','data-lat="'+c.lat+'"'])assert(h.includes(attr+' data-rate="'+rate+'"'))
+  assert.equal(window.CairoAudio[c.lat].length,2)
+  const cells=h.split('class="iw"').slice(1)
+  assert.equal(cells.length,c.wg.length)
+  words.forEach((w,k)=>{
+   assert.equal(window.CairoAudio[w.lat].length,2)
+   for(const t of [w.ar,w.lat,Kana.html(w.lat),c.wg[k]])assert(cells[k].includes(t))
+  })
+ }
+ for(const [id,c] of [[283,{"ar":"الكلام ده من الفهرس.","lat":"il-kalām da min il-fihris.","ja":"この文言は目録から引きました。","wg":["定・文言","この・男単","～から","定・目録"]}],[283,{"ar":"أنا شايف خطّ في الصورة.","lat":"ana šāyif ḫaṭṭ fi ṣ-ṣūra.","ja":"私には画像に線が見えます。","wg":["私","見えている・男単","線","～に","定・画像"]}],[283,{"ar":"الخطّ ده من النصّ ولّا لأ؟","lat":"il-ḫaṭṭ da min in-naṣṣ walla laʔ?","ja":"この線は本文に属しますか、違いますか。","wg":["定・線","この・男単","～の","定・本文","それとも","いいえ"]}],[283,{"ar":"أكتب مصدر المعلومة فين؟","lat":"aktib maṣdar il-maʕlūma fēn?","ja":"情報の出所はどこに書きますか。","wg":["書く・私","出所","定・情報","どこ"]}],[10,{"ar":"بلاش كتابة، لو سمحت.","lat":"balāš kitāba, law samaḥt.","ja":"書き取らないでください。","wg":["やめて","書くこと","もし","許した・あなた男単"]}],[10,{"ar":"حاضر، مش هكتب حاجة.","lat":"ḥāḍir, miš haktib ḥāga.","ja":"承知しました。何も書き留めません。","wg":["承知した","否定","未来・書く・私","何か"]}],[10,{"ar":"بلاش كتابة ولا تسجيل.","lat":"balāš kitāba wala tasgīl.","ja":"書き取りも録音もやめてください。","wg":["やめて","書くこと","～もなし","録音"]}],[10,{"ar":"هنوقّف هنا، شكرًا ليك.","lat":"hanwaʔʔaf hina, šukran līk.","ja":"ここで止めます。ありがとうございます。","wg":["未来・止める・私たち","ここで","ありがとう","あなたに・男単"]}]]){
+  const words=wordParts(c),keys=words.map(w=>w.lat).join(' ')
+  const h=less[id].tip.split('<summary>'+c.ja+'</summary>')[1].split('</details>')[0]
+  for(const rate of [1,0.68])assert(h.includes('data-sequence="'+keys+'" data-rate="'+rate+'"'))
+  const cells=h.split('class="iw"').slice(1)
+  assert.equal(cells.length,c.wg.length)
+  words.forEach((w,k)=>{
+   assert.equal(window.CairoAudio[w.lat].length,2)
+   for(const t of [w.ar,w.lat,Kana.html(w.lat),c.wg[k]])assert(cells[k].includes(t))
+  })
+ }
+ assert(less[i].tip.includes('３枚のメモに出所を付ける'));assert(less[10].tip.includes('書かずに終える６枚'))
+ assert(less[i].tip.includes('#lesson/280/0'))
+ page='copticlisten';const h=startDigListen(i);htmlCheck(h);assert(h.includes('href="#coptic"'));assert.equal(digRun.order.length,3)
+ for(const [k,q] of digRun.order.entries()){
+  const markup=digQuestion();assert(!markup.includes('class="ia"'));assert(markup.includes('data-rate="0.68"'))
+  assert(markup.includes('data-lat="'+phrase(i,q.n).lat+'"'))
+  if(!k){digAction('digAnswer',(q.correct+1)%3);assert(!digRun.passed)}
+  digAction('digAnswer',q.correct);assert(digRun.passed);assert(digQuestion().includes(q.why));digAction('digNext')
+ }
+ assert.equal(digRun.right,2);assert(digQuestion().includes('2 / 3'));assert(digQuestion().includes('href="#talk/277"'));digAction('digRetry');assert.equal(digRun.right,0)
  assert.equal(JSON.stringify(state),original)
 }
 console.log({lessons:less.length,grammar:grammar.length,chapters:chapters.length,examples:usageCards.length,words:vocab.length,topics:groups.length,forms:formCards.length,all:all.length})
