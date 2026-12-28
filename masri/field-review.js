@@ -2467,4 +2467,28 @@
    quiz(10,427,'⑥ 別れの挨拶を聞く。','maʕa s-salāma で相談を終了。')+
    '<h4>発話｜取りやめを受け入れ、連絡を終える</h4><p>メモ不要・電話しない・メッセージを送らない・お礼、の順で自分で答えてから逐語連続音声で確認します。</p>'+build317(4,8,practice333)+
    '<p><a href="https://yaanieh.com/word/balash/">取りやめる</a>　<a href="https://yaanieh.com/word/ittasal/">電話する</a>　<a href="https://yaanieh.com/word/tani/">再び</a></p><p><a class="textbtn" href="#lesson/10/459">取り消し</a>　<a class="textbtn" href="#lesson/10/424">再連絡なし</a>　<a class="textbtn" href="#lesson/10/426">お礼</a></p></details><p>'+lessons[10].tip;
+  // 334: separate claims, their evidence, and an unverified shelfmark.
+  const practice334=[{"ar":"مصدر الرقم إيه؟","lat":"maṣdar ir-raʔm ēh?","ja":"番号の出典は何ですか。","wg":["出典","定・番号","何"]},{"ar":"الرقم في السجل؟","lat":"ir-raʔm fi s-sigill?","ja":"番号は台帳にありますか。","wg":["定・番号","～に","定・台帳"]},{"ar":"رقم الحفظ لسه مش أكيد.","lat":"raʔm il-ḥifẓ lissa miš akīd.","ja":"所蔵記号はまだ確かではありません。","wg":["番号","定・保管","まだ","否定","確かな"]},{"ar":"أكتب المصدر؟","lat":"aktib il-maṣdar?","ja":"出典を書けばいいですか。","wg":["書く・私","定・出典"]},{"ar":"عندي سؤال عن البحث.","lat":"ʕandi suʔāl ʕan il-baḥs.","ja":"研究について質問があります。","wg":["私にある","質問","～について","定・研究"]},{"ar":"ممكن أشرح لحضرتك؟","lat":"mumkin ašraḥ li-ḥaḍritak?","ja":"ご説明してもよろしいですか。","wg":["可能","説明する・私","～へ・あなた敬称"]},{"ar":"من غير تسجيل.","lat":"min ġēr tasgīl.","ja":"録音なしで。","wg":["～から","～なし","録音"]},{"ar":"نقفل دلوقتي؟","lat":"niʔfil dilwaʔti?","ja":"今ここで電話を切りましょうか。","wg":["閉じる・私たち","今"]}];
+  lessons[295].tip+='</p><details class="detail" open><summary>写本Ｂ｜返答・台帳・画像の出典を分ける</summary><p>架空の引継ぎメモ。番号が異なるという返答だけでは、どの番号が現行所蔵記号か分からない。原本は未見。</p><table style="border-collapse:collapse;width:100%;max-width:34rem"><thead><tr><th>記録欄</th><th>値・根拠</th></tr></thead><tbody><tr><td>目録項目</td><td>42：前回の目録と今回の返答</td></tr><tr><td>画像</td><td>9：前回の画像照合</td></tr><tr><td>所蔵記号</td><td>保留：台帳の番号の意味・資料との対応が未確認</td></tr></tbody></table>'+
+   quiz(295,1,'① 何が欠けていた？','raʔm il-maḫṭūṭa。必要な写本番号がない。')+
+   quiz(295,3,'② 返答の番号情報の根拠は？','min sigill maktabit id-dēr。台帳という情報源を記録する。')+
+   quiz(295,4,'③ 目録にある番号と同じかを尋ねる。','nafs ir-raʔm illi fi l-fihris。')+
+   choose322(295,5,'④ 番号が違う場合は？',[['番号の種類と対応を確認する','正解。所蔵記号の欄は保留。'],['新しい数を所蔵記号にする','番号の意味が未確認なので断定しない。']])+
+   quiz(295,9,'⑤ 確定した？','lissa miš mitʔakkidīn。まだ確信していない。')+
+   quiz(295,11,'⑥ 何を記録する？','maṣdar kull maʕlūma。情報ごとに出典を添える。')+
+   '<h4>能動発話｜出典・番号・確信度を区別</h4><p>自分で発話してから、既存カイロ口語の単語音声を順に再生して確認します。新しい自然な通し音声ではありません。</p>'+build317(0,4,practice334)+
+   '</details><p><a class="textbtn" href="#copticlisten/295">聞き取り３問</a>　<a class="textbtn" href="#talk/289">６往復の会話</a>　<a class="textbtn" href="#lesson/292/0">訪問104｜引継ぎへ</a>';
+  lessons[292].tip+='</p><p><a class="textbtn" href="#lesson/295/0">訪問105｜返答の出典と確定・保留</a>';
+  lessons[10].cards[430].note+=' 控えの受け取りを取りやめた後でも、相手が自ら質問を始めた場合の発話。控え・録音の再承諾とは別。';
+  lessons[10].cards[433].note+=' 録音せず質問に答える選択肢を明示。調査協力の再開を前提にしない。';
+  lessons[10].cards[437].note+=' 相手が通話終了を希望したらそのまま終える。こちらから再連絡しない。';
+  lessons[10].tip='</p><details class="detail" open><summary>要点メモの取り消し後｜相手から新しい質問があったとき</summary><p>架空のノビーン語調査の媒介語であるカイロ口語。相手が自ら電話をかけ、調査について一つ質問したときだけ答える。控えの受け取り・録音・調査参加・公開の意思が戻ったとはみなさない。質問がなければ再連絡しない。相手の終了希望を尊重し、ノビーン語の形や個人の記録は扱わない。</p>'+
+   quiz(10,430,'① 相手は何を申し出ましたか。','suʔāl wāḥid bass は一つだけの質問。')+
+   quiz(10,431,'② どんな質問か尋ねる。','suʔālak ēh。-ak は男性単数の相手。')+
+   quiz(10,432,'③ 録音する必要があるか？','lāzim asaggil ṣōti。')+
+   quiz(10,433,'④ 録音なしで話せると答える。','min ġēr tasgīl は録音なし。')+
+   quiz(10,434,'⑤ 質問に答えられたかを確認。','kida gawibt ʕala suʔālak?')+
+   quiz(10,437,'⑥ 終了を希望されたら？','niʔfil dilwaʔti。希望通りに終える。')+
+   '<h4>発話｜質問への返答だけを行う</h4><p>質問を受け、説明してよいか尋ね、録音なしを明示、終話を確認する。逐語連続音声で確認します。</p>'+build317(4,8,practice334)+
+   '<p><a href="https://yaanieh.com/word/sual/">質問</a>　<a href="https://yaanieh.com/word/sharah/">説明する</a>　<a href="https://yaanieh.com/word/radd/">答える</a></p><p><a class="textbtn" href="#lesson/10/430">質問</a>　<a class="textbtn" href="#lesson/10/433">録音なし</a>　<a class="textbtn" href="#lesson/10/437">終話</a></p></details><p>'+lessons[10].tip;
 })();
