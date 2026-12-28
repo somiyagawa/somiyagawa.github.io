@@ -18,3 +18,13 @@
 @media(max-width:680px){.series-controls{grid-template-columns:1fr 1fr;gap:8px}.series-controls label:first-child{grid-column:1/-1}.series-controls [role=status]{justify-self:end}}
 
 .ref-field{border-top:1px solid var(--border);padding:12px 0}.ref-utterance{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;direction:rtl;justify-content:flex-start}.ref-utterance .ref-form{direction:ltr;min-width:70px;max-width:100%}.ref-field>p{margin:8px 0 0}
+
+/* Participles: selected paradigm first, expanded comparison and listening on demand. */
+.ref-participles h3{margin-top:20px}
+.ref-part-row{border-top:1px solid var(--border);padding:12px 0 2px;min-width:0}
+.ref-part-name b{color:var(--teal);font-size:1rem}.ref-part-name p{margin:5px 0 0;font-size:.9rem}
+.ref-part-exercises{margin-bottom:18px;padding:16px 18px}
+.ref-part-exercises>summary{font-size:1.05rem;font-weight:700;color:var(--teal);cursor:pointer;min-height:36px;align-content:center}
+.ref-part-exercises h3{font-size:1rem;margin:8px 0}
+.ref-listen-audio{gap:8px;margin:8px 0}.ref-listen-audio .ref-play{min-height:44px}
+@media(max-width:420px){.ref-participles .ref-three{grid-template-columns:1fr}.ref-part-row .ref-form{padding:4px}.ref-part-exercises{padding:14px}}

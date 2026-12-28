@@ -2338,6 +2338,7 @@ function play(b,preview=false){
   used=true;clearTimeout(speechTimer);
   if(liveClip){liveClip.onerror=liveClip.onended=liveClip.onplaying=null;liveClip.pause()}
   if(recorded){done();toast('実録音を再生できませんでした。もう一度お試しください。');return}
+  if(b.dataset.cairoOnly==='1'){done();toast('カイロ口語の音声を再生できません。通信状態を確認してください。');return}
   toast('音声を読み込めないため、翻字から作る簡易音でリズムを示します。');
   window.masriRhythm.play(lat,rate).then(done).catch(()=>{if(key===seq){done();toast('再生できません。通信と端末の音声設定を確認してください。')}})
  }
