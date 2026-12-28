@@ -1431,7 +1431,7 @@ assert.equal(endlink(10),'nubia')
 assert.equal(less[11].cards.length,10)
 page='field';category=-3;query='';starOnly=false
 assert.equal(filtered().length,less.filter(l=>l.series==='coptic').reduce((sum,l)=>sum+l.cards.length,0))
-category=-2;assert.equal(filtered().length,432);for(const id of [415,414,413,412,411,410,409,408,407,406,405,404,403,402,401,400,399,398,397,396,395,394,393,392,391,390,389,388,387,386,385,384,383,382,381,380,379,378,377,376,375,374,373,372,371,370,369,368,367,366,365,364,363,362,361,360,359,358,357,356,355,354,353,352,351,350,349,348,347,346,345,344,343,342,341,340,339,338,337,336,335,334,333,332,331,330,329,328,327,326,325,324,323,322,321,320,319,318,317,316,315,314,313,312,311,310,309,308,307,306,305,304,303,302,301,300,299,298,297,296,295,294,293,292,291,290,289,288,287,286,285,284,283,282,281,280,279,278,277,276,275,274,273,272,271,270,269,268,267,266,265,264,263,262,261,260,259,258,257,256,255,254,253,252,251,250,249,248,247,246,245,244,243,242,241,240,239,238,237,236,235,234,233,232,231,230,229,228,227,226,225,224,223,222,221,220,219,218,217,216,215,214,213,212,211,210,209,208,207,206,205,204,203,202,201,200,199,198,197,196,195,194,193,192,191,190,189,188,187,186,185,184,183,182,181,180,179,178,177,176,175,174,173,172,171,170,169,168,167,166,165,164,163,162,161,160,159,158,157,156,155,154,153,152,151,150,149,148,147,146,145,144,143,140,137,134,131,128,125,122,119,116,113,110,107,104,101,98,96,94,90,86,82,78,74,70,66,62,58,54,50,46,42,38,34,30,26,22,19,13])assert(filtered().some(c=>c.id==="p10-"+id))
+category=-2;assert.equal(filtered().length,438);for(const id of [421,420,419,418,417,416,415,414,413,412,411,410,409,408,407,406,405,404,403,402,401,400,399,398,397,396,395,394,393,392,391,390,389,388,387,386,385,384,383,382,381,380,379,378,377,376,375,374,373,372,371,370,369,368,367,366,365,364,363,362,361,360,359,358,357,356,355,354,353,352,351,350,349,348,347,346,345,344,343,342,341,340,339,338,337,336,335,334,333,332,331,330,329,328,327,326,325,324,323,322,321,320,319,318,317,316,315,314,313,312,311,310,309,308,307,306,305,304,303,302,301,300,299,298,297,296,295,294,293,292,291,290,289,288,287,286,285,284,283,282,281,280,279,278,277,276,275,274,273,272,271,270,269,268,267,266,265,264,263,262,261,260,259,258,257,256,255,254,253,252,251,250,249,248,247,246,245,244,243,242,241,240,239,238,237,236,235,234,233,232,231,230,229,228,227,226,225,224,223,222,221,220,219,218,217,216,215,214,213,212,211,210,209,208,207,206,205,204,203,202,201,200,199,198,197,196,195,194,193,192,191,190,189,188,187,186,185,184,183,182,181,180,179,178,177,176,175,174,173,172,171,170,169,168,167,166,165,164,163,162,161,160,159,158,157,156,155,154,153,152,151,150,149,148,147,146,145,144,143,140,137,134,131,128,125,122,119,116,113,110,107,104,101,98,96,94,90,86,82,78,74,70,66,62,58,54,50,46,42,38,34,30,26,22,19,13])assert(filtered().some(c=>c.id==="p10-"+id))
 assert.equal(JSON.stringify(state),beforeNav)
 console.log('Coptic lesson menu, listening and separate categories passed')
 {
@@ -3971,7 +3971,7 @@ console.log('Coptic lesson menu, listening and separate categories passed')
  }
  console.log('Dig 71 and Nobiin review: new audio, answers, diagram, turns, 4 rows passed')
  assert(digHome().includes('#lesson/242/0') && digHome().includes('#talk/236') && digHome().includes('#diglisten/242'))
- assert.equal(digTalk(254),248);assert.equal(DATA.dialogues[248].turns.length,6);assert.equal(less[10].cards.length,416);assert(less[254].tip.includes('写真９番のどこ'));assert(less[10].tip.includes('36–39秒'));
+ assert.equal(digTalk(254),248);assert.equal(DATA.dialogues[248].turns.length,6);assert.equal(less[10].cards.length,422);assert(less[254].tip.includes('写真９番のどこ'));assert(less[10].tip.includes('36–39秒'));
  const digHtml=digHome();htmlCheck(digHtml);assert(!digHtml.includes('教会・修道院訪問編'))
  for(const m of [0,1])for(const side of [0,1]){
   const html=digGallery(m,side);htmlCheck(html);assert(html.includes('met-09.184.'+(m?'205':'707')+'-'+(side?'b':'a')+'.jpg'))
@@ -4004,10 +4004,10 @@ console.log('Coptic lesson menu, listening and separate categories passed')
 }
 {
  const original=JSON.stringify(state),ids=travelList(),html=travelHome()
- assert.deepEqual(ids,[38,39,40,42,44,45,47,48,50,52,54,56,58,60,62,63,65,68,70,71,73,75,77,79,81,83,87,90,93,96,99,102,105,108,111,114,117,120,123,126,129,132,137,140,143,146,149,152,155,158,161,164,167,170,173,176,179,182,194,198,201,204,207,210,213,216,219,222,225,228,231,234,237,240,243,246,249,252,255,258,261,264,267,270,273]);const began=state.began;state.began=day();assert(home().includes('href="#travel"'));if(began===undefined)delete state.began;else state.began=began;htmlCheck(html)
- page='field';category=-5;query='';starOnly=false;assert.equal(filtered().length,1014);assert(filtered().every(c=>less[c.group].series==='travel'))
+ assert.deepEqual(ids,[38,39,40,42,44,45,47,48,50,52,54,56,58,60,62,63,65,68,70,71,73,75,77,79,81,83,87,90,93,96,99,102,105,108,111,114,117,120,123,126,129,132,137,140,143,146,149,152,155,158,161,164,167,170,173,176,179,182,194,198,201,204,207,210,213,216,219,222,225,228,231,234,237,240,243,246,249,252,255,258,261,264,267,270,273,276]);const began=state.began;state.began=day();assert(home().includes('href="#travel"'));if(began===undefined)delete state.began;else state.began=began;htmlCheck(html)
+ page='field';category=-5;query='';starOnly=false;assert.equal(filtered().length,1026);assert(filtered().every(c=>less[c.group].series==='travel'))
  for(const [k,i] of ids.entries()){
-  const talk=[32,33,34,36,38,39,41,42,44,46,48,50,52,54,56,57,59,62,64,65,67,69,71,73,75,77,81,84,87,90,93,96,99,102,105,108,111,114,117,120,123,126,131,134,137,140,143,146,149,152,155,158,161,164,167,170,173,176,188,192,195,198,201,204,207,210,213,216,219,222,225,228,231,234,237,240,243,246,249,252,255,258,261,264,267][k],turns=k>=3?6:5;assert.equal(less[i].cards.length,2*turns);assert.equal(digTalk(i),talk);assert.equal(DATA.dialogues[talk].turns.length,turns)
+  const talk=[32,33,34,36,38,39,41,42,44,46,48,50,52,54,56,57,59,62,64,65,67,69,71,73,75,77,81,84,87,90,93,96,99,102,105,108,111,114,117,120,123,126,131,134,137,140,143,146,149,152,155,158,161,164,167,170,173,176,188,192,195,198,201,204,207,210,213,216,219,222,225,228,231,234,237,240,243,246,249,252,255,258,261,264,267,270][k],turns=k>=3?6:5;assert.equal(less[i].cards.length,2*turns);assert.equal(digTalk(i),talk);assert.equal(DATA.dialogues[talk].turns.length,turns)
   for(const route of ['lesson/'+i+'/0','talk/'+talk,'travellisten/'+i])assert(html.includes('href="#'+route+'"'))
   if(i===258){
    assert.equal(talk,252);assert(html.includes(less[i].title))
@@ -5075,6 +5075,47 @@ console.log('Coptic lesson menu, listening and separate categories passed')
   digAction('digAnswer',q.correct);assert(digRun.passed);assert(digQuestion().includes(q.why));digAction('digNext')
  }
  assert.equal(digRun.right,2);assert(digQuestion().includes('2 / 3'));assert(digQuestion().includes('href="#talk/269"'));digAction('digRetry');assert.equal(digRun.right,0)
+ assert.equal(JSON.stringify(state),original)
+}
+{
+ const original=JSON.stringify(state),i=276,html=travelHome()
+ assert.equal(less[i].series,'travel');assert.equal(less[i].cards.length,12);assert.equal(digTalk(i),270)
+ assert.equal(DATA.dialogues[270].turns.length,6)
+ htmlCheck(html);assert(html.includes(less[i].title))
+ for(const route of ['lesson/276/0','talk/270','travellisten/276'])assert(html.includes('href="#'+route+'"'))
+ assert(!listLessons(true).includes('lesson/276/'));assert(!copticHome().includes('lesson/276/'))
+ assert.equal(endlink(i),'travel')
+ for(const c of [...less[i].cards,...less[10].cards.slice(416,422)]){
+  const words=lineWords(c,'major',true).split('class="iw"').slice(1)
+  assert.equal(words.length,c.wg.length)
+  for(const cell of words){const row=['ia','ir','ik','ig'].map(cls=>cell.indexOf('class="'+cls+'"'));assert(row.every((v,j)=>v>0&&(!j||v>row[j-1])))}
+  for(const lat of [c.lat,...wordParts(c).map(w=>w.lat)])assert.equal(window.CairoAudio[lat].length,2)
+ }
+ assert.deepEqual(less[i].listen.map(q=>q.n),[3,7,9])
+ assert.deepEqual(less[i].listen.map(q=>q.answers[q.correct]),["市場の前","市場の向かい","銀行の前"])
+ for(const [id,j] of [[i,3],[i,7],[i,9],[10,416],[10,417],[10,418],[10,419],[10,420],[10,421]])for(const rate of [1,0.68])assert(less[id].tip.includes('data-lat="'+less[id].cards[j].lat+'" data-rate="'+rate+'"'))
+ for(const [id,c] of [[276,{"ar":"هتنزل فين في إدفو؟","lat":"hatinzil fēn fi idfu?","ja":"エドフでどこで降りる予定ですか。","wg":["未来・降りる・あなた男単","どこ","～で","エドフ"]}],[276,{"ar":"هركب من قدّام الصيدلية.","lat":"harkab min ʔuddām iṣ-ṣaydaliyya.","ja":"薬局の前から乗る予定です。","wg":["未来・乗る・私","～から","～の前","定・薬局"]}],[276,{"ar":"البنك قصاد الصيدلية؟","lat":"il-bank ʔuṣād iṣ-ṣaydaliyya?","ja":"銀行は薬局の向かいですか。","wg":["定・銀行","～の向かい","定・薬局"]}],[276,{"ar":"لأ، البنك جنب الصيدلية.","lat":"laʔ, il-bank gamb iṣ-ṣaydaliyya.","ja":"いいえ、銀行は薬局の隣です。","wg":["いいえ","定・銀行","～の隣","定・薬局"]}],[10,{"ar":"ممكن أشرح الفكرة؟","lat":"mumkin ašraḥ il-fikra?","ja":"考えていることを説明してもいいですか。","wg":["可能","説明する・私","定・考え"]}],[10,{"ar":"مش لازم تردّ دلوقتي.","lat":"miš lāzim tirudd dilwaʔti.","ja":"今すぐ答える必要はありません。","wg":["否定","必要","返事する・あなた男単","今"]}],[10,{"ar":"ممكن أفكّر شوية؟","lat":"mumkin afakkar šuwayya?","ja":"少し考えてもいいですか。","wg":["可能","考える・私","少し"]}],[10,{"ar":"شكراً على وقتك.","lat":"šukran ʕala waʔtak.","ja":"お時間をありがとうございました。","wg":["ありがとう","～に対して","時間＝あなたの・男単"]}]]){
+  const words=wordParts(c),keys=words.map(w=>w.lat).join(' ')
+  const h=less[id].tip.split('<summary>'+c.ja+'</summary>')[1].split('</details>')[0]
+  for(const rate of [1,0.68])for(const attr of ['data-sequence="'+keys+'"','data-lat="'+c.lat+'"'])assert(h.includes(attr+' data-rate="'+rate+'"'))
+  assert.equal(window.CairoAudio[c.lat].length,2)
+  const cells=h.split('class="iw"').slice(1)
+  assert.equal(cells.length,c.wg.length)
+  words.forEach((w,k)=>{
+   assert.equal(window.CairoAudio[w.lat].length,2)
+   for(const t of [w.ar,w.lat,Kana.html(w.lat),c.wg[k]])assert(cells[k].includes(t))
+  })
+ }
+ assert(less[i].tip.includes('乗り継ぎメモ'));assert(less[10].tip.includes('訪問目的の６枚'))
+ assert(less[i].tip.includes('#lesson/273/0'))
+ page='travellisten';const h=startDigListen(i);htmlCheck(h);assert(h.includes('href="#travel"'));assert.equal(digRun.order.length,3)
+ for(const [k,q] of digRun.order.entries()){
+  const markup=digQuestion();assert(!markup.includes('class="ia"'));assert(markup.includes('data-rate="0.68"'))
+  assert(markup.includes('data-lat="'+phrase(i,q.n).lat+'"'))
+  if(!k){digAction('digAnswer',(q.correct+1)%3);assert(!digRun.passed)}
+  digAction('digAnswer',q.correct);assert(digRun.passed);assert(digQuestion().includes(q.why));digAction('digNext')
+ }
+ assert.equal(digRun.right,2);assert(digQuestion().includes('2 / 3'));assert(digQuestion().includes('href="#talk/270"'));digAction('digRetry');assert.equal(digRun.right,0)
  assert.equal(JSON.stringify(state),original)
 }
 console.log({lessons:less.length,grammar:grammar.length,chapters:chapters.length,examples:usageCards.length,words:vocab.length,topics:groups.length,forms:formCards.length,all:all.length})
