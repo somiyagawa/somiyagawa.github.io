@@ -24805,5 +24805,310 @@
         "why": "ma timsaḥš は消さないで。次に iktib で書くように言い、gambu で位置を指定します。"
       }
     ]
+  },
+  {
+    "series": "dig",
+    "title": "32ミリと31ミリ｜誰が何で測った？",
+    "goal": "写真12番の横線について、現物で測った２回の値を読み返し、それぞれの測定者と道具を書き添える。",
+    "pattern": "mīn ʔās? ／ ʔist bi-ēh? ／ ana ʔist liwaḥdi ／ iḥna ʔisna sawa",
+    "tip": "発掘82のノートを開き、左に前回、右に今回の欄を作ります。読むのは現物の値だけ。写真の目盛りから見積もった約３センチは別のメモに残します。",
+    "partner": "２回とも測定に加わった男性担当者（架空）",
+    "scene": "横線の両端を確かめた後、調査者が担当者と記録を照合します。資料、道具、数値、会話はすべてカイロ口語の教材用作例です。",
+    "focus": "awwil marra（初回）・mīn ʔās（誰が測った）・ʔist（私／あなたが測った）・liwaḥdi（一人で）・bi-ēh（何で）・bi-l-maṣṭara（定規で）・ʔisna（私たちが測った）・sawa（一緒に）・istaʕmilna（使った）・nafs（同じ）・ism mīn（誰の名前）・gamb（横に）",
+    "sources": [
+      [
+        "https://yaanieh.com/word/aas/",
+        "Yaani Eh｜測る・過去の人称変化"
+      ],
+      [
+        "https://yaanieh.com/word/mastara/",
+        "Yaani Eh｜定規・強調音"
+      ],
+      [
+        "https://yaanieh.com/word/liwahdi/",
+        "Yaani Eh｜自分一人で"
+      ],
+      [
+        "https://yaanieh.com/word/sawa/",
+        "Yaani Eh｜一緒に"
+      ],
+      [
+        "https://yaanieh.com/word/istaamil/",
+        "Yaani Eh｜使う"
+      ],
+      [
+        "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html",
+        "東京外国語大学｜疑問詞と選択疑問"
+      ],
+      [
+        "https://collectionstrust.org.uk/resource/dimension-value/",
+        "Collections Trust｜寸法の数値"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "المرّة اللي فاتت، اتنين وتلاتين ملّي؟",
+        "lat": "il-marra lli fātit, itnēn wi-talatīn milli?",
+        "ja": "前回は32ミリですね。",
+        "wg": [
+          "定・回",
+          "関係詞",
+          "過ぎた・女単",
+          "２",
+          "と・30",
+          "ミリ"
+        ],
+        "gloss": "定・回 / 関係詞 / 過ぎた・女単 / ２ / と・30 / ミリ",
+        "memo": "左の欄を指し、指を２本立てます。",
+        "note": "fātit の主語は女性名詞 marra。数は一の位から読みます。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، والمرّة دي واحد وتلاتين ملّي.",
+        "lat": "aywa, wi-l-marra di wāḥid wi-talatīn milli.",
+        "ja": "ええ、今回は31ミリです。",
+        "wg": [
+          "はい",
+          "そして・定・回",
+          "この・女単",
+          "１",
+          "と・30",
+          "ミリ"
+        ],
+        "gloss": "はい / そして・定・回 / この・女単 / １ / と・30 / ミリ",
+        "memo": "右の欄へ移り、指を１本に。",
+        "note": "wi- から冠詞の l に続けます。di が今回の目印です。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "مين قاس الخطّ أوّل مرّة؟",
+        "lat": "mīn ʔās il-ḫaṭṭ awwil marra?",
+        "ja": "１回目に線を測ったのは誰ですか。",
+        "wg": [
+          "誰",
+          "測った・男単",
+          "定・線",
+          "最初の",
+          "回"
+        ],
+        "gloss": "誰 / 測った・男単 / 定・線 / 最初の / 回",
+        "memo": "数値から人へ目を移し、最初に mīn。",
+        "note": "主語を尋ねる mīn はここでは先頭。ʔās の ق はカイロ口語の声門閉鎖、ā は長く。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أنا قست لوحدي.",
+        "lat": "ana ʔist liwaḥdi.",
+        "ja": "私が一人で測りました。",
+        "wg": [
+          "私",
+          "測った・私",
+          "私一人で"
+        ],
+        "gloss": "私 / 測った・私 / 私一人で",
+        "memo": "担当者が自分だけを指す姿を思い出します。",
+        "note": "ʔās から ʔist へ。短い i のあと s と t を続けます。ana は担当者です。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "قست بإيه؟",
+        "lat": "ʔist bi-ēh?",
+        "ja": "何で測ったんですか。",
+        "wg": [
+          "測った・あなた男単",
+          "～で・何"
+        ],
+        "gloss": "測った・あなた男単 / ～で・何",
+        "memo": "道具を持つ手に目を向け、最後に ēh。",
+        "note": "男性への「測った？」と自分の「測った」はどちらも ʔist。話者の交替に注意。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "بالمسطرة دي.",
+        "lat": "bi-l-maṣṭara di.",
+        "ja": "この定規で。",
+        "wg": [
+          "～で・定・定規",
+          "この・女単"
+        ],
+        "gloss": "～で・定・定規 / この・女単",
+        "memo": "定規を１本指して di。",
+        "note": "道具の bi- と冠詞の l をつなぎます。ṣ と ṭ は両方とも強調音です。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "والمرّة دي، مين قاس؟",
+        "lat": "wi-l-marra di, mīn ʔās?",
+        "ja": "では、今回測ったのは誰ですか。",
+        "wg": [
+          "では・定・回",
+          "この・女単",
+          "誰",
+          "測った・男単"
+        ],
+        "gloss": "では・定・回 / この・女単 / 誰 / 測った・男単",
+        "memo": "右の欄に移ってから、人を尋ねます。",
+        "note": "wi-l-marra di で今回を話題にし、mīn で測定者を尋ねます。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "إحنا قسنا سوا.",
+        "lat": "iḥna ʔisna sawa.",
+        "ja": "私たちが一緒に測りました。",
+        "wg": [
+          "私たち",
+          "測った・私たち",
+          "一緒に"
+        ],
+        "gloss": "私たち / 測った・私たち / 一緒に",
+        "memo": "二人で同じ線の両端を指します。",
+        "note": "語尾 -na を iḥna と組にします。sawa は一緒に。二人が別々に出した値ではありません。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "استعملنا نفس المسطرة؟",
+        "lat": "istaʕmilna nafs il-maṣṭara?",
+        "ja": "同じ定規を使いましたか。",
+        "wg": [
+          "使った・私たち",
+          "同じ",
+          "定・定規"
+        ],
+        "gloss": "使った・私たち / 同じ / 定・定規",
+        "memo": "左と右の欄の間に定規を１本置きます。",
+        "note": "nafs の後ろに定冠詞付きの名詞。istaʕmilna の ʕ の直後は m です。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، نفس المسطرة.",
+        "lat": "aywa, nafs il-maṣṭara.",
+        "ja": "ええ、同じ定規です。",
+        "wg": [
+          "はい",
+          "同じ",
+          "定・定規"
+        ],
+        "gloss": "はい / 同じ / 定・定規",
+        "memo": "同じものを二度指し、nafs を復唱。",
+        "note": "同じなのは定規です。二つの数値が違う理由はまだ分かりません。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أكتب اسم مين جنب الواحد وتلاتين؟",
+        "lat": "aktib ism mīn gamb il-wāḥid wi-talatīn?",
+        "ja": "31の横には誰の名前を書きますか。",
+        "wg": [
+          "書く・私",
+          "名前",
+          "誰の",
+          "～の横に",
+          "定・１",
+          "と・30"
+        ],
+        "gloss": "書く・私 / 名前 / 誰の / ～の横に / 定・１ / と・30",
+        "memo": "31の右に名前を書く場所を空けます。",
+        "note": "ism mīn は誰の名前。gamb の後ろでは既出の数を冠詞付きで指しています。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اكتب اسمي واسمك.",
+        "lat": "iktib ismi wi-smak.",
+        "ja": "私の名前とあなたの名前を書いてください。",
+        "wg": [
+          "書いて・男単",
+          "名前＝私の",
+          "と・名前＝あなたの男単"
+        ],
+        "gloss": "書いて・男単 / 名前＝私の / と・名前＝あなたの男単",
+        "memo": "名札を２枚置き、担当者から調査者へ指を移します。",
+        "note": "aktib は私が書く、iktib は書いて。-i と -ak の持ち主を担当者の視点で追います。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "前回は32ミリですね。",
+        "tip": "２から１へ。十の位は変えずに読みます。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "１回目に線を測ったのは誰ですか。",
+        "tip": "mīn に答える ana が誰か、話者の側に立って考えます。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "何で測ったんですか。",
+        "tip": "bi-ēh の bi- を残し、道具を入れて答えます。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "では、今回測ったのは誰ですか。",
+        "tip": "ʔist の t を -na に替えて二人を指します。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "同じ定規を使いましたか。",
+        "tip": "nafs の先の名詞を聞き取ります。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "31の横には誰の名前を書きますか。",
+        "tip": "書き手の aktib と指示する側の iktib を言い分けます。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 3,
+        "question": "初回に測ったのは？",
+        "answers": [
+          "調査者だけ",
+          "担当者だけ",
+          "二人一緒"
+        ],
+        "correct": 1,
+        "why": "返事をしている担当者が ana と言い、liwaḥdi で一人だったと伝えます。"
+      },
+      {
+        "n": 7,
+        "question": "今回の測り方は？",
+        "answers": [
+          "一緒に測った",
+          "別々に測った",
+          "まだ測っていない"
+        ],
+        "correct": 0,
+        "why": "iḥna と -na が私たち、sawa が一緒に。31ミリは共同で得た一つの値です。"
+      },
+      {
+        "n": 11,
+        "question": "31の横に記す名前は？",
+        "answers": [
+          "担当者のみ",
+          "調査者のみ",
+          "担当者と調査者"
+        ],
+        "correct": 2,
+        "why": "ismi は話している担当者、wi-smak は聞いている調査者の名前です。"
+      }
+    ]
   }
 ]
