@@ -16,10 +16,21 @@ const MasriVocab=(()=>{
  ];
  const vg=(action,label,style='primary',attrs='')=>btn('vg',label,style,'data-vg="'+action+'" '+attrs);
  const cue=c=>MasriCues[c.group][1+Number(c.id.split('-')[1])];
+ // Six sheets, indexed by stable word IDs rather than by search order.
+ const series=(group,n=16)=>Array.from({length:n},(_,i)=>'w'+group+'-'+i);
+ const paintings=new Map([
+  ...series(63,15),'w17-9',...series(7),...series(8),...series(18),
+  ...series(67,14),'w1-9','w1-8',
+  'w1-0','w1-1','w1-3','w1-4','w1-5','w1-6','w1-7','w2-1',
+  'w2-6','w2-7','w2-8','w2-9','w3-1','w3-4','w3-6','w19-9'
+ ].map((id,i)=>[id,i]));
  function art(c,size=''){
   const n=MasriCues[c.group][0],symbols=cue(c).split(' ');
-  const inside=`<span class="vg-scene" style="background-position:${n%4*100/3}% ${Math.floor(n/4)*100/3}%" aria-hidden="true"></span><span class="vg-signs" dir="ltr" aria-hidden="true">${symbols.map(x=>`<span>${esc(x)}</span>`).join('')}</span>`;
-  const cls='vg-art '+size;
+  const paint=paintings.get(c.id);
+  const inside=paint!==undefined
+   ? `<span class="vg-paint" aria-hidden="true" style="background-image:url(vocab-paint-${Math.floor(paint/16)}.webp);background-position:${(paint%4)*100/3}% ${(Math.floor(paint/4)%4)*100/3}%"></span>`
+   : `<span class="vg-scene" style="background-position:${n%4*100/3}% ${Math.floor(n/4)*100/3}%" aria-hidden="true"></span><span class="vg-signs" dir="ltr" aria-hidden="true">${symbols.map(x=>`<span>${esc(x)}</span>`).join('')}</span>`;
+  const cls='vg-art '+size+(paint!==undefined?' painted':'');
   return size==='tile'?btn('show',inside,cls,`data-id="${c.id}" aria-label="${esc(c.ja)}の絵札と覚え方"`):`<span class="${cls}" role="img" aria-label="${esc(c.ja)}の記憶のヒント">${inside}</span>`;
  }
  const banner=()=>`<div class="vg-banner"><span class="vg-scene" aria-hidden="true"></span><div><b>音と絵で覚える</b><p>検索した語や、しおりを付けた語だけでも遊べます。</p></div><div class="line">${vg('filtered',ic('cards')+'絵札・テスト','primary') }${link('morph','活用・名詞ゲーム','outline')}</div></div>`;

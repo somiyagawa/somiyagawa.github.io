@@ -109,3 +109,10 @@
 }
 .vg-audio-only{display:inline-flex;align-items:center;gap:8px;padding:5px 0;margin:0 0 8px;font-weight:600;font-size:.95rem;color:var(--teal);cursor:pointer}
 .vg-audio-only input{width:19px;height:19px;accent-color:var(--teal)}
+
+/* Only the sheets used by visible cards are requested. */
+.vg-art.painted{background:#fcf1de;padding:4px;justify-content:center}
+.vg-paint{display:block;width:min(100%,180px);aspect-ratio:1;background-repeat:no-repeat;background-size:400% 400%;border-radius:8px;flex-shrink:0}
+.vg-art.tile .vg-paint{width:min(100%,126px)}
+.vg-art.small .vg-paint{width:min(100%,94px)}
+.vg-pairs .vg-paint,.vg-row .vg-paint{max-width:84px}
