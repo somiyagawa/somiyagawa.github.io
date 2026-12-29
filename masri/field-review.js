@@ -2937,4 +2937,22 @@
    '<h4>二人で下書きを確認する</h4><p>１〜３は通知の下書きです。画面を指し、削除を頼まれたら、実際に消した後にだけ３を言います。４は扱いがまだ決まっていない別の録音を指す練習です。</p>'+build317(4,8,practice353)+
    choose322(10,345,'今指しているものは？',[['未送信のメッセージ','risāla なら di と -ha を使います。'],['録音','正解。男性名詞 tasgīl を da で示し、aḫallī-h と amsaḥ-u で受けています。']])+
    '<p>覚え方は「画面の文に di、録音に da」。どちらも保存や削除を望むかは個別に確認します。すでに決まった削除の範囲は変えません。</p><p><a href="https://yaanieh.com/word/masah/">消す・活用</a>　<a href="https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html">選択疑問文</a>　<a class="textbtn" href="#lesson/10/117">連絡を控える</a>　<a class="textbtn" href="#lesson/10/345">録音の扱い</a></p></details><p>'+lessons[10].tip.replaceAll('<details class="detail" open>','<details class="detail">');
+
+  // 354
+  const practice354=[{"ar":"طبّ ينفع نغيّر الميعاد؟","lat":"ṭabb yinfaʕ niġayyar il-miʕād?","ja":"では、時刻を変更できますか。","wg":["では","可能だ","変える・私たち","定・約束の時刻"]},{"ar":"ممكن أخلّيه عشرة ونصّ؟","lat":"mumkin aḫallīh ʕašara wi-nuṣṣ?","ja":"10時半にしてもいいですか。","wg":["可能・依頼","～にする・私＝それ男単を","十・単独用","と＝半分"]},{"ar":"هدفع كام زيادة؟","lat":"hadfaʕ kām ziyāda?","ja":"追加でいくら払いますか。","wg":["払う予定・私","いくら","追加で"]},{"ar":"يعني كده كلّه كام؟","lat":"yaʕni kida kullu kām?","ja":"では、これで全部でいくらですか。","wg":["つまり","こうすると","全部＝それ男単の","いくら"]},{"ar":"أمسح رقمك من الموبايل ولّا من الكشكول؟","lat":"amsaḥ raʔmak min il-mobāyl walla min il-kaškūl?","ja":"番号を消すのは携帯からですか、ノートからですか。","wg":["消す・私","番号＝あなた男単の","～から","定・携帯電話","それとも","～から","定・ノート"]},{"ar":"من الاتنين، لو سمحت.","lat":"min il-itnēn, law samaḥt.","ja":"協力者役で「両方からお願いします」","wg":["～から","定・二つとも","もし","許した・あなた男単"]},{"ar":"مسحت رقمك من الموبايل.","lat":"masaḥt raʔmak min il-mobāyl.","ja":"端末を確認して「携帯から番号を消しました」","wg":["消した・私","番号＝あなた男単の","～から","定・携帯電話"]},{"ar":"همسح رقمك من الكشكول دلوقتي.","lat":"hamsaḥ raʔmak min il-kaškūl dilwaʔti.","ja":"紙はこれから。「今、ノートから番号を消します」","wg":["消す予定・私","番号＝あなた男単の","～から","定・ノート","今"]}];
+  lessons[315].tip+='</p><details class="detail" open><summary>予約625｜時計に書く数字と、財布から出す金額</summary><p>前の約束は午前10時、総額200ポンド。まず音だけで、変更後の時刻と総額をメモしましょう。</p>'+
+   choose322(315,0,'Ａ　最初の「半」は何の半分？',[['１時間','正解。nuṣṣ の次に sāʕa。ここでは30分遅れた場合を想定しています。'],['待機できる10分','nuṣṣ のすぐ後の語が単位。待機時間は次の返事に出ます。']])+
+   choose322(315,4,'Ｂ　希望する時刻は？',[['10時10分','10分は待機の上限です。数字に続く wi-nuṣṣ を聞きましょう。'],['10時半','正解。ʕašara の後に wi-nuṣṣ を付けます。']])+
+   quiz(315,9,'Ｃ　変更後に払う金額を聞く','mitēn から始まるので、20だけではありません。二つの数の間の w- も拾いましょう。')+
+   '<details class="detail"><summary>メモを照合する</summary><table style="width:100%;max-width:35rem;text-align:left"><tbody><tr><th>元の条件</th><td>午前10時から10分だけ待機</td></tr><tr><th>変更後</th><td>午前10時半、第二入口</td></tr><tr><th>追加額</th><td>20ポンド　kām ziyāda?</td></tr><tr><th>総額</th><td>200 ＋ 20 ＝ 220ポンド　kullu kām?</td></tr></tbody></table><p>覚え方は「半から始めて長さ、半で終えて時刻」。10分に30分を足して10時40分にしないよう、元の予約時刻から考えます。新しい予約で何分待てるかはまだ聞いていません。</p></details>'+
+   '<h4>窓口に電話する</h4><p>変更の可否、希望時刻、追加額、総額の順で声に出してから、各行を開いて答え合わせ。最後の返事で語末の -na まで確認しましょう。</p>'+build317(0,4,practice354)+
+   '</details><p><a class="textbtn" href="#travellisten/315">聞き取り３問</a>　<a class="textbtn" href="#talk/309">時刻変更の会話</a>　<a class="textbtn" href="#lesson/312/0">旅行98の条件に戻る</a>';
+  lessons[312].tip+='</p><p><a class="textbtn" href="#lesson/315/0">旅行99｜10分を超えそうなら</a>';
+  lessons[10].tip='</p><details class="detail" open><summary>連絡先｜携帯と紙のどちらから消しましたか</summary><p>ノビーン語調査で使う媒介語のカイロ口語です。ノビーン語の発話を含まない架空の対話です。削除を頼まれたのは連絡先の番号。録音や調査記録についての希望は別に確かめます。</p>'+
+   quiz(10,180,'協力者が消してほしいものを聞く','raʔmi は「私の番号」。話者を交替したら raʔmak「あなたの番号」に変えます。')+
+   choose322(10,181,'この返事で削除完了と言えますか。',[['はい、今消した','dilwaʔti は「今」。いつ消すかは動詞も聞いて判断します。'],['まだ。これから消す','正解。ha- を聞いたら、作業はこれからです。']])+
+   quiz(10,183,'どこから消す予定ですか','il-kaškūl は紙のノート。携帯の連絡先については何も言っていません。')+
+   quiz(10,185,'予定が完了に変わったのはどの音？','masaḥt の末尾は子音 t で止めます。紙の記載を実際に消したことを確認してから使います。')+
+   '<h4>携帯は済み、紙はこれから</h4><p>携帯とノートを左右に置き、消した方だけを裏返します。まず二つの保存先を確認し、相手役で両方を指定。次に、裏返した携帯には masaḥt、表を向いた紙には hamsaḥ を使って一つずつ報告してください。紙も消したら最後の音声問題の文で報告し直します。別の控えは未確認です。</p>'+build317(4,8,practice354)+
+   '<p><a href="https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html">選択疑問文</a>　<a href="https://yaanieh.com/word/masah/">消すの活用</a>　<a class="textbtn" href="#lesson/10/180">削除の依頼に戻る</a>　<a class="textbtn" href="#lesson/10/186">紙の控えを確認する</a></p></details><p>'+lessons[10].tip.replaceAll('<details class="detail" open>','<details class="detail">');
 })();
