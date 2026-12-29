@@ -14,7 +14,7 @@ const Kana=(()=>{
  const names={miyagawa:'ミヤガワ',tsukuba:'ツクバ'};
  const legend={
   ʔ:'声門をいったん閉じて切る。日本語の「あっ、あ」の切れ目。',
-  ʕ:'濁点付きのア・イ・ウ・エ・オはアイン。小さいァ゙は母音なし。舌根を軽く引き、喉を狭めて声を保つ。声門で切らない。',
+  ʕ:'「ア゛」はアイン ʕ の目印。ʕu は「ア゛ウ」と書き、喉を軽く狭めたまま直接ウへ移る。アを別の母音として発音しない。小さい「ァ゛」は後ろに母音がない形。',
   ḥ:'声門より上にある咽頭を軽く狭めて、無声の息を出す。',
   ḫ:'ドイツ語 Bach の ch が手がかり。舌の奥で摩擦を作る。',
   ġ:'ḫ と似た位置で声を出す。普通の g のように閉鎖しない。',
@@ -30,6 +30,8 @@ const Kana=(()=>{
   n:'舌先を上の歯茎につける。語末でも日本語の撥音より位置を明瞭に。',
   m:'唇を閉じて鼻に響かせる。語末にウを付けない。',g:'ガ行の閉鎖音。ج のカイロでの典型的な音。'
  };
+ // A spacing mark keeps the cue distinct from ヴ. ʕ is a consonant, not an extra vowel.
+ const ayn=v=>v?'ア゛'+syllable('',v).replace(/^ア/u,''):'ァ゛';
  function parse(lat){
   const raw=lat.normalize('NFC').toLowerCase().replace(/[‐–−]/g,'-');
   const chunks=[];
@@ -49,7 +51,7 @@ const Kana=(()=>{
     const iyya=v==='i'&&/^yy[aā]/.test(word.slice(j+1));
     const cueV=iyya?'e':v;
     const doubled=c==='y'?(chunks.at(-1)?.iyya?'ィ':'イ'):c==='w'?(word[j-1]==='u'?'ゥ':'ウ'):'ッ';
-    const k=geminate?doubled:c==='ʕ'?(v?syllable(c,cueV).replace(/^./u,a=>a+'゙'):'ァ゙'):v?syllable(c,cueV):codas[base]||'';
+    const k=geminate?doubled:c==='ʕ'?ayn(cueV):v?syllable(c,cueV):codas[base]||'';
     if(!k&&!tag)throw Error(`Cannot render ${c} in ${lat}`);
     chunks.push({lat:c+v,c,v,k,iyya,tag:geminate?'':tag,geminate,closed:!v,small:!geminate&&!v&&!!base&&'bgdzwy'.includes(base)})
    }
@@ -63,7 +65,8 @@ const Kana=(()=>{
  };
  function html(lat){return parse(lat).map(unit).join('')}
  const plain=lat=>parse(lat).map(o=>o.punct||o.k||'').join('');
- const search=s=>s.replace(/[゛]/gu,'゙').normalize('NFD').replace(/[ぁ-ゖ]/g,t=>String.fromCharCode(t.charCodeAt(0)+96)).replace(/[ㇰㇱㇲㇳㇵㇷㇺㇽ]/gu,c=>'クシストハフムル'['ㇰㇱㇲㇳㇵㇷㇺㇽ'.indexOf(c)]).replace(/[ 　、。？]/gu,'').normalize('NFC');
+ // Accept the earlier イ゙・ヴ・エ゙・オ゙ spelling in a learner's existing searches.
+ const search=s=>s.replace(/[゛ﾞ]/gu,'゙').normalize('NFD').replace(/[ぁ-ゖ]/g,t=>String.fromCharCode(t.charCodeAt(0)+96)).replace(/([イウエオ])\u3099/gu,'ア\u3099$1').replace(/[ㇰㇱㇲㇳㇵㇷㇺㇽ]/gu,c=>'クシストハフムル'['ㇰㇱㇲㇳㇵㇷㇺㇽ'.indexOf(c)]).replace(/[ 　、。？]/gu,'').normalize('NFC');
  return {parse,html,unit,plain,search,legend}
 })();
 

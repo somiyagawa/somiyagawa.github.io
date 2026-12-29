@@ -473,7 +473,7 @@ for(let j=0;j<sounds.length;j++){
    for(const key of [x.lat,...wordParts(x).map(w=>w.lat)])assert.equal(window.CairoAudio[key].length,2)
   }
   const kana=Kana.html('ʕaddilt')
-  for(const s of ['<sup>ʕ</sup>ア゙','ッ','<sup>L</sup>ㇽ','ㇳ'])assert(kana.includes(s))
+  for(const s of ['<sup>ʕ</sup>ア゛','ッ','<sup>L</sup>ㇽ','ㇳ'])assert(kana.includes(s))
   assert(Kana.plain('ʕaddiltiš').endsWith('ㇽティㇱ'))
   for(const who of [0,1]){
    const r=attempt.revision;r.who=who
