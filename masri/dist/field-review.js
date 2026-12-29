@@ -2754,4 +2754,27 @@
    quiz(10,461,'⑥ 終了をどう言う？','ḫallīna nuʔaf hina：ここで終わりにしましょう。')+
    '<h4>発話｜訂正のお礼と訂正後の許可</h4><p>šukran、fihimt、mumkin niktib を順に使う。発話者の訂正と記録範囲・公開の許可は別々。</p>'+build317(4,8,practice345)+
    '<p><a href="https://yaanieh.com/word/fihim/">理解する</a>　<a href="https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/005.html">疑問文</a></p><p><a class="textbtn" href="#lesson/10/23">例の役割</a>　<a class="textbtn" href="#lesson/10/458">記録の許可</a>　<a class="textbtn" href="#lesson/10/461">終了</a></p></details><p>'+lessons[10].tip;
+
+  // 346: hand over the register's observed location, evidence and unresolved referent.
+  const practice346=[{"ar":"ممكن نسأل المسؤول عن الرقم؟","lat":"mumkin nisʔal il-masʔūl ʕan ir-raʔm?","ja":"この番号を責任者に尋ねてよいでしょうか。","wg":["可能","尋ねる・私たち","定・担当者","～について","定・番号"]},{"ar":"الرقم في السطر اللي تحت.","lat":"ir-raʔm fi s-saṭr illi taḥt.","ja":"番号はその下の行にあります（台帳17の記載位置）。","wg":["定・番号","～に","定・行","関係詞","下"]},{"ar":"اكتب المصدر كمان.","lat":"iktib il-maṣdar kamān.","ja":"位置情報には出典も記載してください。","wg":["書く・命令男単","定・出典","も"]},{"ar":"الرقم ده لنفس المخطوط؟","lat":"ir-raʔm da li-nafs il-maḫṭūṭ?","ja":"台帳のこの番号は同じ写本を指しますか。","wg":["定・番号","この・男単","～の・同じ","定・写本"]},{"ar":"نكتب المثال بسّ؟","lat":"niktib il-misāl bass?","ja":"例だけを書きますか（訂正済みの例）。","wg":["書く・私たち","定・例","だけ"]},{"ar":"يعني من غير الاسم؟","lat":"yaʕni min ġēr il-ism?","ja":"つまり、名前を入れないということですか。","wg":["つまり","～から","～なしで","定・名前"]},{"ar":"المعلومة دي بسّ؟","lat":"il-maʕlūma di bass?","ja":"この情報だけですか（訂正後の記録範囲）。","wg":["定・情報","この・女単","だけ"]},{"ar":"خلاص، مش هكتب حاجة.","lat":"ḫalāṣ, miš haktib ḥāga.","ja":"記録は行わないことにします（承諾なしの場合）。","wg":["もう・了解","否定","書く・未来・私","何か"]}];
+  lessons[307].tip+='</p><details class="detail" open><summary>引継ぎメモ｜確認済みの位置・根拠と未確認の参照対象</summary><p>架空資料Ｂの例。確認済みと未確認を分けて担当者に引き継ぐ。番号17を現行所蔵記号にしない。</p><table style="border-collapse:collapse;width:100%;max-width:36rem"><thead><tr><th>資料・観察</th><th>確認状況と根拠</th></tr></thead><tbody><tr><td>目録42・画像9</td><td>Ｂで一致（目録記載・画像ラベル）</td></tr><tr><td>台帳17</td><td>Ｂの記載行の下・位置確認済み（台帳）</td></tr><tr><td>台帳17の参照対象</td><td>名前不明瞭・対応未確認</td></tr><tr><td>現行所蔵記号</td><td>確定欄は空欄</td></tr></tbody></table>'+
+   quiz(307,3,'① 記載位置を復唱する','fi s-saṭr illi taḥt：その下の行。台帳という根拠も伝える。')+
+   quiz(307,7,'② 位置に加えて何を書く？','iktib il-maṣdar kamān：出典も書く。')+
+   quiz(307,9,'③ 参照対象の確定状況は？','lissa miš akīd：まだ確かではない。')+
+   choose322(307,11,'④ 何を引き継ぐ？',[['位置と出典、名前不明瞭・対応未確認','正解。現行所蔵記号欄は空欄にし、確認を担当者へ依頼。'],['17をＢの確定所蔵記号にする','台帳の記載位置が分かっても対応は未確認。'],['目録42・画像9の一致で台帳17も確定','異なる番号体系の対応は別々に確認。']])+
+   '<p>nisʔal（尋ねる）→nirāgiʕ（見直す）→niktib（書く）。出典と記載位置は観察、li-nafs il-maḫṭūṭ?（同じ写本か）は問い。閲覧・撮影・公開許可は別々。</p><h4>能動発話｜担当者・記載位置・根拠・参照対象</h4><p>日本語から先に発話し、逐語連続音声で答え合わせ。</p>'+build317(0,4,practice346)+
+   '</details><p><a class="textbtn" href="#copticlisten/307">聞き取り３問</a>　<a class="textbtn" href="#talk/301">６往復の会話</a>　<a class="textbtn" href="#lesson/304/0">訪問108｜台帳の参照対象</a>';
+  lessons[304].tip+='</p><p><a class="textbtn" href="#lesson/307/0">訪問109｜担当者への引継ぎ</a>';
+  lessons[10].cards[23].note+=' 訂正後の内容と、記録する部分・しない部分を相手に示し、混同しないよう区別する。';
+  lessons[10].cards[458].note+=' 例の記録が許された場合も、氏名や出所の記録は別に尋ねる。';
+  lessons[10].cards[459].note+=' いずれの部分も拒否されたら書かず、相手が希望しない追問を止める。';
+  lessons[10].tip='</p><details class="detail" open><summary>訂正後に提示する記録範囲｜書く部分・書かない部分</summary><p>架空の媒介語カイロ口語作例。訂正済みの例を示し、例だけを記録してよいか尋ねる。例の記録に同意しても、個人名・出所・録音・公開・研究参加に同意したことにはならない。記録してよい部分を確認し、拒否があれば記録や追問を止める。ノビーン語の語形ではない。</p>'+
+   quiz(10,22,'① 例を頼むには？','misāl li-mawʔif：場面の例。')+
+   quiz(10,23,'② 人物関係を確認するには？','mīn biyʔūl ēh li-mīn：誰が何を誰に言うか。')+
+   quiz(10,458,'③ 何の許可を得る？','mumkin niktib：記録してよいか。')+
+   quiz(10,459,'④ 断りの返答は？','laʔ, balāš：いいえ、やめてください。')+
+   quiz(10,460,'⑤ 拒否されたら？','miš haktib ḥāga：何も書きません。')+
+   quiz(10,461,'⑥ 終了するには？','ḫallīna nuʔaf hina：ここで終わりにしましょう。')+
+   '<h4>発話｜記録する範囲を限定する</h4><p>bass（だけ）、min ġēr（〜なしで）を用いて、訂正された内容と記録範囲を分けて復唱する。何も書かないという返答も練習。</p>'+build317(4,8,practice346)+
+   '<p><a href="https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/005.html">疑問文</a>　<a href="https://yaanieh.com/word/saal/">尋ねる</a></p><p><a class="textbtn" href="#lesson/10/23">例の役割</a>　<a class="textbtn" href="#lesson/10/458">記録の許可</a>　<a class="textbtn" href="#lesson/10/461">終了</a></p></details><p>'+lessons[10].tip;
 })();
