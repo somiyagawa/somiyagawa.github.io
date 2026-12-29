@@ -2843,4 +2843,25 @@
    choose322(10,93,'削除する前にこの返事をしてよいですか。',[['まだ言えない','masaḥt は完了。処理できた部分だけを報告する。'],['削除するつもりなら言える','これから消す場合は hamsaḥu。'],['全コピーも削除済みと言える','この部分についての発話で、予備のコピーの処理状況は別。']])+
    '<h4>二人で交替して発話</h4><p>指で範囲を示し、これから消す hamsaḥu と消した後の masaḥt を使い分けます。予備のコピーをまだ処理できない場合は、完了とは伝えません。</p>'+build317(4,8,practice349)+
    '<p><a href="https://yaanieh.com/word/masah/">masaḥ の活用</a>　<a class="textbtn" href="#lesson/10/91">範囲</a>　<a class="textbtn" href="#lesson/10/109">予備のコピー</a>　<a class="textbtn" href="#lesson/10/461">終了</a></p></details><p>'+lessons[10].tip.replaceAll('<details class="detail" open>','<details class="detail">');
+
+  // 350
+  const practice350=[{"ar":"راجعت إيه؟","lat":"ragiʕt ēh?","ja":"何を照合しましたか。","wg":["照合した・あなた男単","何"]},{"ar":"راجعت الحجم ومكان النجمة.","lat":"ragiʕt il-ḥagm wi-makān in-nigma.","ja":"大きさと星の位置を照合しました。","wg":["照合した・私","定・大きさ","そして＝位置・連語","定・星"]},{"ar":"أكتب مكان النجمة في الملاحظات؟","lat":"aktib makān in-nigma fi l-mulāḥẓāt?","ja":"備考に星の位置を書きましょうか。","wg":["書く・私","位置・連語","定・星","～に","定・備考"]},{"ar":"ممكن نبعت الصورة بعد المراجعة؟","lat":"mumkin nibʕat iṣ-ṣūra baʕd il-murāgʕa?","ja":"照合後なら画像を送ってもよいですか。","wg":["可能・許可","送る・私たち","定・画像","～の後・連語","定・照合"]},{"ar":"مسحت الجزء ده بسّ.","lat":"masaḥt il-guzʔ da bass.","ja":"この部分だけ消しました。","wg":["消した・私","定・部分","この・男単","だけ"]},{"ar":"والنسخة الاحتياطية؟","lat":"win-nusḫa l-iḥtiyāṭiyya?","ja":"相手役で「では、予備のコピーは？」","wg":["そして＝定・コピー","定・予備の・女単"]},{"ar":"لسه. تحبّ أقولّك لمّا أمسحها؟","lat":"lissa. tiḥibb aʔullak lamma amsaḥha?","ja":"まだです。消したらお知らせしましょうか。","wg":["まだ","望む・あなた男単","伝える・私＝あなた男単に","～したら","消す・私＝それ女単を"]},{"ar":"أقولّك إمتى؟","lat":"aʔullak imta?","ja":"通知を希望されたら「いつお知らせしましょうか」","wg":["伝える・私＝あなた男単に","いつ"]}];
+  lessons[311].tip+='</p><details class="detail" open><summary>Ｂ03を指さして照合する</summary><p>右上の三角は前課で確認済み。下の図で星を指し、位置を言ってから備考を読みます。</p>'+
+   '<div style="display:flex;gap:1.25em;align-items:center;flex-wrap:wrap"><table aria-label="Ｂ03の切り出し図" style="width:8rem;table-layout:fixed;border-collapse:collapse;text-align:center;font-size:1.6rem"><tbody><tr><td style="border:1px solid;padding:.35em"></td><td style="border:1px solid;padding:.35em;text-align:center">△</td></tr><tr><td style="border:1px solid;padding:.35em;text-align:center">★</td><td style="border:1px solid;padding:.35em"></td></tr></tbody></table><div><b>備考　写真12／Ｂ03</b><br>星は左下、寸法は２行×２列。<br>全体の照合は未完了。送付は保留。</div></div>'+
+   '<p>覚え方は「指・ペン・封筒」。指で位置を示し、ペンで確認済みの項目だけを書く。封筒は許可が出るまで机に置いておきます。</p>'+
+   quiz(311,0,'担当者への質問','ragiʕt の語末の ʕ から母音を挟まず t で止める。')+
+   quiz(311,1,'担当者の返事','同じ ragiʕt でも、ここは「私が」。目的語を二つ聞き取る。')+
+   choose322(311,9,'全体の確認欄にどう記入しますか。',[['未完了。残る項目を尋ねる','lissa fīh は「まだある」。項目の名前は聞こえていない。'],['完了。送付してよい','二項目の確認と全体の完了は別。'],['星の位置が違う','位置が違ったのは前々課のＢ02の三角。']])+
+   '<h4>役を交替して発話</h4><p>質問と答えで同じ動詞を使い、次に備考と送付の許可を別々に尋ねましょう。</p>'+build317(0,4,practice350)+
+   '</details><p><a class="textbtn" href="#diglisten/311">聞き取り３問</a>　<a class="textbtn" href="#talk/305">会話６往復</a>　<a class="textbtn" href="#lesson/308/0">発掘93に戻る</a>';
+  lessons[308].tip+='</p><p><a class="textbtn" href="#lesson/311/0">発掘94｜星と寸法を備考に追記</a>';
+  lessons[10].cards[111].note+=' lamma は知らせるきっかけ、imta は時点を尋ねる疑問詞。';
+  lessons[10].cards[113].note+=' 「いつ」を先に聞かず、連絡を希望するかを先に確かめる。';
+  lessons[10].tip='</p><details class="detail" open><summary>削除の報告｜予備コピーがまだ残っていたら</summary><p>ノビーン語調査での連絡に使うカイロ口語の架空例です。ノビーン語の語例は含みません。指定部分と予備コピーの削除を頼まれ、手元の指定部分だけ消したところです。連絡が不要なら時刻を尋ねずに終えます。</p>'+
+   choose322(10,93,'予備のコピーも削除できたと言えますか。',[['言えない','il-guzʔ da は「この部分」。予備の処理には触れていない。'],['両方消した','完了形でも、削除の対象は「この部分」だけ。'],['これから消す','masaḥt はすでに済んだこと。']])+
+   quiz(10,111,'削除が済んだら知らせるか尋ねる','lamma は「～したら」。まだ処理中でも通知の希望を聞ける。')+
+   quiz(10,113,'連絡を希望されたら都合を聞く','指を時計に置いて imta「いつ」と言い換える。')+
+   quiz(10,163,'連絡を希望されなかったら','miš hakallimak で「連絡しません」。削除の依頼は引き続き有効。')+
+   '<h4>二人で発話</h4><p>「まだ」で一拍止まり、希望を確認します。４番は通知の希望があった場合だけ使います。</p>'+build317(4,8,practice350)+
+   '<p><a href="https://yaanieh.com/word/masah/">masaḥ の活用</a>　<a href="https://yaanieh.com/word/imta/">imta の例</a>　<a class="textbtn" href="#lesson/10/111">通知の希望</a>　<a class="textbtn" href="#lesson/10/163">連絡しない</a></p></details><p>'+lessons[10].tip.replaceAll('<details class="detail" open>','<details class="detail">');
 })();
