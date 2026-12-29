@@ -2613,4 +2613,27 @@
    quiz(10,460,'⑥ 断られた場合は？','miš haktib ḥāga：何も書きません。')+
    '<h4>発話｜例の出所・話者の確認</h4><p>教材の架空例に限定する。誰が提示した例かを尋ね、記録の可否を別に聞く。逐語連続音声で確認。</p>'+build317(4,8,practice339)+
    '<p><a href="https://yaanieh.com/word/min-who/">誰</a>　<a href="https://yaanieh.com/word/simi/">聞く</a>　<a href="https://www.acsu.buffalo.edu/~jb77/Handouts/SOAS_handout.pdf">Bohnemeyer｜刺激・課題・応答</a></p><p><a class="textbtn" href="#lesson/10/23">例の中の役割</a>　<a class="textbtn" href="#lesson/10/458">出所の記録許可</a>　<a class="textbtn" href="#lesson/10/460">記録しない</a></p></details><p>'+lessons[10].tip;
+
+  // 340: hand over confirmed manuscript correspondences and pending identifiers.
+  const practice340=[{"ar":"اتأكدنا من الفهرس.","lat":"itʔakkadna min il-fihris.","ja":"目録で確認しました。","wg":["確認する・完了・私たち","～から","定・目録"]},{"ar":"الرقم القديم لسه مش أكيد.","lat":"ir-raʔm il-ʔadīm lissa miš akīd.","ja":"旧番号はまだ確かではありません。","wg":["定・番号","定・旧い","まだ","否定","確実"]},{"ar":"نكتب مصدر كلّ معلومة.","lat":"niktib maṣdar kull maʕlūma.","ja":"情報ごとに出典を書きましょう。","wg":["書く・私たち","出典","各","情報"]},{"ar":"لازم نتأكد بعدين.","lat":"lāzim nitʔakkid baʕdēn.","ja":"あとで確認する必要があります。","wg":["必要","確認する・私たち","あとで"]},{"ar":"سمعت الكلام ده من مين؟","lat":"simiʕt il-kalām da min mīn?","ja":"この発言は誰から聞きましたか。","wg":["聞く・完了・あなた男単","定・話","この・男単","～から","誰"]},{"ar":"أنا سمعت الكلام من حدّ تاني.","lat":"ana simiʕt il-kalām min ḥadd tāni.","ja":"私は別の人からその発言を聞きました。","wg":["私","聞く・完了・私","定・話","～から","人","別の"]},{"ar":"ممكن نكتب من غير اسم؟","lat":"mumkin niktib min ġēr ism?","ja":"名前を付けずに書いてもいいですか。","wg":["可能","書く・私たち","～から","なし","名前"]},{"ar":"ممكن نكتب المصدر بسّ؟","lat":"mumkin niktib il-maṣdar bass?","ja":"出所だけを書いてもいいですか。","wg":["可能","書く・私たち","定・出所","だけ"]}];
+  lessons[301].tip+='</p><details class="detail" open><summary>番号の対応｜根拠と保留の引継ぎ</summary><p>架空の写本Ｂ。今回は目録の記載と画像ラベルを照合し、同じＢを指すことを確認できた設定。数字の一致ではなく指示対象を照合する。</p><table style="border-collapse:collapse;width:100%;max-width:36rem"><thead><tr><th>記載・対象</th><th>確認状態／次の作業</th></tr></thead><tbody><tr><td>目録項目42 ↔ 画像9</td><td>対応確認済み｜目録記載・画像ラベルを出典に</td></tr><tr><td>台帳旧番号17 ↔ 写本Ｂ</td><td>対応未確認｜台帳の欄名・参照対象を再確認</td></tr><tr><td>現行所蔵記号</td><td>不明｜空欄を保持</td></tr></tbody></table>'+
+   quiz(301,1,'① どこまで確かめた？','itʔakkadna：私たちが確認した。目録と画像の対応のこと。')+
+   quiz(301,3,'② 何が根拠？','min il-fihris wiṣ-ṣūra：目録と画像から。')+
+   quiz(301,5,'③ 旧番号の対応は？','lissa miš akīd：まだ確かではない。')+
+   choose322(301,11,'④ 引き継ぐときの次の作業は？',[['旧番号の参照対象を確認','正解。lāzim nitʔakkid。確認済みと保留を別にする。'],['旧番号17を現行所蔵記号に入力','対応も現行記号も未確認。'],['写真公開を始める','公開許可は番号照合と別。']])+
+   '<p>TEI P5 の現行識別子と旧識別子の区別を参考にしているが、未確認の値を確定した識別子として登録しない。</p><h4>能動発話｜出典・確認済み・未確認・次の確認</h4><p>日本語から先に発話。逐語連続再生で答え合わせ。新規会話音声６文も既存単語音声の連結であり、自然な文の韻律ではない。</p>'+build317(0,4,practice340)+
+   '</details><p><a class="textbtn" href="#copticlisten/301">聞き取り３問</a>　<a class="textbtn" href="#talk/295">６往復の会話</a>　<a class="textbtn" href="#lesson/298/0">訪問106｜台帳の欄と番号へ</a>';
+  lessons[298].tip+='</p><p><a class="textbtn" href="#lesson/301/0">訪問107｜確認済み・保留の引継ぎ</a>';
+  lessons[10].cards[23].note+=' 例中の話者・例を示した人・その人が聞いた元の発話者は異なりうる。';
+  lessons[10].cards[458].note+=' 発話が伝聞なら、どこから聞いたのかを別に尋ねる。出所だけの記録と名前の記録も別の希望を確認する。';
+  lessons[10].cards[460].note+=' 同意の範囲外を記録しない。出所だけの許可が録音や公開の許可になるわけではない。';
+  lessons[10].tip='</p><details class="detail" open><summary>聞いた人と実際の発話者を区別する</summary><p>ノビーン語調査で使う媒介語のカイロ口語の架空作例。例を提示した人が元の発話者から直接聞いたとは限らない。発話者・聞き手・提示者の区別をし、伝聞は伝聞と明記する。本人が出所だけの記録を希望するか、個人名を残す必要があるかを別々に尋ねる。同意なしで記録しない。録音・調査参加・公開の同意は別。ノビーン語の語形ではない。</p>'+
+   quiz(10,23,'① 例の中の人物関係は？','mīn biyʔūl ēh li-mīn：誰が何を誰に言うか。')+
+   quiz(10,24,'② 何を入れ替える？','il-adwār：役割。')+
+   quiz(10,458,'③ 何を聞いたか・記録の許可は？','simiʕt il-misāl minni：私の例を聞いたことを書いてもいいか。')+
+   quiz(10,459,'④ 相手の返答は？','laʔ, balāš：いいえ、やめてください。')+
+   quiz(10,460,'⑤ どう対応する？','miš haktib ḥāga：何も書きません。')+
+   quiz(10,461,'⑥ ここでどうする？','ḫallīna nuʔaf hina：ここで終わりにしましょう。')+
+   '<h4>発話｜聞いた相手と記録範囲の確認</h4><p>誰から聞いたか、伝聞か、匿名でよいか、出所のみの記録か。逐語連続再生で確認。</p>'+build317(4,8,practice340)+
+   '<p><a href="https://yaanieh.com/word/simi/">聞く</a>　<a href="https://yaanieh.com/word/min-who/">誰</a>　<a href="https://www.buffalo.edu/~jb77/Handouts/SOAS_handout.pdf">Bohnemeyer｜刺激・課題・応答</a></p><p><a class="textbtn" href="#lesson/10/23">例の役割</a>　<a class="textbtn" href="#lesson/10/458">聞いた相手・記録許可</a>　<a class="textbtn" href="#lesson/10/461">終了</a></p></details><p>'+lessons[10].tip;
 })();
