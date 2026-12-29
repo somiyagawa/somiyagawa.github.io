@@ -2731,4 +2731,27 @@
    quiz(10,461,'⑥ 終了をどう言う？','ḫallīna nuʔaf hina：ここで終わりにしましょう。')+
    '<h4>発話｜復唱と確認</h4><p>aʕīd（繰り返す）、fihimt（理解した）を使い、根拠と記録の許可を別々に確認する。</p>'+build317(4,8,practice344)+
    '<p><a href="https://yaanieh.com/word/mumkin-tiid/">繰り返す</a>　<a href="https://yaanieh.com/word/fihim/">理解する</a>　<a href="https://yaanieh.com/word/mazbut/">正しい</a></p><p><a class="textbtn" href="#lesson/10/23">例の役割</a>　<a class="textbtn" href="#lesson/10/458">記録の許可</a>　<a class="textbtn" href="#lesson/10/461">終了</a></p></details><p>'+lessons[10].tip;
+
+  // 345: separate booking ID, vehicle, driver, total and additional fee.
+  const practice345=[{"ar":"رقم اللوحة مش مظبوط.","lat":"raʔm il-lōḥa miš maẓbūṭ.","ja":"実車の登録番号が一致していません。","wg":["番号・連語","定・プレート","否定","合っている・男単"]},{"ar":"السواق لسه مش معروف.","lat":"is-sawwāʔ lissa miš maʕrūf.","ja":"新予約の運転手はまだ不明です。","wg":["定・運転手","まだ","否定","知られている・男単"]},{"ar":"السعر نفسه؟","lat":"is-siʕr nafsu?","ja":"新予約でも同じ料金でしょうか。","wg":["定・料金","同じもの"]},{"ar":"لازم نتأكد من المكتب.","lat":"lāzim nitʔakkid min il-maktab.","ja":"予約窓口での確認が必要です。","wg":["必要","確認する・私たち","～に","定・窓口"]},{"ar":"شكرا، فهمت.","lat":"šukran, fihimt.","ja":"訂正ありがとうございます、理解しました。","wg":["ありがとう","理解する・完了・私"]},{"ar":"فهمت كده صحّ؟","lat":"fihimt kida ṣaḥḥ?","ja":"訂正後の理解はこれで正しいですか。","wg":["理解する・完了・私","こう","正しい"]},{"ar":"ممكن نكتب المعلومة دي بسّ؟","lat":"mumkin niktib il-maʕlūma di bass?","ja":"訂正されたこの情報だけを記録してもいいですか。","wg":["可能","書く・私たち","定・情報","この・女単","だけ"]},{"ar":"ممكن نكتب المعلومة من غير الاسم؟","lat":"mumkin niktib il-maʕlūma min ġēr il-ism?","ja":"訂正情報は氏名なしで記録してもよいですか。","wg":["可能","書く・私たち","定・情報","～から","～なしで","定・名前"]}];
+  lessons[306].tip+='</p><details class="detail" open><summary>一致と未確認を分ける｜予約番号・車両・運転手・料金</summary><p>架空の新予約を照合する。以下は教材内の設定であり、実際の配車情報ではない。</p><table style="border-collapse:collapse;width:100%;max-width:36rem"><thead><tr><th>項目</th><th>新予約</th></tr></thead><tbody><tr><td>予約番号</td><td>625（架空）・一致</td></tr><tr><td>車両登録番号</td><td>不一致</td></tr><tr><td>運転手</td><td>未確認</td></tr><tr><td>総料金・追加料金・条件</td><td>未確定</td></tr></tbody></table>'+
+   quiz(306,3,'① 車両番号は？','miš maẓbūṭ：一致しない。')+
+   quiz(306,5,'② 運転手は？','lissa miš maʕrūf：まだ不明。')+
+   quiz(306,7,'③ 総料金は？','lissa miš akīd：未確定。')+
+   choose322(306,11,'④ 予約番号だけが一致したら？',[['乗らず元の予約窓口で照合','正解。車両・運転手・総額・追加料金・条件と日時・場所を個別に確認。'],['そのまま乗る','予約番号は車両番号ではない。'],['追加料金はないと判断','総額と追加料金は未確定。']])+
+   '<p>予約番号と車両登録番号を混同しない。maẓbūṭ（合う）と miš maẓbūṭ（合わない）を対にし、lissa miš（まだ〜でない）で未確認を記憶。実際の配車・安全性の保証ではない。</p><h4>能動発話｜車両・運転手・料金・窓口</h4><p>日本語から先に発話し、逐語連続音声で照合する。</p>'+build317(0,4,practice345)+
+   '</details><p><a class="textbtn" href="#travellisten/306">聞き取り３問</a>　<a class="textbtn" href="#talk/300">６往復の会話</a>　<a class="textbtn" href="#lesson/303/0">旅行95｜新予約の確定通知</a>';
+  lessons[303].tip+='</p><p><a class="textbtn" href="#lesson/306/0">旅行96｜車両・運転手・料金を照合</a>';
+  lessons[10].cards[23].note+=' 相手の訂正はそのまま受け入れ、自分の復唱を修正し、出所を推定で補わない。';
+  lessons[10].cards[458].note+=' 訂正後の記録内容を提示し、改めて記録範囲の了承を得る。';
+  lessons[10].cards[459].note+=' 訂正の了承を記録や録音・公開の許可と誤認しない。拒否されたらそこで止める。';
+  lessons[10].tip='</p><details class="detail" open><summary>復唱を訂正されたとき｜訂正後の記録を確認する</summary><p>ノビーン語の語形ではない媒介語カイロ口語の架空作例。訂正を受けて感謝し、改めて復唱する。訂正前の記録を確定として扱わない。訂正後の内容を匿名で記録する場合も了承を別に得る。録音・公開・研究参加の同意とは別。拒否なら記録を止め、追問しない。</p>'+
+   quiz(10,22,'① 何を頼む？','misāl li-mawʔif：場面の例。')+
+   quiz(10,23,'② 人物関係を訂正するには？','mīn biyʔūl ēh li-mīn：誰が何を誰に言うか。')+
+   quiz(10,458,'③ 記録の了承をどう尋ねる？','mumkin niktib：記録してよいか。')+
+   quiz(10,459,'④ 断りの返答は？','laʔ, balāš：いいえ、やめてください。')+
+   quiz(10,460,'⑤ 断られた場合は？','miš haktib ḥāga：何も書きません。')+
+   quiz(10,461,'⑥ 終了をどう言う？','ḫallīna nuʔaf hina：ここで終わりにしましょう。')+
+   '<h4>発話｜訂正のお礼と訂正後の許可</h4><p>šukran、fihimt、mumkin niktib を順に使う。発話者の訂正と記録範囲・公開の許可は別々。</p>'+build317(4,8,practice345)+
+   '<p><a href="https://yaanieh.com/word/fihim/">理解する</a>　<a href="https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/005.html">疑問文</a></p><p><a class="textbtn" href="#lesson/10/23">例の役割</a>　<a class="textbtn" href="#lesson/10/458">記録の許可</a>　<a class="textbtn" href="#lesson/10/461">終了</a></p></details><p>'+lessons[10].tip;
 })();

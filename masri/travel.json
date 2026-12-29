@@ -30871,5 +30871,289 @@
         "why": "is-sāʕa ʕašara iṣ-ṣubḥ＝朝10時。"
       }
     ]
+  },
+  {
+    "series": "travel",
+    "title": "ハルガダ｜予約番号は一致、車両情報・運転手・料金は別に確認",
+    "goal": "625の予約番号の一致だけで乗らず、車両番号・運転手・総額・追加料金を別々に確認する。",
+    "pattern": "raʔm … maẓbūṭ? ／ lissa miš … ／ is-siʕr nafsu? ／ lāzim nitʔakkid",
+    "tip": "旅行95の続き。架空の新予約番号625は確認済みだが、実際の車両登録番号は新予約情報と一致せず、運転手・総額・追加料金・条件も未確認という設定。元の予約経路で車両、運転手、乗車場所・時刻、総額と条件を照合し、不一致・未確認なら乗らない。これはカイロ口語の教材作例であり、ハルガダの地域語形、実際の運行・料金・安全性を示さない。新規文の練習音声は既存カイロ口語単語クリップの連結で自然な文韻律ではない。",
+    "partner": "配車窓口の担当者（架空・男性）",
+    "scene": "旅行96｜予約・車両・運転手・料金を別欄で照合",
+    "focus": "raʔm（番号）・ḥagz（予約）・gidīd（新しい）・lōḥa（プレート）・maẓbūṭ（合っている）・sawwāʔ（運転手）・maʕrūf（知られている）・lissa（まだ）・siʕr（料金）・nafsu（同じ）・ziyāda（追加）・nistanna（待つ）",
+    "sources": [
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/005.html",
+        "東京外国語大学｜疑問文"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/004.html",
+        "東京外国語大学｜非動詞文の否定"
+      ],
+      [
+        "https://yaanieh.com/word/mazbut/",
+        "Yaani Eh｜正確な"
+      ],
+      [
+        "https://yaanieh.com/word/itakkid/",
+        "Yaani Eh｜確認する"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "رقم الحجز الجديد ستة اتنين خمسة؟",
+        "lat": "raʔm il-ḥagz il-gidīd sitta itnēn ḫamsa?",
+        "ja": "新予約番号は6、2、5で合っていますか。",
+        "wg": [
+          "番号・連語",
+          "定・予約",
+          "定・新しい",
+          "6",
+          "2",
+          "5"
+        ],
+        "gloss": "番号・連語 / 定・予約 / 定・新しい / 6 / 2 / 5",
+        "memo": "番号は一桁ずつ。",
+        "note": "架空の予約番号625。車両番号とは別。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، اتأكدنا.",
+        "lat": "aywa, itʔakkadna.",
+        "ja": "はい、確認しました。",
+        "wg": [
+          "はい",
+          "確認する・完了・私たち"
+        ],
+        "gloss": "はい / 確認する・完了・私たち",
+        "memo": "itʔakkadna＝私たちは確認した。",
+        "note": "架空の予約窓口が確認したのは予約番号。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "رقم اللوحة مظبوط؟",
+        "lat": "raʔm il-lōḥa maẓbūṭ?",
+        "ja": "車の登録番号は合っていますか。",
+        "wg": [
+          "番号・連語",
+          "定・プレート",
+          "合っている・男単"
+        ],
+        "gloss": "番号・連語 / 定・プレート / 合っている・男単",
+        "memo": "raʔm は男性、maẓbūṭ。",
+        "note": "車両の登録番号を窓口の新予約情報と照合。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لأ، الرقم مش مظبوط.",
+        "lat": "laʔ, ir-raʔm miš maẓbūṭ.",
+        "ja": "いいえ、番号が合っていません。",
+        "wg": [
+          "いいえ",
+          "定・番号",
+          "否定",
+          "合っている・男単"
+        ],
+        "gloss": "いいえ / 定・番号 / 否定 / 合っている・男単",
+        "memo": "miš＋形容詞で否定。",
+        "note": "架空の例では登録番号が不一致。予約番号の一致とは別。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "السواق معروف؟",
+        "lat": "is-sawwāʔ maʕrūf?",
+        "ja": "運転手は特定できていますか。",
+        "wg": [
+          "定・運転手",
+          "知られている・男単"
+        ],
+        "gloss": "定・運転手 / 知られている・男単",
+        "memo": "sawwāʔ の ww と語末 ʔ。",
+        "note": "元の予約窓口に確認する質問。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لأ، لسه مش معروف.",
+        "lat": "laʔ, lissa miš maʕrūf.",
+        "ja": "いいえ、まだ分かっていません。",
+        "wg": [
+          "いいえ",
+          "まだ",
+          "否定",
+          "知られている・男単"
+        ],
+        "gloss": "いいえ / まだ / 否定 / 知られている・男単",
+        "memo": "lissa miš＝まだ〜でない。",
+        "note": "車両と運転手の情報の確認が残る。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "السعر نفسه؟",
+        "lat": "is-siʕr nafsu?",
+        "ja": "料金は同じですか。",
+        "wg": [
+          "定・料金",
+          "同じもの"
+        ],
+        "gloss": "定・料金 / 同じもの",
+        "memo": "siʕr の ʕ を落とさない。",
+        "note": "旧予約と新予約の総額・条件を別に確認する。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لسه مش أكيد.",
+        "lat": "lissa miš akīd.",
+        "ja": "まだはっきりしていません。",
+        "wg": [
+          "まだ",
+          "否定",
+          "確実な"
+        ],
+        "gloss": "まだ / 否定 / 確実な",
+        "memo": "lissa miš akīd＝まだ確定していない。",
+        "note": "金額と条件についての返答。追加料金も別に確認。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "هدفع زيادة؟",
+        "lat": "hadfaʕ ziyāda?",
+        "ja": "追加料金を支払うことになりますか？",
+        "wg": [
+          "未来・支払う・私",
+          "追加・増加"
+        ],
+        "gloss": "未来・支払う・私 / 追加・増加",
+        "memo": "ha-dfaʕ＋ziyāda＝追加料金を払うことになる？",
+        "note": "新予約の追加料金の有無を確認。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لازم نتأكد من المكتب.",
+        "lat": "lāzim nitʔakkid min il-maktab.",
+        "ja": "窓口に確認する必要があります。",
+        "wg": [
+          "必要",
+          "確認する・私たち",
+          "～に",
+          "定・窓口"
+        ],
+        "gloss": "必要 / 確認する・私たち / ～に / 定・窓口",
+        "memo": "lāzim＋裸の非過去。",
+        "note": "元の予約経路で車・運転手・料金と条件を照合する。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "ممكن نستنى هنا؟",
+        "lat": "mumkin nistanna hina?",
+        "ja": "ここで待ってもいいですか。",
+        "wg": [
+          "可能",
+          "待つ・私たち",
+          "ここ"
+        ],
+        "gloss": "可能 / 待つ・私たち / ここ",
+        "memo": "mumkin＋裸の非過去 nistanna。",
+        "note": "一致まで乗らないという架空場面。待機場所は具体的な現場で決める。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، ماشي.",
+        "lat": "aywa, māši.",
+        "ja": "はい、それでいきましょう。",
+        "wg": [
+          "はい",
+          "了解"
+        ],
+        "gloss": "はい / 了解",
+        "memo": "māši＝了解。",
+        "note": "確認できるまでは乗車しない。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "新予約番号は6、2、5で合っていますか。",
+        "tip": "番号は一桁ずつ。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "車の登録番号は合っていますか。",
+        "tip": "raʔm は男性、maẓbūṭ。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "運転手は特定できていますか。",
+        "tip": "sawwāʔ の ww と語末 ʔ。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "料金は同じですか。",
+        "tip": "siʕr の ʕ を落とさない。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "追加料金を支払うことになりますか？",
+        "tip": "ha-dfaʕ＋ziyāda＝追加料金を払うことになる？"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "ここで待ってもいいですか。",
+        "tip": "mumkin＋裸の非過去 nistanna。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 3,
+        "question": "車両番号は新予約情報と一致していますか。",
+        "answers": [
+          "一致しない",
+          "一致している",
+          "番号は尋ねていない"
+        ],
+        "correct": 0,
+        "why": "miš maẓbūṭ＝合っていない。"
+      },
+      {
+        "n": 5,
+        "question": "運転手は特定済みですか。",
+        "answers": [
+          "特定済み",
+          "まだ不明",
+          "運転手はいない"
+        ],
+        "correct": 1,
+        "why": "lissa miš maʕrūf＝まだ分からない。"
+      },
+      {
+        "n": 7,
+        "question": "総料金は旧予約と同じと確定しましたか。",
+        "answers": [
+          "同じ",
+          "必ず値上げ",
+          "まだ確定していない"
+        ],
+        "correct": 2,
+        "why": "lissa miš akīd＝まだ確定していない。"
+      }
+    ]
   }
 ]
