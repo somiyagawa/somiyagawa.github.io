@@ -27215,5 +27215,314 @@
       "why": "ʕala l-yimīn は右。星と三角を区別する。"
     }
   ]
+},
+{
+  "series": "dig",
+  "title": "写真12番｜切り出し画像の版と処理記録を引き継ぐ",
+  "goal": "元画像番号と作業画像の版番号を分け、旧版・修正版の違いと出典を引継ぎメモに残す。",
+  "pattern": "anhi…? ／ ism il-malaff fīh…? ／ di illi baʕd it-taʕdīl? ／ aḫallīha? ／ ʕašān",
+  "tip": "発掘89の続き。架空の写真12番Ａから、Ｂ01は誤って１〜３行・３〜４列、Ｂ02は意図した１〜２行・３〜４列を回転なしで切り出した。Ｂ01は照合用に保持し、Ｂ02を同僚への引継ぎ候補とする。番号12のみの旧ファイル名を版番号付きの識別名に整理する練習（元画像は上書きしない）。引継ぎ候補と送付・公開の許可は別。作業用識別子・処理範囲・版は架空の教材であり、現地の資料、実測ピクセル、実際の管理規則ではない。カイロ口語であり、ノビーン語・現地の地域方言ではない。",
+  "partner": "写真記録担当者（架空・男性）",
+  "scene": "発掘90｜元画像と切り出し版の引継ぎ",
+  "focus": "anhi（どの）・aṣliyya（元の）・takbīr（拡大）・raʔm（番号）・ism（名前）・malaff（ファイル）・bass（だけ）・taʕdīl（変更）・nusḫa（版・コピー）・gidīda（新しい）・aḫallīha（残す）・murāgʕa（照合）",
+  "sources": [
+    [
+      "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/021.html",
+      "東京外国語大学｜da・di・hiyya"
+    ],
+    [
+      "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/005.html",
+      "東京外国語大学｜疑問文"
+    ],
+    [
+      "https://yaanieh.com/word/nuskha/",
+      "Yaani Eh｜コピー・女性名詞"
+    ],
+    [
+      "https://yaanieh.com/word/malaff/",
+      "Yaani Eh｜ファイル"
+    ],
+    [
+      "https://yaanieh.com/word/gidid/",
+      "Yaani Eh｜新しい・女性形"
+    ],
+    [
+      "https://yaanieh.com/word/khalla/",
+      "Yaani Eh｜残す・活用"
+    ],
+    [
+      "https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=114",
+      "Zaza-Gain・Cabon｜カイロ口語辞典 taʕdīl（見出し596）"
+    ],
+    [
+      "https://archaeologydataservice.ac.uk/help-guidance/how-to-prepare-data/file-naming-and-versioning/",
+      "Archaeology Data Service｜ファイル命名と版管理"
+    ]
+  ],
+  "cards": [
+    {
+      "ar": "أنهي صورة هي الأصلية؟",
+      "lat": "anhi ṣūra hiyya l-aṣliyya?",
+      "ja": "どちらの写真が元画像ですか。",
+      "wg": [
+        "どの",
+        "写真",
+        "それ・女単",
+        "定・元の・女単"
+      ],
+      "gloss": "どの / 写真 / それ・女単 / 定・元の・女単",
+      "memo": "まず元画像Ａを特定。",
+      "note": "anhi はどの、ṣūra は女性名詞なので hiyya・l-aṣliyya。",
+      "protagonist": "male",
+      "speaker": "researcher"
+    },
+    {
+      "ar": "الصورة الأولى هي الأصلية.",
+      "lat": "iṣ-ṣūra l-ūla hiyya l-aṣliyya.",
+      "ja": "１枚目が元画像です。",
+      "wg": [
+        "定・写真",
+        "定・最初の・女単",
+        "それ・女単",
+        "定・元の・女単"
+      ],
+      "gloss": "定・写真 / 定・最初の・女単 / それ・女単 / 定・元の・女単",
+      "memo": "先頭のＡは原版。",
+      "note": "iṣ-ṣūra l-ūla は第一の画像。ṣ の強調と定冠詞同化を復習。",
+      "protagonist": "male",
+      "speaker": "staff"
+    },
+    {
+      "ar": "طبّ، والتكبير ده من أنهي صورة؟",
+      "lat": "ṭabb, wit-takbīr da min anhi ṣūra?",
+      "ja": "では、こちらの拡大はどの写真からですか。",
+      "wg": [
+        "では",
+        "それで・定・拡大",
+        "これ男単",
+        "～から",
+        "どの",
+        "写真"
+      ],
+      "gloss": "では / それで・定・拡大 / これ男単 / ～から / どの / 写真",
+      "memo": "切り出しの元画像を聞く。",
+      "note": "takbīr は拡大。ここでは元の写真から部分を切り出した表示。da は男性名詞 takbīr を指す。",
+      "protagonist": "male",
+      "speaker": "researcher"
+    },
+    {
+      "ar": "رقم اتناشر.",
+      "lat": "raʔm itnāšar.",
+      "ja": "12番です。",
+      "wg": [
+        "番号",
+        "十二"
+      ],
+      "gloss": "番号 / 十二",
+      "memo": "写真番号12を確定。",
+      "note": "raʔm itnāšar は番号12。版番号 v01/v02 とは別の番号。",
+      "protagonist": "male",
+      "speaker": "staff"
+    },
+    {
+      "ar": "اسم الملف فيه رقم الصورة؟",
+      "lat": "ism il-malaff fīh raʔm iṣ-ṣūra?",
+      "ja": "ファイル名に写真番号が入っていますか。",
+      "wg": [
+        "名前",
+        "定・ファイル",
+        "中に＝それ男単",
+        "番号",
+        "定・写真"
+      ],
+      "gloss": "名前 / 定・ファイル / 中に＝それ男単 / 番号 / 定・写真",
+      "memo": "ファイル名の情報を確認。",
+      "note": "ism il-malaff はファイル名。fīh はその中にある。malaff の ff は重子音。",
+      "protagonist": "male",
+      "speaker": "researcher"
+    },
+    {
+      "ar": "اسم الملف فيه رقم الصورة بس.",
+      "lat": "ism il-malaff fīh raʔm iṣ-ṣūra bass.",
+      "ja": "ファイル名にあるのは画像番号だけです。",
+      "wg": [
+        "名前",
+        "定・ファイル",
+        "中に＝それ男単",
+        "番号",
+        "定・画像",
+        "だけ"
+      ],
+      "gloss": "名前 / 定・ファイル / 中に＝それ男単 / 番号 / 定・画像 / だけ",
+      "memo": "ファイル名には元画像番号だけ。",
+      "note": "bass は「だけ」。番号12だけでは作業画像Ｂの版を特定できない。",
+      "protagonist": "male",
+      "speaker": "staff"
+    },
+    {
+      "ar": "دي اللي بعد التعديل؟",
+      "lat": "di illi baʕd it-taʕdīl?",
+      "ja": "これが訂正後のものですか。",
+      "wg": [
+        "これ・女単",
+        "～のもの",
+        "後",
+        "定・訂正"
+      ],
+      "gloss": "これ・女単 / ～のもの / 後 / 定・訂正",
+      "memo": "訂正後の版Ｂ02を指す。",
+      "note": "di は女性名詞 nusḫa を指し、illi は関係節の標識。baʕd it-taʕdīl は変更後。",
+      "protagonist": "male",
+      "speaker": "researcher"
+    },
+    {
+      "ar": "النسخة الجديدة.",
+      "lat": "in-nusḫa l-gidīda.",
+      "ja": "新しい版です。",
+      "wg": [
+        "定・版",
+        "定・新しい・女単"
+      ],
+      "gloss": "定・版 / 定・新しい・女単",
+      "memo": "修正版Ｂ02を指して確認。",
+      "note": "in-nusḫa l-gidīda は新しい版。n に冠詞が同化し、女性単数 gidīda が一致。",
+      "protagonist": "male",
+      "speaker": "staff"
+    },
+    {
+      "ar": "أخلّيها؟",
+      "lat": "aḫallīha?",
+      "ja": "これは取っておきますか。",
+      "wg": [
+        "残す・私・それを"
+      ],
+      "gloss": "残す・私・それを",
+      "memo": "旧版Ｂ01を残すか尋ねる。",
+      "note": "aḫallīha は「私がそれを残す」。-ha は女性単数の nusḫa を指す。",
+      "protagonist": "male",
+      "speaker": "researcher"
+    },
+    {
+      "ar": "أيوه، عشان المراجعة.",
+      "lat": "aywa, ʕašān il-murāgʕa.",
+      "ja": "はい、照合のために。",
+      "wg": [
+        "はい",
+        "～のため",
+        "定・照合"
+      ],
+      "gloss": "はい / ～のため / 定・照合",
+      "memo": "照合のために旧版を保つ。",
+      "note": "ʕašān は理由・目的、「～のために」。murāgʕa は照合・見直し。",
+      "protagonist": "male",
+      "speaker": "staff"
+    },
+    {
+      "ar": "أكتب إيه في الملاحظات؟",
+      "lat": "aktib ēh fi l-mulāḥẓāt?",
+      "ja": "備考に何と書きましょうか。",
+      "wg": [
+        "書く・私",
+        "何",
+        "～に",
+        "定・備考"
+      ],
+      "gloss": "書く・私 / 何 / ～に / 定・備考",
+      "memo": "引継ぎ用備考に何を書く？",
+      "note": "aktib は私が書く、ēh は何、fi l-mulāḥẓāt は備考に。",
+      "protagonist": "male",
+      "speaker": "researcher"
+    },
+    {
+      "ar": "تمام، اكتب مصدر كلّ معلومة.",
+      "lat": "tamām, iktib maṣdar kull maʕlūma.",
+      "ja": "分かりました。情報ごとに出典を書いてください。",
+      "wg": [
+        "了解",
+        "書いて・男単",
+        "出典",
+        "各",
+        "情報"
+      ],
+      "gloss": "了解 / 書いて・男単 / 出典 / 各 / 情報",
+      "memo": "各記録の根拠と元画像を添える。",
+      "note": "iktib は男性単数命令。maṣdar kull maʕlūma は各情報の出典。資料への書き込みではなく作業メモへの記録。",
+      "protagonist": "male",
+      "speaker": "staff"
+    }
+  ],
+  "turns": [
+    {
+      "ask": 0,
+      "reply": 1,
+      "cue": "どちらの写真が元画像ですか。",
+      "tip": "まず元画像Ａを特定。"
+    },
+    {
+      "ask": 2,
+      "reply": 3,
+      "cue": "では、こちらの拡大はどの写真からですか。",
+      "tip": "切り出しの元画像を聞く。"
+    },
+    {
+      "ask": 4,
+      "reply": 5,
+      "cue": "ファイル名に写真番号が入っていますか。",
+      "tip": "ファイル名の情報を確認。"
+    },
+    {
+      "ask": 6,
+      "reply": 7,
+      "cue": "これが訂正後のものですか。",
+      "tip": "訂正後の版Ｂ02を指す。"
+    },
+    {
+      "ask": 8,
+      "reply": 9,
+      "cue": "これは取っておきますか。",
+      "tip": "旧版Ｂ01を残すか尋ねる。"
+    },
+    {
+      "ask": 10,
+      "reply": 11,
+      "cue": "備考に何と書きましょうか。",
+      "tip": "引継ぎ用備考に何を書く？"
+    }
+  ],
+  "listen": [
+    {
+      "n": 3,
+      "question": "切り出し元の写真番号は？",
+      "answers": [
+        "１番",
+        "12番",
+        "２番"
+      ],
+      "correct": 1,
+      "why": "raʔm itnāšar は12番。修正版の版番号02とは別。"
+    },
+    {
+      "n": 5,
+      "question": "旧ファイル名に何が入っていますか。",
+      "answers": [
+        "撮影日だけ",
+        "版番号だけ",
+        "画像番号だけ"
+      ],
+      "correct": 2,
+      "why": "raʔm iṣ-ṣūra bass は画像番号だけ。"
+    },
+    {
+      "n": 9,
+      "question": "旧版を残す理由は？",
+      "answers": [
+        "照合のため",
+        "公開のため",
+        "元画像を上書きするため"
+      ],
+      "correct": 0,
+      "why": "ʕašān il-murāgʕa は見直し・照合のため。"
+    }
+  ]
 }
 ]

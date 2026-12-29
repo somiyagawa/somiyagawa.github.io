@@ -2564,4 +2564,30 @@
    quiz(10,457,'⑥ 例を短くすることへの返答。','aywa, law samaḥt。はい、お願いします。')+
    '<h4>発話｜意味・文・説明範囲・方法</h4><p>どの点が分からないかを特定し、説明のみの範囲を示す。逐語連続音声で確認します。</p>'+build317(4,8,practice337)+
    '<p><a href="https://yaanieh.com/word/maana/">意味</a>　<a href="https://yaanieh.com/word/sharah/">説明する</a>　<a href="https://yaanieh.com/topic/work/">文・研究</a></p><p><a class="textbtn" href="#lesson/10/440">話題</a>　<a class="textbtn" href="#lesson/10/441">説明だけ</a>　<a class="textbtn" href="#lesson/10/456">短い文</a></p></details><p>'+lessons[10].tip;
+  // 338: distinguish the source photograph and derivative versions.
+  const practice338=[{"ar":"دي نسخة للشغل.","lat":"di nusḫa liš-šuġl.","ja":"これは作業用のコピーです。","wg":["これ・女単","コピー","～用・定・作業"]},{"ar":"النسخة دي بعد التعديل.","lat":"in-nusḫa di baʕd it-taʕdīl.","ja":"この版は変更後のものです。","wg":["定・版","この・女単","～の後","定・変更"]},{"ar":"اسم الملف فيه رقم النسخة؟","lat":"ism il-malaff fīh raʔm in-nusḫa?","ja":"ファイル名には版番号がありますか。","wg":["名前","定・ファイル","その中にある","番号","定・版"]},{"ar":"سيب الصورة الأصلية.","lat":"sīb iṣ-ṣūra l-aṣliyya.","ja":"元画像はそのままにしてください。","wg":["残して・男単","定・画像","定・元の・女単"]},{"ar":"ممكن تشرح الجزء ده؟","lat":"mumkin tišraḥ il-guzʔ da?","ja":"この部分を説明していただけますか。","wg":["可能","説明する・あなた男単","定・部分","この・男単"]},{"ar":"ده مثال بسّ.","lat":"da misāl bass.","ja":"これは例示にすぎません。","wg":["これ","例","だけ"]},{"ar":"المثال ده مش من التسجيل.","lat":"il-misāl da miš min it-tasgīl.","ja":"この例は録音からのものではありません。","wg":["定・例","この・男単","否定","～から","定・録音"]},{"ar":"سمعت المثال من حضرتك.","lat":"simiʕt il-misāl min ḥaḍritak.","ja":"その例はあなた（敬称）から聞きました。","wg":["聞いた・私","定・例","～から","あなた敬称・男単"]}];
+  const source338=[['・','・','・','△'],['・','・','★','・'],['・','・','・','・'],['・','・','・','・']];
+  const crop338=(rows)=>source338.slice(0,rows).map(r=>r.slice(2,4));
+  lessons[299].tip+='</p><details class="detail" open><summary>引継ぎメモ｜元画像番号→作業版→処理履歴</summary><p>すべて架空。Ａの全景から同じ右側２列を使うが、Ｂ01は３行、Ｂ02は２行。幅と高さの違いを実際に比較する。</p>'+cropGrid332(source338,'Ａ｜写真12番の元画像')+
+   '<div style="display:flex;flex-wrap:wrap;gap:1rem">'+cropGrid332(crop338(3),'Ｂ01｜訂正前（３行×２列）')+cropGrid332(crop338(2),'Ｂ02｜訂正後（２行×２列）')+'</div><p>星と三角だけではＢ01もＢ02も一致する。印の位置に加え切り出し全体の範囲を照合する。</p><table style="border-collapse:collapse;width:100%;max-width:34rem"><thead><tr><th>識別名の例</th><th>元画像・処理・用途</th></tr></thead><tbody><tr><td>p12_original</td><td>写真12番・Ａ・変更しない</td></tr><tr><td>p12_crop_v01</td><td>Ａの１〜３行・３〜４列・回転なし・旧版（照合用）</td></tr><tr><td>p12_crop_v02</td><td>Ａの１〜２行・３〜４列・回転なし・修正版（引継ぎ候補）</td></tr></tbody></table><p>命名は教材内の例。実作業では拡張子・原ファイル・処理日時等を管理規則に従って記録する。送付済み・公開許可済みとはみなさない。</p>'+
+   quiz(299,3,'① 切り出し元の番号。','raʔm itnāšar。写真12番。')+
+   quiz(299,5,'② 旧ファイル名で区別できない情報は？','bass（だけ）。元画像番号だけで版番号は不明。')+
+   choose322(299,7,'③ 引継ぎ候補として示す作業画像は？',[['p12_crop_v02','正解。２行×２列の修正版。'],['p12_crop_v01','３行×２列で訂正前。照合用に区別する。'],['p12_original','元画像は改変せず保存する。']])+
+   quiz(299,9,'④ なぜ旧版も残す？','ʕašān il-murāgʕa。見直し・照合。')+
+   choose322(299,11,'⑤ 星と三角がどちらも一致するが、切り出し範囲が違う場合は？',[['記録の範囲と画像全体を照合','正解。両印だけで版が一致したとは判定しない。'],['印が一致したので同じ版とする','画像の全範囲と処理履歴を再確認する。']])+
+   '<h4>能動発話｜作業用・修正版・版番号・元画像保存</h4><p>四つの記録をカードから思い出し、自分で発話してから既存カイロ口語の逐語連続再生で照合。新しい自然な通し音声ではありません。</p>'+build317(0,4,practice338)+
+   '</details><p><a class="textbtn" href="#diglisten/299">聞き取り３問</a>　<a class="textbtn" href="#talk/293">６往復の会話</a>　<a class="textbtn" href="#lesson/296/0">発掘89｜切り出し範囲の再現へ</a>';
+  lessons[296].tip+='</p><p><a class="textbtn" href="#lesson/299/0">発掘90｜切り出し版と処理記録の引継ぎ</a>';
+  lessons[10].cards[444].note+=' 文中の発音変化を尋ねる質問の例であって、実際に変化があるとの断定ではない。';
+  lessons[10].cards[458].note+=' 実際の自発発話と、事前に調査者が示した例を区別するための記録許可の依頼。相手の返答を待つ。';
+  lessons[10].cards[460].note+=' 相手が例の出所を記録しないよう希望した場合、こちらから記録しない。調査参加や他の利用許諾も推測しない。';
+  lessons[10].tip='</p><details class="detail" open><summary>聞き返し｜説明の例と実際の言語データを分ける</summary><p>架空のノビーン語調査の媒介語（カイロ口語）。不明な部分だけを再質問し、調査者が提示した例と協力者の実際の発話を区別する。説明を求めただけで調査参加や録音・記録の許可が成立したとはみなさない。ノビーン語の例そのものは作らない。</p>'+
+   quiz(10,444,'① 文中の何を尋ねる？','in-nuṭʔ biyitġayyar walla laʔ。発音が変わるかどうか。')+
+   quiz(10,445,'② 分からなかった方法を尋ねる。','iṭ-ṭarīʔa di はこの方法。')+
+   quiz(10,455,'③ 何を求めた？','misāl は説明の例。')+
+   quiz(10,458,'④ 何を記録してよいか尋ねている？','minni l-awwil。調査者から先に例を聞いたということ。')+
+   quiz(10,459,'⑤ 記録への返答は？','laʔ, balāš。いいえ、やめてください。')+
+   quiz(10,460,'⑥ 断られたら？','miš haktib ḥāga。何も書かない。')+
+   '<h4>発話｜不明点・例・録音由来・例の出所</h4><p>出所を口頭で聞き分ける練習。相手への例示と調査データを区別し、記録許可がない場合は記録しない。逐語連続音声で確認。</p>'+build317(4,8,practice338)+
+   '<p><a href="https://yaanieh.com/word/sharah/">説明する</a>　<a href="https://www.acsu.buffalo.edu/~jb77/Handouts/SOAS_handout.pdf">Bohnemeyer｜刺激・課題・応答の区別</a></p><p><a class="textbtn" href="#lesson/10/445">方法</a>　<a class="textbtn" href="#lesson/10/458">例の出所</a>　<a class="textbtn" href="#lesson/10/460">記録しない</a></p></details><p>'+lessons[10].tip;
 })();
