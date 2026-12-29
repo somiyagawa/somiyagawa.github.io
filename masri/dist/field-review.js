@@ -2518,4 +2518,26 @@
    quiz(10,439,'⑥ 別れの挨拶を聞く。','maʕa s-salāma。')+
    '<h4>発話｜追加説明を確認し、終了に応じる</h4><p>相手が希望する説明だけを行う。逐語連続音声で自分の発話を確認する。</p>'+build317(4,8,practice335)+
    '<p><a href="https://yaanieh.com/word/kammil/">続ける</a>　<a href="https://yaanieh.com/word/kifaya/">十分</a></p><p><a class="textbtn" href="#lesson/10/434">回答確認</a>　<a class="textbtn" href="#lesson/10/436">追加説明</a>　<a class="textbtn" href="#lesson/10/437">終話</a></p></details><p>'+lessons[10].tip;
+  // 336: identify the reserved vehicle; refuse a mismatch.
+  const practice336=[{"ar":"دي مش نفس العربية.","lat":"di miš nafs il-ʕarabiyya.","ja":"これは予約したのと同じ車ではありません。","wg":["これ・女単","否定","同じ","定・車"]},{"ar":"رقم اللوحة مش صحّ.","lat":"raʔm il-lōḥa miš ṣaḥḥ.","ja":"プレートの番号が合っていません。","wg":["番号","定・プレート","否定","正しい"]},{"ar":"مش هركب.","lat":"miš harkab.","ja":"この状況では乗車しません。","wg":["否定","未来・乗る・私"]},{"ar":"هستنى هنا.","lat":"hastanna hina.","ja":"確認の連絡までここで待ちます。","wg":["未来・待つ・私","ここ"]},{"ar":"ممكن مثال تاني؟","lat":"mumkin misāl tāni?","ja":"説明の別の例をもう一ついただけますか。","wg":["可能","例","もう一つの"]},{"ar":"ممكن تشرح لي تاني؟","lat":"mumkin tišraḥ li tāni?","ja":"もう一度私に説明していただけますか。","wg":["可能","説明する・あなた男単","私に","再び"]},{"ar":"ممكن تقول لي بالراحة؟","lat":"mumkin tiʔūl li bir-rāḥa?","ja":"説明をゆっくり話していただけますか。","wg":["可能","言う・あなた男単","私に","ゆっくり"]},{"ar":"مثال واحد بسّ؟","lat":"misāl wāḥid bass?","ja":"例は一つだけでよいですか。","wg":["例","一つの","だけ"]}];
+  lessons[297].tip+='</p><details class="detail" open><summary>車の照合｜色だけでは判断しない</summary><p>架空の予約情報：白、末尾725。目の前の白い別の車は752。実際には番号全体・車種・運転手情報を照合する。元の予約経路へ連絡し、異なる車には乗らない。番号や車の特徴は架空。</p>'+
+   quiz(297,3,'① 色を聞く。','bēḍa：白、車に合わせた女性形。')+
+   choose322(297,5,'② 電話で聞いた末尾３桁は？',[['725','正解。sabʕa itnēn ḫamsa。'],['752','二と五の順が逆。'],['色だけで判断する','番号全体と車・運転手情報を確認する。']])+
+   choose322(297,8,'③ 目の前の番号752、予約725なら？',[['乗らずに元の予約経路で再確認','正解。色が同じでも異なる番号は不一致。'],['色が同じなので乗る','番号が一致しない。乗らない。']])+
+   quiz(297,9,'④ 再確認後の連絡か、確定済みか。','lamma atʔakkid：確認したら。まだ確定していない。')+
+   '<p>車種や運転手情報が一致しない場合も同じ。<a href="https://www.uber.com/us/en/ride/safety/tips/">配車事業者の一般的な安全指針</a>を参考にした架空例。特定地域での運行や安全性は保証しない。</p><h4>能動発話｜不一致、乗車しない、待つ</h4><p>日本語から発話して、既存の単語音声による逐語連続再生で照合する。新規自然発話の通し音声ではありません。</p>'+build317(0,4,practice336)+
+   '</details><p><a class="textbtn" href="#travellisten/297">聞き取り３問</a>　<a class="textbtn" href="#talk/291">６往復の会話</a>　<a class="textbtn" href="#lesson/294/0">旅行92｜予約日時の確認へ</a>';
+  lessons[294].tip+='</p><p><a class="textbtn" href="#lesson/297/0">旅行93｜迎車の色・番号照合</a>';
+  lessons[10].cards[443].note+=' 例を聞きたいという自発的な質問を表す。説明の依頼だけで、調査参加の承諾ではない。';
+  lessons[10].cards[445].note+=' iṭ-ṭarīʔa di の di は女性名詞の「方法」を指す。方法の説明を尋ねる。';
+  lessons[10].cards[448].note+=' 回数の上限を相手が提示する場合、断ってもよい。質問が終わったら説明も終える。';
+  lessons[10].tip='</p><details class="detail" open><summary>説明の例を尋ね直す｜例・方法・回数</summary><p>カイロ口語の架空の会話。説明が足りないと相手が自分から再質問した場合、希望された説明の範囲だけを示す。説明用の例は調査で得たノビーン語のデータとは区別し、録音・参加・公開の承諾を推定しない。</p>'+
+   quiz(10,443,'① 何を希望したか聞く。','misāl：例。')+
+   quiz(10,444,'② 例は何を尋ねるか。','in-nuṭʔ biyitġayyar walla laʔ：発音は変わるかどうか。')+
+   quiz(10,445,'③ 何の説明を求める？','iṭ-ṭarīʔa di：その方法。')+
+   quiz(10,446,'④ 何回かを尋ねる。','kām marra：何回。')+
+   quiz(10,447,'⑤ 単独と文中を区別する。','liwaḥdaha：それ単独で、fi gumla：文の中で。希望がなければ発話を求めない。')+
+   quiz(10,448,'⑥ 相手は何回を希望した？','marra waḥda bass：１回だけ。')+
+   '<h4>発話｜相手からの再質問を聞いて説明を限定する</h4><p>自発的な再質問に応じる想定。新たな調査参加・録音の許可とは別。</p>'+build317(4,8,practice336)+
+   '<p><a href="https://yaanieh.com/word/fihim/">理解する</a>　<a href="https://yaanieh.com/word/karrar/">繰り返す</a></p><p><a class="textbtn" href="#lesson/10/443">例を求める</a>　<a class="textbtn" href="#lesson/10/445">方法を尋ねる</a>　<a class="textbtn" href="#lesson/10/448">回数を限定する</a></p></details><p>'+lessons[10].tip;
 })();

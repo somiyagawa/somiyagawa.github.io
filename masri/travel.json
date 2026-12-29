@@ -29958,5 +29958,320 @@
       "why": "ʔuddām il-funduʔ がホテル前、nāḥyit iš-šāriʕ が通り側。"
     }
   ]
+},
+{
+  "series": "travel",
+  "title": "ハルガダ｜迎車の色と番号を照合し、違えば乗らずに再確認する",
+  "goal": "迎車の実物と元の予約情報を分け、色が同じでも番号が異なれば乗らないと伝える。",
+  "pattern": "ʕarabiyyitak lōnha ēh? ／ raʔm il-lōḥa ／ miš zayy illi… ／ di miš… ／ mumkin nitʔakkid tāni?",
+  "tip": "旅行92の続き。架空の迎車予約を確認する電話ロールプレイ。予約車は白・末尾725（教材用仮の番号）、見えている別の白い車は752。色だけでなく全番号、車種、運転手情報を元の予約経路で照合し、不一致・未確認なら乗らない。施設のアクセス、実際の配車事業者・運賃・安全性・営業時間を示すものではない。カイロ口語作例で、ハルガダの地域語形を主張しない。",
+  "partner": "予約時の運転手（架空・男性）",
+  "scene": "旅行93｜迎車の特徴と登録番号を照合する",
+  "focus": "wāʔif（待機中）・madḫal（入口）・ʕarabiyya（車）・lōn（色）・bēḍa（白い・女）・raʔm（番号）・lōḥa（プレート）・āḫir（最後の）・miš zayy（異なる）・nitʔakkid（確認する）・ha-stanna（待つつもり）・māši（了解）",
+  "sources": [
+    [
+      "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/005.html",
+      "東京外国語大学｜疑問詞の位置"
+    ],
+    [
+      "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/021.html",
+      "東京外国語大学｜指示詞 da / di"
+    ],
+    [
+      "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/004.html",
+      "東京外国語大学｜miš による否定"
+    ],
+    [
+      "https://yaanieh.com/word/arabiyya/",
+      "Yaani Eh｜車（女性名詞）"
+    ],
+    [
+      "https://yaanieh.com/word/lon/",
+      "Yaani Eh｜色"
+    ],
+    [
+      "https://yaanieh.com/word/abyad/",
+      "Yaani Eh｜白（男女形）"
+    ],
+    [
+      "https://yaanieh.com/word/itakkid/",
+      "Yaani Eh｜確認する"
+    ],
+    [
+      "https://yaanieh.com/word/rikib/",
+      "Yaani Eh｜乗る・活用"
+    ],
+    [
+      "https://www.uber.com/us/en/ride/safety/tips/",
+      "Uber公式｜車両・運転手情報の照合（一般的な安全指針、現地運行情報ではない）"
+    ]
+  ],
+  "cards": [
+    {
+      "ar": "لو سمحت، إنت واقف فين؟",
+      "lat": "law samaḥt, inta wāʔif fēn?",
+      "ja": "すみません、どこで待っていますか？",
+      "wg": [
+        "もし",
+        "許す.完了.2男単",
+        "あなた.男単",
+        "立つ.分詞.男単",
+        "どこ"
+      ],
+      "gloss": "もし / 許す.完了.2男単 / あなた.男単 / 立つ.分詞.男単 / どこ",
+      "memo": "電話は元の予約経路から。まず待機場所を聞く。",
+      "note": "wāʔif は男性単数の能動分詞。現在位置の質問で、乗車確認ではない。",
+      "protagonist": "male",
+      "speaker": "researcher"
+    },
+    {
+      "ar": "أنا عند المدخل.",
+      "lat": "ana ʕand il-madḫal.",
+      "ja": "入口のところにいます。",
+      "wg": [
+        "私",
+        "〜のところ",
+        "定-入口"
+      ],
+      "gloss": "私 / 〜のところ / 定-入口",
+      "memo": "場所は入口、と答える。",
+      "note": "ʕand＋場所。ホテル入口だと分かっても車両の同定は別。",
+      "protagonist": "male",
+      "speaker": "staff"
+    },
+    {
+      "ar": "عربيتك لونها إيه؟",
+      "lat": "ʕarabiyyitak lōnha ēh?",
+      "ja": "あなたの車は何色ですか？",
+      "wg": [
+        "車-あなた.男単",
+        "色-それ.女単",
+        "何"
+      ],
+      "gloss": "車-あなた.男単 / 色-それ.女単 / 何",
+      "memo": "車→女性名詞、色→lōn＋ha。",
+      "note": "ʕarabiyyitak の -ak は男性所有者、lōnha の -ha は女性名詞の車を指す。文末 ēh を聞く。",
+      "protagonist": "male",
+      "speaker": "researcher"
+    },
+    {
+      "ar": "العربية بيضا.",
+      "lat": "il-ʕarabiyya bēḍa.",
+      "ja": "車は白です。",
+      "wg": [
+        "定-車",
+        "白い.女単"
+      ],
+      "gloss": "定-車 / 白い.女単",
+      "memo": "白の女性形 bēḍa。",
+      "note": "abyaḍ 男性形／bēḍa 女性形。色だけが一致しても正しい車とは限らない。",
+      "protagonist": "male",
+      "speaker": "staff"
+    },
+    {
+      "ar": "ممكن تقول لي رقم اللوحة؟",
+      "lat": "mumkin tiʔūl li raʔm il-lōḥa?",
+      "ja": "登録ナンバーを教えてもらえますか？",
+      "wg": [
+        "可能",
+        "言う.2男単",
+        "私に",
+        "番号.連語",
+        "定-プレート"
+      ],
+      "gloss": "可能 / 言う.2男単 / 私に / 番号.連語 / 定-プレート",
+      "memo": "番号＋プレート＝raʔm il-lōḥa。",
+      "note": "mumkin＋裸の非過去形 tiʔūl。男性への依頼。車の実物の番号と元の予約を照合する。",
+      "protagonist": "male",
+      "speaker": "researcher"
+    },
+    {
+      "ar": "آخر تلات أرقام سبعة اتنين خمسة.",
+      "lat": "āḫir talat arʔām sabʕa itnēn ḫamsa.",
+      "ja": "末尾の３桁は、７、２、５です。",
+      "wg": [
+        "最後の",
+        "三つの",
+        "数字・複",
+        "七",
+        "二",
+        "五"
+      ],
+      "gloss": "最後の / 三つの / 数字・複 / 七 / 二 / 五",
+      "memo": "７・２・５を１桁ずつ聞く。",
+      "note": "āḫir talat arʔām＝末尾３桁。教材では予約車の末尾は725。実際には全番号・車両・運転手を確認する。",
+      "protagonist": "male",
+      "speaker": "staff"
+    },
+    {
+      "ar": "الرقم مش زي اللي في التطبيق.",
+      "lat": "ir-raʔm miš zayy illi fi t-taṭbīʔ.",
+      "ja": "番号がアプリにあるものと違います。",
+      "wg": [
+        "定-番号",
+        "否定",
+        "〜と同じ",
+        "〜するもの",
+        "〜に",
+        "定-アプリ"
+      ],
+      "gloss": "定-番号 / 否定 / 〜と同じ / 〜するもの / 〜に / 定-アプリ",
+      "memo": "725 と 752 は異なる。",
+      "note": "miš zayy illi… は「…のものと同じではない」。アプリが利用できるという主張ではなく架空の予約画面の設定。",
+      "protagonist": "male",
+      "speaker": "researcher"
+    },
+    {
+      "ar": "يبقى دي مش عربيتي.",
+      "lat": "yibʔa di miš ʕarabiyyiti.",
+      "ja": "それならそれは私の車じゃありません。",
+      "wg": [
+        "それなら",
+        "これ.女単",
+        "否定",
+        "車-私"
+      ],
+      "gloss": "それなら / これ.女単 / 否定 / 車-私",
+      "memo": "一致しない車は見送る。",
+      "note": "di は女性名詞の車を指す。yibʔa＝それなら。相手が否定した場合に限らず、不一致なら乗らない。",
+      "protagonist": "male",
+      "speaker": "staff"
+    },
+    {
+      "ar": "ممكن نتأكد تاني؟",
+      "lat": "mumkin nitʔakkid tāni?",
+      "ja": "もう一度、一緒に確認してもいいですか。",
+      "wg": [
+        "可能",
+        "確認する・私たち",
+        "もう一度"
+      ],
+      "gloss": "可能 / 確認する・私たち / もう一度",
+      "memo": "一緒に再確認する。",
+      "note": "nitʔakkid は１複の裸の非過去形。tāni はもう一度。確認は元の予約経路で行う。",
+      "protagonist": "male",
+      "speaker": "researcher"
+    },
+    {
+      "ar": "أيوه، هبعت لك رسالة لما أتأكد.",
+      "lat": "aywa, habʕat lak risāla lamma atʔakkid.",
+      "ja": "はい、確認できたらメッセージを送ります。",
+      "wg": [
+        "はい",
+        "未来・送る・私",
+        "あなた男単に",
+        "メッセージ",
+        "～したら",
+        "確かめる・私"
+      ],
+      "gloss": "はい / 未来・送る・私 / あなた男単に / メッセージ / ～したら / 確かめる・私",
+      "memo": "連絡予定と確認完了を区別。",
+      "note": "lamma atʔakkid は確認したら。まだ車が確定したわけではない。",
+      "protagonist": "male",
+      "speaker": "staff"
+    },
+    {
+      "ar": "أنا هستنى هنا.",
+      "lat": "ana ha-stanna hina.",
+      "ja": "ここで待っています。",
+      "wg": [
+        "私",
+        "未来-待つ.1単",
+        "ここ"
+      ],
+      "gloss": "私 / 未来-待つ.1単 / ここ",
+      "memo": "未確認の間は待つ。",
+      "note": "ha-stanna は１単の未来。ここでは予約した宿の受付付近で待つ設定で、場所の安全性を保証するものではない。",
+      "protagonist": "male",
+      "speaker": "researcher"
+    },
+    {
+      "ar": "أيوه، ماشي.",
+      "lat": "aywa, māši.",
+      "ja": "はい、それでいきましょう。",
+      "wg": [
+        "はい",
+        "了解"
+      ],
+      "gloss": "はい / 了解",
+      "memo": "了承を受けて待機。",
+      "note": "māši は了解。乗車を許可する発言ではない。",
+      "protagonist": "male",
+      "speaker": "staff"
+    }
+  ],
+  "turns": [
+    {
+      "ask": 0,
+      "reply": 1,
+      "cue": "すみません、どこで待っていますか？",
+      "tip": "電話は元の予約経路から。まず待機場所を聞く。"
+    },
+    {
+      "ask": 2,
+      "reply": 3,
+      "cue": "あなたの車は何色ですか？",
+      "tip": "車→女性名詞、色→lōn＋ha。"
+    },
+    {
+      "ask": 4,
+      "reply": 5,
+      "cue": "登録ナンバーを教えてもらえますか？",
+      "tip": "番号＋プレート＝raʔm il-lōḥa。"
+    },
+    {
+      "ask": 6,
+      "reply": 7,
+      "cue": "番号がアプリにあるものと違います。",
+      "tip": "725 と 752 は異なる。"
+    },
+    {
+      "ask": 8,
+      "reply": 9,
+      "cue": "もう一度、一緒に確認してもいいですか。",
+      "tip": "一緒に再確認する。"
+    },
+    {
+      "ask": 10,
+      "reply": 11,
+      "cue": "ここで待っています。",
+      "tip": "未確認の間は待つ。"
+    }
+  ],
+  "listen": [
+    {
+      "n": 3,
+      "question": "予約車は何色ですか。",
+      "answers": [
+        "白",
+        "黒",
+        "赤"
+      ],
+      "correct": 0,
+      "why": "bēḍa は白い（女性単数形）。車の色だけでは同定できない。"
+    },
+    {
+      "n": 5,
+      "question": "登録番号の末尾３桁を聞き取ってください。",
+      "answers": [
+        "752",
+        "725",
+        "257"
+      ],
+      "correct": 1,
+      "why": "sabʕa itnēn ḫamsa、７、２、５。末尾のみは照合練習用。"
+    },
+    {
+      "n": 9,
+      "question": "相手は確認が完了したと言いましたか。",
+      "answers": [
+        "確定済み",
+        "今すぐ乗ってよい",
+        "確認できたら連絡する"
+      ],
+      "correct": 2,
+      "why": "lamma atʔakkid は確認したら。確認済みではなく待機する。"
+    }
+  ]
 }
 ]
