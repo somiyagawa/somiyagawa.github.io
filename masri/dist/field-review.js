@@ -2907,4 +2907,34 @@
    quiz(10,117,'連絡そのものが不要と言われたとき','miš が二回。メッセージも電話もしないという返事です。')+
    '<h4>声に出す練習</h4><p>紙を指して「直す」、口を指して「読む」、送信ボタンの手前で「送る？」。断られたら指を引き、miš と未来の ha- で「送りません」。</p>'+build317(4,8,practice352)+
    '<p><a href="https://yaanieh.com/word/addil/">直す</a>　<a href="https://yaanieh.com/word/baat/">送る</a>　<a class="textbtn" href="#lesson/10/153">読み上げ</a>　<a class="textbtn" href="#lesson/10/117">連絡しない</a></p></details><p>'+lessons[10].tip.replaceAll('<details class="detail" open>','<details class="detail">');
+
+  // 353
+  const practice353=[{"ar":"نبدأ منين في الصورة الأصلية؟","lat":"nibdaʔ minēn fi ṣ-ṣūra l-aṣliyya?","ja":"元画像のどこから始めますか。","wg":["始める・私たち","どこから","～で","定・画像","定・元の・女単"]},{"ar":"أيوه، ده العمود التالت.","lat":"aywa, da l-ʕamūd it-tālit.","ja":"はい、ここが第３列です。","wg":["はい","これ・男単","定・列","定・第３・男単"]},{"ar":"كده الصفّ التالت جوّه؟","lat":"kida ṣ-ṣaff it-tālit guwwa?","ja":"これだと第３行も中に入りますか。","wg":["こうすると","定・行","定・第３・男単","中に"]},{"ar":"لأ، آخر صفّ هنا هوّ التاني.","lat":"laʔ, āḫir ṣaff hina huwwa t-tāni.","ja":"いいえ、ここでは第２行が最後です。","wg":["いいえ","最後の","行","ここで","それ・男単","定・第２・男単"]},{"ar":"الرسالة دي، أخلّيها ولّا أمسحها؟","lat":"ir-risāla di, aḫallīha walla amsaḥha?","ja":"このメッセージは残しましょうか、消しましょうか。","wg":["定・メッセージ","この・女単","残す・私＝それ女単を","それとも","消す・私＝それ女単を"]},{"ar":"ممكن تمسح الرسالة دلوقتي؟","lat":"mumkin timsaḥ ir-risāla dilwaʔti?","ja":"協力者役で「今メッセージを消してもらえますか」","wg":["可能・依頼","消す・あなた男単","定・メッセージ","今"]},{"ar":"مسحت الرسالة.","lat":"masaḥt ir-risāla.","ja":"削除後に「メッセージを消しました」","wg":["消した・私","定・メッセージ"]},{"ar":"التسجيل ده، أخلّيه ولّا أمسحه؟","lat":"it-tasgīl da, aḫallīh walla amsaḥu?","ja":"別の場面で「この録音は残しましょうか、消しましょうか」","wg":["定・録音","この・男単","残す・私＝それ男単を","それとも","消す・私＝それ男単を"]}];
+  function grid353(show){
+    const nums=[1,2,3,4],cell='border:1px solid currentColor;text-align:center;padding:.3em';
+    return '<table dir="ltr" style="width:100%;max-width:22rem;table-layout:fixed;border-collapse:collapse;margin:1rem auto"><caption>元画像Ａ　'+(show?'太枠の４マスがＢ03':'写真12の模式図')+'</caption><thead><tr><th></th>'+
+      nums.map(x=>'<th scope="col" style="'+cell+'">'+x+'列</th>').join('')+'</tr></thead><tbody>'+
+      nums.map(y=>'<tr><th scope="row" style="'+cell+'">'+y+'行</th>'+nums.map(x=>{
+        const on=show&&x>=3&&y<=2,mark=y===1&&x===4?'△':y===2&&x===3?'★':'・';
+        return '<td style="'+cell+';font-size:1.2rem;'+(on?'box-shadow:inset 0 0 0 2px currentColor;background:rgba(24,150,133,.17)':'')+'">'+mark+'</td>';
+      }).join('')+'</tr>').join('')+'</tbody></table>';
+  }
+  lessons[314].tip+='</p><details class="detail" open><summary>音声を聞いて、元画像Ａに指で枠を描く</summary><p>この図は左から列を、上から行を数えます。縦の柱を一本立てると ʕamūd「列」、人が横一列に並ぶと ṣaff「行」。まず図の上に指を置きます。</p>'+grid353(false)+
+   quiz(314,5,'縦の柱を探す','第３列のいちばん上に指を置きます。')+
+   quiz(314,7,'右へどこまで進む？','āḫir は最後。右端の三角まで進みます。')+
+   choose322(314,9,'下へ進むとき、どこで止めますか。',[['第３行','最初の laʔ で、第３行という推測を訂正しています。'],['第２行','正解。ṣaff が横の行、t-tāni は第２。星を下端に含めます。'],['第２列','ʕamūd なら列。今聞こえたのは ṣaff です。']])+
+   '<details class="detail"><summary>指で囲った範囲を照合する</summary>'+grid353(true)+'<p>１〜２行・３〜４列の４マス。右上に三角、左下に星。３行目まで含めると旧版Ｂ01と同じ範囲です。</p></details>'+
+   '<h4>相手の推測を訂正する</h4><p>始点を尋ね、列を答えます。次に「第３行も？」と聞き、行の番号を訂正してください。文を開くと答えを聞けます。</p>'+build317(0,4,practice353)+
+   quiz(314,11,'照合が済めば送ってよい？','ma … š が禁止。ʔabl ma は「～する前に」。送付は許可待ちです。')+
+   '</details><p><a class="textbtn" href="#diglisten/314">聞き取り３問</a>　<a class="textbtn" href="#talk/308">６往復の会話</a>　<a class="textbtn" href="#lesson/311/0">発掘94で印と寸法を復習</a>';
+  lessons[311].tip+='</p><p><a class="textbtn" href="#lesson/314/0">発掘95で元画像の範囲を確認</a>';
+  lessons[10].cards[117].note+=' 送らないと答えても、下書きを消したという意味にはなりません。';
+  lessons[10].cards[345].note+=' すでに削除を頼まれた録音については、保存の希望を再度聞きません。';
+  lessons[10].tip='</p><details class="detail" open><summary>送らないと決めた下書きはどうする？</summary><p>ノビーン語調査で使うカイロ口語の架空例です。削除の連絡を取りやめ、まだ送っていないメッセージが画面に残っています。ノビーン語の語例は含みません。</p>'+
+   choose322(10,117,'この返事で確かめられるのは？',[['下書きも消した','消したと報告するには masaḥt が必要です。'],['メッセージも電話も控える','正解。未来の行動を二つ否定しています。'],['録音を残してよい','連絡方法の返事からは判断できません。']])+
+   quiz(10,228,'まず既習のメモで復習','旧メモを指す -ha が２回。次は同じ女性名詞の risāla「メッセージ」に替えます。')+
+   quiz(10,157,'今消すかを聞く形','amsaḥ-ha は喉を狭める ḥ に、息の h が続きます。')+
+   '<h4>二人で下書きを確認する</h4><p>１〜３は通知の下書きです。画面を指し、削除を頼まれたら、実際に消した後にだけ３を言います。４は扱いがまだ決まっていない別の録音を指す練習です。</p>'+build317(4,8,practice353)+
+   choose322(10,345,'今指しているものは？',[['未送信のメッセージ','risāla なら di と -ha を使います。'],['録音','正解。男性名詞 tasgīl を da で示し、aḫallī-h と amsaḥ-u で受けています。']])+
+   '<p>覚え方は「画面の文に di、録音に da」。どちらも保存や削除を望むかは個別に確認します。すでに決まった削除の範囲は変えません。</p><p><a href="https://yaanieh.com/word/masah/">消す・活用</a>　<a href="https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html">選択疑問文</a>　<a class="textbtn" href="#lesson/10/117">連絡を控える</a>　<a class="textbtn" href="#lesson/10/345">録音の扱い</a></p></details><p>'+lessons[10].tip.replaceAll('<details class="detail" open>','<details class="detail">');
 })();
