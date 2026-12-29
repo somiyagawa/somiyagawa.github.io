@@ -2777,4 +2777,27 @@
    quiz(10,461,'⑥ 終了するには？','ḫallīna nuʔaf hina：ここで終わりにしましょう。')+
    '<h4>発話｜記録する範囲を限定する</h4><p>bass（だけ）、min ġēr（〜なしで）を用いて、訂正された内容と記録範囲を分けて復唱する。何も書かないという返答も練習。</p>'+build317(4,8,practice346)+
    '<p><a href="https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/005.html">疑問文</a>　<a href="https://yaanieh.com/word/saal/">尋ねる</a></p><p><a class="textbtn" href="#lesson/10/23">例の役割</a>　<a class="textbtn" href="#lesson/10/458">記録の許可</a>　<a class="textbtn" href="#lesson/10/461">終了</a></p></details><p>'+lessons[10].tip;
+
+  // 347: preserve originals and prior versions, separately confirm B03 and permissions.
+  const practice347=[{"ar":"رقم النسخة الجديدة إيه؟","lat":"raʔm in-nusḫa l-gidīda ēh?","ja":"再作成した新しい版の番号は何ですか。","wg":["番号・連語","定・版","定・新しい・女単","何"]},{"ar":"العلامة فوق على اليمين.","lat":"il-ʕalāma fōʔ ʕala l-yimīn.","ja":"印は右上にあります（Ｂ03の三角）。","wg":["定・印","上","～に","定・右"]},{"ar":"الملاحظات فيها رقم النسخة؟","lat":"il-mulāḥẓāt fīha raʔm in-nusḫa?","ja":"備考欄に再作成版の番号が記載されていますか。","wg":["定・備考・複数","中にある＝それ女単に","番号・連語","定・版"]},{"ar":"لازم ناخد إذن.","lat":"lāzim nāḫud ʔizn.","ja":"送付するには許可が必要です。","wg":["必要","取る・私たち","許可"]},{"ar":"هنكتب المثال بسّ.","lat":"haniktib il-misāl bass.","ja":"（許可済みの）例だけを書きます。","wg":["書く・未来・私たち","定・例","だけ"]},{"ar":"مش هكتب الاسم.","lat":"miš haktib il-ism.","ja":"名前は書きません（許可されなかった部分）。","wg":["否定","書く・未来・私","定・名前"]},{"ar":"ممكن تشوف اللي كتبته؟","lat":"mumkin tišūf illi katabtu?","ja":"私が書いたものを見てもらえますか。","wg":["可能","見る・あなた男単","関係詞","書く・完了・私＝それを"]},{"ar":"شكرا، خلاص.","lat":"šukran, ḫalāṣ.","ja":"ありがとうございます、これで終わりです。","wg":["ありがとう","もう・終了"]}];
+  lessons[308].tip+='</p><details class="detail" open><summary>再処理版Ｂ03｜元画像・以前の版・備考の照合</summary><p>架空の写真12。作業版Ｂ02の問題箇所を元画像から再処理した新版Ｂ03を識別。Ｂ03全体の確認完了や送付許可はまだ得ていない。</p><table style="border-collapse:collapse;width:100%;max-width:36rem"><thead><tr><th>確認項目</th><th>Ｂ02（受領版）</th><th>Ｂ03（再作成版）</th></tr></thead><tbody><tr><td>版番号</td><td>02</td><td>03・備考に記載</td></tr><tr><td>三角（期待は右上）</td><td>左上・不一致</td><td>右上・対応位置確認</td></tr><tr><td>星・寸法</td><td>照合済み</td><td>再照合未完了</td></tr><tr><td>保存・送付</td><td>保持</td><td>送付許可未取得</td></tr></tbody></table>'+
+   quiz(308,3,'① 作業版の番号は？','raʔm talāta：3番。写真12との区別。')+
+   quiz(308,5,'② 三角印の位置は？','fōʔ ʕala l-yimīn：右上。')+
+   quiz(308,7,'③ 備考には何が記載されている？','maktūb raʔm talāta：3番と書いてある。')+
+   choose322(308,11,'④ Ｂ03はすぐに送ってよい？',[['いいえ。星・寸法を再照合し、送付許可を別途取得する','正解。元画像と以前の版を保持し、公開許可も別。'],['三角だけ一致したので送付・公開する','一箇所の一致は全体確認・許可を意味しない。'],['Ｂ02をＢ03で上書きする','以前の処理記録・ファイルを保持。']])+
+   '<p>元画像の写真番号12＋作業版03という二つのIDを確認。gidīda（新）／ʔadīma（旧）、maktūb（記載済）／未再照合、mumkin（許可・可能）／lāzim（必要）を対で覚える。</p><h4>能動発話｜版番号・印・備考・送付許可</h4><p>日本語から先に発話し、逐語連続音声で答えを確かめる。</p>'+build317(0,4,practice347)+
+   '</details><p><a class="textbtn" href="#diglisten/308">聞き取り３問</a>　<a class="textbtn" href="#talk/302">６往復の会話</a>　<a class="textbtn" href="#lesson/305/0">発掘92｜Ｂ02の不一致</a>';
+  lessons[305].tip+='</p><p><a class="textbtn" href="#lesson/308/0">発掘93｜再処理版Ｂ03</a>';
+  lessons[10].cards[23].note+=' 記録範囲のうち承諾済みの例だけを再提示し、拒否された個人情報を再度尋ねない。';
+  lessons[10].cards[458].note+=' 承諾済みの範囲内だけで記録を読み返してもらう。';
+  lessons[10].cards[459].note+=' 拒否された部分を記録せず、再同意を迫らない。全部を拒否されたら全部記録しない。';
+  lessons[10].tip='</p><details class="detail" open><summary>承諾済み範囲だけを再提示する｜拒否部分を再質問しない</summary><p>媒介語カイロ口語の架空作例。訂正された例の記録のみ承諾されたと仮定し、その例だけを再提示する。名前の記録は拒否された設定なので書かず、改めて尋ねない。確認を希望しなければ終了。例の記録を拒否されたときは例も記録しない。録音・公開・調査参加の許可は別で、ノビーン語の語形ではない。</p>'+
+   quiz(10,22,'① 例を頼むには？','misāl li-mawʔif：場面の例。')+
+   quiz(10,23,'② 例の役割を確認するには？','mīn biyʔūl ēh li-mīn：誰が何を誰に言うか。')+
+   quiz(10,458,'③ どの範囲の許可？','mumkin niktib：書いてよいか。')+
+   quiz(10,459,'④ 拒否の返答は？','laʔ, balāš：いいえ、やめてください。')+
+   quiz(10,460,'⑤ 全部を拒否されたら？','miš haktib ḥāga：何も書きません。')+
+   quiz(10,461,'⑥ 終了するには？','ḫallīna nuʔaf hina：ここで終わりにしましょう。')+
+   '<h4>発話｜承諾済み内容だけ提示する</h4><p>ha-（未来）と miš ha-（未来の否定）、bass（だけ）。拒否された部分は除き、提示も断られたら終える。</p>'+build317(4,8,practice347)+
+   '<p><a href="https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/074.html">可能・許可</a>　<a href="https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/014.html">動詞否定</a></p><p><a class="textbtn" href="#lesson/10/23">例の役割</a>　<a class="textbtn" href="#lesson/10/458">記録の許可</a>　<a class="textbtn" href="#lesson/10/461">終了</a></p></details><p>'+lessons[10].tip;
 })();
