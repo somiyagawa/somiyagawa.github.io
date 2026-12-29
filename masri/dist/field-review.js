@@ -2800,4 +2800,27 @@
    quiz(10,461,'⑥ 終了するには？','ḫallīna nuʔaf hina：ここで終わりにしましょう。')+
    '<h4>発話｜承諾済み内容だけ提示する</h4><p>ha-（未来）と miš ha-（未来の否定）、bass（だけ）。拒否された部分は除き、提示も断られたら終える。</p>'+build317(4,8,practice347)+
    '<p><a href="https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/074.html">可能・許可</a>　<a href="https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/014.html">動詞否定</a></p><p><a class="textbtn" href="#lesson/10/23">例の役割</a>　<a class="textbtn" href="#lesson/10/458">記録の許可</a>　<a class="textbtn" href="#lesson/10/461">終了</a></p></details><p>'+lessons[10].tip;
+
+  // 348: receive vehicle/driver confirmation; ask separately about fares and terms.
+  const practice348=[{"ar":"رقم اللوحة مظبوط دلوقتي؟","lat":"raʔm il-lōḥa maẓbūṭ dilwaʔti?","ja":"今は車両登録番号が合っていますか。","wg":["番号・連語","定・プレート","合っている・男単","今"]},{"ar":"المبلغ ده شامل كل حاجة؟","lat":"il-mablaġ da šāmil kull ḥāga?","ja":"この金額はすべて込みですか。","wg":["定・金額","この・男単","含んでいる・男単","すべての","もの"]},{"ar":"فيه مصاريف زيادة؟","lat":"fīh maṣārīf ziyāda?","ja":"追加費用はありますか。","wg":["ある","費用・複数","追加"]},{"ar":"مش هنركب دلوقتي.","lat":"miš hanirkab dilwaʔti.","ja":"今は乗りません（まだ確認中）。","wg":["否定","未来・乗る・私たち","今"]},{"ar":"ممكن أعيد الكلام؟","lat":"mumkin aʕīd il-kalām?","ja":"お話を繰り返してよいですか。","wg":["可能","繰り返す・私","定・発言"]},{"ar":"لأ، بلاش.","lat":"laʔ, balāš.","ja":"いいえ、しなくていいです（拒否）。","wg":["いいえ","やめて"]},{"ar":"خلاص، شكرا.","lat":"ḫalāṣ, šukran.","ja":"わかりました、ありがとうございます。","wg":["もう・了解","ありがとう"]},{"ar":"خلّينا نقف هنا.","lat":"ḫallīna nuʔaf hina.","ja":"ここで終わりにしましょう。","wg":["させる＝私たちを・命令","止まる・私たち","ここ"]}];
+  lessons[309].tip+='</p><details class="detail" open><summary>予約625｜車両・運転手情報と料金・条件を別々に確認</summary><p>架空のハルガダ配車窓口。前回は車両番号の不一致、運転手未確認。今回は双方を元の窓口で確認した設定。料金・条件が確定したことにはならない。</p><table style="border-collapse:collapse;width:100%;max-width:36rem"><thead><tr><th>確認項目</th><th>旅行96</th><th>旅行97</th></tr></thead><tbody><tr><td>予約・車両番号</td><td>625は一致・車両不一致</td><td>車両も一致</td></tr><tr><td>運転手</td><td>未確認</td><td>一致確認済み</td></tr><tr><td>総額・追加費用</td><td>未確定</td><td>未確定・追加費用未確認</td></tr><tr><td>予約条件</td><td>未確認</td><td>未確定・照合を続ける</td></tr></tbody></table>'+
+   quiz(309,1,'① 車両情報はどこから確認した？','min il-maktab：窓口に。')+
+   quiz(309,5,'② 総額はすべて込みと判明？','lissa miš akīd：まだ確かでない。')+
+   quiz(309,7,'③ 追加費用の確認は？','lāzim nitʔakkid min il-maktab：窓口で確認が必要。')+
+   choose322(309,11,'④ 車両と運転手が一致したら？',[['料金・条件も確定するまで待つ','正解。登録番号・運転手の一致と金額・条件の確認は別。'],['料金も以前と同じと考えて乗る','車両の一致は料金の一致を保証しない。'],['追加費用なしと決めつける','追加費用の有無は未確認。']])+
+   '<p>覚え方：mablaġ（総額）に何が含まれるか＝šāmil。maṣārīf ziyāda（追加費用）を独立した項目に置く。lissa miš akīd（まだ確かではない）は条件・料金を入れ替えて使う。交通実情報ではない。</p><h4>能動発話｜確認済みと未確定を切り分ける</h4><p>日本語から先に発話し、逐語連続音声で答えを確かめる。</p>'+build317(0,4,practice348)+
+   '</details><p><a class="textbtn" href="#travellisten/309">聞き取り３問</a>　<a class="textbtn" href="#talk/303">６往復の会話</a>　<a class="textbtn" href="#lesson/306/0">旅行96｜未確認・不一致</a>';
+  lessons[306].tip+='</p><p><a class="textbtn" href="#lesson/309/0">旅行97｜確認結果と料金・条件</a>';
+  lessons[10].cards[23].note+=' 読み返し不要と言われたら繰り返さず、終了する。';
+  lessons[10].cards[459].note+=' 記録自体を拒否する返答と、読み返しだけを不要とする返答は、先行質問によって区別。';
+  lessons[10].cards[461].note+=' 再提示を拒否されたときも、無理に続けず終了。';
+  lessons[10].tip='</p><details class="detail" open><summary>読み返しを希望しないとき｜繰り返さず終了する</summary><p>媒介語カイロ口語の架空作例。承諾された記録でも、読み返しを希望するかは別。再提示を提案して拒否されたら繰り返さず終了する。読み返しへの拒否は、既に得た記録許可の撤回と自動的に同一視しない。ただし記録・保存の撤回があればそれに従う。録音・公開・調査参加の許可も別。ノビーン語の語形ではない。</p>'+
+   quiz(10,22,'① 場面の例を頼むには？','misāl li-mawʔif：場面の例。')+
+   quiz(10,23,'② 例の役割を確認するには？','mīn biyʔūl ēh li-mīn：誰が何を誰に言うか。')+
+   quiz(10,458,'③ 記録の許可を尋ねるには？','mumkin niktib：書いてよいか。')+
+   quiz(10,459,'④ 読み返しを断るには？','laʔ, balāš：いいえ、しなくていいです。')+
+   quiz(10,460,'⑤ 記録を拒否されたら？','miš haktib ḥāga：何も書きません。')+
+   quiz(10,461,'⑥ 終了するには？','ḫallīna nuʔaf hina：ここで終わりにしましょう。')+
+   '<h4>発話｜再提示の拒否を尊重する</h4><p>balāš は文脈で「不要、やめて」。読み返しの問いには繰り返し拒否として受け止める。</p>'+build317(4,8,practice348)+
+   '<p><a href="https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/005.html">疑問文</a>　<a href="https://yaanieh.com/word/balash/">balāš｜不要</a></p><p><a class="textbtn" href="#lesson/10/23">例の役割</a>　<a class="textbtn" href="#lesson/10/458">記録の許可</a>　<a class="textbtn" href="#lesson/10/461">終了</a></p></details><p>'+lessons[10].tip;
 })();

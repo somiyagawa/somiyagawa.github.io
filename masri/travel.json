@@ -31155,5 +31155,300 @@
         "why": "lissa miš akīd＝まだ確定していない。"
       }
     ]
+  },
+  {
+    "series": "travel",
+    "title": "ハルガダ｜車両・運転手の確認後、総額と条件を再照合",
+    "goal": "車両登録番号と運転手の一致を確認し、総額・追加費用・予約条件の未確定項目を分けて問い合わせる。",
+    "pattern": "… maẓbūṭ dilwaʔti? ／ šāmil kull ḥāga? ／ fīh maṣārīf ziyāda? ／ lissa miš akīd",
+    "tip": "旅行96の続き。架空の予約番号625の車両登録番号・運転手情報は元の予約窓口で照合し、今回一致した設定。金額が全部込みか、追加費用はあるか、予約条件が以前と同じかは未確定。別々に確認し、乗車場所・時刻なども確定するまで待つ。これはカイロ口語の教材作例であり、実際のハルガダの交通便・金額・安全性・現地方言を示さない。新規文は既存カイロ口語単語クリップを連結した練習音声で自然な文韻律ではない。",
+    "partner": "配車窓口の担当者（架空・男性）",
+    "scene": "旅行97｜確認済み情報と未確定の料金・条件",
+    "focus": "raʔm（番号）・dilwaʔti（今）・itʔakkadna（確認した）・ism（名）・mablaġ（金額）・šāmil（含む）・kull ḥāga（すべて）・maṣārīf（費用）・ziyāda（追加）・šurūṭ（条件）・zayy（～と同様）・nistanna（待つ）",
+    "sources": [
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/005.html",
+        "東京外国語大学｜疑問文"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/004.html",
+        "東京外国語大学｜非動詞文の否定"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/075.html",
+        "東京外国語大学｜lāzim"
+      ],
+      [
+        "https://yaanieh.com/word/lissa/",
+        "Yaani Eh｜まだ"
+      ],
+      [
+        "https://yaanieh.com/word/shamil/",
+        "Yaani Eh｜すべてを含む"
+      ],
+      [
+        "https://yaanieh.com/word/masarif/",
+        "Yaani Eh｜費用"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "رقم اللوحة مظبوط دلوقتي؟",
+        "lat": "raʔm il-lōḥa maẓbūṭ dilwaʔti?",
+        "ja": "車両の登録番号は今は合っていますか。",
+        "wg": [
+          "番号・連語",
+          "定・プレート",
+          "合っている・男単",
+          "今"
+        ],
+        "gloss": "番号・連語 / 定・プレート / 合っている・男単 / 今",
+        "memo": "raʔm は男性なので maẓbūṭ。",
+        "note": "架空のハルガダで予約625を再照合。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، اتأكدنا من المكتب.",
+        "lat": "aywa, itʔakkadna min il-maktab.",
+        "ja": "はい、窓口に確認しました。",
+        "wg": [
+          "はい",
+          "確認する・完了・私たち",
+          "～に",
+          "定・窓口"
+        ],
+        "gloss": "はい / 確認する・完了・私たち / ～に / 定・窓口",
+        "memo": "itʔakkadna＝確認済み。",
+        "note": "今回は窓口の確認で車両番号が一致する設定。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "اسم السواق مظبوط؟",
+        "lat": "ism is-sawwāʔ maẓbūṭ?",
+        "ja": "運転手の名前は合っていますか。",
+        "wg": [
+          "名前・連語",
+          "定・運転手",
+          "合っている・男単"
+        ],
+        "gloss": "名前・連語 / 定・運転手 / 合っている・男単",
+        "memo": "ism＋is-sawwāʔ＝運転手の名。",
+        "note": "予約窓口の運転手情報とも照合する。氏名は教材内で具体化しない。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، مظبوط.",
+        "lat": "aywa, maẓbūṭ.",
+        "ja": "はい、合っています。",
+        "wg": [
+          "はい",
+          "合っている・男単"
+        ],
+        "gloss": "はい / 合っている・男単",
+        "memo": "maẓbūṭ は正確・一致。",
+        "note": "架空の運転手情報が一致する設定。料金合意とは別。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "المبلغ ده شامل كل حاجة؟",
+        "lat": "il-mablaġ da šāmil kull ḥāga?",
+        "ja": "この金額にはすべて含まれていますか。",
+        "wg": [
+          "定・金額",
+          "この・男単",
+          "含んでいる・男単",
+          "すべての",
+          "もの"
+        ],
+        "gloss": "定・金額 / この・男単 / 含んでいる・男単 / すべての / もの",
+        "memo": "šāmil＝含む、kull ḥāga＝すべて。",
+        "note": "実際の金額は提示しない。追加費用を含む総額か確認する。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لسه مش أكيد.",
+        "lat": "lissa miš akīd.",
+        "ja": "まだ確かではありません。",
+        "wg": [
+          "まだ",
+          "否定",
+          "確かな"
+        ],
+        "gloss": "まだ / 否定 / 確かな",
+        "memo": "lissa miš＝まだ～でない。",
+        "note": "現在の総額がすべて込みか未確定。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "فيه مصاريف زيادة؟",
+        "lat": "fīh maṣārīf ziyāda?",
+        "ja": "追加費用はありますか。",
+        "wg": [
+          "ある",
+          "費用・複数",
+          "追加"
+        ],
+        "gloss": "ある / 費用・複数 / 追加",
+        "memo": "fīh＋名詞＝〜がある。",
+        "note": "追加料金の有無は別項目。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لازم نتأكد من المكتب.",
+        "lat": "lāzim nitʔakkid min il-maktab.",
+        "ja": "窓口で確認する必要があります。",
+        "wg": [
+          "必要",
+          "確認する・私たち",
+          "～に",
+          "定・窓口"
+        ],
+        "gloss": "必要 / 確認する・私たち / ～に / 定・窓口",
+        "memo": "lāzim＋裸の非過去。",
+        "note": "総額とは別に追加料金や条件を再確認する。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "شروط الحجز زي الأول؟",
+        "lat": "šurūṭ il-ḥagz zayy il-awwil?",
+        "ja": "予約条件は以前と同じですか。",
+        "wg": [
+          "条件・複数・連語",
+          "定・予約",
+          "～のように",
+          "定・以前"
+        ],
+        "gloss": "条件・複数・連語 / 定・予約 / ～のように / 定・以前",
+        "memo": "šurūṭ＝条件、zayy＝～と同じように。",
+        "note": "予約内容、乗車場所・時刻など、料金とは別に確定が必要。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لسه مش أكيد.",
+        "lat": "lissa miš akīd.",
+        "ja": "まだ確かではありません。",
+        "wg": [
+          "まだ",
+          "否定",
+          "確かな"
+        ],
+        "gloss": "まだ / 否定 / 確かな",
+        "memo": "lissa miš akīd を繰り返して定着。",
+        "note": "この返答は条件についてであり、総額の返答と別。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "هنركب دلوقتي؟",
+        "lat": "hanirkab dilwaʔti?",
+        "ja": "今、乗ることになりますか。",
+        "wg": [
+          "未来・乗る・私たち",
+          "今"
+        ],
+        "gloss": "未来・乗る・私たち / 今",
+        "memo": "ha-＋nirkab（私たちは乗る）。",
+        "note": "車両と運転手の一致だけでは乗らない。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لأ، لازم نستنى.",
+        "lat": "laʔ, lāzim nistanna.",
+        "ja": "いいえ、待つ必要があります。",
+        "wg": [
+          "いいえ",
+          "必要",
+          "待つ・私たち"
+        ],
+        "gloss": "いいえ / 必要 / 待つ・私たち",
+        "memo": "lāzim＋nistanna。",
+        "note": "架空の会話。条件と料金を確認するまで待つ。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "車両の登録番号は今は合っていますか。",
+        "tip": "raʔm は男性なので maẓbūṭ。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "運転手の名前は合っていますか。",
+        "tip": "ism＋is-sawwāʔ＝運転手の名。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "この金額にはすべて含まれていますか。",
+        "tip": "šāmil＝含む、kull ḥāga＝すべて。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "追加費用はありますか。",
+        "tip": "fīh＋名詞＝〜がある。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "予約条件は以前と同じですか。",
+        "tip": "šurūṭ＝条件、zayy＝～と同じように。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "今、乗ることになりますか。",
+        "tip": "ha-＋nirkab（私たちは乗る）。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 1,
+        "question": "車両番号は今回確認できましたか。",
+        "answers": [
+          "確認した",
+          "まだ不明",
+          "予約を取り消した"
+        ],
+        "correct": 0,
+        "why": "itʔakkadna min il-maktab＝窓口に確認した。"
+      },
+      {
+        "n": 5,
+        "question": "金額にすべて含まれると確定しましたか。",
+        "answers": [
+          "含む",
+          "まだ確実でない",
+          "必ず追加費用が発生"
+        ],
+        "correct": 1,
+        "why": "lissa miš akīd＝まだ確実ではない。"
+      },
+      {
+        "n": 11,
+        "question": "今すぐ乗車しますか。",
+        "answers": [
+          "乗る",
+          "支払いをする",
+          "待つ必要がある"
+        ],
+        "correct": 2,
+        "why": "lāzim nistanna＝待つ必要がある。"
+      }
+    ]
   }
 ]
