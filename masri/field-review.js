@@ -2636,4 +2636,27 @@
    quiz(10,461,'⑥ ここでどうする？','ḫallīna nuʔaf hina：ここで終わりにしましょう。')+
    '<h4>発話｜聞いた相手と記録範囲の確認</h4><p>誰から聞いたか、伝聞か、匿名でよいか、出所のみの記録か。逐語連続再生で確認。</p>'+build317(4,8,practice340)+
    '<p><a href="https://yaanieh.com/word/simi/">聞く</a>　<a href="https://yaanieh.com/word/min-who/">誰</a>　<a href="https://www.buffalo.edu/~jb77/Handouts/SOAS_handout.pdf">Bohnemeyer｜刺激・課題・応答</a></p><p><a class="textbtn" href="#lesson/10/23">例の役割</a>　<a class="textbtn" href="#lesson/10/458">聞いた相手・記録許可</a>　<a class="textbtn" href="#lesson/10/461">終了</a></p></details><p>'+lessons[10].tip;
+
+  // 341: verify working copy, source image, and processing notes before sign-off.
+  const practice341=[{"ar":"ممكن نراجع النسخة دي؟","lat":"mumkin nirāgiʕ in-nusḫa di?","ja":"この作業版を照合できますか。","wg":["可能","確認する・私たち","定・コピー","この・女単"]},{"ar":"لازم نراجع الملاحظات كمان.","lat":"lāzim nirāgiʕ il-mulāḥẓāt kamān.","ja":"備考欄も見直す必要があります。","wg":["必要","確認する・私たち","定・備考","も"]},{"ar":"الحجم ده لسه مش أكيد.","lat":"il-ḥagm da lissa miš akīd.","ja":"この大きさはまだ確かではありません。","wg":["定・大きさ","この・男単","まだ","否定","確実"]},{"ar":"سيب الصورة الأصلية.","lat":"sīb iṣ-ṣūra l-aṣliyya.","ja":"元画像をそのままにしてください。","wg":["残して・命令男単","定・画像","定・元の・女単"]},{"ar":"مش عارف المصدر.","lat":"miš ʕārif il-maṣdar.","ja":"出所が分かりません。","wg":["否定","知っている・男単","定・出所"]},{"ar":"ممكن أسأل تاني؟","lat":"mumkin asʔal tāni?","ja":"もう一度尋ねてもよいですか。","wg":["可能","聞く・私","再び"]},{"ar":"ممكن نكتب إننا مش عارفين المصدر؟","lat":"mumkin niktib innina miš ʕārfīn il-maṣdar?","ja":"出所が不明だと記録してもよいですか。","wg":["可能","書く・私たち","～と・私たち","否定","知っている・複数","定・出所"]},{"ar":"ممكن نسأل صاحب الكلام؟","lat":"mumkin nisʔal ṣāḥib il-kalām?","ja":"元の発言者に尋ねてもよいですか。","wg":["可能","尋ねる・私たち","持ち主・連語","定・話"]}];
+  lessons[302].tip+='</p><details class="detail" open><summary>三者照合｜作業版・元画像・記録</summary><p>架空の写真12番の引継ぎで、何を確認するかを三列で整理する。数字と版の一致だけでなく処理内容を再現する。下記は期待値であって今回の再照合は未完了。</p><table style="border-collapse:collapse;width:100%;max-width:36rem"><thead><tr><th>確認するもの</th><th>照合する項目</th><th>状態</th></tr></thead><tbody><tr><td>元画像Ａ</td><td>画像12、４行×４列</td><td>元画像を保持</td></tr><tr><td>備考・処理記録</td><td>１〜２行・３〜４列、回転なし</td><td>記載あり</td></tr><tr><td>作業版Ｂ02</td><td>２行×２列、星・三角の対応を確認</td><td>再照合未完了</td></tr></tbody></table>'+
+   quiz(302,1,'① 二つの番号は何？','ir-raʔmēn：画像番号と版番号を確認。')+
+   quiz(302,5,'② 変更点が書かれている場所は？','maktūb fi l-mulāḥẓāt：備考欄。記載は照合完了とは別。')+
+   quiz(302,7,'③ 作業版の大きさは確か？','lissa miš akīd：まだ確かではない。')+
+   choose322(302,11,'④ 照合前に引継ぎ結果を確定できる？',[['照合後、根拠付きで記録','正解。元画像、処理記録、作業版の範囲・二つの印を照合。'],['備考に書かれているので完了','記載の有無と処理結果の実際の一致は別。'],['元画像に上書き','元画像は保持する。']])+
+   '<p>画像の送付や公開の許可は、再照合の完了とは別に確認する。</p><h4>能動発話｜照合する・備考欄・未確定・元画像</h4><p>日本語から先に発話。逐語連続再生で答え合わせ。新規会話８文は単語音声の連結であり、自然な文の韻律ではない。</p>'+build317(0,4,practice341)+
+   '</details><p><a class="textbtn" href="#diglisten/302">聞き取り３問</a>　<a class="textbtn" href="#talk/296">６往復の会話</a>　<a class="textbtn" href="#lesson/299/0">発掘90｜作業版の引継ぎ</a>';
+  lessons[299].tip+='</p><p><a class="textbtn" href="#lesson/302/0">発掘91｜三者の再照合</a>';
+  lessons[10].cards[23].note+=' 元の発話者が誰か分からない場合、その旨を明記して確定しない。';
+  lessons[10].cards[458].note+=' 伝聞の出所が不明なら、記録の許可と再確認への希望を別々に尋ねる。';
+  lessons[10].cards[459].note+=' 出所・理由を追及せず、希望されなければ再確認しない。';
+  lessons[10].tip='</p><details class="detail" open><summary>伝聞の出所が不明なとき｜確認と保留</summary><p>媒介語としてのカイロ口語の架空作例。伝聞の出所が分からないことを正直に伝え、不明を推測で埋めない。元の発言者への再確認や、出所不明という記録そのものも相手の希望と同意を確認する。断られた場合は記録・追問しない。録音・公開・参加の同意はそれぞれ別。ノビーン語そのものの語形ではない。</p>'+
+   quiz(10,22,'① 何を頼む？','misāl li-mawʔif：場面の例。')+
+   quiz(10,23,'② 例の中の人物関係は？','mīn biyʔūl ēh li-mīn：誰が何を誰に言うか。')+
+   quiz(10,458,'③ 何を記録する許可？','simiʕt il-misāl minni：私の例を先に聞いたこと。')+
+   quiz(10,459,'④ 断りの返答は？','laʔ, balāš：いいえ、やめてください。')+
+   quiz(10,460,'⑤ 断られた場合は？','miš haktib ḥāga：何も書きません。')+
+   quiz(10,461,'⑥ 終了をどう言う？','ḫallīna nuʔaf hina：ここで終わりにしましょう。')+
+   '<h4>発話｜分からないことを保留し、再確認の許可を聞く</h4><p>「分からない」と「間違っている」を混同しない。逐語連続音声で確認。</p>'+build317(4,8,practice341)+
+   '<p><a href="https://yaanieh.com/word/mish-aaref/">分からない</a>　<a href="https://yaanieh.com/word/saal/">尋ねる</a>　<a href="https://yaanieh.com/word/masdar/">出所</a></p><p><a class="textbtn" href="#lesson/10/23">例の役割</a>　<a class="textbtn" href="#lesson/10/458">記録の許可</a>　<a class="textbtn" href="#lesson/10/461">終了</a></p></details><p>'+lessons[10].tip;
 })();

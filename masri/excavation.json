@@ -27524,5 +27524,312 @@
       "why": "ʕašān il-murāgʕa は見直し・照合のため。"
     }
   ]
-}
+},
+  {
+    "series": "dig",
+    "title": "写真12番｜作業版・元画像・処理記録の三者を再照合する",
+    "goal": "写真番号・版番号・処理記録を区別し、照合完了前に結果を確定しない。",
+    "pattern": "mumkin tirāgiʕ … maʕ …? ／ lāzim nirāgiʕ ／ maktūb fi … ／ baʕd il-murāgʕa",
+    "tip": "発掘90の続き。架空の元画像Ａは４×４、作業版Ｂ01は１〜３行・３〜４列、Ｂ02は１〜２行・３〜４列を回転なしで切り出した候補。引継ぎ後、元画像番号12と版番号02・備考欄の範囲を照合し、切り出し全体と二つの印を確認する。備考に記録があっても再照合はまだ完了していない。元画像を上書きせず、確認できた点のみ結果に記録。架空の教材作例で現場の実測・処理規則・送付・公開許可ではない。カイロ口語であり、地域方言やノビーン語ではない。新規文は既存のカイロ口語単語クリップを連結した練習音声で、自然な文韻律ではない。",
+    "partner": "発掘チームの写真記録担当者（架空・男性）",
+    "scene": "発掘91｜作業版と元画像・処理記録の再照合",
+    "focus": "tirāgiʕ（あなたが見直す）・nirāgiʕ（私たちが見直す）・nusḫa（コピー）・aṣliyya（元の）・raʔmēn（二つの番号）・mulāḥẓāt（備考）・taʕdīl（変更）・maktūb（書かれた）・ḥagm（大きさ）・akīd（確実）・murāgʕa（照合）・maṣdar（出典）",
+    "sources": [
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/053.html",
+        "東京外国語大学｜命令形"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/005.html",
+        "東京外国語大学｜疑問文"
+      ],
+      [
+        "https://yaanieh.com/word/ragaa/",
+        "Yaani Eh｜見直す・照合する、活用"
+      ],
+      [
+        "https://yaanieh.com/word/nuskha/",
+        "Yaani Eh｜コピー"
+      ],
+      [
+        "https://yaanieh.com/word/itakkid/",
+        "Yaani Eh｜確認する"
+      ],
+      [
+        "https://archaeologydataservice.ac.uk/help-guidance/instructions-for-depositors/file-level-metadata/",
+        "Archaeology Data Service｜ファイル単位のメタデータ"
+      ],
+      [
+        "https://archaeologydataservice.ac.uk/help-guidance/how-to-prepare-data/file-naming-and-versioning/",
+        "Archaeology Data Service｜命名・版管理"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "ممكن تراجع النسخة دي مع الصورة الأصلية؟",
+        "lat": "mumkin tirāgiʕ in-nusḫa di maʕ iṣ-ṣūra l-aṣliyya?",
+        "ja": "この作業版を元画像と照合してもらえますか。",
+        "wg": [
+          "可能",
+          "確認する・あなた男単",
+          "定・コピー",
+          "この・女単",
+          "～と",
+          "定・画像",
+          "定・元の・女単"
+        ],
+        "gloss": "可能 / 確認する・あなた男単 / 定・コピー / この・女単 / ～と / 定・画像 / 定・元の・女単",
+        "memo": "nusḫa と ṣūra は女性、di と aṣliyya。",
+        "note": "mumkin＋裸の非過去。rāgiʕ は見直す・照合する。ここでは作業版Ｂ02と元画像Ａ。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، لازم نراجع الرقمين.",
+        "lat": "aywa, lāzim nirāgiʕ ir-raʔmēn.",
+        "ja": "はい、両方の番号を確認する必要があります。",
+        "wg": [
+          "はい",
+          "必要",
+          "確認する・私たち",
+          "定・番号・双数"
+        ],
+        "gloss": "はい / 必要 / 確認する・私たち / 定・番号・双数",
+        "memo": "番号は二つ、-ēn。",
+        "note": "画像番号12と版番号02を混同しない。lāzim＋裸の非過去。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "ممكن نراجع الملاحظات كمان؟",
+        "lat": "mumkin nirāgiʕ il-mulāḥẓāt kamān?",
+        "ja": "備考欄も再確認できますか。",
+        "wg": [
+          "可能",
+          "確認する・私たち",
+          "定・備考",
+          "も"
+        ],
+        "gloss": "可能 / 確認する・私たち / 定・備考 / も",
+        "memo": "kamān で追加する。",
+        "note": "処理記録の範囲・回転の有無を照合する。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، شوف التعديل.",
+        "lat": "aywa, šūf it-taʕdīl.",
+        "ja": "はい、変更点を見てください。",
+        "wg": [
+          "はい",
+          "見る・命令男単",
+          "定・変更"
+        ],
+        "gloss": "はい / 見る・命令男単 / 定・変更",
+        "memo": "šūf＝見て。",
+        "note": "命令形の聞き取り。ここでは記録にある変更点。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "التعديل مكتوب؟",
+        "lat": "it-taʕdīl maktūb?",
+        "ja": "変更について記録されていますか。",
+        "wg": [
+          "定・変更",
+          "書かれた・男単"
+        ],
+        "gloss": "定・変更 / 書かれた・男単",
+        "memo": "maktūb＝書かれた。",
+        "note": "記載の有無と、実際に再現できるかを別々に確認する。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، مكتوب في الملاحظات.",
+        "lat": "aywa, maktūb fi l-mulāḥẓāt.",
+        "ja": "はい、備考欄に書いてあります。",
+        "wg": [
+          "はい",
+          "書かれた・男単",
+          "～に",
+          "定・備考"
+        ],
+        "gloss": "はい / 書かれた・男単 / ～に / 定・備考",
+        "memo": "fi は場所。",
+        "note": "記載があるだけで作業版が正しいと確定したわけではない。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "الحجم ده صحّ؟",
+        "lat": "il-ḥagm da ṣaḥḥ?",
+        "ja": "この大きさは合っていますか。",
+        "wg": [
+          "定・大きさ",
+          "この・男単",
+          "正しい"
+        ],
+        "gloss": "定・大きさ / この・男単 / 正しい",
+        "memo": "ḫ と ḥ、ṣ と s を区別。",
+        "note": "切り出し後の範囲と寸法を確認。ここでは模式図の行列数、実測値ではない。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لسه مش أكيد.",
+        "lat": "lissa miš akīd.",
+        "ja": "まだ確かではありません。",
+        "wg": [
+          "まだ",
+          "否定",
+          "確実な"
+        ],
+        "gloss": "まだ / 否定 / 確実な",
+        "memo": "確かではない→再照合。",
+        "note": "lissa miš akīd：まだ確かではない。作業版Ｂ02の再照合は未完了。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "العلامة دي فين في الصورة الأصلية؟",
+        "lat": "il-ʕalāma di fēn fi ṣ-ṣūra l-aṣliyya?",
+        "ja": "この印は元画像のどこにありますか。",
+        "wg": [
+          "定・印",
+          "この・女単",
+          "どこ",
+          "～の中に",
+          "定・画像",
+          "定・元の・女単"
+        ],
+        "gloss": "定・印 / この・女単 / どこ / ～の中に / 定・画像 / 定・元の・女単",
+        "memo": "印の位置の根拠は元画像。",
+        "note": "女性名詞 il-ʕalāma に di。印の位置と範囲、二つの印の対応を比べる。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "العلامة فوق على اليمين.",
+        "lat": "il-ʕalāma fōʔ ʕala l-yimīn.",
+        "ja": "印は右上です。",
+        "wg": [
+          "定・印",
+          "上",
+          "～の側に",
+          "定・右"
+        ],
+        "gloss": "定・印 / 上 / ～の側に / 定・右",
+        "memo": "元画像の右上、模式図上の位置。",
+        "note": "fōʔ ʕala l-yimīn。教材内の三角の位置のこと。星も別に確認する。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "نكتب بعد المراجعة؟",
+        "lat": "niktib baʕd il-murāgʕa?",
+        "ja": "照合が済んでから書きますか。",
+        "wg": [
+          "書く・私たち",
+          "～の後",
+          "定・照合"
+        ],
+        "gloss": "書く・私たち / ～の後 / 定・照合",
+        "memo": "baʕd＝後で。",
+        "note": "文脈では照合結果を書く。確認後に結果欄を更新し、元画像は上書きしない。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "تمام، اكتب مصدر كلّ معلومة.",
+        "lat": "tamām, iktib maṣdar kull maʕlūma.",
+        "ja": "分かりました。情報ごとに出典を書いてください。",
+        "wg": [
+          "了解",
+          "書いて・男単",
+          "出典",
+          "各",
+          "情報"
+        ],
+        "gloss": "了解 / 書いて・男単 / 出典 / 各 / 情報",
+        "memo": "情報ごとに根拠を記録。",
+        "note": "確認後の結果、未確認事項とその根拠を分ける。送付や公開の承認ではない。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "この作業版を元画像と照合してもらえますか。",
+        "tip": "nusḫa と ṣūra は女性、di と aṣliyya。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "備考欄も再確認できますか。",
+        "tip": "kamān で追加する。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "変更について記録されていますか。",
+        "tip": "maktūb＝書かれた。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "この大きさは合っていますか。",
+        "tip": "ḫ と ḥ、ṣ と s を区別。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "この印は元画像のどこにありますか。",
+        "tip": "印の位置の根拠は元画像。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "照合が済んでから書きますか。",
+        "tip": "baʕd＝後で。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 1,
+        "question": "担当者はまず何を確認しようと言いましたか。",
+        "answers": [
+          "写真番号と版番号",
+          "画像の公開先",
+          "担当者の氏名"
+        ],
+        "correct": 0,
+        "why": "ir-raʔmēn＝二つの番号。"
+      },
+      {
+        "n": 5,
+        "question": "処理の変更点はどこに記録されていますか。",
+        "answers": [
+          "写真の裏だけ",
+          "備考欄",
+          "記載がない"
+        ],
+        "correct": 1,
+        "why": "maktūb fi l-mulāḥẓāt＝備考欄に書かれている。"
+      },
+      {
+        "n": 7,
+        "question": "作業版の大きさは確定しましたか。",
+        "answers": [
+          "確定した",
+          "元画像の上書きが許可された",
+          "まだ確かではない"
+        ],
+        "correct": 2,
+        "why": "lissa miš akīd＝まだ確かではない。"
+      }
+    ]
+  }
 ]
