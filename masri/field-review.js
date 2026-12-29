@@ -2705,4 +2705,30 @@
    quiz(10,461,'⑥ 終了をどう言う？','ḫallīna nuʔaf hina：ここで終わりにしましょう。')+
    '<h4>発話｜どう確認したか、何を記録するか</h4><p>izzāy＝どうやって、bass＝だけ。確認根拠と記録範囲、同意を分けて練習する。</p>'+build317(4,8,practice343)+
    '<p><a href="https://yaanieh.com/word/itakkid/">確認する</a>　<a href="https://yaanieh.com/word/masdar/">出所</a>　<a href="https://yaanieh.com/word/katab/">書く</a></p><p><a class="textbtn" href="#lesson/10/23">例の役割</a>　<a class="textbtn" href="#lesson/10/458">記録の許可</a>　<a class="textbtn" href="#lesson/10/461">終了</a></p></details><p>'+lessons[10].tip;
+
+  // 344: distinguish a confirmed identifier and size from a discrepant mark.
+  const practice344=[{"ar":"اتأكدنا من الرقمين.","lat":"itʔakkadna min ir-raʔmēn.","ja":"二つの番号を確認しました。","wg":["確認する・完了・私たち","～を","定・番号・双数"]},{"ar":"الفرق في مكان العلامة.","lat":"il-farʔ fi makān il-ʕalāma.","ja":"違いは印の位置にあります。","wg":["定・差","～に","位置・連語","定・印"]},{"ar":"لازم نعمل النسخة تاني.","lat":"lāzim niʕmil in-nusḫa tāni.","ja":"版を作り直す必要があります。","wg":["必要","作る・私たち","定・版","再び"]},{"ar":"سيبها زي ما هي.","lat":"sībha zayy ma hiyya.","ja":"それ（元画像）をそのままにしてください。","wg":["残す・命令男単＝それ女単を","～のように","従属接続","それ・女単"]},{"ar":"ممكن أعيد الكلام عشان أتأكد؟","lat":"mumkin aʕīd il-kalām ʕašān atʔakkid?","ja":"確認のためお話を復唱してよいですか。","wg":["可能","繰り返す・私","定・発言","～するため","確認する・私"]},{"ar":"يعني سمعت الكلام من حدّ تاني؟","lat":"yaʕni simiʕt il-kalām min ḥadd tāni?","ja":"つまり、その発言は別の人から聞いたのですね。","wg":["つまり","聞く・完了・あなた男単","定・発言","～から","人","別の"]},{"ar":"يعني نكتب المصدر بسّ من غير الاسم؟","lat":"yaʕni niktib il-maṣdar bass min ġēr il-ism?","ja":"つまり、名前を入れず出所だけを記録するのですね。","wg":["つまり","書く・私たち","定・出所","だけ","～から","～なしで","定・名前"]},{"ar":"فهمت كده صحّ؟","lat":"fihimt kida ṣaḥḥ?","ja":"この理解で合っていますか。","wg":["理解する・完了・私","こう","正しい"]}];
+  const received344=[['△','・'],['★','・']];
+  lessons[305].tip+='</p><details class="detail" open><summary>三者照合の報告｜確認済みと再処理</summary><p>教材用の模式図。元画像Ａと記録から想定されたＢ02と、今回受領したＢ02を比較。印1は星、印2は三角。三角の違いを見つける。</p>'+cropGrid332(source338,'Ａ｜元画像12')+
+   '<div style="display:flex;flex-wrap:wrap;gap:1rem">'+cropGrid332(crop338(2),'期待するＢ02')+cropGrid332(received344,'受領したＢ02')+'</div>'+
+   '<table style="border-collapse:collapse;width:100%;max-width:36rem"><thead><tr><th>照合項目</th><th>結果</th></tr></thead><tbody><tr><td>番号12・02、２行×２列</td><td>確認済み</td></tr><tr><td>星＝左下</td><td>確認済み</td></tr><tr><td>三角：期待は右上、受領は左上</td><td>位置不一致・原因未確認</td></tr><tr><td>作業版</td><td>再処理が必要</td></tr><tr><td>元画像Ａ</td><td>保持・上書きしない</td></tr></tbody></table>'+
+   quiz(305,3,'① 大きさの状態は？','il-ḥagm maẓbūṭ：大きさは合っている。')+
+   quiz(305,5,'② 三角（２番目）の状態は？','miš fi makānha：本来の位置にない。')+
+   quiz(305,7,'③ 次の作業は？','lāzim niʕmil in-nusḫa tāni：作業版の再処理。')+
+   choose322(305,11,'④ 元画像と受領版をどう扱う？',[['元画像を保持し、別の作業版を再作成','正解。受領版の不一致と原因未確認を記録する。'],['元画像をＢ02で上書き','番号と寸法だけでは照合完了ではない。'],['三角がずれた原因を断定して確定','不一致は確認済み、原因は未確認。']])+
+   '<p>maẓbūṭ と miš fi makānha を対にして確認済みと不一致を思い出す。原因・再処理・公開許可は別々。</p><h4>能動発話｜番号・差・再処理・元画像</h4><p>日本語から発話して、逐語連続音声で答え合わせ。新規連結音声は自然な文韻律ではない。</p>'+build317(0,4,practice344)+
+   '</details><p><a class="textbtn" href="#diglisten/305">聞き取り３問</a>　<a class="textbtn" href="#talk/299">６往復の会話</a>　<a class="textbtn" href="#lesson/302/0">発掘91｜三者照合</a>';
+  lessons[302].tip+='</p><p><a class="textbtn" href="#lesson/305/0">発掘92｜照合結果と再処理</a>';
+  lessons[10].cards[23].note+=' 自分の理解した出所の関係（伝聞か直接聞いたのか）を相手に復唱し、誤解を訂正してもらう。';
+  lessons[10].cards[458].note+=' 出所だけ記録する理解でよいか、個人名を記さないことも復唱して許可範囲を確かめる。';
+  lessons[10].cards[459].note+=' 訂正や拒否があれば即座に反映し、許可のない記録や再質問はしない。';
+  lessons[10].tip='</p><details class="detail" open><summary>出所と記録範囲を復唱して確認する</summary><p>媒介語カイロ口語の架空作例。自分の理解を復唱し、相手に訂正の機会を作る。発話者本人から聞いたか、伝聞かを推測で埋めない。個人名を含まない記録も相手の了承を得る。音声録音・公開・研究参加の承諾とは別。拒否されたら記録や追問はしない。ノビーン語の語形ではない。</p>'+
+   quiz(10,22,'① 何を頼む？','misāl li-mawʔif：場面の例。')+
+   quiz(10,23,'② 例の中の人物関係は？','mīn biyʔūl ēh li-mīn：誰が何を誰に言うか。')+
+   quiz(10,458,'③ 先に聞いた例は？','simiʕt il-misāl minni：私の例を先に聞いたこと。')+
+   quiz(10,459,'④ 断りの返答は？','laʔ, balāš：いいえ、やめてください。')+
+   quiz(10,460,'⑤ 断られた場合は？','miš haktib ḥāga：何も書きません。')+
+   quiz(10,461,'⑥ 終了をどう言う？','ḫallīna nuʔaf hina：ここで終わりにしましょう。')+
+   '<h4>発話｜復唱と確認</h4><p>aʕīd（繰り返す）、fihimt（理解した）を使い、根拠と記録の許可を別々に確認する。</p>'+build317(4,8,practice344)+
+   '<p><a href="https://yaanieh.com/word/mumkin-tiid/">繰り返す</a>　<a href="https://yaanieh.com/word/fihim/">理解する</a>　<a href="https://yaanieh.com/word/mazbut/">正しい</a></p><p><a class="textbtn" href="#lesson/10/23">例の役割</a>　<a class="textbtn" href="#lesson/10/458">記録の許可</a>　<a class="textbtn" href="#lesson/10/461">終了</a></p></details><p>'+lessons[10].tip;
 })();
