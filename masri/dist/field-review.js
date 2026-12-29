@@ -2659,4 +2659,27 @@
    quiz(10,461,'⑥ 終了をどう言う？','ḫallīna nuʔaf hina：ここで終わりにしましょう。')+
    '<h4>発話｜分からないことを保留し、再確認の許可を聞く</h4><p>「分からない」と「間違っている」を混同しない。逐語連続音声で確認。</p>'+build317(4,8,practice341)+
    '<p><a href="https://yaanieh.com/word/mish-aaref/">分からない</a>　<a href="https://yaanieh.com/word/saal/">尋ねる</a>　<a href="https://yaanieh.com/word/masdar/">出所</a></p><p><a class="textbtn" href="#lesson/10/23">例の役割</a>　<a class="textbtn" href="#lesson/10/458">記録の許可</a>　<a class="textbtn" href="#lesson/10/461">終了</a></p></details><p>'+lessons[10].tip;
+
+  // 342: separate new booking, time, pickup point, fee and vehicle identity.
+  const practice342=[{"ar":"الحجز القديم اتلغى.","lat":"il-ḥagz il-ʔadīm itlaġa.","ja":"元の予約は取り消されました。","wg":["定・予約","定・旧い","取消になる・完了"]},{"ar":"رقم الحجز الجديد إيه؟","lat":"raʔm il-ḥagz il-gidīd ēh?","ja":"新しい予約番号は何ですか。","wg":["番号・連語","定・予約","定・新しい","何"]},{"ar":"الميعاد نفسه؟","lat":"il-mīʕād nafsu?","ja":"時刻は同じですか。","wg":["定・約束時刻","その同じもの"]},{"ar":"لازم نتأكد من رقم اللوحة.","lat":"lāzim nitʔakkid min raʔm il-lōḥa.","ja":"車の登録番号を確認する必要があります。","wg":["必要","確認する・私たち","～を","番号・連語","定・プレート"]},{"ar":"المصدر معروف؟","lat":"il-maṣdar maʕrūf?","ja":"出所は分かっていますか。","wg":["定・出所","知られた・男単"]},{"ar":"اتأكدنا من المصدر.","lat":"itʔakkadna min il-maṣdar.","ja":"出所を確認しました。","wg":["確認する・完了・私たち","～を","定・出所"]},{"ar":"المصدر لسه مش معروف.","lat":"il-maṣdar lissa miš maʕrūf.","ja":"出所はまだ不明です。","wg":["定・出所","まだ","否定","知られた・男単"]},{"ar":"ممكن نكتب إننا مش عارفين المصدر؟","lat":"mumkin niktib innina miš ʕārfīn il-maṣdar?","ja":"出所が不明だと記録してもよいですか。","wg":["可能","書く・私たち","～と・私たち","否定","知っている・複数","定・出所"]}];
+  lessons[303].tip+='</p><details class="detail" open><summary>確定通知の読み方｜旧予約・新予約・乗車地点</summary><p>架空の通知を比較欄に書く。予約番号と車両の登録番号は別。新予約について窓口が確認していても、次の照合が残る。</p><table style="border-collapse:collapse;width:100%;max-width:36rem"><thead><tr><th>項目</th><th>旧予約</th><th>新予約</th></tr></thead><tbody><tr><td>予約の状態</td><td>取消済み</td><td>番号625（架空）</td></tr><tr><td>地点</td><td>ホテルの通り側</td><td>二つ目の入口</td></tr><tr><td>時刻</td><td>朝10時</td><td>同じ朝10時</td></tr><tr><td>車両・運転手・料金</td><td>旧情報を流用しない</td><td>別途確認</td></tr></tbody></table>'+
+   quiz(303,5,'① 新予約番号は？','sitta itnēn ḫamsa：625。車両番号ではない。')+
+   quiz(303,7,'② 新しい乗車地点は？','ʕand il-madḫal it-tāni：二つ目の入口。実際の位置は窓口で特定。')+
+   quiz(303,9,'③ 時刻はどう変わった？','is-sāʕa ʕašara iṣ-ṣubḥ：朝10時のまま。')+
+   choose322(303,11,'④ 番号625だけで乗ってよい？',[['いいえ、車両と運転手を元の予約経路で確認','正解。料金・条件と場所、時刻も照合。'],['はい、番号はどの番号でも通用する','予約番号と車両登録番号は別。'],['旧予約の車情報を流用','予約変更後は新情報を照合。']])+
+   '<p>新旧を並べて、変更点と変更なしを声に出して確かめる。不一致なら乗らず、窓口へ再確認。実際の運行や安全性を保証する練習ではない。</p><h4>能動発話｜取消・新番号・時刻・車両番号</h4><p>日本語から先に発話。逐語連続再生で答え合わせ。連結音声は自然な文韻律ではない。</p>'+build317(0,4,practice342)+
+   '</details><p><a class="textbtn" href="#travellisten/303">聞き取り３問</a>　<a class="textbtn" href="#talk/297">６往復の会話</a>　<a class="textbtn" href="#lesson/300/0">旅行94｜旧予約の取消と再手配</a>';
+  lessons[300].tip+='</p><p><a class="textbtn" href="#lesson/303/0">旅行95｜新予約の確定通知</a>';
+  lessons[10].cards[23].note+=' 例の出所が確認できても、実際の発話者の同定や録音・公開の承諾を意味しない。';
+  lessons[10].cards[458].note+=' 出所が判明した場合と不明の場合の記録を分け、どちらも記録範囲の了承を得る。';
+  lessons[10].cards[459].note+=' 不明のままなら不明とし、相手が希望しなければ再質問しない。';
+  lessons[10].tip='</p><details class="detail" open><summary>出所の確認済み／未確認｜記録を分ける</summary><p>媒介語のカイロ口語（ノビーン語の語形ではない）。出所を確認できた場合は何を根拠にしたか、未確認なら未確認とする。確認しても氏名・録音・公開の承諾とは別。匿名・不明の記録も許可を得る。断られたら記録や追問はしない。教材上の架空作例。</p>'+
+   quiz(10,22,'① 何を頼む？','misāl li-mawʔif：場面の例。')+
+   quiz(10,23,'② 例の中の人物関係は？','mīn biyʔūl ēh li-mīn：誰が何を誰に言うか。')+
+   quiz(10,458,'③ 何を記録する許可？','simiʕt il-misāl minni：私の例を先に聞いたこと。')+
+   quiz(10,459,'④ 断りの返答は？','laʔ, balāš：いいえ、やめてください。')+
+   quiz(10,460,'⑤ 断られた場合は？','miš haktib ḥāga：何も書きません。')+
+   quiz(10,461,'⑥ 終了をどう言う？','ḫallīna nuʔaf hina：ここで終わりにしましょう。')+
+   '<h4>発話｜確認できたこと・未確認のことを分ける</h4><p>maʕrūf「知られている」、miš maʕrūf「不明」。出所に関する確認と開示の許可を区別。逐語連続音声で練習する。</p>'+build317(4,8,practice342)+
+   '<p><a href="https://yaanieh.com/word/maruf/">知られている</a>　<a href="https://yaanieh.com/word/itakkid/">確認する</a>　<a href="https://yaanieh.com/word/masdar/">出所</a></p><p><a class="textbtn" href="#lesson/10/23">例の役割</a>　<a class="textbtn" href="#lesson/10/458">記録の許可</a>　<a class="textbtn" href="#lesson/10/461">終了</a></p></details><p>'+lessons[10].tip;
 })();
