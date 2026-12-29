@@ -2823,4 +2823,24 @@
    quiz(10,461,'⑥ 終了するには？','ḫallīna nuʔaf hina：ここで終わりにしましょう。')+
    '<h4>発話｜再提示の拒否を尊重する</h4><p>balāš は文脈で「不要、やめて」。読み返しの問いには繰り返し拒否として受け止める。</p>'+build317(4,8,practice348)+
    '<p><a href="https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/005.html">疑問文</a>　<a href="https://yaanieh.com/word/balash/">balāš｜不要</a></p><p><a class="textbtn" href="#lesson/10/23">例の役割</a>　<a class="textbtn" href="#lesson/10/458">記録の許可</a>　<a class="textbtn" href="#lesson/10/461">終了</a></p></details><p>'+lessons[10].tip;
+
+  // 349
+  const practice349=[{"ar":"اتأكدتوا من إيه؟","lat":"itʔakkadtu min ēh?","ja":"何を確認できましたか。","wg":["確認した・あなた方","～を","何"]},{"ar":"عرفت إزاي؟","lat":"ʕirift izzāy?","ja":"どうやって分かったんですか。","wg":["分かった・あなた男単","どうやって"]},{"ar":"لأ، أنا شايف حرفين بسّ.","lat":"laʔ, ana šāyif ḥarfēn bass.","ja":"いいえ、私に見えるのは二文字だけです。","wg":["いいえ","私","見えている・男単","文字・双数","だけ"]},{"ar":"اكتب مكان الرقم والمصدر.","lat":"iktib makān ir-raʔm wil-maṣdar.","ja":"番号の位置と出典を書いてください。","wg":["書け・男単","位置・連語","定・番号","そして＝定・出典"]},{"ar":"ممكن تمسح الجزء ده؟","lat":"mumkin timsaḥ il-guzʔ da?","ja":"協力者役で「この部分を消してもらえますか」","wg":["可能","消す・あなた男単","定・部分","この・男単"]},{"ar":"حاضر، همسحه دلوقتي.","lat":"ḥāḍir, hamsaḥu dilwaʔti.","ja":"調査者役で「承知しました。今それを消します」","wg":["承知しました","未来・消す・私＝それ男単を","今"]},{"ar":"والنسخة الاحتياطية، أمسحها كمان؟","lat":"win-nusḫa l-iḥtiyāṭiyya, amsaḥha kamān?","ja":"調査者役で「バックアップも消しましょうか」","wg":["そして＝定・コピー","定・予備の・女単","消す・私＝それ女単を","も"]},{"ar":"مسحت الجزء ده.","lat":"masaḥt il-guzʔ da.","ja":"削除後に「この部分を消しました」","wg":["消した・私","定・部分","この・男単"]}];
+  lessons[310].tip+='</p><details class="detail" open><summary>二文字からどこまで言えるか</summary><p>台帳の番号17を指で追い、担当者が直接見たものを答えましょう。目録42と画像9の対応は前課までに確認済みです。</p><table style="width:100%;max-width:36rem"><thead><tr><th>記録欄</th><th>今回の記入</th></tr></thead><tbody><tr><th>出典・位置</th><td>旧台帳、写本Ｂの一行下に17</td></tr><tr><th>判読</th><td>名前は二文字だけ。残りは不鮮明</td></tr><tr><th>同定</th><td>Ｂとの対応は保留</td></tr><tr><th>現行所蔵記号</th><td>空欄を維持</td></tr></tbody></table>'+
+   quiz(310,0,'確認した範囲を聞く','min ēh で「何を」。窓口のチームに複数形で尋ねる。')+
+   quiz(310,2,'確認の方法を聞く','izzāy で「どうやって」。その行を見た一人に尋ねる。')+
+   choose322(310,5,'担当者の返事から分かるのはどれですか。',[['名前の二文字が読める','ḥarfēn で二文字。指を二本立て、bass で止める。'],['同じ名前が二度出る','数えているのは文字。名前の出現回数は不明。'],['17は写本Ｂの現行所蔵記号','記載位置からは確定できない。']])+
+   '<h4>発話練習</h4><p>手元の台帳を指しながら「何を」「どうやって」と順に尋ね、担当者の返事も声に出しましょう。日本語を押すと答えを確認できます。</p>'+build317(0,4,practice349)+
+   '</details><p><a class="textbtn" href="#copticlisten/310">聞き取り３問</a>　<a class="textbtn" href="#talk/304">６往復の会話</a>　<a class="textbtn" href="#lesson/307/0">訪問109の引き継ぎを復習</a>';
+  lessons[307].tip+='</p><p><a class="textbtn" href="#lesson/310/0">訪問110で照合の根拠を尋ねる</a>';
+  lessons[10].cards[91].note+=' この部分の保存許可が撤回された場合の範囲確認。撤回の理由を求めない。';
+  lessons[10].cards[93].note+=' masaḥt は削除した後の報告。バックアップの処理は別に伝える。';
+  lessons[10].cards[109].note+=' 予備のコピーの扱いが不明なときに使う。全コピーの削除が明示されていれば再同意を求めない。';
+  lessons[10].tip='</p><details class="detail" open><summary>記録の保存許可が撤回されたら</summary><p>ノビーン語調査で使う媒介語のカイロ口語です。協力者が録音の一部について保存の許可を取り消す架空の場面を練習します。再生や利用を止め、対象が曖昧なときだけ範囲を確かめます。ノビーン語の発話例は含みません。</p>'+
+   quiz(10,91,'一部分の境界を確かめる','min hina li-ḥadd hina で「ここからここまで」。')+
+   quiz(10,92,'ファイル全体かを確かめる','kullu が全体を指す。')+
+   quiz(10,109,'予備のコピーも範囲に含むかを確かめる','kamān は「～も」。範囲が明示済みなら聞き返さない。')+
+   choose322(10,93,'削除する前にこの返事をしてよいですか。',[['まだ言えない','masaḥt は完了。処理できた部分だけを報告する。'],['削除するつもりなら言える','これから消す場合は hamsaḥu。'],['全コピーも削除済みと言える','この部分についての発話で、予備のコピーの処理状況は別。']])+
+   '<h4>二人で交替して発話</h4><p>指で範囲を示し、これから消す hamsaḥu と消した後の masaḥt を使い分けます。予備のコピーをまだ処理できない場合は、完了とは伝えません。</p>'+build317(4,8,practice349)+
+   '<p><a href="https://yaanieh.com/word/masah/">masaḥ の活用</a>　<a class="textbtn" href="#lesson/10/91">範囲</a>　<a class="textbtn" href="#lesson/10/109">予備のコピー</a>　<a class="textbtn" href="#lesson/10/461">終了</a></p></details><p>'+lessons[10].tip.replaceAll('<details class="detail" open>','<details class="detail">');
 })();
