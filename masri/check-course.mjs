@@ -4004,10 +4004,10 @@ console.log('Coptic lesson menu, listening and separate categories passed')
 }
 {
  const original=JSON.stringify(state),ids=travelList(),html=travelHome()
- assert.deepEqual(ids,[38,39,40,42,44,45,47,48,50,52,54,56,58,60,62,63,65,68,70,71,73,75,77,79,81,83,87,90,93,96,99,102,105,108,111,114,117,120,123,126,129,132,137,140,143,146,149,152,155,158,161,164,167,170,173,176,179,182,194,198,201,204,207,210,213,216,219,222,225,228,231,234,237,240,243,246,249,252,255,258,261,264,267,270,273,276,279,282,285,288,291,294,297,300,303,306,309,312,315]);const began=state.began;state.began=day();assert(home().includes('href="#travel"'));if(began===undefined)delete state.began;else state.began=began;htmlCheck(html)
+ assert.deepEqual(ids,[38,39,40,42,44,45,47,48,50,52,54,56,58,60,62,63,65,68,70,71,73,75,77,79,81,83,87,90,93,96,99,102,105,108,111,114,117,120,123,126,129,132,137,140,143,146,149,152,155,158,161,164,167,170,173,176,179,182,194,198,201,204,207,210,213,216,219,222,225,228,231,234,237,240,243,246,249,252,255,258,261,264,267,270,273,276,279,282,285,288,291,294,297,300,303,306,309,312,315,318]);const began=state.began;state.began=day();assert(home().includes('href="#travel"'));if(began===undefined)delete state.began;else state.began=began;htmlCheck(html)
  page='field';category=-5;query='';starOnly=false;assert.equal(filtered().length,ids.reduce((n,i)=>n+less[i].cards.length,0));assert(filtered().every(c=>less[c.group].series==='travel'))
  for(const [k,i] of ids.entries()){
-  const talk=[32,33,34,36,38,39,41,42,44,46,48,50,52,54,56,57,59,62,64,65,67,69,71,73,75,77,81,84,87,90,93,96,99,102,105,108,111,114,117,120,123,126,131,134,137,140,143,146,149,152,155,158,161,164,167,170,173,176,188,192,195,198,201,204,207,210,213,216,219,222,225,228,231,234,237,240,243,246,249,252,255,258,261,264,267,270,273,276,279,282,285,288,291,294,297,300,303,306,309][k],turns=k>=3?6:5;assert.equal(less[i].cards.length,2*turns);assert.equal(digTalk(i),talk);assert.equal(DATA.dialogues[talk].turns.length,turns)
+  const talk=[32,33,34,36,38,39,41,42,44,46,48,50,52,54,56,57,59,62,64,65,67,69,71,73,75,77,81,84,87,90,93,96,99,102,105,108,111,114,117,120,123,126,131,134,137,140,143,146,149,152,155,158,161,164,167,170,173,176,188,192,195,198,201,204,207,210,213,216,219,222,225,228,231,234,237,240,243,246,249,252,255,258,261,264,267,270,273,276,279,282,285,288,291,294,297,300,303,306,309,312][k],turns=k>=3?6:5;assert.equal(less[i].cards.length,2*turns);assert.equal(digTalk(i),talk);assert.equal(DATA.dialogues[talk].turns.length,turns)
   for(const route of ['lesson/'+i+'/0','talk/'+talk,'travellisten/'+i])assert(html.includes('href="#'+route+'"'))
   if(i===258){
    assert.equal(talk,252);assert(html.includes(less[i].title))
@@ -5662,7 +5662,7 @@ console.log('Coptic lesson menu, listening and separate categories passed')
  for(let i=0;i<forms.length+actor.length;i++){const h=compareForms(i);htmlCheck(h);assert(h.includes('id="formType"')&&h.includes('id="formPerson"'));}
  page='words';const wordHtml=finder();assert(wordHtml.includes('href="#plurals"')&&wordHtml.includes('href="#verbs"'));
  
- for(const [fn,count,series] of [[copticHome,112,'coptic'],[digHome,96,'dig'],[travelHome,99,'travel']]){
+ for(const [fn,count,series] of [[copticHome,112,'coptic'],[digHome,96,'dig'],[travelHome,100,'travel']]){
   const h=fn();htmlCheck(h);
   const ids=DATA.lessons.map((l,i)=>i).filter(i=>DATA.lessons[i].series===series);
   assert.equal((h.match(/data-series-item=/g)||[]).length,count);
@@ -6242,6 +6242,24 @@ console.log('Coptic lesson menu, listening and separate categories passed')
  for(const j of [189,190,191,194])for(const r of [1,0.68])assert(less[10].tip.includes('data-lat="'+less[10].cards[j].lat+'" data-rate="'+r+'"'));
  assert(less[10].tip.includes('ファイルの番号｜未確認と「入っていない」を聞き分ける'));
  page='diglisten';htmlCheck(startDigListen(i));assert.equal(digRun.order.length,3);
+ for(const [j,q] of digRun.order.entries()){const h=digQuestion();assert(h.includes('data-rate="0.68"'));assert(h.includes('data-lat="'+phrase(i,q.n).lat+'"'));if(j===0)digAction('digAnswer',(q.correct+1)%3);digAction('digAnswer',q.correct);digAction('digNext');}
+ assert.equal(digRun.right,2);assert(digQuestion().includes('2 / 3'));digAction('digRetry');assert.equal(digRun.right,0);assert.equal(JSON.stringify(state),saved);
+}
+
+{
+ const saved=JSON.stringify(state),i=318,l=less[i];assert.equal(l.series,'travel');assert.equal(l.cards.length,12);assert.equal(digTalk(i),312);assert.equal(DATA.dialogues[312].turns.length,6);
+ const html=travelHome();for(const link of ['lesson/318/0','talk/312','travellisten/318'])assert(html.includes('href="#'+link+'"'));
+ for(const c of l.cards){const rows=wordParts(c);assert.equal(rows.length,c.wg.length);assert.equal(window.CairoAudio[c.lat].length,2);for(const w of rows)assert.equal(window.CairoAudio[w.lat].length,2);const cells=lineWords(c,'compactwords','audio').split('class="iw"').slice(1);assert.equal(cells.length,rows.length);for(const cell of cells){const p=['ia','ir','ik','ig'].map(k=>cell.indexOf('class="'+k+'"'));assert(p.every((v,j)=>v>=0&&(!j||v>p[j-1])))}}
+ assert(l.tip.includes("午前10時半から15分間")&&l.tip.includes("10時45分")&&l.tip.includes("窓口へ予約番号と現在地"));assert(less[315].tip.includes("#lesson/318/0"));
+ const ps=[{"ar":"السوّاق هيستنّانا ربع ساعة؟","lat":"is-sawwāʔ hayistannāna rubʕ sāʕa?","ja":"運転手さんは私たちを15分待ってくれますか。","wg":["定・運転手","待つだろう・彼＝私たちを","四分の一","時間"]},{"ar":"يعني من الساعة عشرة ونصّ؟","lat":"yaʕni min is-sāʕa ʕašara wi-nuṣṣ?","ja":"つまり、10時半からですか。","wg":["つまり","から","定・時刻","十","と＝半"]},{"ar":"أكلّم السوّاق الأوّل؟","lat":"akallim is-sawwāʔ il-awwil?","ja":"まず運転手さんに電話するんですね。","wg":["電話する・私","定・運転手","定・最初"]},{"ar":"لو مفيش ردّ، أبعت رسالة لمين؟","lat":"law mafīš radd, abʕat risāla li-mīn?","ja":"応答がなければ、誰にメッセージを送りますか。","wg":["もし","～がない","応答","送る・私","メッセージ","誰に"]},{"ar":"طبّ مين المسؤول عن الملفّ التاني؟","lat":"ṭabb mīn il-masʔūl ʕan il-malaff it-tāni?","ja":"では、二つ目のファイルは誰が担当ですか。","wg":["では","誰","定・担当者","～について","定・ファイル","定・二番目の"]},{"ar":"أنا. هنراجع الملفّ سوا إمتى؟","lat":"ana. hanrāgiʕ il-malaff sawa imta?","ja":"私です。ファイルを一緒に確認するのはいつですか。","wg":["私","確認する予定・私たち","定・ファイル","一緒に","いつ"]},{"ar":"بكرة الصبح، الساعة عشرة.","lat":"bukra ṣ-ṣubḥ, is-sāʕa ʕašara.","ja":"明日の朝、10時に。","wg":["明日","定・朝","定・時刻","十"]},{"ar":"خلّصنا المراجعة سوا.","lat":"ḫallaṣna il-murāgʕa sawa.","ja":"二人で照合を終えました。","wg":["終えた・私たち","定・照合","一緒に"]}];
+ for(const [j,c] of ps.entries()){const rows=wordParts(c);assert.equal(rows.length,c.wg.length);for(const w of rows)assert.equal(window.CairoAudio[w.lat].length,2);
+ const h=j<4?l.tip:less[10].tip;for(const r of [1,0.68])assert(h.includes('data-sequence="'+rows.map(w=>w.lat).join(' ')+'" data-rate="'+r+'"'));
+ const markup=h.split('<summary>'+c.ja+'</summary>')[1].split('</details>')[0],cells=markup.split('class="iw"').slice(1);assert.equal(cells.length,rows.length);
+ for(const [k,w] of rows.entries())for(const s of [w.ar,w.lat,Kana.html(w.lat),c.wg[k]])assert(cells[k].includes(s));
+ }
+ for(const j of [195,196,197,200])for(const r of [1,0.68])assert(less[10].tip.includes('data-lat="'+less[10].cards[j].lat+'" data-rate="'+r+'"'));
+ assert(less[10].tip.includes('二つ目のファイル｜約束した？　もう終えた？'));
+ page='travellisten';htmlCheck(startDigListen(i));assert.equal(digRun.order.length,3);
  for(const [j,q] of digRun.order.entries()){const h=digQuestion();assert(h.includes('data-rate="0.68"'));assert(h.includes('data-lat="'+phrase(i,q.n).lat+'"'));if(j===0)digAction('digAnswer',(q.correct+1)%3);digAction('digAnswer',q.correct);digAction('digNext');}
  assert.equal(digRun.right,2);assert(digQuestion().includes('2 / 3'));digAction('digRetry');assert.equal(digRun.right,0);assert.equal(JSON.stringify(state),saved);
 }
