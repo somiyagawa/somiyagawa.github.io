@@ -2590,4 +2590,27 @@
    quiz(10,460,'⑥ 断られたら？','miš haktib ḥāga。何も書かない。')+
    '<h4>発話｜不明点・例・録音由来・例の出所</h4><p>出所を口頭で聞き分ける練習。相手への例示と調査データを区別し、記録許可がない場合は記録しない。逐語連続音声で確認。</p>'+build317(4,8,practice338)+
    '<p><a href="https://yaanieh.com/word/sharah/">説明する</a>　<a href="https://www.acsu.buffalo.edu/~jb77/Handouts/SOAS_handout.pdf">Bohnemeyer｜刺激・課題・応答の区別</a></p><p><a class="textbtn" href="#lesson/10/445">方法</a>　<a class="textbtn" href="#lesson/10/458">例の出所</a>　<a class="textbtn" href="#lesson/10/460">記録しない</a></p></details><p>'+lessons[10].tip;
+
+  // 339: distinguish cancelled ride and unconfirmed replacement.
+  const practice339=[{"ar":"الحجز القديم اتلغى.","lat":"il-ḥagz il-ʔadīm itlaġa.","ja":"元の予約は取り消されました。","wg":["定・予約","定・旧い","取消になる・完了・男単"]},{"ar":"عايز حجز جديد.","lat":"ʕāyiz ḥagz gidīd.","ja":"新しい予約を希望します。","wg":["欲しい・男単","予約","新しい"]},{"ar":"رقم الحجز الجديد إيه؟","lat":"raʔm il-ḥagz il-gidīd ēh?","ja":"新しい予約番号は何ですか。","wg":["番号","定・予約","定・新しい","何"]},{"ar":"الحجز الجديد لسه مش أكيد.","lat":"il-ḥagz il-gidīd lissa miš akīd.","ja":"新予約はまだ確かではありません。","wg":["定・予約","定・新しい","まだ","否定","確実"]},{"ar":"مين قال المثال ده؟","lat":"mīn ʔāl il-misāl da?","ja":"この例は誰が言いましたか。","wg":["誰","言う・完了・男単","定・例","この・男単"]},{"ar":"سمعت المثال من مين؟","lat":"simiʕt il-misāl min mīn?","ja":"その例は誰から聞きましたか。","wg":["聞いた・あなた男単","定・例","〜から","誰"]},{"ar":"المثال ده منّي أنا.","lat":"il-misāl da minni ana.","ja":"この例は私自身が示したものです。","wg":["定・例","この・男単","私から","私"]},{"ar":"ممكن نكتب المصدر؟","lat":"mumkin niktib il-maṣdar?","ja":"出所を書き留めてもよいですか。","wg":["可能","書く・私たち","定・出所"]}];
+  lessons[300].tip+='</p><details class="detail" open><summary>取消と再手配｜２件の予約を別々に確認</summary><p>架空の予約情報。取消済みは旧予約だけ。新手配は受付の返答があっても未確定。追加料金の有無も独立した確認事項。</p><table style="border-collapse:collapse;width:100%;max-width:34rem"><thead><tr><th>確認項目</th><th>会話で分かったこと</th></tr></thead><tbody><tr><td>元予約の状態</td><td>取消済み</td></tr><tr><td>新予約の番号・車両</td><td>未確定</td></tr><tr><td>追加料金・条件</td><td>未確認</td></tr><tr><td>次にすること</td><td>元の予約経路の連絡を待ち、確定後に再照合</td></tr></tbody></table>'+
+   quiz(300,3,'① 何が取り消された？','itlaġa：元予約が取消済み。新予約が決まったという意味ではない。')+
+   quiz(300,5,'② 再手配の依頼に対する返答。','bass lāzim nitʔakkid：しかし確認が必要。')+
+   quiz(300,7,'③ 追加料金は？','lissa miš akīd：まだ確かではない。')+
+   choose322(300,9,'④ 新しい車は確定した？',[['未確定・連絡を待つ','正解。lamma atʔakkid：確認できたら連絡する。'],['取り消したので新車確定','旧予約の取消と新手配は別。'],['追加料金は無料','料金は未確認。']])+
+   '<p>確認済みと未確認を区別し、未確認の車には乗らない。具体的な料金・予約取消規則は事業者に確認する。</p><h4>能動発話｜旧予約・再手配・新番号・未確定</h4><p>日本語から先に発話。既存音声の逐語連続再生で答え合わせ。会話７文は単語クリップの連結であり、自然な文の韻律ではない。</p>'+build317(0,4,practice339)+
+   '</details><p><a class="textbtn" href="#travellisten/300">聞き取り３問</a>　<a class="textbtn" href="#talk/294">６往復の会話</a>　<a class="textbtn" href="#lesson/297/0">旅行93｜迎車の照合へ</a>';
+  lessons[297].tip+='</p><p><a class="textbtn" href="#lesson/300/0">旅行94｜取消と再手配の確認</a>';
+  lessons[10].cards[23].note+=' 例の中での話し手・聞き手の役割を尋ねる質問。現実にこの例を提示した人とは別。';
+  lessons[10].cards[458].note+=' 出所と実際の発話者は別の欄にできるが、個人識別情報が必要とは限らない。記録への同意を待つ。';
+  lessons[10].cards[459].note+=' 断られた場合は個人の名前や出所の記録をしない。';
+  lessons[10].tip='</p><details class="detail" open><summary>例の出所と例中の話者を分ける</summary><p>架空のノビーン語調査の媒介語（カイロ口語）。例を提示した人・例の中の役割・実際の発話者を区別する。例示を自発発話に分類しない。出所の記録は本人が許可した場合に限定し、個人名の記録は不要なら行わない。録音・調査参加・公開の同意は別。実際のノビーン語の語形ではない。</p>'+
+   quiz(10,22,'① 何を頼んでいる？','misāl li-mawʔif：場面の例。')+
+   quiz(10,23,'② 例の中の役割は？','mīn biyʔūl ēh li-mīn：誰が何を誰に言うか。')+
+   quiz(10,24,'③ 次に何を入れ替える？','il-adwār：役割。')+
+   quiz(10,458,'④ 調査者が先に示した例について何を尋ねる？','minni l-awwil：私から先に。出所の記録許可を尋ねている。')+
+   quiz(10,459,'⑤ 相手は記録を希望した？','laʔ, balāš：いいえ、やめてください。')+
+   quiz(10,460,'⑥ 断られた場合は？','miš haktib ḥāga：何も書きません。')+
+   '<h4>発話｜例の出所・話者の確認</h4><p>教材の架空例に限定する。誰が提示した例かを尋ね、記録の可否を別に聞く。逐語連続音声で確認。</p>'+build317(4,8,practice339)+
+   '<p><a href="https://yaanieh.com/word/min-who/">誰</a>　<a href="https://yaanieh.com/word/simi/">聞く</a>　<a href="https://www.acsu.buffalo.edu/~jb77/Handouts/SOAS_handout.pdf">Bohnemeyer｜刺激・課題・応答</a></p><p><a class="textbtn" href="#lesson/10/23">例の中の役割</a>　<a class="textbtn" href="#lesson/10/458">出所の記録許可</a>　<a class="textbtn" href="#lesson/10/460">記録しない</a></p></details><p>'+lessons[10].tip;
 })();

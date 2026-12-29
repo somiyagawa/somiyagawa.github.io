@@ -30273,5 +30273,304 @@
       "why": "lamma atʔakkid は確認したら。確認済みではなく待機する。"
     }
   ]
+},
+{
+  "series": "travel",
+  "title": "ハルガダ｜元の迎車予約を取り消し、新手配の確定・料金を聞く",
+  "goal": "元予約の取消、再予約の依頼、料金、確認後の通知を分け、未確定の車には乗らない。",
+  "pattern": "il-ḥagz itlaġa? ／ mumkin aḥgiz tāni? ／ hadfaʕ ziyāda? ／ lissa miš akīd ／ lamma atʔakkid",
+  "tip": "旅行93の続き。架空の予約窓口の対応：元の予約は取り消されたが、新予約番号と料金はまだ確定していない。元の予約経路で取消状況・再予約条件・料金を確認し、確定連絡後に車両全体・運転手情報を再照合する。実在の業者・運行・運賃・取消規則・待機場所の安全性を示すものではない。カイロ口語の教材作例で、ハルガダ方言やノビーン語の語形ではない。７つの新規文の音声は既存のカイロ口語単語音声を連結した練習用音声であり、自然な文の韻律ではない。",
+  "partner": "予約窓口担当者（架空・男性）",
+  "scene": "旅行94｜旧予約の取消と新予約の確認",
+  "focus": "ḥagz（予約）・il-ʔadīm（旧い）・itlaġa（取消になった）・aḥgiz（予約する）・tāni（再び）・lāzim（必要）・nitʔakkid（確認する）・hadfaʕ（これから支払う）・ziyāda（追加）・lissa（まだ）・akīd（確実）・il-gidīd（新しい）",
+  "sources": [
+    [
+      "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/052.html",
+      "東京外国語大学｜未来形 ha-"
+    ],
+    [
+      "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/014.html",
+      "東京外国語大学｜未来・分詞・動詞の否定"
+    ],
+    [
+      "https://sea.lisaanmasry.org/online/thesaurus.php?cat=1422&cn=2&language=EG&ui=",
+      "Lisaan Masry｜itlaġa 取消になる、予約の再確認"
+    ],
+    [
+      "https://yaanieh.com/word/hagz/",
+      "Yaani Eh｜予約"
+    ],
+    [
+      "https://yaanieh.com/word/hagaz/",
+      "Yaani Eh｜予約する・活用"
+    ],
+    [
+      "https://yaanieh.com/word/itakkid/",
+      "Yaani Eh｜確認する"
+    ],
+    [
+      "https://yaanieh.com/word/dafa/",
+      "Yaani Eh｜支払う・活用"
+    ]
+  ],
+  "cards": [
+    {
+      "ar": "ممكن نتأكد تاني؟",
+      "lat": "mumkin nitʔakkid tāni?",
+      "ja": "もう一度、一緒に確認してもいいですか。",
+      "wg": [
+        "可能",
+        "確認する・私たち",
+        "もう一度"
+      ],
+      "gloss": "可能 / 確認する・私たち / もう一度",
+      "memo": "前の予約の状態も含め確認する。",
+      "note": "mumkin＋裸の非過去形 nitʔakkid。照合結果を元の予約窓口に尋ねる。",
+      "protagonist": "male",
+      "speaker": "researcher"
+    },
+    {
+      "ar": "خليني أشوف الحجز.",
+      "lat": "ḫallīni ašūf il-ḥagz.",
+      "ja": "予約状況を確認させてください。",
+      "wg": [
+        "させる.命.2男単-私に",
+        "見る.1単",
+        "定-予約"
+      ],
+      "gloss": "させる.命.2男単-私に / 見る.1単 / 定-予約",
+      "memo": "元の予約を表示する。",
+      "note": "ḫallīni＝私に〜させて。ašūf は「見る」、ここでは予約記録を確認する。",
+      "protagonist": "male",
+      "speaker": "staff"
+    },
+    {
+      "ar": "الحجز القديم اتلغى؟",
+      "lat": "il-ḥagz il-ʔadīm itlaġa?",
+      "ja": "元の予約は取り消されましたか？",
+      "wg": [
+        "定・予約",
+        "定・旧い",
+        "取消になる・完了・男単"
+      ],
+      "gloss": "定・予約 / 定・旧い / 取消になる・完了・男単",
+      "memo": "古い予約＋取り消された？",
+      "note": "itlaġa は取消になる、完了３男単。新しい手配の確定とは別。",
+      "protagonist": "male",
+      "speaker": "researcher"
+    },
+    {
+      "ar": "أيوه، اتلغى.",
+      "lat": "aywa, itlaġa.",
+      "ja": "はい、取り消されました。",
+      "wg": [
+        "はい",
+        "取消になる・完了・男単"
+      ],
+      "gloss": "はい / 取消になる・完了・男単",
+      "memo": "旧予約のみ取消済み。",
+      "note": "架空の窓口からの取消結果の通知。料金の精算や新予約の確定は別問題。",
+      "protagonist": "male",
+      "speaker": "staff"
+    },
+    {
+      "ar": "ممكن أحجز تاني؟",
+      "lat": "mumkin aḥgiz tāni?",
+      "ja": "改めて予約できますか？",
+      "wg": [
+        "可能",
+        "予約する・私",
+        "再び"
+      ],
+      "gloss": "可能 / 予約する・私 / 再び",
+      "memo": "ḥagz（名詞）→aḥgiz（動詞）。",
+      "note": "mumkin の後は裸の非過去形 aḥgiz。新しい予約の依頼で、成立ではない。",
+      "protagonist": "male",
+      "speaker": "researcher"
+    },
+    {
+      "ar": "أيوه، بسّ لازم نتأكد.",
+      "lat": "aywa, bass lāzim nitʔakkid.",
+      "ja": "はい、でも確認が必要です。",
+      "wg": [
+        "はい",
+        "しかし",
+        "必要",
+        "確認する・私たち"
+      ],
+      "gloss": "はい / しかし / 必要 / 確認する・私たち",
+      "memo": "返事が「はい」でも続く bass を聞く。",
+      "note": "lāzim＋裸の非過去形 nitʔakkid。ここでは受付可能という返事にすぎず、まだ確定していない。",
+      "protagonist": "male",
+      "speaker": "staff"
+    },
+    {
+      "ar": "هدفع زيادة؟",
+      "lat": "hadfaʕ ziyāda?",
+      "ja": "追加料金を支払うことになりますか？",
+      "wg": [
+        "未来・支払う・私",
+        "追加・増加"
+      ],
+      "gloss": "未来・支払う・私 / 追加・増加",
+      "memo": "ha- がこれから、ziyāda が追加。",
+      "note": "未来 hadfaʕ。料金条件は個別に尋ねる。ここでは具体的な料金・取消料を提示しない。",
+      "protagonist": "male",
+      "speaker": "researcher"
+    },
+    {
+      "ar": "لسه مش أكيد.",
+      "lat": "lissa miš akīd.",
+      "ja": "まだはっきりしていません。",
+      "wg": [
+        "まだ",
+        "否定",
+        "確実な"
+      ],
+      "gloss": "まだ / 否定 / 確実な",
+      "memo": "lissa＝まだ。",
+      "note": "miš akīd は確定していないという意味。追加料金が無料であるという返答ではない。",
+      "protagonist": "male",
+      "speaker": "staff"
+    },
+    {
+      "ar": "ممكن تقول لي رقم الحجز الجديد؟",
+      "lat": "mumkin tiʔūl li raʔm il-ḥagz il-gidīd?",
+      "ja": "新しい予約番号を教えていただけますか？",
+      "wg": [
+        "可能",
+        "言う・あなた男単",
+        "私に",
+        "番号・連語",
+        "定・予約",
+        "定・新しい"
+      ],
+      "gloss": "可能 / 言う・あなた男単 / 私に / 番号・連語 / 定・予約 / 定・新しい",
+      "memo": "旧予約の番号と新予約の番号を分ける。",
+      "note": "raʔm il-ḥagz は連語。il-gidīd は文脈上予約を修飾。番号が確定したかも尋ねる。",
+      "protagonist": "male",
+      "speaker": "researcher"
+    },
+    {
+      "ar": "أيوه، هبعت لك رسالة لما أتأكد.",
+      "lat": "aywa, habʕat lak risāla lamma atʔakkid.",
+      "ja": "はい、確認できたらメッセージを送ります。",
+      "wg": [
+        "はい",
+        "未来・送る・私",
+        "あなた男単に",
+        "メッセージ",
+        "～したら",
+        "確かめる・私"
+      ],
+      "gloss": "はい / 未来・送る・私 / あなた男単に / メッセージ / ～したら / 確かめる・私",
+      "memo": "確認できた後の連絡。",
+      "note": "lamma atʔakkid＝確認できたら。新しい番号が得られたとはまだ言っていない。",
+      "protagonist": "male",
+      "speaker": "staff"
+    },
+    {
+      "ar": "أنا هستنى هنا.",
+      "lat": "ana ha-stanna hina.",
+      "ja": "ここで待っています。",
+      "wg": [
+        "私",
+        "未来-待つ.1単",
+        "ここ"
+      ],
+      "gloss": "私 / 未来-待つ.1単 / ここ",
+      "memo": "確定連絡まで待つ。",
+      "note": "予約未確定の間は乗車せず待つという架空例。現地の配車可否、安全性を保証しない。",
+      "protagonist": "male",
+      "speaker": "researcher"
+    },
+    {
+      "ar": "أيوه، ماشي.",
+      "lat": "aywa, māši.",
+      "ja": "はい、それでいきましょう。",
+      "wg": [
+        "はい",
+        "了解"
+      ],
+      "gloss": "はい / 了解",
+      "memo": "待機の方針への了解。",
+      "note": "māši は了解。新予約の成立を表さない。",
+      "protagonist": "male",
+      "speaker": "staff"
+    }
+  ],
+  "turns": [
+    {
+      "ask": 0,
+      "reply": 1,
+      "cue": "もう一度、一緒に確認してもいいですか。",
+      "tip": "前の予約の状態も含め確認する。"
+    },
+    {
+      "ask": 2,
+      "reply": 3,
+      "cue": "元の予約は取り消されましたか？",
+      "tip": "古い予約＋取り消された？"
+    },
+    {
+      "ask": 4,
+      "reply": 5,
+      "cue": "改めて予約できますか？",
+      "tip": "ḥagz（名詞）→aḥgiz（動詞）。"
+    },
+    {
+      "ask": 6,
+      "reply": 7,
+      "cue": "追加料金を支払うことになりますか？",
+      "tip": "ha- がこれから、ziyāda が追加。"
+    },
+    {
+      "ask": 8,
+      "reply": 9,
+      "cue": "新しい予約番号を教えていただけますか？",
+      "tip": "旧予約の番号と新予約の番号を分ける。"
+    },
+    {
+      "ask": 10,
+      "reply": 11,
+      "cue": "ここで待っています。",
+      "tip": "確定連絡まで待つ。"
+    }
+  ],
+  "listen": [
+    {
+      "n": 3,
+      "question": "元の予約について、担当者は何と言いましたか。",
+      "answers": [
+        "取り消された",
+        "新予約が確定した",
+        "取消していない"
+      ],
+      "correct": 0,
+      "why": "aywa, itlaġa。元予約の取消結果。新手配は別。"
+    },
+    {
+      "n": 7,
+      "question": "追加料金は決まりましたか。",
+      "answers": [
+        "追加料金はない",
+        "まだ確実ではない",
+        "既に全額を払った"
+      ],
+      "correct": 1,
+      "why": "lissa miš akīd。無料という意味ではなく、未確認。"
+    },
+    {
+      "n": 9,
+      "question": "新予約番号についてどうすると言っていますか。",
+      "answers": [
+        "既に確定した",
+        "今すぐ乗ってよい",
+        "確認できたらメッセージを送る"
+      ],
+      "correct": 2,
+      "why": "lamma atʔakkid＝確認できたら。まだ確定ではない。"
+    }
+  ]
 }
 ]
