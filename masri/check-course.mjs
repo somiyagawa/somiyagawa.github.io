@@ -5662,7 +5662,7 @@ console.log('Coptic lesson menu, listening and separate categories passed')
  for(let i=0;i<forms.length+actor.length;i++){const h=compareForms(i);htmlCheck(h);assert(h.includes('id="formType"')&&h.includes('id="formPerson"'));}
  page='words';const wordHtml=finder();assert(wordHtml.includes('href="#plurals"')&&wordHtml.includes('href="#verbs"'));
  
- for(const [fn,count,series] of [[copticHome,107,'coptic'],[digHome,91,'dig'],[travelHome,95,'travel']]){
+ for(const [fn,count,series] of [[copticHome,108,'coptic'],[digHome,91,'dig'],[travelHome,95,'travel']]){
   const h=fn();htmlCheck(h);
   const ids=DATA.lessons.map((l,i)=>i).filter(i=>DATA.lessons[i].series===series);
   assert.equal((h.match(/data-series-item=/g)||[]).length,count);
@@ -5989,6 +5989,24 @@ console.log('Coptic lesson menu, listening and separate categories passed')
  for(const j of [22,23,458,459,460,461])for(const r of [1,0.68])assert(less[10].tip.includes('data-lat="'+less[10].cards[j].lat+'" data-rate="'+r+'"'));
  assert(less[10].tip.includes('出所の確認済み／未確認｜記録を分ける'));
  page='travellisten';htmlCheck(startDigListen(i));assert.equal(digRun.order.length,3);
+ for(const [j,q] of digRun.order.entries()){const h=digQuestion();assert(h.includes('data-rate="0.68"'));assert(h.includes('data-lat="'+phrase(i,q.n).lat+'"'));if(j===0)digAction('digAnswer',(q.correct+1)%3);digAction('digAnswer',q.correct);digAction('digNext');}
+ assert.equal(digRun.right,2);assert(digQuestion().includes('2 / 3'));digAction('digRetry');assert.equal(digRun.right,0);assert.equal(JSON.stringify(state),saved);
+}
+
+{
+ const saved=JSON.stringify(state),i=304,l=less[i];assert.equal(l.series,'coptic');assert.equal(l.cards.length,12);assert.equal(digTalk(i),298);assert.equal(DATA.dialogues[298].turns.length,6);
+ const html=copticHome();for(const link of ['lesson/304/0','talk/298','copticlisten/304'])assert(html.includes('href="#'+link+'"'));
+ for(const c of l.cards){const rows=wordParts(c);assert.equal(rows.length,c.wg.length);assert.equal(window.CairoAudio[c.lat].length,2);for(const w of rows)assert.equal(window.CairoAudio[w.lat].length,2);const cells=lineWords(c,'compactwords','audio').split('class="iw"').slice(1);assert.equal(cells.length,rows.length);for(const cell of cells){const p=['ia','ir','ik','ig'].map(k=>cell.indexOf('class="'+k+'"'));assert(p.every((v,j)=>v>=0&&(!j||v>p[j-1])))}}
+ assert(l.tip.includes('位置確認済み')&&l.tip.includes('対応未確認')&&l.tip.includes('現行所蔵記号')&&l.tip.includes('空欄'));assert(less[301].tip.includes('#lesson/304/0'));
+ const ps=[{"ar":"الرقم القديم مكتوب في نفس السطر؟","lat":"ir-raʔm il-ʔadīm maktūb fi nafs is-saṭr?","ja":"旧番号は同じ行に書いてありますか。","wg":["定・番号","定・旧い","書かれた・男単","～に","同じ・連語","定・行"]},{"ar":"الاسم مش واضح.","lat":"il-ism miš wāḍiḥ.","ja":"名前ははっきりしません。","wg":["定・名前","否定","明瞭・男単"]},{"ar":"ممكن نراجع الفهرس كمان؟","lat":"mumkin nirāgiʕ il-fihris kamān?","ja":"目録も見直せますか。","wg":["可能","見直す・私たち","定・目録","も"]},{"ar":"نسيب الخانة فاضية؟","lat":"nisīb il-ḫāna fāḍya?","ja":"欄は空欄のままにしましょうか。","wg":["残す・私たち","定・欄","空の・女単"]},{"ar":"اتأكدنا إزاي؟","lat":"itʔakkadna izzāy?","ja":"どうやって確認したのですか（私たちは）。","wg":["確認する・完了・私たち","どうやって"]},{"ar":"اتأكدنا من المصدر.","lat":"itʔakkadna min il-maṣdar.","ja":"出所を確認しました。","wg":["確認する・完了・私たち","～を","定・出所"]},{"ar":"ممكن نكتب المصدر بس؟","lat":"mumkin niktib il-maṣdar bass?","ja":"出所だけを記録してもよいですか。","wg":["可能","書く・私たち","定・出所","だけ"]},{"ar":"مش هكتب الاسم.","lat":"miš haktib il-ism.","ja":"個人名は記録しません。","wg":["否定","未来・書く・私","定・名前"]}];
+ for(const [j,c] of ps.entries()){const rows=wordParts(c);assert.equal(rows.length,c.wg.length);for(const w of rows)assert.equal(window.CairoAudio[w.lat].length,2);
+ const h=j<4?l.tip:less[10].tip;for(const r of [1,0.68])assert(h.includes('data-sequence="'+rows.map(w=>w.lat).join(' ')+'" data-rate="'+r+'"'));
+ const markup=h.split('<summary>'+c.ja+'</summary>')[1].split('</details>')[0],cells=markup.split('class="iw"').slice(1);assert.equal(cells.length,rows.length);
+ for(const [k,w] of rows.entries())for(const s of [w.ar,w.lat,Kana.html(w.lat),c.wg[k]])assert(cells[k].includes(s));
+ }
+ for(const j of [22,23,458,459,460,461])for(const r of [1,0.68])assert(less[10].tip.includes('data-lat="'+less[10].cards[j].lat+'" data-rate="'+r+'"'));
+ assert(less[10].tip.includes('出所を確認した根拠と記録範囲の許可'));
+ page='copticlisten';htmlCheck(startDigListen(i));assert.equal(digRun.order.length,3);
  for(const [j,q] of digRun.order.entries()){const h=digQuestion();assert(h.includes('data-rate="0.68"'));assert(h.includes('data-lat="'+phrase(i,q.n).lat+'"'));if(j===0)digAction('digAnswer',(q.correct+1)%3);digAction('digAnswer',q.correct);digAction('digNext');}
  assert.equal(digRun.right,2);assert(digQuestion().includes('2 / 3'));digAction('digRetry');assert.equal(digRun.right,0);assert.equal(JSON.stringify(state),saved);
 }

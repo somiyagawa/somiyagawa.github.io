@@ -2682,4 +2682,27 @@
    quiz(10,461,'⑥ 終了をどう言う？','ḫallīna nuʔaf hina：ここで終わりにしましょう。')+
    '<h4>発話｜確認できたこと・未確認のことを分ける</h4><p>maʕrūf「知られている」、miš maʕrūf「不明」。出所に関する確認と開示の許可を区別。逐語連続音声で練習する。</p>'+build317(4,8,practice342)+
    '<p><a href="https://yaanieh.com/word/maruf/">知られている</a>　<a href="https://yaanieh.com/word/itakkid/">確認する</a>　<a href="https://yaanieh.com/word/masdar/">出所</a></p><p><a class="textbtn" href="#lesson/10/23">例の役割</a>　<a class="textbtn" href="#lesson/10/458">記録の許可</a>　<a class="textbtn" href="#lesson/10/461">終了</a></p></details><p>'+lessons[10].tip;
+
+  // 343: register entry location, referent, source and permission.
+  const practice343=[{"ar":"الرقم القديم مكتوب في نفس السطر؟","lat":"ir-raʔm il-ʔadīm maktūb fi nafs is-saṭr?","ja":"旧番号は同じ行に書いてありますか。","wg":["定・番号","定・旧い","書かれた・男単","～に","同じ・連語","定・行"]},{"ar":"الاسم مش واضح.","lat":"il-ism miš wāḍiḥ.","ja":"名前ははっきりしません。","wg":["定・名前","否定","明瞭・男単"]},{"ar":"ممكن نراجع الفهرس كمان؟","lat":"mumkin nirāgiʕ il-fihris kamān?","ja":"目録も見直せますか。","wg":["可能","見直す・私たち","定・目録","も"]},{"ar":"نسيب الخانة فاضية؟","lat":"nisīb il-ḫāna fāḍya?","ja":"欄は空欄のままにしましょうか。","wg":["残す・私たち","定・欄","空の・女単"]},{"ar":"اتأكدنا إزاي؟","lat":"itʔakkadna izzāy?","ja":"どうやって確認したのですか（私たちは）。","wg":["確認する・完了・私たち","どうやって"]},{"ar":"اتأكدنا من المصدر.","lat":"itʔakkadna min il-maṣdar.","ja":"出所を確認しました。","wg":["確認する・完了・私たち","～を","定・出所"]},{"ar":"ممكن نكتب المصدر بس؟","lat":"mumkin niktib il-maṣdar bass?","ja":"出所だけを記録してもよいですか。","wg":["可能","書く・私たち","定・出所","だけ"]},{"ar":"مش هكتب الاسم.","lat":"miš haktib il-ism.","ja":"個人名は記録しません。","wg":["否定","未来・書く・私","定・名前"]}];
+  lessons[304].tip+='</p><details class="detail" open><summary>台帳の照合｜番号の位置と参照対象</summary><p>教材用の模式表。横に並ぶ番号だけで同一資料と判断しない。</p><table style="border-collapse:collapse;width:100%;max-width:36rem"><thead><tr><th>資料</th><th>確認の根拠</th><th>状態</th></tr></thead><tbody><tr><td>目録42・画像9</td><td>目録記載と画像ラベル</td><td>Ｂとの対応確認済み</td></tr><tr><td>旧台帳17</td><td>下の行・名称不明瞭</td><td>位置確認済み・対応未確認</td></tr><tr><td>現行所蔵記号</td><td>確認資料なし</td><td>空欄</td></tr></tbody></table>'+
+   quiz(304,1,'① 旧番号17がある場所は？','is-saṭr illi taḥt：下の行。')+
+   quiz(304,3,'② 何が不明瞭？','il-ism miš wāḍiḥ：名前。')+
+   quiz(304,7,'③ Ｂとの対応は確か？','lissa miš akīd：まだ未確認。')+
+   choose322(304,11,'④ どう記録する？',[['対応未確認と記載位置を分け、現行所蔵記号は空欄','正解。位置の確認は対応の確認ではない。'],['近い行なのでＢの確定旧番号として入力','近さだけでは根拠が足りない。'],['別資料だと断定','別資料の根拠もまだない。']])+
+   '<p>nafs is-saṭr と is-saṭr illi taḥt を対で覚え、根拠と判断を別々に声に出す。許可の範囲は確認する。</p><h4>能動発話｜位置・名前・再照合・空欄</h4><p>日本語から先に発話。逐語連続再生で答え合わせ。連結音声は自然な文韻律ではない。</p>'+build317(0,4,practice343)+
+   '</details><p><a class="textbtn" href="#copticlisten/304">聞き取り３問</a>　<a class="textbtn" href="#talk/298">６往復の会話</a>　<a class="textbtn" href="#lesson/301/0">訪問107｜確認済みの番号対応</a>';
+  lessons[301].tip+='</p><p><a class="textbtn" href="#lesson/304/0">訪問108｜旧台帳の参照対象</a>';
+  lessons[10].cards[23].note+=' 出所の回答だけで、誰が確認したか・どう確認したか・記録許可まで確定しない。';
+  lessons[10].cards[458].note+=' 出所と確認の根拠を聞くこと、出所だけを記録してよいか聞くことを別の質問にする。';
+  lessons[10].cards[459].note+=' 個人名を記さない希望も尊重し、断りの後は記録・追問をしない。';
+  lessons[10].tip='</p><details class="detail" open><summary>出所を確認した根拠と記録範囲の許可</summary><p>カイロ口語を媒介語とする架空作例。どう確認したかと、何を記録してよいかは別の質問。個人名は不要なら記録しない。出所だけを記録する場合も本人の了解が必要。録音・公開の同意とは独立。断られれば記録せず、追問しない。ノビーン語の語形や実際の発話ではない。</p>'+
+   quiz(10,22,'① 何を頼む？','misāl li-mawʔif：場面の例。')+
+   quiz(10,23,'② 例の中の人物関係は？','mīn biyʔūl ēh li-mīn：誰が何を誰に言うか。')+
+   quiz(10,458,'③ 先に聞いた例は？','simiʕt il-misāl minni：私の例を先に聞いたこと。')+
+   quiz(10,459,'④ 断りの返答は？','laʔ, balāš：いいえ、やめてください。')+
+   quiz(10,460,'⑤ 断られた場合は？','miš haktib ḥāga：何も書きません。')+
+   quiz(10,461,'⑥ 終了をどう言う？','ḫallīna nuʔaf hina：ここで終わりにしましょう。')+
+   '<h4>発話｜どう確認したか、何を記録するか</h4><p>izzāy＝どうやって、bass＝だけ。確認根拠と記録範囲、同意を分けて練習する。</p>'+build317(4,8,practice343)+
+   '<p><a href="https://yaanieh.com/word/itakkid/">確認する</a>　<a href="https://yaanieh.com/word/masdar/">出所</a>　<a href="https://yaanieh.com/word/katab/">書く</a></p><p><a class="textbtn" href="#lesson/10/23">例の役割</a>　<a class="textbtn" href="#lesson/10/458">記録の許可</a>　<a class="textbtn" href="#lesson/10/461">終了</a></p></details><p>'+lessons[10].tip;
 })();
