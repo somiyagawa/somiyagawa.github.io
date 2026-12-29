@@ -2884,4 +2884,27 @@
    quiz(10,116,'処理が済んでから伝える内容を絞る','実際に予備コピーの削除を確認して初めて「削除しました」と伝えられます。名前や録音内容を省いても完全な匿名性を保証するものではありません。')+
    '<h4>依頼する側とされる側を交替</h4><p>自分の胸を指しながら abʕat、相手に手を向けて ibʕat。最初の母音だけを替え、同じメッセージを誰が送るか確かめましょう。</p>'+build317(4,8,practice351)+
    '<p><a href="https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html">選択疑問文</a>　<a href="https://yaanieh.com/word/min-gher/">min ġēr</a>　<a href="https://yaanieh.com/word/baat/">baʕat</a>　<a class="textbtn" href="#lesson/10/111">通知の希望に戻る</a>　<a class="textbtn" href="#lesson/10/163">連絡を断られたら</a></p></details><p>'+lessons[10].tip.replaceAll('<details class="detail" open>','<details class="detail">');
+
+  // 352
+  const practice352=[{"ar":"أوّل كلمة في النصّ إيه؟","lat":"awwil kilma fi n-naṣṣ ēh?","ja":"本文の最初の語は何ですか。","wg":["最初の","語","～の中","定・本文","何"]},{"ar":"وآخر كلمة؟","lat":"wi-āḫir kilma?","ja":"では、最後の語はどうですか。","wg":["そして＝最後の","語"]},{"ar":"لأ، آخر كلمة بسّ.","lat":"laʔ, āḫir kilma bass.","ja":"いいえ、最後の一語だけです。","wg":["いいえ","最後の","語","だけ"]},{"ar":"كده ممكن نقول ده نفس المخطوط؟","lat":"kida mumkin niʔūl da nafs il-maḫṭūṭ?","ja":"これで同じ写本と言えますか。","wg":["これで","可能","言う・私たち","これ・男単","同じ","定・写本"]},{"ar":"تحبّ أعدّل إيه؟","lat":"tiḥibb aʕaddil ēh?","ja":"修正の希望があれば「どこを直しましょうか」","wg":["望む・あなた男単","直す・私","何を"]},{"ar":"ممكن أقرالك الرسالة بعد التعديل؟","lat":"mumkin aʔrālak ir-risāla baʕd it-taʕdīl?","ja":"直したメッセージを読み上げてもよいですか。","wg":["許可","読む・私＝あなた男単に","定・メッセージ","～の後・連語","定・訂正"]},{"ar":"أبعت الرسالة؟","lat":"abʕat ir-risāla?","ja":"文面の確認後に「送ってもいいですか」","wg":["送る・私","定・メッセージ"]},{"ar":"حاضر، مش هبعت الرسالة.","lat":"ḥāḍir, miš habʕat ir-risāla.","ja":"送信を断られたら「承知しました。送りません」","wg":["承知","否定","未来＝送る・私","定・メッセージ"]}];
+  lessons[313].tip+='</p><details class="detail" open><summary>画像９のどこを照合する？</summary>'+
+   '<p>上から順に、指で本文の両端を探します。記号は練習用で、実際の文字を表しません。</p>'+
+   '<table style="width:100%;max-width:32rem;text-align:left"><tbody><tr><th>見出し</th><td>作品の題</td></tr><tr><th>本文</th><td style="padding:.6rem;border:2px solid currentColor"><b>①</b>　○ ○ ○<br>○ ○ ○ ○<br>○ ○ ○　<b>②</b></td></tr><tr><th>奥書</th><td>書写についての記載</td></tr></tbody></table>'+
+   '<p>①からの書き出しが incipit、②までの結びが explicit。今回はそれぞれ一語だけを比べます。片手で①を指して awwil、もう片手で②を指して āḫir。どちらも後ろに kilma を置きます。</p>'+
+   quiz(313,5,'①についての返事','nafs の後ろが「語」か「写本」かを聞き取ります。')+
+   quiz(313,9,'②はどこまで読めない？','āḫir の ḫ は舌の奥、wāḍḥa の ḥ は喉の奥。bass は摩擦を長く。')+
+   choose322(313,11,'照合票の「台帳17と写本Ｂ」の欄には？',[['別写本','不鮮明な箇所を不一致とは数えられません。'],['保留','正解。dalīl tāni は別の証拠。冒頭の一語だけで同定できません。'],['同一写本','同じだったのは本文の最初の語です。']])+
+   '<details class="detail"><summary>照合票の記入例を確認</summary><p>① 一語目は一致。② 最後の一語は画像で判読不能。写本の同定は保留。現行所蔵記号は空欄。</p></details>'+
+   '<h4>指しながら発話</h4><p>最初の二問を続けて言い、次に担当者役で不鮮明な範囲を答えます。最後に同定の可否を尋ねます。</p>'+build317(0,4,practice352)+
+   '</details><p><a class="textbtn" href="#copticlisten/313">聞き取り３問</a>　<a class="textbtn" href="#talk/307">６往復の会話</a>　<a class="textbtn" href="#lesson/310/0">訪問110で台帳を復習</a>';
+  lessons[310].tip+='</p><p><a class="textbtn" href="#lesson/313/0">訪問111で本文の両端を照合する</a>';
+  lessons[10].cards[153].note+=' 読み上げを承諾されても、送るかどうかは別に聞く。';
+  lessons[10].cards[459].note+=' 直前の問いが「送る？」なら送信を取りやめる。何を断っているかは前の問いで決まる。';
+  lessons[10].tip='</p><details class="detail" open><summary>通知文を直す？　送るのをやめる？</summary><p>予備コピーの削除を知らせる前に、協力者と文面を確認します。ノビーン語調査のためのカイロ口語の架空例です。ノビーン語の発話例は含みません。</p>'+
+   quiz(10,226,'直す箇所を尋ねる','aʕaddil は私が直すこと。相手に訂正作業を頼んでいません。')+
+   quiz(10,153,'読み上げる前の確認','aʔrālak の -lak は男性一人に向けた「あなたに」。')+
+   choose322(10,459,'「送ってもいいですか」への返事です。次にどうしますか。',[['送信を取りやめる','正解。balāš が止めるのは直前に尋ねた送信。ほかの手段にも切り替えません。'],['直してすぐ送る','文面の修正は依頼されていません。'],['電話に替える','電話の希望は確認できていません。']])+
+   quiz(10,117,'連絡そのものが不要と言われたとき','miš が二回。メッセージも電話もしないという返事です。')+
+   '<h4>声に出す練習</h4><p>紙を指して「直す」、口を指して「読む」、送信ボタンの手前で「送る？」。断られたら指を引き、miš と未来の ha- で「送りません」。</p>'+build317(4,8,practice352)+
+   '<p><a href="https://yaanieh.com/word/addil/">直す</a>　<a href="https://yaanieh.com/word/baat/">送る</a>　<a class="textbtn" href="#lesson/10/153">読み上げ</a>　<a class="textbtn" href="#lesson/10/117">連絡しない</a></p></details><p>'+lessons[10].tip.replaceAll('<details class="detail" open>','<details class="detail">');
 })();
