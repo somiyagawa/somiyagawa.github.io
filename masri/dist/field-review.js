@@ -2864,4 +2864,24 @@
    quiz(10,163,'連絡を希望されなかったら','miš hakallimak で「連絡しません」。削除の依頼は引き続き有効。')+
    '<h4>二人で発話</h4><p>「まだ」で一拍止まり、希望を確認します。４番は通知の希望があった場合だけ使います。</p>'+build317(4,8,practice350)+
    '<p><a href="https://yaanieh.com/word/masah/">masaḥ の活用</a>　<a href="https://yaanieh.com/word/imta/">imta の例</a>　<a class="textbtn" href="#lesson/10/111">通知の希望</a>　<a class="textbtn" href="#lesson/10/163">連絡しない</a></p></details><p>'+lessons[10].tip.replaceAll('<details class="detail" open>','<details class="detail">');
+
+  // 351
+  const practice351=[{"ar":"المبلغ كله كام؟","lat":"il-mablaġ kullu kām?","ja":"全部でいくらですか。","wg":["定・金額","全部＝それ男単の","いくら"]},{"ar":"عشر دقايق بسّ.","lat":"ʕašar daʔāyiʔ bass.","ja":"10分だけです。","wg":["十・名詞修飾用","分・複数","だけ"]},{"ar":"الساعة عشرة الصبح.","lat":"is-sāʕa ʕašara iṣ-ṣubḥ.","ja":"午前10時です。","wg":["定・時刻","十・単独用","定・朝"]},{"ar":"عشرة الصبح عند المدخل التاني، مظبوط؟","lat":"ʕašara iṣ-ṣubḥ ʕand il-madḫal it-tāni, maẓbūṭ?","ja":"朝10時、第二入口ですね。","wg":["十・単独用","定・朝","～のところで","定・入口","定・第二","正しい"]},{"ar":"أبعت رسالة ولّا أتّصل بيك؟","lat":"abʕat risāla walla attiṣil bīk?","ja":"メッセージにしましょうか、電話にしましょうか。","wg":["送る・私","メッセージ","それとも","電話する・私","あなた男単に"]},{"ar":"ابعت رسالة بسّ.","lat":"ibʕat risāla bass.","ja":"協力者役で「メッセージだけ送ってください」","wg":["送れ・男単","メッセージ","だけ"]},{"ar":"من غير اسمك؟","lat":"min ġēr ismak?","ja":"お名前を入れずに、ですね。","wg":["～から","～以外・連語","名前＝あなた男単の"]},{"ar":"أيوه، ومن غير أيّ تفاصيل.","lat":"aywa, wi-min ġēr ayy tafāṣīl.","ja":"協力者役で「はい、詳しいことも一切入れずに」","wg":["はい","そして＝～から","～以外・連語","どんな～も","詳細・複数"]}];
+  lessons[312].tip+='</p><details class="detail" open><summary>聞き比べ｜二つの「10」を別々にメモ</summary><p>配車係の返事を聞いて、腕時計かストップウォッチのどちらを使うか選びます。聞こえた数字の前後も書いてください。</p>'+
+   choose322(312,5,'Ａ　何で測りますか。',[['腕時計の文字盤','時刻なら is-sāʕa が先に聞こえます。'],['ストップウォッチ','正解。ʕašar の次に daʔāyiʔ。10分の長さです。']])+
+   choose322(312,9,'Ｂ　どこに書きますか。',[['乗車時刻','正解。is-sāʕa の後で ʕašara の a まで聞こえます。'],['待機できる長さ','最後の iṣ-ṣubḥ は朝。待機の長さは別の欄です。']])+
+   '<details class="detail"><summary>予約625の聞き取りメモを見る</summary><table style="width:100%;max-width:35rem;text-align:left"><tbody><tr><th>総額</th><td>200ポンド。今回の追加費用なし</td></tr><tr><th>待機</th><td>10分だけ　ʕašar ＋ daʔāyiʔ</td></tr><tr><th>乗車</th><td>午前10時　is-sāʕa ＋ ʕašara</td></tr><tr><th>場所</th><td>ホテルの第二入口</td></tr></tbody></table><p>覚え方は「分が続けば r で止める。時計なら a まで」。10分を超えたときの扱いや、旧予約と同じ条件かどうかは未確認です。10時10分が迎車時刻だと読み替えないようにしましょう。</p></details>'+
+   quiz(312,7,'第一入口か第二入口かを聞き取る','it-tāni の t が重なります。入口の ḫ と朝の語末の ḥ も比べてみましょう。')+
+   '<h4>声に出して復唱</h4><p>メモを閉じて総額を質問し、配車係のつもりで時間の長さと時刻を言い分けます。最後は利用者に戻り、場所と時刻を確認してください。</p>'+build317(0,4,practice351)+
+   '</details><p><a class="textbtn" href="#travellisten/312">聞き取り３問</a>　<a class="textbtn" href="#talk/306">予約窓口の会話</a>　<a class="textbtn" href="#lesson/309/0">旅行97に戻る</a>';
+  lessons[309].tip+='</p><p><a class="textbtn" href="#lesson/312/0">旅行98｜総額・待機時間・乗車時刻</a>';
+  lessons[10].cards[112].note+=' abʕat は「私が送りましょうか」、ibʕat は男性一人に「送って」。同じ bʕ に入る前の母音を聞き分ける。';
+  lessons[10].cards[114].note+=' min ġēr は２語で「～なしで」。名前を省いても、文面や送信先から本人が分かることがある。';
+  lessons[10].tip='</p><details class="detail" open><summary>削除通知｜メッセージに何を入れますか</summary><p>ノビーン語調査の連絡に使うカイロ口語の架空会話です。ノビーン語の語例は含みません。予備コピーの削除後に連絡がほしいと希望された場合だけ練習します。希望がなければ送信しません。</p>'+
+   quiz(10,112,'二つの連絡方法を聞く','walla の前はメッセージ、後は電話。自分で言うときは手前で声を上げ、後ろで下げます。')+
+   quiz(10,114,'メッセージが選ばれたら、何を省くか聞く','min ġēr ismak は名前を入れずに、の意味。')+
+   choose322(10,115,'名前に加えて何を省く相談ですか。',[['通知する時刻','連絡時刻は別に相談します。'],['録音の詳しい内容','正解。tafāṣīl は詳細。ġēr の ġ は舌の奥でこすり、ʕan の ʕ は喉を狭めて声を通します。']])+
+   quiz(10,116,'処理が済んでから伝える内容を絞る','実際に予備コピーの削除を確認して初めて「削除しました」と伝えられます。名前や録音内容を省いても完全な匿名性を保証するものではありません。')+
+   '<h4>依頼する側とされる側を交替</h4><p>自分の胸を指しながら abʕat、相手に手を向けて ibʕat。最初の母音だけを替え、同じメッセージを誰が送るか確かめましょう。</p>'+build317(4,8,practice351)+
+   '<p><a href="https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html">選択疑問文</a>　<a href="https://yaanieh.com/word/min-gher/">min ġēr</a>　<a href="https://yaanieh.com/word/baat/">baʕat</a>　<a class="textbtn" href="#lesson/10/111">通知の希望に戻る</a>　<a class="textbtn" href="#lesson/10/163">連絡を断られたら</a></p></details><p>'+lessons[10].tip.replaceAll('<details class="detail" open>','<details class="detail">');
 })();
