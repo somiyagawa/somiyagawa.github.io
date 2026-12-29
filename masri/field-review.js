@@ -2540,4 +2540,28 @@
    quiz(10,448,'⑥ 相手は何回を希望した？','marra waḥda bass：１回だけ。')+
    '<h4>発話｜相手からの再質問を聞いて説明を限定する</h4><p>自発的な再質問に応じる想定。新たな調査参加・録音の許可とは別。</p>'+build317(4,8,practice336)+
    '<p><a href="https://yaanieh.com/word/fihim/">理解する</a>　<a href="https://yaanieh.com/word/karrar/">繰り返す</a></p><p><a class="textbtn" href="#lesson/10/443">例を求める</a>　<a class="textbtn" href="#lesson/10/445">方法を尋ねる</a>　<a class="textbtn" href="#lesson/10/448">回数を限定する</a></p></details><p>'+lessons[10].tip;
+  // 337: identify a register field before equating identifiers.
+  const practice337=[{"ar":"اسم الخانة إيه؟","lat":"ism il-ḫāna ēh?","ja":"この欄の名称は何ですか。","wg":["名称","定・欄","何"]},{"ar":"الرقم ده معناه إيه؟","lat":"ir-raʔm da maʕnāh ēh?","ja":"この番号は何を表しますか。","wg":["定・番号","これ","意味＝それの","何"]},{"ar":"ده رقم الحفظ؟","lat":"da raʔm il-ḥifẓ?","ja":"これは現在の所蔵記号を指しますか。","wg":["これ","番号","定・保管"]},{"ar":"لسه مش أكيد.","lat":"lissa miš akīd.","ja":"対応はまだ確かではありません。","wg":["まだ","否定","確かな"]},{"ar":"المعنى مش واضح.","lat":"il-maʕna miš wāḍiḥ.","ja":"説明の意味がはっきりしません。","wg":["定・意味","否定","明瞭な"]},{"ar":"ممكن تشرح الجملة؟","lat":"mumkin tišraḥ il-gumla?","ja":"その文を説明してもらえますか。","wg":["可能","説明する・あなた男単","定・文"]},{"ar":"الشرح بسّ، من غير تسجيل.","lat":"iš-šarḥ bass, min ġēr tasgīl.","ja":"説明だけ、録音はしないで。","wg":["定・説明","だけ","～から","～なし","録音"]},{"ar":"ممكن سؤال عن الطريقة؟","lat":"mumkin suʔāl ʕan iṭ-ṭarīʔa?","ja":"方法について質問してもいいですか。","wg":["可能","質問","～について","定・方法"]}];
+  lessons[298].tip+='</p><details class="detail" open><summary>写本Ｂ｜欄名→値→対象の順に確かめる</summary><p>架空の台帳と引継ぎメモ。旧番号17がＢのものかは未確認。空欄をゼロで埋めない。</p><table style="border-collapse:collapse;width:100%;max-width:34rem"><thead><tr><th>欄名</th><th>記載値</th><th>確認状況・出典</th></tr></thead><tbody><tr><td>目録項目</td><td>42</td><td>目録で確認</td></tr><tr><td>画像番号</td><td>9</td><td>画像で確認</td></tr><tr><td>旧番号</td><td>17</td><td>台帳・Ｂとの対応未確認</td></tr><tr><td>現行所蔵記号</td><td>空欄</td><td>未確認・保留</td></tr></tbody></table>'+
+   quiz(298,3,'① 欄の名称は？','ir-raʔm il-ʔadīm。旧番号というラベル。')+
+   quiz(298,4,'② 二つの番号の対応を尋ねる。','ir-raʔmēn は二つの番号、li-nafs は同じものに属する。')+
+   quiz(298,5,'③ 対応は確定した？','lissa ma niʔdarš niʔūl akīd。まだ確かとは言えない。')+
+   choose322(298,7,'④ 空欄に０を入れる？',[['空欄のまま、未確認と記録','正解。ゼロは具体的な値なので別。'],['旧番号17または０を入力','どちらも現行所蔵記号と確認できていない。']])+
+   quiz(298,9,'⑤ 何を記録する？','maṣdar kull maʕlūma。各情報の出典。')+
+   quiz(298,11,'⑥ 最後はどうする？','hanisībha l-marra di。今回は空欄のまま。')+
+   '<h4>能動発話｜欄名・番号の意味・対応・保留</h4><p>欄の名前→番号が指すもの→一致するか→保留、の順で思い出す。自分で発話してから既存のカイロ口語の単語音声を順に再生して確認します。新しい自然な通し音声ではありません。「現在」は文脈で補っているため、必要なら明示して尋ね直します。</p>'+build317(0,4,practice337)+
+   '</details><p><a class="textbtn" href="#copticlisten/298">聞き取り３問</a>　<a class="textbtn" href="#talk/292">６往復の会話</a>　<a class="textbtn" href="#lesson/295/0">訪問105｜出典照合へ</a>';
+  lessons[295].tip+='</p><p><a class="textbtn" href="#lesson/298/0">訪問106｜台帳の欄名・番号の意味</a>';
+  lessons[10].cards[441].note+=' bass は範囲を「研究の説明だけ」に限定する。調査協力への同意ではない。';
+  lessons[10].cards[455].note+=' 相手が求めた説明の例。録音や採取の許可ではない。';
+  lessons[10].cards[456].note+=' gumla は女性名詞、ʔuṣayyara は女性単数。「短い文」という説明の形式の希望。';
+  lessons[10].tip='</p><details class="detail" open><summary>説明の不明点｜何について・どこまで説明してほしいか</summary><p>架空のノビーン語調査での媒介語（カイロ口語）。意味・方法・例・文の長さを切り分ける。相手の希望が説明だけなら録音や調査参加に拡張しない。実際のノビーン語の語形ではない。</p>'+
+   quiz(10,440,'① 何について話しましょうか。','ʕan ēh は何について。')+
+   quiz(10,441,'② 説明の範囲は？','il-baḥs bass。研究の説明だけ。')+
+   quiz(10,442,'③ 研究分野は？','ʕilm il-luġa。言語学。')+
+   quiz(10,455,'④ 何を求めた？','misāl は例。')+
+   quiz(10,456,'⑤ どのような文？','gumla ʔuṣayyara。短い文。')+
+   quiz(10,457,'⑥ 例を短くすることへの返答。','aywa, law samaḥt。はい、お願いします。')+
+   '<h4>発話｜意味・文・説明範囲・方法</h4><p>どの点が分からないかを特定し、説明のみの範囲を示す。逐語連続音声で確認します。</p>'+build317(4,8,practice337)+
+   '<p><a href="https://yaanieh.com/word/maana/">意味</a>　<a href="https://yaanieh.com/word/sharah/">説明する</a>　<a href="https://yaanieh.com/topic/work/">文・研究</a></p><p><a class="textbtn" href="#lesson/10/440">話題</a>　<a class="textbtn" href="#lesson/10/441">説明だけ</a>　<a class="textbtn" href="#lesson/10/456">短い文</a></p></details><p>'+lessons[10].tip;
 })();
