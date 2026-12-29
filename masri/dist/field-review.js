@@ -2491,4 +2491,31 @@
    quiz(10,437,'⑥ 終了を希望されたら？','niʔfil dilwaʔti。希望通りに終える。')+
    '<h4>発話｜質問への返答だけを行う</h4><p>質問を受け、説明してよいか尋ね、録音なしを明示、終話を確認する。逐語連続音声で確認します。</p>'+build317(4,8,practice334)+
    '<p><a href="https://yaanieh.com/word/sual/">質問</a>　<a href="https://yaanieh.com/word/sharah/">説明する</a>　<a href="https://yaanieh.com/word/radd/">答える</a></p><p><a class="textbtn" href="#lesson/10/430">質問</a>　<a class="textbtn" href="#lesson/10/433">録音なし</a>　<a class="textbtn" href="#lesson/10/437">終話</a></p></details><p>'+lessons[10].tip;
+  // 335: reconstruct a crop with two independent landmarks.
+  const practice335=[{"ar":"ممكن نقارن الصور؟","lat":"mumkin niʔārin iṣ-ṣuwar?","ja":"写真を比較してよいですか。","wg":["可能","比較する・私たち","定・写真・複数"]},{"ar":"تكبير من نفس الصورة؟","lat":"takbīr min nafs iṣ-ṣūra?","ja":"拡大は同じ画像からですか。","wg":["拡大","～から","同じ","定・画像"]},{"ar":"العلامة الأولى تحت على الشمال.","lat":"il-ʕalāma l-ūla taḥt ʕala š-šimāl.","ja":"最初の印は左下です。","wg":["定・印","定・最初の・女単","下","～の側に","定・左"]},{"ar":"العلامة التانية فوق على اليمين.","lat":"il-ʕalāma t-tānya fōʔ ʕala l-yimīn.","ja":"２番目の印は右上です。","wg":["定・印","定・２番目の・女単","上","～の側に","定・右"]},{"ar":"ممكن أكمل الشرح؟","lat":"mumkin akammil iš-šarḥ?","ja":"説明を続けてもよいですか。","wg":["可能","続ける・私","定・説明"]},{"ar":"عندك سؤال تاني؟","lat":"ʕandak suʔāl tāni?","ja":"もう一つ、ご質問はありますか。","wg":["あなたにある・男単","質問","別の"]},{"ar":"كفاية كده، شكرًا.","lat":"kifāya kida, šukran.","ja":"これで十分です、ありがとう。","wg":["十分","このように","ありがとう"]},{"ar":"حاضر، نقفل دلوقتي.","lat":"ḥāḍir, niʔfil dilwaʔti.","ja":"承知しました、今電話を終えます。","wg":["承知した・男単","閉じる・私たち","今"]}];
+  const source335=[['・','・','・','△'],['・','・','★','・'],['・','・','・','・'],['・','・','・','・']];
+  const reproduce335=(row,col)=>source335.slice(row-1,row+1).map(r=>r.slice(col-1,col+1));
+  const correct335=reproduce335(1,3);
+  lessons[296].tip+='</p><details class="detail" open><summary>切り出し範囲を再現｜二つの印を照合</summary><p>前回の記録：写真12番、回転なし、１〜２行・３〜４列。まずＡから２×２を選び、★と△の位置を予測する。各区画は上から１行、左から１列。</p>'+cropGrid332(source335,'Ａ｜写真12番の全景')+
+   choose322(296,3,'① 元画像の番号は？',[['12番','正解。raʔm itnāšar。'],['15番','別撮影のためこの切り出しの元ではない。']])+
+   '<details class="detail"><summary>② 範囲の再現と答え</summary><p>記録通りの範囲１〜２行・３〜４列を再現したＢ。左下の★と右上の△を、Ａと別の座標で記録する。</p>'+cropGrid332(correct335,'Ｂ｜記録した範囲')+'<p>★：Ａ（２行３列）→Ｂ（２行１列）／△：Ａ（１行４列）→Ｂ（１行２列）。</p></details>'+
+   quiz(296,5,'③ Ａの星の位置を聞く。','fōʔ ʕala l-yimīn。全景の右上部分。')+
+   quiz(296,7,'④ Ｂの星の横位置は？','ʕala š-šimāl。左側。模式図では左下。')+
+   quiz(296,9,'⑤ Ｂの三角の横位置は？','ʕala l-yimīn。右側。模式図では右上。')+
+   '<details class="detail"><summary>⑥ 誤った範囲で再現したら？</summary><p>２〜３行・３〜４列を切り出した例。★の位置も変わり、△が範囲外に消える。</p>'+cropGrid332(reproduce335(2,3),'誤った範囲の例')+'<p>別の印も照合することで取り違えを検出する。原画像は変更しない。片方だけ一致しても確定しない。</p></details>'+
+   '<h4>能動発話｜二つの印を別々に指して説明</h4><p>比較・拡大元・最初の印・２番目の印を一つずつ言い、既存のカイロ口語単語音声による逐語連続再生で確認する。新規の自然な通し音声ではありません。</p>'+build317(0,4,practice335)+
+   '</details><p><a class="textbtn" href="#diglisten/296">聞き取り３問</a>　<a class="textbtn" href="#talk/290">６往復の会話</a>　<a class="textbtn" href="#lesson/293/0">発掘88｜前回の切り出しへ</a>';
+  lessons[293].tip+='</p><p><a class="textbtn" href="#lesson/296/0">発掘89｜切り出し範囲の再現と二つの印</a>';
+  lessons[10].cards[434].note+=' 回答が伝わったかの確認。これは調査参加や録音の承諾を求める文ではない。';
+  lessons[10].cards[436].note+=' tiḥibb＋裸の非過去形、選択疑問 walla。説明だけの継続か終了かを選べるようにする。';
+  lessons[10].cards[438].note+=' 終了の希望を受け入れてお礼。電話の相手が新たな説明を望まない限り再連絡しない。';
+  lessons[10].tip='</p><details class="detail" open><summary>相手からの質問への回答後｜追加説明か終了か</summary><p>架空のノビーン語調査の媒介語、カイロ口語。相手から自発的に質問があった場合にだけ回答する。説明を続けるか終了するかを相手に選んでもらい、終了を希望したらその場で止める。控えの受取・調査参加・録音・公開への承諾とは別。ノビーン語の形や個人情報は扱わない。</p>'+
+   quiz(10,434,'① 質問に答えたか確認する。','gawibt ʕala suʔālak。')+
+   quiz(10,435,'② 分かったと答えた？','fihimt dilwaʔti。今分かった。')+
+   quiz(10,436,'③ 追加説明か終話かを尋ねる。','akammil は私が続ける、niʔfil は私たちが電話を切る。')+
+   quiz(10,437,'④ どちらを希望した？','niʔfil dilwaʔti：今終える。')+
+   quiz(10,438,'⑤ 終了を受け入れ、お礼を。','ḥāḍir と šukran ʕala l-mukalma。')+
+   quiz(10,439,'⑥ 別れの挨拶を聞く。','maʕa s-salāma。')+
+   '<h4>発話｜追加説明を確認し、終了に応じる</h4><p>相手が希望する説明だけを行う。逐語連続音声で自分の発話を確認する。</p>'+build317(4,8,practice335)+
+   '<p><a href="https://yaanieh.com/word/kammil/">続ける</a>　<a href="https://yaanieh.com/word/kifaya/">十分</a></p><p><a class="textbtn" href="#lesson/10/434">回答確認</a>　<a class="textbtn" href="#lesson/10/436">追加説明</a>　<a class="textbtn" href="#lesson/10/437">終話</a></p></details><p>'+lessons[10].tip;
 })();
