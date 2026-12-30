@@ -34,23 +34,82 @@ const Talk=(()=>{
  const digging=()=>pool[at].series==='dig';
  const travelling=()=>pool[at].series==='travel';
  const person=()=>digging()||travelling()?pool[at].partner:church()?(pool[at].partner||'教会の案内役'):'ハサンさん';
+ // Each sheet holds sixteen square scenes in dialogue order. Lesson 2 has two dialogues.
+ const sceneCaptions=[
+  "川辺の家で言葉と暮らしを聞く",
+  "録音機を卓上に置き、録音してよいか相談する",
+  "ナイル川の島と帆船の風景",
+  "ヘッドホンで声に聞き入る協力者",
+  "録音を一緒に聞き直すため、ヘッドホンを渡す",
+  "十字架のある教会の入口で道を聞く",
+  "日よけの下で出土品のトレーを受け取る",
+  "文字のある破片の写真をルーペで比較する",
+  "破片のスケッチを見ながら読みを相談する",
+  "教会前で信徒に自己紹介する",
+  "黒衣の司祭と面会について話す",
+  "修道院の中庭で修道士と挨拶する",
+  "予定表を前に電話で訪問日を相談する",
+  "聖堂の後方から礼拝の様子を見る",
+  "修道院の木戸の前で案内を聞く",
+  "カメラを下げたまま壁面の撮影について相談する",
+  "聖堂で聖杯の説明を聞く",
+  "聖人のイコンの前で教会の由緒を聞く",
+  "祈祷書を開いて聖歌について聞く",
+  "中庭で口元に注目して発音を教わる",
+  "図書館の担当者が台の上の写本を示す",
+  "写本の末尾を拡大して書体を確認する",
+  "壁画と周囲の書き込みを観察する",
+  "画面に写本を表示して画像の利用を相談する",
+  "図書館で担当者から専門家を紹介してもらう",
+  "修道院の庭で植物を手入れする修道士",
+  "ミントティーとパンを囲んでひと休み",
+  "夕暮れの修道院で訪問のお礼を伝える",
+  "カード目録と写本写真の照合",
+  "二冊の写本を並べて本文を比較する",
+  "二つのパピルス片の縁を観察する",
+  "朗読台を囲んで歌う聖歌隊",
+  "鉄道の窓口で切符を手配する",
+  "ナイル川の岸でタクシーを呼ぶ",
+  "ヌビア博物館を想定した建物の前で相談する",
+  "文字のある壺に斜めから光を当てる",
+  "階段ピラミッドを望む場所で運転手と話す",
+  "暦を見ながら祭日を確かめる",
+  "岩窟墓を望む場所で地図を広げる",
+  "海辺の図書館とタクシー",
+  "修道院と遠くの遺跡を見比べる",
+  "煉瓦の遺構の前で案内を聞く",
+  "神殿の浮彫の前で見学を相談する",
+  "机に並べた資料写真の順序を考える",
+  "ハトホル柱を見上げる訪問者",
+  "聖書を開いて朗読された箇所を確認する",
+  "神殿の塔門と隼の像",
+  "壁に残る銘文について案内役に尋ねる"
+];
+ function scenePainting(lesson,afterRecording=false){
+  const n=lesson===2?(afterRecording?4:1):lesson===8?0:lesson===9?2:lesson===10?3:lesson>=11&&lesson<=53?lesson-6:-1;
+  if(!sceneCaptions[n])return '';
+  const x=(n%4)*100+2,y=(Math.floor(n/4)%4)*100+2;
+  return '<div class="sceneIllustration paintedScene" role="img" aria-label="教材用の挿絵　'+sceneCaptions[n]+'"><svg viewBox="'+x+' '+y+' 96 96" overflow="hidden" aria-hidden="true"><image href="assets/skits-'+(1+Math.floor(n/16))+'.webp" width="400" height="400" preserveAspectRatio="none"/></svg></div>';
+ }
  function sceneIllustration(series=seriesKey(pool[at]),lesson=pool[at]?.lesson){
+  const painting=scenePainting(lesson,arguments.length===0&&at===4);
+  if(painting)return painting;
   const ledger=lesson===335;
   const kind=series==='dig'?'発掘資料':series==='coptic'?'教会・修道院':series==='travel'?'旅行':'ノビーン語調査';
-  const label=lesson===339?'別カットの番号札':lesson===338?'二行の字形と点':lesson===337?'停留所・門・降車位置':lesson===336?'番号札と目盛り':ledger?'台帳の上端と点':series==='dig'?'紙片とルーペ':series==='coptic'?'入口と十字架':series==='travel'?'道標と車':'録音と聞き取り';
+  const label=lesson===340?'二つの門と薬局':lesson===339?'別カットの番号札':lesson===338?'二行の字形と点':lesson===337?'停留所・門・降車位置':lesson===336?'番号札と目盛り':ledger?'台帳の上端と点':series==='dig'?'紙片とルーペ':series==='coptic'?'入口と十字架':series==='travel'?'道標と車':'録音と聞き取り';
   const shapes=series==='dig'
    ?'<path d="M19 31 44 18l35 10-7 29-39 7Z" fill="#c7925d"/><path d="M29 35h34M25 45h36M24 55h26" stroke="#754625" stroke-width="3" stroke-linecap="round"/><circle cx="83" cy="38" r="14" fill="none" stroke="#17635f" stroke-width="4"/><path d="m93 49 13 13" stroke="#17635f" stroke-width="4" stroke-linecap="round"/>'
    :series==='travel'
     ?'<path d="M17 54h88l-8-27H25Z" fill="#dbe9e5" stroke="#17635f" stroke-width="3"/><path d="M31 54V34h18v20m12 0V34h18v20" fill="#f3c875" stroke="#17635f" stroke-width="3"/><circle cx="31" cy="61" r="8" fill="#273f45"/><circle cx="89" cy="61" r="8" fill="#273f45"/><path d="M118 20v48M118 22h22l-11 14h11l-11 14" stroke="#9d4829" stroke-width="4" fill="none" stroke-linejoin="round"/>'
     :'<rect x="18" y="28" width="73" height="39" rx="8" fill="#d8eee9" stroke="#17635f" stroke-width="3"/><path d="M32 42h45M32 52h29" stroke="#17635f" stroke-width="3" stroke-linecap="round"/><circle cx="111" cy="42" r="13" fill="#f3c875" stroke="#9d4829" stroke-width="3"/><path d="M111 55v15M99 70h24M103 31l8-8 8 8" stroke="#9d4829" stroke-width="3" stroke-linecap="round"/>';
   const churchShape='<path d="M20 65V29h70v36" fill="#f6dfb7" stroke="#7d5130" stroke-width="3"/><path d="M14 29h82L55 10Z" fill="#cf7650" stroke="#7d5130" stroke-width="3"/><path d="M55 14v23M45 25h20" stroke="#fffaf1" stroke-width="4" stroke-linecap="round"/><rect x="45" y="45" width="20" height="20" rx="2" fill="#b87345"/>';
-  const body=lesson===339?'<g transform="translate(3 5)"><rect width="69" height="55" rx="4" fill="#fffaf0" stroke="#96744c"/><path d="M7 20 18 9l15 4 4 12-12 6-13-2Z" fill="#ba6541"/><path d="M16 12l5 7-4 3 5 8" fill="none" stroke="#77381c"/><rect x="41" y="9" width="23" height="20" rx="2" fill="#f0d6a1"/><text x="52" y="23" text-anchor="middle" font-size="12" font-weight="bold" fill="#173e47">03</text><rect x="6" y="36" width="58" height="13" rx="1" fill="#aed4d0"/><path d="M9 36v9m10-9v9m10-9v9m10-9v9m10-9v9" stroke="#1a5554" opacity="0.25"/><path d="M14 36v5m10-5v5m10-5v5m10-5v5" stroke="#1a5554" opacity="0.08"/><text x="53" y="47" fill="#853012" font-size="12">?</text></g><g transform="translate(77 5)"><rect width="69" height="55" rx="4" fill="#fffaf0" stroke="#96744c"/><path d="M7 20 18 9l15 4 4 12-12 6-13-2Z" fill="#ba6541"/><path d="M16 12l5 7-4 3 5 8" fill="none" stroke="#77381c"/><rect x="41" y="9" width="23" height="20" rx="2" fill="#f0d6a1"/><text x="52" y="23" text-anchor="middle" font-size="12" font-weight="bold" fill="#173e47">03</text><rect x="6" y="36" width="58" height="13" rx="1" fill="#aed4d0"/><path d="M9 36v9m10-9v9m10-9v9m10-9v9m10-9v9" stroke="#1a5554" opacity="1"/><path d="M14 36v5m10-5v5m10-5v5m10-5v5" stroke="#1a5554" opacity="1"/><text x="53" y="47" fill="#853012" font-size="12">?</text></g>':lesson===338?'<rect x="9" y="4" width="132" height="61" rx="5" fill="#fffdf5" stroke="#a3724b"/><path d="M20 24h65M20 53h65" stroke="#d4b98b" stroke-width="5" stroke-dasharray="15 3 7 3"/><path d="M99 19q1 11 14 6t10-9M99 48q1 11 14 6t10-9" stroke="#174d55" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="101" y="6" width="23" height="10" rx="3" fill="#dcd4c4"/><text x="112" y="15" text-anchor="middle" font-size="11" fill="#4e514c">?</text><circle cx="112" cy="40" r="3" fill="#9c361a"/><path d="M16 33H135" stroke="#d2c7ac"/>':lesson===337?'<path d="M5 56H145" stroke="#476366" stroke-width="15"/><path d="M5 56H145" stroke="white" stroke-dasharray="6 5"/><g stroke="#15464b" stroke-width="2"><path d="M36 47V15"/><rect x="23" y="9" width="26" height="20" rx="4" fill="#fff"/><path d="M27 14h16v9H27z" fill="#3b9886"/><path d="M61 46V19H99V46H89V35a9 9 0 0 0-18 0v11z" fill="#e5a268"/><path d="M58 19l8-10h28l8 10Z" fill="#b85937"/></g><path d="M7 35H23v-4l9 7-9 7v-4H7Z" fill="#15464b"/><path d="M125 48Q99 13 125 12Q151 13 125 48" fill="#ad4127"/><circle cx="125" cy="25" r="6" fill="#fff"/>':lesson===336?'<path d="M21 25 44 9l27 4 8 18-15 9-30-1Z" fill="#bf734b" stroke="#713b2c" stroke-width="1.6"/><path d="M30 26q15-11 34-6M40 31l20 1" fill="none" stroke="#ffe7b3" stroke-width="2"/><rect x="88" y="10" width="40" height="29" rx="3" fill="#fff" stroke="#155b5a" stroke-width="2"/><text x="108" y="31" font-size="18" font-weight="bold" text-anchor="middle" fill="#15464b">03</text><rect x="18" y="47" width="114" height="14" rx="2" fill="#fbda92" stroke="#ad7e41"/><path d="M23 47h104v8H23z" fill="#ac9471" opacity=".45"/><path d="M25 48h101" stroke="#987e5e" stroke-width="5" stroke-dasharray="3 4" opacity=".3"/>':ledger?'<path d="M28 9h81v53H28z" fill="#fff" stroke="#a97045" stroke-width="2"/><path d="M36 21h66M36 34h43M36 48h52" stroke="#a97045" stroke-width="3"/><circle cx="96" cy="33" r="22" fill="#e3f3ea" stroke="#17635f" stroke-width="4"/><path d="M113 48l15 14M84 32q3 14 22 4" fill="none" stroke="#17635f" stroke-width="5" stroke-linecap="round"/><circle cx="97" cy="24" r="3" fill="#b95135"/>':series==='coptic'?churchShape:shapes;
+  const body=lesson===340?'<rect width="150" height="65" rx="6" fill="#f9eed5"/><path fill="#dca46d" d="M6 45V21H39V45H47V7H95V45H144V49H6Z"/><path fill="#744631" d="M13 45V36a9 9 0 0 1 18 0V45ZM56 45V29a15 15 0 0 1 30 0V45Z"/><rect x="101" y="13" width="43" height="32" fill="#4a8376"/><path stroke="white" stroke-width="5" d="M122 19V38M113 28H131"/><g fill="#be4f2f" stroke="#fff" stroke-width="2"><circle cx="71" cy="55" r="7"/></g><path d="M15 55H54M48 51L54 55 48 59" fill="none" stroke="#274556" stroke-width="2"/>':lesson===339?'<g transform="translate(3 5)"><rect width="69" height="55" rx="4" fill="#fffaf0" stroke="#96744c"/><path d="M7 20 18 9l15 4 4 12-12 6-13-2Z" fill="#ba6541"/><path d="M16 12l5 7-4 3 5 8" fill="none" stroke="#77381c"/><rect x="41" y="9" width="23" height="20" rx="2" fill="#f0d6a1"/><text x="52" y="23" text-anchor="middle" font-size="12" font-weight="bold" fill="#173e47">03</text><rect x="6" y="36" width="58" height="13" rx="1" fill="#aed4d0"/><path d="M9 36v9m10-9v9m10-9v9m10-9v9m10-9v9" stroke="#1a5554" opacity="0.25"/><path d="M14 36v5m10-5v5m10-5v5m10-5v5" stroke="#1a5554" opacity="0.08"/><text x="53" y="47" fill="#853012" font-size="12">?</text></g><g transform="translate(77 5)"><rect width="69" height="55" rx="4" fill="#fffaf0" stroke="#96744c"/><path d="M7 20 18 9l15 4 4 12-12 6-13-2Z" fill="#ba6541"/><path d="M16 12l5 7-4 3 5 8" fill="none" stroke="#77381c"/><rect x="41" y="9" width="23" height="20" rx="2" fill="#f0d6a1"/><text x="52" y="23" text-anchor="middle" font-size="12" font-weight="bold" fill="#173e47">03</text><rect x="6" y="36" width="58" height="13" rx="1" fill="#aed4d0"/><path d="M9 36v9m10-9v9m10-9v9m10-9v9m10-9v9" stroke="#1a5554" opacity="1"/><path d="M14 36v5m10-5v5m10-5v5m10-5v5" stroke="#1a5554" opacity="1"/><text x="53" y="47" fill="#853012" font-size="12">?</text></g>':lesson===338?'<rect x="9" y="4" width="132" height="61" rx="5" fill="#fffdf5" stroke="#a3724b"/><path d="M20 24h65M20 53h65" stroke="#d4b98b" stroke-width="5" stroke-dasharray="15 3 7 3"/><path d="M99 19q1 11 14 6t10-9M99 48q1 11 14 6t10-9" stroke="#174d55" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="101" y="6" width="23" height="10" rx="3" fill="#dcd4c4"/><text x="112" y="15" text-anchor="middle" font-size="11" fill="#4e514c">?</text><circle cx="112" cy="40" r="3" fill="#9c361a"/><path d="M16 33H135" stroke="#d2c7ac"/>':lesson===337?'<path d="M5 56H145" stroke="#476366" stroke-width="15"/><path d="M5 56H145" stroke="white" stroke-dasharray="6 5"/><g stroke="#15464b" stroke-width="2"><path d="M36 47V15"/><rect x="23" y="9" width="26" height="20" rx="4" fill="#fff"/><path d="M27 14h16v9H27z" fill="#3b9886"/><path d="M61 46V19H99V46H89V35a9 9 0 0 0-18 0v11z" fill="#e5a268"/><path d="M58 19l8-10h28l8 10Z" fill="#b85937"/></g><path d="M7 35H23v-4l9 7-9 7v-4H7Z" fill="#15464b"/><path d="M125 48Q99 13 125 12Q151 13 125 48" fill="#ad4127"/><circle cx="125" cy="25" r="6" fill="#fff"/>':lesson===336?'<path d="M21 25 44 9l27 4 8 18-15 9-30-1Z" fill="#bf734b" stroke="#713b2c" stroke-width="1.6"/><path d="M30 26q15-11 34-6M40 31l20 1" fill="none" stroke="#ffe7b3" stroke-width="2"/><rect x="88" y="10" width="40" height="29" rx="3" fill="#fff" stroke="#155b5a" stroke-width="2"/><text x="108" y="31" font-size="18" font-weight="bold" text-anchor="middle" fill="#15464b">03</text><rect x="18" y="47" width="114" height="14" rx="2" fill="#fbda92" stroke="#ad7e41"/><path d="M23 47h104v8H23z" fill="#ac9471" opacity=".45"/><path d="M25 48h101" stroke="#987e5e" stroke-width="5" stroke-dasharray="3 4" opacity=".3"/>':ledger?'<path d="M28 9h81v53H28z" fill="#fff" stroke="#a97045" stroke-width="2"/><path d="M36 21h66M36 34h43M36 48h52" stroke="#a97045" stroke-width="3"/><circle cx="96" cy="33" r="22" fill="#e3f3ea" stroke="#17635f" stroke-width="4"/><path d="M113 48l15 14M84 32q3 14 22 4" fill="none" stroke="#17635f" stroke-width="5" stroke-linecap="round"/><circle cx="97" cy="24" r="3" fill="#b95135"/>':series==='coptic'?churchShape:shapes;
   return `<div class="sceneIllustration" role="img" aria-label="${kind}のスキット図解：${label}"><svg viewBox="0 0 150 82" aria-hidden="true"><rect width="150" height="82" rx="12" fill="#fff4df"/>${body}<text x="75" y="77" text-anchor="middle" font-size="9" fill="#173e47">${label}</text></svg><small>${kind}の場面図</small></div>`;
  }
  function portrait(){
   if(digging())return `<div class="partner">${sceneIllustration()}<div><b>${person()}</b><small>発掘チームの同僚役・架空の人物</small></div></div>`;
   if(church()||travelling())return `<div class="partner">${sceneIllustration()}<div><b>${person()}</b><small>教材用の架空の人物</small></div></div>`;
-  return `<div class="partner">${sceneIllustration()}<img src="assets/hassan.webp" width="74" height="74" alt="協力者役のイラスト"><div><b>ハサンさん</b><small>ノビーン語話者役・架空の人物</small></div></div>`
+  return `<div class="partner">${sceneIllustration()}<div><b>ハサンさん</b><small>ノビーン語話者役・架空の人物</small></div></div>`
  }
  function start(i){
   at=i;pos=0;branch=0;done=false;history=[];phase='ask';via='';heard='';
@@ -225,7 +284,7 @@ const Talk=(()=>{
  document.addEventListener('click',handle);
  document.addEventListener('submit',e=>{if(e.target.id==='utterance'){e.preventDefault();if(ready())evaluate([$('#whatISaid').value.trim()],'type')}});
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&page==='talk'){if(rec){leave();micButton(false);$('#response').textContent='聞き取りを中止しました。'}stopRec();stop()}});
- return {sceneIllustration,start,leave,ready,closeTo,data,sceneOptions,seriesKey,refreshGender:()=>{
+ return {scenePainting,sceneIllustration,start,leave,ready,closeTo,data,sceneOptions,seriesKey,refreshGender:()=>{
   if(done)return;
   const t=turn(),prompt=$('#promptScript');
   if(prompt)prompt.innerHTML=script(data(t.ask))+pron(data(t.ask))+compare(data(t.ask));

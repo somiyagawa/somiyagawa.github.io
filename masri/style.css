@@ -494,3 +494,12 @@ html.letter-map-on{--voice-dock-height:202px}
 .digMain .sceneIllustration svg{width:95px;box-shadow:none}
 .digMain .sceneIllustration small{display:none}
 @media(max-width:580px){.digMain .sceneIllustration svg{width:76px}}
+
+/* Dialogue paintings share three WebP sheets with the lesson sidebar. */
+.paintedScene svg{aspect-ratio:1;overflow:hidden}
+.partner:has(.paintedScene){background:#f8f3e9;flex-wrap:wrap;gap:14px}
+.partner .paintedScene{width:min(42%,155px);margin:0}
+.partner .paintedScene svg{width:100%}
+.partner .paintedScene+div{flex:1 1 110px;min-width:0}
+.asidepic .paintedScene{width:min(48%,155px)}
+.asidepic .paintedScene svg{width:100%}

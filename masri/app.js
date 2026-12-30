@@ -140,7 +140,7 @@ document.addEventListener('keydown',e=>{
  const refs=$('.g-reference[open]');if(refs&&e.key==='Escape'){refs.open=false;$('summary',refs).focus()}
 });
 function header(){
- const a=({vocab:'words',morph:'grammar',lesson:'home',dig:'home',diglisten:'sounds',copticlisten:'sounds',coptic:'home',travel:'home',travellisten:'sounds',nubia:'talk',sim:'talk',listen:'sounds',train:'review',forms:'grammar',verbs:'grammar',plurals:'words',levels:'grammar',letters:'sounds'})[page]||page;
+ const a=({vocab:'words',morph:'grammar',lesson:'home',dig:'home',diglisten:'sounds',copticlisten:'sounds',coptic:'home',travel:'home',travellisten:'sounds',nubia:'talk',sim:'talk',listen:'sounds',train:'review',forms:'grammar',verbs:'grammar',plurals:'words',numbers:'grammar',adjectives:'grammar',levels:'grammar',letters:'sounds'})[page]||page;
  $('#header').innerHTML=`<div class="wrap head">${logo}<nav>${nav.map(([key,id,title])=>`<a href="#${key}" ${a===key?'aria-current="page"':''}>${ic(id,20)}${title}${key==='review'&&due().length?`<span class="count">${due().length}</span>`:''}</a>`).join('')}</nav><div class="tools">${voiceDock()}<a title="現地フレーズ" aria-label="現地フレーズ" class="fieldLink ${page==='field'?'active':''}" href="#field">${ic('map')}現地フレーズ</a><a href="#saved" aria-label="保存したカード" class="icon ${page==='saved'?'active':''}" title="保存したカード">${ic('mark',22,page==='saved')}</a><button class="avatar" data-act="profile" title="学習記録・音声設定" aria-label="宮川先生の学習記録と音声設定">SM</button></div></div>`;
  $('#footer').innerHTML=`<div class="wrap foot"><span>Masri　/　宮川創のフィールドノート</span><div class="line"><button data-act="guide">使い方と参考資料</button><button data-act="profile">学習記録・音声設定</button></div></div>`
 }
@@ -191,7 +191,7 @@ function daily(nubia=false){
  const c=cards[dailyIndex%cards.length];
  return `<div class="dailyhead">${lead(nubia?'調査のひとこと':'今日のフレーズ',nubia?'mic':'sun')}${mark(c)}</div>
  <div class="dailytext">${recipientComparison(c,"dailywords",true)||genderTag(c)+lineWords(c,"dailywords",true)+`<div class="dailyja">${c.ja}</div>`+controls(c)}${link('voices',ic('speaker',15)+'<span class="voiceStatus">'+voiceLabel()+'</span>','textbtn dailyVoice')}${realClip(c)}</div>
- ${memory(c.memo,'記憶のヒント')}<div class="dots">${cards.map((v,i)=>btn('today','',i===dailyIndex?'dot sel':'dot',`data-i="${i}" aria-label="${i+1}枚目のフレーズ" aria-pressed="${i===dailyIndex}"`)).join('')}</div>`
+ ${memory(c.memo,'先生のヒント')}<div class="dots">${cards.map((v,i)=>btn('today','',i===dailyIndex?'dot sel':'dot',`data-i="${i}" aria-label="${i+1}枚目のフレーズ" aria-pressed="${i===dailyIndex}"`)).join('')}</div>`
 }
 function home(nubia=false){
  let i=nubia?8:0,j=0;
@@ -206,7 +206,7 @@ function home(nubia=false){
  ${nubia?`<div class="space"></div>${lead('調査のリハーサル','chat')}${simLinks()}<div class="space"></div>${noteBox('この実習ではカイロ口語を調査の媒介語として使います。ヌビア諸語を一括りにせず、ノビーン語とケンジ語（マットキ）を区別します。アスワンの現地アラビア語には、ここで学ぶ発音や語形と異なるものもあります。')}`:`<a class="trip" href="#nubia"><span class="over">ASWAN</span><h3>ノビーン語調査編</h3><p>聞き取りの実習へ</p></a>`}</div>
  <aside class="stack"><section id="daily" class="panel">${daily(nubia)}</section>
  <div class="panel sidebox">${lead(nubia?'調査の準備':'練習メニュー','target')}
- ${[['levels','レベル別に学ぶ','compass'],['letters','アラビア文字28字','note'],['talk','音声ロールプレイ','mic'],['grammar','文法の目次　'+grammar.length+'課','book'],['words','単語帳　'+vocab.length+'語','vocab'],['forms','人称別の活用表','list'],['verbs','動詞活用一覧','book'],['plurals','不規則複数形','vocab'],[nubia?'lesson/2/0':'sim/0',nubia?'録音と同意を確認':'調査のリハーサル',nubia?'mic':'chat'],['voices','カイロ口語の声を選ぶ','speaker'],['listen','録音で聞き取り','phones'],['field','現地フレーズを探す','map']].map(([k,t,id])=>link(k,ic(id)+t,'sidelink')).join('')}</div>
+ ${[['levels','レベル別に学ぶ','compass'],['letters','アラビア文字28字','note'],['talk','音声ロールプレイ','mic'],['grammar','文法の目次　'+grammar.length+'課','book'],['words','単語帳　'+vocab.length+'語','vocab'],['forms','人称別の活用表','list'],['verbs','動詞活用一覧','book'],['plurals','不規則複数形','vocab'],['adjectives','不規則形容詞','book'],['numbers','数の数え方','list'],[nubia?'lesson/2/0':'sim/0',nubia?'録音と同意を確認':'調査のリハーサル',nubia?'mic':'chat'],['voices','カイロ口語の声を選ぶ','speaker'],['listen','録音で聞き取り','phones'],['field','現地フレーズを探す','map']].map(([k,t,id])=>link(k,ic(id)+t,'sidelink')).join('')}</div>
  ${nubia?`<div class="panel sidebox"><h3>声調と長さを分けて記す</h3><p>同じ語を単独形と文中で聞き、音の高さと母音の長さを別々の欄に。単数・複数を替えると、語幹の声調も変わり得ます。比較するときは数をそろえましょう。</p>${btn('guide','参考資料を読む','textbtn')}</div>`:''}</aside></div><section class="questHome"><div><h2>Masri フィールドゲーム</h2><p>音声の札合わせ、絵札ゲーム、3Dの街での会話</p><a class="pgLink" href="#vocab">単語の絵札・音声ゲーム</a>　<a class="pgLink" href="#morph">活用・名詞のゲーム</a>　<a class="pgLink" href="#grammar/games/${chapterId(resumeGrammar())}">文法テスト・暗記ゲーム</a>　<a class="pgLink" href="#quest/pictures">絵で覚えるカイロ口語</a></div><a href="#quest" class="qBtn gold">ゲームで学ぶ</a></section>`;
 }
 
@@ -297,7 +297,7 @@ function copticHome(){
  `<div class="panel sidebox"><h2>音声会話・復習</h2><p>教材用の架空の会話。コプト語やノビーン語の発話ではありません。第1課の質問と案内の4文はエジプト口語合成音声の分かち読み（語単位接続）です。通常・低速で再生できます。</p>${link('talk/5','入口で道を尋ねる','primary')} ${btn('practice','訪問編の復習','outline','data-set="coptic"')}<h3>聞き取り：教会？ 修道院？ 左？</h3><p>音声を聞き、日本語で答えてから答えを開きます。</p>${[2,3,5].map(i=>{const c=phrase(11,i);return `<div class="notebox">${btn('play',ic('speaker',20)+'聞く','voice soft',`data-lat="${esc(c.lat)}" data-rate="1" aria-label="問題の音声を聞く"`)} ${btn('play',ic('turtle',20)+'低速','voice soft',`data-lat="${esc(c.lat)}" data-rate="0.68" aria-label="問題の低速音声を聞く"`)}<details class="detail"><summary>答えを確認</summary>${lineWords(c,'exwords',true)}<p>${c.ja}</p></details></div>`}).join('')}<details class="detail"><summary>照合資料と訪問時の注意</summary><p>${ext('https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/006.html','東京外国語大学：存在文')}／${ext('https://coelang.tufs.ac.jp/modules/ar-eg/dmod/class/ja_33.html','東京外国語大学：場所の疑問と丁寧な依頼')}／${ext('https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=66','カイロ方言辞書：dēr')}／${ext('https://eu.lisaanmasry.org/online/dictionary.php/word.php?cn=321&id=2964&ui=','Lisaan Masry：kinīsa')}／${ext('https://copticorthodox.church/dioceses/old-cairo-manial/','コプト正教会公式：教会の名称')}。作例は施設の公式な訪問規則を示すものではありません。</p></details></div>`;
 }
 function lessonVoiceContent(c){
- return `${viewCard(c)}<details class="detail morph"><summary>文全体の読みと形態素の分解</summary>${recipientForms(c).length?recipientForms(c).map((f,i)=>`<div class="recipientMorph"><b>${i?'女性への形':'男性への形'}</b><p class="latin">${f.lat}</p><div class="gloss">${f.gloss}</div></div>`).join(''):`<p class="latin">${c.lat}</p><div class="gloss">${c.gloss}</div>`}</details>${memory(c.memo,'宮川先生の記憶のヒント')}<p class="tip">${c.note}</p>`;
+ return `${viewCard(c)}<details class="detail morph"><summary>文全体の読みと形態素の分解</summary>${recipientForms(c).length?recipientForms(c).map((f,i)=>`<div class="recipientMorph"><b>${i?'女性への形':'男性への形'}</b><p class="latin">${f.lat}</p><div class="gloss">${f.gloss}</div></div>`).join(''):`<p class="latin">${c.lat}</p><div class="gloss">${c.gloss}</div>`}</details>${memory(c.memo,'先生のヒント')}<p class="tip">${c.note}</p>`;
 }
 function lesson(i,j){
  const l=less[i],c=phrase(i,j),last=j===l.cards.length-1;
@@ -307,7 +307,7 @@ function lesson(i,j){
  <div id="lessonVoiceContent">${lessonVoiceContent(c)}</div>
  <div class="sectionrow actions">${j?link(`lesson/${i}/${j-1}`,'前のカード','outline'):btn('listcards',ic('list',18)+'全カード','outline')}${last?btn('finish',ic('check',19)+'この課を終える'):link(`lesson/${i}/${j+1}`,'次のカード')}</div>
  ${phoneticNotice()}</section>
- <aside class="stack"><div class="panel sidebox"><div class="asidepic">${pic(i)}<h3>この場面の型</h3></div><div class="pattern">${l.pattern}</div><p>${l.tip}</p>
+ <aside class="stack"><div class="panel sidebox"><div class="asidepic">${Talk.scenePainting(i,i===2&&j>=6)||pic(i)}<h3>この場面の型</h3></div><div class="pattern">${l.pattern}</div><p>${l.tip}</p>
  ${i===10&&j===7?link('sounds/25','再生順と語の位置','textbtn'):''}
  ${i===10&&[4,5,6,7].includes(j)?link('sounds/24','気づきを尋ねる','textbtn'):''}
  ${i===10&&[1,2,3].includes(j)?link('sounds/23','文の数と回数を聞く','textbtn'):''}
@@ -2461,11 +2461,13 @@ function route(){
    if(typeof MasriVocab!=='undefined')MasriVocab.restore();
    return finder();
   case 'field':case 'saved':return finder();
+  case 'numbers':return MasriReference.numberPage();
+  case 'adjectives':return MasriReference.adjectivePage();
   case 'plurals':return link('morph/plural','複数形ゲームで練習','outline')+MasriReference.pluralPage();
   case 'verbs':return link('morph/verb','動詞活用ゲームで練習','outline')+MasriReference.verbPage(idx);
   case 'forms':return compareForms(idx<forms.length+actor.length?idx:0);
   case 'grammar':
-   if(!parts[1])return courseMenu().replace('<div class="g-tools">','<div class="line vg-grammar">'+link('grammar/games/'+chapterId(resumeGrammar()),ic('phones',17)+'文法テスト','textbtn')+link('morph',ic('target',17)+'動詞活用・名詞ゲーム','textbtn')+'</div><div class="g-tools">');
+   if(!parts[1])return courseMenu().replace('<div class="g-tools">','<div class="line vg-grammar">'+link('numbers','数の数え方','textbtn')+link('adjectives','不規則形容詞','textbtn')+link('grammar/games/'+chapterId(resumeGrammar()),ic('phones',17)+'文法テスト','textbtn')+link('morph',ic('target',17)+'動詞活用・名詞ゲーム','textbtn')+'</div><div class="g-tools">');
    if(parts[1]==='chapter')return courseMenu(sub);
    if(parts[1]==='listen')return gQuiz(sub);
    if(parts[1]==='games')return practiceHub(chapters[sub]?sub:0)+link('morph','動詞活用・複数形・双数形・連語形ゲーム','outline');

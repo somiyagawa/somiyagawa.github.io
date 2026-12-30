@@ -28,3 +28,17 @@
 .ref-part-exercises h3{font-size:1rem;margin:8px 0}
 .ref-listen-audio{gap:8px;margin:8px 0}.ref-listen-audio .ref-play{min-height:44px}
 @media(max-width:420px){.ref-participles .ref-three{grid-template-columns:1fr}.ref-part-row .ref-form{padding:4px}.ref-part-exercises{padding:14px}}
+
+.ref381 .ref-adj,.ref381 .ref-num,.ref-numbers{display:grid;gap:10px}
+.ref381 .ref-adj{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ref-numbers{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.ref381 .ref-num{grid-template-columns:repeat(auto-fit,minmax(88px,1fr))}
+.ref381 article{border-top:1px solid var(--border);margin-top:12px}
+.ref381 article h3{margin:10px 0;color:var(--teal)}
+.ref381 .ref-form{background:#f8f7f0;border-radius:10px;padding:8px 2px;overflow-wrap:anywhere}
+.ref381 .ref-hue{display:inline-block;height:1em;width:1em;border-radius:50%;vertical-align:-.1em;margin-right:.5em;border:1px solid #14312f40}
+.ref381 summary{cursor:pointer;color:var(--teal);font-weight:bold}
+.ref381 .ref-audio{flex-wrap:wrap;justify-content:center;margin-top:auto}
+.ref381 .ref-utterance{justify-content:center}
+.ref381 .ref-utterance .ref-form{flex:1 1 82px}
+@media(max-width:480px){.ref381{padding:12px}.ref381 .ref-adj,.ref381 .ref-utterance{gap:4px}.ref381 .ref-play{padding:4px;min-width:30px}.ref381 .ref-form .ia{font-size:1.35rem}.ref381 .ref-form .ir{font-size:.86rem}}

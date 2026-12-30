@@ -34197,5 +34197,304 @@
         "why": "baʕd の直後に来るのは il-bāb。bi-šuwayya でわずかな距離を足します。"
       }
     ]
+  },
+  {
+    "series": "travel",
+    "title": "ハルガダ｜市場の二つの門、どちらで会う？",
+    "goal": "降りた場所から歩いて戻り、門の大きさ、隣の建物、内と外を手掛かりに待ち合わせる。",
+    "pattern": "bābēn ／ anhi bāb? ／ guwwa walla barra?",
+    "tip": "旅行107の続き。市場の先で車を降り、帰りに迎えに来た運転手に電話をかけます。ハルガダを舞台にした教材用の架空の６往復です。門も薬局も練習用の目印です。実在の経路・交通・安全性を示しません。会話はカイロ口語で、現地方言やノビーン語は扱いません。",
+    "partner": "帰りの車の運転手（架空・男性）",
+    "scene": "旅行108｜市場の大きい門の外で待ち合わせる",
+    "focus": "nizilt（降りた）・irgaʕ（戻って）・māši（歩いて）・liḥadd（～まで）・bābēn（門二つ）・anhi（どの）・kibīr（大きい）・gamb（隣）・wāʔif（立っている）・barra（外）・ʔuddām（正面）・šāyifni（私が見える）",
+    "sources": [
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/087.html",
+        "東外大｜２と双数"
+      ],
+      [
+        "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html",
+        "東外大｜選択疑問"
+      ],
+      [
+        "https://yaanieh.com/word/bab/",
+        "Yaani Eh｜門"
+      ],
+      [
+        "https://yaanieh.com/word/su/",
+        "Yaani Eh｜市場"
+      ],
+      [
+        "https://yaanieh.com/word/gamb/",
+        "Yaani Eh｜隣"
+      ],
+      [
+        "https://yaanieh.com/word/kibir/",
+        "Yaani Eh｜大きい"
+      ],
+      [
+        "https://yaanieh.com/word/barra/",
+        "Yaani Eh｜外"
+      ],
+      [
+        "https://yaanieh.com/word/wiif/",
+        "Yaani Eh｜立つ"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "أنا نزلت بعد السوق.",
+        "lat": "ana nizilt baʕd is-sūʔ.",
+        "ja": "市場を過ぎて降りました。",
+        "wg": [
+          "私",
+          "降りた・私",
+          "～の後",
+          "定・市場"
+        ],
+        "gloss": "私 / 降りた・私 / ～の後 / 定・市場",
+        "memo": "車が門を過ぎるところを想像します。",
+        "note": "nizilt は完了した動作。語末の t を短く止めます。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "طب ارجع شوية.",
+        "lat": "ṭab irgaʕ šuwayya.",
+        "ja": "では少し戻ってください。",
+        "wg": [
+          "では",
+          "戻って・男単",
+          "少し"
+        ],
+        "gloss": "では / 戻って・男単 / 少し",
+        "memo": "二本の指を少し後ろへ。",
+        "note": "相手一人への指示。irgaʕ の最後は喉を狭める ʕ です。",
+        "protagonist": "male",
+        "speaker": "driver"
+      },
+      {
+        "ar": "أرجع ماشي؟",
+        "lat": "argaʕ māši?",
+        "ja": "歩いて戻ればいいですか。",
+        "wg": [
+          "戻る・私",
+          "歩いて・男単"
+        ],
+        "gloss": "戻る・私 / 歩いて・男単",
+        "memo": "指二本を交互に動かします。",
+        "note": "irgaʕ は相手への指示、argaʕ は自分が戻る形。ここでの māši は移動の仕方です。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، لحدّ باب السوق.",
+        "lat": "aywa, liḥadd bāb is-sūʔ.",
+        "ja": "ええ、市場の門までです。",
+        "wg": [
+          "はい",
+          "～まで",
+          "門",
+          "定・市場"
+        ],
+        "gloss": "はい / ～まで / 門 / 定・市場",
+        "memo": "門のところで指を止めます。",
+        "note": "liḥadd で到達点を示します。bāb と市場を一続きで言います。",
+        "protagonist": "male",
+        "speaker": "driver"
+      },
+      {
+        "ar": "فيه بابين. أنهي باب؟",
+        "lat": "fīh bābēn. anhi bāb?",
+        "ja": "門が二つあります。どちらの門ですか。",
+        "wg": [
+          "ある",
+          "門・双数",
+          "どの",
+          "門"
+        ],
+        "gloss": "ある / 門・双数 / どの / 門",
+        "memo": "二本指を立てたあと一本に絞ります。",
+        "note": "bāb に双数の -ēn を加えます。選び出すときは単数 bāb に戻ります。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "الباب الكبير.",
+        "lat": "il-bāb il-kibīr.",
+        "ja": "大きな門です。",
+        "wg": [
+          "定・門",
+          "定・大きい・男単"
+        ],
+        "gloss": "定・門 / 定・大きい・男単",
+        "memo": "二つの門のうち大きい方を囲みます。",
+        "note": "特定の門を指すので、名詞と形容詞の両方に定冠詞が付きます。",
+        "protagonist": "male",
+        "speaker": "driver"
+      },
+      {
+        "ar": "اللي جنب الصيدلية؟",
+        "lat": "illi gamb iṣ-ṣaydaliyya?",
+        "ja": "薬局の隣の方ですか。",
+        "wg": [
+          "～の方",
+          "～の隣",
+          "定・薬局"
+        ],
+        "gloss": "～の方 / ～の隣 / 定・薬局",
+        "memo": "門の横に薬局を一軒描きます。",
+        "note": "illi で直前の門を場所から特定します。gamb の末尾で母音を足しません。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، أنا واقف هناك.",
+        "lat": "aywa, ana wāʔif hināk.",
+        "ja": "ええ、そこで待っています。",
+        "wg": [
+          "はい",
+          "私",
+          "立っている・男単",
+          "そこ"
+        ],
+        "gloss": "はい / 私 / 立っている・男単 / そこ",
+        "memo": "運転手が立っている姿を思い浮かべます。",
+        "note": "wāʔif はここでは人の状態。中央で短く声を切ります。",
+        "protagonist": "male",
+        "speaker": "driver"
+      },
+      {
+        "ar": "جوّه ولّا برّه؟",
+        "lat": "guwwa walla barra?",
+        "ja": "中ですか、外ですか。",
+        "wg": [
+          "内側",
+          "それとも",
+          "外側"
+        ],
+        "gloss": "内側 / それとも / 外側",
+        "memo": "門を境に指を内から外へ動かします。",
+        "note": "最初の候補で上げ、二番目で下げます。ww と rr を一つずつ保ちます。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "برّه، قدّام الباب.",
+        "lat": "barra, ʔuddām il-bāb.",
+        "ja": "外です。門の正面です。",
+        "wg": [
+          "外側",
+          "～の前",
+          "定・門"
+        ],
+        "gloss": "外側 / ～の前 / 定・門",
+        "memo": "門の手前に立つ人を描きます。",
+        "note": "ʔuddām は正面。横の gamb とは位置が異なります。",
+        "protagonist": "male",
+        "speaker": "driver"
+      },
+      {
+        "ar": "شايفني دلوقتي؟",
+        "lat": "šāyifni dilwaʔti?",
+        "ja": "今、私が見えますか。",
+        "wg": [
+          "見える・男単・私を",
+          "今"
+        ],
+        "gloss": "見える・男単・私を / 今",
+        "memo": "胸元を指して -ni。",
+        "note": "見る側は男性の運転手。-ni は見られる自分です。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، شايفك.",
+        "lat": "aywa, šāyfak.",
+        "ja": "ええ、見えますよ。",
+        "wg": [
+          "はい",
+          "見える・男単・あなた男を"
+        ],
+        "gloss": "はい / 見える・男単・あなた男を",
+        "memo": "視線を相手へ返して -ak。",
+        "note": "šāyif に -ak が付くと、短い i が落ちます。",
+        "protagonist": "male",
+        "speaker": "driver"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "市場を過ぎて降りました。",
+        "tip": "車が門を過ぎるところを想像します。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "歩いて戻ればいいですか。",
+        "tip": "指二本を交互に動かします。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "門が二つあります。どちらの門ですか。",
+        "tip": "二本指を立てたあと一本に絞ります。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "薬局の隣の方ですか。",
+        "tip": "門の横に薬局を一軒描きます。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "中ですか、外ですか。",
+        "tip": "門を境に指を内から外へ動かします。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "今、私が見えますか。",
+        "tip": "胸元を指して -ni。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 3,
+        "question": "どこまで戻りますか。",
+        "answers": [
+          "停留所",
+          "市場の門",
+          "車の中"
+        ],
+        "correct": 1,
+        "why": "liḥadd の後ろが到達点です。"
+      },
+      {
+        "n": 5,
+        "question": "二つの門のうち、どちらですか。",
+        "answers": [
+          "大きい方",
+          "小さい方",
+          "指定なし"
+        ],
+        "correct": 0,
+        "why": "il-kibīr で大きい方を選びます。"
+      },
+      {
+        "n": 9,
+        "question": "どこで合流しますか。",
+        "answers": [
+          "薬局の中",
+          "門をくぐった先",
+          "門の外の正面"
+        ],
+        "correct": 2,
+        "why": "barra で外側、ʔuddām で正面と絞ります。"
+      }
+    ]
   }
 ]

@@ -3386,4 +3386,20 @@
    choose322(10,503,'どこから言い直すか聞き返されました。',[['最後の語から','最後なら āḫir。'],['最初から','正解。min で始点を示します。']])+
    '<h4>指一本で kilma、両手で gumla</h4><p>一語を指して nafs il-kilma、その前後へ両手を広げて il-gumla kullaha。どちらも女性名詞なので、-ha がどちらを受けるかは直前の問いから判断します。次の４問を声に出してから開いてください。</p>'+recall375(10,[496,498,500,502])+
    '<p><a href="https://yaanieh.com/word/kilma/">語</a>　<a href="https://yaanieh.com/word/gumla/">文</a>　<a href="https://yaanieh.com/word/tariqa/">方法</a>　<a href="https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html">東外大｜可能・許可</a>　<a class="textbtn" href="#lesson/10/488">最後の一語に戻る</a>　<a class="textbtn" href="#lesson/10/496">今回の４往復</a></p></details>';
+  lessons[337].tip+='</p><p><a class="textbtn" href="#lesson/340/0">旅行108で市場の門に戻る</a>';
+  lessons[340].tip+='</p><details class="detail" open><summary>二つの門から待ち合わせの場所を探す</summary>'+
+   '<figure style="margin:1em auto;max-width:380px"><svg viewBox="0 0 150 65" style="display:block;width:100%" role="img" aria-label="小さい門と大きい門。薬局の隣の大きい門の手前に赤い丸。"><rect width="150" height="65" rx="6" fill="#f9eed5"/><path fill="#dca46d" d="M6 45V21H39V45H47V7H95V45H144V49H6Z"/><path fill="#744631" d="M13 45V36a9 9 0 0 1 18 0V45ZM56 45V29a15 15 0 0 1 30 0V45Z"/><rect x="101" y="13" width="43" height="32" fill="#4a8376"/><path stroke="white" stroke-width="5" d="M122 19V38M113 28H131"/><g fill="#be4f2f" stroke="#fff" stroke-width="2"><circle cx="71" cy="55" r="7"/></g><path d="M15 55H54M48 51L54 55 48 59" fill="none" stroke="#274556" stroke-width="2"/></svg><figcaption>架空の市場。赤い丸まで、指で道順をたどってください。</figcaption></figure>'+
+   choose322(340,3,'歩いてどこまで戻りますか。',[['市場の門','正解。liḥadd の直後にある bāb が目印です。'],['薬局','薬局はまだ出てきません。']])+
+   choose322(340,5,'相手が指定したのは？',[['小さい門','kibīr は大きいという意味です。'],['大きい門','正解。二つあるうちの大きい方です。']])+
+   choose322(340,9,'運転手はどこですか。',[['外、門の正面','正解。barra で外側、ʔuddām で正面と絞れます。'],['薬局の中','中なら guwwa と聞こえます。']])+
+   '<h4>先生のヒント</h4><p>二本指で bābēn。次は一本で大きい門を示して il-bāb il-kibīr。最後に指を手前へ移して barra。地図を隠し、次の４つを自分で言ってみましょう。</p>'+recall375(340,[2,4,6,8])+
+   '<p><a class="textbtn" href="#travellisten/340">聞き取り３問</a>　<a class="textbtn" href="#talk/334">運転手と６往復</a>　<a class="textbtn" href="#lesson/337/0">旅行107へ</a>　<a class="textbtn" href="#numbers">数の数え方</a>　<a class="textbtn" href="#adjectives">不規則形容詞</a></p></details>';
+  lessons[10].tip+='</p><details class="detail" open><summary>「少し違う」の続きを聞く｜どこ？　どんな違い？</summary>'+
+   '<p>協力者が指した箇所と、違いの説明を別々にメモします。架空の４往復で、質問と返答はすべてカイロ口語です。ノビーン語の実演は空けてあります。</p>'+
+   '<figure style="max-width:370px;margin:1em auto"><svg viewBox="0 0 320 106" role="img" aria-label="位置は語末、違いの内容は空欄"><rect width="320" height="106" fill="#f7f1df" rx="8"/><g font-size="14" fill="#25494a"><text x="14" y="34">fēn　どこ</text><text x="14" y="80">ēh　何</text><rect x="120" y="13" width="176" height="32" rx="6" fill="#d7e9df"/><text x="142" y="34">語の終わり</text><rect x="120" y="59" width="176" height="32" rx="6" stroke="#9f5a33" stroke-dasharray="4 3" fill="white"/><text x="199" y="81">？</text></g></svg></figure>'+
+   choose322(10,505,'今の答えから分かることは？',[['語の終わりに差がある','正解。āḫir で位置を示しています。'],['最後の母音が長い','音の長さはまだ聞いていません。']])+
+   choose322(10,507,'指しているのは？',[['話者','ḥitta は部分を表します。'],['語の一部分','正解。di が ḥitta を受けています。']])+
+   choose322(10,509,'相手が申し出たのは？',[['二つをもう一度言う','正解。il-itnēn が二つ、tāni がもう一度。'],['もう一つ例を作る','二つを繰り返すという申し出です。']])+
+   '<h4>先生のヒント</h4><p>指先で位置を示すときは fēn、手を開いて説明を待つときは ēh。二度の実演の間には一拍置き、差の種類は相手が説明するまで空欄にしておきます。日本語を見て発話してから開きましょう。</p>'+recall375(10,[504,506,508,510])+
+   '<p><a href="https://yaanieh.com/word/fen/">どこ</a>　<a href="https://yaanieh.com/word/kilma/">語</a>　<a href="https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html">東外大｜可能・許可</a>　<a class="textbtn" href="#lesson/10/496">前の文脈へ</a>　<a class="textbtn" href="#lesson/10/504">質問から復習</a></p></details>';
 })();
