@@ -3334,4 +3334,22 @@
    choose322(10,477,'直前に一行目の修正を提案しました。答えは？',[['一行目を消す','sību は「残して」です。'],['一行目をそのまま残す','正解。-u は一行目を受けます。']])+
    '<h4>下に書く、上は残す</h4><p>紙の下段を指して aktib、上段を指して aʕaddil と問い、返答に合わせて手を止めます。追記の同意から共有の可否は判断できません。</p>'+recall375(10,[472,474,476,478])+
    '<p><a href="https://yaanieh.com/word/katab/">書く</a>　<a href="https://yaanieh.com/word/addil/">修正する</a>　<a href="https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html">東外大｜可能・許可</a>　<a class="textbtn" href="#lesson/10/464">前回の範囲を復習</a>　<a class="textbtn" href="#lesson/10/472">今回の４往復</a></p></details>';
+  // 377 • Follow the changing landmark and confirm the scope of an edit.
+  lessons[334].tip+='</p><p><a class="textbtn" href="#lesson/337/0">旅行107へ｜走り出した車の中で</a>';
+  lessons[337].tip+='</p><details class="detail" open><summary>移動中に聞き直す｜何を過ぎた先？</summary>'+
+   '<p>手を車に見立て、停留所の札、門、降りる位置の順に指を進めます。最初は音だけで答え、最後に図を開きましょう。</p>'+
+   choose322(337,4,'二択の基準点は？',[['停留所','正解。-ha が女性名詞 maḥaṭṭa を受けます。'],['門','門 bāb は男性名詞です。']])+
+   choose322(337,9,'この返事のあと、どうしますか。',[['すぐに降りる','ṣaʕb は難しいという返事です。'],['別の降車位置を聞く','正解。後ろの šuwayya で断りが和らぎます。']])+
+   choose322(337,11,'最後の位置を決める目印は？',[['停留所','baʕd のすぐ後ろをもう一度。'],['門','正解。今回は門を少し過ぎます。']])+
+   '<details class="detail"><summary>答えを図で確かめる</summary><figure style="max-width:330px;margin:1em auto"><svg role="img" aria-label="左から右へ進み、停留所、進行方向の左側にある市場の門、降車位置の順に通る架空の図" viewBox="0 0 150 68" style="display:block;width:100%"><rect width="150" height="68" rx="6" fill="#fff4df"/><path d="M5 56H145" stroke="#476366" stroke-width="15"/><path d="M5 56H145" stroke="white" stroke-dasharray="6 5"/><g stroke="#15464b" stroke-width="2"><path d="M36 47V15"/><rect x="23" y="9" width="26" height="20" rx="4" fill="#fff"/><path d="M27 14h16v9H27z" fill="#3b9886"/><path d="M61 46V19H99V46H89V35a9 9 0 0 0-18 0v11z" fill="#e5a268"/><path d="M58 19l8-10h28l8 10Z" fill="#b85937"/></g><path d="M7 35H23v-4l9 7-9 7v-4H7Z" fill="#15464b"/><path d="M125 48Q99 13 125 12Q151 13 125 48" fill="#ad4127"/><circle cx="125" cy="25" r="6" fill="#fff"/></svg><figcaption>標識は停留所、アーチは門、赤い印は降車位置。図では右に向かって走るので、車から見た左側は図の上です。</figcaption></figure></details>'+
+   '<h4>手前で上げ、先で下げる</h4><p>ʔabl で指を止め、walla の直前で声を上げます。baʕdaha で先へ指を動かして声を下げます。ʔ は声門でいったん止め、ʕ は喉を狭めて有声のまま。次の日本語を先に訳し、開いて照合しましょう。</p>'+recall375(337,[0,4,8,10])+
+   '<p><a class="textbtn" href="#travellisten/337">聞き取り３問</a>　<a class="textbtn" href="#talk/331">運転手と６往復</a>　<a class="textbtn" href="#lesson/334/0">乗車前の確認に戻る</a></p></details>';
+  lessons[10].tip+='</p><details class="detail" open><summary>二行目の読み返し｜どの語を直し、どの語を残す？</summary>'+
+   '<p>調査者と協力者がカイロ口語で相談する架空の４往復。ノビーン語の語形や発音は示しません。二行目に書いた順で三つの語を番号で表しました。聞きながら、残す語には指を置き、直す語は鉛筆で囲むつもりで答えます。</p>'+
+   '<svg viewBox="0 0 300 78" role="img" aria-label="一行目は変更済みの印なし。二行目の語は書き順で一、二、三。"><rect width="300" height="78" rx="8" fill="#ffefd6"/><path d="M18 23h259" stroke="#c7aa7a" stroke-width="7" stroke-linecap="round"/>'+[1,2,3].map((x,i)=>'<g transform="translate('+(16+i*94)+' 38)"><rect width="78" height="30" rx="6" fill="#225f61"/><text x="39" y="21" text-anchor="middle" font-size="17" fill="white">'+x+'</text></g>').join('')+'</svg>'+
+   choose322(10,481,'どの行のどの語ですか。',[['二行目の最後','正解。āḫir が語を、it-tāni が行を限定します。'],['最終行の二語目','kilma と saṭr のそれぞれに結びつく語を聞き直します。']])+
+   choose322(10,483,'指を置いて残すのは？',[['３','sīb の後ろは awwil です。'],['１','正解。最初の語はそのままにします。']])+
+   choose322(10,487,'鉛筆で囲むのは？',[['３だけ','正解。āḫir kilma bass で最後の語だけ。'],['２と３','bass で訂正範囲を絞りました。']])+
+   '<h4>同じ問いの動詞を入れ替える</h4><p>aʕaddil なら鉛筆、asīb なら指。anhi kilma は共通です。sīb は相手への指示、asīb は自分の動作。訂正範囲が決まっても、置き換える語は協力者に改めて尋ねます。</p>'+recall375(10,[480,482,484,486])+
+   '<p><a href="https://yaanieh.com/word/anhi/">どの</a>　<a href="https://yaanieh.com/word/kilma/">語</a>　<a href="https://yaanieh.com/word/addil/">直す</a>　<a href="https://yaanieh.com/word/sab/">残す</a>　<a class="textbtn" href="#lesson/10/472">追記の復習</a>　<a class="textbtn" href="#lesson/10/480">今回の４往復</a></p></details>';
 })();
