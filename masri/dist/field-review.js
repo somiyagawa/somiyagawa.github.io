@@ -3318,4 +3318,20 @@
    choose322(335,5,'この返答が保証するのは？',[['上から下まで見える','正解。min fōʔ li-taḥt は範囲を表します。'],['点の有無が分かる','解像度についてはまだ聞いていません。']])+
    '<h4>別画像を依頼して、読みを保留する</h4>'+recall375(335,[0,4,6,10])+
    '<p><a class="textbtn" href="#copticlisten/335">聞き取り３問</a>　<a class="textbtn" href="#talk/329">担当者と６往復</a>　<a class="textbtn" href="#lesson/331/0">訪問117の凡例に戻る</a></p></details>';
+  // 376 • First identify the photograph, then decide what can actually be read.
+  lessons[332].tip+='</p><p><a class="textbtn" href="#lesson/336/0">発掘102でＢ03の目盛りを調べる</a>';
+  lessons[336].tip+='</p><details class="detail" open><summary>写真を見て、記録できる欄を選ぶ</summary>'+
+   '<figure style="margin:1em auto;max-width:360px"><svg viewBox="0 0 150 70" style="display:block;width:100%" role="img" aria-label="小片の右に03の番号札。下の定規の細かい目盛りは不鮮明。"><rect width="150" height="70" rx="6" fill="#f7f1df"/><path d="M21 25 44 9l27 4 8 18-15 9-30-1Z" fill="#bf734b" stroke="#713b2c" stroke-width="1.6"/><path d="M30 26q15-11 34-6M40 31l20 1" fill="none" stroke="#ffe7b3" stroke-width="2"/><rect x="88" y="10" width="40" height="29" rx="3" fill="#fff" stroke="#155b5a" stroke-width="2"/><text x="108" y="31" font-size="18" font-weight="bold" text-anchor="middle" fill="#15464b">03</text><rect x="18" y="47" width="114" height="14" rx="2" fill="#fbda92" stroke="#ad7e41"/><path d="M23 47h104v8H23z" fill="#ac9471" opacity=".45"/><path d="M25 48h101" stroke="#987e5e" stroke-width="5" stroke-dasharray="3 4" opacity=".3"/></svg><figcaption>架空の写真の模式図です。図から実寸は測れません。</figcaption></figure>'+
+   choose322(336,3,'札の数字部分を記録してください。',[['03','正解。最初の ṣifr を書き落とさないようにします。'],['3','先頭にもう一桁あります。']])+
+   choose322(336,7,'拡大した結果は？',[['長さを記入する','拡大しただけでは長さは分かりません。'],['長さを保留する','正解。lissa miš wāḍḥa でまだ不鮮明だと分かります。']])+
+   '<h4>「でも」と「だけ」を指で区別する</h4><p>定規から目盛りに指を移しながら bass と言うと「でも」。番号を指して bass で止めると「だけ」。次の日本語をカイロ口語で言ってから開き、通常と低速で比べます。</p>'+recall375(336,[5,8,9,10])+
+   '<p><a class="textbtn" href="#diglisten/336">聞き取り３問</a>　<a class="textbtn" href="#talk/330">同僚と６往復</a>　<a class="textbtn" href="#lesson/332/0">発掘101の添付に戻る</a>　<a class="textbtn" href="#lesson/335/0">訪問118の点と比較する</a></p></details>';
+  lessons[10].tip+='</p><details class="detail" open><summary>次回の読み合わせ｜追記と修正を分ける</summary>'+
+   '<p>前回保留した二行目を読み直します。カイロ口語で相談する架空の４往復です。ノビーン語の語形や話者の回答を再現していません。</p>'+
+   '<svg viewBox="0 0 300 78" role="img" aria-label="一行目はそのまま。二行目だけに鉛筆で追記する。"><rect width="300" height="78" rx="10" fill="#f6f1e5"/><g stroke="#355c5b" stroke-width="3" stroke-linecap="round"><path d="M25 23h95m12 0h20"/><path d="M25 54h68m12 0h15" stroke="#ac5635"/></g><path d="M128 57l5-11 25-22 7 8-25 22Z" fill="#cf7d43"/><path d="M128 57l3-7 5 5Z" fill="#243d40"/><g fill="#213f41" font-size="12"><text x="183" y="27">１　そのまま残す</text><text x="183" y="58">２　書き加える</text></g></svg>'+
+   quiz(10,473,'tāni はここで何を求めていますか。','動詞の後では「もう一度」。it-tāni で行を指定すると「二番目」です。')+
+   choose322(10,475,'どこに追記しますか。',[['一行目の下','正解。taḥt の最後は子音 t だけです。'],['一行目の上','上なら fōʔ。喉の ḥ に注目しましょう。']])+
+   choose322(10,477,'直前に一行目の修正を提案しました。答えは？',[['一行目を消す','sību は「残して」です。'],['一行目をそのまま残す','正解。-u は一行目を受けます。']])+
+   '<h4>下に書く、上は残す</h4><p>紙の下段を指して aktib、上段を指して aʕaddil と問い、返答に合わせて手を止めます。追記の同意から共有の可否は判断できません。</p>'+recall375(10,[472,474,476,478])+
+   '<p><a href="https://yaanieh.com/word/katab/">書く</a>　<a href="https://yaanieh.com/word/addil/">修正する</a>　<a href="https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html">東外大｜可能・許可</a>　<a class="textbtn" href="#lesson/10/464">前回の範囲を復習</a>　<a class="textbtn" href="#lesson/10/472">今回の４往復</a></p></details>';
 })();
