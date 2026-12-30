@@ -1,3 +1,10 @@
+### 2026-12-31 JST　第386版　旅行110・駅で切符と乗換ホームを確認する
+
+- [旅行110](#lesson/344/0) はアスワンからミニヤーへ向かう架空の駅会話。片道／往復、列車、駅、乗換、ホーム、線路、切符窓口を６往復・12表現で確認し、同じホームか別のホームかを復唱する。[聞き取り３問](#travellisten/344)、発話４問、旅行109からの復習導線を追加した。実在の時刻・運賃・運行状況・施設規則は示さない。
+- 東京外国語大学のエジプト方言教材と、Yaani Eh の[駅](https://yaanieh.com/word/mahatta/)、[切符](https://yaanieh.com/word/tazkara/)、[片道](https://yaanieh.com/word/tazkarit-zahab/)、[往復](https://yaanieh.com/word/zahab-wi-udda/)、[列車](https://yaanieh.com/word/atr/)、[ホーム](https://yaanieh.com/word/rasif/)、[線路](https://yaanieh.com/word/sikka/)、[切符窓口](https://yaanieh.com/word/shubbak-box-office/)、[乗換](https://yaanieh.com/word/naal/)を照合。ق はこの作例でカイロ口語の ʔ とし、標準語への自動切替は行わない。
+- 累計345課（入門8・調査3・訪問120・発掘104・旅行110）、4,526カード、344会話、文法198課、発音47課。新規MP3は58本、全MP3 19,528本・WAV 10本。通常・低速とも同じカイロ口語音源を使用。
+- 新規12文の逐語４段、全344会話の挿絵出力、聞き取り採点、両版の起動、既存IDと模擬学習記録の保持、カードと会話の一致を検証。音声・矢印・コース全体の自動検査に合格し、19,528本のMP3とWAV 10本をデコード。スマートフォン実機の試聴と母語話者による韻律校閲は未確認。
+
 # Masri　宮川創のフィールドノート
 
 ## 改訂記録
