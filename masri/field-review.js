@@ -3124,4 +3124,24 @@
    quiz(10,231,'Ｄ　新たに何を尋ねましたか。','nusḫa は控え。調査者が何を残すかと、相手が控えを希望するかは別の質問です。')+
    '<h4>一枚なら片手、二枚なら両手</h4><p>一問目の walla で選択肢を分けます。相手の意向に応じて二問目か三問目のどちらかを復唱します。曖昧なら最初の問いに戻ります。旧稿を消す前には四問目で別に確認します。保存への同意から共有・公開の同意は推定しません。</p>'+build317(4,8,practice363)+
    '<p><a href="https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html">東外大の選択疑問</a>　<a href="https://yaanieh.com/word/bass/">限定の bass</a>　<a class="textbtn" href="#lesson/10/229">復唱を復習</a>　<a class="textbtn" href="#lesson/10/231">控えの希望へ</a></p></details><p>'+lessons[10].tip.replaceAll('<details class="detail" open>','<details class="detail">');
+
+  // 364
+  const practice364=[{"ar":"أنهي سطر في السجلّ؟","lat":"anhi saṭr fi s-sigill?","ja":"台帳のどの行ですか。","wg":["どの","行","～に","定・台帳"]},{"ar":"سبعتاشر فوق الخطّ ولّا تحته؟","lat":"sabaʕtāšar fōʔ il-ḫaṭṭ walla taḥtu?","ja":"17は線の上ですか、それとも下ですか。","wg":["十七","～の上に","定・線","それとも","下に＝それ男単"]},{"ar":"تسعتاشر في خانة الملاحظات؟","lat":"tisaʕtāšar fi ḫānit il-mulāḥẓāt?","ja":"19は備考欄ですか。","wg":["十九","～に","欄","定・備考"]},{"ar":"أسيب خانة رقم الحفظ فاضية؟","lat":"asīb ḫānit raʔm il-ḥifẓ fāḍya?","ja":"請求記号欄は空けておきましょうか。","wg":["残す・私","欄","番号","定・保管","空の・女単"]},{"ar":"تحبّ نسخة بعد التعديل؟","lat":"tiḥibb nusḫa baʕd it-taʕdīl?","ja":"訂正後に控えをご希望ですか。","wg":["望む・あなた男単","控え","～の後","定・訂正"]},{"ar":"تحبّ النسخة على ورق ولّا بالإيميل؟","lat":"tiḥibb in-nusḫa ʕala waraʔ walla bil-īmēl?","ja":"控えは紙とメールのどちらがいいですか。","wg":["望む・あなた男単","定・控え","～の上に","紙","それとも","～で・定・メール"]},{"ar":"ممكن أبعتها لك بالإيميل؟","lat":"mumkin abʕatha lak bil-īmēl?","ja":"それをメールでお送りしてもいいですか。","wg":["可能","送る・私＝それ女単","あなた男単に","～で・定・メール"]},{"ar":"أكتب اسمك في النسخة ولّا بلاش؟","lat":"aktib ismak fi n-nusḫa walla balāš?","ja":"控えにお名前を書きましょうか、それともやめておきましょうか。","wg":["書く・私","名前＝あなた男単の","～に","定・控え","それとも","やめておこう"]}];
+  lessons[325].tip+='</p><details class="detail" open><summary>台帳を読む｜19から横へ、次に上へ</summary>'+
+   '<p>まずは音だけで、担当者がどこを指しているかを想像します。次に図を開き、指を横に動かして行を、縦に動かして列を確かめます。</p>'+
+   choose322(325,5,'① taḥtu の基準は何ですか。',[['罫線','正解。直前の il-ḫaṭṭ を受けます。線の下で17を探してください。'],['17','17は gamb で示す横の目印です。']])+
+   choose322(325,9,'② 今度の taḥtu の基準は？',[['見出し','直前の質問は「この写本の行にあるか」です。'],['写本Ｂの行','正解。Ｂの行から下へ一段進みます。']])+
+   '<details class="detail"><summary>台帳の模式図を開く</summary><svg role="img" aria-label="架空の旧台帳。写本Ｂと次の行の間に罫線がある。下の行に17があり、その隣の備考欄には判読できない語と19がある。" viewBox="0 0 334 158" width="100%"><rect x="3" y="3" width="328" height="151" rx="8" fill="#faf4e5"/><path fill="#d5ece4" d="M4 4H143V153H4Z"/><path fill="#f6d596" d="M4 101H330V153H4Z"/><path fill="#b5d9c6" d="M4 101H143V153H4Z"/><path d="M143 4V154M222 4V154M4 42H330" stroke="#806e58"/><path d="M4 99H330" stroke="#833b24" stroke-width="3"/><g font-size="13" text-anchor="middle" fill="#173a33"><text x="73" y="28">備考</text><text x="182" y="28">数字</text><text x="276" y="28">行の目印</text><text x="276" y="75">写本Ｂ</text><text x="276" y="131">次の行</text><text x="182" y="133" font-size="19">17</text><text x="43" y="133" font-size="19" font-weight="bold">19</text><text x="101" y="131">判読難</text></g><path d="M43 110V53M37 60L43 52L49 60M62 124H78M125 124H161" stroke="#256254" stroke-width="2" fill="none"/></svg>'+
+   '<p>右から左へ書く台帳の一部を日本語で示しました。19の右には読めない語があり、さらに右に17があります。横にたどるとＢの一行下、上にたどると備考欄です。図の空白は省略箇所です。</p></details>'+
+   quiz(325,11,'③ 調査票の空欄はどこ？','写本Ｂの請求記号欄です。42は目録番号。19は別の行の注記で、何を指すかはまだ分かりません。旧請求記号と決めず、注記の位置と読めた部分を別に記録します。')+
+   '<h4>線を一本、指で引く</h4><p>線そのものは ḫaṭṭ、文字の並ぶ行は saṭr。ḫ は舌の奥でこすり、ṭṭ は一度閉じて保ちます。saṭr の ṭ と r の間に母音を足さず、今度は自分から担当者に尋ねましょう。</p>'+build317(0,4,practice364)+
+   '</details><p><a class="textbtn" href="#copticlisten/325">聞き取り３問</a>　<a class="textbtn" href="#talk/319">担当者と６往復</a>　<a class="textbtn" href="#lesson/322/0">訪問114で数字を聞き直す</a>';
+  lessons[322].tip+='</p><p><a class="textbtn" href="#lesson/325/0">訪問115｜19のある行と列を確かめる</a>';
+  lessons[10].tip='</p><details class="detail" open><summary>控えの相談｜要否・渡し方・記名</summary><p>ノビーン語調査で訂正後のメモを確認したところです。男性の協力者に尋ねる媒介語のカイロ口語を練習します。架空の作例で、ノビーン語の語形や実在の協力者の返事は含みません。</p>'+
+   choose322(10,231,'Ａ　まず何を尋ねましたか。',[['控えを希望するか','正解。nusḫa は控え。不要ならここで終えます。'],['送付先','この段階で宛先を聞く必要はありません。']])+
+   quiz(10,232,'Ｂ　abʕatha の -ha は何を指す？','女性名詞の控えです。lak は男性の相手に、izzāy はどんな方法で、という意味です。')+
+   choose322(10,233,'Ｃ　walla の後はどちら？',[['メール','bil-īmēl が先です。次の発話練習では順序を逆にします。'],['紙','正解。ʕala waraʔ は紙で。waraʔ の最後は声門を閉じ、母音を足しません。']])+
+   quiz(10,234,'Ｄ　何を控えに書くかの相談ですか。','ismak はあなたの名前。控えを渡すこと、名前を書くこと、資料を公開することはそれぞれ別に確認します。')+
+   '<h4>指を三本、一本ずつ折る</h4><p>控えが必要か、どう渡すか、記名するか。二問目では紙を先に言います。三問目は相手がメールを選んだ場合だけ使いましょう。最後の balāš は「書かずにおく」という選択肢です。</p>'+build317(4,8,practice364)+
+   '<p><a href="https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html">東外大の選択疑問</a>　<a href="https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html">可能・許可</a>　<a class="textbtn" href="#lesson/10/229">保存の範囲へ戻る</a>　<a class="textbtn" href="#lesson/10/235">名前の書き方へ</a></p></details><p>'+lessons[10].tip.replaceAll('<details class="detail" open>','<details class="detail">');
 })();
