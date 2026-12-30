@@ -25,7 +25,7 @@ const MasriReference=(()=>{
  ];
  const fieldPractice=()=>'<section class="panel ref-intro"><h2>ノビーン語調査で使う</h2><p>調査相手への質問を、媒介語のカイロ口語で練習するための作例です。ノビーン語そのものの語形ではありません。名前や写真の記録・公開には別に同意を確認しましょう。</p>'+fieldSentences.map(([ja,words])=>'<div class="ref-field"><div class="ref-utterance" lang="ar-EG" dir="rtl">'+words.map(w=>cell(...w)).join('')+'</div><p>'+ja+'</p></div>').join('')+'<p>名前 → 写真と対象を替えて、声に出してみましょう。</p>'+link('nubia','ノビーン語調査編へ','outline')+'</section>';
  const note=()=>'<p class="fine">以下はエジプト・アラビア語（カイロ口語）の代表形。ノビーン語・標準アラビア語の活用表ではありません。既存のカイロ口語音声を利用できる語形だけ再生できます。再生できない語形は「音声未収録」。標準語に切り替えません。</p>';
- const menu=()=>'<div class="line ref-links">'+link('adjectives','不規則形容詞','outline')+link('numbers','数の数え方','outline')+link('plurals','不規則複数形','outline')+link('verbs','動詞活用','outline')+link('forms','従来の人称別活用表','textbtn')+'</div>';
+ const menu=()=>'<div class="line ref-links">'+link('irregular','不規則な形と例外','outline')+link('adjectives','不規則形容詞','outline')+link('numbers','数の数え方','outline')+link('plurals','不規則複数形','outline')+link('verbs','動詞活用','outline')+link('forms','従来の人称別活用表','textbtn')+'</div>';
  const normal=s=>String(s).normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().trim();
  const match=(r,q)=>!q.trim()||[...r.slice(0,5),Kana.plain(r[1]),Kana.plain(r[3])].some(s=>normal(s).includes(normal(q)));
  const pluralPage=()=>{
@@ -124,6 +124,125 @@ const MasriReference=(()=>{
   section381('百の位と、千・二千・百万','<p>単独の「百」は miyya。数える名詞が直後に続くときは mīt と言います。</p>'+ex381(8,'写真100枚')+numberRows(28,40))+
   section381('数を変えて言ってみる',practice381('本３冊を６冊にすると？',15,'sitti の短い i を確認します。')+practice381('本11冊を21冊にすると？',7,'一の位を先に。名詞はどちらも単数です。')+link('lesson/340/4','旅行108で双数を使う','outline')+refs381(['086','087','089','090','091','092','093']));
  }
- return {adjectivePage,numberPage,nouns,verbList,pluralPage,verbPage,match,have,fieldSentences,participles,participleExamples,seriesTools,seriesAttr,seriesEnd,seriesMatches,resetSeries};
+ if(typeof collectReferenceAudio==='function'){
+  for(const v of verbList)for(const [a,l] of [v.forms[3][0],v.forms[0][0],v.forms[3][1],v.cmd[0],...(['geh','kal','khad'].includes(v.slug)?v.cmd:[])])collectReferenceAudio(a,l);
+  for(const [a,l] of [["كان","kān"],["كنت","kunt"],["يكون","yikūn"],["وصل","wiṣil"],["يوصل","yiwṣal"],["هات","hāt"],["جيب","gīb"],["ما","ma"],["تكتبش","tiktibš"],["إيد","īd"],["ودن","widn"],["رجل","rigl"],["أرض","arḍ"],["شمس","šams"],["حرب","ḥarb"],["كتابي","kitābi"],["شايفني","šāyifni"],["صورة","ṣūra"],["صورة","ṣūrit"],["الباب","il-bāb"],["على","ʕala"],["عليك","ʕalēk"],["من","min"],["منّي","minni"],["ليك","līk"],["عندي","ʕandi"],["معايا","maʕāya"],["عنديش","ʕandīš"],["مفيش","mafīš"],["مش","miš"],["كبير","kibīr"],["أكبر","akbar"],["كتير","kitīr"],["أكتر","aktar"],["كويس","kuwayyis"],["أحسن","aḥsan"],["أول","awwil"],["مرة","marra"],["أولى","ūla"],["تاني","tāni"],["تانية","tanya"],["كتابين","kitābēn"],["فوس","fūs"],["سقف","saʔf"],["دلوقتي","dilwaʔti"],["الشغل","iš-šuġl"],["شغّال","šaġġāl"],["جمل","gamal"],["قال","ʔāl"],["باب","bāb"],["الساعة","is-sāʕa"],["واحدة","waḥda"],["دول","dōl"],["دي","di"],["قلم","ʔalam"],["الكتاب","il-kitāb"],["ده","da"],["الباب","il-bāb"],["فين","fēn"],["قلم","ʔalam"],["جمل","gamal"],["بيكتب","biyiktib"],["هكتب","haktib"],["الباب","il-bāb"],["مش","miš"],["مفتوح","maftūḥ"],["مفيش","mafīš"],["كتب","kutub"],["كتابي","kitābi"],["الكتاب","il-kitāb"],["اللي","illi"],["هنا","hina"],["كتابين","kitābēn"],["ده","da"],["كتاب","kitāb"]])collectReferenceAudio(a,l)
+ }
+ const msa383=[["この本を指す","この本","هذا hāḏā この;الكتاب l-kitāb 定・本","الكتاب il-kitāb 定・本;ده da この","指示語＋本","本＋指示語","青い本を指しながら、カイロでは先に「その本」と言ってから da を添えます。女性単数なら di。フスハーの ḏ は舌先を歯の間に軽く出す有声音です。","「この本」と言うとき、最後に置くのは？","da","il-kitāb","010,021"],["門はどこですか","門はどこですか。","أين ʔayna どこ;الباب l-bāb 定・門","الباب il-bāb 定・門;فين fēn どこ","どこ ＋ 門","門 ＋ どこ","答えの「ここ」を置く場所に fēn を入れます。カイロでも fēn を先頭に出せます。フスハーの l- は、直前の母音につなげた冠詞の読みです。","「門はここ」の「ここ」と交替するのは？","fēn","da","019,001"],["ペンの最初の音","ペン、筆記具","قلم qalam ペン","قلم ʔalam ペン","舌の奥で q","喉で ʔ","同じ綴りでも、カイロの身近な語では q が声門閉鎖音 ʔ に対応することがあります。「あっ」と息を切る位置を語頭に移します。地名 il-qāhira の q はこの教材で保ちます。","この例でカイロの語頭を作るのは？","声門","唇","q"],["ラクダの最初の音","ラクダ","جمل ǧamal ラクダ","جمل gamal ラクダ","ǧ ＝ [d͡ʒ]","g ＝ [ɡ]","ǧ は一度閉じてから摩擦を出す音。カイロでは日本語の「ガ」のように舌の奥で閉じます。エジプトの人がフスハーを読むときにも g が聞かれます。","カイロでこの語はどう始まる？","ga-","ka-","g"],["いつも書いている","彼は書く。","يكتب yaktub 書く・彼","بيكتب biyiktib 習慣・書く・彼","ya ＋ ktub","bi ＋ yiktib","日ごろの行為を伝えるなら bi- が手掛かり。カイロの b- 系列は進行中の行為にも使えます。「書きたい」のように別の語に続く場合には、b- が付かない形もあります。","彼の日課を伝える形は？","biyiktib","haktib","056,051"],["これから書く","私は書きます。","سأكتب sa-ʔaktub 未来・書く・私","هكتب haktib 未来・書く・私","sa ＋ ʔaktub","ha ＋ ktib","「これから」を動詞の先頭で知らせます。カイロでは ha- と aktib がつながり、a を二度言いません。フスハーでは独立した sawfa も使います。","ノートを開いたばかりです。書く予定を言うなら？","haktib","katabt","059,052"],["門が開いていない","門は開いていません。","الباب al-bābu 定・門・主格;ليس laysa ～でない;مفتوحًا maftūḥan 開いた・対格","الباب il-bāb 定・門;مش miš ～でない;مفتوح maftūḥ 開いた","laysa ＋ 状態","miš ＋ 状態","鍵のかかった門を思い浮かべて、開いている状態の前に miš。フスハー側は格を読む形です。laysa は主語に応じて形が変わり、カイロの miš はこの用法で性・数によって変わりません。","開いていないことを示すカイロの語は？","miš","fēn","042,014"],["本が一冊もない","本がありません。","لا lā ～ない;توجد tūǧadu 存在する・女単;كتب kutubun 本・複・主格","مفيش mafīš 存在しない;كتب kutub 本・複","存在を否定する","fīh → mafīš","空の棚を見たら mafīš。品物があるかどうかを答える一語です。フスハー側は格語尾付き。人以外の複数に動詞の女性単数形が対応します。","棚が空のとき、存在を否定するのは？","mafīš","miš だけ","015,009"],["私の本","私の本","كتابي kitābī 本・私の","كتابي kitābi 本・私の","kitāb ＋ ī","kitāb ＋ i","名詞の末尾で持ち主を示すしくみは共通です。ここではカイロの語末を短く読みます。私の本なら定冠詞を重ねません。","持ち主を示す部分の位置は？","名詞の後ろ","名詞の前","004,023"],["どの本か説明する","ここにあるその本","الكتاب al-kitāb 定・本;الذي allaḏī 関係詞・男単;هنا hunā ここ","الكتاب il-kitāb 定・本;اللي illi 関係詞;هنا hina ここ","名詞に合わせる","共通の illi","どの本かを後ろから絞ります。フスハーの女性単数なら allatī。カイロの illi は性や数で変わりません。不定の名詞に続く修飾節では、両方とも関係詞を置かないのが基本です。","「本」を「写真」に替えても使えるのは？","illi","allaḏī","047,037"],["二冊を数える","本が２冊","كتابان kitābāni 本・双数主格","كتابين kitābēn 本・双数","主格 āni ／ 斜格 ayni","共通の ēn","二冊を一組にして名詞の末尾を見ます。フスハーの対格・属格では kitābayni。カイロのここでの双数は文中の格で形を替えません。所有者が後続する連語は別に扱います。","カイロで２冊なら？","kitābēn","kutub","034,087"],["文末で何が消える？","これは本です。","هذا hāḏā これ;كتاب kitābun 本・主格不定","ده da これ;كتاب kitāb 本","完全形 un ／ 休止で脱落","格語尾を付けない","フスハーの丁寧な文法読みでは -un。文末で区切ればフスハーでも kitāb と聞こえます。語尾がないという一点では方言を判定できません。「この本」と「これは本」の冠詞の有無も１課と比べましょう。","kitāb と聞こえれば必ず口語？","フスハーの休止形でもあり得る","必ず口語","037,021"]];
+ const upper383=[["キフトの頭の音","同じ字を地名と動詞で探す","قفط guft キフト・地名","قال ʔāl 言った・彼","q に対応する g","q に対応する ʔ","ナイル沿いの町キフトの名を、論文の脚注は guft と記します。下の「言った」はカイロ口語の別の語です。共通の先頭の字に注目。上エジプトでは g や k、カイロでは ʔ や q の例があります。地名や改まった語にも一律の置換はできません。","キフトの地名で報告された語頭は？","g","ʔ","注1・転写方針"],["ラクダの g はどの字？","字の読みと単語を分ける","ج ǧ ジームの音の一例","جمل gamal ラクダ","地域により ǧ・ǧ́・d","この語の g","今度の文字はジーム。上段は子音一つで、ǧ は閉鎖から摩擦へ移ります。前課の地名もカイロの「ラクダ」も最初は g。耳にした g から元の文字を一つに決められるでしょうか。","g と聞けば、元の字が決まる？","ほかの語や地域も確かめる","必ずジーム","転写方針・方言地図13–14"],["屋根の音をたどる","同じ意味の「屋根」","سكف sakf 屋根","سقف saʔf 屋根","saqf → sagf → sakf","sa ＋ ʔ ＋ f","日誌には q の字を使う綴りも k の字を使う綴りもあります。次の f は声帯が振動しない音。直前の g も振動を失い k になったと著者たちは分析します。矢印はこの語の分析を示します。日誌は文字資料です。","無声の k のすぐ後ろはどの音？","f","s","§5.5"],["鍬の複数形","鍬をいくつも並べる","فسان fisān 鍬・複","فوس fūs 鍬・複","fās → fisān","fās → fūs","一つなら fās。複数では語の中の母音が変わり、上段には n も現れます。日誌の用例とカイロの複数を比べ、鍬の柄を指でなぞりながら最後の n まで思い出しましょう。ちょうど二つを表す双数は別の形です。","この資料の上エジプトの複数形は？","fisān","fūs","§8.2・§8.3"],["「今」をどう書いた？","話し言葉と日誌の書き言葉","دلوقيت dilwakēt 今","دلوقتي dilwaʔti 今","末尾に kēt","末尾に ʔti","時計を見ながら、最後の三音に注目。上段のアラビア文字は論文の翻字に添えた学習用表記です。この日誌では書き言葉の al-ʔān が使われます。口語の比較例と資料からの引用を別々に記録しましょう。","この日誌に書かれた「今」は？","al-ʔān","dilwakēt","§8.4"],["発掘作業が進んでいた","日誌の言い回しを読み解く","الشغل iš-šuġl 定・作業;كان kān ～だった;داير dāyir 進行中","الشغل iš-šuġl 定・作業;كان kān ～だった;شغّال šaġġāl 稼働中","仕事が「回っていた」","作業が進んでいた","発掘日誌の定型句から、場所を示す前までを抜き出しました。dāyir は歯車が回るイメージです。下段は意味をつかむためのカイロ口語での言い換え例です。どちらの表現も使用地域を限定しません。","作業を過去のこととしているのは？","kān","iš-šuġl","§8.2・例48"],["扉と縦枠を描き分ける","部分の名前を記録する","خدة ḫadda 戸口の縦枠","باب bāb 扉・戸口","脇の縦材を指す","扉や出入り口を指す","上の語は論文の xadda です。教材では x を ḫ と書きます。下の語は指す範囲の広いカイロの語です。図面で縦枠だけを塗って、聞いた語と指された範囲を一緒に残しましょう。","ḫadda として記す場所は？","戸口の脇の縦材","戸口全体","§8.2"]];
+ const art383=(i,desc,upper=false)=>{const n=upper?3:4;return '<span class="art383'+(upper?' saidArt383':'')+'" role="img" aria-label="'+esc(desc)+'" style="background-position:'+i%n*100/(n-1)+'% '+Math.floor(i/n)*100/(n-1)+'%"></span>'};
+ const zack383='https://refubium.fu-berlin.de/bitstream/handle/fub188/50922/Zack%20and%20Doyon_Linguistics15.1.2024.pdf?isAllowed=y&amp;save=y&amp;sequence=1';
+ const lit383=(url,label)=>'<a class="lit383" target="_blank" rel="noopener" href="'+url+'">'+label+' ↗</a>';
+ function reading383(src,upper){
+  if(upper)return lit383(zack383,'Zack &amp; Doyon (2024) DIGlossia　'+src);
+  const [a,b]=src.split(',');
+  if(!b)return lit383(zack383,'Zack &amp; Doyon (2024) 転写方針')+'　'+lit383('https://opentext.uoregon.edu/introarabic/chapter/'+(a==='g'?'%D8%AC-%D8%AD-%D8%AE/':'short-self-introductions/'),'オレゴン大学 アラビア語入門');
+  return '東京外国語大学　'+lit383('https://www.coelang.tufs.ac.jp/mt/ar/gmod/contents/explanation/'+a+'.html','標準語 '+a)+'　'+lit383(tufs(b).replace('explanation/',b==='009'?'card/':'explanation/'),'エジプト方言 '+b);
+ }
+ const illustrations383=[['本を指す女性','門を案内する係員','万年筆の先','ラクダの親子','ノートに書く人','予定を見る人','鍵のかかった門','空の本棚','本を抱える人','棚から本を選ぶ人','並んだ二冊の本','文を読み上げる人'],['ナイル沿いの町','ラクダの横顔','鳩がとまる屋根','鍬と作業用の籠','懐中時計を見る人','調査区で作業中の二人','浮彫のある戸口の縦枠']];
+ const wordStrip383=(line,spoken=true,upper=false)=>'<div class="strip383" dir="rtl">'+line.split(';').map(t=>cell(...t.split(' '),spoken).replace('lang="ar-EG"','lang="'+(spoken?'ar-EG':upper?'aec':'ar')+'"')).join('')+'</div>';
+ const trail383=(key,n,last)=>'<div class="trail383">'+(n>1?link(key+'/'+(n-1),'‹ 前の課','outline'):'')+link(key,'全'+last+'課','outline')+(n<last?link(key+'/'+(n+1),'次の課 ›'):link('catalog','教材目次'))+'</div>';
+ function comparison(key,n){
+  const up=key==='saidi',rows=up?upper383:msa383,first=up?'サイーディー':'フスハー',title=first+'とカイロ口語',last=rows.length;
+  const intro=up?'サイード（上エジプト）には地域差があります。キフト出身の発掘監督たちが20世紀初めに書いた日誌を手掛かりに、音・語形・仕事のことばを読み解きます。':'案内文やニュースで出会う現代標準アラビア語と、カイロで交わす会話。同じ場面を見ながら、語順・音・語尾を一つずつ比べます。';
+  if(!n||n>last)return head('ことばを比べる　／　全'+last+'課',title,intro,link('catalog','教材目次','outline'))+
+   '<div class="panel note383">'+art383(up?7:15,up?'調査手帳を持つ現場監督':'カイロの街の門',up)+'<div><h2>'+(up?'日誌の綴りと、耳で聞く音を分ける':'絵を見る → 違いを探す → 口に出す')+'</h2><p>'+(up?'日誌には文語やカイロ口語の要素も交じります。綴りからの推定、研究者が報告した形、教材の言い換えを区別します。上エジプトのアラビア語と、ヌビア諸語のノビーン語は別の言語です。':'上段のフスハーは語順や形を見るための例です。基本は格語尾を省き、第７・８・11・12課では語尾まで示します。実際には場面に応じて話し方が変わります。')+'</p>'+link(key+'/1','第１課から始める')+'</div></div>'+
+   (up?'<div class="river383" aria-label="ナイル流域の位置関係の略図">北　カイロ　·　ミニヤ　·　アシュート　·　ソハーグ　·　<b>キフト</b>　·　ルクソール　·　アスワン　南</div>':'')+
+   '<p>各課で再生できるのはカイロ口語だけです。通常と低速を選べます。</p><div class="lessons383">'+rows.map(([t,,a,b,c,d],i)=>'<a class="panel" href="#'+key+'/'+(i+1)+'">'+art383(i,illustrations383[+up][i],up)+'<span><small>第'+(i+1)+'課</small><b>'+t+'</b><small>'+c+' ／ '+d+'</small></span></a>').join('')+'</div>'+
+   '<p class="fine">'+(up?reading383('転写方針・§5・§8',true):'東京外国語大学の言語モジュールを中心に、各課末に照合先を載せました。')+'</p><div class="line">'+link(up?'fusha':'saidi',up?'フスハーとの比較':'サイーディーとの比較','outline')+link(up?'dig':'grammar',up?'発掘会話へ':'文法の目次へ','outline')+'</div>';
+  const [t,meaning,a,b,c,d,desc,q,yes,no,src]=rows[n-1];
+  const lens=up?['地名の発音','子音の一例','日誌の綴り・推定音','日誌の語彙','論文の口語例・補助表記','日誌の表現','日誌の語彙'][n-1]:'対照用';
+  const row=(label,hint,text,speak)=>'<section class="diff383 '+(speak?'say383':'read383')+'"><h2>'+label+'</h2><div class="shape383">'+hint.split('＋').map(x=>'<b>'+x.trim()+'</b>').join('<span> ＋ </span>')+'</div>'+wordStrip383(text,speak,up)+'</section>';
+  const diagram=up||![1,2,7].includes(n)?'':'<figure class="order383"><figcaption>語順を指で追う　右から左へ</figcaption>'+[[first,a],['カイロ口語',b]].map(([name,line])=>'<div><strong>'+name+'</strong><span dir="rtl">'+line.split(';').map((w,i)=>{const [,lat,gl]=w.split(' ');return '<b dir="ltr" class="'+(/定・/.test(gl)?'noun383':'other383')+'">'+lat+'</b>'}).join(' ← ')+'</span></div>').join('')+'</figure>';
+  const exercise='<div class="panel drill383"><small>確認問題　'+n+' / '+last+'</small><h2>'+q+'</h2><div class="line">'+(n%3===1?[no,yes]:[yes,no]).map(o=>'<button type="button" class="outline" data-choice383="'+(o===yes?'yes':'no')+'">'+o+'</button>').join('')+'</div><p aria-live="polite"></p><details><summary>絵を見て、カイロ口語を思い出す</summary><p>「'+b.split(';').map(x=>x.split(' ')[2]).join('・')+'」を言ってから、下段の音声で確かめます。</p>'+wordStrip383(b)+'</details></div>';
+  return head(link(key,title,'textbtn')+'　／　第'+n+'課',t,meaning,link('catalog','教材目次','outline'))+
+   '<div class="panel compare383"><div class="scene383">'+art383(n-1,illustrations383[+up][n-1],up)+'<p>各段の語は右から読みます。<br>音声はカイロ口語のみ。</p></div><div>'+row(first+'　<small>'+lens+'・文字のみ</small>',c,a,false)+row('カイロ口語　<small>通常・低速</small>',d,b,true)+'</div></div>'+
+   diagram+'<div class="hint383"><h2>先生のヒント</h2><p>'+desc+'</p></div>'+exercise+trail383(key,n,last)+'<p class="fine">照合資料　'+reading383(src,up)+'</p>';
+ }
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-choice383]');if(!b||!b.dataset?.choice383)return;
+  const box=b.closest('.drill383');if(!box)return;
+  const right=b.dataset.choice383==='yes';
+  for(const x of box.querySelectorAll('[data-choice383]'))x.setAttribute('aria-pressed',String(x===b));
+  box.querySelector('p').textContent=right?'正解です。今度は絵を見て声に出しましょう。':'もう一度、上下の形と先生のヒントを見比べましょう。';
+ });
+ const group383=[
+ ['現地で話す',13,false,[['coptic','教会・修道院訪問','訪問・写本・許可'],['dig','考古学発掘','遺物・記録・碑文'],['travel','エジプト各地の旅','交通・宿・道案内'],['nubia','ノビーン語調査','アスワン・聞き取り'],['field','現地フレーズ検索','日本語・アラビア語'],['sim/0','調査のリハーサル','会話の分岐']]],
+ ['ことばを比べる',7,true,[['fusha','フスハーとの違い','標準語・12課'],['saidi','サイーディーとの違い','サイード・上エジプト方言・7課'],['irregular','不規則な形と例外','語形・使い分け'],['adjectives','不規則形容詞','性・数・比較'],['plurals','不規則複数形','名詞・単数と複数'],['numbers','数の数え方','数字・数詞・双数']]],
+ ['基礎から学ぶ',8,true,[['levels','レベル別コース','入門〜上級'],['lesson/0/0','入門会話','あいさつから'],['grammar','文法の目次','例文・解説・テスト'],['letters','アラビア文字','書き方・28字'],['sounds','発音','音の違い・カタカナ'],['words','単語帳','語彙・辞書'],['verbs','動詞活用一覧','命令・時制・人称'],['forms','人称別の活用表','語尾・代名詞']]],
+ ['練習と復習',4,false,[['talk','音声ロールプレイ','スキット・会話'],['listen','録音で聞き取り','リスニング'],['review','今日の復習','学習記録'],['saved','保存したカード','お気に入り'],['morph','文法ゲーム','動詞・名詞'],['vocab','単語ゲーム','絵札・語彙'],['quest','街で会話','フィールドゲーム'],['voices','音声設定','カイロ口語の声']]]];
+ function hub(home=false){
+  const title=home?'<div class="sectionrow"><h2>教材目次</h2>'+link('catalog','目次を広く開く ›','textbtn')+'</div>':head('Masri','教材目次','目的別の入口から選ぶか、キーワードで課を探せます。',link('home','ホーム','outline'));
+  return '<section class="hub383">'+title+'<label class="search383">'+ic('search',19)+'<input type="search" autocomplete="off" id="find383" aria-label="教材を検索" placeholder="'+(home?'課名や教材を検索　例　数、発掘':'課名・教材を検索　例　写真、複数、写本')+'"></label><div id="hits383" aria-live="polite"></div><div class="group383">'+group383.map(([name,i,up,items])=>'<section class="panel"><h3>'+art383(i,name,up)+name+'</h3>'+items.map(([route,t,info])=>'<a href="#'+route+'"><span>'+t+'</span><i aria-hidden="true">›</i></a>').join('')+'</section>').join('')+'</div></section>';
+ }
+ document.addEventListener('input',e=>{
+  if(e.target.id!=='find383')return;
+  const q=normal(e.target.value).replaceAll('ー',''),host=e.target.closest('.hub383'),hits=host.querySelector('#hits383');
+  host.querySelector('.group383').hidden=!!q;
+  if(!q){hits.innerHTML='';return}
+  const list=[['lesson/341/0','訪問120　ページと行を控える','写本・図書室'],['lesson/10/512','文の順序とノートの行','ノビーン語調査・聞き直し']].concat(group383.flatMap(([group,i,up,data])=>data.map(([route,t,info])=>[route,t,group+'　'+info])));
+  for(const [k,rows,name] of [['fusha',msa383,'フスハー'],['saidi',upper383,'サイーディー']])rows.forEach(([t,m],i)=>list.push([k+'/'+(i+1),t,name+' '+(i+1)+'　'+m]));
+  if(page==='catalog'||page==='home'){
+   less.forEach((l,i)=>l.title&&list.push(['lesson/'+i+'/0',l.title,({coptic:'教会・修道院',dig:'発掘',travel:'旅行'})[l.series]||(i<8?'入門会話':'ノビーン語調査')]));
+   grammar.forEach((g,i)=>list.push(['grammar/'+i,g.title,'文法 '+(i+1)]));
+  }
+  const matches=list.filter(([,t,group])=>q.split(/\s+/).every(part=>normal(t+' '+group).replaceAll('ー','').includes(part)));
+  hits.innerHTML='<p>'+matches.length+'件'+'</p>'+matches.map(([k,t,info])=>'<a href="#'+k+'"><small>'+esc(info)+'</small><b>'+esc(t)+'</b></a>').join('')+(!matches.length?link('field','現地フレーズの中を探す','outline'):'');
+ });
+ const specials383=[["كان","kān","だった・彼"],["كنت","kunt","だった・私"],["يكون","yikūn","なる・彼"],["وصل","wiṣil","到着した・彼"],["يوصل","yiwṣal","着く・彼"],["هات","hāt","持ってきて"],["جيب","gīb","取ってきて"],["ما","ma","否定"],["تكتبش","tiktibš","書く・あなた男・否定"],["إيد","īd","手"],["ودن","widn","耳"],["رجل","rigl","脚"],["أرض","arḍ","土地"],["شمس","šams","太陽"],["حرب","ḥarb","戦争"],["كتابي","kitābi","私の本"],["شايفني","šāyifni","私が見える・男"],["صورة","ṣūra","写真"],["صورة","ṣūrit","写真・連語"],["الباب","il-bāb","定・門"],["على","ʕala","～の上に"],["عليك","ʕalēk","あなた男の上に"],["من","min","～から"],["منّي","minni","私から"],["ليك","līk","あなた男に"],["عندي","ʕandi","私の所にある"],["معايا","maʕāya","手元にある"],["عنديش","ʕandīš","私にはない・否定後半"],["مفيش","mafīš","存在しない"],["مش","miš","～でない"],["كبير","kibīr","大きい"],["أكبر","akbar","より大きい"],["كتير","kitīr","多い"],["أكتر","aktar","より多い"],["كويس","kuwayyis","よい"],["أحسن","aḥsan","よりよい"],["أول","awwil","最初の"],["مرة","marra","一回"],["أولى","ūla","第一・女"],["تاني","tāni","二番目・男"],["تانية","tanya","二番目・女"],["كتابين","kitābēn","二冊"],["فوس","fūs","鍬・複"],["سقف","saʔf","屋根"],["دلوقتي","dilwaʔti","今"],["الشغل","iš-šuġl","定・仕事"],["شغّال","šaġġāl","稼働中"],["جمل","gamal","ラクダ"],["قال","ʔāl","言った・彼"],["باب","bāb","扉"],["الساعة","is-sāʕa","定・時刻"],["واحدة","waḥda","一・女"],["دول","dōl","これら"],["دي","di","これ・女"],["قلم","ʔalam","ペン"]];
+ function irregular(){
+  const strip=(...index)=>'<div class="forms383">'+index.map(i=>cell(...specials383[i])).join('')+'</div>';
+  const note=(t,p,examples)=>'<details class="ref-field"><summary>'+t+'</summary><p>'+p+'</p>'+examples+'</details>';
+  return head('カイロ口語の文法','不規則な形と例外','形の変化に迷ったら、下の太字の見出しを開いてください。',link('catalog','教材目次','outline'))+menu()+
+   '<div class="panel note383">'+art383(8,'教室で語形を確認する二人',true)+'<div><h2>どこが変わる？</h2><p>「来る → 来て」のように別の語幹を使う場合と、同じ型の語がそろって母音を替える場合があります。ここでは入門会話と活用表の主な難所を、変化する位置で整理します。</p></div></div>'+
+   irregularVerbs383()+
+   section381('動詞の続きと否定の形',
+    note('「～だった」「到着した」の語頭と中の母音','kān は私が主語になると ā が u に。wiṣil では語頭にあった w が非過去で yi- の直後に聞こえます。',strip(0,1,2)+strip(3,4))+
+    note('「持ってきて」と「書かないで」','hāt と gīb はどちらも男性一人に物を頼む形。禁止するときは命令形 iktib をそのまま挟まず、二人称の裸の非過去 tiktib を ma と -š で包みます。',strip(5,6)+wordStrip383('ما ma 否定;تكتبش tiktibš 書く・あなた男・否定'))+
+    note('「ない」は三通り。否定する中身で選ぶ','所有は ma ʕandīš。人を表す接尾辞まで含めて -š で閉じます。存在そのものを否定するなら mafīš。職業や状態を打ち消すなら、その前に miš を置きます。',wordStrip383('ما ma 否定;عنديش ʕandīš 私にはない・否定後半')+strip(28,29))+refs381(['066','071','069','010','004'])+lit383(tufs('009').replace('explanation/','card/'),'東外大　存在文の否定'))+
+   section381('名詞と代名詞　隠れた性と変わる語尾',
+    note('語尾に目印がなくても女性','手・耳・脚は対になる体の部位。「土地・太陽・戦争」も女性です。指示語 di と一緒に覚えると性を思い出せます。',strip(9,10,11)+strip(12,13,14))+
+    note('複数を指すときの「これ」','人の複数には dōl。物の複数には dōl に加え、女性単数 di を使うこともあります。名詞の複数形の作り方と一致の選び方を分けて考えましょう。',strip(52,53)+link('plurals','語内複数を一覧で見る','outline'))+
+    note('私の本・私が見える・門の写真','持ち主は名詞に -i、見る対象なら -ni。後ろの名詞と「～の」で結ぶと、ṣūra の末尾に t が聞こえます。',strip(15,16,17)+wordStrip383('صورة ṣūrit 写真・連語;الباب il-bāb 定・門'))+
+    note('「上に」「～から」「～に」と人がつながる','ʕala の末尾は ʕalēk で ē に、min の n は minni で二つに。lī-k も前置詞と相手が合わさった形です。',strip(20,21)+strip(22,23,24))+
+    note('持っている？　今ここにある？','ʕandi は所有や時間の余裕を広く表せます。その場で手元にあるかを言うときには maʕāya を使えます。',strip(25,26))+refs381(['025','021','023','068','030','024','007']))+
+   section381('形容詞・数詞　別の形を探す',
+    note('「よりよい」は語根ごと交替','大きい・多いでは子音を追えます。「よい」は比較で aḥsan を使うのが便利です。比べる相手は min の後ろに置きます。',strip(30,31)+strip(32,33)+strip(34,35)+link('adjectives','男性・女性・複数を対照する','outline'))+
+    note('「一時」「初めて」と「二番目」','時刻の１は女性形。名詞の前に置く awwil は、後ろが女性名詞でも同じ形です。後ろから「第一の」と限定する女性形は ūla。tāni は「再び」の意味でも使い、女性名詞の「第二の」には tanya が使えます。',wordStrip383('الساعة is-sāʕa 定・時刻;واحدة waḥda 一・女')+wordStrip383('أول awwil 最初の;مرة marra 一回')+strip(38,39,40)+link('lesson/10/512','調査で「最初」「再び」を聞き分ける','outline'))+
+    note('２・３・11で名詞はどうなる？','「本」は２冊で双数、３〜10冊で複数、11冊からは通常単数です。「その本たち」のように定冠詞があるときは別の組み立てもあります。',strip(41)+link('numbers','数え方を例文で確認','outline'))+refs381(['041','090','094','096']))+menu();
+ }
+ function irregularVerbs383(){
+  const groups=[
+   [0,7,'基本の７語　どの母音で始める？',
+    'katab「書いた」と fataḥ「開けた」は過去の母音が同じです。ところが非過去は yiktib と yiftaḥ。過去だけから次の母音を決められないので、二つの形を一緒に覚えます。命令で kt のように子音が二つ並ぶときは、頭に短い母音を補って iktib と言います。'],
+   [7,11,'中空動詞　長い ā が u と i に分かれる',
+    '「見た」は šāf から šuft、「眠った」は nām から nimt。過去の一・二人称では母音が短くなり、音色も変わります。三人称女性の šāfit「彼女が見た」では ā のままです。命令は非過去と組み合わせて、yišūf と šūf を続けて言いましょう。'],
+   [11,13,'語末の重子音　返事をしたのは誰？',
+    'radd「彼が答えた」の最後の d は二つ分。過去の一・二人称では語尾の前に ē が入るので、raddēt「私が答えた」。三人称女性は raddit「彼女が答えた」です。dd の閉鎖を保ち、直後の ē と i を聞き分けます。fakk の kk も同じ型です。'],
+   [13,17,'語末弱動詞　最後の a と i を聞く',
+    '「読んだ」は ʔara と ʔarēt、「去った」は miši と mišīt。どちらも最後に母音がありますが、私の形は ē と ī に分かれます。miši の三人称女性は mišyit。命令では imši「歩いて」と ištiri「買って」は相手が一人なら性別を問わず同じ形を使い、istanna「待って」は女性一人に istanni と言います。'],
+   [17,20,'来る・食べる・取る　命令を別に覚える',
+    '「来る」は過去が gih（辞書では geh とも表記）、三人称女性単数は gat、三人称複数は gum。「来て」は yīgi の先頭を削っても作れず、taʕāla を使います。「食べて」と「取って」は、過去の kal・ḫad と同じ綴りで母音が u になります。最後の二つの欄で女性一人と複数への言い方も練習しましょう。'],
+   [20,24,'派生動詞　重なる子音の位置を探す',
+    'kallim「話しかけた」の重子音 ll は語の途中。私の形は kallimt で、語末に重子音のある raddēt とは違います。dawwar と ṣawwar も中央の ww を保ちます。rāgiʕ「見直した」は ragiʕt で ā が短くなり、女性一人への命令 ragʕi では g と ʕ の間の i が落ちます。']
+  ];
+  const past=['書いた','理解した','聞いた','尋ねた','開けた','乗った','降りた','見た','行った','言った','眠った','答えた','ほどいた','読んだ','歩いた','買った','待った','来た','食べた','受け取った','話しかけた','探した','撮影した','見直した'];
+  const command=['書いて','理解して','聞いて','尋ねて','開けて','乗って','降りて','見て','行って','言って','眠って','答えて','ほどいて','読んで','歩いて','買って','待って','来て','食べて','受け取って','話しかけて','探して','撮影して','見直して'];
+  function entry(v,i){
+   const f=v.forms,cmd=v.cmd,labels=['男単','女単','複'];
+   const imperative=j=>cell(...cmd[j],command[i]+'・'+labels[j]);
+   return '<article><h3>'+esc(v.ja)+'</h3><div class="forms383">'+
+    cell(...f[3][0],'彼が'+past[i])+cell(...f[0][0],'私が'+past[i])+
+    cell(...f[3][1],'彼が'+v.ja)+imperative(0)+'</div>'+
+    (i>=17&&i<20?'<div class="forms383">'+imperative(1)+imperative(2)+'</div>':'')+
+    '<div class="line">'+link('verbs/'+i,'全８人称と命令形','outline')+source(v.slug,'Yaani Eh｜辞書')+'</div></article>';
+  }
+  return section381('動詞24語の変化と命令形',
+   '<p>「彼がした」「私がした」「彼がする」「〜して」の順に読みます。３番目は bi- や ha- の付かない非過去形、４番目は男性一人への命令です。初対面の相手には mumkin「〜していただけますか」を使って依頼できます。</p>'+
+   groups.map(([first,end,title,note])=>'<details class="ref-field"><summary>'+title+'</summary><p>'+note+'</p>'+verbList.slice(first,end).map((v,k)=>entry(v,first+k)).join('')+'</details>').join('')+
+   '<p><b>先生のヒント</b>　過去を聞いたら、まず自分を指して一人称に変え、次は相手に頼む形にしてみましょう。例は šāf、šuft、šūf。どこが変わったかを言えれば、耳と口の両方で復習できます。</p>'+
+   refs381(['046','053','054','055','056']));
+ }
+ return {hub,comparison,irregular,adjectivePage,numberPage,nouns,verbList,pluralPage,verbPage,match,have,fieldSentences,participles,participleExamples,seriesTools,seriesAttr,seriesEnd,seriesMatches,resetSeries};
 
 })();

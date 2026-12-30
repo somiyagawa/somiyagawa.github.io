@@ -3402,4 +3402,21 @@
    choose322(10,509,'相手が申し出たのは？',[['二つをもう一度言う','正解。il-itnēn が二つ、tāni がもう一度。'],['もう一つ例を作る','二つを繰り返すという申し出です。']])+
    '<h4>先生のヒント</h4><p>指先で位置を示すときは fēn、手を開いて説明を待つときは ēh。二度の実演の間には一拍置き、差の種類は相手が説明するまで空欄にしておきます。日本語を見て発話してから開きましょう。</p>'+recall375(10,[504,506,508,510])+
    '<p><a href="https://yaanieh.com/word/fen/">どこ</a>　<a href="https://yaanieh.com/word/kilma/">語</a>　<a href="https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html">東外大｜可能・許可</a>　<a class="textbtn" href="#lesson/10/496">前の文脈へ</a>　<a class="textbtn" href="#lesson/10/504">質問から復習</a></p></details>';
+  lessons[338].tip+='</p><p><a class="textbtn" href="#lesson/341/0">訪問120でページと行を控える</a>';
+  lessons[341].tip+='</p><details class="detail" open><summary>文字を保留して、あとで同じ行に戻る</summary>'+
+   '<figure class="field383"><span class="art383" role="img" aria-label="図書室で写本のページを確認する二人" style="background-position:0% 100%"></span><figcaption>ページ → 行 → 空欄<br>担当者と照合するまで、文字欄には推定を入れません。</figcaption></figure>'+
+   '<p>許可を得て閲覧中という教材用の場面です。メモ・撮影・複製・公開の条件は施設ごとに別に確認しましょう。会話はすべてカイロ口語です。コプト語本文や実在の人物の発言は含みません。</p>'+
+   choose322(341,3,'ページ番号は？',[['10','正解。ʕašara は10です。'],['１','１は行のほうです。']])+
+   choose322(341,7,'文字の欄は？',[['推定を記す','まだ読めていません。'],['空ける','正解。fāḍi は空の状態です。']])+
+   choose322(341,11,'確認するのはいつ？',[['担当者が来たら','正解。lamma が次の出来事を導きます。'],['今すぐ','baʕdēn は「あとで」です。']])+
+   '<h4>先生のヒント</h4><p>ページをめくり、行を指でなぞり、鉛筆を浮かせる。三つの動作で覚えます。日本語だけを見て尋ねてから、答えを開きましょう。</p>'+recall375(341,[0,4,6,10])+
+   '<p><a href="https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html">東外大｜可能・許可</a>　<a href="https://yaanieh.com/word/fadi/">Yaani Eh｜空の</a>　<a class="textbtn" href="#copticlisten/341">聞き取り３問</a>　<a class="textbtn" href="#talk/335">図書室の６往復</a>　<a class="textbtn" href="#lesson/338/0">訪問119へ</a></p></details>';
+  lessons[10].tip+='</p><details class="detail" open><summary>１番目の文と、ノートの１行目は同じ？</summary>'+
+   '<figure class="field383"><span class="art383" role="img" aria-label="川辺で順序を確認する二人" style="background-position:33.3333% 100%"></span><figcaption>一つ目をもう一度 → 次に二つ目<br>言った順番と書いた位置を分けて記録します。</figcaption></figure>'+
+   '<p>架空の４往復です。協力者とのやりとりはカイロ口語。実演されるノビーン語の２文は収録しません。</p>'+
+   choose322(10,513,'何を繰り返すか確かめていますか。',[['最初の文だけ','正解。ūla は女性名詞 gumla を受けます。'],['両方とも','bass は「だけ」です。']])+
+   choose322(10,517,'メモで指したのは？',[['２番目の文','laʔ と訂正されました。'],['最初の文','正解。il-ūla の部分をもう一度。']])+
+   choose322(10,519,'２番目の文はどこ？',[['上の１行目','正解。awwil は名詞に先立つ「最初の」です。'],['最後の行','上の行を指しています。']])+
+   '<h4>先生のヒント</h4><p>指で円を描きながら tāni「もう一度」。指を二本立てて tanya「二番目の（女性形）」。文の順とメモの上下を分けて聞き直しましょう。</p>'+recall375(10,[512,514,516,518])+
+   '<p><a href="https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/096.html">東外大｜序数</a>　<a class="textbtn" href="#lesson/10/504">前の聞き取り</a>　<a class="textbtn" href="#lesson/10/512">文の順序を復習</a>　<a href="#irregular">序数の使い分け</a></p></details>';
 })();

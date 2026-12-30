@@ -1,18 +1,18 @@
 
 /* Pedagogical cues for the course transcription.  Never sent to TTS. */
 const Kana=(()=>{
- const row={
+ const row={ǧ:'ジャ ジ ジュ ジェ ジョ',ḏ:'ザ ズィ ズ ゼ ゾ',
   '':'ア イ ウ エ オ',b:'バ ビ ブ ベ ボ',m:'マ ミ ム メ モ',n:'ナ ニ ヌ ネ ノ',
   k:'カ キ ク ケ コ',g:'ガ ギ グ ゲ ゴ',d:'ダ ディ ドゥ デ ド',t:'タ ティ トゥ テ ト',
   f:'ファ フィ フ フェ フォ',s:'サ スィ ス セ ソ',z:'ザ ズィ ズ ゼ ゾ',š:'シャ シ シュ シェ ショ',
   h:'ハ ヒ フ ヘ ホ',r:'ラ リ ル レ ロ',w:'ワ ウィ ウ ウェ ウォ',y:'ヤ イ ユ イェ ヨ'
  };
  const family={l:'r',q:'k',ḥ:'h',ḫ:'h',ġ:'g',ṣ:'s',ṭ:'t',ḍ:'d',ẓ:'z',ʔ:'',ʕ:''};
- const codas={b:'ブ',m:'ㇺ',n:'ン',k:'ㇰ',g:'グ',d:'ド',t:'ㇳ',f:'ㇷ',s:'ㇲ',z:'ズ',š:'ㇱ',h:'ㇵ',r:'ㇽ',l:'ㇽ',w:'ウ',y:'イ'};
+ const codas={ǧ:'ジ',ḏ:'ズ',b:'ブ',m:'ㇺ',n:'ン',k:'ㇰ',g:'グ',d:'ド',t:'ㇳ',f:'ㇷ',s:'ㇲ',z:'ズ',š:'ㇱ',h:'ㇵ',r:'ㇽ',l:'ㇽ',w:'ウ',y:'イ'};
  const vowels='aiueoāīūēō';
  const syllable=(c,v)=>row[family[c]??c].split(' ')[vowels.indexOf(v)%5]+(vowels.indexOf(v)>=5?'ー':'');
  const names={miyagawa:'ミヤガワ',tsukuba:'ツクバ'};
- const legend={
+ const legend={ǧ:'閉鎖をゆるめながら摩擦を出す有声の子音。',ḏ:'舌先を上下の歯の間に軽く出して声を出す。',
   ʔ:'声門をいったん閉じて切る。日本語の「あっ、あ」の切れ目。',
   ʕ:'「ア゛」はアイン ʕ の目印。ʕu は「ア゛ウ」と書き、喉を軽く狭めたまま直接ウへ移る。アを別の母音として発音しない。小さい「ァ゛」は後ろに母音がない形。',
   ḥ:'声門より上にある咽頭を軽く狭めて、無声の息を出す。',
@@ -44,7 +44,7 @@ const Kana=(()=>{
     if(c==='|')continue;
     if(vowels.includes(c)){v=c;c=''}
     else if(word[j+1]&&vowels.includes(word[j+1]))v=word[++j];
-    const tag=Object.hasOwn(family,c)||((c==='h'||c==='w')&&/[uū]/.test(v))||(c==='y'&&/[iī]/.test(v))?c:'';
+    const tag=Object.hasOwn(family,c)||c==='ǧ'||c==='ḏ'||((c==='h'||c==='w')&&/[uū]/.test(v))||(c==='y'&&/[iī]/.test(v))?c:'';
     const base=family[c]??c;
     // Kana cues only. Preserve the transcription and its unit boundaries for audio and alignment.
     const geminate=!!c&&!v&&word[j+1]===c;
@@ -53,7 +53,7 @@ const Kana=(()=>{
     const doubled=c==='y'?(chunks.at(-1)?.iyya?'ィ':'イ'):c==='w'?(word[j-1]==='u'?'ゥ':'ウ'):'ッ';
     const k=geminate?doubled:c==='ʕ'?ayn(cueV):v?syllable(c,cueV):codas[base]||'';
     if(!k&&!tag)throw Error(`Cannot render ${c} in ${lat}`);
-    chunks.push({lat:c+v,c,v,k,iyya,tag:geminate?'':tag,geminate,closed:!v,small:!geminate&&!v&&!!base&&'bgdzwy'.includes(base)})
+    chunks.push({lat:c+v,c,v,k,iyya,tag:geminate?'':tag,geminate,closed:!v,small:!geminate&&!v&&!!base&&'bgdzwyǧḏ'.includes(base)})
    }
   }
   return chunks
