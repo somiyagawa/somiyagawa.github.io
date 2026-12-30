@@ -1,5 +1,5 @@
 /* Prefer the user's installed Japanese fonts. Keep Naskh and phonetic glyphs. */
-:root{--sans:"Hiragino Sans","Yu Gothic UI",Meiryo,"Noto Sans CJK JP","Noto Sans JP",system-ui,Sans,Copt,JP,sans-serif;--serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif JP",Georgia,Serif,Mincho,serif}
+:root{--sans:MasriCaron,"Hiragino Sans","Yu Gothic UI",Meiryo,"Noto Sans CJK JP","Noto Sans JP",system-ui,Sans,Copt,JP,sans-serif;--serif:MasriCaron,"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif JP",Georgia,Serif,Mincho,serif}
 @font-face{font-family:MasriSymbols;src:url(glyphs.woff2) format("woff2");font-display:swap}
 .boot-message{padding:15vh 20px;text-align:center;color:var(--teal)}
 .boot-message strong{font-family:var(--serif);font-size:1.7em}
