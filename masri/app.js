@@ -235,7 +235,7 @@ function digLinks(i){return `<div class="line digActions">${link('talk/'+digTalk
 function digHome(){
  const ids=digList(),complete=ids.filter(i=>state.done.includes(i)).length;
  return head('FIELDWORK　/　文字資料担当','発掘現場で文字資料を読む','出土品の受け取りから暫定読みの報告まで、発掘チームとカイロ口語でやりとりします。',link('home','ホーム','outline'))+
- `<div class="columns digGrid"><section class="stack">
+ `${typeof DigGames==='undefined'?'':DigGames.banner()}<div class="columns digGrid"><section class="stack">
  <div class="sectionrow">${lead('発掘実習','book')}<div class="line progress">${bar(complete,ids.length)}${complete} / ${ids.length} 完了</div></div>
  <details class="panel sidebox"><summary>特集：記録から引き継ぎまで（第45〜54課）</summary>
  <div class="line">${['接合の追記','測量の起点','煉瓦の段数','入口の石','炉の前の粒','紙とパピルス','裏面の墨痕','人名の末字','線の交差','箱と鍵'].map((label,k)=>link('lesson/'+(183+k)+'/'+(state.done.includes(183+k)?0:state.seen[183+k]||0),(45+k)+'　'+label,'outline')).join('')}</div></details>
@@ -2043,7 +2043,7 @@ function results(){
  if(paged)wordPage=Math.max(0,Math.min(wordPage,Math.ceil(full.length/pageSize)-1));
  const arr=paged?full.slice(wordPage*pageSize,(wordPage+1)*pageSize):full;
  const total=paged&&full.length>pageSize?(wordPage*pageSize+1)+'〜'+(wordPage*pageSize+arr.length)+' / '+full.length:full.length;
- return (page==='words'&&(collections[range]?.file==='academic'||collections[range]?.file==='advancedVocab')?'<p class="notebox">研究用語には大学や資料館で使う改まった語も含みます。特に ق は語や話者、改まりの程度で q と ʔ の間に揺れがあります。</p>':'')+`<div class="sectionrow totals"><span aria-live="polite">${total} 件</span>${readingButtons()}${arr.length&&page==='words'?btn('quizWords',ic('target',17)+'単語テスト','textbtn')+btn('practice','全'+full.length+'語を練習','textbtn','data-set="search"'):arr.length?btn('practice',ic('cards',18)+'この範囲を練習','textbtn','data-set="search"'):''}</div>`+(!arr.length?`<div class="panel empty">${page==='saved'?'カードのしおりを押すと、ここに集まります。':'一致するカードがありません。'}<div>${page==='saved'?link('field','フレーズを探す','outline'):btn('reset','条件をクリア','outline')}</div></div>`:`<div class="resultgrid">${arr.map(c=>`<article class="panel mini"><div class="sectionrow"><span class="muted">${c.tag}</span>${mark(c)}</div>
+ return (page==='words'&&collections[range]?.file==='archaeology'?'<p class="notebox">発掘編の会話から、よく使う形で収録しました。il- や iṭ- などは定冠詞です。絵を押すと語の使い分けを読めます。</p>':'')+(page==='words'&&(collections[range]?.file==='academic'||collections[range]?.file==='advancedVocab')?'<p class="notebox">研究用語には大学や資料館で使う改まった語も含みます。特に ق は語や話者、改まりの程度で q と ʔ の間に揺れがあります。</p>':'')+`<div class="sectionrow totals"><span aria-live="polite">${total} 件</span>${readingButtons()}${arr.length&&page==='words'?btn('quizWords',ic('target',17)+'単語テスト','textbtn')+btn('practice','全'+full.length+'語を練習','textbtn','data-set="search"'):arr.length?btn('practice',ic('cards',18)+'この範囲を練習','textbtn','data-set="search"'):''}</div>`+(!arr.length?`<div class="panel empty">${page==='saved'?'カードのしおりを押すと、ここに集まります。':'一致するカードがありません。'}<div>${page==='saved'?link('field','フレーズを探す','outline'):btn('reset','条件をクリア','outline')}</div></div>`:`<div class="resultgrid">${arr.map(c=>`<article class="panel mini"><div class="sectionrow"><span class="muted">${c.tag}</span>${mark(c)}</div>
  ${c.id.startsWith('w')&&typeof MasriVocab!=='undefined'?MasriVocab.art(c,'tile'):''}<div class="openCard">${genderTag(c)}${lineWords(c,'gridwords','audio')}${c.wg?`<b>${c.ja}</b>`:''}</div>
  <div class="sectionrow"><div class="line">${sound(c)}${sound(c,true)}${inlineVoicePicker(c)}</div>${btn('show',page==='field'?'大きく表示':'覚え方を見る','textbtn cardOpenDetails',`data-id="${c.id}"`)}</div></article>`).join('')}</div>${paged?turnPage(full.length):''}`)
 }
@@ -2510,6 +2510,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
  const i=+b.dataset.i,id=b.dataset.id;
  switch(b.dataset.act){
+ case 'dig':if(page==='vocab')DigGames.click(b);break;
  case 'quest':if(page==='quest')Quest.act(b);break;
  case 'picture':if(page==='quest')PictureGames.act(b);break;
  case 'digObject':case 'digFace':{

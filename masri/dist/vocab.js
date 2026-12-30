@@ -16,24 +16,27 @@ const MasriVocab=(()=>{
  ];
  const vg=(action,label,style='primary',attrs='')=>btn('vg',label,style,'data-vg="'+action+'" '+attrs);
  const cue=c=>MasriCues[c.group][1+Number(c.id.split('-')[1])];
- // Six sheets, indexed by stable word IDs rather than by search order.
+ // Illustration sheets, indexed by stable word IDs rather than by search order.
  const series=(group,n=16)=>Array.from({length:n},(_,i)=>'w'+group+'-'+i);
  const paintings=new Map([
   ...series(63,15),'w17-9',...series(7),...series(8),...series(18),
   ...series(67,14),'w1-9','w1-8',
   'w1-0','w1-1','w1-3','w1-4','w1-5','w1-6','w1-7','w2-1',
-  'w2-6','w2-7','w2-8','w2-9','w3-1','w3-4','w3-6','w19-9'
+  'w2-6','w2-7','w2-8','w2-9','w3-1','w3-4','w3-6','w19-9',
+  ...series(113),...series(114),...series(115),...series(116),
+  ...series(19,9),'w19-10','w19-11','w19-12','w19-13','w19-14','w20-8','w20-2',
+  ...series(13),...series(59,8),'w59-10','w59-11','w59-12','w59-13','w58-0','w22-6','w22-9','w22-10'
  ].map((id,i)=>[id,i]));
  function art(c,size=''){
-  const n=MasriCues[c.group][0],symbols=cue(c).split(' ');
   const paint=paintings.get(c.id);
+  const n=paint===undefined?MasriCues[c.group][0]:0,symbols=paint===undefined?cue(c).split(' '):[];
   const inside=paint!==undefined
    ? `<span class="vg-paint" aria-hidden="true" style="background-image:url(vocab-paint-${Math.floor(paint/16)}.webp);background-position:${(paint%4)*100/3}% ${(Math.floor(paint/4)%4)*100/3}%"></span>`
    : `<span class="vg-scene" style="background-position:${n%4*100/3}% ${Math.floor(n/4)*100/3}%" aria-hidden="true"></span><span class="vg-signs" dir="ltr" aria-hidden="true">${symbols.map(x=>`<span>${esc(x)}</span>`).join('')}</span>`;
   const cls='vg-art '+size+(paint!==undefined?' painted':'');
   return size==='tile'?btn('show',inside,cls,`data-id="${c.id}" aria-label="${esc(c.ja)}の絵札と覚え方"`):`<span class="${cls}" role="img" aria-label="${esc(c.ja)}の記憶のヒント">${inside}</span>`;
  }
- const banner=()=>`<div class="vg-banner"><span class="vg-scene" aria-hidden="true"></span><div><b>音と絵で覚える</b><p>検索した語や、しおりを付けた語だけでも遊べます。</p></div><div class="line">${vg('filtered',ic('cards')+'絵札・テスト','primary') }${link('morph','活用・名詞ゲーム','outline')}</div></div>`;
+ const banner=()=>(typeof DigGames==='undefined'?'':DigGames.banner())+`<div class="vg-banner"><span class="vg-scene" aria-hidden="true"></span><div><b>音と絵で覚える</b><p>検索した語や、しおりを付けた語だけでも遊べます。</p></div><div class="line">${vg('filtered',ic('cards')+'絵札・テスト','primary') }${link('morph','活用・名詞ゲーム','outline')}</div></div>`;
  let selected='all',filter='all',withAudio=false,limit=10,returnSearch=null,selection=[],sessionNow=null;
  function restore(){
   if(returnSearch?.path===location.hash){
@@ -48,6 +51,7 @@ const MasriVocab=(()=>{
   if(selected==='book')return vocab.filter(c=>state.stars.includes(c.id));
   if(selected==='search')return selection;
   if(selected==='all')return vocab;
+  if(selected==='archaeology')return vocab.filter(c=>DigField.questions.has(c.id));
   return vocab.filter(c=>c.group===+selected)
  }
  function options(entries,chosen){
@@ -63,7 +67,7 @@ const MasriVocab=(()=>{
   const pool=morph?[]:bank('flip');
   const passed=pool.filter(c=>set.passed[c.id]).length;
   const heading=morph?'動詞活用・名詞ゲーム':'絵札・単語テスト';
-  const pickScope=options([['all','全分野　'+vocab.length+'語'],...(selection.length&&selection.length!==vocab.length?[['search','単語帳の絞り込み　'+selection.length+'語']]:[]),['book','しおりの単語　'+vocab.filter(c=>state.stars.includes(c.id)).length+'語']],selected)+groups.map((g,i)=>options([[i,g+'（'+words[g].length+'語）']],selected)).join('');
+  const pickScope=options([['all','全分野　'+vocab.length+'語'],...(typeof DigField==='undefined'?[]:[['archaeology','考古学　64語']]),...(selection.length&&selection.length!==vocab.length?[['search','単語帳の絞り込み　'+selection.length+'語']]:[]),['book','しおりの単語　'+vocab.filter(c=>state.stars.includes(c.id)).length+'語']],selected)+groups.map((g,i)=>options([[i,g+'（'+words[g].length+'語）']],selected)).join('');
   const modes=source.map(([mode,name,desc,icon])=>{
    const cards=morph?bank(mode):pool;
    const weak=cards.filter(c=>set.weak[c.id]).length;
@@ -74,7 +78,7 @@ const MasriVocab=(()=>{
    ${morph||weak?`<div class="vg-mode-info">${morph?`<span>正解済み　${seen} / ${cards.length}</span>`:''}${weak&&mode!=='pairs'?vg('weak',ic('review',15)+'苦手を復習 '+weak+'問','textbtn',`data-mode="${mode}"`):''}</div>`:''}</article>`
   }).join('');
   return `<section class="vg-home"><div class="g-split"><h1>${heading}</h1>${link(morph?'grammar':homeLink(),ic('arrowLeft',16)+(morph?'文法の目次':'単語帳に戻る'),'textbtn')}</div>
-  <div class="vg-set"><label>${morph?'動詞の出題範囲':'単語の出題範囲'}<select id="vg-scope">${morph?options([['all','すべての系列'],[0,'過去'],[1,'裸の非過去'],[2,'b- 非過去'],[3,'ha- 未来']],filter):pickScope}</select></label>
+  ${!morph&&typeof DigGames!=='undefined'?DigGames.banner():''}<div class="vg-set"><label>${morph?'動詞の出題範囲':'単語の出題範囲'}<select id="vg-scope">${morph?options([['all','すべての系列'],[0,'過去'],[1,'裸の非過去'],[2,'b- 非過去'],[3,'ha- 未来']],filter):pickScope}</select></label>
   <label>問題数<select id="vg-limit">${options([5,10,20].map(n=>[n,n+'問']),limit)}</select></label></div>
   ${morph?`<label class="vg-audio-only"><input type="checkbox" id="vg-sample" ${withAudio?'checked':''}>音声付きの問題だけに絞る</label><p class="vg-caption">解答後に語形の違いを確認できます。音声付きの問題は、正解の語形や例文を通常・低速で聞けます。</p>`:
    pool.length?`<div class="vg-progress"><b>覚えた語　${passed} / ${pool.length}</b>${bar(passed,pool.length)}</div><p class="vg-caption">未学習の語を優先します。挿絵は場面、左から読む絵記号は意味を思い出すヒントです。</p>`:
@@ -92,6 +96,7 @@ const MasriVocab=(()=>{
  }
  function open(which,parts){
   const morph=which==='morph',mode=parts[1];
+  if(!morph&&mode==='dig'){sessionNow=null;return DigGames.render(parts[2])}
   if(!(morph?morphModes:vocabModes).some(x=>x[0]===mode)){sessionNow=null;return menu(morph)}
   return begin(mode,null,parts[2]==='weak')
  }
