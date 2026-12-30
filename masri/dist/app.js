@@ -197,7 +197,7 @@ function home(nubia=false){
  let i=nubia?8:0,j=0;
  if(state.current!=null&&(nubia?state.current>=8&&state.current<11:state.current<8)&&!state.done.includes(state.current)){i=state.current;j=state.seen[i]||0}else if(state.done.includes(i)){let x=less.findIndex((l,k)=>(nubia?k>=8&&k<11:k<8)&&!state.done.includes(k)); if(x>=0)i=x}
  let again=state.current===i&&!state.done.includes(i);
- let top=nubia?`${ic('pin',18)} アスワン　/　フィールドワーク実習`:`<span class="welcome" lang="ar" dir="rtl">أهلاً وسهلاً</span><span class="dash"></span>宮川先生、ようこそ`;
+ let top=nubia?`${ic('pin',18)} アスワン　/　フィールドワーク実習`:`<span class="welcome" lang="ar" dir="rtl">أهلاً وسهلاً</span><span class="dash"></span>ようこそ`;
  return `<section class="hero ${nubia?'aswan':''}"><div class="heroText"><div class="kicker">${top}</div><h1>${nubia?'ノビーン語の聞き取り':'エジプト・アラビア語'}</h1><p>${nubia?'アラビア語で問いかけ、呼び名・語形・声調を記録する。':'入門から上級まで。言語調査の現場で使うカイロ方言。'}</p>
  <div class="line">${link(nubia?'talk':`lesson/${i}/${j}`,ic(nubia?'mic':'play',17)+(nubia?'音声で会話する':again?'会話の続き':'入門会話を始める'))}${link(nubia?'home':'grammar',ic('book',20)+(nubia?'入門会話に戻る':'文法を学ぶ'),'secondary')}</div></div></section>
  ${nubia?'':homeStages()+`<section class="fieldPaths"><div class="sectionrow">${lead('目的別に学ぶ','map')}${link('field',ic('search',17)+'現地フレーズを探す','textbtn')}</div>
