@@ -44,8 +44,7 @@ const letterLesson=(()=>{
   const fromRight=before>0&&!breaks.includes(clear[before-1]);
   const toLeft=before<clear.length-1&&!breaks.includes(g);
   const shown=fromRight?(toLeft?2:3):(toLeft?1:0);
-  const ink=esc(c.ar).replace(g,`<span class="abcInk">${g}</span>`);
-  const word=lineWords(c,'letterWord',true).replace(`>${esc(c.ar)}</bdi>`,`>${ink}</bdi>`);
+  const word=lineWords(c,'letterWord',true).replace('class="ia"',`class="ia" data-abc-index="${c.ar.indexOf(g)}"`);
   return `<div class="abcTitle">${glyph(g)}<div class="grow"><span class="over">${pad(i+1)} / 28</span><h2>${name} <span>${reading}</span></h2></div>${mark(c)}</div>
    <div class="abcShapes" dir="rtl">${forms(g).map((f,j)=>`<div dir="ltr" class="${j===shown?'abcActual':''}"><small>${labels[j]}</small>${glyph(f||'−')}</div>`).join('')}</div>
    <div class="abcStudy"><div>${word}</div><div><p class="abcPlace">右から${before+1}字目の${labels[shown]}</p>${controls(c)}</div></div>

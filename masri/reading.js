@@ -182,44 +182,119 @@ const LetterMap=(()=>{
   return {ar:rawA,lat:rawL,am,lm};
  }
  const colors=['#b22246','#065bac','#087b57','#7540a5','#a6530c','#005d77','#8c286e','#53720c','#96442d','#3454a6','#00746d','#653f16'];
- function markup(parts,groups,script){
-  return parts.map((s,i)=>{
-   const g=groups[i];if(g!==null)return '<span class="lmPair" data-lm="'+g+'" style="--lm-color:'+colors[(+g-1)%colors.length]+'">'+esc(s)+'</span>';
-   return (script?letter(s):latin(s))?'<span class="lmNeutral">'+esc(s)+'</span>':esc(s);
+ const palette=g=>(Number(g)-1)%colors.length;
+ // Only transliteration uses inline elements. Arabic stays a single shaping run,
+ // including when a letter is highlighted on the alphabet page.
+ function romanMarkup(map){
+  return map.lat.map((s,i)=>{
+   const g=map.lm[i];
+   if(g!==null)return `<span class="lmPair" data-lm="${g}" style="--lm-color:${colors[palette(g)]}">${esc(s)}</span>`;
+   return latin(s)?`<span class="lmNeutral">${esc(s)}</span>`:esc(s);
   }).join('');
  }
+ const registry=typeof Highlight==='function'&&typeof Highlight.prototype.add==='function'&&
+  typeof Highlight.prototype.delete==='function'&&typeof CSS!=='undefined'&&CSS.highlights;
+ const buckets=new Map(),words=new Map();
+ function paint(name,range){
+  if(!registry)return;
+  let bucket=buckets.get(name);
+  if(!bucket){
+   bucket=new Highlight();
+   registry.set('masri-'+name,bucket);
+   buckets.set(name,bucket);
+  }
+  bucket.add(range);
+ }
+ function unpaint(name,range){
+  const bucket=buckets.get(name);
+  if(!bucket)return;
+  bucket.delete(range);
+  if(!bucket.size){registry.delete('masri-'+name);buckets.delete(name)}
+ }
+ function ranges(a,map){
+  const text=a.firstChild,marks=[];
+  if(!registry||text?.nodeType!==3||text.nextSibling)return marks;
+  // Range offsets count UTF-16 code units. Never detach a mark from its base.
+  let start=0;
+  map.ar.forEach((s,i)=>{
+   const end=start+s.length,g=map.am[i];
+   if(active?letter(s):start===Number(a.dataset.abcIndex)){
+    const range=document.createRange();
+    range.setStart(text,start);range.setEnd(text,end);
+    const name=!active?'abc':g===null?'neutral':'lm'+palette(g);
+    paint(name,range);
+    marks.push({g,range,name});
+   }
+   start=end;
+  });
+  return marks
+ }
  let active=false;try{active=localStorage.getItem('masri.letter-map.v1')==='1'}catch{}
- const original=new WeakMap();let observer,queued=false;
+ let observer,queued=false,focus=null;
+ function emphasize(item,g){
+  if(focus&&focus.item===item&&focus.g===g)return;
+  if(focus){
+   for(const el of focus.item.l.querySelectorAll('.lmFocus'))el.classList.remove('lmFocus');
+   for(const m of focus.item.marks)if(m.g===focus.g)unpaint('focus',m.range);
+   focus=null;
+  }
+  if(!item||!g)return;
+  for(const el of item.l.querySelectorAll('.lmPair'))if(el.dataset.lm===g)el.classList.add('lmFocus');
+  for(const m of item.marks)if(m.g===g)paint('focus',m.range);
+  focus={item,g};
+ }
  function refresh(){
   if(typeof document==='undefined')return;
   document.documentElement.classList.toggle('letter-map-on',active);
-  for(const el of Array.from(document.querySelectorAll?.('.lmSwitch')||[])){
+  for(const el of document.querySelectorAll?.('.lmSwitch')||[]){
    if(el.getAttribute?.('aria-pressed')!==String(active))el.setAttribute('aria-pressed',String(active));
    const status=el.querySelector?.('.lmStatus');if(status&&status.textContent!==(active?'ON':'OFF'))status.textContent=active?'ON':'OFF';
   }
-  for(const word of Array.from(document.querySelectorAll?.('.inter .iw')||[])){
-   const a=word.querySelector('.ia'),l=word.querySelector('.ir');if(!a||!l)continue;
-   if(active&&!original.has(word)){
-    // Avoid coloring non-Arabic items (e.g. names in another script).
-    if(!/[\p{Script=Arabic}]/u.test(a.textContent))continue;
-    const map=align(a.textContent,l.textContent);
-    original.set(word,[a.innerHTML,l.innerHTML]);
-    a.innerHTML=markup(map.ar,map.am,true);l.innerHTML=markup(map.lat,map.lm,false);
-   }else if(!active&&original.has(word)){
-    const [a0,l0]=original.get(word);original.delete(word);a.innerHTML=a0;l.innerHTML=l0;
-   }
+  // Release obsolete ranges on page changes and when word forms are replaced.
+  const current=new Set(document.querySelectorAll?.(active?'.inter .iw':'.inter.letterWord .iw')||[]);
+  for(const [word,item] of words){
+   if(current.has(word)&&item.active===active&&item.a.firstChild===item.text&&
+      item.a===word.querySelector('.ia')&&item.l===word.querySelector('.ir')&&
+      item.orth===item.a.textContent&&item.lat===item.l.textContent)continue;
+   if(focus?.item===item)emphasize();
+   for(const m of item.marks)unpaint(m.name,m.range);
+   if(item.active&&item.l.textContent===item.lat)item.l.innerHTML=item.original;
+   words.delete(word);
+  }
+  for(const word of current){
+   if(words.has(word))continue;
+   const a=word.querySelector('.ia'),l=word.querySelector('.ir');
+   if(!a||!l||(!active&&a.dataset?.abcIndex==null)||!/\p{Script=Arabic}/u.test(a.textContent))continue;
+   const orth=a.textContent,lat=l.textContent,original=l.innerHTML;
+   const map=active?align(orth,lat):{ar:units(orth),am:[]};
+   words.set(word,{a,l,orth,lat,text:a.firstChild,active,original,marks:ranges(a,map)});
+   if(active)l.innerHTML=romanMarkup(map);
   }
  }
  function toggle(){active=!active;try{localStorage.setItem('masri.letter-map.v1',active?'1':'0')}catch{}refresh()}
  function button(){return '<button type="button" class="lmSwitch" data-act="letterMap" aria-pressed="'+active+'" title="同じ色の文字と翻字を対応させる"><span class="lmIcon" aria-hidden="true"><b>ب</b><b>b</b></span><span>文字↔翻字</span><strong class="lmStatus">'+(active?'ON':'OFF')+'</strong></button>'}
- function hint(compact=false){return '<small class="lmHint">'+(compact?'同じ色＝対応（自動推定）／灰色＝未表記・対応不確定':'同じ色＝文字と音の対応（自動推定）。灰色＝書かれない短母音・同化・対応不確定。アリフは母音の台も含む。文字を指すと対応する翻字にも下線。アラビア文字は右から左、翻字は左から右。')+'</small>'}
+ function hint(compact=false){return '<small class="lmHint">'+(!registry?'このブラウザでは翻字だけを色分けします。アラビア文字はつなげて表示します。':compact?'同じ色＝対応（自動推定）／灰色＝未表記・対応不確定':'同じ色＝文字と音の対応（自動推定）。灰色＝書かれない短母音・同化・対応不確定。アリフは母音の台も含む。文字を指すと対応する翻字にも下線。アラビア文字は右から左、翻字は左から右。')+'</small>'}
+ function point(e){
+  if(!active)return;
+  const item=words.get(e.target.closest?.('.iw'));
+  const p=e.target.closest?.('.lmPair');
+  let g=p?.dataset.lm;
+  if(item&&e.target===item.a){
+   const x=e.clientX,y=e.clientY;
+   g=item.marks.find(m=>Array.from(m.range.getClientRects()).some(r=>x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom))?.g;
+  }
+  emphasize(item,g);
+ }
  function start(){
   if(observer||typeof MutationObserver==='undefined')return;
-  observer=new MutationObserver(()=>{if(!active||queued)return;queued=true;requestAnimationFrame(()=>{queued=false;refresh()})});
-  observer.observe(document.body,{subtree:true,childList:true});
-  // Point at one of a pair to emphasize its counterpart without consuming the audio button.
-  document.addEventListener('pointerover',e=>{if(!active)return;const p=e.target.closest?.('.lmPair'),w=p?.closest('.iw');if(!w)return;for(const s of w.querySelectorAll('.lmPair'))s.classList.toggle('lmFocus',s.dataset.lm===p.dataset.lm)});
-  document.addEventListener('pointerout',e=>{const p=e.target.closest?.('.lmPair'),w=p?.closest('.iw');if(w)for(const s of w.querySelectorAll('.lmFocus'))s.classList.remove('lmFocus')});
+  observer=new MutationObserver(()=>{
+   if(queued||(!active&&!words.size))return;
+   queued=true;requestAnimationFrame(()=>{queued=false;refresh()})
+  });
+  observer.observe(document.body,{subtree:true,childList:true,characterData:true});
+  document.addEventListener('pointerover',point);
+  document.addEventListener('pointermove',point);
+  document.addEventListener('pointerout',()=>{if(focus)emphasize()});
  }
- return {align,markup,button,hint,refresh,toggle,start};
+ return {align,button,hint,refresh,toggle,start};
 })();
