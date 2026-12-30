@@ -3184,7 +3184,7 @@ html:not(.hideKana) .tsHiddenHint{display:none}
 <p><b>参考文献</b>　T. O. Lambdin, <i>Introduction to Classical Ethiopic (Geʿez)</i>, Harvard Semitic Studies 24, 1978／A. Dillmann, <i>Ethiopic Grammar</i>, 2nd ed. by C. Bezold, tr. J. A. Crichton, 1907／W. Leslau, <i>Comparative Dictionary of Geʿez</i>, 1987／Beta maṣāḥǝft（オンライン版 Dillmann 辞書）／J. Tropper &amp; R. Hasselbach-Andee, <a href="https://www.eisenbrauns.org/books/titles/978-1-57506-841-1.html" target="_blank" rel="noopener noreferrer"><i>Classical Ethiopic</i></a>, 2021, §2.3.2／K. K. Shelemay, P. Jeffery &amp; I. Monson, <a href="https://doi.org/10.1017/S0261127900000140" target="_blank" rel="noopener noreferrer">“Oral and Written Transmission in Ethiopian Christian Chant”</a>, <i>Early Music History</i> 12, 1993, pp. 55–117。</p>
 <p>聖書本文はエチオピア教会で伝承される本文に拠ります。版・写本により異同があります。進み具合、メモ、カードの記録、書き込みは、お使いのブラウザに保存されます。別の端末や別のサイトとは同期されません。</p>
 <details id="changelog"><summary>更新履歴</summary><ul>
-<li>2026-12-30　はじめにと全28課（本日の新課「『とても』と『〜より』」を含む）に学習用挿絵を各1点追加。「絵で復習」で拡大し、問いと解説を読めます。要確認　እምነ の主強勢。</li>
+<li>2026-12-30　はじめにと全28課（本日の新課「『とても』と『〜より』」を含む）に学習用挿絵を各1点追加。画面上でも「学習用挿絵」と明記し、「絵で復習」で拡大して問いと解説を読めます。要確認　እምነ の主強勢。</li>
 <li>2026-12-30　第21課「福音書の対照表を読む」で対応を探す範囲を一組の中と明記。写本第208葉裏の冒頭3行を切り替える挿絵付きの表と確認3問を追加。</li>
 <li>2026-12-30　第20課「写本を読む」で本文と拡大写真の行番号を区別。写真で追える語を3語から5語に増やし、ውእቱ「あった／その」の挿絵付き対照図と確認3問を追加。</li>
 <li>2026-12-30　第19課「典礼のことば」で司祭と会衆の応答の箇所を明確にしました。ለዓለም「とこしえに／世を」を比べる挿絵付きの語順図と確認3問を追加。</li>
@@ -7024,7 +7024,7 @@ LES.forEach(([id],i)=>{
  const [src,alt,ask,answer,key]=art,wrap=$('#L-'+id+' .wrap'),h=$('h2',wrap),goal=$('.goal',wrap);
  const btn=document.createElement('button');
  btn.type='button';btn.className='picCue';btn.setAttribute('aria-haspopup','dialog');
- btn.innerHTML='<img loading="lazy" decoding="async" width="238" height="238" alt="'+esc(alt)+'">絵で復習 <span aria-hidden="true">＋</span>';
+ btn.innerHTML='<img loading="lazy" decoding="async" width="238" height="238" alt="学習用挿絵：'+esc(alt)+'">学習用挿絵・絵で復習 <span aria-hidden="true">＋</span>';
  $('img',btn).src=src;
  // 旧レイアウトの手書きは縦位置を保つため、絵を課末に置く。
  const prev=AN[id];
@@ -7035,7 +7035,7 @@ LES.forEach(([id],i)=>{
  }
  btn.addEventListener('click',()=>{
   $('#picTitle').textContent=(i?'第'+i+'課':'はじめに')+'・学習用挿絵';
-  const big=$('img',picReview);big.alt=alt;big.src=src;
+  const big=$('img',picReview);big.alt='学習用挿絵：'+alt;big.src=src;
   $('#picAsk').innerHTML=picText(ask);
   $('#picAnswer').innerHTML=(key?wordPic(key):'')+picText(answer);
   $('details',picReview).open=false;picReview.showModal();picReview.scrollTop=0;
