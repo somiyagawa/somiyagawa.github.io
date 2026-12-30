@@ -747,8 +747,8 @@ body{font-size:16px}
 #wordSample{font-size:17px}
 #wordSample .tr{margin-left:4px}
 #schemeHelp{margin-left:auto;padding:4px;color:var(--blue);text-decoration:underline;text-underline-offset:4px}
-#schemeGuide{width:min(640px,94vw);max-height:86dvh;padding:0 clamp(13px,3vw,26px) 12px;border:1px solid var(--line);border-radius:15px;background:var(--bg);color:var(--ink);font-size:16px;overscroll-behavior:contain}
-#schemeGuide::backdrop{background:#180c0b99}
+#schemeGuide,#kWalk{width:min(640px,94vw);max-height:86dvh;padding:0 clamp(13px,3vw,26px) 12px;border:1px solid var(--line);border-radius:15px;background:var(--bg);color:var(--ink);font-size:16px;overscroll-behavior:contain}
+#schemeGuide::backdrop,#kWalk::backdrop{background:#180c0b99}
 .guideTop{position:sticky;top:0;padding:14px 0 10px;display:flex;align-items:center;justify-content:space-between;background:var(--bg);gap:6px;border-bottom:1px solid var(--line);margin-bottom:12px}
 .guideTop h2{font-size:clamp(19px,4vw,25px);margin:0;color:var(--red)}
 #guideClose{background:var(--pan);border:1px solid var(--line);font-size:14px;white-space:nowrap}
@@ -1012,10 +1012,11 @@ h2 .no{font-size:12px;margin-right:8px;padding:5px 7px}
 @media(min-width:1031px) and (max-width:1150px){#rail a{font-size:14px}}
 @media(max-width:374px){.syl{min-width:0}.ftab td{padding:0}}
 /* 発音の目安。小書きの子音と右肩の記号は改行で分離しない。 */
-.kana{display:block;font:500 14px/1.8 var(--ja);color:var(--mut);letter-spacing:.015em;overflow-wrap:anywhere;max-width:100%}
+.kana{display:block;font:500 16px/1.85 var(--ja);color:var(--ink);letter-spacing:.015em;overflow-wrap:anywhere;max-width:100%}
 .kana>span,.kBare{display:inline-block;white-space:nowrap}
 .w .kana,.kana:not(.kInline):is(#vList *,#stressGuide *){color:var(--ink);font-size:16px;letter-spacing:.04em}
-.kBare{font:600 .72em/1.1 var(--ja);vertical-align:baseline}
+.kBare{font:600 .83em/1.22 var(--ja);vertical-align:baseline;border:1px dashed var(--blue);border-radius:.22em;background:color-mix(in srgb,var(--blue) 7%,transparent);padding-inline:.05em;margin-inline:.04em}
+.kBare:has(sup){padding-top:.15em}
 .kBare.kSmall{font-size:1em;font-weight:500}
 .kBare.kTs{font-size:1em;font-weight:700}
 .kStop{display:inline-block;line-height:1.12;box-shadow:inset 0 0 0 .09em currentColor;border-radius:.2em;font-weight:700;margin-inline:.08em}
@@ -1043,14 +1044,14 @@ html:not(.hideKana) .tsHiddenHint{display:none}
 .kSteps .kana{line-height:1.45}
 @media(max-width:520px){.kCompare :is(.eth,.tr,.kana){display:block}}
 :is(.kana,#kanaNotes,#kanaGuide) sup{color:var(--blue)}
-:is(.kana,#kanaNotes,#kanaGuide) sup{font:700 .7em/0 var(--ja);vertical-align:super}
+:is(.kana,#kanaNotes,#kanaGuide) sup{font:700 max(10px,.7em)/0 var(--ja);vertical-align:super}
 .kana b{font:700 1.18em/1 var(--lat);color:var(--red)}
 .kStrong{text-decoration:underline .12em var(--red);text-decoration-skip-ink:none;text-underline-offset:.15em}
-.hideStress .kStrong,.hideStress #schemeGuide .stress{text-decoration:none}
+.hideStress .kStrong,.hideStress :is(#schemeGuide,#kWalk) .stress{text-decoration:none}
 .kana.kInline{display:inline}
 .kana+br{display:none}
 .hideKana .kana+br{display:revert}
-.hideKana main .kana:not(#kanaNotes .kana),.hide-t .w .kana,.hideKana main .kanaOpt{display:none}
+.hideKana main .kana:not(#kanaNotes .kana),.hide-t :is(.w,.wd) .kana,.hideKana main .kanaOpt{display:none}
 #sndRound h3{margin-top:0}
 #sndRound .nameParts{justify-content:center}
 #sndRound .nameParts>span{min-width:26%;padding:6px 3px}
@@ -1064,7 +1065,7 @@ html:not(.hideKana) .tsHiddenHint{display:none}
 .kSamples>button[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red);background:var(--blush)}
 .kSamples>button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .kSteps{padding:4px 12px;border-left:4px solid var(--gold);background:var(--pan);margin:12px 0}
-.kSteps>div{display:grid;grid-template-columns:4.1em 1fr;gap:8px;align-items:center;padding:8px 0;font-size:16px;line-height:1.65}
+.kSteps>div{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:8px;align-items:center;padding:8px 0;font-size:16px;line-height:1.65}
 .kSteps>div+div{border-top:1px solid var(--line)}
 .kSteps .kana{font-size:21px;color:var(--ink);text-align:center}
 .kSteps .tr{display:block;text-align:center;font-size:19px;line-height:1.2}
@@ -1074,9 +1075,31 @@ html:not(.hideKana) .tsHiddenHint{display:none}
 .kSamples .kana,#vCard .kana{font-size:18px}
 #kanaBox h3{margin-top:0}
 :is(#kanaGuide,#kanaNotes) li{margin-block:.6em}
-.syl .kana,.ex7 .kana,.chant .kana{font-size:clamp(10px,2.7vw,13px)}
+.syl .kana,.ex7 .kana,.chant .kana{font-size:clamp(12px,3.25vw,14px);letter-spacing:0}
+.kRead{width:fit-content;min-height:32px;cursor:pointer;text-align:inherit;padding:1px .32em;border:1px solid var(--line);border-radius:7px;background:var(--pan);box-shadow:0 2px 0 var(--line);margin:3px 0 5px}
+.kRead::after{content:"";display:inline-block;vertical-align:middle;width:.86em;height:.86em;margin-left:.25em;background:var(--mut);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' stroke='black' fill='none' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 5 5'/%3E%3C/svg%3E") center/contain no-repeat}
+.kRead:is(:hover,:focus-visible){border-color:var(--red)}
+#kFirst{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:0 0 10px}
+#kFirst .kRead{font-size:21px}
+#kFirst>span{flex:1 1 13em}
+#kWalk{width:min(510px,94vw);overflow-wrap:anywhere}
+#kWalk .guideTop{z-index:1}
+#kWhole{display:flex;align-items:center;gap:16px;justify-content:center;text-align:center;font-size:21px}
+#kWhole figure{margin:0;flex:none;color:var(--mut);font-size:12px}
+#kWhole .vPic{width:70px;margin:0 auto 2px}
+#kWhole .kana{font-size:clamp(20px,5.5vw,25px)}
+#kWhole .eth{font-size:28px}
+#kList{list-style:none;padding:0;margin:12px 0 4px;counter-reset:step}
+#kList li{display:grid;grid-template-columns:1.5em 5.4em minmax(0,1fr);gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line);line-height:1.55}
+#kList li:before{counter-increment:step;content:counter(step);text-align:center;border-radius:50%;font-weight:bold;background:var(--pan);color:var(--mut)}
+#kList .kana{text-align:center;font-size:22px}
+#kList strong{display:block;color:var(--blue);margin-bottom:2px}
+#kList .kAccent{color:var(--red);font-size:14px;margin-left:.5em}
+.hideStress .kAccent{display:none}
+@media(max-width:360px){#kList li{grid-template-columns:1.4em 4.6em minmax(0,1fr);gap:5px}#kList .kana{font-size:18px}}
+@media(max-width:600px){#vList .kRead{margin-left:auto}}
 #kanaOut{white-space:pre-wrap;overflow-wrap:anywhere}
-#kanaOut .kana{display:inline;font-size:18px}
+#kanaOut .kana{display:inline-block;font-size:18px}
 #wingRead .kana,.wingKana .kana{display:inline-block;margin:0 .3em;color:var(--ink);font-size:16px}
 @media(max-width:1340px){#wordSample,.toolLabel{display:none}}
 @media(min-width:821px) and (max-width:1130px){.schoice button span,#schemeHelp .ui{display:none}.switchbar{gap:7px}}
@@ -1315,6 +1338,12 @@ html:not(.hideKana) .tsHiddenHint{display:none}
 <p id="picAsk"></p>
 <details><summary>答えを見る</summary><div id="picAnswer"></div></details>
 </dialog>
+<dialog id="kWalk" aria-labelledby="kTitle">
+<form method="dialog" class="guideTop"><h2 id="kTitle">カナを順に読む</h2><button type="submit" class="btn" autofocus>閉じる</button></form>
+<div id="kWhole"></div>
+<ol id="kList" data-fixed></ol>
+<p class="small mut">番号順につなげて読みましょう。カナは第6課の伝統的な読み方の目安です。</p>
+</dialog>
 <dialog id="courseMenu" aria-label="目次"></dialog>
 <aside id="desktopMenu">
 <nav class="rail" aria-label="レッスン">
@@ -1371,7 +1400,8 @@ html:not(.hideKana) .tsHiddenHint{display:none}
 <h2><span class="no">はじめに</span>まず文字に触ってみよう</h2>
 <p class="goal">子音を選ぶと、7つの形が第1段から順に並びます。2行に分かれたときは、上の行を左から右へ読み、下の行に進みます。字を押して、形と読み方を比べてみましょう。</p>
 <div class="card explore">
-<p class="small kanaOpt"><span data-fixed>Aethiopica 式の ä はア段＋右肩のェ（例　gä はガ<sup>ェ</sup>）です。</span>右肩のェは「エ」と別に読みません。右肩の 6 は第6段の母音がある印です。小書きの子音には母音を足しません。枠の「ッ」は次の子音の構えを保つ印です。「ツʼ」に「ウなし」が付いたら子音だけを出します。右肩の記号の読み方は<a href="#sounds">「発音」</a>で確認できます。</p>
+<div id="kFirst" class="kanaOpt"></div>
+<p class="small kanaOpt">破線の中は<b>子音だけ</b>。実線の「ッ」では、次の音の構えで少し待ちます。右肩の「ェ」は別に読まず、「6」では母音を読みます。<a href="#sounds">カナの見方と練習</a></p>
 <h3 class="stepTitle"><span>01</span>子音を選ぶ</h3>
 <div class="picker one" id="exPick" role="group" aria-label="子音を選ぶ"></div>
 <h3 class="stepTitle"><span>02</span>7つの段を比べる</h3>
@@ -1813,7 +1843,7 @@ html:not(.hideKana) .tsHiddenHint{display:none}
 <div class="scroll"><table class="tbl" id="nounExtra">
 <thead><tr><th scope="col">意味</th><th scope="col">単数</th><th scope="col">内部複数</th><th scope="col">内部複数<br>＋ <span class="tr">-āt</span></th></tr></thead><tbody></tbody>
 </table></div>
-<p class="note"><b>「道」で重ねる子音</b>　<span class="eth">ፍነው</span> では <span class="eth">ነ</span> の子音を <span class="tr">nn</span> と重ね、最後の <span class="eth">ው</span> は子音だけで読みます。<span class="eth">ፍነዋት</span> では、重ねるのは <span class="eth">ዋ</span> の子音 <span class="tr">ww</span> です。<span class="kanaOpt">小書きのカナは子音だけを読む印です。小書きの「ン」は舌先を歯茎に付けたまま「ナ」へ、小書きの「ウ」が「ワ」の前にあるときは唇を丸めたまま「ワ」へつなげます。</span></p>
+<p class="note"><b>「道」で重ねる子音</b>　<span class="eth">ፍነው</span> では <span class="eth">ነ</span> の子音を <span class="tr">nn</span> と重ね、最後の <span class="eth">ው</span> は子音だけで読みます。<span class="eth">ፍነዋት</span> では、重ねるのは <span class="eth">ዋ</span> の子音 <span class="tr">ww</span> です。<span class="kanaOpt">破線で囲んだカナは子音だけを読みます。小書きの「ン」は舌先を歯茎に付けたまま「ナ」へ、小書きの「ウ」が「ワ」の前にあるときは唇を丸めたまま「ワ」へつなげます。</span></p>
 <p class="small mut" data-fixed>語形は Tropper &amp; Hasselbach-Andee, <i>Classical Ethiopic</i>（2021）89頁、外部複数の注意点1・3に従いました。「町」の単数形の主強勢は異説があるため無印です（38頁、注48）。</p>
 <h3>「王」と「女王」の単数・複数を対格にする</h3>
 <p>「王」「女王」のどちらも、まず単数か複数かを決めてから格を選びます。下の表では、どの行でも最後の字が第6段から第1段に変わります。強く読む母音は変わりません。</p>
@@ -2223,6 +2253,7 @@ html:not(.hideKana) .tsHiddenHint{display:none}
 <h2><span class="no">24</span>「ッ」と「ツ」を読み分ける</h2>
 <p class="goal">枠と右肩の印を手がかりに、次の子音の構えを保つところと、子音を出してすぐ次へ進むところを読み分けましょう。</p>
 <p>まずは翻字を見て、<b>同じ子音が二つ並ぶか、子音の後に母音があるか</b>を確かめます。カナは<a href="#sounds">第6課「発音」</a>で扱う伝統的な読み方の目安です。</p>
+<p class="small kanaOpt">虫眼鏡の付いたカナを押してみましょう。舌や唇をどう動かすか、順番に確かめられます。</p>
 <p class="note tsHiddenHint">上の「カナ」をオンにすると、枠と右肩の印を見比べられます。</p>
 <div class="tsExamples">
 <div class="card"><b>① 構えを保つ</b><div id="tsHoldEx"></div>「聖別した」
@@ -2330,6 +2361,7 @@ html:not(.hideKana) .tsHiddenHint{display:none}
 <div>
 <label for="vSearch" class="small">全語から探す（単数・複数の文字や翻字、意味）</label>
 <input type="search" id="vSearch" placeholder="例：馬、bet、አፍራስ">
+<p class="small kanaOpt">一覧のカナを押すと、どこで母音を読むか、音を一つずつ確かめられます。</p>
 <div class="scroll" style="max-height:440px;overflow-y:auto;margin-top:8px"><table class="tbl stack" id="vList"><thead><tr><th>文字</th><th>読み</th><th>意味</th><th>複数形</th></tr></thead><tbody></tbody></table></div>
 </div>
 </div>
@@ -2366,7 +2398,7 @@ html:not(.hideKana) .tsHiddenHint{display:none}
 <div id="tIPA" class="ipaOnly" aria-label="入力した翻字のIPA"></div>
 <div id="kanaOut" class="kanaOpt" lang="ja" aria-label="入力した翻字の読みの目安"></div>
 <p class="small mut ipaOnly">IPAは入力された翻字から作ります。強勢の位置を確認できる語には ˈ が付きます。読みが複数あるときは / で区切ります。</p>
-<p class="small mut kanaOpt">カナは入力した翻字の読みです。教材で主強勢の位置を一つに絞れるときだけ、カナにも赤い下線が付きます。<span class="tr">g</span> と <span class="tr">gə</span> はどちらも <span class="eth">ግ</span> になりますが、「グ」を小さく書くのは子音だけの前者です。逆向きの変換では第6段の母音の有無や重子音が分からないので、カナは表示しません。</p>
+<p class="small mut kanaOpt">カナを押すと、入力した語の読み方を順に確認できます。教材で主強勢の位置を一つに絞れるときだけ、カナにも赤い下線が付きます。<span class="tr">g</span> と <span class="tr">gə</span> はどちらも <span class="eth">ግ</span> になりますが、「グ」を破線で囲むのは子音だけの前者です。逆向きの変換では第6段の母音の有無や重子音が分からないので、カナは表示しません。</p>
 <p class="note small" id="tWarn" role="status" data-fixed hidden></p>
 <div class="chips"><button class="btn" type="button" id="tCopy">ゲエズ文字をコピー</button><span class="small mut" id="tMsg"></span></div>
 <p class="small mut">キーボードでの代用は <span data-fixed>H=ḥ x=ḫ S=ś T=ṭ P=p̣ C=ṣ D=ṣ́ '=ʾ `=ʿ </span>@=<span class="tr">ə</span>、<span data-fixed>A または aa で第4段、W=ʷ（qW → qʷ）</span>です。固有名詞の大文字を含む翻字（<span class="tr">ʾAdām</span>、<span class="tr">Dāwit</span> など）を貼るときは「大文字を代用キーとして使う」を外してください。母音のない子音は第6段になります。同じ子音が母音を挟まずに続くと、<span class="tr">ggʷ</span> のような場合も含め、1字にまとめます。例えば <span class="tr">dda</span> は <span class="eth">ደ</span>、母音を挟む <span class="tr">dada</span> は <span class="eth">ደደ</span> です。語中のハイフンは無視します。</p>
@@ -3199,6 +3231,7 @@ html:not(.hideKana) .tsHiddenHint{display:none}
 <p><b>参考文献</b>　T. O. Lambdin, <i>Introduction to Classical Ethiopic (Geʿez)</i>, Harvard Semitic Studies 24, 1978／A. Dillmann, <i>Ethiopic Grammar</i>, 2nd ed. by C. Bezold, tr. J. A. Crichton, 1907／W. Leslau, <i>Comparative Dictionary of Geʿez</i>, 1987／Beta maṣāḥǝft（オンライン版 Dillmann 辞書）／J. Tropper &amp; R. Hasselbach-Andee, <a href="https://www.eisenbrauns.org/books/titles/978-1-57506-841-1.html" target="_blank" rel="noopener noreferrer"><i>Classical Ethiopic</i></a>, 2021, §2.3.2／K. K. Shelemay, P. Jeffery &amp; I. Monson, <a href="https://doi.org/10.1017/S0261127900000140" target="_blank" rel="noopener noreferrer">“Oral and Written Transmission in Ethiopian Christian Chant”</a>, <i>Early Music History</i> 12, 1993, pp. 55–117。</p>
 <p>聖書本文はエチオピア教会で伝承される本文に拠ります。版・写本により異同があります。進み具合、メモ、カードの記録、書き込みは、お使いのブラウザに保存されます。別の端末や別のサイトとは同期されません。</p>
 <details id="changelog"><summary>更新履歴</summary><ul>
+<li>2026-12-31　カナの子音だけの箇所を破線で囲み、促音の「ッ」と区別。単語帳や例文などでカナを押して読み方を順に確かめる機能と、第24課に確認3問を追加。要確認　እምነ の主強勢。</li>
 <li>2026-12-31　第28課「名詞句の語順」を追加。形容詞が名詞の後ろに来る作例と、主格・対格の語尾をそろえる図、確認3問を収録。要確認　እምነ の主強勢。</li>
 <li>2026-12-30　はじめにと全28課（本日の新課「『とても』と『〜より』」を含む）に学習用挿絵を各1点追加。画面上でも「学習用挿絵」と明記し、「絵で復習」で拡大して問いと解説を読めます。要確認　እምነ の主強勢。</li>
 <li>2026-12-30　第21課「福音書の対照表を読む」で対応を探す範囲を一組の中と明記。写本第208葉裏の冒頭3行を切り替える挿絵付きの表と確認3問を追加。</li>
@@ -3210,7 +3243,7 @@ html:not(.hideKana) .tsHiddenHint{display:none}
 <li>2026-12-30　第15課「いろいろな動詞」でマタイ13章17節の引用に ወ「そして」を補い、願った人々の説明を修正。「聞く」「開ける」の命令形を単数・複数で比べる挿絵付きの図と確認3問を追加。</li>
 <li>2026-12-30　第14課の活用表で太字と語幹の見方を明記。「話す」「作る」の命令と禁止を相手の人数で切り替える挿絵付きの図、マタイ6章1節の用例と確認3問を追加。</li>
 <li>2026-12-30　第26課「単語帳」に挿絵32点と4組の絵のテストを追加。第13課「動詞 1：完了形」の「話す」と「作る」にも挿絵を添えました。</li>
-<li>2026-12-30　第13課「動詞 1：完了形」で語尾を隠す箇所を明記。「話す」と「作る」の主語を切り替え、語幹・語尾・強勢を比べる図と確認3問を追加。</li>
+
 
 </ul></details>
 </div></footer>
@@ -3414,7 +3447,7 @@ if(i===2&&['h','ḥ','ḫ'].includes(t))k+=tag('h');
 if((round&&v==='ə')||(t==='w'&&v==='u'))k+=tag('w');
 return (glottal?'ʔ':'')+k+(marked?tag('ェ'):v==='ə'?tag('6'):'')+signs}
 const kanaStop='<span class="kStop" title="次の子音の構えを保つ">ッ</span>';
-function kanaWord(t,back=0){
+function kanaWord(t,back=0,parts){
 const s=t.toLowerCase().replace(/ǝ/g,'ə').replace(/-/g,'');
 let left=(s.match(/[auieoāə]/g)||[]).length,html='';
 if(back>left)back=left;
@@ -3429,7 +3462,10 @@ if(!c&&!v)return '';
 if(v)i+=v.length;
 const stop=!v&&s.startsWith(c,i)&&/^[kgqtṭdpb]/u.test(c)&&s[i+c.length]!=='\u0323';
 const unit=stop?kanaStop:kanaUnit(c||'ʾ',v);
-html+='<span'+(v&&left===back?' class="kStrong"':'')+'>'+unit+'</span>';
+const strong=!!v&&left===back;
+const piece='<span'+(strong?' class="kStrong"':'')+'>'+unit+'</span>';
+html+=piece;
+if(parts)parts.push({c:c||'ʾ',v,stop,strong,html:piece});
 if(v)left--}
 return html}
 function kanaLine(t,back=0){
@@ -3438,6 +3474,38 @@ return h?'<span class="kana" lang="ja">'+h+'</span>':''}
 const letterKana=(c,v)=>'<span class="kana kInline">'+kanaUnit(c,v)+'</span>';
 const withKana=(t,back)=>stressed(t,back)+kanaLine(t.replace(/（[男女]）$/u,''),back);
 const kanaHead=w=>kanaLine(w.t,headBack(w));
+/* 表示と同じ区切り・強勢を使って手順を示す。 */
+function kanaButton(t,back=0,g=''){
+ const h=kanaWord(t,back);
+ if(!h)return '';
+ return '<button type="button" class="kana kRead" lang="ja" aria-haspopup="dialog" aria-controls="kWalk" title="カナを順に読む" data-kana="'+esc(t)+'" data-back="'+back+'" data-word="'+esc(g)+'">'+h+'</button>'}
+const kWalk=$('#kWalk');
+function kExplain({c,v,stop},last){
+ const info=kanaMap.get(c),base=info.base||c,kind=kanaMap.get(base);
+ if(stop)return ['少し待つ',({t:'舌先を上の歯の裏に当て',d:'舌先を上の歯の裏に当て',p:'両唇を閉じ',b:'両唇を閉じ'}[kind.k]||'舌の奥で息を止め')+'たまま少し待ちます。「ツ」は言いません。'];
+ const air=kind.grp.includes('emp')?'喉を閉じ、口の中の空気を押し出します。':'';
+ const round=info.base||c==='w'&&v==='u'?'唇を丸めます。':'';
+ if(!v){
+  const how={t:'舌先を上の歯の裏に当てます。オは足しません。',d:'「ド」の出だしだけ。オは足しません。',ts:'「ツ」のウは足しません。',b:'両唇を閉じて「ブ」の出だしだけ。ウは足しません。',p:'両唇を閉じて「プ」の出だしだけ。ウは足しません。',k:'舌の奥で息を止めます。ウは足しません。',g:'「グ」の出だしだけ。ウは足しません。',m:'唇を閉じて鼻に息を通します。ウは足しません。',n:'舌先を上の歯ぐきに付けて鼻に息を通します。',r:'舌先を軽く弾きます。ウは足しません。',l:'舌先を付け、舌の両脇から息を通します。ウは足しません。',s:'歯の間から息を出します。ウは足しません。',z:'「ズ」の出だしだけ。ウは足しません。',f:'上の歯を下唇に近づけて息を出します。ウは足しません。',h:'喉から息を出すだけです。',w:'唇を丸めます。母音のウは足しません。',y:'「ヤ」の出だしのように舌を上げ、母音のイは足しません。',a:'喉で一瞬息を止めます。'+(last?'語末では聞こえないこともあります。':'')};
+  return ['子音だけ',round+how[base==='r'?'r':kind.k]+air]}
+ const lead=round+air+(base==='l'?'舌先を付け、舌の両脇から息を通します。':base==='r'?'舌先を軽く弾きます。':kind.k==='a'?'喉を一瞬閉じてから声を出します。':kind.k==='h'?'喉から息を出します。':base==='f'?'上の歯を下唇に近づけます。':'');
+ if(v==='ə')return ['母音あり',lead+'右肩の「6」は読みません。'+(ipaV(info,v)==='u'?'唇を丸めたウに近い音です。':c==='y'||kind.k==='a'?'イに近い音が目安です。':'唇を丸めずにウと言ってみましょう。')];
+ if(v==='a'&&!throat(c.at(-1)))return ['母音は一つ',lead+({'æ':'アとエの中間です。','a':'アに近い音です。','ɔ':'口を広めに開けたオに近い音です。'})[firstVowel(info)]+'「エ」は足しません。'];
+ const k=K5[info.k][{a:0,'ā':0,i:1,u:2,e:3,o:4}[v]];
+ return ['母音は'+(v==='a'||v==='ā'?'ア':VJA[v]),lead+'「'+k+'」'+(k.length>1?'はまとめて一つの音節にします。':'と読みます。')]}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('button.kRead');if(!btn)return;
+ const {kana:t,word:g,back}=btn.dataset,parts=[];
+ const h=kanaWord(t,+back,parts);
+ const pic=g&&wordPic(g);
+ $('#kWhole').innerHTML=(pic?'<figure>'+pic+'<figcaption>学習用挿絵</figcaption></figure>':'')+'<div>'+(g?E(esc(g))+' ':'')+stressed(t,+back)+'<span class="kana">'+h+'</span></div>';
+ showTree($('#kWhole'));
+ $('#kList').innerHTML=parts.map((part,i)=>{
+  const [label,hint]=kExplain(part,i===parts.length-1);
+  return '<li><span class="kana">'+part.html+'</span><span><strong>'+esc(label)+(part.strong?'<span class="kAccent">強く</span>':'')+'</strong>'+esc(hint)+'</span></li>'}).join('');
+ kWalk.showModal();kWalk.scrollTop=0});
+window.addEventListener('hashchange',()=>{if(kWalk.open)kWalk.close()});
+$('#kFirst').innerHTML=kanaButton('bet',1,'ቤት')+'<span><b>「ベ」のあと、舌先で止めます。</b><br>「ト」のオは足しません。虫眼鏡の付いたカナを押してみましょう。</span>';
 const kanaExamples=[
 ['ነገረ','nagara','彼は話した',2,[['na','「ナ」の母音をアとエの中間にします。'],['ga','ここを強く。ガの母音はアに近くなります。'],['ra','舌先を軽く弾いて「ラ」。母音は最初の字と同じです。']]],
 ['ቤት','bet','家',1,[['be','「ベ」と言います。'],['t','舌先を上の歯の裏あたりに当てて止めます。「ト」のオは言いません。']]],
@@ -3450,18 +3518,21 @@ const [word,,,back,parts]=kanaExamples[i];
 return parts.map(([t,hint],j)=>{
 const strong=/[auieoāə]/.test(t)&&parts.slice(j).filter(([x])=>/[auieoāə]/.test(x)).length===back;
 return `<div><span>${E(word[j])}${stressed(t,strong?1:0)}${kanaLine(t,strong?1:0)}</span><span>${esc(hint)}</span></div>`}).join('')}
-const kanaHelp=`<p><b>角括弧 [ ] の中がIPA（国際音声記号）です。</b> ˈ のすぐ後の音節を強く読みます。たとえば ነገረ は真ん中の ገ を強く読みます。重子音は二つ重ねて示します。単独の文字や強勢が不確かな語には ˈ を付けません。</p>
+const kanaHelp=`<p><b>「ベㇳ」の最後に「オ」を足しますか？</b>　${E('ቤት')}「家」では「ベ」と言い、舌先を上の歯の裏に当てて終わります。次の三つを見比べましょう。</p>
+<div class="kHints"><span>${kanaLine('t')}破線は子音だけ</span><span>${kanaLine('ti')}母音はイ</span><span><span class="kana">${kanaStop}</span>実線は次の音の構えを保つ</span></div>
+<p class="small">「ティ」の小さい「ィ」はイの音を表します。子音だけの印は<b>破線の囲み</b>です。</p>
+<p><b>角括弧 [ ] の中がIPA（国際音声記号）です。</b> ˈ のすぐ後の音節を強く読みます。たとえば ነገረ は真ん中の ገ を強く読みます。重子音は二つ重ねて示します。単独の文字や強勢が不確かな語には ˈ を付けません。</p>
 <p><b data-fixed>Aethiopica 式の ä は、ア段のカナの右肩にェを付けて示します。</b>「エ」を後から足さず、母音を一つだけ読みます。赤い下線は主強勢です。</p>
 <table class="kCompare"><thead><tr><th scope="col">第1段</th><th scope="col">第4段</th><th class="ipaOnly" scope="col">第1段の<br>母音</th></tr></thead><tbody>${['m','g','w'].map(t=>{
 const c=kanaMap.get(t);
 return `<tr>${['a','ā'].map(v=>`<td>${E(glyph(t,v))}${T(t+v)}${kanaLine(t+v)}</td>`).join('')}<td class="fpron ipaOnly">[${firstVowel(c)}]</td></tr>`}).join('')}</tbody></table>
 <p class="small">右肩のェが同じでも、伝統的な読みでは ${E('መ')} はアとエの中間、${E('ገ')} はア寄り、${E('ወ')} は唇を丸めてオ寄りです。<span data-fixed>教材式ではこの3字の母音を a、第4段を ā と書きます。喉音の直後では Aethiopica 式の第1段も a なので、ェは付きません。</span></p>
-<div class="kHints"><span><span class="kana">${kanaStop}</span>次の子音を長く</span><span>${kanaLine('ṣ')}子音だけ</span><span>${kanaLine('ṣu')}ウまで読む</span><span>${kanaLine('t')}子音だけ</span><span>${kanaLine('mə')}第6段の母音あり</span><span>${kanaLine('ma')}<span data-fixed>ä の印</span></span><span>${kanaLine('qa')}空気を押し出す</span></div>
+<div class="kHints"><span>${kanaLine('ṣ')}子音だけ</span><span>${kanaLine('ṣu')}ウまで読む</span><span>${kanaLine('mə')}第6段の母音あり</span><span>${kanaLine('ma')}<span data-fixed>ä の印</span></span><span>${kanaLine('qa')}空気を押し出す</span></div>
 <p><b>単語を選んで、音を順にたどりましょう。</b></p>
 <div class="kSamples" role="group" aria-label="カナを分けて読む単語">${kanaExamples.map(([g,t,j,b],i)=>`<button type="button" aria-pressed="${i===0}">${E(g)} ${esc(j)}<br>${stressed(t,b)}${kanaLine(t,b)}</button>`).join('')}</div>
 <div class="kSteps" aria-live="polite" aria-atomic="true">${kanaSteps(0)}</div>
 <ul>
-<li><b>小書きの子音</b>　${kanaUnit('t','')} は「ト」の最初の子音だけです。舌先を上の歯の裏あたりに当て、オを足しません。「地」の ${kanaUnit('d','')}${kanaUnit('r','')} も、ドとルの間に母音を入れません。</li>
+<li><b>破線の中の子音</b>　${kanaUnit('t','')} は「ト」の最初の子音だけです。舌先を上の歯の裏あたりに当て、オを足しません。「地」の ${kanaUnit('d','')}${kanaUnit('r','')} も、ドとルの間に母音を入れません。</li>
 <li><b>右上のェと 6</b>　${kanaUnit('m','a')} の母音はアとエの中間、${kanaUnit('m','ə')} の 6 は第6段の母音を読む印です。ふつうは唇を丸めずにウと言ってみましょう。声門閉鎖の後などではイ、唇を丸める音の後ではウに近くなることがあります。右肩の印は別の音節として読みません。第4段も一律には伸ばしません。</li>
 <li><b>詰める音と放出音</b>　枠の ${kanaStop} では、次の子音の構えを少し長く保ちます。ほかの重子音では、同じ子音を続けて読みます。${kanaUnit('ṣ','')} は子音を出し、ウを足さずに次へ進む印です。${kanaUnit('q','a')} の <b>ʼ</b> は喉を閉じて口の中の空気を押し出す印です。<b>ʔ</b> は喉で一瞬息を止めます。語末では聞こえないこともあります。</li>
 <li><b>舌と唇</b>　${kanaUnit('l','ā')} は舌先を付けて脇から息を通し、${kanaUnit('r','ā')} は舌先を弾くか震わせます。ラ行で L の付かないものが r です。小さな w は唇を丸める印です。${kanaUnit('h','u')} は喉から息を出す音、${kanaUnit('f','u')} は上の歯を下唇に近づける音です。小書きの ${kanaUnit('m','')} は両唇を閉じ、${kanaUnit('n','')} は舌先を上の歯茎に付けて、鼻から息を出します。</li>
@@ -3644,11 +3715,14 @@ const msRef='<br><span class="small mut" data-fixed>ヨハネ1章1節（W.850, f
 const birdRef='<br><span class="small mut" data-fixed>マタイ10章29節（YouVersion 3177）</span>';
 const ppSonsRef='<br><span class="small mut" data-fixed>Tropper &amp; Hasselbach-Andee（2021）§6.1.4、288頁</span>';
 const placeRef='<br><span class="small mut" data-fixed>Tropper &amp; Hasselbach-Andee（2021）181頁</span>';
-$('#tsHoldEx').innerHTML=E('ቀደሰ')+' '+withKana('qaddasa',2);
-$('#tsBareEx').innerHTML=E('መጽሐፍ')+' '+withKana('maṣḥaf',1);
-$('#tsUEx').innerHTML=E('ጹ')+' '+withKana('ṣu',0);
-$('#tsSix').innerHTML=withKana('ṣə',0);
+$('#tsHoldEx').innerHTML=E('ቀደሰ')+' '+stressed('qaddasa',2)+kanaButton('qaddasa',2,'ቀደሰ');
+$('#tsBareEx').innerHTML=E('መጽሐፍ')+' '+stressed('maṣḥaf',1)+kanaButton('maṣḥaf',1,'መጽሐፍ');
+$('#tsUEx').innerHTML=E('ጹ')+' '+T('ṣu')+kanaButton('ṣu',0,'ጹ');
+$('#tsSix').innerHTML=T('ṣə')+kanaButton('ṣə',0,'ጽ');
 const GQ={
+kanaTi:{prompt:'「ティ」と書く '+E('ቲ')+' では、最後にどの母音が聞こえますか。',opts:['イ','ウ','母音はない'],ans:0,ex:withKana('ti',0)+' は第3段です。小さい「ィ」はイの音を示します。破線で囲んだ子音とは区別しましょう。'},
+kanaDR:{prompt:E('ምድር')+'「地」の '+T('mədr')+' を読むとき、ドとルの間に入れる母音はどれですか。',opts:['オ','ウ','何も入れない'],ans:2,ex:withKana('mədr',1)+' の母音は最初の字だけです。「ド」の出だしから、オを挟まずに舌先を軽く弾きます。'},
+kanaMark:{prompt:E('መ')+' のカナで、マの右肩にある「ェ」をどう読みますか。',opts:['マのあとにエを足す','アとエの中間の母音を一つ読む','マを長く伸ばす'],ans:1,ex:withKana('ma',0)+' の右肩は母音の目印です。ここではアとエの中間の音で、唇を開くのは一度です。'},
 cmpOrder:{prompt:`${E('ጠቢብ፡ጥቀ፡ውእቱ')} の意味は？`,opts:['彼は王より賢い。','彼はとても賢い。','王は彼より賢い。'],ans:1,ex:`${E('ጥቀ')}「とても」は ${E('ጠቢብ')}「賢い」の後ろにも置けます。この文には、比べる相手は出てきません。`},
 cmpWho:{prompt:`${E('ጠቢብ፡ውእቱ፡እምነ፡ንጉሥ')} で、より賢いのは誰ですか。`,opts:['王','二人とも同じくらい賢い','「彼」が指す人'],ans:2,ex:`${E('እምነ፡ንጉሥ')} が「王より」です。王と比べて「賢い」と言われているのは、主語の ${E('ውእቱ')}「彼」です。`},
 cmpChange:{prompt:`「彼はその男より賢い」（作例）の空欄に入る語は？　${E('ጠቢብ፡ውእቱ፡□፡ብእሲ')}`,opts:['እምነ','ጥቀ','ምስለ'].map(E),ans:0,ex:`${E('ብእሲ')}「男」の前に ${E('እምነ')} を置きます。${E('ጥቀ')} は「とても」、${E('ምስለ')} は「〜と共に」です。`},
@@ -4281,7 +4355,7 @@ wrM:{prompt:`母音を付けずに子音 ${T('m')} だけを書きたいとき�
 GQ.npHead={prompt:`${E('ንጉሥ ፡ ክቡር')}「誉れ高い王」で、説明される名詞はどれですか。（作例）`,opts:[E('ንጉሥ'),E('ክቡር'),E('፡')],ans:0,ex:`形容詞 ${E('ክቡር')}「誉れ高い」は、前の名詞 ${E('ንጉሥ')}「王」を説明します。`};
 GQ.npAcc={prompt:`「誉れ高い王を」（作例）に当たる形は？`,opts:[E('ንጉሠ ፡ ክቡረ'),E('ንጉሥ ፡ ክቡር'),E('ንጉሠ ፡ ክቡር')],ans:0,ex:`対格の作例では、名詞と形容詞の両方に -a が現れ、${E('ንጉሠ ፡ ክቡረ')} となります。`};
 GQ.npOrderQ={prompt:`ゲエズ語の通常の形容詞句で、形容詞は名詞のどちら側に来ますか。`,opts:['前','後','位置はなく必ず接頭辞'],ans:1,ex:`通常の作例 ${E('ንጉሥ ፡ ክቡር')} では、名詞の後ろに形容詞が来ます。`};
-const CHECKS={npOrder:['npHead','npAcc','npOrderQ'],ltLensQ:['ltSpan','ltWorld','ltLaRole'],psPathQ:['psWherePrep','psWhereEnd','psWhereCounsel'],rtMaQ:['rtMaSeat','rtMaBook','rtMaCome'],relEchoQ:['relEchoWho','relEchoRead','relEchoPlace'],wkListenQ:['wkListenEnd','wkListenMid','wkListenNext'],ipOrderQ:['ipOrderSpeak','ipOrderMake','ipOrderSound'],pfSwapQ:['pfSwapVerb','pfSwapPerson','pfSwapBeat'],qwWayQ:['qWayPair','qWayT','qWayTransfer'],compare:['cmpOrder','cmpWho','cmpChange'],houseSteps:['houseWe','houseSwap','houseSame'],gramBridge:['bridgeHead','bridgeRole','bridgeAgree'],tsGuide:['tsHold','tsBare','tsU'],layout:['layW','layH','layGap'],quires:['quireFirst','quireCount','quireEdge'],rtStandQ:['rtStandStem','rtStandW','rtStandO'],relWifeQ:['relWifeWho','relWifeEnd','relWifeRole'],wkBeQ:['wkBePurpose','wkBeNumber','wkBeBan'],ipTellQ:['ipTellWho','ipTellSix','ipTellPair'],pfSameQ:['pfSameRead','pfSameStem','pfSameBeat'],qwPlaceQ:['qPlaceNeg','qPlaceRead','qPlaceStress'],ppSonsQ:['ppSonsWho','ppSonsRead','ppSonsBeat'],proWaterQ:['waterCase','waterRead','waterBeat'],adjUyQ:['adjOldF','adjChosenRead','adjUyStress'],nounSixQ:['sixCase','sixCount','sixRead'],numBirdQ:['birdNu','birdDouble','birdMark'],canons:['canonHead','canonRowQ','canonNum','canonAcross','canonBack','canonBound'],manuscript:['msLeaf','msJoin','msSix','msDots','msStartSound','msLifeCop','msEnd','msPrefix','msLast'],test:['pairNi','pairCall','pairServant','pairWa','pairOrders','pairGo','pairOwner','pairSix','pairQuote','pairToWhom','pairSixthLong','pairIfGo','pairSpeaker','pairAlso','pairOfficer','pairTroopWa','pairTroopEnd','pairTroopBeat'],words:['vocMonth','vocMountain','vocDay','vocEarPair','vocFootVowel','vocTongue','vocMouth','vocLipStress','vocFRead','vocHorse','vocCamel','vocDog'],start:['startG','startAyn','startZ','startBare','startSu','startCompare','startBeat','startBreak','startStop','startGlottal','startExtraU','startInitial','startOrder','startEnding','startSyllables','startWitness','startIn','startDouble','startTitleD','startTitleEnds','startTitleShort'],write:['wrG','wrH','wrM','wrQe','wrXi','wrG6','wrSi','wrTse','wrT6','wrQaPair','wrGePair','wrKPair','wrHOrder','wrXRow','wrTwoRows','wrXTip','wrXLoop','wrXBare','wrXFeet','wrXUnround','wrXLoops'],tools:['toolBare','toolCap','toolRepeat','toolRead','toolDouble','toolPunct','toolFourth','toolLab','toolEar','toolSpace','toolRound','toolWingRead','toolRoadCopy','toolRoadKey','toolRoadBack','toolSixCopy','toolTwinCopy','toolTwinHide','toolEarthCopy','toolEarthBare','toolEarthHead'],reading:['rdObjects','rdPersons','rdSpeech','rdThrough','rdPart','rdNone','rdLifePlace','rdLifeSix','rdLifeStress','rdO','rdEarth','rdInherit','rdWord','rdFlesh','rdBecome','rdTwoRel','rdSent','rdSixth','rdDwellSubject','rdDwellLetter','rdDwellSuffix'],drill:['dr1','dr2','dr3','drEarth','drHoly','drStress','drGut','drEnd','drDouble','drGbrLast','drGbrMid','drGbrFirst','drBetL','drBetB','drBetStress','drRoyalCount','drRoyalEnd','drRoyalBeat','drNunVoice','drNunNuclei','drNunBeat'],memory:['mm1','mm2','mm3','mmJohn','mmPeter','mmPaul','mmLoop','mmFoot','mmStroke','mmEgypt','mmChrist','mmCount','mmRound','mmEject','mmBareH','mmRingO','mmLegO','mmLineO','mmOpenEnds','mmTwoLoops','mmSwapRow','mmInitial','mmSameEnd','mmVowelCount'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ','wkPrayNum','wkPrayPerson','wkPrayImp','wkDownW','wkDownNeg','wkDownR','wkArriveSix','wkArriveFirst','wkArriveBeat','wkHollowWho','wkHollowM','wkHollowBeat','wkHearWish','wkHearS','wkHearM','wkBirthRoot','wkBirthL','wkBirthCase'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish','ipDo','ipBanQ','ipDoubleB','ipInvite','ipNunSound','ipNunRoot','ipFemWho','ipFemG','ipFemBeat','ipNegForm','ipNegRead','ipNegNun','ipHandsWho','ipHandsPoss','ipHandsRead','ipLawRole','ipLawVowel','ipLawCase'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj','pfMake','pfPair','pfBeat','pfTwin','pfTwinStress','pfHim','pfSheForm','pfSheRead','pfSheStress','pfYouForm','pfYouSix','pfYouBeat','pfPlEnd','pfPlBeat','pfShortWho','pfUsWho','pfUsRead','pfUsBeat'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse','relFront','relEarth','relSky','relPluralEnd','relPluralF','relPluralMatch','relHisName','relNamePair','relNameStress','relBlessSubject','relBlessWhy','relBlessDouble','relRoadHead','relRoadAgree','relRoadS','relAskWho','relAskForms','relAskSix'],abugida:['six','abug','gem','ordName','ordN','ordTwin','ordBase','ordB','ordM','ordKingForm','ordKingTail','ordKingBoth','ordInitial','ordMiddle','ordEnding','ordSpeakShape','ordSpeakG','ordSpeakStress','ordNameMu','ordNameSounds','ordNameCount','ordNeck','ordSoul','ordSouls'],fidel:['fl1','fl2','fl3','flPair','flLab','flBare','flKi','flGa','flQ6','flMark','flPha','flDouble','flCount','flMiddle','flEdges','flNameRows','flNameW','flNameChange','flQafRows','flQafCoda','flQafLab','flCountOrder','flCountL','flCountStress'],sounds:['hm','ej','o4','sndW','sndR','sndAcc','sndPlace','sndFinal','sndTopic','sndOneStress','sndOneFem','sndOneVowels','sndWOrder','sndWCluster','sndWFirst','sndYouCount','sndYouCoda','sndYouBeat','sndImpEnd','sndImpCount','sndImpBeat'],numbers:['hund','wsep','num','num11','numScale','numThree','numOrder','numCase','numPara','numOneAcc','numFive','numObj','numFThree','numFSix','numFSame','numShortTwo','numAfterWan','numLeftGroup','numRefRange','numRefBreak','numRefPair','numBirdTwo','numBirdSix','numBirdBeat'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner','nounHands','nounQueens','nounRoad','nounRoyal','nounKantu','nounContext','nounCity','nounPath','nounQueenT','nounSon','nounZaWord','nounHouseStress','nounNameCase','nounNameSix','nounNameBeat','nounYatBase','nounYatSix','nounYatBeat'],pronouns:['pro','cop','suf','proCase','proThis','proClause','proAccM','proHouse','proPsalm','proNearM','proNearF','proNearStress','proFarM','proFarRead','proFarStress','proShortM','proShortF','proShortStress','proTheyLink','proTheyRef','proTheyRead','proDaughterCop','proDaughterT','proDaughterBeat'],preps:['wa','za','em','ppSpace','ppCase','ppTopic','ppMe','ppHim','ppPoss','ppBaMe','ppBaHouse','ppBaHer','ppFromM','ppFromN','ppFromSuf','ppYouM','ppYouF','ppYouStress','ppNegI','ppNegRead','ppNegWater','ppWithForm','ppWithRead','ppWithSubject'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings','adjQueen','adjOrder','adjPredQ','adjCityQ','adjGreatQ','adjMeekQ','adjLandQ','adjLandRead','adjLandAltQ','adjKingsMatch','adjSixRead','adjQueenShift','adjNewOrder','adjNewRead','adjFinalSt','adjProphetS','adjProphetY','adjProphetBeat'],questions:['q1','q2','q3','qWho','qStop','qWater','qObject','qFind','qTimes','qNegJoin','qNegRead','qNegStress','qNuVowel','qNuPerson','qNuCase','qWhoPlural','qWhoName','qWhoBeat','qIndefNeg','qIndefThing','qIndefRead','qForPerson','qForRead','qForSyllables'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow','rtBirthQ','rtLamed','rtBlessQ','rtShowQ','rtRootQ','rtMutual','rtKings','rtQueen','rtAssim','rtKingG','rtKingCase','rtKingVowel','rtTwinL','rtTwinSix','rtTwinRel','rtWriteRoot','rtWriteEnd','rtWriteRole'],liturgy:['l1','l2','l3','l4','l5','l6','ltCall','ltVoc','ltSplit','ltReply','ltHoly','ltPeaceAll','ltPeaceWith','ltPeaceSix','ltPair','ltSubject','ltAnd','ltShared','ltSpeak','ltWa','ltBare','ltRise','ltPower','ltFinalO','ltReason','ltLastT','ltRefrain']};
+const CHECKS={npOrder:['npHead','npAcc','npOrderQ'],ltLensQ:['ltSpan','ltWorld','ltLaRole'],psPathQ:['psWherePrep','psWhereEnd','psWhereCounsel'],rtMaQ:['rtMaSeat','rtMaBook','rtMaCome'],relEchoQ:['relEchoWho','relEchoRead','relEchoPlace'],wkListenQ:['wkListenEnd','wkListenMid','wkListenNext'],ipOrderQ:['ipOrderSpeak','ipOrderMake','ipOrderSound'],pfSwapQ:['pfSwapVerb','pfSwapPerson','pfSwapBeat'],qwWayQ:['qWayPair','qWayT','qWayTransfer'],compare:['cmpOrder','cmpWho','cmpChange'],houseSteps:['houseWe','houseSwap','houseSame'],gramBridge:['bridgeHead','bridgeRole','bridgeAgree'],tsGuide:['tsHold','tsBare','tsU','kanaTi','kanaDR','kanaMark'],layout:['layW','layH','layGap'],quires:['quireFirst','quireCount','quireEdge'],rtStandQ:['rtStandStem','rtStandW','rtStandO'],relWifeQ:['relWifeWho','relWifeEnd','relWifeRole'],wkBeQ:['wkBePurpose','wkBeNumber','wkBeBan'],ipTellQ:['ipTellWho','ipTellSix','ipTellPair'],pfSameQ:['pfSameRead','pfSameStem','pfSameBeat'],qwPlaceQ:['qPlaceNeg','qPlaceRead','qPlaceStress'],ppSonsQ:['ppSonsWho','ppSonsRead','ppSonsBeat'],proWaterQ:['waterCase','waterRead','waterBeat'],adjUyQ:['adjOldF','adjChosenRead','adjUyStress'],nounSixQ:['sixCase','sixCount','sixRead'],numBirdQ:['birdNu','birdDouble','birdMark'],canons:['canonHead','canonRowQ','canonNum','canonAcross','canonBack','canonBound'],manuscript:['msLeaf','msJoin','msSix','msDots','msStartSound','msLifeCop','msEnd','msPrefix','msLast'],test:['pairNi','pairCall','pairServant','pairWa','pairOrders','pairGo','pairOwner','pairSix','pairQuote','pairToWhom','pairSixthLong','pairIfGo','pairSpeaker','pairAlso','pairOfficer','pairTroopWa','pairTroopEnd','pairTroopBeat'],words:['vocMonth','vocMountain','vocDay','vocEarPair','vocFootVowel','vocTongue','vocMouth','vocLipStress','vocFRead','vocHorse','vocCamel','vocDog'],start:['startG','startAyn','startZ','startBare','startSu','startCompare','startBeat','startBreak','startStop','startGlottal','startExtraU','startInitial','startOrder','startEnding','startSyllables','startWitness','startIn','startDouble','startTitleD','startTitleEnds','startTitleShort'],write:['wrG','wrH','wrM','wrQe','wrXi','wrG6','wrSi','wrTse','wrT6','wrQaPair','wrGePair','wrKPair','wrHOrder','wrXRow','wrTwoRows','wrXTip','wrXLoop','wrXBare','wrXFeet','wrXUnround','wrXLoops'],tools:['toolBare','toolCap','toolRepeat','toolRead','toolDouble','toolPunct','toolFourth','toolLab','toolEar','toolSpace','toolRound','toolWingRead','toolRoadCopy','toolRoadKey','toolRoadBack','toolSixCopy','toolTwinCopy','toolTwinHide','toolEarthCopy','toolEarthBare','toolEarthHead'],reading:['rdObjects','rdPersons','rdSpeech','rdThrough','rdPart','rdNone','rdLifePlace','rdLifeSix','rdLifeStress','rdO','rdEarth','rdInherit','rdWord','rdFlesh','rdBecome','rdTwoRel','rdSent','rdSixth','rdDwellSubject','rdDwellLetter','rdDwellSuffix'],drill:['dr1','dr2','dr3','drEarth','drHoly','drStress','drGut','drEnd','drDouble','drGbrLast','drGbrMid','drGbrFirst','drBetL','drBetB','drBetStress','drRoyalCount','drRoyalEnd','drRoyalBeat','drNunVoice','drNunNuclei','drNunBeat'],memory:['mm1','mm2','mm3','mmJohn','mmPeter','mmPaul','mmLoop','mmFoot','mmStroke','mmEgypt','mmChrist','mmCount','mmRound','mmEject','mmBareH','mmRingO','mmLegO','mmLineO','mmOpenEnds','mmTwoLoops','mmSwapRow','mmInitial','mmSameEnd','mmVowelCount'],weak:['w2','w3','w4','wkGo','wkCallQ','wkComeQ','wkPrayNum','wkPrayPerson','wkPrayImp','wkDownW','wkDownNeg','wkDownR','wkArriveSix','wkArriveFirst','wkArriveBeat','wkHollowWho','wkHollowM','wkHollowBeat','wkHearWish','wkHearS','wkHearM','wkBirthRoot','wkBirthL','wkBirthCase'],imperfect:['ip1','ip2','ip3','ipTwinQ','ipVowel','ipWish','ipDo','ipBanQ','ipDoubleB','ipInvite','ipNunSound','ipNunRoot','ipFemWho','ipFemG','ipFemBeat','ipNegForm','ipNegRead','ipNegNun','ipHandsWho','ipHandsPoss','ipHandsRead','ipLawRole','ipLawVowel','ipLawCase'],perfect:['pf2','pf3','pf4','pfFem','pfYou','pfObj','pfMake','pfPair','pfBeat','pfTwin','pfTwinStress','pfHim','pfSheForm','pfSheRead','pfSheStress','pfYouForm','pfYouSix','pfYouBeat','pfPlEnd','pfPlBeat','pfShortWho','pfUsWho','pfUsRead','pfUsBeat'],relative:['rel1','rel2','rel3','relRole','relOmit','relHouse','relFront','relEarth','relSky','relPluralEnd','relPluralF','relPluralMatch','relHisName','relNamePair','relNameStress','relBlessSubject','relBlessWhy','relBlessDouble','relRoadHead','relRoadAgree','relRoadS','relAskWho','relAskForms','relAskSix'],abugida:['six','abug','gem','ordName','ordN','ordTwin','ordBase','ordB','ordM','ordKingForm','ordKingTail','ordKingBoth','ordInitial','ordMiddle','ordEnding','ordSpeakShape','ordSpeakG','ordSpeakStress','ordNameMu','ordNameSounds','ordNameCount','ordNeck','ordSoul','ordSouls'],fidel:['fl1','fl2','fl3','flPair','flLab','flBare','flKi','flGa','flQ6','flMark','flPha','flDouble','flCount','flMiddle','flEdges','flNameRows','flNameW','flNameChange','flQafRows','flQafCoda','flQafLab','flCountOrder','flCountL','flCountStress'],sounds:['hm','ej','o4','sndW','sndR','sndAcc','sndPlace','sndFinal','sndTopic','sndOneStress','sndOneFem','sndOneVowels','sndWOrder','sndWCluster','sndWFirst','sndYouCount','sndYouCoda','sndYouBeat','sndImpEnd','sndImpCount','sndImpBeat'],numbers:['hund','wsep','num','num11','numScale','numThree','numOrder','numCase','numPara','numOneAcc','numFive','numObj','numFThree','numFSix','numFSame','numShortTwo','numAfterWan','numLeftGroup','numRefRange','numRefBreak','numRefPair','numBirdTwo','numBirdSix','numBirdBeat'],nouns:['acc','cst','pl','nounI','nounZa','nounOwner','nounHands','nounQueens','nounRoad','nounRoyal','nounKantu','nounContext','nounCity','nounPath','nounQueenT','nounSon','nounZaWord','nounHouseStress','nounNameCase','nounNameSix','nounNameBeat','nounYatBase','nounYatSix','nounYatBeat'],pronouns:['pro','cop','suf','proCase','proThis','proClause','proAccM','proHouse','proPsalm','proNearM','proNearF','proNearStress','proFarM','proFarRead','proFarStress','proShortM','proShortF','proShortStress','proTheyLink','proTheyRef','proTheyRead','proDaughterCop','proDaughterT','proDaughterBeat'],preps:['wa','za','em','ppSpace','ppCase','ppTopic','ppMe','ppHim','ppPoss','ppBaMe','ppBaHouse','ppBaHer','ppFromM','ppFromN','ppFromSuf','ppYouM','ppYouF','ppYouStress','ppNegI','ppNegRead','ppNegWater','ppWithForm','ppWithRead','ppWithSubject'],adjectives:['adjF','adjPl','adjNT','adjCaseQ','adjNew','adjThings','adjQueen','adjOrder','adjPredQ','adjCityQ','adjGreatQ','adjMeekQ','adjLandQ','adjLandRead','adjLandAltQ','adjKingsMatch','adjSixRead','adjQueenShift','adjNewOrder','adjNewRead','adjFinalSt','adjProphetS','adjProphetY','adjProphetBeat'],questions:['q1','q2','q3','qWho','qStop','qWater','qObject','qFind','qTimes','qNegJoin','qNegRead','qNegStress','qNuVowel','qNuPerson','qNuCase','qWhoPlural','qWhoName','qWhoBeat','qIndefNeg','qIndefThing','qIndefRead','qForPerson','qForRead','qForSyllables'],roots:['r1','r2','r3','rtD','rtDaughter','rtHollow','rtBirthQ','rtLamed','rtBlessQ','rtShowQ','rtRootQ','rtMutual','rtKings','rtQueen','rtAssim','rtKingG','rtKingCase','rtKingVowel','rtTwinL','rtTwinSix','rtTwinRel','rtWriteRoot','rtWriteEnd','rtWriteRole'],liturgy:['l1','l2','l3','l4','l5','l6','ltCall','ltVoc','ltSplit','ltReply','ltHoly','ltPeaceAll','ltPeaceWith','ltPeaceSix','ltPair','ltSubject','ltAnd','ltShared','ltSpeak','ltWa','ltBare','ltRise','ltPower','ltFinalO','ltReason','ltLastT','ltRefrain']};
 
 /* ---------- lessons & routing ---------- */
 const LES=[['start','はじめに','このサイトの使い方と、ゲエズ語の基本'],['abugida','文字のしくみ','子音＋母音で1文字、7つの段'],['fidel','文字表','26子音×7段を押して確かめる'],['memory','文字の覚え方','8つのこつで182字を覚える'],['write','文字を書こう','なぞって・見て書いて手で覚える'],['drill','読みの練習','文字と単語を読む・書くクイズ'],['sounds','発音','伝統的発音と再建音'],['numbers','数字と句読点','፩ ፪ ፫ と ፡ ።、数字変換'],['nouns','名詞','性・数・格と「〜の」'],['adjectives','形容詞と一致','性と数をそろえる'],['pronouns','代名詞と名詞文','「私・あなた・彼」と「AはB」'],['preps','前置詞と接語','ወ ዘ ለ በ などくっつく語'],['questions','疑問・否定・接語','誰・何・なぜ、〜ではない'],['perfect','動詞 1 完了形','語根と10の人称形'],['imperfect','動詞 2 未完了形ほか','現在・未来、願い、命令'],['weak','動詞 3 いろいろな動詞','中空・弱子音・喉音の動詞'],['relative','関係節','ዘ・እንተ・እለ で名詞を説明する'],['roots','語根と派生','3子音から広がる語の家族'],['reading','読んでみよう','創世記・詩編・福音書・主の祈り'],['liturgy','典礼のことば','いまも唱えられる祈りの言葉'],['manuscript','写本を読む','ヨハネの福音書で行をまたぐ一語を探す'],['canons','福音書の対照表を読む','第208葉で対応する区分番号を探す'],['quires','写本の折丁を調べる','見開きと目録から葉のまとまりを探す'],['layout','写本の書写面を測る','葉の寸法と左右の余白'],['tsGuide','「ッ」と「ツ」を読み分ける','重子音・子音だけ・ウまで読む音を比べる'],['compare','「とても」と「〜より」','「賢い」に加わる語を見分ける'],['words','単語帳','基本語彙のフラッシュカード'],['tools','変換ツール','ローマ字 ⇄ ゲエズ文字'],['npOrder','名詞句の語順','名詞・形容詞・格語尾を順に読む'],['test','総合テスト','12問で力試し']];
@@ -4343,7 +4417,7 @@ const f=F2T[b.dataset.g];exO=f.o;$('button[data-i="'+f.ci+'"]',exPick).click()})
 const exName=exParts.map(p=>p[1]).join('');
 $('#exWhole').innerHTML=E('ግ · ዕዝ')+withKana(exName,readBack(exName));
 function exInfo(){const c=CONS[exC],v=VOW[exO],g=ch(c.cp+exO);
-const sound=vowel=>'<span class="exSound">'+withKana(c.t+vowel,0)+'</span>';
+const sound=vowel=>'<span class="exSound">'+stressed(c.t+vowel,0)+kanaButton(c.t+vowel,0,g)+'</span>';
 const hint=v==='a'?({'a':c.grp.includes('gut')?'ア':'アに近い音','ɔ':'口を広めに開けたオ','æ':VJA.a})[firstVowel(c)]:VJA[v];
 $('#exInfo').innerHTML=`第${exO+1}段　${E(ORD[exO].g)}（${stressed(ORD[exO].t,readBack(ORD[exO].t))}）<br>${E(g)} ${exO===5?' は語によって読み分けます。<br>母音あり　'+sound(v)+'<br>子音だけ　'+sound(''):sound(v)+'　母音は「'+hint+'」です。'}${c.mg?`<br>${E(g)} は伝統的な読みでは ${E(sameOrder(c,exO))} と同じ音です。`:''}`;
 const part=exParts.find(([letter])=>letter===g);
@@ -4425,7 +4499,7 @@ const item=x=>`<span>${E(ch(x.cp+o))} ${T(x.t+v)}${v==='ə'?' ／ '+T(x.t):''}</
 return `<div class="fcontrast"><b>第${o+1}段の比較</b>${item(row)}${item(lab)}</div>`}
 function fDetail(){const o=fSel.o,v=VOW[o];let c,g,nm,rec,mg;
 if(fSel.li!==undefined){c=LAB[fSel.li];g=ch(c.cp+o);nm='—（唇軟口蓋音）';rec=c.rec}else{c=CONS[fSel.ci];g=ch(c.cp+o);nm=c.nm;rec=c.rec;mg=fPeers(c).map(x=>ch(x.cp+o)).join('・')}
-const line=(t,label)=>`<div class="fread">${label?`<small>${label}</small>`:''}${T(t)}${kanaLine(t)}</div>`;
+const line=(t,label)=>`<div class="fread">${label?`<small>${label}</small>`:''}${T(t)}${kanaButton(t,0,g)}</div>`;
 const reading=v==='ə'?line(c.t+v,'母音あり')+line(c.t,'子音だけ'):line(c.t+v,'');
 $('#fDet').innerHTML=`<div class="fbig">${g}</div><div><div class="ftr"><div class="small mut">伝統発音</div>${reading}${c.nm?`<span class="fmini fname">文字名 ${fName(c)}</span>`:""}</div><div class="fmini fpron">第${o+1}段${mg?`　同じ音　${E(mg)}`:''}</div></div>${fContrast(c,o)}<dl>
 <dt>段</dt><dd>第${o+1}段 ${E(ORD[o].g)}</dd>
@@ -4575,7 +4649,7 @@ $('#housePath').innerHTML=`<p>${lead}</p><div class="gPair">金の下線に注�
 $('#housePick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showHouse(+b.dataset.i)});
 showHouse(0);
 /* interlinear example: w = [[ゲエズ文字, 翻字, 日本語, 略号グロス]], ja = 訳, n = 解説（HTML） */
-const ilEx=x=>`<div class="ilx"><div class="il">${x.w.map(w=>`<span class="w"><span class="g">${w[0]}</span><span class="t">${markStress(w[1],readBack(w[1],w[3]))}</span>${kanaLine(w[1],readBack(w[1],w[3]))}<span class="gl">${esc(w[3])}</span><span class="ja">${esc(w[2])}</span></span>`).join('')}</div><p class="trans">${esc(x.ja)}</p><p class="small mut n">${x.n}</p></div>`;
+const ilEx=x=>`<div class="ilx"><div class="il">${x.w.map(w=>`<span class="w"><span class="g">${w[0]}</span><span class="t">${markStress(w[1],readBack(w[1],w[3]))}</span>${kanaButton(w[1],readBack(w[1],w[3]),w[0])}<span class="gl">${esc(w[3])}</span><span class="ja">${esc(w[2])}</span></span>`).join('')}</div><p class="trans">${esc(x.ja)}</p><p class="small mut n">${x.n}</p></div>`;
 $('#startForms').innerHTML=ilEx({w:[['ልሳን','ləssān','ことば（辞書形）','language'],['ልሳነ','ləssāna','ことば（連語形）','language.CST']],ja:'どちらも3字。母音は2つから3つに増えます。',n:`${E('ልሳን')} の最後の ${E('ን')} は第6段で、子音 ${T('n')} だけです。「ゲエズの」と続けると、語末は第1段の ${E('ነ')} ${T('na')} になります。この形を<a href="#nouns">連語形</a>（CST）と呼びます。どちらも ${E('ሳ')} は1字で、子音 ${T('s')} を重ねて読みます。`});
 $('#startCovenant').innerHTML=ilEx({w:[['ሐዲስ','ḥaddis','新しい','new.M.SG'],['ኪዳን','kidān','契約','covenant.SG']],ja:'新しい契約（新約）',n:`真ん中は、左が第3段の ${E('ዲ')}、右が第4段の ${E('ዳ')} です。「新しい」では ${E('ዲ')} 1字で ${T('ddi')} と読み、子音を重ねます。どちらの語も真ん中の字の母音を強く読み、最後の字は子音だけで読みます。`});
 $('#startTitleWords').innerHTML=ilEx({w:[['በልሳነ','ba-ləssāna','ことばで','in-language.CST'],['ግእዝ','gəʾəz','ゲエズの','Geez.GEN']],ja:'ゲエズ語で',n:`最初の ${E('በ')} ${T('ba-')} が「〜で」です。続く ${E('ልሳነ')} は「06」と同じ連語形です。言語欄の ${E('ዕ')} ${T('ʿə')} と書名の ${E('እ')} ${T('ʾə')} は、この教材の読みでは同じ音です。翻字では元の字に合わせて記号を変えます。`});
@@ -5034,7 +5108,7 @@ const txCard=x=>`<article class="txt card" data-t="${x.id}"><h3>${x.title}</h3><
 function txMount(box,list){ALLTX.push(...list);box.innerHTML=list.map(txCard).join('');
 box.addEventListener('click',e=>{const b=e.target.closest('.w');if(!b)return;const art=b.closest('article');const x=ALLTX.find(t=>t.id===art.dataset.t);const w=x.w[+b.dataset.i];
 $$('.w',art).forEach(y=>y.setAttribute('aria-pressed',y===b));
-$('.wd',art).innerHTML=`${E(w[0])} ${stressed(w[1],readBack(w[1],w[3]))}「${esc(w[2])}」 <span class="small mut" data-fixed>${esc(w[3])}</span>${w[4]?`<br>${esc(w[4])}`:''}`})}
+$('.wd',art).innerHTML=`${E(w[0])} ${stressed(w[1],readBack(w[1],w[3]))}「${esc(w[2])}」 <span class="small mut" data-fixed>${esc(w[3])}</span>${w[4]?`<br>${esc(w[4])}`:''}${kanaButton(w[1],readBack(w[1],w[3]),w[0])}`})}
 txMount($('#rdBox'),TX);txMount($('#qsBox'),QS);txMount($('#ltBox'),LT);
 $('#ltBox').append($('#ltLens'));
 const ltPairs=[
@@ -5941,9 +6015,9 @@ function vTable(){vAudio.stop();const q=$('#vSearch').value.trim().normalize('NF
 const rows=VOC.filter(w=>!q||w.g.includes(q)||w.pg.includes(q)||(w.g==='አንቀጽ'&&'አንቀፅ'.includes(q))||(w.g==='ፍኖት'&&'ፍናው'.includes(q))||(w.g==='እኅው'&&(q==='እኁ'||q==='እኍ'))||[...vReadings(w),w.pt,...(w.g==='ፍኖት'?['fənāw']:[]),...(w.g==='እኅው'?['ʾəḫu','ʾəḫw']:[])].some(t=>[t,altForm(t)].some(s=>s.toLowerCase().replace(/ǝ/g,'ə').includes(q.replace(/ǝ/g,'ə'))))||w.j.includes(q));
 $('#vList tbody').innerHTML=rows.length?rows.map(w=>`<tr>
 <td><span class="vCell">${E(w.g)}${store.learned[vKey(w)]?' <span class="okt small">✓</span>':''}${vAudio.button(w.g,w.t)}</span></td>
-<td><span class="vCell">${headT(w)}${kanaHead(w)}${vAudio.alternate(w)}</span></td>
+<td><span class="vCell">${headT(w)}${kanaButton(w.t,headBack(w),w.g)}${vAudio.alternate(w)}</span></td>
 <td><span>${wordPic(w.g)}${esc(w.j)}</span></td>
-<td>${w.pg?`<span class="vCell">${E(w.pg)} ${stressed(w.pt,1)}${kanaLine(w.pt,1)}${vAudio.button(w.pg,w.pt,'複数形')}${vAudio.otherPlural(w)}</span>`:''}</td></tr>`).join(''):'<tr><td colspan="4" class="mut">見つかりませんでした。別の書き方で探してみてください。</td></tr>'}
+<td>${w.pg?`<span class="vCell">${E(w.pg)} ${stressed(w.pt,1)}${kanaButton(w.pt,1,w.pg)}${vAudio.button(w.pg,w.pt,'複数形')}${vAudio.otherPlural(w)}</span>`:''}</td></tr>`).join(''):'<tr><td colspan="4" class="mut">見つかりませんでした。別の書き方で探してみてください。</td></tr>'}
 $('#vSearch').addEventListener('input',vTable);
 vShow();vTable();
 
@@ -6030,7 +6104,7 @@ if(!bs||bs.has(0))return ipaWord(t);
 return [...bs].map(b=>ipaWord(t,b)).join(' / ')}
 function inputKana(t){
 const bs=ipByLatin.get(ipKey(t));
-return kanaLine(t,bs?.size===1?[...bs][0]:0)}
+return kanaButton(t,bs?.size===1?[...bs][0]:0)}
 function reverseIPA(word){
 const forms=ipBySpelling.get(word),letter=F2T[word];
 if(letter)return ipaLetter(letter.c,letter.v,' / ');
@@ -6824,7 +6898,7 @@ function quizInView(nodes){
 if(nodes.length<2)return nodes[0];
 const dist=e=>{const r=e.getBoundingClientRect();return Math.abs((r.top+r.bottom-innerHeight)/2)};
 return nodes.sort((a,b)=>dist(a)-dist(b))[0]}
-document.addEventListener('keydown',e=>{if(guide.open||picReview.open||e.target.closest?.(".picCue"))return;if(A.on&&e.key==='Escape'){anOn(false);return}if(A.on&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.target.closest('[contenteditable=true],input,textarea')){e.preventDefault();anUndo();return}if(e.target.closest('input,textarea,[contenteditable=true]'))return;const sec=$('.lesson.on');if(!sec)return;
+document.addEventListener('keydown',e=>{if(kWalk.open||guide.open||picReview.open||e.target.closest?.(".picCue"))return;if(A.on&&e.key==='Escape'){anOn(false);return}if(A.on&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.target.closest('[contenteditable=true],input,textarea')){e.preventDefault();anUndo();return}if(e.target.closest('input,textarea,[contenteditable=true]'))return;const sec=$('.lesson.on');if(!sec)return;
 /* 練習を採点した直後に、画面外の確認問題へ数字キーが届くのを防ぐ。 */
 let scope=sec;
 if((sec.id==='L-start'||sec.id==='L-drill'||sec.id==='L-words'||sec.id==='L-test')&&(/^[1-4]$/.test(e.key)||e.key==='Enter')){
