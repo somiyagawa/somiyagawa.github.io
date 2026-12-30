@@ -3352,4 +3352,21 @@
    choose322(10,487,'鉛筆で囲むのは？',[['３だけ','正解。āḫir kilma bass で最後の語だけ。'],['２と３','bass で訂正範囲を絞りました。']])+
    '<h4>同じ問いの動詞を入れ替える</h4><p>aʕaddil なら鉛筆、asīb なら指。anhi kilma は共通です。sīb は相手への指示、asīb は自分の動作。訂正範囲が決まっても、置き換える語は協力者に改めて尋ねます。</p>'+recall375(10,[480,482,484,486])+
    '<p><a href="https://yaanieh.com/word/anhi/">どの</a>　<a href="https://yaanieh.com/word/kilma/">語</a>　<a href="https://yaanieh.com/word/addil/">直す</a>　<a href="https://yaanieh.com/word/sab/">残す</a>　<a class="textbtn" href="#lesson/10/472">追記の復習</a>　<a class="textbtn" href="#lesson/10/480">今回の４往復</a></p></details>';
+  // 378 • Compare two strokes without supplying a missing dot.
+  lessons[335].tip+='</p><p><a class="textbtn" href="#lesson/338/0">訪問119へ｜同じ台帳の別の行で比べる</a>';
+  lessons[338].tip+='</p><details class="detail" open><summary>行と点の上下を分けよう</summary>'+
+   '<figure style="margin:1em auto;max-width:315px"><svg viewBox="0 0 150 69" role="img" aria-label="右端の二つの輪郭が似ている。一行目の上部は不明。下の行では上に点。" style="width:100%"><rect x="9" y="4" width="132" height="61" rx="5" fill="#fffdf5" stroke="#a3724b"/><path d="M20 24h65M20 53h65" stroke="#d4b98b" stroke-width="5" stroke-dasharray="15 3 7 3"/><path d="M99 19q1 11 14 6t10-9M99 48q1 11 14 6t10-9" stroke="#174d55" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="101" y="6" width="23" height="10" rx="3" fill="#dcd4c4"/><text x="112" y="15" text-anchor="middle" font-size="11" fill="#4e514c">?</text><circle cx="112" cy="40" r="3" fill="#9c361a"/><path d="M16 33H135" stroke="#d2c7ac"/></svg><figcaption>台帳の模式図。灰色の範囲は判読できません。右端の形を上下に見比べます。</figcaption></figure>'+
+   choose322(338,2,'指を置くのはどの行？',[['下の行','正解。illi taḥt で行を指定します。'],['上の行','taḥt は下です。語末に母音は付きません。']])+
+   choose322(338,7,'その行で点はどこに見えますか。',[['文字の下','下にあるのは比較する行です。'],['文字の上','正解。fōʔ は喉を閉じて終わります。']])+
+   choose322(338,9,'一行目に点がないと断言できますか。',[['できない','正解。見えない部分は不明のまま残します。'],['できる','miš bāyna は見えていないという観察です。']])+
+   '<h4>指で輪郭をなぞり、点は別に確かめる</h4><p>同じ形か尋ねるときは šakl、文字として同じかなら ḥarf。どちらも nafs に続けて言いましょう。ʔ で止める fōʔ と、喉から息を出し t で閉じる taḥt を交互に練習します。</p>'+recall375(338,[0,4,6,10])+
+   '<p><a class="textbtn" href="#copticlisten/338">聞き取り３問</a>　<a class="textbtn" href="#talk/332">担当者と６往復</a>　<a class="textbtn" href="#lesson/335/0">訪問118を復習</a></p></details>';
+  lessons[10].tip+='</p><details class="detail" open><summary>訂正後の読み返し｜一行か一語か</summary>'+
+   '<p>カイロ口語で相談する架空の４往復です。ノビーン語の対象語を言う箇所は空けておき、練習では一拍待ちます。下の図は書いた順に三語を置いたメモです。</p>'+
+   '<svg viewBox="0 0 300 75" role="img" aria-label="三語全体を囲んだ枠と、最後の一語だけを囲んだ枠"><rect width="300" height="75" fill="#fff4df" rx="10"/><rect x="10" y="8" width="280" height="59" rx="8" stroke="#215f63" stroke-width="2" fill="none"/><rect x="196" y="17" width="82" height="41" rx="6" stroke="#ad4826" fill="#ffe1ac" stroke-width="3"/><path d="M28 38h60m25 0h60m35 0h58" stroke="#374b54" stroke-width="8" stroke-linecap="round"/></svg>'+
+   choose322(10,488,'確認したいのは？',[['書き方','正解。文末の izzāy は「どう」。'],['書く時刻','時刻や時間を尋ねてはいません。']])+
+   choose322(10,490,'どんな依頼？',[['別の語を言う','動詞の後ろの tāni に注意。'],['もう一度言う','正解。ここでは発話の繰り返しです。']])+
+   choose322(10,493,'読み返すのはどの枠？',[['外側の大きな枠','最初の laʔ で全体の読み返しを断っています。'],['最後の一語の枠','正解。bass で範囲を限定します。']])+
+   '<h4>大きく囲んで kullu、小さく囲んで bass</h4><p>調査者の問いを先に言います。自分が書く aktib と相手に頼む iktibha は、最初の母音と最後の -ha に注目します。</p>'+recall375(10,[488,490,492,494])+
+   '<p><a href="https://yaanieh.com/word/katab/">書く</a>　<a href="https://yaanieh.com/word/izzay/">どう</a>　<a href="https://yaanieh.com/word/tani/">もう一度</a>　<a class="textbtn" href="#lesson/10/480">訂正箇所の確認に戻る</a>　<a class="textbtn" href="#lesson/10/488">今回の４往復</a></p></details>';
 })();

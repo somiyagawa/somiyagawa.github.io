@@ -37053,5 +37053,319 @@
         "why": "bāyin は字、miš wāḍḥa は点について述べています。"
       }
     ]
+  },
+  {
+    "series": "coptic",
+    "title": "同じ形なら同じ文字？｜修道院の台帳で別の行を見る",
+    "goal": "同じ台帳の下の行を見せてもらい、字形の類似と文字の同定を分ける。",
+    "pattern": "saṭr tāni ／ nafs iš-šakl ／ nafs il-ḥarf",
+    "tip": "訪問118で点が読めなかった一行目を、下の行と比べる架空の６往復。アラビア語の台帳を想定したカイロ口語で、コプト語の典礼文や実在の写本の読みは含みません。閲覧と撮影、公開は別々に許可を確かめてください。",
+    "partner": "修道院の図書室の担当者（架空・男性）",
+    "scene": "訪問119｜台帳の別の行で点と字形を比べる",
+    "focus": "saṭr tāni（別の行）・nafs（同じ）・sigill（台帳）・illi taḥt（下にある）・buṣṣ（見て）・awwil ḥarf（初めの字）・šakl（形）・nuʔṭa（点）・fōʔ（上）・miš bāyna（見えない）・miš akīd（不確か）",
+    "sources": [
+      [
+        "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html",
+        "東京外国語大学｜可能・許可"
+      ],
+      [
+        "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html",
+        "東京外国語大学｜選択疑問"
+      ],
+      [
+        "https://yaanieh.com/word/tani/",
+        "Yaani Eh｜別の"
+      ],
+      [
+        "https://yaanieh.com/word/nafs/",
+        "Yaani Eh｜同じ"
+      ],
+      [
+        "https://yaanieh.com/word/harf/",
+        "Yaani Eh｜文字"
+      ],
+      [
+        "https://yaanieh.com/word/shakl/",
+        "Yaani Eh｜形"
+      ],
+      [
+        "https://yaanieh.com/word/nuqta/",
+        "Yaani Eh｜点"
+      ],
+      [
+        "https://yaanieh.com/word/fo/",
+        "Yaani Eh｜上"
+      ],
+      [
+        "https://yaanieh.com/word/taht/",
+        "Yaani Eh｜下"
+      ],
+      [
+        "https://copticorthodox.church/monasteries/دير-القديس-العظيم-الأنبا-بولا-البرية/",
+        "コプト正教会｜聖パウロ修道院の写本図書館の呼称のみ。会話の舞台は架空。"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "ممكن نشوف سطر تاني؟",
+        "lat": "mumkin nišūf saṭr tāni?",
+        "ja": "別の行を見てもいいですか。",
+        "wg": [
+          "可能か",
+          "見る・私たち",
+          "行",
+          "別の"
+        ],
+        "gloss": "可能か / 見る・私たち / 行 / 別の",
+        "memo": "指を隣の行へ。",
+        "note": "定冠詞のない saṭr tāni は「ほかの行」。番号はまだ決めていません。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "في نفس السجلّ؟",
+        "lat": "fi nafs is-sigill?",
+        "ja": "同じ台帳の中ですか。",
+        "wg": [
+          "～の中",
+          "同じ",
+          "定・台帳"
+        ],
+        "gloss": "～の中 / 同じ / 定・台帳",
+        "memo": "一冊を両手で囲みます。",
+        "note": "別の行でも、台帳まで替えるとは限りません。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أيوه، السطر اللي تحت.",
+        "lat": "aywa, is-saṭr illi taḥt.",
+        "ja": "はい、下の行です。",
+        "wg": [
+          "はい",
+          "定・行",
+          "～であるもの",
+          "下に"
+        ],
+        "gloss": "はい / 定・行 / ～であるもの / 下に",
+        "memo": "一段下を指します。",
+        "note": "illi taḥt がどの行を指すか絞ります。taḥt の最後は t で止めます。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "بصّ على أول حرف.",
+        "lat": "buṣṣ ʕala awwil ḥarf.",
+        "ja": "最初の文字を見てください。",
+        "wg": [
+          "見て・男単命令",
+          "～に",
+          "最初の",
+          "文字"
+        ],
+        "gloss": "見て・男単命令 / ～に / 最初の / 文字",
+        "memo": "書き出しに指を置きます。",
+        "note": "buṣṣ は男性一人への指示。ṣṣ を強く保ち、あとに母音を加えません。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "ده نفس الشكل؟",
+        "lat": "da nafs iš-šakl?",
+        "ja": "これは同じ形ですか。",
+        "wg": [
+          "これ・男単",
+          "同じ",
+          "定・形"
+        ],
+        "gloss": "これ・男単 / 同じ / 定・形",
+        "memo": "二つの輪郭を指で重ねます。",
+        "note": "ここで比べるのは線の形。文字の同定とは分けます。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "تقريبًا، بسّ بصّ على النقطة.",
+        "lat": "taqrīban, bass buṣṣ ʕala in-nuʔṭa.",
+        "ja": "ほぼそうです。でも、点を見てください。",
+        "wg": [
+          "ほぼ",
+          "でも",
+          "見て・男単命令",
+          "～に",
+          "定・点"
+        ],
+        "gloss": "ほぼ / でも / 見て・男単命令 / ～に / 定・点",
+        "memo": "輪郭から点へ視線を移します。",
+        "note": "この読みでは taqrīban の q と nuʔṭa の ʔ を区別します。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "النقطة فوق ولّا تحت؟",
+        "lat": "in-nuʔṭa fōʔ walla taḥt?",
+        "ja": "点は上ですか、それとも下ですか。",
+        "wg": [
+          "定・点",
+          "上",
+          "それとも",
+          "下"
+        ],
+        "gloss": "定・点 / 上 / それとも / 下",
+        "memo": "上で声を上げ、下で下げます。",
+        "note": "比べているのは下の行の一文字。その文字のどちら側に点がありますか。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "هنا فوق الحرف.",
+        "lat": "hina fōʔ il-ḥarf.",
+        "ja": "ここでは文字の上です。",
+        "wg": [
+          "ここ",
+          "～の上",
+          "定・文字"
+        ],
+        "gloss": "ここ / ～の上 / 定・文字",
+        "memo": "下の行に指を置いてから、少し上へ。",
+        "note": "行が下で点が上という二つの位置は両立します。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "وفي السطر الأول؟",
+        "lat": "wi-fi is-saṭr il-awwal?",
+        "ja": "では、一行目ではどうですか。",
+        "wg": [
+          "そして・～で",
+          "定・行",
+          "定・第一"
+        ],
+        "gloss": "そして・～で / 定・行 / 定・第一",
+        "memo": "元の行に戻ります。",
+        "note": "直前の問いを繰り返さず、比較先だけを言います。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "هناك مش باينة.",
+        "lat": "hināk miš bāyna.",
+        "ja": "そちらでは見えません。",
+        "wg": [
+          "そこでは",
+          "否定",
+          "見えている・女単"
+        ],
+        "gloss": "そこでは / 否定 / 見えている・女単",
+        "memo": "見えない部分は空欄にします。",
+        "note": "bāyna は女性名詞 nuʔṭa を受けます。点が存在しないという判断は含みません。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني نفس الحرف؟",
+        "lat": "yaʕni nafs il-ḥarf?",
+        "ja": "つまり、同じ文字でしょうか。",
+        "wg": [
+          "つまり",
+          "同じ",
+          "定・文字"
+        ],
+        "gloss": "つまり / 同じ / 定・文字",
+        "memo": "形から文字の判断に進めるか確認。",
+        "note": "šakl を ḥarf に替えて、同定までできるかを尋ねます。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "مش أكيد. نسيبها دلوقتي.",
+        "lat": "miš akīd. nisībha dilwaʔti.",
+        "ja": "確かではありません。今は保留にしましょう。",
+        "wg": [
+          "否定",
+          "確実",
+          "残す・私たち・それを女単",
+          "今"
+        ],
+        "gloss": "否定 / 確実 / 残す・私たち・それを女単 / 今",
+        "memo": "読みの欄には鉛筆を置きません。",
+        "note": "ここでは読みの判断をいったん保留するという提案です。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "別の行の閲覧をお願いする。",
+        "tip": "指を隣の行へ。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "同じ台帳の下の行だと伝える。",
+        "tip": "一段下を指します。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "形は同じか尋ねる。",
+        "tip": "二つの輪郭を指で重ねます。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "点が上か下か二択で尋ねる。",
+        "tip": "上で声を上げ、下で下げます。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "一行目の場合を聞き直す。",
+        "tip": "元の行に戻ります。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "文字の同定までできるか確かめる。",
+        "tip": "形から文字の判断に進めるか確認。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 2,
+        "question": "どこを見るように頼みましたか。",
+        "answers": [
+          "下の行",
+          "別の台帳",
+          "上の欄外"
+        ],
+        "correct": 0,
+        "why": "illi taḥt が下の行を指します。"
+      },
+      {
+        "n": 7,
+        "question": "下の行で見える点はどこですか。",
+        "answers": [
+          "文字の下",
+          "文字の上",
+          "行の末尾"
+        ],
+        "correct": 1,
+        "why": "fōʔ il-ḥarf は文字の上。行の位置と区別しましょう。"
+      },
+      {
+        "n": 9,
+        "question": "一行目の点について分かったことは？",
+        "answers": [
+          "点が元からない",
+          "下に点がある",
+          "点を視認できない"
+        ],
+        "correct": 2,
+        "why": "miš bāyna は見えないという観察です。原資料の点の有無は未確定です。"
+      }
+    ]
   }
 ]
