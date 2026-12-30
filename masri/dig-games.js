@@ -207,7 +207,7 @@ const DigGames=(()=>{
   return `<aside class="dg-entry" aria-label="考古学の学習">
    <span class="dg-sample" aria-hidden="true"></span>
    <div><strong>考古学のことば</strong><p>遺構・土器・測量・保存修復</p></div>
-   <div class="line">${link('words/12','絵と音声で64語','outline')}${link('vocab/dig','考古学ゲーム '+ic('play',13),'primary')}</div>
+   <div class="line">${link('vocab/field','発掘の実践会話','primary')}${link('words/12','絵と音声で64語','outline')}${link('vocab/dig','考古学ゲーム '+ic('play',13),'outline')}</div>
   </aside>`
  }
  return {render,click,banner}

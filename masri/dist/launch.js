@@ -4,9 +4,9 @@
  const entries=[...document.getElementById('modules').content.querySelectorAll('script')];
  const names=new Map(entries.map(s=>[s.getAttribute('src').split(/[.?]/)[0],s.getAttribute('src')]));
  const full=['content','gender-data','cairo-index','audio-index'];
- const field=['field-review'],extra=['world-cpu','world-gl','picture-art','pictures'];
+ const field=['field-review','field-practice'],extra=['world-cpu','world-gl','picture-art','pictures'];
  const compact=['start-data','start-packs'];
- const lite=()=>/^#?(?:$|(?:home|words|grammar|levels|vocab|morph|forms|plurals|verbs|train)(?:\/|$))/.test(location.hash);
+ const lite=()=>!/^#vocab\/field(?:\/|$)/.test(location.hash)&&/^#?(?:$|(?:home|words|grammar|levels|vocab|morph|forms|plurals|verbs|train)(?:\/|$))/.test(location.hash);
  const cache=new Map();
  function load(key){
   if(!names.has(key))return Promise.resolve();
