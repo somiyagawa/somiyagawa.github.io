@@ -490,3 +490,7 @@ html.letter-map-on{--voice-dock-height:202px}
 /* Every role-play scene carries a lightweight, self-contained illustration. */
 .sceneIllustration{display:flex;align-items:center;gap:8px;flex:0 0 auto;margin-bottom:2px}.sceneIllustration svg{width:118px;height:auto;display:block;border-radius:12px;box-shadow:0 1px 5px #17373520}.sceneIllustration small{max-width:6.5em;color:#343f36;font-size:.76rem;font-weight:700;line-height:1.35}
 @media(max-width:580px){.partner{flex-wrap:wrap}.sceneIllustration{width:100%;justify-content:flex-start}.sceneIllustration svg{width:135px}.sceneIllustration small{max-width:none}}
+.digMain .sceneIllustration{float:right;margin:0 0 6px 12px;width:auto}
+.digMain .sceneIllustration svg{width:95px;box-shadow:none}
+.digMain .sceneIllustration small{display:none}
+@media(max-width:580px){.digMain .sceneIllustration svg{width:76px}}

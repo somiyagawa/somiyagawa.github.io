@@ -3285,4 +3285,37 @@
    '<h4>三つの指で進行を覚える</h4><p>一本目を先に読む人、二本目を一行ごとの停止、三本目を録音の許可に対応させます。ノビーン語の語形・声調・実在の発話は推測せず、確認できた部分と未確認部分を分けて残します。</p>'+build317(4,8,practice372)+
    '<p><a href="https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html">東外大｜依頼と許可</a>　<a href="https://yaanieh.com/word/tiḥibb/">Yaani Eh｜希望する</a>　<a class="textbtn" href="#lesson/10/257">前課の再提示を復習</a>　<a class="textbtn" href="#lesson/10/261">読み合わせの４問</a></p></details>';
 
+  // 373
+  const practice373=[
+   {"ar":"إحنا رايحين على وسط البلد؟","lat":"iḥna rāyḥīn ʕala wasaṭ il-balad?","ja":"私たちは市街中心へ行く予定ですか。","wg":["私たち","行く・私たち","～へ","中心・定","町"]},
+   {"ar":"وبعد الزيارة هنرجع للفندق؟","lat":"wi-baʕd iz-ziyāra hanirgaʕ lil-funduʔ?","ja":"訪問の後はホテルへ戻りますか。","wg":["そして・後","定・訪問","未来・戻る・私たち","～へ＝定・ホテル"]},
+   {"ar":"لو المكان مختلف، نستنى ونراجع؟","lat":"law il-makān muḫtalif, nistanna wi-nirāgiʕ?","ja":"場所が違うなら、待って確認し直しますか。","wg":["もし","定・場所","違う・男単","待つ・私たち","そして・確認し直す・私たち"]},
+   {"ar":"هنوصل الساعة كام تقريبًا؟","lat":"hanūṣal is-sāʕa kām taqrīban?","ja":"だいたい何時に着く予定ですか。","wg":["未来・着く・私たち","定・時刻","いくつ","だいたい"]},
+   {"ar":"على حسب الطريق والزحمة.","lat":"ʕala ḥasab iṭ-ṭarīʔ wiz-zaḥma.","ja":"道と渋滞次第です。","wg":["～に応じて","～次第で","定・道","そして・定・渋滞"]},
+   {"ar":"خلّينا نتأكد من المكان الأول.","lat":"ḫallīna nitʔakkid min il-makān il-awwal.","ja":"まず場所を確認しましょう。","wg":["させる・私たちを","確認する・私たち","から","定・場所","定・最初"]},
+   {"ar":"لو كله تمام، نتحرك.","lat":"law kullu tamām, nitaḥarrak.","ja":"すべて大丈夫なら、出発しましょう。","wg":["もし","すべて","了解","動く・私たち"]},
+   {"ar":"شكرًا، كده الصورة واضحة.","lat":"šukran, kida iṣ-ṣūra wāḍḥa.","ja":"ありがとう、これで状況がはっきりしました。","wg":["ありがとう","このように","定・画像／状況","鮮明な・女単"]}
+  ];
+  lessons[334].tip+='</p><details class="detail" open><summary>乗る前の三段階｜行き先・帰り・確認</summary><p>旅行105で車を見つけた後、乗り込む前に行き先と帰りの宿を復唱します。違えば待って確認し、道と渋滞次第の到着時刻も聞きます。以下は教材用の架空場面で、実際の配車・料金・道路・安全性を示しません。</p>'+
+   choose322(334,0,'最初に確認する行き先は？',[['市街中心','正解。wasaṭ il-balad が市街中心です。'],['空港','空港はこの会話に出ていません。']])+
+   quiz(334,2,'訪問の後はどこへ戻りますか。','hanirgaʕ lil-funduʔ でホテルへ戻る予定です。')+
+   choose322(334,4,'場所が違えばどうしますか。',[['すぐ出発する','muḫtalif ならまだ出発せず確認します。'],['待って確認し直す','正解。law と nistanna wi-nirāgiʕ を使います。']])+
+   '<h4>行き先・帰り先・確認の三拍子</h4><p>前方を指して行き先、背中側を指してホテル、手のひらを止めて nistanna。確認が済んだら nitaḥarrak と言います。標準アラビア語への自動切替はありません。</p>'+build317(0,4,practice373)+
+   '<p><a href="https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html">東外大｜可能・依頼</a>　<a href="https://yaanieh.com/word/markaz/">Yaani Eh｜中心</a>　<a href="https://yaanieh.com/word/nizil/">Yaani Eh｜降りる</a>　<a class="textbtn" href="#lesson/333/0">旅行105で迎えの車を探す</a></p></details><p><a class="textbtn" href="#travellisten/334">聞き取り３問</a>　<a class="textbtn" href="#talk/328">運転手と６往復</a>　<a class="textbtn" href="#lesson/330/0">旅行104から復習</a>';
+  lessons[333].tip+='</p><p><a class="textbtn" href="#lesson/334/0">旅行106で乗る前に行き先を確認する</a>';
+  const recall375=(i,ids)=>ids.map(j=>'<details class="detail"><summary>'+lessons[i].cards[j].ja+'</summary>'+speakBack(lessons[i].cards[j])+'<p>'+lessons[i].cards[j].note+'</p></details>').join('');
+  lessons[10].tip+='</p><details class="detail" open><summary>要点メモ｜どの行を、誰に？</summary><p>読み合わせ後の架空の相談です。協力者役と調査者役はカイロ口語で話します。ノビーン語の回答や声調は補いません。まず要約を作る許可を取り、次に送信先を確認します。録音と公開には別の同意が必要です。</p>'+
+   quiz(10,464,'書き始める前に何を尋ねましたか。','要約を作る許可です。送信についてはまだ聞いていません。')+
+   choose322(10,465,'どこまで書きますか。',[['全部','bass の直前を聞きましょう。'],['この行だけ','正解。is-saṭr da で範囲を一行に絞ります。']])+
+   choose322(10,467,'誰に送ってよいですか。',[['第三者には送らない','正解。協力者の言う inta は聞き手の調査者です。'],['共同研究者にも送れる','冒頭の laʔ と最後の bass に注意しましょう。']])+
+   quiz(10,469,'二行目は今どうしますか。','そのままにします。消去も、推測で補うことも求められていません。')+
+   '<h4>行 → 人 → 次回</h4><p>一行をなぞり、自分を指し、次のページをめくります。bass の前を聞いて、行を絞るのか人を絞るのか答えましょう。下の日本語を声に出して訳し、開いて答え合わせをします。</p>'+recall375(10,[464,466,468,470])+
+   '<p><a href="https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html">東外大｜可能・依頼</a>　<a href="https://yaanieh.com/word/baat/">送る</a>　<a href="https://yaanieh.com/word/bass/">だけ</a>　<a class="textbtn" href="#lesson/10/265">音読を止める・続ける</a>　<a class="textbtn" href="#lesson/10/464">要点メモの４往復</a></p></details>';
+  lessons[331].tip+='</p><p><a class="textbtn" href="#lesson/335/0">訪問118で別の写真を頼む</a>';
+  lessons[335].tip+='</p><details open class="detail"><summary>画面の外？　画面の中でも不鮮明？</summary>'+
+   '<svg viewBox="0 0 340 116" role="img" aria-label="模式図。左は上端が切れ、右は全体が写っても字の上がぼやけている。"><defs><filter id="soft375"><feGaussianBlur stdDeviation="3.5"/></filter></defs><rect width="340" height="116" fill="#e7efea" rx="12"/><path fill="#fff6db" d="M18 26h133v67H18zM189 8h133v85H189z"/><path stroke="#947050" stroke-width="3" d="M27 60h115M27 76h93M198 60h115M198 76h93"/><path fill="none" stroke="#174e50" stroke-width="4" d="M68 28q2 26 35 9l-2-10M239 28q2 26 35 9l-2-10"/><path stroke="#c35835" stroke-dasharray="5 4" stroke-width="3" d="M12 25h145"/><ellipse cx="260" cy="20" rx="14" ry="5" fill="#97896b" filter="url(#soft375)"/><g font-size="12" fill="#174e50" text-anchor="middle"><text x="85" y="110">上端が切れている</text><text x="255" y="110">全体が写っている</text></g></svg>'+
+   '<p>指で上端を隠して maʔṭūʕa、外して bāyna。字の輪郭が見えても点が不鮮明なら miš wāḍḥa。判読を保留します。図は位置関係だけを示します。</p>'+
+   choose322(335,5,'この返答が保証するのは？',[['上から下まで見える','正解。min fōʔ li-taḥt は範囲を表します。'],['点の有無が分かる','解像度についてはまだ聞いていません。']])+
+   '<h4>別画像を依頼して、読みを保留する</h4>'+recall375(335,[0,4,6,10])+
+   '<p><a class="textbtn" href="#copticlisten/335">聞き取り３問</a>　<a class="textbtn" href="#talk/329">担当者と６往復</a>　<a class="textbtn" href="#lesson/331/0">訪問117の凡例に戻る</a></p></details>';
 })();

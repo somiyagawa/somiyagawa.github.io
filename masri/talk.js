@@ -34,10 +34,23 @@ const Talk=(()=>{
  const digging=()=>pool[at].series==='dig';
  const travelling=()=>pool[at].series==='travel';
  const person=()=>digging()||travelling()?pool[at].partner:church()?(pool[at].partner||'教会の案内役'):'ハサンさん';
+ function sceneIllustration(series=seriesKey(pool[at]),lesson=pool[at]?.lesson){
+  const ledger=lesson===335;
+  const kind=series==='dig'?'発掘資料':series==='coptic'?'教会・修道院':series==='travel'?'旅行':'ノビーン語調査';
+  const label=ledger?'台帳の上端と点':series==='dig'?'紙片とルーペ':series==='coptic'?'入口と十字架':series==='travel'?'道標と車':'録音と聞き取り';
+  const shapes=series==='dig'
+   ?'<path d="M19 31 44 18l35 10-7 29-39 7Z" fill="#c7925d"/><path d="M29 35h34M25 45h36M24 55h26" stroke="#754625" stroke-width="3" stroke-linecap="round"/><circle cx="83" cy="38" r="14" fill="none" stroke="#17635f" stroke-width="4"/><path d="m93 49 13 13" stroke="#17635f" stroke-width="4" stroke-linecap="round"/>'
+   :series==='travel'
+    ?'<path d="M17 54h88l-8-27H25Z" fill="#dbe9e5" stroke="#17635f" stroke-width="3"/><path d="M31 54V34h18v20m12 0V34h18v20" fill="#f3c875" stroke="#17635f" stroke-width="3"/><circle cx="31" cy="61" r="8" fill="#273f45"/><circle cx="89" cy="61" r="8" fill="#273f45"/><path d="M118 20v48M118 22h22l-11 14h11l-11 14" stroke="#9d4829" stroke-width="4" fill="none" stroke-linejoin="round"/>'
+    :'<rect x="18" y="28" width="73" height="39" rx="8" fill="#d8eee9" stroke="#17635f" stroke-width="3"/><path d="M32 42h45M32 52h29" stroke="#17635f" stroke-width="3" stroke-linecap="round"/><circle cx="111" cy="42" r="13" fill="#f3c875" stroke="#9d4829" stroke-width="3"/><path d="M111 55v15M99 70h24M103 31l8-8 8 8" stroke="#9d4829" stroke-width="3" stroke-linecap="round"/>';
+  const churchShape='<path d="M20 65V29h70v36" fill="#f6dfb7" stroke="#7d5130" stroke-width="3"/><path d="M14 29h82L55 10Z" fill="#cf7650" stroke="#7d5130" stroke-width="3"/><path d="M55 14v23M45 25h20" stroke="#fffaf1" stroke-width="4" stroke-linecap="round"/><rect x="45" y="45" width="20" height="20" rx="2" fill="#b87345"/>';
+  const body=ledger?'<path d="M28 9h81v53H28z" fill="#fff" stroke="#a97045" stroke-width="2"/><path d="M36 21h66M36 34h43M36 48h52" stroke="#a97045" stroke-width="3"/><circle cx="96" cy="33" r="22" fill="#e3f3ea" stroke="#17635f" stroke-width="4"/><path d="M113 48l15 14M84 32q3 14 22 4" fill="none" stroke="#17635f" stroke-width="5" stroke-linecap="round"/><circle cx="97" cy="24" r="3" fill="#b95135"/>':series==='coptic'?churchShape:shapes;
+  return `<div class="sceneIllustration" role="img" aria-label="${kind}のスキット図解：${label}"><svg viewBox="0 0 150 82" aria-hidden="true"><rect width="150" height="82" rx="12" fill="#fff4df"/>${body}<text x="75" y="77" text-anchor="middle" font-size="9" fill="#173e47">${label}</text></svg><small>${kind}の場面図</small></div>`;
+ }
  function portrait(){
-  if(digging())return `<div class="partner"><div><b>${person()}</b><small>発掘チームの同僚役・架空の人物</small></div></div>`;
-  if(church()||travelling())return `<div class="partner"><div><b>${person()}</b><small>教材用の架空の人物</small></div></div>`;
-  return `<div class="partner"><img src="assets/hassan.webp" width="74" height="74" alt="協力者役のイラスト"><div><b>ハサンさん</b><small>ノビーン語話者役・架空の人物</small></div></div>`
+  if(digging())return `<div class="partner">${sceneIllustration()}<div><b>${person()}</b><small>発掘チームの同僚役・架空の人物</small></div></div>`;
+  if(church()||travelling())return `<div class="partner">${sceneIllustration()}<div><b>${person()}</b><small>教材用の架空の人物</small></div></div>`;
+  return `<div class="partner">${sceneIllustration()}<img src="assets/hassan.webp" width="74" height="74" alt="協力者役のイラスト"><div><b>ハサンさん</b><small>ノビーン語話者役・架空の人物</small></div></div>`
  }
  function start(i){
   at=i;pos=0;branch=0;done=false;history=[];phase='ask';via='';heard='';
@@ -212,7 +225,7 @@ const Talk=(()=>{
  document.addEventListener('click',handle);
  document.addEventListener('submit',e=>{if(e.target.id==='utterance'){e.preventDefault();if(ready())evaluate([$('#whatISaid').value.trim()],'type')}});
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&page==='talk'){if(rec){leave();micButton(false);$('#response').textContent='聞き取りを中止しました。'}stopRec();stop()}});
- return {start,leave,ready,closeTo,data,sceneOptions,seriesKey,refreshGender:()=>{
+ return {sceneIllustration,start,leave,ready,closeTo,data,sceneOptions,seriesKey,refreshGender:()=>{
   if(done)return;
   const t=turn(),prompt=$('#promptScript');
   if(prompt)prompt.innerHTML=script(data(t.ask))+pron(data(t.ask))+compare(data(t.ask));
