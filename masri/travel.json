@@ -36895,5 +36895,49 @@
       {"n":7,"question":"何を予約してもよいか尋ねていますか。","answers":["別の日の本","タクシー","ホテルの部屋"],"correct":0,"why":"aḥgizu li-yōm tāni で別の日の予約を尋ねています。"},
       {"n":11,"question":"いつ返事すると言っていますか。","answers":["見直しの後","今すぐ","昨日"],"correct":0,"why":"baʕd il-murāgaʕa で見直しの後に返事すると言います。"}
     ]
+  },
+  {
+    "series":"travel",
+    "title":"ワディ・ナトルーン｜修道院を出る前に帰りの交通と連絡先を確認する",
+    "goal":"修道院を出る前に帰りの乗り場、出発時刻の尋ね方、運転手への連絡方法、所要時間を確認する。",
+    "pattern":"mawʔaf ／ rugūʕ ／ ʕarabiyya ／ bawwāba ／ sāʔa ／ raʔm ／ sawwāʔ ／ sigill ／ mišwār ／ waqt",
+    "tip":"旅行117の続き。ワディ・ナトルーンを想定した教材用の架空会話で、帰りの交通と連絡方法を確認します。実在の便・時刻・料金・安全条件は断定しません。",
+    "partner":"修道院の案内係（架空・男性）",
+    "scene":"旅行118｜修道院を出る前に帰りの交通と連絡先を確認する",
+    "focus":"mawʔaf（乗り場）・rugūʕ（帰り）・ʕarabiyya（車）・bawwāba（門）・sāʕa（時間）・raʔm（番号）・sawwāʔ（運転手）・sigill（記録簿）・mišwār（移動）・waqt（時間）",
+    "sources":[
+      ["https://yaanieh.com/topic/transportation/","Yaani Eh｜交通語彙（乗り場・帰り・車）"],
+      ["https://yaanieh.com/topic/work/","Yaani Eh｜仕事・連絡語彙（番号・記録）"],
+      ["https://yaanieh.com/topic/verbs/","Yaani Eh｜動詞一覧（ragaʕ・kallim・ḥafaẓ など）"],
+      ["https://yaanieh.com/word/mawqif/","Yaani Eh｜mawʔaf「乗り場・停車地」"],
+      ["https://coelang.tufs.ac.jp/modules/ar-eg/dmod/index.php?l=e","東京外国語大学｜エジプト・アラビア語の交通・依頼表現"]
+    ],
+    "cards":[
+      {"ar":"ممكن أسأل عن موقف الرجوع؟","lat":"mumkin ʔasʔal ʕan mawʔaf ir-rugūʕ?","ja":"帰りの乗り場について尋ねてもよいですか。","wg":["mumkin 〜してよい","ʔasʔal 尋ねる・私","ʕan 〜について","mawʔaf 乗り場","ir-rugūʕ DEF・帰り"],"gloss":"〜してよい / 尋ねる・私 / 〜について / 乗り場 / DEF・帰り","memo":"門から帰りの乗り場へ矢印を引きます。","note":"帰りの交通を尋ねる教材用の架空会話です。","protagonist":"male","speaker":"researcher"},
+      {"ar":"أيوه، الموقف عند البوابة.","lat":"aywa, il-mawʔaf ʕand il-bawwāba.","ja":"はい、乗り場は門のところです。","wg":["aywa はい","il-mawʔaf DEF・乗り場","ʕand 〜のところに","il-bawwāba DEF・門"],"gloss":"はい / DEF・乗り場 / 〜のところに / DEF・門","memo":"門の絵の横に乗り場カードを置きます。","note":"場所を示す教材用の返答で、実在の門を示しません。","protagonist":"male","speaker":"clerk"},
+      {"ar":"العربية بترجع الفندق إمتى؟","lat":"il-ʕarabiyya bitirgaʕ il-funduʔ imta?","ja":"車はいつホテルへ戻りますか。","wg":["il-ʕarabiyya DEF・車","bitirgaʕ 戻る・3女単・現在","il-funduʔ DEF・ホテル","imta いつ"],"gloss":"DEF・車 / 戻る・3女単・現在 / DEF・ホテル / いつ","memo":"車の矢印をホテルの絵へ向けます。","note":"教材用の質問で、実在の便や時刻を示しません。","protagonist":"male","speaker":"researcher"},
+      {"ar":"العربية بترجع بعد ساعة.","lat":"il-ʕarabiyya bitirgaʕ baʕd sāʕa.","ja":"車は1時間後に戻ります。","wg":["il-ʕarabiyya DEF・車","bitirgaʕ 戻る・3女単・現在","baʕd 後に","sāʕa 1時間"],"gloss":"DEF・車 / 戻る・3女単・現在 / 後に / 1時間","memo":"時計の針を1時間先へ動かします。","note":"時刻は教材用の架空例です。","protagonist":"male","speaker":"clerk"},
+      {"ar":"ممكن رقم السواق؟","lat":"mumkin raʔm is-sawwāʔ?","ja":"運転手の番号を教えてもらえますか。","wg":["mumkin 〜してよい","raʔm 番号","is-sawwāʔ DEF・運転手"],"gloss":"〜してよい / 番号 / DEF・運転手","memo":"運転手カードに電話番号の欄を付けます。","note":"連絡先を尋ねる教材用の作例です。実在の番号は扱いません。","protagonist":"male","speaker":"researcher"},
+      {"ar":"اكتب الرقم في السجل.","lat":"uktub ir-raʔm fi is-sigill.","ja":"その番号を記録簿に書いてください。","wg":["uktub 書け・男","ir-raʔm DEF・番号","fi 〜に","is-sigill DEF・記録簿"],"gloss":"書け・男 / DEF・番号 / 〜に / DEF・記録簿","memo":"番号を記録簿の欄に写します。","note":"教材用の記録手順です。","protagonist":"male","speaker":"clerk"},
+      {"ar":"لو اتأخرت، أكلم مين؟","lat":"law itʔaḫḫart, akallim mīn?","ja":"遅れたら、誰に連絡しますか。","wg":["law もし","itʔaḫḫart 遅れる・私","akallim 連絡する・私","mīn 誰"],"gloss":"もし / 遅れる・私 / 連絡する・私 / 誰","memo":"遅れた場合の矢印を案内係へ向けます。","note":"連絡方法を尋ねる教材用の作例です。","protagonist":"male","speaker":"researcher"},
+      {"ar":"كلم الموظف عند البوابة.","lat":"kallim il-muwaẓẓaf ʕand il-bawwāba.","ja":"門のところの係員に連絡してください。","wg":["kallim 連絡しろ・男","il-muwaẓẓaf DEF・係員","ʕand 〜のところに","il-bawwāba DEF・門"],"gloss":"連絡しろ・男 / DEF・係員 / 〜のところに / DEF・門","memo":"門の係員カードを連絡先の欄に置きます。","note":"教材用の案内で、実在施設の担当者を示しません。","protagonist":"male","speaker":"clerk"},
+      {"ar":"المشوار بياخد وقت قد إيه؟","lat":"il-mišwār biyāḫud waqt ʔadd ēh?","ja":"移動にはどのくらい時間がかかりますか。","wg":["il-mišwār DEF・移動","biyāḫud 取る・3男単・現在","waqt 時間","ʔadd どのくらい","ēh 何"],"gloss":"DEF・移動 / 取る・3男単・現在 / 時間 / どのくらい / 何","memo":"道の長さを時計と道の絵で結びます。","note":"所要時間を尋ねる教材用の質問です。","protagonist":"male","speaker":"researcher"},
+      {"ar":"حوالي نص ساعة.","lat":"ḥawāli nuṣṣ sāʕa.","ja":"30分ほどです。","wg":["ḥawāli 約・およそ","nuṣṣ 半分・30分","sāʕa 時間"],"gloss":"約・およそ / 半分・30分 / 時間","memo":"時計の半分を色付けして覚えます。","note":"所要時間は教材用の架空例です。","protagonist":"male","speaker":"clerk"},
+      {"ar":"تمام، هاحتفظ بالرقم.","lat":"tamām, haḥtifiz bir-raʔm.","ja":"わかりました。番号を控えておきます。","wg":["tamām よし・了解","haḥtifiz 保存する・私・未来","bir-raʔm DEF・番号を"],"gloss":"よし・了解 / 保存する・私・未来 / DEF・番号を","memo":"番号カードを研究ノートのポケットに入れます。","note":"教材用の締めくくりです。","protagonist":"male","speaker":"researcher"},
+      {"ar":"شكراً، هرجع قبل المغرب.","lat":"šukran, harggaʕ ʔabl il-maġrib.","ja":"ありがとうございます。日没前に戻ります。","wg":["šukran ありがとう","harggaʕ 戻る・私・未来","ʔabl 前に","il-maġrib DEF・日没"],"gloss":"ありがとう / 戻る・私・未来 / 前に / DEF・日没","memo":"帰りの矢印を日没の絵の前で止めます。","note":"教材用の架空会話です。実際の安全条件や時刻を断定しません。","protagonist":"male","speaker":"researcher"}
+    ],
+    "turns":[
+      {"ask":0,"reply":1,"cue":"帰りの乗り場を尋ね、門のところだと聞く。","tip":"mawʔaf と ir-rugūʕ を帰りの矢印で覚えます。"},
+      {"ask":2,"reply":3,"cue":"車がいつ戻るか尋ね、1時間後だと確認する。","tip":"bitirgaʕ と baʕd sāʕa を時計で結びます。"},
+      {"ask":4,"reply":5,"cue":"運転手の番号を尋ね、記録簿に書いてもらう。","tip":"raʔm と sigill を一つの欄に置きます。"},
+      {"ask":6,"reply":7,"cue":"遅れたときの連絡先を尋ね、門の係員に連絡すると聞く。","tip":"itʔaḫḫart と kallim を遅延カードで復唱します。"},
+      {"ask":8,"reply":9,"cue":"所要時間を尋ね、30分ほどだと確認する。","tip":"mišwār・waqt・nuṣṣ を時計の絵にまとめます。"},
+      {"ask":10,"reply":11,"cue":"番号を控え、日没前に戻ると伝えて会話を終える。","tip":"番号・帰り・日没の三段階で復習します。"}
+    ],
+    "listen":[
+      {"n":2,"question":"車はいつ戻りますか。","answers":["1時間後","昨日","来週"],"correct":0,"why":"bitirgaʕ baʕd sāʕa で1時間後に戻ると答えています。"},
+      {"n":6,"question":"遅れたら誰に連絡しますか。","answers":["門の係員","運転手の友人","ホテルの料理人"],"correct":0,"why":"kallim il-muwaẓẓaf ʕand il-bawwāba で門の係員に連絡します。"},
+      {"n":11,"question":"いつ戻ると言っていますか。","answers":["日没前","深夜","明日の朝"],"correct":0,"why":"harggaʕ ʔabl il-maġrib で日没前に戻ると言います。"}
+    ]
   }
 ]
