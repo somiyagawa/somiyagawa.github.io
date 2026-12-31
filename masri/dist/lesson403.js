@@ -1,0 +1,12 @@
+// Masri v403 overlay: a small public supplement for the dual/plural relative-pronoun lesson.
+// It is independently authored; no external text, image, or audio is copied.
+(()=>{
+  const lesson={title:'フスハー：双数・複数の関係代名詞と格',pattern:'先行詞 ＋ اللذان／اللذين・الذين ＋ 関係節 ／ カイロ口語 illi',explanation:'フスハーでは男性双数の関係代名詞が主格 اللذان、対格・属格 اللذين となり、男性人称複数は الذين です。女性双数は اللتان／اللتين、女性複数は اللاتي／اللائي。カイロ口語の作例は illi にまとめ、音声はカイロ口語のみです。',hook:'二人を主役として指す名札は ـان、二人に会った・二人を見たときの名札は ـين。会話では illi にまとめます。',examples:[
+    {ar:'قابلت الباحثين اللي اتكرّموا في المؤتمر.',lat:'ʔābalt il-bāḥteyn illi itkarramu fi il-muʔtamar.',ja:'学会で表彰された二人の研究者に会いました。',gloss:'ʔābalt 会った・私 ｜ il-bāḥteyn 二人の研究者・対格 ｜ illi 関係標識 ｜ itkarramu 表彰された・複数 ｜ fi で ｜ il-muʔtamar 学会',wg:['会った・私','二人の研究者・対格','関係標識','表彰された・複数','で','学会']},
+    {ar:'راجعت الورقتين اللي اتصوّروا امبارح.',lat:'rāgaʕt il-waraʔteyn illi itṣawwaru embāreḥ.',ja:'昨日撮影された二枚の紙を見直しました。',gloss:'rāgaʕt 見直した・私 ｜ il-waraʔteyn 二枚の紙・対格 ｜ illi 関係標識 ｜ itṣawwaru 撮影された・複数 ｜ embāreḥ 昨日',wg:['見直した・私','二枚の紙・対格','関係標識','撮影された・複数','昨日']},
+    {ar:'سلّمت على المدرّستين اللي اتعيّنوا جديد.',lat:'sallamt ʕala il-mudarris-teyn illi itʕayynu gidīd.',ja:'新しく採用された二人の女性教師に挨拶しました。',gloss:'sallamt 挨拶した・私 ｜ ʕala に ｜ il-mudarris-teyn 二人の女性教師・前置詞後 ｜ illi 関係標識 ｜ itʕayynu 採用された・複数 ｜ gidīd 新しく',wg:['挨拶した・私','に','二人の女性教師・前置詞後','関係標識','採用された・複数','新しく']}
+  ],drill:{ja:'フスハーの説明で男性双数を主格・対格／属格に分け、カイロ口語の illi へ言い換えます。',tokens:['الباحثَيْنِ','اللذَيْنِ','كُرِّما','في','المؤتمرِ'],lat:'al-bāḥithayni alladhayni kurrimā fī al-muʔtamar.',why:'フスハーの男性双数は主格なら الباحثان اللذان、目的語・前置詞後なら الباحثين اللذين。会話では il-bāḥteyn illi itkarramu とし、illi は格で変化しません。',wg:['二人の研究者・対格','二人・関係代名詞・対格','表彰された・二人','で','学会・属格']}};
+  const audio={'ʔābalt il-bāḥteyn illi itkarramu fi il-muʔtamar.':['45315e08dc61e5c3','24e292c313e6712a'],'rāgaʕt il-waraʔteyn illi itṣawwaru embāreḥ.':['ea477bb3c9321f50','71424e0a848bcd2e'],'sallamt ʕala il-mudarris-teyn illi itʕayynu gidīd.':['f1cf71549245ac3b','bacb32d2845be618']};
+  const apply=()=>{if(typeof DATA==='undefined'||!Array.isArray(DATA.grammar))return false;if(!DATA.grammar.some(x=>x.title===lesson.title)) DATA.grammar.push(lesson);const p=DATA.pathways?.find(x=>x.id==='advanced');const u=p?.units?.at(-1);if(u)u.lessons=Math.max(u.lessons||0,8);if(typeof window!=='undefined'&&window.CairoAudio) for(const [k,v] of Object.entries(audio)) window.CairoAudio[k]=v;return true};
+  if(!apply()&&typeof setInterval==='function'){const t=setInterval(()=>{if(apply())clearInterval(t)},50);setTimeout(()=>clearInterval(t),10000)}
+})();
