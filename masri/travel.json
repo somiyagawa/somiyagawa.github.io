@@ -29651,928 +29651,928 @@
       }
     ]
   },
-{
-  "series": "travel",
-  "title": "ハルガダ｜迎車の確定連絡を受け、日時と乗車場所を復唱する",
-  "goal": "配車担当者の確認を聞き、旧９時・新しい木曜午前10時・ホテルの通り側を別々に復唱し、連絡を終える。",
-  "pattern": "itʔakkadtu / itʔakkadna（完了形）／ 新 badal 旧 ／ 時刻＋ṣ-ṣubḥ ／ mumkin＋裸の非過去形",
-  "tip": "旅行91の続き。架空の宿の配車担当者から変更の連絡が来た。代表者は男性、担当者は男性で配車チームを代表する。日時の変更は昨日運転手と照合した設定。旧予約の９時に上書きせず、木曜午前10時を新欄に、ホテルの通り側を場所欄に記す。住所共有の依頼への了承は送付済みを意味しない。実在の交通便、施設の条件、料金・安全性は示さない。カイロ口語の教材用会話で、地域方言やノビーン語ではない。",
-  "partner": "宿の配車担当者（架空・男性）",
-  "scene": "旅行92｜ハルガダ・迎車の確定と復唱",
-  "focus": "itʔakkadtu（皆さんが確認した）・itʔakkadna（私たちが確認した）・imbāriḥ（昨日）・badal（〜の代わりに）・mīʕād（予約時刻）・gidīd（新しい）・ṣubḥ（朝）・arkab（私が乗る）・ʔuddām（前）・nāḥyit（〜側）・ibʕat（送って）・māši（了解）",
-  "sources": [
-    [
-      "https://coelang.tufs.ac.jp/modules/ar-eg/dmod/index.php?l=e",
-      "東京外国語大学｜時刻を尋ねる・依頼する・別れの挨拶"
+  {
+    "series": "travel",
+    "title": "ハルガダ｜迎車の確定連絡を受け、日時と乗車場所を復唱する",
+    "goal": "配車担当者の確認を聞き、旧９時・新しい木曜午前10時・ホテルの通り側を別々に復唱し、連絡を終える。",
+    "pattern": "itʔakkadtu / itʔakkadna（完了形）／ 新 badal 旧 ／ 時刻＋ṣ-ṣubḥ ／ mumkin＋裸の非過去形",
+    "tip": "旅行91の続き。架空の宿の配車担当者から変更の連絡が来た。代表者は男性、担当者は男性で配車チームを代表する。日時の変更は昨日運転手と照合した設定。旧予約の９時に上書きせず、木曜午前10時を新欄に、ホテルの通り側を場所欄に記す。住所共有の依頼への了承は送付済みを意味しない。実在の交通便、施設の条件、料金・安全性は示さない。カイロ口語の教材用会話で、地域方言やノビーン語ではない。",
+    "partner": "宿の配車担当者（架空・男性）",
+    "scene": "旅行92｜ハルガダ・迎車の確定と復唱",
+    "focus": "itʔakkadtu（皆さんが確認した）・itʔakkadna（私たちが確認した）・imbāriḥ（昨日）・badal（〜の代わりに）・mīʕād（予約時刻）・gidīd（新しい）・ṣubḥ（朝）・arkab（私が乗る）・ʔuddām（前）・nāḥyit（〜側）・ibʕat（送って）・māši（了解）",
+    "sources": [
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/dmod/index.php?l=e",
+        "東京外国語大学｜時刻を尋ねる・依頼する・別れの挨拶"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/card/052.html",
+        "東京外国語大学｜未来形"
+      ],
+      [
+        "https://yaanieh.com/word/itakkid/",
+        "Yaani Eh｜確認する・人称活用"
+      ],
+      [
+        "https://yaanieh.com/word/miad/",
+        "Yaani Eh｜予約日時"
+      ],
+      [
+        "https://yaanieh.com/word/badal-instead-of/",
+        "Yaani Eh｜～の代わりに"
+      ],
+      [
+        "https://yaanieh.com/word/nafs/",
+        "Yaani Eh｜同じ"
+      ],
+      [
+        "https://yaanieh.com/word/makan/",
+        "Yaani Eh｜場所"
+      ],
+      [
+        "https://yaanieh.com/word/baat/",
+        "Yaani Eh｜送る・命令形"
+      ]
     ],
-    [
-      "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/card/052.html",
-      "東京外国語大学｜未来形"
+    "cards": [
+      {
+        "ar": "اتأكّدتوا من كده؟",
+        "lat": "itʔakkadtu min kida?",
+        "ja": "皆さんでそのことを確認しましたか？",
+        "wg": [
+          "確かめた.2複",
+          "〜について",
+          "そう"
+        ],
+        "gloss": "確かめた.2複 / 〜について / そう",
+        "memo": "手帳の「運転手確認」欄を指す。",
+        "note": "itʔakkadtu は２人称複数の完了形。宿の配車担当チームが運転手と変更を確認したか尋ねる。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، اتأكّدنا امبارح.",
+        "lat": "aywa, itʔakkadna imbāriḥ.",
+        "ja": "はい、昨日確認しました。",
+        "wg": [
+          "はい",
+          "確かめた.1複",
+          "昨日"
+        ],
+        "gloss": "はい / 確かめた.1複 / 昨日",
+        "memo": "昨日の確認済みにチェックする。",
+        "note": "itʔakkadna は１人称複数。imbāriḥ は昨日。配車担当者の架空の返答。確認した相手・日時は実際には別途記す。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني عشرة بدل تسعة؟",
+        "lat": "yaʕni ʕašara badal tisʕa?",
+        "ja": "つまり、9時の代わりに10時ですね。",
+        "wg": [
+          "つまり",
+          "十",
+          "～の代わりに",
+          "九"
+        ],
+        "gloss": "つまり / 十 / ～の代わりに / 九",
+        "memo": "９に取消線、10を新欄へ。",
+        "note": "badal の前は新、後は旧。旧時刻を新時刻と取り違えない。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، الميعاد الجديد يوم الخميس الساعة عشرة.",
+        "lat": "aywa, il-mīʕād il-gidīd yōm il-ḫamīs is-sāʕa ʕašara.",
+        "ja": "はい、新しいご予約は木曜10時です。",
+        "wg": [
+          "はい",
+          "定・予約日時",
+          "定・新しい",
+          "日",
+          "定・木曜",
+          "定・時",
+          "十"
+        ],
+        "gloss": "はい / 定・予約日時 / 定・新しい / 日 / 定・木曜 / 定・時 / 十",
+        "memo": "曜日と時刻を別々に丸で囲む。",
+        "note": "木曜10時の指定。gidīd は mīʕād と性が一致する。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "الساعة عشرة الصبح؟",
+        "lat": "is-sāʕa ʕašara iṣ-ṣubḥ?",
+        "ja": "朝の10時ですね？",
+        "gloss": "is-sāʕa 時刻 ＋ ʕašara 十 ＋ iṣ-ṣubḥ 朝",
+        "memo": "午前か午後かを復唱。",
+        "note": "文末の上昇調で確認する。iṣ-ṣubḥ により午前を特定。",
+        "wg": [
+          "時刻",
+          "十",
+          "朝"
+        ],
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، كده تمام.",
+        "lat": "aywa, kida tamām.",
+        "ja": "はい、これでそろいました。",
+        "wg": [
+          "はい",
+          "こうで",
+          "問題ない"
+        ],
+        "gloss": "はい / こうで / 問題ない",
+        "memo": "午前の欄を確定。",
+        "note": "kida はこのように、tamām はよい・合っている。直前の問いへの肯定。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "ممكن أركب من قدام الفندق؟",
+        "lat": "mumkin arkab min ʔuddām il-funduʔ?",
+        "ja": "ホテルの前から乗車できますか？",
+        "wg": [
+          "可能",
+          "乗る.1単",
+          "〜から",
+          "〜の前.連語",
+          "定-ホテル"
+        ],
+        "gloss": "可能 / 乗る.1単 / 〜から / 〜の前.連語 / 定-ホテル",
+        "memo": "乗車場所も別欄に。",
+        "note": "arkab は私が乗る。mumkin の後は裸の非過去形。ʔuddām の声門閉鎖音と dd を区別。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "قدّام الفندق، ناحية الشارع.",
+        "lat": "ʔuddām il-funduʔ, nāḥyit iš-šāriʕ.",
+        "ja": "ホテルの前、通り側です。",
+        "wg": [
+          "～の前",
+          "定・ホテル",
+          "～の側・連語",
+          "定・通り"
+        ],
+        "gloss": "～の前 / 定・ホテル / ～の側・連語 / 定・通り",
+        "memo": "通り側に星印を付ける。",
+        "note": "nāḥyit は nāḥya の連語形。ホテルの通り側という架空の指定、入口詳細は必要なら確認。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "ابعت للسواق عنوان الفندق.",
+        "lat": "ibʕat lis-sawwāʔ ʕinwān il-funduʔ.",
+        "ja": "運転手にホテルの住所を送ってください。",
+        "wg": [
+          "送る.命令.男",
+          "〜に-定-運転手",
+          "住所.連語",
+          "定-ホテル"
+        ],
+        "gloss": "送る.命令.男 / 〜に-定-運転手 / 住所.連語 / 定-ホテル",
+        "memo": "宛先＝運転手、内容＝宿の住所。",
+        "note": "ibʕat は２男単命令形。li-s-sawwāʔ は運転手へ。個人の連絡先を教材に入れない。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، ماشي.",
+        "lat": "aywa, māši.",
+        "ja": "はい、それでいきましょう。",
+        "wg": [
+          "はい",
+          "了解"
+        ],
+        "gloss": "はい / 了解",
+        "memo": "住所の共有依頼に了承。",
+        "note": "māši は了解。依頼を受けた返事であり、住所を既に送信したという意味ではない。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "تمام، شكراً على وقتك.",
+        "lat": "tamām, šukran ʕala waʔtak.",
+        "ja": "分かりました。お時間をありがとうございました。",
+        "wg": [
+          "了解",
+          "ありがとう",
+          "～に対して",
+          "時間＝あなたの・男単"
+        ],
+        "gloss": "了解 / ありがとう / ～に対して / 時間＝あなたの・男単",
+        "memo": "３欄を点検してお礼。",
+        "note": "ʕala waʔtak はあなたの時間に対して。男性単数の相手に謝意。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "العفو، مع السلامة.",
+        "lat": "il-ʕafw, maʕa s-salāma.",
+        "ja": "どういたしまして。さようなら。",
+        "wg": [
+          "どういたしまして",
+          "～とともに",
+          "定・無事"
+        ],
+        "gloss": "どういたしまして / ～とともに / 定・無事",
+        "memo": "通話を終える。",
+        "note": "il-ʕafw はどういたしまして。語末 fw を分けて認識。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
     ],
-    [
-      "https://yaanieh.com/word/itakkid/",
-      "Yaani Eh｜確認する・人称活用"
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "皆さんでそのことを確認しましたか？",
+        "tip": "手帳の「運転手確認」欄を指す。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "つまり、9時の代わりに10時ですね。",
+        "tip": "９に取消線、10を新欄へ。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "朝の10時ですね？",
+        "tip": "午前か午後かを復唱。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "ホテルの前から乗車できますか？",
+        "tip": "乗車場所も別欄に。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "運転手にホテルの住所を送ってください。",
+        "tip": "宛先＝運転手、内容＝宿の住所。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "分かりました。お時間をありがとうございました。",
+        "tip": "３欄を点検してお礼。"
+      }
     ],
-    [
-      "https://yaanieh.com/word/miad/",
-      "Yaani Eh｜予約日時"
-    ],
-    [
-      "https://yaanieh.com/word/badal-instead-of/",
-      "Yaani Eh｜～の代わりに"
-    ],
-    [
-      "https://yaanieh.com/word/nafs/",
-      "Yaani Eh｜同じ"
-    ],
-    [
-      "https://yaanieh.com/word/makan/",
-      "Yaani Eh｜場所"
-    ],
-    [
-      "https://yaanieh.com/word/baat/",
-      "Yaani Eh｜送る・命令形"
+    "listen": [
+      {
+        "n": 1,
+        "question": "担当チームはいつ確認したと言いましたか。",
+        "answers": [
+          "今日これから",
+          "昨日",
+          "まだ確認していない"
+        ],
+        "correct": 1,
+        "why": "itʔakkadna は完了形、imbāriḥ は昨日。"
+      },
+      {
+        "n": 3,
+        "question": "確定した新しい予約は何曜日の何時ですか。",
+        "answers": [
+          "木曜９時",
+          "金曜10時",
+          "木曜10時"
+        ],
+        "correct": 2,
+        "why": "yōm il-ḫamīs is-sāʕa ʕašara。午前かどうかは次の往復。"
+      },
+      {
+        "n": 7,
+        "question": "どこで車に乗ると言われましたか。",
+        "answers": [
+          "ホテル前の通り側",
+          "駅前",
+          "ホテルの裏側"
+        ],
+        "correct": 0,
+        "why": "ʔuddām il-funduʔ がホテル前、nāḥyit iš-šāriʕ が通り側。"
+      }
     ]
-  ],
-  "cards": [
-    {
-      "ar": "اتأكّدتوا من كده؟",
-      "lat": "itʔakkadtu min kida?",
-      "ja": "皆さんでそのことを確認しましたか？",
-      "wg": [
-        "確かめた.2複",
-        "〜について",
-        "そう"
+  },
+  {
+    "series": "travel",
+    "title": "ハルガダ｜迎車の色と番号を照合し、違えば乗らずに再確認する",
+    "goal": "迎車の実物と元の予約情報を分け、色が同じでも番号が異なれば乗らないと伝える。",
+    "pattern": "ʕarabiyyitak lōnha ēh? ／ raʔm il-lōḥa ／ miš zayy illi… ／ di miš… ／ mumkin nitʔakkid tāni?",
+    "tip": "旅行92の続き。架空の迎車予約を確認する電話ロールプレイ。予約車は白・末尾725（教材用仮の番号）、見えている別の白い車は752。色だけでなく全番号、車種、運転手情報を元の予約経路で照合し、不一致・未確認なら乗らない。施設のアクセス、実際の配車事業者・運賃・安全性・営業時間を示すものではない。カイロ口語作例で、ハルガダの地域語形を主張しない。",
+    "partner": "予約時の運転手（架空・男性）",
+    "scene": "旅行93｜迎車の特徴と登録番号を照合する",
+    "focus": "wāʔif（待機中）・madḫal（入口）・ʕarabiyya（車）・lōn（色）・bēḍa（白い・女）・raʔm（番号）・lōḥa（プレート）・āḫir（最後の）・miš zayy（異なる）・nitʔakkid（確認する）・ha-stanna（待つつもり）・māši（了解）",
+    "sources": [
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/005.html",
+        "東京外国語大学｜疑問詞の位置"
       ],
-      "gloss": "確かめた.2複 / 〜について / そう",
-      "memo": "手帳の「運転手確認」欄を指す。",
-      "note": "itʔakkadtu は２人称複数の完了形。宿の配車担当チームが運転手と変更を確認したか尋ねる。",
-      "protagonist": "male",
-      "speaker": "researcher"
-    },
-    {
-      "ar": "أيوه، اتأكّدنا امبارح.",
-      "lat": "aywa, itʔakkadna imbāriḥ.",
-      "ja": "はい、昨日確認しました。",
-      "wg": [
-        "はい",
-        "確かめた.1複",
-        "昨日"
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/021.html",
+        "東京外国語大学｜指示詞 da / di"
       ],
-      "gloss": "はい / 確かめた.1複 / 昨日",
-      "memo": "昨日の確認済みにチェックする。",
-      "note": "itʔakkadna は１人称複数。imbāriḥ は昨日。配車担当者の架空の返答。確認した相手・日時は実際には別途記す。",
-      "protagonist": "male",
-      "speaker": "staff"
-    },
-    {
-      "ar": "يعني عشرة بدل تسعة؟",
-      "lat": "yaʕni ʕašara badal tisʕa?",
-      "ja": "つまり、9時の代わりに10時ですね。",
-      "wg": [
-        "つまり",
-        "十",
-        "～の代わりに",
-        "九"
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/004.html",
+        "東京外国語大学｜miš による否定"
       ],
-      "gloss": "つまり / 十 / ～の代わりに / 九",
-      "memo": "９に取消線、10を新欄へ。",
-      "note": "badal の前は新、後は旧。旧時刻を新時刻と取り違えない。",
-      "protagonist": "male",
-      "speaker": "researcher"
-    },
-    {
-      "ar": "أيوه، الميعاد الجديد يوم الخميس الساعة عشرة.",
-      "lat": "aywa, il-mīʕād il-gidīd yōm il-ḫamīs is-sāʕa ʕašara.",
-      "ja": "はい、新しいご予約は木曜10時です。",
-      "wg": [
-        "はい",
-        "定・予約日時",
-        "定・新しい",
-        "日",
-        "定・木曜",
-        "定・時",
-        "十"
+      [
+        "https://yaanieh.com/word/arabiyya/",
+        "Yaani Eh｜車（女性名詞）"
       ],
-      "gloss": "はい / 定・予約日時 / 定・新しい / 日 / 定・木曜 / 定・時 / 十",
-      "memo": "曜日と時刻を別々に丸で囲む。",
-      "note": "木曜10時の指定。gidīd は mīʕād と性が一致する。",
-      "protagonist": "male",
-      "speaker": "staff"
-    },
-    {
-      "ar": "الساعة عشرة الصبح؟",
-      "lat": "is-sāʕa ʕašara iṣ-ṣubḥ?",
-      "ja": "朝の10時ですね？",
-      "gloss": "is-sāʕa 時刻 ＋ ʕašara 十 ＋ iṣ-ṣubḥ 朝",
-      "memo": "午前か午後かを復唱。",
-      "note": "文末の上昇調で確認する。iṣ-ṣubḥ により午前を特定。",
-      "wg": [
-        "時刻",
-        "十",
-        "朝"
+      [
+        "https://yaanieh.com/word/lon/",
+        "Yaani Eh｜色"
       ],
-      "protagonist": "male",
-      "speaker": "researcher"
-    },
-    {
-      "ar": "أيوه، كده تمام.",
-      "lat": "aywa, kida tamām.",
-      "ja": "はい、これでそろいました。",
-      "wg": [
-        "はい",
-        "こうで",
-        "問題ない"
+      [
+        "https://yaanieh.com/word/abyad/",
+        "Yaani Eh｜白（男女形）"
       ],
-      "gloss": "はい / こうで / 問題ない",
-      "memo": "午前の欄を確定。",
-      "note": "kida はこのように、tamām はよい・合っている。直前の問いへの肯定。",
-      "protagonist": "male",
-      "speaker": "staff"
-    },
-    {
-      "ar": "ممكن أركب من قدام الفندق؟",
-      "lat": "mumkin arkab min ʔuddām il-funduʔ?",
-      "ja": "ホテルの前から乗車できますか？",
-      "wg": [
-        "可能",
-        "乗る.1単",
-        "〜から",
-        "〜の前.連語",
-        "定-ホテル"
+      [
+        "https://yaanieh.com/word/itakkid/",
+        "Yaani Eh｜確認する"
       ],
-      "gloss": "可能 / 乗る.1単 / 〜から / 〜の前.連語 / 定-ホテル",
-      "memo": "乗車場所も別欄に。",
-      "note": "arkab は私が乗る。mumkin の後は裸の非過去形。ʔuddām の声門閉鎖音と dd を区別。",
-      "protagonist": "male",
-      "speaker": "researcher"
-    },
-    {
-      "ar": "قدّام الفندق، ناحية الشارع.",
-      "lat": "ʔuddām il-funduʔ, nāḥyit iš-šāriʕ.",
-      "ja": "ホテルの前、通り側です。",
-      "wg": [
-        "～の前",
-        "定・ホテル",
-        "～の側・連語",
-        "定・通り"
+      [
+        "https://yaanieh.com/word/rikib/",
+        "Yaani Eh｜乗る・活用"
       ],
-      "gloss": "～の前 / 定・ホテル / ～の側・連語 / 定・通り",
-      "memo": "通り側に星印を付ける。",
-      "note": "nāḥyit は nāḥya の連語形。ホテルの通り側という架空の指定、入口詳細は必要なら確認。",
-      "protagonist": "male",
-      "speaker": "staff"
-    },
-    {
-      "ar": "ابعت للسواق عنوان الفندق.",
-      "lat": "ibʕat lis-sawwāʔ ʕinwān il-funduʔ.",
-      "ja": "運転手にホテルの住所を送ってください。",
-      "wg": [
-        "送る.命令.男",
-        "〜に-定-運転手",
-        "住所.連語",
-        "定-ホテル"
-      ],
-      "gloss": "送る.命令.男 / 〜に-定-運転手 / 住所.連語 / 定-ホテル",
-      "memo": "宛先＝運転手、内容＝宿の住所。",
-      "note": "ibʕat は２男単命令形。li-s-sawwāʔ は運転手へ。個人の連絡先を教材に入れない。",
-      "protagonist": "male",
-      "speaker": "researcher"
-    },
-    {
-      "ar": "أيوه، ماشي.",
-      "lat": "aywa, māši.",
-      "ja": "はい、それでいきましょう。",
-      "wg": [
-        "はい",
-        "了解"
-      ],
-      "gloss": "はい / 了解",
-      "memo": "住所の共有依頼に了承。",
-      "note": "māši は了解。依頼を受けた返事であり、住所を既に送信したという意味ではない。",
-      "protagonist": "male",
-      "speaker": "staff"
-    },
-    {
-      "ar": "تمام، شكراً على وقتك.",
-      "lat": "tamām, šukran ʕala waʔtak.",
-      "ja": "分かりました。お時間をありがとうございました。",
-      "wg": [
-        "了解",
-        "ありがとう",
-        "～に対して",
-        "時間＝あなたの・男単"
-      ],
-      "gloss": "了解 / ありがとう / ～に対して / 時間＝あなたの・男単",
-      "memo": "３欄を点検してお礼。",
-      "note": "ʕala waʔtak はあなたの時間に対して。男性単数の相手に謝意。",
-      "protagonist": "male",
-      "speaker": "researcher"
-    },
-    {
-      "ar": "العفو، مع السلامة.",
-      "lat": "il-ʕafw, maʕa s-salāma.",
-      "ja": "どういたしまして。さようなら。",
-      "wg": [
-        "どういたしまして",
-        "～とともに",
-        "定・無事"
-      ],
-      "gloss": "どういたしまして / ～とともに / 定・無事",
-      "memo": "通話を終える。",
-      "note": "il-ʕafw はどういたしまして。語末 fw を分けて認識。",
-      "protagonist": "male",
-      "speaker": "staff"
-    }
-  ],
-  "turns": [
-    {
-      "ask": 0,
-      "reply": 1,
-      "cue": "皆さんでそのことを確認しましたか？",
-      "tip": "手帳の「運転手確認」欄を指す。"
-    },
-    {
-      "ask": 2,
-      "reply": 3,
-      "cue": "つまり、9時の代わりに10時ですね。",
-      "tip": "９に取消線、10を新欄へ。"
-    },
-    {
-      "ask": 4,
-      "reply": 5,
-      "cue": "朝の10時ですね？",
-      "tip": "午前か午後かを復唱。"
-    },
-    {
-      "ask": 6,
-      "reply": 7,
-      "cue": "ホテルの前から乗車できますか？",
-      "tip": "乗車場所も別欄に。"
-    },
-    {
-      "ask": 8,
-      "reply": 9,
-      "cue": "運転手にホテルの住所を送ってください。",
-      "tip": "宛先＝運転手、内容＝宿の住所。"
-    },
-    {
-      "ask": 10,
-      "reply": 11,
-      "cue": "分かりました。お時間をありがとうございました。",
-      "tip": "３欄を点検してお礼。"
-    }
-  ],
-  "listen": [
-    {
-      "n": 1,
-      "question": "担当チームはいつ確認したと言いましたか。",
-      "answers": [
-        "今日これから",
-        "昨日",
-        "まだ確認していない"
-      ],
-      "correct": 1,
-      "why": "itʔakkadna は完了形、imbāriḥ は昨日。"
-    },
-    {
-      "n": 3,
-      "question": "確定した新しい予約は何曜日の何時ですか。",
-      "answers": [
-        "木曜９時",
-        "金曜10時",
-        "木曜10時"
-      ],
-      "correct": 2,
-      "why": "yōm il-ḫamīs is-sāʕa ʕašara。午前かどうかは次の往復。"
-    },
-    {
-      "n": 7,
-      "question": "どこで車に乗ると言われましたか。",
-      "answers": [
-        "ホテル前の通り側",
-        "駅前",
-        "ホテルの裏側"
-      ],
-      "correct": 0,
-      "why": "ʔuddām il-funduʔ がホテル前、nāḥyit iš-šāriʕ が通り側。"
-    }
-  ]
-},
-{
-  "series": "travel",
-  "title": "ハルガダ｜迎車の色と番号を照合し、違えば乗らずに再確認する",
-  "goal": "迎車の実物と元の予約情報を分け、色が同じでも番号が異なれば乗らないと伝える。",
-  "pattern": "ʕarabiyyitak lōnha ēh? ／ raʔm il-lōḥa ／ miš zayy illi… ／ di miš… ／ mumkin nitʔakkid tāni?",
-  "tip": "旅行92の続き。架空の迎車予約を確認する電話ロールプレイ。予約車は白・末尾725（教材用仮の番号）、見えている別の白い車は752。色だけでなく全番号、車種、運転手情報を元の予約経路で照合し、不一致・未確認なら乗らない。施設のアクセス、実際の配車事業者・運賃・安全性・営業時間を示すものではない。カイロ口語作例で、ハルガダの地域語形を主張しない。",
-  "partner": "予約時の運転手（架空・男性）",
-  "scene": "旅行93｜迎車の特徴と登録番号を照合する",
-  "focus": "wāʔif（待機中）・madḫal（入口）・ʕarabiyya（車）・lōn（色）・bēḍa（白い・女）・raʔm（番号）・lōḥa（プレート）・āḫir（最後の）・miš zayy（異なる）・nitʔakkid（確認する）・ha-stanna（待つつもり）・māši（了解）",
-  "sources": [
-    [
-      "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/005.html",
-      "東京外国語大学｜疑問詞の位置"
+      [
+        "https://www.uber.com/us/en/ride/safety/tips/",
+        "Uber公式｜車両・運転手情報の照合（一般的な安全指針、現地運行情報ではない）"
+      ]
     ],
-    [
-      "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/021.html",
-      "東京外国語大学｜指示詞 da / di"
+    "cards": [
+      {
+        "ar": "لو سمحت، إنت واقف فين؟",
+        "lat": "law samaḥt, inta wāʔif fēn?",
+        "ja": "すみません、どこで待っていますか？",
+        "wg": [
+          "もし",
+          "許す.完了.2男単",
+          "あなた.男単",
+          "立つ.分詞.男単",
+          "どこ"
+        ],
+        "gloss": "もし / 許す.完了.2男単 / あなた.男単 / 立つ.分詞.男単 / どこ",
+        "memo": "電話は元の予約経路から。まず待機場所を聞く。",
+        "note": "wāʔif は男性単数の能動分詞。現在位置の質問で、乗車確認ではない。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أنا عند المدخل.",
+        "lat": "ana ʕand il-madḫal.",
+        "ja": "入口のところにいます。",
+        "wg": [
+          "私",
+          "〜のところ",
+          "定-入口"
+        ],
+        "gloss": "私 / 〜のところ / 定-入口",
+        "memo": "場所は入口、と答える。",
+        "note": "ʕand＋場所。ホテル入口だと分かっても車両の同定は別。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "عربيتك لونها إيه؟",
+        "lat": "ʕarabiyyitak lōnha ēh?",
+        "ja": "あなたの車は何色ですか？",
+        "wg": [
+          "車-あなた.男単",
+          "色-それ.女単",
+          "何"
+        ],
+        "gloss": "車-あなた.男単 / 色-それ.女単 / 何",
+        "memo": "車→女性名詞、色→lōn＋ha。",
+        "note": "ʕarabiyyitak の -ak は男性所有者、lōnha の -ha は女性名詞の車を指す。文末 ēh を聞く。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "العربية بيضا.",
+        "lat": "il-ʕarabiyya bēḍa.",
+        "ja": "車は白です。",
+        "wg": [
+          "定-車",
+          "白い.女単"
+        ],
+        "gloss": "定-車 / 白い.女単",
+        "memo": "白の女性形 bēḍa。",
+        "note": "abyaḍ 男性形／bēḍa 女性形。色だけが一致しても正しい車とは限らない。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "ممكن تقول لي رقم اللوحة؟",
+        "lat": "mumkin tiʔūl li raʔm il-lōḥa?",
+        "ja": "登録ナンバーを教えてもらえますか？",
+        "wg": [
+          "可能",
+          "言う.2男単",
+          "私に",
+          "番号.連語",
+          "定-プレート"
+        ],
+        "gloss": "可能 / 言う.2男単 / 私に / 番号.連語 / 定-プレート",
+        "memo": "番号＋プレート＝raʔm il-lōḥa。",
+        "note": "mumkin＋裸の非過去形 tiʔūl。男性への依頼。車の実物の番号と元の予約を照合する。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "آخر تلات أرقام سبعة اتنين خمسة.",
+        "lat": "āḫir talat arʔām sabʕa itnēn ḫamsa.",
+        "ja": "末尾の３桁は、７、２、５です。",
+        "wg": [
+          "最後の",
+          "三つの",
+          "数字・複",
+          "七",
+          "二",
+          "五"
+        ],
+        "gloss": "最後の / 三つの / 数字・複 / 七 / 二 / 五",
+        "memo": "７・２・５を１桁ずつ聞く。",
+        "note": "āḫir talat arʔām＝末尾３桁。教材では予約車の末尾は725。実際には全番号・車両・運転手を確認する。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "الرقم مش زي اللي في التطبيق.",
+        "lat": "ir-raʔm miš zayy illi fi t-taṭbīʔ.",
+        "ja": "番号がアプリにあるものと違います。",
+        "wg": [
+          "定-番号",
+          "否定",
+          "〜と同じ",
+          "〜するもの",
+          "〜に",
+          "定-アプリ"
+        ],
+        "gloss": "定-番号 / 否定 / 〜と同じ / 〜するもの / 〜に / 定-アプリ",
+        "memo": "725 と 752 は異なる。",
+        "note": "miš zayy illi… は「…のものと同じではない」。アプリが利用できるという主張ではなく架空の予約画面の設定。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "يبقى دي مش عربيتي.",
+        "lat": "yibʔa di miš ʕarabiyyiti.",
+        "ja": "それならそれは私の車じゃありません。",
+        "wg": [
+          "それなら",
+          "これ.女単",
+          "否定",
+          "車-私"
+        ],
+        "gloss": "それなら / これ.女単 / 否定 / 車-私",
+        "memo": "一致しない車は見送る。",
+        "note": "di は女性名詞の車を指す。yibʔa＝それなら。相手が否定した場合に限らず、不一致なら乗らない。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "ممكن نتأكد تاني؟",
+        "lat": "mumkin nitʔakkid tāni?",
+        "ja": "もう一度、一緒に確認してもいいですか。",
+        "wg": [
+          "可能",
+          "確認する・私たち",
+          "もう一度"
+        ],
+        "gloss": "可能 / 確認する・私たち / もう一度",
+        "memo": "一緒に再確認する。",
+        "note": "nitʔakkid は１複の裸の非過去形。tāni はもう一度。確認は元の予約経路で行う。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، هبعت لك رسالة لما أتأكد.",
+        "lat": "aywa, habʕat lak risāla lamma atʔakkid.",
+        "ja": "はい、確認できたらメッセージを送ります。",
+        "wg": [
+          "はい",
+          "未来・送る・私",
+          "あなた男単に",
+          "メッセージ",
+          "～したら",
+          "確かめる・私"
+        ],
+        "gloss": "はい / 未来・送る・私 / あなた男単に / メッセージ / ～したら / 確かめる・私",
+        "memo": "連絡予定と確認完了を区別。",
+        "note": "lamma atʔakkid は確認したら。まだ車が確定したわけではない。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أنا هستنى هنا.",
+        "lat": "ana ha-stanna hina.",
+        "ja": "ここで待っています。",
+        "wg": [
+          "私",
+          "未来-待つ.1単",
+          "ここ"
+        ],
+        "gloss": "私 / 未来-待つ.1単 / ここ",
+        "memo": "未確認の間は待つ。",
+        "note": "ha-stanna は１単の未来。ここでは予約した宿の受付付近で待つ設定で、場所の安全性を保証するものではない。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، ماشي.",
+        "lat": "aywa, māši.",
+        "ja": "はい、それでいきましょう。",
+        "wg": [
+          "はい",
+          "了解"
+        ],
+        "gloss": "はい / 了解",
+        "memo": "了承を受けて待機。",
+        "note": "māši は了解。乗車を許可する発言ではない。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
     ],
-    [
-      "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/004.html",
-      "東京外国語大学｜miš による否定"
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "すみません、どこで待っていますか？",
+        "tip": "電話は元の予約経路から。まず待機場所を聞く。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "あなたの車は何色ですか？",
+        "tip": "車→女性名詞、色→lōn＋ha。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "登録ナンバーを教えてもらえますか？",
+        "tip": "番号＋プレート＝raʔm il-lōḥa。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "番号がアプリにあるものと違います。",
+        "tip": "725 と 752 は異なる。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "もう一度、一緒に確認してもいいですか。",
+        "tip": "一緒に再確認する。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "ここで待っています。",
+        "tip": "未確認の間は待つ。"
+      }
     ],
-    [
-      "https://yaanieh.com/word/arabiyya/",
-      "Yaani Eh｜車（女性名詞）"
-    ],
-    [
-      "https://yaanieh.com/word/lon/",
-      "Yaani Eh｜色"
-    ],
-    [
-      "https://yaanieh.com/word/abyad/",
-      "Yaani Eh｜白（男女形）"
-    ],
-    [
-      "https://yaanieh.com/word/itakkid/",
-      "Yaani Eh｜確認する"
-    ],
-    [
-      "https://yaanieh.com/word/rikib/",
-      "Yaani Eh｜乗る・活用"
-    ],
-    [
-      "https://www.uber.com/us/en/ride/safety/tips/",
-      "Uber公式｜車両・運転手情報の照合（一般的な安全指針、現地運行情報ではない）"
+    "listen": [
+      {
+        "n": 3,
+        "question": "予約車は何色ですか。",
+        "answers": [
+          "白",
+          "黒",
+          "赤"
+        ],
+        "correct": 0,
+        "why": "bēḍa は白い（女性単数形）。車の色だけでは同定できない。"
+      },
+      {
+        "n": 5,
+        "question": "登録番号の末尾３桁を聞き取ってください。",
+        "answers": [
+          "752",
+          "725",
+          "257"
+        ],
+        "correct": 1,
+        "why": "sabʕa itnēn ḫamsa、７、２、５。末尾のみは照合練習用。"
+      },
+      {
+        "n": 9,
+        "question": "相手は確認が完了したと言いましたか。",
+        "answers": [
+          "確定済み",
+          "今すぐ乗ってよい",
+          "確認できたら連絡する"
+        ],
+        "correct": 2,
+        "why": "lamma atʔakkid は確認したら。確認済みではなく待機する。"
+      }
     ]
-  ],
-  "cards": [
-    {
-      "ar": "لو سمحت، إنت واقف فين؟",
-      "lat": "law samaḥt, inta wāʔif fēn?",
-      "ja": "すみません、どこで待っていますか？",
-      "wg": [
-        "もし",
-        "許す.完了.2男単",
-        "あなた.男単",
-        "立つ.分詞.男単",
-        "どこ"
+  },
+  {
+    "series": "travel",
+    "title": "ハルガダ｜元の迎車予約を取り消し、新手配の確定・料金を聞く",
+    "goal": "元予約の取消、再予約の依頼、料金、確認後の通知を分け、未確定の車には乗らない。",
+    "pattern": "il-ḥagz itlaġa? ／ mumkin aḥgiz tāni? ／ hadfaʕ ziyāda? ／ lissa miš akīd ／ lamma atʔakkid",
+    "tip": "旅行93の続き。架空の予約窓口の対応：元の予約は取り消されたが、新予約番号と料金はまだ確定していない。元の予約経路で取消状況・再予約条件・料金を確認し、確定連絡後に車両全体・運転手情報を再照合する。実在の業者・運行・運賃・取消規則・待機場所の安全性を示すものではない。カイロ口語の教材作例で、ハルガダ方言やノビーン語の語形ではない。７つの新規文の音声は既存のカイロ口語単語音声を連結した練習用音声であり、自然な文の韻律ではない。",
+    "partner": "予約窓口担当者（架空・男性）",
+    "scene": "旅行94｜旧予約の取消と新予約の確認",
+    "focus": "ḥagz（予約）・il-ʔadīm（旧い）・itlaġa（取消になった）・aḥgiz（予約する）・tāni（再び）・lāzim（必要）・nitʔakkid（確認する）・hadfaʕ（これから支払う）・ziyāda（追加）・lissa（まだ）・akīd（確実）・il-gidīd（新しい）",
+    "sources": [
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/052.html",
+        "東京外国語大学｜未来形 ha-"
       ],
-      "gloss": "もし / 許す.完了.2男単 / あなた.男単 / 立つ.分詞.男単 / どこ",
-      "memo": "電話は元の予約経路から。まず待機場所を聞く。",
-      "note": "wāʔif は男性単数の能動分詞。現在位置の質問で、乗車確認ではない。",
-      "protagonist": "male",
-      "speaker": "researcher"
-    },
-    {
-      "ar": "أنا عند المدخل.",
-      "lat": "ana ʕand il-madḫal.",
-      "ja": "入口のところにいます。",
-      "wg": [
-        "私",
-        "〜のところ",
-        "定-入口"
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/014.html",
+        "東京外国語大学｜未来・分詞・動詞の否定"
       ],
-      "gloss": "私 / 〜のところ / 定-入口",
-      "memo": "場所は入口、と答える。",
-      "note": "ʕand＋場所。ホテル入口だと分かっても車両の同定は別。",
-      "protagonist": "male",
-      "speaker": "staff"
-    },
-    {
-      "ar": "عربيتك لونها إيه؟",
-      "lat": "ʕarabiyyitak lōnha ēh?",
-      "ja": "あなたの車は何色ですか？",
-      "wg": [
-        "車-あなた.男単",
-        "色-それ.女単",
-        "何"
+      [
+        "https://sea.lisaanmasry.org/online/thesaurus.php?cat=1422&cn=2&language=EG&ui=",
+        "Lisaan Masry｜itlaġa 取消になる、予約の再確認"
       ],
-      "gloss": "車-あなた.男単 / 色-それ.女単 / 何",
-      "memo": "車→女性名詞、色→lōn＋ha。",
-      "note": "ʕarabiyyitak の -ak は男性所有者、lōnha の -ha は女性名詞の車を指す。文末 ēh を聞く。",
-      "protagonist": "male",
-      "speaker": "researcher"
-    },
-    {
-      "ar": "العربية بيضا.",
-      "lat": "il-ʕarabiyya bēḍa.",
-      "ja": "車は白です。",
-      "wg": [
-        "定-車",
-        "白い.女単"
+      [
+        "https://yaanieh.com/word/hagz/",
+        "Yaani Eh｜予約"
       ],
-      "gloss": "定-車 / 白い.女単",
-      "memo": "白の女性形 bēḍa。",
-      "note": "abyaḍ 男性形／bēḍa 女性形。色だけが一致しても正しい車とは限らない。",
-      "protagonist": "male",
-      "speaker": "staff"
-    },
-    {
-      "ar": "ممكن تقول لي رقم اللوحة؟",
-      "lat": "mumkin tiʔūl li raʔm il-lōḥa?",
-      "ja": "登録ナンバーを教えてもらえますか？",
-      "wg": [
-        "可能",
-        "言う.2男単",
-        "私に",
-        "番号.連語",
-        "定-プレート"
+      [
+        "https://yaanieh.com/word/hagaz/",
+        "Yaani Eh｜予約する・活用"
       ],
-      "gloss": "可能 / 言う.2男単 / 私に / 番号.連語 / 定-プレート",
-      "memo": "番号＋プレート＝raʔm il-lōḥa。",
-      "note": "mumkin＋裸の非過去形 tiʔūl。男性への依頼。車の実物の番号と元の予約を照合する。",
-      "protagonist": "male",
-      "speaker": "researcher"
-    },
-    {
-      "ar": "آخر تلات أرقام سبعة اتنين خمسة.",
-      "lat": "āḫir talat arʔām sabʕa itnēn ḫamsa.",
-      "ja": "末尾の３桁は、７、２、５です。",
-      "wg": [
-        "最後の",
-        "三つの",
-        "数字・複",
-        "七",
-        "二",
-        "五"
+      [
+        "https://yaanieh.com/word/itakkid/",
+        "Yaani Eh｜確認する"
       ],
-      "gloss": "最後の / 三つの / 数字・複 / 七 / 二 / 五",
-      "memo": "７・２・５を１桁ずつ聞く。",
-      "note": "āḫir talat arʔām＝末尾３桁。教材では予約車の末尾は725。実際には全番号・車両・運転手を確認する。",
-      "protagonist": "male",
-      "speaker": "staff"
-    },
-    {
-      "ar": "الرقم مش زي اللي في التطبيق.",
-      "lat": "ir-raʔm miš zayy illi fi t-taṭbīʔ.",
-      "ja": "番号がアプリにあるものと違います。",
-      "wg": [
-        "定-番号",
-        "否定",
-        "〜と同じ",
-        "〜するもの",
-        "〜に",
-        "定-アプリ"
-      ],
-      "gloss": "定-番号 / 否定 / 〜と同じ / 〜するもの / 〜に / 定-アプリ",
-      "memo": "725 と 752 は異なる。",
-      "note": "miš zayy illi… は「…のものと同じではない」。アプリが利用できるという主張ではなく架空の予約画面の設定。",
-      "protagonist": "male",
-      "speaker": "researcher"
-    },
-    {
-      "ar": "يبقى دي مش عربيتي.",
-      "lat": "yibʔa di miš ʕarabiyyiti.",
-      "ja": "それならそれは私の車じゃありません。",
-      "wg": [
-        "それなら",
-        "これ.女単",
-        "否定",
-        "車-私"
-      ],
-      "gloss": "それなら / これ.女単 / 否定 / 車-私",
-      "memo": "一致しない車は見送る。",
-      "note": "di は女性名詞の車を指す。yibʔa＝それなら。相手が否定した場合に限らず、不一致なら乗らない。",
-      "protagonist": "male",
-      "speaker": "staff"
-    },
-    {
-      "ar": "ممكن نتأكد تاني؟",
-      "lat": "mumkin nitʔakkid tāni?",
-      "ja": "もう一度、一緒に確認してもいいですか。",
-      "wg": [
-        "可能",
-        "確認する・私たち",
-        "もう一度"
-      ],
-      "gloss": "可能 / 確認する・私たち / もう一度",
-      "memo": "一緒に再確認する。",
-      "note": "nitʔakkid は１複の裸の非過去形。tāni はもう一度。確認は元の予約経路で行う。",
-      "protagonist": "male",
-      "speaker": "researcher"
-    },
-    {
-      "ar": "أيوه، هبعت لك رسالة لما أتأكد.",
-      "lat": "aywa, habʕat lak risāla lamma atʔakkid.",
-      "ja": "はい、確認できたらメッセージを送ります。",
-      "wg": [
-        "はい",
-        "未来・送る・私",
-        "あなた男単に",
-        "メッセージ",
-        "～したら",
-        "確かめる・私"
-      ],
-      "gloss": "はい / 未来・送る・私 / あなた男単に / メッセージ / ～したら / 確かめる・私",
-      "memo": "連絡予定と確認完了を区別。",
-      "note": "lamma atʔakkid は確認したら。まだ車が確定したわけではない。",
-      "protagonist": "male",
-      "speaker": "staff"
-    },
-    {
-      "ar": "أنا هستنى هنا.",
-      "lat": "ana ha-stanna hina.",
-      "ja": "ここで待っています。",
-      "wg": [
-        "私",
-        "未来-待つ.1単",
-        "ここ"
-      ],
-      "gloss": "私 / 未来-待つ.1単 / ここ",
-      "memo": "未確認の間は待つ。",
-      "note": "ha-stanna は１単の未来。ここでは予約した宿の受付付近で待つ設定で、場所の安全性を保証するものではない。",
-      "protagonist": "male",
-      "speaker": "researcher"
-    },
-    {
-      "ar": "أيوه، ماشي.",
-      "lat": "aywa, māši.",
-      "ja": "はい、それでいきましょう。",
-      "wg": [
-        "はい",
-        "了解"
-      ],
-      "gloss": "はい / 了解",
-      "memo": "了承を受けて待機。",
-      "note": "māši は了解。乗車を許可する発言ではない。",
-      "protagonist": "male",
-      "speaker": "staff"
-    }
-  ],
-  "turns": [
-    {
-      "ask": 0,
-      "reply": 1,
-      "cue": "すみません、どこで待っていますか？",
-      "tip": "電話は元の予約経路から。まず待機場所を聞く。"
-    },
-    {
-      "ask": 2,
-      "reply": 3,
-      "cue": "あなたの車は何色ですか？",
-      "tip": "車→女性名詞、色→lōn＋ha。"
-    },
-    {
-      "ask": 4,
-      "reply": 5,
-      "cue": "登録ナンバーを教えてもらえますか？",
-      "tip": "番号＋プレート＝raʔm il-lōḥa。"
-    },
-    {
-      "ask": 6,
-      "reply": 7,
-      "cue": "番号がアプリにあるものと違います。",
-      "tip": "725 と 752 は異なる。"
-    },
-    {
-      "ask": 8,
-      "reply": 9,
-      "cue": "もう一度、一緒に確認してもいいですか。",
-      "tip": "一緒に再確認する。"
-    },
-    {
-      "ask": 10,
-      "reply": 11,
-      "cue": "ここで待っています。",
-      "tip": "未確認の間は待つ。"
-    }
-  ],
-  "listen": [
-    {
-      "n": 3,
-      "question": "予約車は何色ですか。",
-      "answers": [
-        "白",
-        "黒",
-        "赤"
-      ],
-      "correct": 0,
-      "why": "bēḍa は白い（女性単数形）。車の色だけでは同定できない。"
-    },
-    {
-      "n": 5,
-      "question": "登録番号の末尾３桁を聞き取ってください。",
-      "answers": [
-        "752",
-        "725",
-        "257"
-      ],
-      "correct": 1,
-      "why": "sabʕa itnēn ḫamsa、７、２、５。末尾のみは照合練習用。"
-    },
-    {
-      "n": 9,
-      "question": "相手は確認が完了したと言いましたか。",
-      "answers": [
-        "確定済み",
-        "今すぐ乗ってよい",
-        "確認できたら連絡する"
-      ],
-      "correct": 2,
-      "why": "lamma atʔakkid は確認したら。確認済みではなく待機する。"
-    }
-  ]
-},
-{
-  "series": "travel",
-  "title": "ハルガダ｜元の迎車予約を取り消し、新手配の確定・料金を聞く",
-  "goal": "元予約の取消、再予約の依頼、料金、確認後の通知を分け、未確定の車には乗らない。",
-  "pattern": "il-ḥagz itlaġa? ／ mumkin aḥgiz tāni? ／ hadfaʕ ziyāda? ／ lissa miš akīd ／ lamma atʔakkid",
-  "tip": "旅行93の続き。架空の予約窓口の対応：元の予約は取り消されたが、新予約番号と料金はまだ確定していない。元の予約経路で取消状況・再予約条件・料金を確認し、確定連絡後に車両全体・運転手情報を再照合する。実在の業者・運行・運賃・取消規則・待機場所の安全性を示すものではない。カイロ口語の教材作例で、ハルガダ方言やノビーン語の語形ではない。７つの新規文の音声は既存のカイロ口語単語音声を連結した練習用音声であり、自然な文の韻律ではない。",
-  "partner": "予約窓口担当者（架空・男性）",
-  "scene": "旅行94｜旧予約の取消と新予約の確認",
-  "focus": "ḥagz（予約）・il-ʔadīm（旧い）・itlaġa（取消になった）・aḥgiz（予約する）・tāni（再び）・lāzim（必要）・nitʔakkid（確認する）・hadfaʕ（これから支払う）・ziyāda（追加）・lissa（まだ）・akīd（確実）・il-gidīd（新しい）",
-  "sources": [
-    [
-      "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/052.html",
-      "東京外国語大学｜未来形 ha-"
+      [
+        "https://yaanieh.com/word/dafa/",
+        "Yaani Eh｜支払う・活用"
+      ]
     ],
-    [
-      "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/014.html",
-      "東京外国語大学｜未来・分詞・動詞の否定"
+    "cards": [
+      {
+        "ar": "ممكن نتأكد تاني؟",
+        "lat": "mumkin nitʔakkid tāni?",
+        "ja": "もう一度、一緒に確認してもいいですか。",
+        "wg": [
+          "可能",
+          "確認する・私たち",
+          "もう一度"
+        ],
+        "gloss": "可能 / 確認する・私たち / もう一度",
+        "memo": "前の予約の状態も含め確認する。",
+        "note": "mumkin＋裸の非過去形 nitʔakkid。照合結果を元の予約窓口に尋ねる。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "خليني أشوف الحجز.",
+        "lat": "ḫallīni ašūf il-ḥagz.",
+        "ja": "予約状況を確認させてください。",
+        "wg": [
+          "させる.命.2男単-私に",
+          "見る.1単",
+          "定-予約"
+        ],
+        "gloss": "させる.命.2男単-私に / 見る.1単 / 定-予約",
+        "memo": "元の予約を表示する。",
+        "note": "ḫallīni＝私に〜させて。ašūf は「見る」、ここでは予約記録を確認する。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "الحجز القديم اتلغى؟",
+        "lat": "il-ḥagz il-ʔadīm itlaġa?",
+        "ja": "元の予約は取り消されましたか？",
+        "wg": [
+          "定・予約",
+          "定・旧い",
+          "取消になる・完了・男単"
+        ],
+        "gloss": "定・予約 / 定・旧い / 取消になる・完了・男単",
+        "memo": "古い予約＋取り消された？",
+        "note": "itlaġa は取消になる、完了３男単。新しい手配の確定とは別。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، اتلغى.",
+        "lat": "aywa, itlaġa.",
+        "ja": "はい、取り消されました。",
+        "wg": [
+          "はい",
+          "取消になる・完了・男単"
+        ],
+        "gloss": "はい / 取消になる・完了・男単",
+        "memo": "旧予約のみ取消済み。",
+        "note": "架空の窓口からの取消結果の通知。料金の精算や新予約の確定は別問題。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "ممكن أحجز تاني؟",
+        "lat": "mumkin aḥgiz tāni?",
+        "ja": "改めて予約できますか？",
+        "wg": [
+          "可能",
+          "予約する・私",
+          "再び"
+        ],
+        "gloss": "可能 / 予約する・私 / 再び",
+        "memo": "ḥagz（名詞）→aḥgiz（動詞）。",
+        "note": "mumkin の後は裸の非過去形 aḥgiz。新しい予約の依頼で、成立ではない。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، بسّ لازم نتأكد.",
+        "lat": "aywa, bass lāzim nitʔakkid.",
+        "ja": "はい、でも確認が必要です。",
+        "wg": [
+          "はい",
+          "しかし",
+          "必要",
+          "確認する・私たち"
+        ],
+        "gloss": "はい / しかし / 必要 / 確認する・私たち",
+        "memo": "返事が「はい」でも続く bass を聞く。",
+        "note": "lāzim＋裸の非過去形 nitʔakkid。ここでは受付可能という返事にすぎず、まだ確定していない。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "هدفع زيادة؟",
+        "lat": "hadfaʕ ziyāda?",
+        "ja": "追加料金を支払うことになりますか？",
+        "wg": [
+          "未来・支払う・私",
+          "追加・増加"
+        ],
+        "gloss": "未来・支払う・私 / 追加・増加",
+        "memo": "ha- がこれから、ziyāda が追加。",
+        "note": "未来 hadfaʕ。料金条件は個別に尋ねる。ここでは具体的な料金・取消料を提示しない。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لسه مش أكيد.",
+        "lat": "lissa miš akīd.",
+        "ja": "まだはっきりしていません。",
+        "wg": [
+          "まだ",
+          "否定",
+          "確実な"
+        ],
+        "gloss": "まだ / 否定 / 確実な",
+        "memo": "lissa＝まだ。",
+        "note": "miš akīd は確定していないという意味。追加料金が無料であるという返答ではない。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "ممكن تقول لي رقم الحجز الجديد؟",
+        "lat": "mumkin tiʔūl li raʔm il-ḥagz il-gidīd?",
+        "ja": "新しい予約番号を教えていただけますか？",
+        "wg": [
+          "可能",
+          "言う・あなた男単",
+          "私に",
+          "番号・連語",
+          "定・予約",
+          "定・新しい"
+        ],
+        "gloss": "可能 / 言う・あなた男単 / 私に / 番号・連語 / 定・予約 / 定・新しい",
+        "memo": "旧予約の番号と新予約の番号を分ける。",
+        "note": "raʔm il-ḥagz は連語。il-gidīd は文脈上予約を修飾。番号が確定したかも尋ねる。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، هبعت لك رسالة لما أتأكد.",
+        "lat": "aywa, habʕat lak risāla lamma atʔakkid.",
+        "ja": "はい、確認できたらメッセージを送ります。",
+        "wg": [
+          "はい",
+          "未来・送る・私",
+          "あなた男単に",
+          "メッセージ",
+          "～したら",
+          "確かめる・私"
+        ],
+        "gloss": "はい / 未来・送る・私 / あなた男単に / メッセージ / ～したら / 確かめる・私",
+        "memo": "確認できた後の連絡。",
+        "note": "lamma atʔakkid＝確認できたら。新しい番号が得られたとはまだ言っていない。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "أنا هستنى هنا.",
+        "lat": "ana ha-stanna hina.",
+        "ja": "ここで待っています。",
+        "wg": [
+          "私",
+          "未来-待つ.1単",
+          "ここ"
+        ],
+        "gloss": "私 / 未来-待つ.1単 / ここ",
+        "memo": "確定連絡まで待つ。",
+        "note": "予約未確定の間は乗車せず待つという架空例。現地の配車可否、安全性を保証しない。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، ماشي.",
+        "lat": "aywa, māši.",
+        "ja": "はい、それでいきましょう。",
+        "wg": [
+          "はい",
+          "了解"
+        ],
+        "gloss": "はい / 了解",
+        "memo": "待機の方針への了解。",
+        "note": "māši は了解。新予約の成立を表さない。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
     ],
-    [
-      "https://sea.lisaanmasry.org/online/thesaurus.php?cat=1422&cn=2&language=EG&ui=",
-      "Lisaan Masry｜itlaġa 取消になる、予約の再確認"
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "もう一度、一緒に確認してもいいですか。",
+        "tip": "前の予約の状態も含め確認する。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "元の予約は取り消されましたか？",
+        "tip": "古い予約＋取り消された？"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "改めて予約できますか？",
+        "tip": "ḥagz（名詞）→aḥgiz（動詞）。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "追加料金を支払うことになりますか？",
+        "tip": "ha- がこれから、ziyāda が追加。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "新しい予約番号を教えていただけますか？",
+        "tip": "旧予約の番号と新予約の番号を分ける。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "ここで待っています。",
+        "tip": "確定連絡まで待つ。"
+      }
     ],
-    [
-      "https://yaanieh.com/word/hagz/",
-      "Yaani Eh｜予約"
-    ],
-    [
-      "https://yaanieh.com/word/hagaz/",
-      "Yaani Eh｜予約する・活用"
-    ],
-    [
-      "https://yaanieh.com/word/itakkid/",
-      "Yaani Eh｜確認する"
-    ],
-    [
-      "https://yaanieh.com/word/dafa/",
-      "Yaani Eh｜支払う・活用"
+    "listen": [
+      {
+        "n": 3,
+        "question": "元の予約について、担当者は何と言いましたか。",
+        "answers": [
+          "取り消された",
+          "新予約が確定した",
+          "取消していない"
+        ],
+        "correct": 0,
+        "why": "aywa, itlaġa。元予約の取消結果。新手配は別。"
+      },
+      {
+        "n": 7,
+        "question": "追加料金は決まりましたか。",
+        "answers": [
+          "追加料金はない",
+          "まだ確実ではない",
+          "既に全額を払った"
+        ],
+        "correct": 1,
+        "why": "lissa miš akīd。無料という意味ではなく、未確認。"
+      },
+      {
+        "n": 9,
+        "question": "新予約番号についてどうすると言っていますか。",
+        "answers": [
+          "既に確定した",
+          "今すぐ乗ってよい",
+          "確認できたらメッセージを送る"
+        ],
+        "correct": 2,
+        "why": "lamma atʔakkid＝確認できたら。まだ確定ではない。"
+      }
     ]
-  ],
-  "cards": [
-    {
-      "ar": "ممكن نتأكد تاني؟",
-      "lat": "mumkin nitʔakkid tāni?",
-      "ja": "もう一度、一緒に確認してもいいですか。",
-      "wg": [
-        "可能",
-        "確認する・私たち",
-        "もう一度"
-      ],
-      "gloss": "可能 / 確認する・私たち / もう一度",
-      "memo": "前の予約の状態も含め確認する。",
-      "note": "mumkin＋裸の非過去形 nitʔakkid。照合結果を元の予約窓口に尋ねる。",
-      "protagonist": "male",
-      "speaker": "researcher"
-    },
-    {
-      "ar": "خليني أشوف الحجز.",
-      "lat": "ḫallīni ašūf il-ḥagz.",
-      "ja": "予約状況を確認させてください。",
-      "wg": [
-        "させる.命.2男単-私に",
-        "見る.1単",
-        "定-予約"
-      ],
-      "gloss": "させる.命.2男単-私に / 見る.1単 / 定-予約",
-      "memo": "元の予約を表示する。",
-      "note": "ḫallīni＝私に〜させて。ašūf は「見る」、ここでは予約記録を確認する。",
-      "protagonist": "male",
-      "speaker": "staff"
-    },
-    {
-      "ar": "الحجز القديم اتلغى؟",
-      "lat": "il-ḥagz il-ʔadīm itlaġa?",
-      "ja": "元の予約は取り消されましたか？",
-      "wg": [
-        "定・予約",
-        "定・旧い",
-        "取消になる・完了・男単"
-      ],
-      "gloss": "定・予約 / 定・旧い / 取消になる・完了・男単",
-      "memo": "古い予約＋取り消された？",
-      "note": "itlaġa は取消になる、完了３男単。新しい手配の確定とは別。",
-      "protagonist": "male",
-      "speaker": "researcher"
-    },
-    {
-      "ar": "أيوه، اتلغى.",
-      "lat": "aywa, itlaġa.",
-      "ja": "はい、取り消されました。",
-      "wg": [
-        "はい",
-        "取消になる・完了・男単"
-      ],
-      "gloss": "はい / 取消になる・完了・男単",
-      "memo": "旧予約のみ取消済み。",
-      "note": "架空の窓口からの取消結果の通知。料金の精算や新予約の確定は別問題。",
-      "protagonist": "male",
-      "speaker": "staff"
-    },
-    {
-      "ar": "ممكن أحجز تاني؟",
-      "lat": "mumkin aḥgiz tāni?",
-      "ja": "改めて予約できますか？",
-      "wg": [
-        "可能",
-        "予約する・私",
-        "再び"
-      ],
-      "gloss": "可能 / 予約する・私 / 再び",
-      "memo": "ḥagz（名詞）→aḥgiz（動詞）。",
-      "note": "mumkin の後は裸の非過去形 aḥgiz。新しい予約の依頼で、成立ではない。",
-      "protagonist": "male",
-      "speaker": "researcher"
-    },
-    {
-      "ar": "أيوه، بسّ لازم نتأكد.",
-      "lat": "aywa, bass lāzim nitʔakkid.",
-      "ja": "はい、でも確認が必要です。",
-      "wg": [
-        "はい",
-        "しかし",
-        "必要",
-        "確認する・私たち"
-      ],
-      "gloss": "はい / しかし / 必要 / 確認する・私たち",
-      "memo": "返事が「はい」でも続く bass を聞く。",
-      "note": "lāzim＋裸の非過去形 nitʔakkid。ここでは受付可能という返事にすぎず、まだ確定していない。",
-      "protagonist": "male",
-      "speaker": "staff"
-    },
-    {
-      "ar": "هدفع زيادة؟",
-      "lat": "hadfaʕ ziyāda?",
-      "ja": "追加料金を支払うことになりますか？",
-      "wg": [
-        "未来・支払う・私",
-        "追加・増加"
-      ],
-      "gloss": "未来・支払う・私 / 追加・増加",
-      "memo": "ha- がこれから、ziyāda が追加。",
-      "note": "未来 hadfaʕ。料金条件は個別に尋ねる。ここでは具体的な料金・取消料を提示しない。",
-      "protagonist": "male",
-      "speaker": "researcher"
-    },
-    {
-      "ar": "لسه مش أكيد.",
-      "lat": "lissa miš akīd.",
-      "ja": "まだはっきりしていません。",
-      "wg": [
-        "まだ",
-        "否定",
-        "確実な"
-      ],
-      "gloss": "まだ / 否定 / 確実な",
-      "memo": "lissa＝まだ。",
-      "note": "miš akīd は確定していないという意味。追加料金が無料であるという返答ではない。",
-      "protagonist": "male",
-      "speaker": "staff"
-    },
-    {
-      "ar": "ممكن تقول لي رقم الحجز الجديد؟",
-      "lat": "mumkin tiʔūl li raʔm il-ḥagz il-gidīd?",
-      "ja": "新しい予約番号を教えていただけますか？",
-      "wg": [
-        "可能",
-        "言う・あなた男単",
-        "私に",
-        "番号・連語",
-        "定・予約",
-        "定・新しい"
-      ],
-      "gloss": "可能 / 言う・あなた男単 / 私に / 番号・連語 / 定・予約 / 定・新しい",
-      "memo": "旧予約の番号と新予約の番号を分ける。",
-      "note": "raʔm il-ḥagz は連語。il-gidīd は文脈上予約を修飾。番号が確定したかも尋ねる。",
-      "protagonist": "male",
-      "speaker": "researcher"
-    },
-    {
-      "ar": "أيوه، هبعت لك رسالة لما أتأكد.",
-      "lat": "aywa, habʕat lak risāla lamma atʔakkid.",
-      "ja": "はい、確認できたらメッセージを送ります。",
-      "wg": [
-        "はい",
-        "未来・送る・私",
-        "あなた男単に",
-        "メッセージ",
-        "～したら",
-        "確かめる・私"
-      ],
-      "gloss": "はい / 未来・送る・私 / あなた男単に / メッセージ / ～したら / 確かめる・私",
-      "memo": "確認できた後の連絡。",
-      "note": "lamma atʔakkid＝確認できたら。新しい番号が得られたとはまだ言っていない。",
-      "protagonist": "male",
-      "speaker": "staff"
-    },
-    {
-      "ar": "أنا هستنى هنا.",
-      "lat": "ana ha-stanna hina.",
-      "ja": "ここで待っています。",
-      "wg": [
-        "私",
-        "未来-待つ.1単",
-        "ここ"
-      ],
-      "gloss": "私 / 未来-待つ.1単 / ここ",
-      "memo": "確定連絡まで待つ。",
-      "note": "予約未確定の間は乗車せず待つという架空例。現地の配車可否、安全性を保証しない。",
-      "protagonist": "male",
-      "speaker": "researcher"
-    },
-    {
-      "ar": "أيوه، ماشي.",
-      "lat": "aywa, māši.",
-      "ja": "はい、それでいきましょう。",
-      "wg": [
-        "はい",
-        "了解"
-      ],
-      "gloss": "はい / 了解",
-      "memo": "待機の方針への了解。",
-      "note": "māši は了解。新予約の成立を表さない。",
-      "protagonist": "male",
-      "speaker": "staff"
-    }
-  ],
-  "turns": [
-    {
-      "ask": 0,
-      "reply": 1,
-      "cue": "もう一度、一緒に確認してもいいですか。",
-      "tip": "前の予約の状態も含め確認する。"
-    },
-    {
-      "ask": 2,
-      "reply": 3,
-      "cue": "元の予約は取り消されましたか？",
-      "tip": "古い予約＋取り消された？"
-    },
-    {
-      "ask": 4,
-      "reply": 5,
-      "cue": "改めて予約できますか？",
-      "tip": "ḥagz（名詞）→aḥgiz（動詞）。"
-    },
-    {
-      "ask": 6,
-      "reply": 7,
-      "cue": "追加料金を支払うことになりますか？",
-      "tip": "ha- がこれから、ziyāda が追加。"
-    },
-    {
-      "ask": 8,
-      "reply": 9,
-      "cue": "新しい予約番号を教えていただけますか？",
-      "tip": "旧予約の番号と新予約の番号を分ける。"
-    },
-    {
-      "ask": 10,
-      "reply": 11,
-      "cue": "ここで待っています。",
-      "tip": "確定連絡まで待つ。"
-    }
-  ],
-  "listen": [
-    {
-      "n": 3,
-      "question": "元の予約について、担当者は何と言いましたか。",
-      "answers": [
-        "取り消された",
-        "新予約が確定した",
-        "取消していない"
-      ],
-      "correct": 0,
-      "why": "aywa, itlaġa。元予約の取消結果。新手配は別。"
-    },
-    {
-      "n": 7,
-      "question": "追加料金は決まりましたか。",
-      "answers": [
-        "追加料金はない",
-        "まだ確実ではない",
-        "既に全額を払った"
-      ],
-      "correct": 1,
-      "why": "lissa miš akīd。無料という意味ではなく、未確認。"
-    },
-    {
-      "n": 9,
-      "question": "新予約番号についてどうすると言っていますか。",
-      "answers": [
-        "既に確定した",
-        "今すぐ乗ってよい",
-        "確認できたらメッセージを送る"
-      ],
-      "correct": 2,
-      "why": "lamma atʔakkid＝確認できたら。まだ確定ではない。"
-    }
-  ]
-},
+  },
   {
     "series": "travel",
     "title": "ハルガダ｜新予約の確定通知と乗車地点を再確認する",
@@ -33531,317 +33531,316 @@
       }
     ]
   },
-{
-  "series": "travel",
-  "title": "ハルガダ｜迎えの車が見つからないとき",
-  "goal": "運転手が見つからないことを受付に伝え、電話連絡と待ち合わせ場所を確認する。",
-  "pattern": "ma šuftiš … ／ mumkin … yibʕat …? ／ hanitʔābil fēn?",
-  "tip": "旅行104の続き。宿の前で運転手が見つからない旅行者が受付に連絡を頼む架空の６往復です。迎えの時刻、料金、実際の配車状況や安全性を示しません。音声はカイロ口語の既存語音を連結し、地域方言やノビーン語は含みません。",
-  "partner": "宿の受付担当者（架空・男性）",
-  "scene": "旅行105｜迎えの車が見つからず、受付から電話する",
-  "focus": "šuftiš（見た・あなた男単否定）・sawwāʔ（運転手）・yibʕat（送る・彼）・taʔkīd（確認）・tilifōn（電話）・ḥitta tānya（別の側）・madḫal（入口）・yimīn（右）・hanitʔābil（私たちは会う予定）・baʕd iz-ziyāra（訪問の後）・taḥarrak（出発する）・musāʕda（助け）",
-  "sources": [
-    [
-      "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html",
-      "東京外国語大学｜選択疑問"
+  {
+    "series": "travel",
+    "title": "ハルガダ｜迎えの車が見つからないとき",
+    "goal": "運転手が見つからないことを受付に伝え、電話連絡と待ち合わせ場所を確認する。",
+    "pattern": "ma šuftiš … ／ mumkin … yibʕat …? ／ hanitʔābil fēn?",
+    "tip": "旅行104の続き。宿の前で運転手が見つからない旅行者が受付に連絡を頼む架空の６往復です。迎えの時刻、料金、実際の配車状況や安全性を示しません。音声はカイロ口語の既存語音を連結し、地域方言やノビーン語は含みません。",
+    "partner": "宿の受付担当者（架空・男性）",
+    "scene": "旅行105｜迎えの車が見つからず、受付から電話する",
+    "focus": "šuftiš（見た・あなた男単否定）・sawwāʔ（運転手）・yibʕat（送る・彼）・taʔkīd（確認）・tilifōn（電話）・ḥitta tānya（別の側）・madḫal（入口）・yimīn（右）・hanitʔābil（私たちは会う予定）・baʕd iz-ziyāra（訪問の後）・taḥarrak（出発する）・musāʕda（助け）",
+    "sources": [
+      [
+        "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html",
+        "東京外国語大学｜選択疑問"
+      ],
+      [
+        "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html",
+        "東京外国語大学｜可能・許可"
+      ],
+      [
+        "https://yaanieh.com/word/tilifon/",
+        "Yaani Eh｜電話"
+      ],
+      [
+        "https://yaanieh.com/word/ta2kid/",
+        "Yaani Eh｜確認"
+      ],
+      [
+        "https://yaanieh.com/word/madkhal/",
+        "Yaani Eh｜入口"
+      ],
+      [
+        "https://yaanieh.com/word/ta7arrak/",
+        "Yaani Eh｜出発する"
+      ]
     ],
-    [
-      "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html",
-      "東京外国語大学｜可能・許可"
+    "cards": [
+      {
+        "ar": "ما شفتش السواق",
+        "lat": "ma šuftiš is-sawwāʔ",
+        "ja": "運転手を見つけていません。",
+        "wg": [
+          "否定",
+          "見た・あなた男単",
+          "定・運転手"
+        ],
+        "gloss": "否定 / 見た・あなた男単 / 定・運転手",
+        "memo": "運転手を探す視線を止めます。",
+        "note": "教材用の架空発話です。実際の配車や許可は含みません。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "ممكن السواق يبعت لنا تأكيد على التليفون؟",
+        "lat": "mumkin is-sawwāʔ yibʕat lina taʔkīd ʕala t-tilifōn",
+        "ja": "運転手に電話で確認を送ってもらえますか。",
+        "wg": [
+          "可能",
+          "定・運転手",
+          "送る・彼",
+          "私たちに",
+          "確認",
+          "～について",
+          "定・電話"
+        ],
+        "gloss": "可能 / 定・運転手 / 送る・彼 / 私たちに / 確認 / ～について / 定・電話",
+        "memo": "受付から電話を頼む動作です。",
+        "note": "教材用の架空発話です。実際の配車や許可は含みません。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "العربية عند الباب ولا في حتة تانية؟",
+        "lat": "il-ʕarabiyya ʕand il-bāb walla fi ḥitta tānya",
+        "ja": "車は玄関ですか、それとも別の場所ですか。",
+        "wg": [
+          "定・車",
+          "～のところに",
+          "定・扉",
+          "それとも",
+          "～に",
+          "場所",
+          "別の・女単"
+        ],
+        "gloss": "定・車 / ～のところに / 定・扉 / それとも / ～に / 場所 / 別の・女単",
+        "memo": "玄関と別の場所を左右に指します。",
+        "note": "教材用の架空発話です。実際の配車や許可は含みません。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "هي عند المدخل على يمين الفندق.",
+        "lat": "hiyya ʕand il-madḫal ʕala yimīn il-funduʔ",
+        "ja": "ホテルの右側の入口にあります。",
+        "wg": [
+          "彼女・それ",
+          "～のところに",
+          "定・入口",
+          "～の上に",
+          "右",
+          "定・ホテル"
+        ],
+        "gloss": "彼女・それ / ～のところに / 定・入口 / ～の上に / 右 / 定・ホテル",
+        "memo": "右側の入口へ指を移します。",
+        "note": "教材用の架空発話です。実際の配車や許可は含みません。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "هنِتْقابل مع السواق فين؟",
+        "lat": "hanitʔābil maʕ is-sawwāʔ fēn",
+        "ja": "運転手とはどこで会う予定ですか。",
+        "wg": [
+          "未来・会う・私たち",
+          "～と",
+          "定・運転手",
+          "どこ"
+        ],
+        "gloss": "未来・会う・私たち / ～と / 定・運転手 / どこ",
+        "memo": "会う場所を尋ねます。",
+        "note": "教材用の架空発話です。実際の配車や許可は含みません。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "هنِرجع للفندق من هنا.",
+        "lat": "hanirgaʕ lil-funduʔ min hina",
+        "ja": "ここからホテルへ戻る予定です。",
+        "wg": [
+          "未来・戻る・私たち",
+          "～へ＝定・ホテル",
+          "～から",
+          "ここ"
+        ],
+        "gloss": "未来・戻る・私たち / ～へ＝定・ホテル / ～から / ここ",
+        "memo": "戻る方向を示します。",
+        "note": "教材用の架空発話です。実際の配車や許可は含みません。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "هنِتْقابل فين بعد الزيارة؟",
+        "lat": "hanitʔābil fēn baʕd iz-ziyāra",
+        "ja": "訪問の後、どこで会う予定ですか。",
+        "wg": [
+          "未来・会う・私たち",
+          "どこ",
+          "後",
+          "定・訪問"
+        ],
+        "gloss": "未来・会う・私たち / どこ / 後 / 定・訪問",
+        "memo": "訪問後の地点を確認します。",
+        "note": "教材用の架空発話です。実際の配車や許可は含みません。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، كلّمني على التليفون.",
+        "lat": "aywa kallimni ʕala t-tilifōn",
+        "ja": "はい、電話で私に連絡してください。",
+        "wg": [
+          "はい",
+          "話す・私に・命令",
+          "～について",
+          "定・電話"
+        ],
+        "gloss": "はい / 話す・私に・命令 / ～について / 定・電話",
+        "memo": "電話を耳に当てます。",
+        "note": "教材用の架空発話です。実際の配車や許可は含みません。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "خد رقم تليفونه قبل ما تتحرك.",
+        "lat": "ḫud raʔm tilifōnu ʔabl ma titaḥarrak",
+        "ja": "出発前に彼の電話番号を控えてください。",
+        "wg": [
+          "取る・男単命令",
+          "番号",
+          "電話・彼の",
+          "前に",
+          "～する前に",
+          "動く・あなた男単"
+        ],
+        "gloss": "取る・男単命令 / 番号 / 電話・彼の / 前に / ～する前に / 動く・あなた男単",
+        "memo": "出発前に番号を控えます。",
+        "note": "教材用の架空発話です。実際の配車や許可は含みません。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اتأكد إن رقم الحجز.",
+        "lat": "itʔakkid inn raʔm il-ḥagz",
+        "ja": "予約番号を確認してください。",
+        "wg": [
+          "確認する・男単命令",
+          "～ということ",
+          "番号",
+          "定・予約"
+        ],
+        "gloss": "確認する・男単命令 / ～ということ / 番号 / 定・予約",
+        "memo": "予約番号を指で照合します。",
+        "note": "教材用の架空発話です。実際の配車や許可は含みません。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "تمام، هنرجع شوية.",
+        "lat": "tamām hanirgaʕ šuwayya",
+        "ja": "分かりました。少し戻ります。",
+        "wg": [
+          "了解",
+          "未来・戻る・私たち",
+          "少し"
+        ],
+        "gloss": "了解 / 未来・戻る・私たち / 少し",
+        "memo": "時計を少し戻します。",
+        "note": "教材用の架空発話です。実際の配車や許可は含みません。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "شكرًا على مساعدة.",
+        "lat": "šukran ʕala musāʕda",
+        "ja": "助けてくれてありがとう。",
+        "wg": [
+          "ありがとう",
+          "～について",
+          "助け"
+        ],
+        "gloss": "ありがとう / ～について / 助け",
+        "memo": "最後に手を胸へ置きます。",
+        "note": "教材用の架空発話です。実際の配車や許可は含みません。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
     ],
-    [
-      "https://yaanieh.com/word/tilifon/",
-      "Yaani Eh｜電話"
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "運転手を見つけていません。",
+        "tip": "運転手を探す視線を止めます。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "車は玄関ですか、それとも別の場所ですか。",
+        "tip": "玄関と別の場所を左右に指します。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "運転手とはどこで会う予定ですか。",
+        "tip": "会う場所を尋ねます。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "訪問の後、どこで会う予定ですか。",
+        "tip": "訪問後の地点を確認します。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "出発前に彼の電話番号を控えてください。",
+        "tip": "出発前に番号を控えます。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "分かりました。少し戻ります。",
+        "tip": "時計を少し戻します。"
+      }
     ],
-    [
-      "https://yaanieh.com/word/ta2kid/",
-      "Yaani Eh｜確認"
-    ],
-    [
-      "https://yaanieh.com/word/madkhal/",
-      "Yaani Eh｜入口"
-    ],
-    [
-      "https://yaanieh.com/word/ta7arrak/",
-      "Yaani Eh｜出発する"
+    "listen": [
+      {
+        "n": 0,
+        "question": "旅行者が最初に伝えたことは？",
+        "answers": [
+          "運転手を見つけた",
+          "運転手を見つけていない",
+          "車を予約した"
+        ],
+        "correct": 1,
+        "why": "ma šuftiš で見つけていないと伝えています。"
+      },
+      {
+        "n": 5,
+        "question": "どこから戻りますか。",
+        "answers": [
+          "入口から",
+          "ここから",
+          "通りの向かいから"
+        ],
+        "correct": 1,
+        "why": "min hina は「ここから」です。"
+      },
+      {
+        "n": 9,
+        "question": "何を確認しますか。",
+        "answers": [
+          "入口の右側",
+          "予約番号",
+          "訪問後の予定"
+        ],
+        "correct": 1,
+        "why": "raʔm il-ḥagz が予約番号です。"
+      }
     ]
-  ],
-  "cards": [
-    {
-      "ar": "ما شفتش السواق",
-      "lat": "ma šuftiš is-sawwāʔ",
-      "ja": "運転手を見つけていません。",
-      "wg": [
-        "否定",
-        "見た・あなた男単",
-        "定・運転手"
-      ],
-      "gloss": "否定 / 見た・あなた男単 / 定・運転手",
-      "memo": "運転手を探す視線を止めます。",
-      "note": "教材用の架空発話です。実際の配車や許可は含みません。",
-      "protagonist": "male",
-      "speaker": "researcher"
-    },
-    {
-      "ar": "ممكن السواق يبعت لنا تأكيد على التليفون؟",
-      "lat": "mumkin is-sawwāʔ yibʕat lina taʔkīd ʕala t-tilifōn",
-      "ja": "運転手に電話で確認を送ってもらえますか。",
-      "wg": [
-        "可能",
-        "定・運転手",
-        "送る・彼",
-        "私たちに",
-        "確認",
-        "～について",
-        "定・電話"
-      ],
-      "gloss": "可能 / 定・運転手 / 送る・彼 / 私たちに / 確認 / ～について / 定・電話",
-      "memo": "受付から電話を頼む動作です。",
-      "note": "教材用の架空発話です。実際の配車や許可は含みません。",
-      "protagonist": "male",
-      "speaker": "staff"
-    },
-    {
-      "ar": "العربية عند الباب ولا في حتة تانية؟",
-      "lat": "il-ʕarabiyya ʕand il-bāb walla fi ḥitta tānya",
-      "ja": "車は玄関ですか、それとも別の場所ですか。",
-      "wg": [
-        "定・車",
-        "～のところに",
-        "定・扉",
-        "それとも",
-        "～に",
-        "場所",
-        "別の・女単"
-      ],
-      "gloss": "定・車 / ～のところに / 定・扉 / それとも / ～に / 場所 / 別の・女単",
-      "memo": "玄関と別の場所を左右に指します。",
-      "note": "教材用の架空発話です。実際の配車や許可は含みません。",
-      "protagonist": "male",
-      "speaker": "researcher"
-    },
-    {
-      "ar": "هي عند المدخل على يمين الفندق.",
-      "lat": "hiyya ʕand il-madḫal ʕala yimīn il-funduʔ",
-      "ja": "ホテルの右側の入口にあります。",
-      "wg": [
-        "彼女・それ",
-        "～のところに",
-        "定・入口",
-        "～の上に",
-        "右",
-        "定・ホテル"
-      ],
-      "gloss": "彼女・それ / ～のところに / 定・入口 / ～の上に / 右 / 定・ホテル",
-      "memo": "右側の入口へ指を移します。",
-      "note": "教材用の架空発話です。実際の配車や許可は含みません。",
-      "protagonist": "male",
-      "speaker": "staff"
-    },
-    {
-      "ar": "هنِتْقابل مع السواق فين؟",
-      "lat": "hanitʔābil maʕ is-sawwāʔ fēn",
-      "ja": "運転手とはどこで会う予定ですか。",
-      "wg": [
-        "未来・会う・私たち",
-        "～と",
-        "定・運転手",
-        "どこ"
-      ],
-      "gloss": "未来・会う・私たち / ～と / 定・運転手 / どこ",
-      "memo": "会う場所を尋ねます。",
-      "note": "教材用の架空発話です。実際の配車や許可は含みません。",
-      "protagonist": "male",
-      "speaker": "researcher"
-    },
-    {
-      "ar": "هنِرجع للفندق من هنا.",
-      "lat": "hanirgaʕ lil-funduʔ min hina",
-      "ja": "ここからホテルへ戻る予定です。",
-      "wg": [
-        "未来・戻る・私たち",
-        "～へ＝定・ホテル",
-        "～から",
-        "ここ"
-      ],
-      "gloss": "未来・戻る・私たち / ～へ＝定・ホテル / ～から / ここ",
-      "memo": "戻る方向を示します。",
-      "note": "教材用の架空発話です。実際の配車や許可は含みません。",
-      "protagonist": "male",
-      "speaker": "staff"
-    },
-    {
-      "ar": "هنِتْقابل فين بعد الزيارة؟",
-      "lat": "hanitʔābil fēn baʕd iz-ziyāra",
-      "ja": "訪問の後、どこで会う予定ですか。",
-      "wg": [
-        "未来・会う・私たち",
-        "どこ",
-        "後",
-        "定・訪問"
-      ],
-      "gloss": "未来・会う・私たち / どこ / 後 / 定・訪問",
-      "memo": "訪問後の地点を確認します。",
-      "note": "教材用の架空発話です。実際の配車や許可は含みません。",
-      "protagonist": "male",
-      "speaker": "researcher"
-    },
-    {
-      "ar": "أيوه، كلّمني على التليفون.",
-      "lat": "aywa kallimni ʕala t-tilifōn",
-      "ja": "はい、電話で私に連絡してください。",
-      "wg": [
-        "はい",
-        "話す・私に・命令",
-        "～について",
-        "定・電話"
-      ],
-      "gloss": "はい / 話す・私に・命令 / ～について / 定・電話",
-      "memo": "電話を耳に当てます。",
-      "note": "教材用の架空発話です。実際の配車や許可は含みません。",
-      "protagonist": "male",
-      "speaker": "staff"
-    },
-    {
-      "ar": "خد رقم تليفونه قبل ما تتحرك.",
-      "lat": "ḫud raʔm tilifōnu ʔabl ma titaḥarrak",
-      "ja": "出発前に彼の電話番号を控えてください。",
-      "wg": [
-        "取る・男単命令",
-        "番号",
-        "電話・彼の",
-        "前に",
-        "～する前に",
-        "動く・あなた男単"
-      ],
-      "gloss": "取る・男単命令 / 番号 / 電話・彼の / 前に / ～する前に / 動く・あなた男単",
-      "memo": "出発前に番号を控えます。",
-      "note": "教材用の架空発話です。実際の配車や許可は含みません。",
-      "protagonist": "male",
-      "speaker": "researcher"
-    },
-    {
-      "ar": "اتأكد إن رقم الحجز.",
-      "lat": "itʔakkid inn raʔm il-ḥagz",
-      "ja": "予約番号を確認してください。",
-      "wg": [
-        "確認する・男単命令",
-        "～ということ",
-        "番号",
-        "定・予約"
-      ],
-      "gloss": "確認する・男単命令 / ～ということ / 番号 / 定・予約",
-      "memo": "予約番号を指で照合します。",
-      "note": "教材用の架空発話です。実際の配車や許可は含みません。",
-      "protagonist": "male",
-      "speaker": "staff"
-    },
-    {
-      "ar": "تمام، هنرجع شوية.",
-      "lat": "tamām hanirgaʕ šuwayya",
-      "ja": "分かりました。少し戻ります。",
-      "wg": [
-        "了解",
-        "未来・戻る・私たち",
-        "少し"
-      ],
-      "gloss": "了解 / 未来・戻る・私たち / 少し",
-      "memo": "時計を少し戻します。",
-      "note": "教材用の架空発話です。実際の配車や許可は含みません。",
-      "protagonist": "male",
-      "speaker": "researcher"
-    },
-    {
-      "ar": "شكرًا على مساعدة.",
-      "lat": "šukran ʕala musāʕda",
-      "ja": "助けてくれてありがとう。",
-      "wg": [
-        "ありがとう",
-        "～について",
-        "助け"
-      ],
-      "gloss": "ありがとう / ～について / 助け",
-      "memo": "最後に手を胸へ置きます。",
-      "note": "教材用の架空発話です。実際の配車や許可は含みません。",
-      "protagonist": "male",
-      "speaker": "staff"
-    }
-  ],
-  "turns": [
-    {
-      "ask": 0,
-      "reply": 1,
-      "cue": "運転手を見つけていません。",
-      "tip": "運転手を探す視線を止めます。"
-    },
-    {
-      "ask": 2,
-      "reply": 3,
-      "cue": "車は玄関ですか、それとも別の場所ですか。",
-      "tip": "玄関と別の場所を左右に指します。"
-    },
-    {
-      "ask": 4,
-      "reply": 5,
-      "cue": "運転手とはどこで会う予定ですか。",
-      "tip": "会う場所を尋ねます。"
-    },
-    {
-      "ask": 6,
-      "reply": 7,
-      "cue": "訪問の後、どこで会う予定ですか。",
-      "tip": "訪問後の地点を確認します。"
-    },
-    {
-      "ask": 8,
-      "reply": 9,
-      "cue": "出発前に彼の電話番号を控えてください。",
-      "tip": "出発前に番号を控えます。"
-    },
-    {
-      "ask": 10,
-      "reply": 11,
-      "cue": "分かりました。少し戻ります。",
-      "tip": "時計を少し戻します。"
-    }
-  ],
-  "listen": [
-    {
-      "n": 0,
-      "question": "旅行者が最初に伝えたことは？",
-      "answers": [
-        "運転手を見つけた",
-        "運転手を見つけていない",
-        "車を予約した"
-      ],
-      "correct": 1,
-      "why": "ma šuftiš で見つけていないと伝えています。"
-    },
-    {
-      "n": 5,
-      "question": "どこから戻りますか。",
-      "answers": [
-        "入口から",
-        "ここから",
-        "通りの向かいから"
-      ],
-      "correct": 1,
-      "why": "min hina は「ここから」です。"
-    },
-    {
-      "n": 9,
-      "question": "何を確認しますか。",
-      "answers": [
-        "入口の右側",
-        "予約番号",
-        "訪問後の予定"
-      ],
-      "correct": 1,
-      "why": "raʔm il-ḥagz が予約番号です。"
-    }
-  ]
-}
-,
+  },
   {
     "series": "travel",
     "title": "ハルガダ｜迎えの車に乗る前に行き先を確認する",
@@ -33852,39 +33851,299 @@
     "scene": "旅行106｜乗車前に目的地と帰着先を確認する",
     "focus": "rayiḥ（行く・私）・ʕala（～へ）・markaz（中心）・haninzil（降りる予定）・fēn（どこ）・baʕd（後）・law（もし）・muḫtalif（違う）・nistanna（待つ）・ʔabl ma（～する前に）・niʕaddil（変更する）",
     "sources": [
-      ["https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html", "東京外国語大学｜選択疑問"],
-      ["https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html", "東京外国語大学｜可能・許可"],
-      ["https://yaanieh.com/word/raayeh/", "Yaani Eh｜行く"],
-      ["https://yaanieh.com/word/markaz/", "Yaani Eh｜中心"],
-      ["https://yaanieh.com/word/nizil/", "Yaani Eh｜降りる"],
-      ["https://yaanieh.com/word/istanna/", "Yaani Eh｜待つ"]
+      [
+        "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html",
+        "東京外国語大学｜選択疑問"
+      ],
+      [
+        "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html",
+        "東京外国語大学｜可能・許可"
+      ],
+      [
+        "https://yaanieh.com/word/raayeh/",
+        "Yaani Eh｜行く"
+      ],
+      [
+        "https://yaanieh.com/word/markaz/",
+        "Yaani Eh｜中心"
+      ],
+      [
+        "https://yaanieh.com/word/nizil/",
+        "Yaani Eh｜降りる"
+      ],
+      [
+        "https://yaanieh.com/word/istanna/",
+        "Yaani Eh｜待つ"
+      ]
     ],
     "cards": [
-      {"ar":"إحنا رايحين على وسط البلد؟","lat":"iḥna rāyḥīn ʕala wasaṭ il-balad?","ja":"私たちは市街中心へ行く予定ですか。","wg":["私たち","行く・私たち","～へ","中心・定","町"],"gloss":"私たち / 行く・私たち / ～へ / 中心・定 / 町","memo":"行き先を前方へ指して復唱します。","note":"教材用の架空発話です。実際の配車や許可は含みません。","protagonist":"male","speaker":"researcher"},
-      {"ar":"أيوه، هننزل عند السوق.","lat":"aywa, haninzil ʕand is-sūʔ.","ja":"はい、市場のところで降りる予定です。","wg":["はい","未来・降りる・私たち","～のところで","定・市場"],"gloss":"はい / 未来・降りる・私たち / ～のところで / 定・市場","memo":"降りる場所を手で示します。","note":"教材用の架空発話です。実際の配車や許可は含みません。","protagonist":"male","speaker":"driver"},
-      {"ar":"وبعد الزيارة هنرجع للفندق؟","lat":"wi-baʕd iz-ziyāra hanirgaʕ lil-funduʔ?","ja":"訪問の後はホテルへ戻りますか。","wg":["そして・後","定・訪問","未来・戻る・私たち","～へ＝定・ホテル"],"gloss":"そして・後 / 定・訪問 / 未来・戻る・私たち / ～へ＝定・ホテル","memo":"往路と帰路を時計の往復で覚えます。","note":"教材用の架空発話です。実際の配車や許可は含みません。","protagonist":"male","speaker":"researcher"},
-      {"ar":"أيوه، نفس العربية هتستنانا.","lat":"aywa, nafs il-ʕarabiyya hatistannāna.","ja":"はい、同じ車が私たちを待つ予定です。","wg":["はい","同じ","定・車","未来・待つ・私たちを"],"gloss":"はい / 同じ / 定・車 / 未来・待つ・私たちを","memo":"同じ車を往復の矢印で結びます。","note":"教材用の架空発話です。実際の配車や許可は含みません。","protagonist":"male","speaker":"driver"},
-      {"ar":"لو المكان مختلف، نستنى ونراجع؟","lat":"law il-makān muḫtalif, nistanna wi-nirāgiʕ?","ja":"場所が違うなら、待って確認し直しますか。","wg":["もし","定・場所","違う・男単","待つ・私たち","そして・確認し直す・私たち"],"gloss":"もし / 定・場所 / 違う・男単 / 待つ・私たち / そして・確認し直す・私たち","memo":"違いを見つけたら出発を止める手を上げます。","note":"教材用の架空発話です。実際の配車や許可は含みません。","protagonist":"male","speaker":"researcher"},
-      {"ar":"تمام، اسأل قبل ما نتحرك.","lat":"tamām, isʔal ʔabl ma nitaḥarrak.","ja":"分かりました。出発前に尋ねてください。","wg":["了解","尋ねる・男単命令","前に","～する前に","動く・私たち"],"gloss":"了解 / 尋ねる・男単命令 / 前に / ～する前に / 動く・私たち","memo":"出発前の確認を指で止めます。","note":"教材用の架空発話です。実際の配車や許可は含みません。","protagonist":"male","speaker":"driver"},
-      {"ar":"هنوصل الساعة كام تقريبًا؟","lat":"hanūṣal is-sāʕa kām taqrīban?","ja":"だいたい何時に着く予定ですか。","wg":["未来・着く・私たち","定・時刻","いくつ","だいたい"],"gloss":"未来・着く・私たち / 定・時刻 / いくつ / だいたい","memo":"時計を見て到着時刻を尋ねます。","note":"教材用の架空発話です。実際の配車や許可は含みません。","protagonist":"male","speaker":"researcher"},
-      {"ar":"على حسب الطريق والزحمة.","lat":"ʕala ḥasab iṭ-ṭarīʔ wiz-zaḥma.","ja":"道と渋滞次第です。","wg":["～に応じて","～次第で","定・道","そして・定・渋滞"],"gloss":"～に応じて / ～次第で / 定・道 / そして・定・渋滞","memo":"道と渋滞の二つを天秤で示します。","note":"教材用の架空発話です。実際の配車や許可は含みません。","protagonist":"male","speaker":"driver"},
-      {"ar":"خلّينا نتأكد من المكان الأول.","lat":"ḫallīna nitʔakkid min il-makān il-awwal.","ja":"まず場所を確認しましょう。","wg":["させる・私たちを","確認する・私たち","から","定・場所","定・最初"],"gloss":"させる・私たちを / 確認する・私たち / から / 定・場所 / 定・最初","memo":"最初の確認を額に置いた付箋で覚えます。","note":"教材用の架空発話です。実際の配車や許可は含みません。","protagonist":"male","speaker":"researcher"},
-      {"ar":"لو كله تمام، نتحرك.","lat":"law kullu tamām, nitaḥarrak.","ja":"すべて大丈夫なら、出発しましょう。","wg":["もし","すべて","了解","動く・私たち"],"gloss":"もし / すべて / 了解 / 動く・私たち","memo":"確認後に手を前へ動かします。","note":"教材用の架空発話です。実際の配車や許可は含みません。","protagonist":"male","speaker":"driver"},
-      {"ar":"تمام، نتحرك.","lat":"tamām, nitaḥarrak.","ja":"分かりました、出発しましょう。","wg":["了解","動く・私たち"],"gloss":"了解 / 動く・私たち","memo":"確認後に手を前へ動かします。","note":"教材用の架空発話です。実際の配車や許可は含みません。","protagonist":"male","speaker":"driver"},
-      {"ar":"شكرًا، كده الصورة واضحة.","lat":"šukran, kida iṣ-ṣūra wāḍḥa.","ja":"ありがとう、これで状況がはっきりしました。","wg":["ありがとう","このように","定・画像／状況","鮮明な・女単"],"gloss":"ありがとう / このように / 定・画像／状況 / 鮮明な・女単","memo":"最後に確認票へ丸を付けます。","note":"教材用の架空発話です。実際の配車や許可は含みません。","protagonist":"male","speaker":"researcher"}
+      {
+        "ar": "إحنا رايحين على وسط البلد؟",
+        "lat": "iḥna rāyḥīn ʕala wasaṭ il-balad?",
+        "ja": "私たちは市街中心へ行く予定ですか。",
+        "wg": [
+          "私たち",
+          "行く・私たち",
+          "～へ",
+          "中心・定",
+          "町"
+        ],
+        "gloss": "私たち / 行く・私たち / ～へ / 中心・定 / 町",
+        "memo": "行き先を前方へ指して復唱します。",
+        "note": "教材用の架空発話です。実際の配車や許可は含みません。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، هننزل عند السوق.",
+        "lat": "aywa, haninzil ʕand is-sūʔ.",
+        "ja": "はい、市場のところで降りる予定です。",
+        "wg": [
+          "はい",
+          "未来・降りる・私たち",
+          "～のところで",
+          "定・市場"
+        ],
+        "gloss": "はい / 未来・降りる・私たち / ～のところで / 定・市場",
+        "memo": "降りる場所を手で示します。",
+        "note": "教材用の架空発話です。実際の配車や許可は含みません。",
+        "protagonist": "male",
+        "speaker": "driver"
+      },
+      {
+        "ar": "وبعد الزيارة هنرجع للفندق؟",
+        "lat": "wi-baʕd iz-ziyāra hanirgaʕ lil-funduʔ?",
+        "ja": "訪問の後はホテルへ戻りますか。",
+        "wg": [
+          "そして・後",
+          "定・訪問",
+          "未来・戻る・私たち",
+          "～へ＝定・ホテル"
+        ],
+        "gloss": "そして・後 / 定・訪問 / 未来・戻る・私たち / ～へ＝定・ホテル",
+        "memo": "往路と帰路を時計の往復で覚えます。",
+        "note": "教材用の架空発話です。実際の配車や許可は含みません。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، نفس العربية هتستنانا.",
+        "lat": "aywa, nafs il-ʕarabiyya hatistannāna.",
+        "ja": "はい、同じ車が私たちを待つ予定です。",
+        "wg": [
+          "はい",
+          "同じ",
+          "定・車",
+          "未来・待つ・私たちを"
+        ],
+        "gloss": "はい / 同じ / 定・車 / 未来・待つ・私たちを",
+        "memo": "同じ車を往復の矢印で結びます。",
+        "note": "教材用の架空発話です。実際の配車や許可は含みません。",
+        "protagonist": "male",
+        "speaker": "driver"
+      },
+      {
+        "ar": "لو المكان مختلف، نستنى ونراجع؟",
+        "lat": "law il-makān muḫtalif, nistanna wi-nirāgiʕ?",
+        "ja": "場所が違うなら、待って確認し直しますか。",
+        "wg": [
+          "もし",
+          "定・場所",
+          "違う・男単",
+          "待つ・私たち",
+          "そして・確認し直す・私たち"
+        ],
+        "gloss": "もし / 定・場所 / 違う・男単 / 待つ・私たち / そして・確認し直す・私たち",
+        "memo": "違いを見つけたら出発を止める手を上げます。",
+        "note": "教材用の架空発話です。実際の配車や許可は含みません。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "تمام، اسأل قبل ما نتحرك.",
+        "lat": "tamām, isʔal ʔabl ma nitaḥarrak.",
+        "ja": "分かりました。出発前に尋ねてください。",
+        "wg": [
+          "了解",
+          "尋ねる・男単命令",
+          "前に",
+          "～する前に",
+          "動く・私たち"
+        ],
+        "gloss": "了解 / 尋ねる・男単命令 / 前に / ～する前に / 動く・私たち",
+        "memo": "出発前の確認を指で止めます。",
+        "note": "教材用の架空発話です。実際の配車や許可は含みません。",
+        "protagonist": "male",
+        "speaker": "driver"
+      },
+      {
+        "ar": "هنوصل الساعة كام تقريبًا؟",
+        "lat": "hanūṣal is-sāʕa kām taqrīban?",
+        "ja": "だいたい何時に着く予定ですか。",
+        "wg": [
+          "未来・着く・私たち",
+          "定・時刻",
+          "いくつ",
+          "だいたい"
+        ],
+        "gloss": "未来・着く・私たち / 定・時刻 / いくつ / だいたい",
+        "memo": "時計を見て到着時刻を尋ねます。",
+        "note": "教材用の架空発話です。実際の配車や許可は含みません。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "على حسب الطريق والزحمة.",
+        "lat": "ʕala ḥasab iṭ-ṭarīʔ wiz-zaḥma.",
+        "ja": "道と渋滞次第です。",
+        "wg": [
+          "～に応じて",
+          "～次第で",
+          "定・道",
+          "そして・定・渋滞"
+        ],
+        "gloss": "～に応じて / ～次第で / 定・道 / そして・定・渋滞",
+        "memo": "道と渋滞の二つを天秤で示します。",
+        "note": "教材用の架空発話です。実際の配車や許可は含みません。",
+        "protagonist": "male",
+        "speaker": "driver"
+      },
+      {
+        "ar": "خلّينا نتأكد من المكان الأول.",
+        "lat": "ḫallīna nitʔakkid min il-makān il-awwal.",
+        "ja": "まず場所を確認しましょう。",
+        "wg": [
+          "させる・私たちを",
+          "確認する・私たち",
+          "から",
+          "定・場所",
+          "定・最初"
+        ],
+        "gloss": "させる・私たちを / 確認する・私たち / から / 定・場所 / 定・最初",
+        "memo": "最初の確認を額に置いた付箋で覚えます。",
+        "note": "教材用の架空発話です。実際の配車や許可は含みません。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لو كله تمام، نتحرك.",
+        "lat": "law kullu tamām, nitaḥarrak.",
+        "ja": "すべて大丈夫なら、出発しましょう。",
+        "wg": [
+          "もし",
+          "すべて",
+          "了解",
+          "動く・私たち"
+        ],
+        "gloss": "もし / すべて / 了解 / 動く・私たち",
+        "memo": "確認後に手を前へ動かします。",
+        "note": "教材用の架空発話です。実際の配車や許可は含みません。",
+        "protagonist": "male",
+        "speaker": "driver"
+      },
+      {
+        "ar": "تمام، نتحرك.",
+        "lat": "tamām, nitaḥarrak.",
+        "ja": "分かりました、出発しましょう。",
+        "wg": [
+          "了解",
+          "動く・私たち"
+        ],
+        "gloss": "了解 / 動く・私たち",
+        "memo": "確認後に手を前へ動かします。",
+        "note": "教材用の架空発話です。実際の配車や許可は含みません。",
+        "protagonist": "male",
+        "speaker": "driver"
+      },
+      {
+        "ar": "شكرًا، كده الصورة واضحة.",
+        "lat": "šukran, kida iṣ-ṣūra wāḍḥa.",
+        "ja": "ありがとう、これで状況がはっきりしました。",
+        "wg": [
+          "ありがとう",
+          "このように",
+          "定・画像／状況",
+          "鮮明な・女単"
+        ],
+        "gloss": "ありがとう / このように / 定・画像／状況 / 鮮明な・女単",
+        "memo": "最後に確認票へ丸を付けます。",
+        "note": "教材用の架空発話です。実際の配車や許可は含みません。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      }
     ],
     "turns": [
-      {"ask":0,"reply":1,"cue":"市街中心へ行く予定か確認します。","tip":"行き先を前方へ指して復唱します。"},
-      {"ask":2,"reply":3,"cue":"訪問後はホテルへ戻るか尋ねます。","tip":"往路と帰路を往復の矢印で結びます。"},
-      {"ask":4,"reply":5,"cue":"場所が違えば待って確認し直すか提案します。","tip":"違いを見つけたら出発を止めます。"},
-      {"ask":6,"reply":7,"cue":"だいたいの到着時刻を尋ね、道と渋滞次第だと返されます。","tip":"時計と道を一緒に示します。"},
-      {"ask":8,"reply":9,"cue":"まず場所を確認し、問題なければ出発する流れです。","tip":"最初の確認を付箋で覚えます。"},
-      {"ask":10,"reply":11,"cue":"確認後に状況が明確になったと伝えます。","tip":"確認票に丸を付けます。"}
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "市街中心へ行く予定か確認します。",
+        "tip": "行き先を前方へ指して復唱します。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "訪問後はホテルへ戻るか尋ねます。",
+        "tip": "往路と帰路を往復の矢印で結びます。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "場所が違えば待って確認し直すか提案します。",
+        "tip": "違いを見つけたら出発を止めます。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "だいたいの到着時刻を尋ね、道と渋滞次第だと返されます。",
+        "tip": "時計と道を一緒に示します。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "まず場所を確認し、問題なければ出発する流れです。",
+        "tip": "最初の確認を付箋で覚えます。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "確認後に状況が明確になったと伝えます。",
+        "tip": "確認票に丸を付けます。"
+      }
     ],
     "listen": [
-      {"n":0,"question":"最初に確認する行き先は？","answers":["市街中心","空港","修道院"],"correct":0,"why":"wasaṭ il-balad は市街中心です。"},
-      {"n":7,"question":"到着時刻は何次第ですか。","answers":["曜日と切符","道と渋滞","ホテルの鍵"],"correct":1,"why":"ʕala ḥasab iṭ-ṭarīʔ wiz-zaḥma と答えています。"},
-      {"n":9,"question":"出発前に何をしますか。","answers":["場所を確認する","荷物を預ける","録音を公開する"],"correct":0,"why":"nitʔakkid min il-makān il-awwal はまず場所を確認するという意味です。"}
+      {
+        "n": 0,
+        "question": "最初に確認する行き先は？",
+        "answers": [
+          "市街中心",
+          "空港",
+          "修道院"
+        ],
+        "correct": 0,
+        "why": "wasaṭ il-balad は市街中心です。"
+      },
+      {
+        "n": 7,
+        "question": "到着時刻は何次第ですか。",
+        "answers": [
+          "曜日と切符",
+          "道と渋滞",
+          "ホテルの鍵"
+        ],
+        "correct": 1,
+        "why": "ʕala ḥasab iṭ-ṭarīʔ wiz-zaḥma と答えています。"
+      },
+      {
+        "n": 9,
+        "question": "出発前に何をしますか。",
+        "answers": [
+          "場所を確認する",
+          "荷物を預ける",
+          "録音を公開する"
+        ],
+        "correct": 0,
+        "why": "nitʔakkid min il-makān il-awwal はまず場所を確認するという意味です。"
+      }
     ]
   },
   {
@@ -33897,7 +34156,10 @@
     "scene": "旅行107｜市場へ向かう車で降りる場所を聞き直す",
     "focus": "lissa（今も）・rāyḥīn（向かっている）・sūʔ（市場）・maḥaṭṭa（停留所）・ʔabl（手前）・walla（それとも）・baʕdaha（その先）・bāb（門）・tuʔaf（停まる）・ṣaʕb（難しい）・anzil（私が降りる）・bi-šuwayya（少しだけ）",
     "sources": [
-      ["https://yaanieh.com/word/wiif/","Yaani Eh｜停まる・男性単数への依頼に使う形"],
+      [
+        "https://yaanieh.com/word/wiif/",
+        "Yaani Eh｜停まる・男性単数への依頼に使う形"
+      ],
       [
         "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/005.html",
         "東京外国語大学｜選択疑問の抑揚と疑問詞の位置"
@@ -34496,8 +34758,7 @@
         "why": "barra で外側、ʔuddām で正面と絞ります。"
       }
     ]
-  }
-,
+  },
   {
     "series": "travel",
     "title": "ハルガダ｜市場で品数と袋数を分けて確認する",
@@ -34538,7 +34799,13 @@
         "ar": "أنا عايز أربع قطع فاكهة.",
         "lat": "ana ʕāyiz arbaʕ ʔiṭaʕ fākha.",
         "ja": "果物を4切れほしいです。",
-        "wg": ["私", "欲しい・男", "4", "切片・複", "果物"],
+        "wg": [
+          "私",
+          "欲しい・男",
+          "4",
+          "切片・複",
+          "果物"
+        ],
         "gloss": "私 / 欲しい・男 / 4 / 切片・複 / 果物",
         "memo": "4本の指と切片を描きます。",
         "note": "ʕāyiz の後ろに、数と品物を続けます。ʕ は咽頭音です。",
@@ -34549,7 +34816,13 @@
         "ar": "أربع قطع، ولا أربع أكياس؟",
         "lat": "arbaʕ ʔiṭaʕ, walla arbaʕ akyās?",
         "ja": "4切れですか、それとも4袋ですか。",
-        "wg": ["4", "切片・複", "それとも", "4", "袋・複"],
+        "wg": [
+          "4",
+          "切片・複",
+          "それとも",
+          "4",
+          "袋・複"
+        ],
         "gloss": "4 / 切片・複 / それとも / 4 / 袋・複",
         "memo": "切片と袋を左右に分けます。",
         "note": "walla は二つの数量を選ばせる接続です。",
@@ -34560,7 +34833,14 @@
         "ar": "أربع قطع، وكل كيس فيه قطعة.",
         "lat": "arbaʕ ʔiṭaʕ, w-kull kīs fīh ʔiṭʕa.",
         "ja": "4切れで、各袋に1切れです。",
-        "wg": ["4", "切片・複", "そして・各", "袋", "中にある", "切片・単"],
+        "wg": [
+          "4",
+          "切片・複",
+          "そして・各",
+          "袋",
+          "中にある",
+          "切片・単"
+        ],
         "gloss": "4 / 切片・複 / そして・各 / 袋 / 中にある / 切片・単",
         "memo": "袋を4つ描き、各袋に1切れを入れます。",
         "note": "kull kīs で「各袋」。fīh は袋の中にあることを示します。",
@@ -34571,7 +34851,15 @@
         "ar": "يعني عدد الفاكهة أربع، وعدد الأكياس أربع؟",
         "lat": "yaʕni ʕadad il-fākha arbaʕ, w-ʕadad il-akyās arbaʕ?",
         "ja": "つまり、果物の個数も4、袋の個数も4ですか。",
-        "wg": ["つまり", "個数", "定・果物", "4", "そして・個数", "定・袋・複", "4"],
+        "wg": [
+          "つまり",
+          "個数",
+          "定・果物",
+          "4",
+          "そして・個数",
+          "定・袋・複",
+          "4"
+        ],
         "gloss": "つまり / 個数 / 定・果物 / 4 / そして・個数 / 定・袋・複 / 4",
         "memo": "二つの数を同じ高さで指します。",
         "note": "ʕadad で「数量」を明示し、品数と袋数を分けます。",
@@ -34582,7 +34870,17 @@
         "ar": "أيوه، لو حطّينا قطعتين في كل كيس، يبقى كيسين.",
         "lat": "aywa, law ḥaṭṭēna ʔiṭʕtēn fī kull kīs, yibʔa kīsēn.",
         "ja": "はい。各袋に2切れ入れるなら、袋は2つです。",
-        "wg": ["はい", "もし", "置く・完了・私たち", "切片・双", "中に", "各", "袋", "なら・結果", "袋・双"],
+        "wg": [
+          "はい",
+          "もし",
+          "置く・完了・私たち",
+          "切片・双",
+          "中に",
+          "各",
+          "袋",
+          "なら・結果",
+          "袋・双"
+        ],
         "gloss": "はい / もし / 置く・完了・私たち / 切片・双 / 中に / 各 / 袋 / なら・結果 / 袋・双",
         "memo": "2切れずつを2袋へ分けます。",
         "note": "law 条件節の作例。ʔiṭʕtēn と kīsēn は双数です。",
@@ -34593,7 +34891,17 @@
         "ar": "تمام، اكتبلي عدد القطع وعدد الأكياس كل واحد لوحده.",
         "lat": "tamām, ʔuktubli ʕadad ʔiṭ-ṭuṭaʕ w-ʕadad il-akyās kull wāḥid li-waḥdu.",
         "ja": "わかりました。切れ数と袋数を、それぞれ別に書いてください。",
-        "wg": ["よし", "書く・私に", "個数", "定・切片・複", "そして・個数", "定・袋・複", "各", "一つ", "別々に"],
+        "wg": [
+          "よし",
+          "書く・私に",
+          "個数",
+          "定・切片・複",
+          "そして・個数",
+          "定・袋・複",
+          "各",
+          "一つ",
+          "別々に"
+        ],
         "gloss": "よし / 書く・私に / 個数 / 定・切片・複 / そして・個数 / 定・袋・複 / 各 / 一つ / 別々に",
         "memo": "紙を二列に分けて書きます。",
         "note": "li-waḥdu は項目を別々に扱う言い方です。",
@@ -34604,7 +34912,12 @@
         "ar": "تحب كل قطعة لوحدها؟",
         "lat": "tiḥibb kull ʔiṭʕa li-waḥdaha?",
         "ja": "各切れを別々にしますか。",
-        "wg": ["欲しい・あなた男", "各", "切片・単", "別々に・それ女"],
+        "wg": [
+          "欲しい・あなた男",
+          "各",
+          "切片・単",
+          "別々に・それ女"
+        ],
         "gloss": "欲しい・あなた男 / 各 / 切片・単 / 別々に・それ女",
         "memo": "切片を一つずつ離します。",
         "note": "kull ʔiṭʕa で「各切れ」。-ha は女性名詞 ʔiṭʕa を受けます。",
@@ -34615,7 +34928,11 @@
         "ar": "آه، واحدة واحدة.",
         "lat": "āh, wāḥda wāḥda.",
         "ja": "はい、1つずつです。",
-        "wg": ["はい", "一つ・女", "一つ・女"],
+        "wg": [
+          "はい",
+          "一つ・女",
+          "一つ・女"
+        ],
         "gloss": "はい / 一つ・女 / 一つ・女",
         "memo": "指を1本ずつ立てます。",
         "note": "wāḥda wāḥda は「一つずつ」の覚えやすい反復です。",
@@ -34626,7 +34943,12 @@
         "ar": "السعر بالقطعة ولا بالكيس؟",
         "lat": "is-siʕr bil-ʔiṭʕa walla bil-kīs?",
         "ja": "値段は1個あたりですか、それとも袋単位ですか。",
-        "wg": ["定・値段", "1個あたり", "それとも", "袋単位"],
+        "wg": [
+          "定・値段",
+          "1個あたり",
+          "それとも",
+          "袋単位"
+        ],
         "gloss": "定・値段 / 1個あたり / それとも / 袋単位",
         "memo": "値札を切片と袋の二つに分けます。",
         "note": "bil-ʔiṭʕa は1個あたり、bil-kīs は袋ごとの価格です。",
@@ -34637,7 +34959,12 @@
         "ar": "بالقطعة، والكيس بفلوس تانية.",
         "lat": "bil-ʔiṭʕa, w-il-kīs bi-flūs tānya.",
         "ja": "1個あたりで、袋は別料金です。",
-        "wg": ["1個あたり", "そして・定・袋", "～で・お金", "別の・女"],
+        "wg": [
+          "1個あたり",
+          "そして・定・袋",
+          "～で・お金",
+          "別の・女"
+        ],
         "gloss": "1個あたり / そして・定・袋 / ～で・お金 / 別の・女",
         "memo": "切片の値札に袋代を足します。",
         "note": "tānya はここでは「別の・追加の」女性形です。",
@@ -34648,7 +34975,13 @@
         "ar": "خلي معايا أربع قطع وكيسين.",
         "lat": "khalli maʕāya arbaʕ ʔiṭaʕ w-kīsēn.",
         "ja": "4切れと2袋をください。",
-        "wg": ["置いて・私と", "私のところに", "4", "切片・複", "そして・袋・双"],
+        "wg": [
+          "置いて・私と",
+          "私のところに",
+          "4",
+          "切片・複",
+          "そして・袋・双"
+        ],
         "gloss": "置いて・私と / 私のところに / 4 / 切片・複 / そして・袋・双",
         "memo": "4切れを2袋へ分けます。",
         "note": "kīsēn は袋2つ。数量を復唱して確認します。",
@@ -34659,7 +34992,11 @@
         "ar": "حاضر، هعدّهم قدامك.",
         "lat": "ḥāḍir, haʕuddhum ʔuddāmak.",
         "ja": "わかりました。目の前で数えます。",
-        "wg": ["承知", "未来・数える・彼らを", "正面に・あなた男の前"],
+        "wg": [
+          "承知",
+          "未来・数える・彼らを",
+          "正面に・あなた男の前"
+        ],
         "gloss": "承知 / 未来・数える・彼らを / 正面に・あなた男の前",
         "memo": "品物を一つずつ指で数えます。",
         "note": "haʕuddhum はこれから数える形。ʕadad「個数」と同じ語根を復習します。",
@@ -34668,17 +35005,77 @@
       }
     ],
     "turns": [
-      {"ask":0,"reply":1,"cue":"果物を4切れほしいです。","tip":"4本の指と切片を描きます。"},
-      {"ask":2,"reply":3,"cue":"4切れで、各袋に1切れです。","tip":"袋を4つ描き、各袋に1切れを入れます。"},
-      {"ask":4,"reply":5,"cue":"つまり、果物の個数も4、袋の個数も4ですか。","tip":"二つの数を同じ高さで指します。"},
-      {"ask":6,"reply":7,"cue":"各切れを別々にしますか。","tip":"切片を一つずつ離します。"},
-      {"ask":8,"reply":9,"cue":"値段は1個あたりですか、それとも袋単位ですか。","tip":"値札を切片と袋の二つに分けます。"},
-      {"ask":10,"reply":11,"cue":"4切れと2袋をください。","tip":"4切れを2袋へ分けます。"}
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "果物を4切れほしいです。",
+        "tip": "4本の指と切片を描きます。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "4切れで、各袋に1切れです。",
+        "tip": "袋を4つ描き、各袋に1切れを入れます。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "つまり、果物の個数も4、袋の個数も4ですか。",
+        "tip": "二つの数を同じ高さで指します。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "各切れを別々にしますか。",
+        "tip": "切片を一つずつ離します。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "値段は1個あたりですか、それとも袋単位ですか。",
+        "tip": "値札を切片と袋の二つに分けます。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "4切れと2袋をください。",
+        "tip": "4切れを2袋へ分けます。"
+      }
     ],
     "listen": [
-      {"n":3,"question":"各袋に何切れ入りますか。","answers":["1切れ","2切れ","4切れ"],"correct":0,"why":"kull kīs fīh ʔiṭʕa で各袋に1切れです。"},
-      {"n":5,"question":"条件を変えると袋はいくつですか。","answers":["1袋","2袋","4袋"],"correct":1,"why":"2切れずつなら kīsēn「2袋」です。"},
-      {"n":9,"question":"価格は何単位ですか。","answers":["切片ごと","袋ごと","重さごと"],"correct":0,"why":"bil-ʔiṭʕa は1個あたりを示します。"}
+      {
+        "n": 3,
+        "question": "各袋に何切れ入りますか。",
+        "answers": [
+          "1切れ",
+          "2切れ",
+          "4切れ"
+        ],
+        "correct": 0,
+        "why": "kull kīs fīh ʔiṭʕa で各袋に1切れです。"
+      },
+      {
+        "n": 5,
+        "question": "条件を変えると袋はいくつですか。",
+        "answers": [
+          "1袋",
+          "2袋",
+          "4袋"
+        ],
+        "correct": 1,
+        "why": "2切れずつなら kīsēn「2袋」です。"
+      },
+      {
+        "n": 9,
+        "question": "価格は何単位ですか。",
+        "answers": [
+          "切片ごと",
+          "袋ごと",
+          "重さごと"
+        ],
+        "correct": 0,
+        "why": "bil-ʔiṭʕa は1個あたりを示します。"
+      }
     ]
   },
   {
@@ -34691,43 +35088,330 @@
     "scene": "旅行110｜駅で切符と乗換ホームを確認する",
     "focus": "maḥaṭṭa（駅）・tazkara（切符）・zahāb（片道）・ʕawda（帰り）・ʔaṭr（列車）・hatnaʾil（乗換する）・rasīf（ホーム）・sikka（線路）・shibbāk（窓口）・gāyya（次の・女性）・tāni（別の・2番目）・naʾal（移す／乗換する）",
     "sources": [
-      ["https://yaanieh.com/word/mahatta/", "Yaani Eh｜maḥaṭṭa「駅・停車場」"],
-      ["https://yaanieh.com/word/tazkara/", "Yaani Eh｜tazkara「切符」・複数 tazākir"],
-      ["https://yaanieh.com/word/tazkarit-zahab/", "Yaani Eh｜tazkarit zahāb「片道切符」"],
-      ["https://yaanieh.com/word/zahab-wi-udda/", "Yaani Eh｜zahāb wi ʕudda「往復」"],
-      ["https://yaanieh.com/word/atr/", "Yaani Eh｜ʔaṭr「列車」"],
-      ["https://yaanieh.com/word/rasif/", "Yaani Eh｜rasīf「駅のホーム」"],
-      ["https://yaanieh.com/word/sikka/", "Yaani Eh｜sikka「線路・鉄道」"],
-      ["https://yaanieh.com/word/shubbak-box-office/", "Yaani Eh｜shibbāk it-tazākir「切符売り場」"],
-      ["https://yaanieh.com/word/naal/", "Yaani Eh｜naʾal「移す・乗換する」"],
-      ["https://yaanieh.com/topic/travel/", "Yaani Eh｜旅行・交通の語彙一覧"]
+      [
+        "https://yaanieh.com/word/mahatta/",
+        "Yaani Eh｜maḥaṭṭa「駅・停車場」"
+      ],
+      [
+        "https://yaanieh.com/word/tazkara/",
+        "Yaani Eh｜tazkara「切符」・複数 tazākir"
+      ],
+      [
+        "https://yaanieh.com/word/tazkarit-zahab/",
+        "Yaani Eh｜tazkarit zahāb「片道切符」"
+      ],
+      [
+        "https://yaanieh.com/word/zahab-wi-udda/",
+        "Yaani Eh｜zahāb wi ʕudda「往復」"
+      ],
+      [
+        "https://yaanieh.com/word/atr/",
+        "Yaani Eh｜ʔaṭr「列車」"
+      ],
+      [
+        "https://yaanieh.com/word/rasif/",
+        "Yaani Eh｜rasīf「駅のホーム」"
+      ],
+      [
+        "https://yaanieh.com/word/sikka/",
+        "Yaani Eh｜sikka「線路・鉄道」"
+      ],
+      [
+        "https://yaanieh.com/word/shubbak-box-office/",
+        "Yaani Eh｜shibbāk it-tazākir「切符売り場」"
+      ],
+      [
+        "https://yaanieh.com/word/naal/",
+        "Yaani Eh｜naʾal「移す・乗換する」"
+      ],
+      [
+        "https://yaanieh.com/topic/travel/",
+        "Yaani Eh｜旅行・交通の語彙一覧"
+      ]
     ],
     "cards": [
-      {"ar":"أنا عايز تذكرة من أسوان للمنيا.","lat":"ana ʕāyiz tazkara min aswān lil-minya.","ja":"アスワンからミニヤーまで切符がほしいです。","wg":["ana 私","ʕāyiz 欲しい・男","tazkara 切符","min ～から","aswān アスワン","li-l-minya ミニヤーへ"],"gloss":"私 / 欲しい・男 / 切符 / ～から / アスワン / ～へ・ミニヤー","memo":"地図でアスワンからミニヤーへ指を動かし、切符を1枚描きます。","note":"地名は教材用の経路です。min と li- で出発点と到着先を分けます。","protagonist":"male","speaker":"researcher"},
-      {"ar":"التذكرة ذهاب ولا ذهاب وعودة؟","lat":"it-tazkara zahāb walla zahāb wi-ʕawda?","ja":"切符は片道ですか、それとも往復ですか。","wg":["it-tazkara 定・切符","zahāb 片道","walla それとも","zahāb 片道","wi-ʕawda そして・帰り"],"gloss":"定・切符 / 片道 / それとも / 片道 / そして・帰り","memo":"片道の矢印と、戻る矢印を左右に描きます。","note":"walla は二つの選択肢を確認する口語表現です。","protagonist":"male","speaker":"clerk"},
-      {"ar":"ذهاب بس، وعايز أعرف المحطة الجاية.","lat":"zahāb bass, w-ʕāyiz aʕraf il-maḥaṭṭa g-gayya.","ja":"片道だけです。次の駅を知りたいです。","wg":["zahāb 片道","bass だけ","w-ʕāyiz そして・欲しい・男","aʕraf 知る・私","il-maḥaṭṭa 定・駅","g-gayya 次の・女"],"gloss":"片道 / だけ / そして・欲しい・男 / 知る・私 / 定・駅 / 次の・女","memo":"片道の矢印の先に、次の駅の札を置きます。","note":"gāyya は女性名詞 maḥaṭṭa「駅」に合わせた形です。","protagonist":"male","speaker":"researcher"},
-      {"ar":"القطر ده رايح على المنيا؟","lat":"il-ʔaṭr da rāyiḥ ʕala l-minya?","ja":"この列車はミニヤーへ行きますか。","wg":["il-ʔaṭr 定・列車","da これ・男","rāyiḥ 行く・男","ʕala ～へ","l-minya ミニヤー"],"gloss":"定・列車 / これ・男 / 行く・男 / ～へ / ミニヤー","memo":"列車の先頭とミニヤーの標識を線で結びます。","note":"ʔaṭr の ق はカイロ口語の声門閉鎖音 ʔ で表します。","protagonist":"male","speaker":"researcher"},
-      {"ar":"أيوه، بس هتتنقل في محطة كبيرة.","lat":"aywa, bass hatitnaʔil fī maḥaṭṭa kībīra.","ja":"はい。ただ、大きな駅で乗り換えます。","wg":["aywa はい","bass しかし","hatitnaʔil 乗換する・未来・あなた男","fī ～で","maḥaṭṭa 駅","kībīra 大きい・女"],"gloss":"はい / しかし / 乗換する・未来・あなた男 / ～で / 駅 / 大きい・女","memo":"大きな駅で列車を左右に分けます。","note":"maḥaṭṭa は女性名詞なので kībīra と一致します。","protagonist":"male","speaker":"clerk"},
-      {"ar":"هنتنقل فين؟ في نفس الرصيف ولا رصيف تاني؟","lat":"hatnaʔil fēn? fī nafs ir-rasīf walla rasīf tāni?","ja":"どこで乗り換えますか。同じホームですか、それとも別のホームですか。","wg":["hatnaʔil 乗換する・未来・私たち","fēn どこ","fī ～に","nafs 同じ・自身","ir-rasīf 定・ホーム","walla それとも","rasīf ホーム","tāni 別の・2番目"],"gloss":"乗換する・未来・私たち / どこ / ～に / 同じ / 定・ホーム / それとも / ホーム / 別の・2番目","memo":"同じホームと別のホームを二列で描きます。","note":"nafs は「同じ」を強調します。tāni は「別の・2番目」の口語形です。","protagonist":"male","speaker":"researcher"},
-      {"ar":"لازم تنزل وتمشي للرصيف التاني.","lat":"lāzim tinzil wi-timši lir-rasīf it-tāni.","ja":"降りて、2番目のホームまで歩く必要があります。","wg":["lāzim 必要だ","tinzil 降りる・あなた男","wi-timši そして・歩く・あなた男","li-r-rasīf ～へ・定・ホーム","it-tāni 定・別の・2番目"],"gloss":"必要だ / 降りる・あなた男 / そして・歩く・あなた男 / ～へ・定・ホーム / 定・別の・2番目","memo":"列車を降り、2番ホームへ歩く足跡を描きます。","note":"lāzim の後ろは口語の未完了形です。実際の駅の案内ではなく作例です。","protagonist":"male","speaker":"clerk"},
-      {"ar":"اكتبلي اسم المحطة والرصيف، لو سمحت.","lat":"uktubli ism il-maḥaṭṭa w-ir-rasīf, law samaḥt.","ja":"駅名とホームを書いてください。お願いします。","wg":["uktubli 書く・私に","ism 名前","il-maḥaṭṭa 定・駅","w-ir-rasīf そして・定・ホーム","law もし","samaḥt 許す・完了・2男単"],"gloss":"書く・私に / 名前 / 定・駅 / そして・定・ホーム / もし / 許す・完了・2男単","memo":"紙を二列に分け、駅名とホームを記します。","note":"law samaḥt は男性相手への丁寧な依頼の作例です。","protagonist":"male","speaker":"researcher"},
-      {"ar":"المحطة الجاية اسمها كذا.","lat":"il-maḥaṭṭa l-gayya ismaha kida.","ja":"次の駅の名前はこうです。","wg":["il-maḥaṭṭa 定・駅","l-gayya 次の・女","ismaha 名前・それ女の","kida こう"],"gloss":"定・駅 / 次の・女 / 名前・それ女の / こう","memo":"次の駅の札を指して、名前の欄を囲みます。","note":"固有名はここでは kida「こう」として実名を作りません。","protagonist":"male","speaker":"clerk"},
-      {"ar":"لو القطر اتأخر، أسأل مين؟","lat":"law il-ʔaṭr itʔaḫḫar, asʔal mīn?","ja":"列車が遅れたら、誰に聞けばよいですか。","wg":["law もし","il-ʔaṭr 定・列車","itʔaḫḫar 遅れる・完了・男","asʔal 尋ねる・私","mīn 誰"],"gloss":"もし / 定・列車 / 遅れる・完了・男 / 尋ねる・私 / 誰","memo":"遅れを示す時計と、質問する人の吹き出しを描きます。","note":"条件節の作例。運行情報や実際の問い合わせ先は示しません。","protagonist":"male","speaker":"researcher"},
-      {"ar":"اسأل عند شباك التذاكر.","lat":"isʔal ʕand shibbāk it-tazākir.","ja":"切符売り場の窓口で聞いてください。","wg":["isʔal 尋ねる・命令・男","ʕand ～のところで","shibbāk 窓口","it-tazākir 定・切符・複"],"gloss":"尋ねる・命令・男 / ～のところで / 窓口 / 定・切符・複","memo":"窓口の小さな札と、複数の切符を描きます。","note":"shibbāk it-tazākir は切符売り場を明示する口語表現です。","protagonist":"male","speaker":"clerk"},
-      {"ar":"تمام، هاحتفظ بالتذكرة وصورة الرصيف.","lat":"tamām, haḥtafiẓ bit-tazkara wi-ṣūrit ir-rasīf.","ja":"わかりました。切符とホームの写真を保管します。","wg":["tamām よし","haḥtafiẓ 保管する・未来・私","bi-t-tazkara ～と・定・切符","wi-ṣūra そして・写真","ir-rasīf 定・ホーム"],"gloss":"よし / 保管する・未来・私 / ～と・定・切符 / そして・写真 / 定・ホーム","memo":"切符とホームの写真を同じ封筒に入れます。","note":"写真は教材用の記録方法です。実在施設の撮影許可を意味しません。","protagonist":"male","speaker":"researcher"}
+      {
+        "ar": "أنا عايز تذكرة من أسوان للمنيا.",
+        "lat": "ana ʕāyiz tazkara min aswān lil-minya.",
+        "ja": "アスワンからミニヤーまで切符がほしいです。",
+        "wg": [
+          "ana 私",
+          "ʕāyiz 欲しい・男",
+          "tazkara 切符",
+          "min ～から",
+          "aswān アスワン",
+          "li-l-minya ミニヤーへ"
+        ],
+        "gloss": "私 / 欲しい・男 / 切符 / ～から / アスワン / ～へ・ミニヤー",
+        "memo": "地図でアスワンからミニヤーへ指を動かし、切符を1枚描きます。",
+        "note": "地名は教材用の経路です。min と li- で出発点と到着先を分けます。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "التذكرة ذهاب ولا ذهاب وعودة؟",
+        "lat": "it-tazkara zahāb walla zahāb wi-ʕawda?",
+        "ja": "切符は片道ですか、それとも往復ですか。",
+        "wg": [
+          "it-tazkara 定・切符",
+          "zahāb 片道",
+          "walla それとも",
+          "zahāb 片道",
+          "wi-ʕawda そして・帰り"
+        ],
+        "gloss": "定・切符 / 片道 / それとも / 片道 / そして・帰り",
+        "memo": "片道の矢印と、戻る矢印を左右に描きます。",
+        "note": "walla は二つの選択肢を確認する口語表現です。",
+        "protagonist": "male",
+        "speaker": "clerk"
+      },
+      {
+        "ar": "ذهاب بس، وعايز أعرف المحطة الجاية.",
+        "lat": "zahāb bass, w-ʕāyiz aʕraf il-maḥaṭṭa g-gayya.",
+        "ja": "片道だけです。次の駅を知りたいです。",
+        "wg": [
+          "zahāb 片道",
+          "bass だけ",
+          "w-ʕāyiz そして・欲しい・男",
+          "aʕraf 知る・私",
+          "il-maḥaṭṭa 定・駅",
+          "g-gayya 次の・女"
+        ],
+        "gloss": "片道 / だけ / そして・欲しい・男 / 知る・私 / 定・駅 / 次の・女",
+        "memo": "片道の矢印の先に、次の駅の札を置きます。",
+        "note": "gāyya は女性名詞 maḥaṭṭa「駅」に合わせた形です。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "القطر ده رايح على المنيا؟",
+        "lat": "il-ʔaṭr da rāyiḥ ʕala l-minya?",
+        "ja": "この列車はミニヤーへ行きますか。",
+        "wg": [
+          "il-ʔaṭr 定・列車",
+          "da これ・男",
+          "rāyiḥ 行く・男",
+          "ʕala ～へ",
+          "l-minya ミニヤー"
+        ],
+        "gloss": "定・列車 / これ・男 / 行く・男 / ～へ / ミニヤー",
+        "memo": "列車の先頭とミニヤーの標識を線で結びます。",
+        "note": "ʔaṭr の ق はカイロ口語の声門閉鎖音 ʔ で表します。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، بس هتتنقل في محطة كبيرة.",
+        "lat": "aywa, bass hatitnaʔil fī maḥaṭṭa kībīra.",
+        "ja": "はい。ただ、大きな駅で乗り換えます。",
+        "wg": [
+          "aywa はい",
+          "bass しかし",
+          "hatitnaʔil 乗換する・未来・あなた男",
+          "fī ～で",
+          "maḥaṭṭa 駅",
+          "kībīra 大きい・女"
+        ],
+        "gloss": "はい / しかし / 乗換する・未来・あなた男 / ～で / 駅 / 大きい・女",
+        "memo": "大きな駅で列車を左右に分けます。",
+        "note": "maḥaṭṭa は女性名詞なので kībīra と一致します。",
+        "protagonist": "male",
+        "speaker": "clerk"
+      },
+      {
+        "ar": "هنتنقل فين؟ في نفس الرصيف ولا رصيف تاني؟",
+        "lat": "hatnaʔil fēn? fī nafs ir-rasīf walla rasīf tāni?",
+        "ja": "どこで乗り換えますか。同じホームですか、それとも別のホームですか。",
+        "wg": [
+          "hatnaʔil 乗換する・未来・私たち",
+          "fēn どこ",
+          "fī ～に",
+          "nafs 同じ・自身",
+          "ir-rasīf 定・ホーム",
+          "walla それとも",
+          "rasīf ホーム",
+          "tāni 別の・2番目"
+        ],
+        "gloss": "乗換する・未来・私たち / どこ / ～に / 同じ / 定・ホーム / それとも / ホーム / 別の・2番目",
+        "memo": "同じホームと別のホームを二列で描きます。",
+        "note": "nafs は「同じ」を強調します。tāni は「別の・2番目」の口語形です。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لازم تنزل وتمشي للرصيف التاني.",
+        "lat": "lāzim tinzil wi-timši lir-rasīf it-tāni.",
+        "ja": "降りて、2番目のホームまで歩く必要があります。",
+        "wg": [
+          "lāzim 必要だ",
+          "tinzil 降りる・あなた男",
+          "wi-timši そして・歩く・あなた男",
+          "li-r-rasīf ～へ・定・ホーム",
+          "it-tāni 定・別の・2番目"
+        ],
+        "gloss": "必要だ / 降りる・あなた男 / そして・歩く・あなた男 / ～へ・定・ホーム / 定・別の・2番目",
+        "memo": "列車を降り、2番ホームへ歩く足跡を描きます。",
+        "note": "lāzim の後ろは口語の未完了形です。実際の駅の案内ではなく作例です。",
+        "protagonist": "male",
+        "speaker": "clerk"
+      },
+      {
+        "ar": "اكتبلي اسم المحطة والرصيف، لو سمحت.",
+        "lat": "uktubli ism il-maḥaṭṭa w-ir-rasīf, law samaḥt.",
+        "ja": "駅名とホームを書いてください。お願いします。",
+        "wg": [
+          "uktubli 書く・私に",
+          "ism 名前",
+          "il-maḥaṭṭa 定・駅",
+          "w-ir-rasīf そして・定・ホーム",
+          "law もし",
+          "samaḥt 許す・完了・2男単"
+        ],
+        "gloss": "書く・私に / 名前 / 定・駅 / そして・定・ホーム / もし / 許す・完了・2男単",
+        "memo": "紙を二列に分け、駅名とホームを記します。",
+        "note": "law samaḥt は男性相手への丁寧な依頼の作例です。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "المحطة الجاية اسمها كذا.",
+        "lat": "il-maḥaṭṭa l-gayya ismaha kida.",
+        "ja": "次の駅の名前はこうです。",
+        "wg": [
+          "il-maḥaṭṭa 定・駅",
+          "l-gayya 次の・女",
+          "ismaha 名前・それ女の",
+          "kida こう"
+        ],
+        "gloss": "定・駅 / 次の・女 / 名前・それ女の / こう",
+        "memo": "次の駅の札を指して、名前の欄を囲みます。",
+        "note": "固有名はここでは kida「こう」として実名を作りません。",
+        "protagonist": "male",
+        "speaker": "clerk"
+      },
+      {
+        "ar": "لو القطر اتأخر، أسأل مين؟",
+        "lat": "law il-ʔaṭr itʔaḫḫar, asʔal mīn?",
+        "ja": "列車が遅れたら、誰に聞けばよいですか。",
+        "wg": [
+          "law もし",
+          "il-ʔaṭr 定・列車",
+          "itʔaḫḫar 遅れる・完了・男",
+          "asʔal 尋ねる・私",
+          "mīn 誰"
+        ],
+        "gloss": "もし / 定・列車 / 遅れる・完了・男 / 尋ねる・私 / 誰",
+        "memo": "遅れを示す時計と、質問する人の吹き出しを描きます。",
+        "note": "条件節の作例。運行情報や実際の問い合わせ先は示しません。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اسأل عند شباك التذاكر.",
+        "lat": "isʔal ʕand shibbāk it-tazākir.",
+        "ja": "切符売り場の窓口で聞いてください。",
+        "wg": [
+          "isʔal 尋ねる・命令・男",
+          "ʕand ～のところで",
+          "shibbāk 窓口",
+          "it-tazākir 定・切符・複"
+        ],
+        "gloss": "尋ねる・命令・男 / ～のところで / 窓口 / 定・切符・複",
+        "memo": "窓口の小さな札と、複数の切符を描きます。",
+        "note": "shibbāk it-tazākir は切符売り場を明示する口語表現です。",
+        "protagonist": "male",
+        "speaker": "clerk"
+      },
+      {
+        "ar": "تمام، هاحتفظ بالتذكرة وصورة الرصيف.",
+        "lat": "tamām, haḥtafiẓ bit-tazkara wi-ṣūrit ir-rasīf.",
+        "ja": "わかりました。切符とホームの写真を保管します。",
+        "wg": [
+          "tamām よし",
+          "haḥtafiẓ 保管する・未来・私",
+          "bi-t-tazkara ～と・定・切符",
+          "wi-ṣūra そして・写真",
+          "ir-rasīf 定・ホーム"
+        ],
+        "gloss": "よし / 保管する・未来・私 / ～と・定・切符 / そして・写真 / 定・ホーム",
+        "memo": "切符とホームの写真を同じ封筒に入れます。",
+        "note": "写真は教材用の記録方法です。実在施設の撮影許可を意味しません。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      }
     ],
     "turns": [
-      {"ask":0,"reply":1,"cue":"アスワンからミニヤーまで切符がほしいです。","tip":"地図で出発点と到着先を結びます。"},
-      {"ask":2,"reply":3,"cue":"片道だけです。次の駅を知りたいです。","tip":"次の駅の札を指します。"},
-      {"ask":4,"reply":5,"cue":"この列車はミニヤーへ行きますか。","tip":"同じホームと別のホームを二列にします。"},
-      {"ask":6,"reply":7,"cue":"どこで乗り換えますか。","tip":"降りて別のホームへ歩く足跡を描きます。"},
-      {"ask":8,"reply":9,"cue":"駅名とホームを書いてください。","tip":"駅名とホームを二欄に記録します。"},
-      {"ask":10,"reply":11,"cue":"列車が遅れたら、誰に聞けばよいですか。","tip":"窓口と複数の切符を描きます。"}
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "アスワンからミニヤーまで切符がほしいです。",
+        "tip": "地図で出発点と到着先を結びます。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "片道だけです。次の駅を知りたいです。",
+        "tip": "次の駅の札を指します。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "この列車はミニヤーへ行きますか。",
+        "tip": "同じホームと別のホームを二列にします。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "どこで乗り換えますか。",
+        "tip": "降りて別のホームへ歩く足跡を描きます。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "駅名とホームを書いてください。",
+        "tip": "駅名とホームを二欄に記録します。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "列車が遅れたら、誰に聞けばよいですか。",
+        "tip": "窓口と複数の切符を描きます。"
+      }
     ],
     "listen": [
-      {"n":3,"question":"この列車はどこへ行きますか。","answers":["アスワン","ミニヤー","カイロ"],"correct":1,"why":"il-ʔaṭr da rāyiḥ ʕala l-Minya でミニヤーへ行く列車です。"},
-      {"n":5,"question":"どこで乗り換えますか。","answers":["小さな駅","大きな駅","窓口"],"correct":1,"why":"hatitnaʾil fī maḥaṭṭa kībīra で大きな駅で乗り換えます。"},
-      {"n":9,"question":"列車が遅れたら誰に聞きますか。","answers":["駅員の窓口","乗客の荷物","線路"],"correct":0,"why":"isʔal ʕand shibbāk it-tazākir で切符売り場の窓口に聞きます。"}
+      {
+        "n": 3,
+        "question": "この列車はどこへ行きますか。",
+        "answers": [
+          "アスワン",
+          "ミニヤー",
+          "カイロ"
+        ],
+        "correct": 1,
+        "why": "il-ʔaṭr da rāyiḥ ʕala l-Minya でミニヤーへ行く列車です。"
+      },
+      {
+        "n": 5,
+        "question": "どこで乗り換えますか。",
+        "answers": [
+          "小さな駅",
+          "大きな駅",
+          "窓口"
+        ],
+        "correct": 1,
+        "why": "hatitnaʾil fī maḥaṭṭa kībīra で大きな駅で乗り換えます。"
+      },
+      {
+        "n": 9,
+        "question": "列車が遅れたら誰に聞きますか。",
+        "answers": [
+          "駅員の窓口",
+          "乗客の荷物",
+          "線路"
+        ],
+        "correct": 0,
+        "why": "isʔal ʕand shibbāk it-tazākir で切符売り場の窓口に聞きます。"
+      }
     ]
   },
   {
@@ -34740,43 +35424,336 @@
     "scene": "旅行111｜長距離バスの乗り場と停車地を確認する",
     "focus": "utubīs（バス）・mawʔaf（バス停）・khaṭṭ（路線）・anzil fēn（どこで降りる）・bawwāba（門）・wiʔfa（停車）・wuṣūl（到着）・fāt（乗り遅れる）・waṣṣal（連れて行く）・liḥiʔ（バス・列車に間に合う）",
     "sources": [
-      ["https://yaanieh.com/word/utubis/", "Yaani Eh｜utubīs「バス」"],
-      ["https://yaanieh.com/word/mawqif/", "Yaani Eh｜mawʾaf「バス停・停車地」"],
-      ["https://yaanieh.com/word/khatt/", "Yaani Eh｜khaṭṭ「路線」"],
-      ["https://yaanieh.com/word/anzil-fen/", "Yaani Eh｜anzil fēn「どこで降りる？」"],
-      ["https://yaanieh.com/word/fen-el-bawwaba/", "Yaani Eh｜fēn il-bawwāba「門はどこ？」"],
-      ["https://yaanieh.com/word/wusul/", "Yaani Eh｜wuṣūl「到着」"],
-      ["https://yaanieh.com/word/wiif/", "Yaani Eh｜wiʾif「止まる」"],
-      ["https://yaanieh.com/word/fat/", "Yaani Eh｜fāt「バス・列車に乗り遅れる」"],
-      ["https://yaanieh.com/word/lihi/", "Yaani Eh｜liḥiʾ「バス・列車に間に合う」"],
-      ["https://yaanieh.com/topic/city/", "Yaani Eh｜都市交通語彙一覧"]
+      [
+        "https://yaanieh.com/word/utubis/",
+        "Yaani Eh｜utubīs「バス」"
+      ],
+      [
+        "https://yaanieh.com/word/mawqif/",
+        "Yaani Eh｜mawʾaf「バス停・停車地」"
+      ],
+      [
+        "https://yaanieh.com/word/khatt/",
+        "Yaani Eh｜khaṭṭ「路線」"
+      ],
+      [
+        "https://yaanieh.com/word/anzil-fen/",
+        "Yaani Eh｜anzil fēn「どこで降りる？」"
+      ],
+      [
+        "https://yaanieh.com/word/fen-el-bawwaba/",
+        "Yaani Eh｜fēn il-bawwāba「門はどこ？」"
+      ],
+      [
+        "https://yaanieh.com/word/wusul/",
+        "Yaani Eh｜wuṣūl「到着」"
+      ],
+      [
+        "https://yaanieh.com/word/wiif/",
+        "Yaani Eh｜wiʾif「止まる」"
+      ],
+      [
+        "https://yaanieh.com/word/fat/",
+        "Yaani Eh｜fāt「バス・列車に乗り遅れる」"
+      ],
+      [
+        "https://yaanieh.com/word/lihi/",
+        "Yaani Eh｜liḥiʾ「バス・列車に間に合う」"
+      ],
+      [
+        "https://yaanieh.com/topic/city/",
+        "Yaani Eh｜都市交通語彙一覧"
+      ]
     ],
     "cards": [
-      {"ar":"من فضلك، الأتوبيس ده بيروح الإسكندرية؟","lat":"min faḍlak, il-ʔutubīs da biyrūḥ l-iskandariyya?","ja":"すみません、このバスはアレクサンドリアへ行きますか。","wg":["min ～から","faḍlak お願いします","il-ʔutubīs DEF・バス","da これ","biyrūḥ 行く・未完了・男","l-iskandariyya アレクサンドリアへ"],"gloss":"～から / お願いします / DEF・バス / これ / 行く・男 / アレクサンドリアへ","memo":"バスと行き先の標識を結びます。","note":"教材用の架空会話。実在の便・時刻は示しません。","protagonist":"male","speaker":"researcher"},
-      {"ar":"أيوه، بس لازم تركب من الموقف ده.","lat":"aywa, bass lāzim tirkab min il-mawʔaf da.","ja":"はい。ただ、この乗り場から乗る必要があります。","wg":["aywa はい","bass ただし","lāzim 必要","tirkab 乗る・男","min から","il-mawʔaf DEF・停車地","da これ"],"gloss":"はい / ただし / 必要 / 乗る・男 / から / DEF・停車地 / これ","memo":"mawʔaf を乗り場の看板と結びます。","note":"男性への指示形。","protagonist":"male","speaker":"clerk"},
-      {"ar":"الأتوبيس ده بيمشي على أنهي خط؟","lat":"il-ʔutubīs da bimši ʕala anhy khaṭṭ?","ja":"このバスはどの路線を走りますか。","wg":["il-ʔutubīs DEF・バス","da これ","bimši 進む・男","ʕala 上・沿って","anhy どの","khaṭṭ 路線"],"gloss":"DEF・バス / これ / 進む・男 / ～に沿って / どの / 路線","memo":"路線図から駅へ線を引きます。","note":"khaṭṭ は路線。","protagonist":"male","speaker":"researcher"},
-      {"ar":"بيمشي على الخط اللي بيروح للمحطة.","lat":"bimši ʕala l-khaṭṭ illi biyrūḥ lil-maḥaṭṭa.","ja":"駅へ行く路線を走ります。","wg":["bimši 進む・男","ʕala 上・沿って","l-khaṭṭ DEF・路線","illi 関係詞","biyrūḥ 行く・男","li-l-maḥaṭṭa DEF・駅へ"],"gloss":"進む / ～に沿って / DEF・路線 / 関係詞 / 行く・男 / DEF・駅へ","memo":"路線から駅へ矢印を描きます。","note":"口語の関係節 illi。","protagonist":"male","speaker":"clerk"},
-      {"ar":"أنزل فين عشان أوصل للمحطة؟","lat":"anzil fēn ʕašān awṣal lil-maḥaṭṭa?","ja":"駅へ行くには、どこで降りますか。","wg":["anzil 降りる・私","fēn どこ","ʕašān ために","awṣal 到着する・私","li-l-maḥaṭṭa DEF・駅へ"],"gloss":"降りる・私 / どこ / ために / 到着する・私 / DEF・駅へ","memo":"降車地を駅の絵に結びます。","note":"anzil fēn は実用的な「どこで降りる？」。","protagonist":"male","speaker":"researcher"},
-      {"ar":"انزل عند الموقف التاني، وبعدها اسأل عن البوابة.","lat":"inzil ʕand il-mawʔaf it-tāni, w-baʕdēha isʔal ʕan il-bawwāba.","ja":"2番目の停車地で降りて、そのあと門を尋ねてください。","wg":["inzil 降りろ","ʕand に","il-mawʔaf DEF・停車地","it-tāni DEF・2番目","w-baʕdēha そして・後で","isʔal 尋ねろ","ʕan について","il-bawwāba DEF・門"],"gloss":"降りろ / に / DEF・停車地 / DEF・2番目 / そして・後で / 尋ねろ / について / DEF・門","memo":"2番目の停車地から門へ進みます。","note":"男性単数命令形。","protagonist":"male","speaker":"clerk"},
-      {"ar":"فيه وقفة قبل الوصول؟","lat":"fīh wiʔfa ʔabl il-wuṣūl?","ja":"到着前に停車はありますか。","wg":["fīh ある","wiʔfa 停車","ʔabl 前","il-wuṣūl DEF・到着"],"gloss":"ある / 停車 / 前 / DEF・到着","memo":"停車から到着の旗へ矢印を描きます。","note":"存在表現 fīh。","protagonist":"male","speaker":"researcher"},
-      {"ar":"آه، فيه وقفة قصيرة وبعدها نوصل.","lat":"āh, fīh wiʔfa ʔuṣayyara wi-baʕdēha niwṣal.","ja":"はい、短い停車があり、そのあと到着します。","wg":["āh はい","fīh ある","wiʔfa 停車","ʔuṣayyara 短い・女","wi-baʕdēha そして・後で","niwṣal 到着する・私たち"],"gloss":"はい / ある / 停車 / 短い・女 / そして・後で / 到着する・私たち","memo":"短い停車と到着を二つの旗で覚えます。","note":"架空の経路説明。","protagonist":"male","speaker":"clerk"},
-      {"ar":"اكتبلي اسم الموقف والبوابة، لو سمحت.","lat":"uktubli ism il-mawʔaf wi-l-bawwāba, law samaḥt.","ja":"停車地の名前と門を書いてください。お願いします。","wg":["uktubli 書け・私に","ism 名前","il-mawʔaf DEF・停車地","wi-l-bawwāba そして・DEF・門","law もし","samaḥt お願いします"],"gloss":"書け・私に / 名前 / DEF・停車地 / そして・DEF・門 / もし / お願いします","memo":"停車地と門を二欄に記録します。","note":"uktubli は男性への「私に書いて」。","protagonist":"male","speaker":"researcher"},
-      {"ar":"اسم الموقف كذا، والبوابة كذا.","lat":"ism il-mawʔaf kida, wi-l-bawwāba kida.","ja":"停車地の名前はこうで、門もこうです。","wg":["ism 名前","il-mawʔaf DEF・停車地","kida このように","wi-l-bawwāba そして・DEF・門","kida このように"],"gloss":"名前 / DEF・停車地 / このように / そして・DEF・門 / このように","memo":"二つの kida を同じ記号で覚えます。","note":"具体名は教材用の架空表現。","protagonist":"male","speaker":"clerk"},
-      {"ar":"لو فاتني الأتوبيس، أركب إيه؟","lat":"law fātni il-ʔutubīs, arkab ēh?","ja":"バスに乗り遅れたら、何に乗ればよいですか。","wg":["law もし","fātni 乗り遅れる・私に","il-ʔutubīs DEF・バス","arkab 乗る・私","ēh 何"],"gloss":"もし / 乗り遅れる・私に / DEF・バス / 乗る・私 / 何","memo":"乗り遅れた場合は代替便を尋ねます。","note":"fātni は「私に乗り遅れる」。","protagonist":"male","speaker":"researcher"},
-      {"ar":"اسأل عن أتوبيس تاني قبل ما تتحرك.","lat":"isʔal ʕan ʔutubīs tāni ʔabl ma titḥarrak.","ja":"出発する前に、別のバスについて尋ねてください。","wg":["isʔal 尋ねろ","ʕan について","ʔutubīs バス","tāni 別の","ʔabl 前","ma 何・従属","titḥarrak 動く・男"],"gloss":"尋ねろ / について / バス / 別の / 前 / 何・従属 / 動く・男","memo":"代替便の実在時刻を作らず、窓口で尋ねます。","note":"男性単数命令形。","protagonist":"male","speaker":"clerk"}
+      {
+        "ar": "من فضلك، الأتوبيس ده بيروح الإسكندرية؟",
+        "lat": "min faḍlak, il-ʔutubīs da biyrūḥ l-iskandariyya?",
+        "ja": "すみません、このバスはアレクサンドリアへ行きますか。",
+        "wg": [
+          "min ～から",
+          "faḍlak お願いします",
+          "il-ʔutubīs DEF・バス",
+          "da これ",
+          "biyrūḥ 行く・未完了・男",
+          "l-iskandariyya アレクサンドリアへ"
+        ],
+        "gloss": "～から / お願いします / DEF・バス / これ / 行く・男 / アレクサンドリアへ",
+        "memo": "バスと行き先の標識を結びます。",
+        "note": "教材用の架空会話。実在の便・時刻は示しません。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، بس لازم تركب من الموقف ده.",
+        "lat": "aywa, bass lāzim tirkab min il-mawʔaf da.",
+        "ja": "はい。ただ、この乗り場から乗る必要があります。",
+        "wg": [
+          "aywa はい",
+          "bass ただし",
+          "lāzim 必要",
+          "tirkab 乗る・男",
+          "min から",
+          "il-mawʔaf DEF・停車地",
+          "da これ"
+        ],
+        "gloss": "はい / ただし / 必要 / 乗る・男 / から / DEF・停車地 / これ",
+        "memo": "mawʔaf を乗り場の看板と結びます。",
+        "note": "男性への指示形。",
+        "protagonist": "male",
+        "speaker": "clerk"
+      },
+      {
+        "ar": "الأتوبيس ده بيمشي على أنهي خط؟",
+        "lat": "il-ʔutubīs da bimši ʕala anhy khaṭṭ?",
+        "ja": "このバスはどの路線を走りますか。",
+        "wg": [
+          "il-ʔutubīs DEF・バス",
+          "da これ",
+          "bimši 進む・男",
+          "ʕala 上・沿って",
+          "anhy どの",
+          "khaṭṭ 路線"
+        ],
+        "gloss": "DEF・バス / これ / 進む・男 / ～に沿って / どの / 路線",
+        "memo": "路線図から駅へ線を引きます。",
+        "note": "khaṭṭ は路線。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "بيمشي على الخط اللي بيروح للمحطة.",
+        "lat": "bimši ʕala l-khaṭṭ illi biyrūḥ lil-maḥaṭṭa.",
+        "ja": "駅へ行く路線を走ります。",
+        "wg": [
+          "bimši 進む・男",
+          "ʕala 上・沿って",
+          "l-khaṭṭ DEF・路線",
+          "illi 関係詞",
+          "biyrūḥ 行く・男",
+          "li-l-maḥaṭṭa DEF・駅へ"
+        ],
+        "gloss": "進む / ～に沿って / DEF・路線 / 関係詞 / 行く・男 / DEF・駅へ",
+        "memo": "路線から駅へ矢印を描きます。",
+        "note": "口語の関係節 illi。",
+        "protagonist": "male",
+        "speaker": "clerk"
+      },
+      {
+        "ar": "أنزل فين عشان أوصل للمحطة؟",
+        "lat": "anzil fēn ʕašān awṣal lil-maḥaṭṭa?",
+        "ja": "駅へ行くには、どこで降りますか。",
+        "wg": [
+          "anzil 降りる・私",
+          "fēn どこ",
+          "ʕašān ために",
+          "awṣal 到着する・私",
+          "li-l-maḥaṭṭa DEF・駅へ"
+        ],
+        "gloss": "降りる・私 / どこ / ために / 到着する・私 / DEF・駅へ",
+        "memo": "降車地を駅の絵に結びます。",
+        "note": "anzil fēn は実用的な「どこで降りる？」。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "انزل عند الموقف التاني، وبعدها اسأل عن البوابة.",
+        "lat": "inzil ʕand il-mawʔaf it-tāni, w-baʕdēha isʔal ʕan il-bawwāba.",
+        "ja": "2番目の停車地で降りて、そのあと門を尋ねてください。",
+        "wg": [
+          "inzil 降りろ",
+          "ʕand に",
+          "il-mawʔaf DEF・停車地",
+          "it-tāni DEF・2番目",
+          "w-baʕdēha そして・後で",
+          "isʔal 尋ねろ",
+          "ʕan について",
+          "il-bawwāba DEF・門"
+        ],
+        "gloss": "降りろ / に / DEF・停車地 / DEF・2番目 / そして・後で / 尋ねろ / について / DEF・門",
+        "memo": "2番目の停車地から門へ進みます。",
+        "note": "男性単数命令形。",
+        "protagonist": "male",
+        "speaker": "clerk"
+      },
+      {
+        "ar": "فيه وقفة قبل الوصول؟",
+        "lat": "fīh wiʔfa ʔabl il-wuṣūl?",
+        "ja": "到着前に停車はありますか。",
+        "wg": [
+          "fīh ある",
+          "wiʔfa 停車",
+          "ʔabl 前",
+          "il-wuṣūl DEF・到着"
+        ],
+        "gloss": "ある / 停車 / 前 / DEF・到着",
+        "memo": "停車から到着の旗へ矢印を描きます。",
+        "note": "存在表現 fīh。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "آه، فيه وقفة قصيرة وبعدها نوصل.",
+        "lat": "āh, fīh wiʔfa ʔuṣayyara wi-baʕdēha niwṣal.",
+        "ja": "はい、短い停車があり、そのあと到着します。",
+        "wg": [
+          "āh はい",
+          "fīh ある",
+          "wiʔfa 停車",
+          "ʔuṣayyara 短い・女",
+          "wi-baʕdēha そして・後で",
+          "niwṣal 到着する・私たち"
+        ],
+        "gloss": "はい / ある / 停車 / 短い・女 / そして・後で / 到着する・私たち",
+        "memo": "短い停車と到着を二つの旗で覚えます。",
+        "note": "架空の経路説明。",
+        "protagonist": "male",
+        "speaker": "clerk"
+      },
+      {
+        "ar": "اكتبلي اسم الموقف والبوابة، لو سمحت.",
+        "lat": "uktubli ism il-mawʔaf wi-l-bawwāba, law samaḥt.",
+        "ja": "停車地の名前と門を書いてください。お願いします。",
+        "wg": [
+          "uktubli 書け・私に",
+          "ism 名前",
+          "il-mawʔaf DEF・停車地",
+          "wi-l-bawwāba そして・DEF・門",
+          "law もし",
+          "samaḥt お願いします"
+        ],
+        "gloss": "書け・私に / 名前 / DEF・停車地 / そして・DEF・門 / もし / お願いします",
+        "memo": "停車地と門を二欄に記録します。",
+        "note": "uktubli は男性への「私に書いて」。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اسم الموقف كذا، والبوابة كذا.",
+        "lat": "ism il-mawʔaf kida, wi-l-bawwāba kida.",
+        "ja": "停車地の名前はこうで、門もこうです。",
+        "wg": [
+          "ism 名前",
+          "il-mawʔaf DEF・停車地",
+          "kida このように",
+          "wi-l-bawwāba そして・DEF・門",
+          "kida このように"
+        ],
+        "gloss": "名前 / DEF・停車地 / このように / そして・DEF・門 / このように",
+        "memo": "二つの kida を同じ記号で覚えます。",
+        "note": "具体名は教材用の架空表現。",
+        "protagonist": "male",
+        "speaker": "clerk"
+      },
+      {
+        "ar": "لو فاتني الأتوبيس، أركب إيه؟",
+        "lat": "law fātni il-ʔutubīs, arkab ēh?",
+        "ja": "バスに乗り遅れたら、何に乗ればよいですか。",
+        "wg": [
+          "law もし",
+          "fātni 乗り遅れる・私に",
+          "il-ʔutubīs DEF・バス",
+          "arkab 乗る・私",
+          "ēh 何"
+        ],
+        "gloss": "もし / 乗り遅れる・私に / DEF・バス / 乗る・私 / 何",
+        "memo": "乗り遅れた場合は代替便を尋ねます。",
+        "note": "fātni は「私に乗り遅れる」。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اسأل عن أتوبيس تاني قبل ما تتحرك.",
+        "lat": "isʔal ʕan ʔutubīs tāni ʔabl ma titḥarrak.",
+        "ja": "出発する前に、別のバスについて尋ねてください。",
+        "wg": [
+          "isʔal 尋ねろ",
+          "ʕan について",
+          "ʔutubīs バス",
+          "tāni 別の",
+          "ʔabl 前",
+          "ma 何・従属",
+          "titḥarrak 動く・男"
+        ],
+        "gloss": "尋ねろ / について / バス / 別の / 前 / 何・従属 / 動く・男",
+        "memo": "代替便の実在時刻を作らず、窓口で尋ねます。",
+        "note": "男性単数命令形。",
+        "protagonist": "male",
+        "speaker": "clerk"
+      }
     ],
     "turns": [
-      {"ask":0,"reply":1,"cue":"このバスはアレクサンドリアへ行きますか。","tip":"バスと行き先の標識を結びます。"},
-      {"ask":2,"reply":3,"cue":"このバスはどの路線を走りますか。","tip":"路線図から駅へ線を引きます。"},
-      {"ask":4,"reply":5,"cue":"駅へ行くには、どこで降りますか。","tip":"2番目の停車地から門へ進みます。"},
-      {"ask":6,"reply":7,"cue":"到着前に停車はありますか。","tip":"短い停車から到着の旗へ矢印を描きます。"},
-      {"ask":8,"reply":9,"cue":"停車地の名前と門を書いてください。","tip":"停車地と門を二欄に記録します。"},
-      {"ask":10,"reply":11,"cue":"バスに乗り遅れたら、何に乗ればよいですか。","tip":"代替便の実在時刻を作らず、窓口で尋ねます。"}
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "このバスはアレクサンドリアへ行きますか。",
+        "tip": "バスと行き先の標識を結びます。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "このバスはどの路線を走りますか。",
+        "tip": "路線図から駅へ線を引きます。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "駅へ行くには、どこで降りますか。",
+        "tip": "2番目の停車地から門へ進みます。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "到着前に停車はありますか。",
+        "tip": "短い停車から到着の旗へ矢印を描きます。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "停車地の名前と門を書いてください。",
+        "tip": "停車地と門を二欄に記録します。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "バスに乗り遅れたら、何に乗ればよいですか。",
+        "tip": "代替便の実在時刻を作らず、窓口で尋ねます。"
+      }
     ],
     "listen": [
-      {"n":1,"question":"どこから乗りますか。","answers":["この乗り場","窓口","駅の中"],"correct":0,"why":"lāzim tirkab min il-mawʾaf da でこの乗り場から乗ります。"},
-      {"n":5,"question":"どこで降りますか。","answers":["1番目の停車地","2番目の停車地","門"],"correct":1,"why":"inzil ʕand il-mawʾaf it-tāni で2番目の停車地で降ります。"},
-      {"n":9,"question":"何を書きますか。","answers":["運賃と時刻","停車地と門","路線と切符"],"correct":1,"why":"uktubli ism il-mawʾaf wi-l-bawwāba で停車地と門を書きます。"}
+      {
+        "n": 1,
+        "question": "どこから乗りますか。",
+        "answers": [
+          "この乗り場",
+          "窓口",
+          "駅の中"
+        ],
+        "correct": 0,
+        "why": "lāzim tirkab min il-mawʾaf da でこの乗り場から乗ります。"
+      },
+      {
+        "n": 5,
+        "question": "どこで降りますか。",
+        "answers": [
+          "1番目の停車地",
+          "2番目の停車地",
+          "門"
+        ],
+        "correct": 1,
+        "why": "inzil ʕand il-mawʾaf it-tāni で2番目の停車地で降ります。"
+      },
+      {
+        "n": 9,
+        "question": "何を書きますか。",
+        "answers": [
+          "運賃と時刻",
+          "停車地と門",
+          "路線と切符"
+        ],
+        "correct": 1,
+        "why": "uktubli ism il-mawʾaf wi-l-bawwāba で停車地と門を書きます。"
+      }
     ]
   },
   {
@@ -34789,42 +35766,642 @@
     "scene": "旅行112｜タクシーで研究資料館まで行き先を確認する",
     "focus": "taksi（タクシー）・taksi ʕaddādi（メーター制タクシー）・khudni ʕala（私を〜へ連れて行って）・tiwaddīni（私を連れて行く）・ugra（料金）・waʔʔafli hina（ここで止めて）・nazzilni（私を降ろして）・wṣṣilni li-ḥadd（〜まで連れて行って）",
     "sources": [
-      ["https://yaanieh.com/word/taksi/", "Yaani Eh｜taksi「タクシー」"],
-      ["https://yaanieh.com/word/taksi-addadi/", "Yaani Eh｜taksi ʕaddādi「メーター制タクシー」"],
-      ["https://yaanieh.com/word/khudni-ala-l-matar/", "Yaani Eh｜khudni ʕala「私を〜へ連れて行って」"],
-      ["https://yaanieh.com/word/waddi/", "Yaani Eh｜wadda「連れて行く・降ろす」"],
-      ["https://yaanieh.com/word/waqqafli-hina/", "Yaani Eh｜waʔʔafli hina「ここで止めて」"],
-      ["https://yaanieh.com/word/nazzil/", "Yaani Eh｜nazzil「降ろす」"],
-      ["https://yaanieh.com/word/wassal/", "Yaani Eh｜wṣṣal「連れて行く・送り届ける」"],
-      ["https://coelang.tufs.ac.jp/modules/ar-eg/dmod/index.php?l=e", "東京外国語大学｜エジプト・アラビア語の道順・料金会話"],
-      ["https://yaanieh.com/topic/city/", "Yaani Eh｜都市交通語彙一覧"]
+      [
+        "https://yaanieh.com/word/taksi/",
+        "Yaani Eh｜taksi「タクシー」"
+      ],
+      [
+        "https://yaanieh.com/word/taksi-addadi/",
+        "Yaani Eh｜taksi ʕaddādi「メーター制タクシー」"
+      ],
+      [
+        "https://yaanieh.com/word/khudni-ala-l-matar/",
+        "Yaani Eh｜khudni ʕala「私を〜へ連れて行って」"
+      ],
+      [
+        "https://yaanieh.com/word/waddi/",
+        "Yaani Eh｜wadda「連れて行く・降ろす」"
+      ],
+      [
+        "https://yaanieh.com/word/waqqafli-hina/",
+        "Yaani Eh｜waʔʔafli hina「ここで止めて」"
+      ],
+      [
+        "https://yaanieh.com/word/nazzil/",
+        "Yaani Eh｜nazzil「降ろす」"
+      ],
+      [
+        "https://yaanieh.com/word/wassal/",
+        "Yaani Eh｜wṣṣal「連れて行く・送り届ける」"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/dmod/index.php?l=e",
+        "東京外国語大学｜エジプト・アラビア語の道順・料金会話"
+      ],
+      [
+        "https://yaanieh.com/topic/city/",
+        "Yaani Eh｜都市交通語彙一覧"
+      ]
     ],
     "cards": [
-      {"ar":"من فضلك، خدني على مكتبة الإسكندرية.","lat":"min faḍlak, khudni ʕala maktabit il-iskandariyya.","ja":"すみません、アレクサンドリア図書館へ連れて行ってください。","wg":["min ～から","faḍlak お願いします","khudni 連れて行け・私を","ʕala ～へ","maktaba 図書館","il-iskandariyya DEF・アレクサンドリア"],"gloss":"～から / お願いします / 連れて行け・私を / ～へ / 図書館 / DEF・アレクサンドリア","memo":"地図の目的地へタクシーの矢印を引きます。","note":"教材用の架空会話。実在の道路・開館時刻を示しません。","protagonist":"male","speaker":"researcher"},
-      {"ar":"ممكن توديني هناك؟","lat":"mumkin tiwaddīni hināk?","ja":"そこへ連れて行ってもらえますか。","wg":["mumkin できる・可能","tiwaddīni 連れて行く・あなた男・私を","hināk そこに"],"gloss":"可能 / 連れて行く・あなた男・私を / そこに","memo":"目的地の旗を「そこ」に置きます。","note":"mumkin の後ろに口語の裸の現在形 tiwaddīni を置く作例です。","protagonist":"male","speaker":"researcher"},
-      {"ar":"تاكسي عدادي ولا أجرة ثابتة؟","lat":"taksi ʕaddādi walla ugra thābita?","ja":"メーター制ですか、それとも固定料金ですか。","wg":["taksi タクシー","ʕaddādi メーター制","walla それとも","ugra 料金","thābita 固定の・女"],"gloss":"タクシー / メーター制 / それとも / 料金 / 固定の・女","memo":"メーターと固定料金の二つの欄を描きます。","note":"実際の料金はその場で確認するため、教材では金額を設定しません。","protagonist":"male","speaker":"driver"},
-      {"ar":"اسأل على الأجرة قبل ما نتحرك.","lat":"isʔal ʕala l-ugra ʔabl ma nitḥarrak.","ja":"出発する前に料金を確認してください。","wg":["isʔal 尋ねろ・男","ʕala について","l-ugra DEF・料金","ʔabl 前","ma 何・従属","nitḥarrak 動く・私たち"],"gloss":"尋ねろ・男 / について / DEF・料金 / 前 / 従属 / 動く・私たち","memo":"出発前の料金欄にチェックを入れます。","note":"料金の確認を促す作例で、実際の運賃を断定しません。","protagonist":"male","speaker":"driver"},
-      {"ar":"نزلني هنا لو سمحت.","lat":"nazzilni hina law samaḥt.","ja":"ここで降ろしてください。お願いします。","wg":["nazzilni 降ろせ・私を","hina ここ","law もし","samaḥt 許す・完了・2男単"],"gloss":"降ろせ・私を / ここ / もし / 許す・完了・2男単","memo":"降車地点に大きな丸を付けます。","note":"男性運転手への依頼の作例です。","protagonist":"male","speaker":"researcher"},
-      {"ar":"أوقفلي هنا لو سمحت.","lat":"waʔʔafli hina law samaḥt.","ja":"ここで止めてください。お願いします。","wg":["waʔʔafli 止めろ・私のために","hina ここ","law もし","samaḥt 許す・完了・2男単"],"gloss":"止めろ・私のために / ここ / もし / 許す・完了・2男単","memo":"停止標識と「ここ」の指差しを結びます。","note":"waʔʔafli は運転手への口語的な依頼表現です。","protagonist":"male","speaker":"researcher"},
-      {"ar":"المكتبة قريبة من هنا؟","lat":"il-maktaba ʔarība min hina?","ja":"図書館はここから近いですか。","wg":["il-maktaba DEF・図書館","ʔarība 近い・女","min から","hina ここ"],"gloss":"DEF・図書館 / 近い・女 / から / ここ","memo":"現在地と目的地の距離を短い線で示します。","note":"maktaba は女性名詞なので ʔarība と一致させます。","protagonist":"male","speaker":"researcher"},
-      {"ar":"أيوه، قريبة من هنا.","lat":"aywa, ʔarība min hina.","ja":"はい、ここから近いです。","wg":["aywa はい","ʔarība 近い・女","min から","hina ここ"],"gloss":"はい / 近い・女 / から / ここ","memo":"短い距離の線を緑で囲みます。","note":"教材用の返答で、実際の距離を示しません。","protagonist":"male","speaker":"driver"},
-      {"ar":"وصلني لحد البوابة.","lat":"wṣṣilni li-ḥadd il-bawwāba.","ja":"門まで連れて行ってください。","wg":["wṣṣilni 送り届けろ・私を","li-ḥadd ～まで","il-bawwāba DEF・門"],"gloss":"送り届けろ・私を / ～まで / DEF・門","memo":"目的地の門で矢印を止めます。","note":"li-ḥadd は終点を示す口語表現です。","protagonist":"male","speaker":"researcher"},
-      {"ar":"لو الطريق اتغير، قولي.","lat":"law iṭ-ṭarīʔ itġayyar, ʔulli.","ja":"道が変わったら教えてください。","wg":["law もし","iṭ-ṭarīʔ DEF・道","itġayyar 変わる・完了・男","ʔulli 言え・私に"],"gloss":"もし / DEF・道 / 変わる・完了・男 / 言え・私に","memo":"道の矢印が分岐したら運転手の吹き出しを描きます。","note":"ق はカイロ口語の声門閉鎖音 ʔ として表記します。","protagonist":"male","speaker":"driver"},
-      {"ar":"هسجل المكان على الخريطة.","lat":"hasaggil il-makān ʕala l-kharīṭa.","ja":"地図に場所を記録します。","wg":["hasaggil 記録する・未来・私","il-makān DEF・場所","ʕala ～に","l-kharīṭa DEF・地図"],"gloss":"記録する・未来・私 / DEF・場所 / ～に / DEF・地図","memo":"地図上の門に印を付けます。","note":"教材用の記録方法で、撮影許可を意味しません。","protagonist":"male","speaker":"researcher"},
-      {"ar":"تمام، شكراً.","lat":"tamām, shukran.","ja":"わかりました、ありがとうございます。","wg":["tamām よし","shukran ありがとう"],"gloss":"よし / ありがとう","memo":"最後に確認印とお礼の吹き出しを置きます。","note":"会話の終わりの定型表現です。","protagonist":"male","speaker":"researcher"}
+      {
+        "ar": "من فضلك، خدني على مكتبة الإسكندرية.",
+        "lat": "min faḍlak, khudni ʕala maktabit il-iskandariyya.",
+        "ja": "すみません、アレクサンドリア図書館へ連れて行ってください。",
+        "wg": [
+          "min ～から",
+          "faḍlak お願いします",
+          "khudni 連れて行け・私を",
+          "ʕala ～へ",
+          "maktaba 図書館",
+          "il-iskandariyya DEF・アレクサンドリア"
+        ],
+        "gloss": "～から / お願いします / 連れて行け・私を / ～へ / 図書館 / DEF・アレクサンドリア",
+        "memo": "地図の目的地へタクシーの矢印を引きます。",
+        "note": "教材用の架空会話。実在の道路・開館時刻を示しません。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "ممكن توديني هناك؟",
+        "lat": "mumkin tiwaddīni hināk?",
+        "ja": "そこへ連れて行ってもらえますか。",
+        "wg": [
+          "mumkin できる・可能",
+          "tiwaddīni 連れて行く・あなた男・私を",
+          "hināk そこに"
+        ],
+        "gloss": "可能 / 連れて行く・あなた男・私を / そこに",
+        "memo": "目的地の旗を「そこ」に置きます。",
+        "note": "mumkin の後ろに口語の裸の現在形 tiwaddīni を置く作例です。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "تاكسي عدادي ولا أجرة ثابتة؟",
+        "lat": "taksi ʕaddādi walla ugra thābita?",
+        "ja": "メーター制ですか、それとも固定料金ですか。",
+        "wg": [
+          "taksi タクシー",
+          "ʕaddādi メーター制",
+          "walla それとも",
+          "ugra 料金",
+          "thābita 固定の・女"
+        ],
+        "gloss": "タクシー / メーター制 / それとも / 料金 / 固定の・女",
+        "memo": "メーターと固定料金の二つの欄を描きます。",
+        "note": "実際の料金はその場で確認するため、教材では金額を設定しません。",
+        "protagonist": "male",
+        "speaker": "driver"
+      },
+      {
+        "ar": "اسأل على الأجرة قبل ما نتحرك.",
+        "lat": "isʔal ʕala l-ugra ʔabl ma nitḥarrak.",
+        "ja": "出発する前に料金を確認してください。",
+        "wg": [
+          "isʔal 尋ねろ・男",
+          "ʕala について",
+          "l-ugra DEF・料金",
+          "ʔabl 前",
+          "ma 何・従属",
+          "nitḥarrak 動く・私たち"
+        ],
+        "gloss": "尋ねろ・男 / について / DEF・料金 / 前 / 従属 / 動く・私たち",
+        "memo": "出発前の料金欄にチェックを入れます。",
+        "note": "料金の確認を促す作例で、実際の運賃を断定しません。",
+        "protagonist": "male",
+        "speaker": "driver"
+      },
+      {
+        "ar": "نزلني هنا لو سمحت.",
+        "lat": "nazzilni hina law samaḥt.",
+        "ja": "ここで降ろしてください。お願いします。",
+        "wg": [
+          "nazzilni 降ろせ・私を",
+          "hina ここ",
+          "law もし",
+          "samaḥt 許す・完了・2男単"
+        ],
+        "gloss": "降ろせ・私を / ここ / もし / 許す・完了・2男単",
+        "memo": "降車地点に大きな丸を付けます。",
+        "note": "男性運転手への依頼の作例です。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أوقفلي هنا لو سمحت.",
+        "lat": "waʔʔafli hina law samaḥt.",
+        "ja": "ここで止めてください。お願いします。",
+        "wg": [
+          "waʔʔafli 止めろ・私のために",
+          "hina ここ",
+          "law もし",
+          "samaḥt 許す・完了・2男単"
+        ],
+        "gloss": "止めろ・私のために / ここ / もし / 許す・完了・2男単",
+        "memo": "停止標識と「ここ」の指差しを結びます。",
+        "note": "waʔʔafli は運転手への口語的な依頼表現です。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "المكتبة قريبة من هنا؟",
+        "lat": "il-maktaba ʔarība min hina?",
+        "ja": "図書館はここから近いですか。",
+        "wg": [
+          "il-maktaba DEF・図書館",
+          "ʔarība 近い・女",
+          "min から",
+          "hina ここ"
+        ],
+        "gloss": "DEF・図書館 / 近い・女 / から / ここ",
+        "memo": "現在地と目的地の距離を短い線で示します。",
+        "note": "maktaba は女性名詞なので ʔarība と一致させます。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، قريبة من هنا.",
+        "lat": "aywa, ʔarība min hina.",
+        "ja": "はい、ここから近いです。",
+        "wg": [
+          "aywa はい",
+          "ʔarība 近い・女",
+          "min から",
+          "hina ここ"
+        ],
+        "gloss": "はい / 近い・女 / から / ここ",
+        "memo": "短い距離の線を緑で囲みます。",
+        "note": "教材用の返答で、実際の距離を示しません。",
+        "protagonist": "male",
+        "speaker": "driver"
+      },
+      {
+        "ar": "وصلني لحد البوابة.",
+        "lat": "wṣṣilni li-ḥadd il-bawwāba.",
+        "ja": "門まで連れて行ってください。",
+        "wg": [
+          "wṣṣilni 送り届けろ・私を",
+          "li-ḥadd ～まで",
+          "il-bawwāba DEF・門"
+        ],
+        "gloss": "送り届けろ・私を / ～まで / DEF・門",
+        "memo": "目的地の門で矢印を止めます。",
+        "note": "li-ḥadd は終点を示す口語表現です。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "لو الطريق اتغير، قولي.",
+        "lat": "law iṭ-ṭarīʔ itġayyar, ʔulli.",
+        "ja": "道が変わったら教えてください。",
+        "wg": [
+          "law もし",
+          "iṭ-ṭarīʔ DEF・道",
+          "itġayyar 変わる・完了・男",
+          "ʔulli 言え・私に"
+        ],
+        "gloss": "もし / DEF・道 / 変わる・完了・男 / 言え・私に",
+        "memo": "道の矢印が分岐したら運転手の吹き出しを描きます。",
+        "note": "ق はカイロ口語の声門閉鎖音 ʔ として表記します。",
+        "protagonist": "male",
+        "speaker": "driver"
+      },
+      {
+        "ar": "هسجل المكان على الخريطة.",
+        "lat": "hasaggil il-makān ʕala l-kharīṭa.",
+        "ja": "地図に場所を記録します。",
+        "wg": [
+          "hasaggil 記録する・未来・私",
+          "il-makān DEF・場所",
+          "ʕala ～に",
+          "l-kharīṭa DEF・地図"
+        ],
+        "gloss": "記録する・未来・私 / DEF・場所 / ～に / DEF・地図",
+        "memo": "地図上の門に印を付けます。",
+        "note": "教材用の記録方法で、撮影許可を意味しません。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "تمام، شكراً.",
+        "lat": "tamām, shukran.",
+        "ja": "わかりました、ありがとうございます。",
+        "wg": [
+          "tamām よし",
+          "shukran ありがとう"
+        ],
+        "gloss": "よし / ありがとう",
+        "memo": "最後に確認印とお礼の吹き出しを置きます。",
+        "note": "会話の終わりの定型表現です。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      }
     ],
     "turns": [
-      {"ask":0,"reply":1,"cue":"目的地を伝え、そこへ連れて行けるか尋ねる。","tip":"khudni ʕala と tiwaddīni を続けます。"},
-      {"ask":2,"reply":3,"cue":"メーター制か固定料金か、出発前に確認する。","tip":"ʕaddādi と ugra を二欄で覚えます。"},
-      {"ask":4,"reply":5,"cue":"ここで降ろしてほしいと丁寧に頼む。","tip":"nazzilni と waʔʔafli は停止地点を指します。"},
-      {"ask":6,"reply":7,"cue":"図書館までの距離を尋ね、近いという返答を聞く。","tip":"maktaba は女性名詞なので ʔarība。"},
-      {"ask":8,"reply":9,"cue":"門まで送り届けてもらい、道が変われば知らせてもらう。","tip":"li-ḥadd il-bawwāba で終点を示します。"},
-      {"ask":10,"reply":11,"cue":"地図に場所を記録し、会話を終える。","tip":"記録とお礼を一組で復習します。"}
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "目的地を伝え、そこへ連れて行けるか尋ねる。",
+        "tip": "khudni ʕala と tiwaddīni を続けます。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "メーター制か固定料金か、出発前に確認する。",
+        "tip": "ʕaddādi と ugra を二欄で覚えます。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "ここで降ろしてほしいと丁寧に頼む。",
+        "tip": "nazzilni と waʔʔafli は停止地点を指します。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "図書館までの距離を尋ね、近いという返答を聞く。",
+        "tip": "maktaba は女性名詞なので ʔarība。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "門まで送り届けてもらい、道が変われば知らせてもらう。",
+        "tip": "li-ḥadd il-bawwāba で終点を示します。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "地図に場所を記録し、会話を終える。",
+        "tip": "記録とお礼を一組で復習します。"
+      }
     ],
     "listen": [
-      {"n":1,"question":"何を確認していますか。","answers":["メーターか固定料金か","開館時刻","列車のホーム"],"correct":0,"why":"taksi ʕaddādi walla ugra thābita? で料金方式を確認します。"},
-      {"n":5,"question":"どこで降りますか。","answers":["ここ","駅","門の外"],"correct":0,"why":"nazzilni hina でここで降ろすように頼みます。"},
-      {"n":9,"question":"道が変わったらどうしますか。","answers":["黙って進む","知らせる","切符を買う"],"correct":1,"why":"law iṭ-ṭarīʔ itġayyar, ʔulli で道が変わったら知らせるよう求めます。"}
+      {
+        "n": 1,
+        "question": "何を確認していますか。",
+        "answers": [
+          "メーターか固定料金か",
+          "開館時刻",
+          "列車のホーム"
+        ],
+        "correct": 0,
+        "why": "taksi ʕaddādi walla ugra thābita? で料金方式を確認します。"
+      },
+      {
+        "n": 5,
+        "question": "どこで降りますか。",
+        "answers": [
+          "ここ",
+          "駅",
+          "門の外"
+        ],
+        "correct": 0,
+        "why": "nazzilni hina でここで降ろすように頼みます。"
+      },
+      {
+        "n": 9,
+        "question": "道が変わったらどうしますか。",
+        "answers": [
+          "黙って進む",
+          "知らせる",
+          "切符を買う"
+        ],
+        "correct": 1,
+        "why": "law iṭ-ṭarīʔ itġayyar, ʔulli で道が変わったら知らせるよう求めます。"
+      }
+    ]
+  },
+  {
+    "series": "travel",
+    "title": "ワディ・ナトルーン｜修道院の入口で訪問許可と撮影条件を確認する",
+    "goal": "修道院の入口、入場許可、撮影可否を確認し、施設の規則を作例と実情報に分けて扱う。",
+    "pattern": "dēr ／ madkhal ／ idn ／ taṣrīḥ ／ mumkin adkhul? ／ masmūḥ aṣawwar?",
+    "tip": "旅行112の続き。ワディ・ナトルーンを想定した架空の入口会話で、許可を先に尋ね、撮影条件を復唱します。実在の修道院の規則・時刻・入場条件は断定しません。",
+    "partner": "修道院入口の係員（架空・男性）",
+    "scene": "旅行113｜修道院の入口で訪問許可と撮影条件を確認する",
+    "focus": "dēr（修道院）・madkhal（入口）・idn（許可）・taṣrīḥ（許可証）・dukhūl（入場）・istaʔzin（許可を求める）・mumkin（〜してよい）・masmūḥ（許可されている）・mamnūʕ（禁止されている）・taṣwīr（撮影）・ṣūra（写真）・bawwāba（門）",
+    "sources": [
+      [
+        "https://yaanieh.com/word/dayr/",
+        "Yaani Eh｜dēr「修道院」"
+      ],
+      [
+        "https://yaanieh.com/word/madkhal/",
+        "Yaani Eh｜madkhal「入口」"
+      ],
+      [
+        "https://yaanieh.com/word/izn/",
+        "Yaani Eh｜izn「許可」"
+      ],
+      [
+        "https://yaanieh.com/word/tasrih/",
+        "Yaani Eh｜taṣrīḥ「許可証・公式許可」"
+      ],
+      [
+        "https://yaanieh.com/word/dukhul/",
+        "Yaani Eh｜dukhūl「入場」"
+      ],
+      [
+        "https://yaanieh.com/word/istadan/",
+        "Yaani Eh｜istaʾzan「許可を求める」"
+      ],
+      [
+        "https://yaanieh.com/word/masmuh/",
+        "Yaani Eh｜masmūḥ「許可されている」"
+      ],
+      [
+        "https://yaanieh.com/word/gaz/",
+        "Yaani Eh｜gāz「許可される」"
+      ],
+      [
+        "https://yaanieh.com/topic/society/",
+        "Yaani Eh｜宗教・社会語彙（dēr など）"
+      ],
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/dmod/index.php?l=e",
+        "東京外国語大学｜エジプト・アラビア語の依頼・許可表現"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "مساء الخير، ده مدخل الدير؟",
+        "lat": "masā il-khēr, da madkhal id-dēr?",
+        "ja": "こんばんは、ここは修道院の入口ですか。",
+        "wg": [
+          "masā こんばんは",
+          "il-khēr こんばんは",
+          "da これ・男",
+          "madkhal 入口",
+          "id-dēr DEF・修道院"
+        ],
+        "gloss": "こんばんは / これ・男 / 入口 / DEF・修道院",
+        "memo": "門と入口の標識を同じ枠で覚えます。",
+        "note": "教材用の架空会話。施設名や入口の位置は実情報ではありません。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، بس لازم تستأذن قبل الدخول.",
+        "lat": "aywa, bass lāzim tistaʔzin ʔabl id-dukhūl.",
+        "ja": "はい。ただ、入場前に許可を求める必要があります。",
+        "wg": [
+          "aywa はい",
+          "bass ただし",
+          "lāzim 必要だ",
+          "tistaʔzin 許可を求める・あなた男",
+          "ʔabl 前",
+          "id-dukhūl DEF・入場"
+        ],
+        "gloss": "はい / ただし / 必要だ / 許可を求める・あなた男 / 前 / DEF・入場",
+        "memo": "入口の前で手を止め、先に許可を取る絵にします。",
+        "note": "一般的な丁寧表現の作例で、個別施設の規則を断定しません。",
+        "protagonist": "male",
+        "speaker": "clerk"
+      },
+      {
+        "ar": "ممكن أدخل بإذن؟",
+        "lat": "mumkin adkhul bi-izn?",
+        "ja": "許可を得て入ってもよいですか。",
+        "wg": [
+          "mumkin 〜してよい",
+          "adkhul 入る・私",
+          "bi-izn ～を伴って・許可"
+        ],
+        "gloss": "〜してよい / 入る・私 / ～を伴って・許可",
+        "memo": "mumkin と idn を一つの鍵札にします。",
+        "note": "作例として許可の有無を尋ねます。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، اسأل عن التصريح عند البوابة.",
+        "lat": "aywa, isʔal ʕan it-taṣrīḥ ʕand il-bawwāba.",
+        "ja": "はい、門で許可証について尋ねてください。",
+        "wg": [
+          "aywa はい",
+          "isʔal 尋ねろ・男",
+          "ʕan について",
+          "it-taṣrīḥ DEF・許可証",
+          "ʕand 〜で",
+          "il-bawwāba DEF・門"
+        ],
+        "gloss": "はい / 尋ねろ・男 / について / DEF・許可証 / 〜で / DEF・門",
+        "memo": "許可証の札を門の横に置きます。",
+        "note": "taṣrīḥ は「公式許可・許可証」。実在の発行手順は扱いません。",
+        "protagonist": "male",
+        "speaker": "clerk"
+      },
+      {
+        "ar": "التصوير مسموح جوه ولا لأ؟",
+        "lat": "it-taṣwīr masmūḥ guwwa walla laʔ?",
+        "ja": "中で撮影してもよいですか、それともだめですか。",
+        "wg": [
+          "it-taṣwīr DEF・撮影",
+          "masmūḥ 許可されている",
+          "guwwa 中で",
+          "walla それとも",
+          "laʔ いや・だめ"
+        ],
+        "gloss": "DEF・撮影 / 許可されている / 中で / それとも / だめ",
+        "memo": "カメラの絵を許可・不許可の二つに分けます。",
+        "note": "撮影可否は施設ごとに異なるため、教材では確認の言い方だけを示します。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اسأل الأول؛ بعض الأماكن ممنوع فيها التصوير.",
+        "lat": "isʔal il-awwal, baʕḍ il-amākin mamnūʕ fīha it-taṣwīr.",
+        "ja": "まず尋ねてください。撮影禁止の場所もあります。",
+        "wg": [
+          "isʔal 尋ねろ・男",
+          "il-awwal DEF・最初",
+          "baʕḍ 一部",
+          "il-amākin DEF・場所・複",
+          "mamnūʕ 禁止されている",
+          "fīha その中に・それ女",
+          "it-taṣwīr DEF・撮影"
+        ],
+        "gloss": "尋ねろ・男 / DEF・最初 / 一部 / DEF・場所・複 / 禁止されている / その中に・それ女 / DEF・撮影",
+        "memo": "場所ごとに許可が違う地図を描きます。",
+        "note": "一般化した作例であり、具体的な禁止区域を示しません。",
+        "protagonist": "male",
+        "speaker": "clerk"
+      },
+      {
+        "ar": "أصوّر المدخل بس؟",
+        "lat": "aṣawwar il-madkhal bass?",
+        "ja": "入口だけ撮ってもよいですか。",
+        "wg": [
+          "aṣawwar 撮影する・私",
+          "il-madkhal DEF・入口",
+          "bass だけ"
+        ],
+        "gloss": "撮影する・私 / DEF・入口 / だけ",
+        "memo": "入口だけを四角で囲み、内部とは分けます。",
+        "note": "許可範囲を狭く確認する練習です。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، لو الإذن يسمح.",
+        "lat": "aywa, law il-izn yismaḥ.",
+        "ja": "はい、許可が認めていれば。",
+        "wg": [
+          "aywa はい",
+          "law もし",
+          "il-izn DEF・許可",
+          "yismaḥ 認める・男"
+        ],
+        "gloss": "はい / もし / DEF・許可 / 認める・男",
+        "memo": "許可証と「よい」の印を条件線で結びます。",
+        "note": "実際の判断は管理者に確認するという条件付き作例です。",
+        "protagonist": "male",
+        "speaker": "clerk"
+      },
+      {
+        "ar": "اكتبلي اسم المسؤول، لو سمحت.",
+        "lat": "uktubli ism il-masʔūl, law samaḥt.",
+        "ja": "責任者の名前を書いてください。お願いします。",
+        "wg": [
+          "uktubli 書け・私に",
+          "ism 名前",
+          "il-masʔūl DEF・責任者",
+          "law もし",
+          "samaḥt 許してください・男"
+        ],
+        "gloss": "書け・私に / 名前 / DEF・責任者 / もし / 許してください・男",
+        "memo": "名前をメモ欄に書き、許可の出所を記録します。",
+        "note": "実在人物の名前は作らず、確認手順だけを練習します。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "اسم المسؤول كذا؛ اتأكد عند البوابة.",
+        "lat": "ism il-masʔūl kida, itʔakkid ʕand il-bawwāba.",
+        "ja": "責任者の名前はこうです。門で確認してください。",
+        "wg": [
+          "ism 名前",
+          "il-masʔūl DEF・責任者",
+          "kida こう",
+          "itʔakkid 確認する・男",
+          "ʕand 〜で",
+          "il-bawwāba DEF・門"
+        ],
+        "gloss": "名前 / DEF・責任者 / こう / 確認する・男 / 〜で / DEF・門",
+        "memo": "名前をそのまま作らず、門で確認する矢印を描きます。",
+        "note": "kida は具体名を避ける教材用の表現です。",
+        "protagonist": "male",
+        "speaker": "clerk"
+      },
+      {
+        "ar": "لو ماينفعش أدخل، أرجع إمتى؟",
+        "lat": "law mayinfaʕš adkhul, argʕ imta?",
+        "ja": "入れない場合、いつ戻ればよいですか。",
+        "wg": [
+          "law もし",
+          "mayinfaʕš できない・否定",
+          "adkhul 入る・私",
+          "argʕ 戻る・私",
+          "imta いつ"
+        ],
+        "gloss": "もし / できない・否定 / 入る・私 / 戻る・私 / いつ",
+        "memo": "入場できない時の戻り道を時計と矢印で示します。",
+        "note": "時刻は架空にせず、尋ね方だけを示します。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "استنى التعليمات واسأل قبل ما تمشي.",
+        "lat": "istanna it-taʕlīmāt wisʔal ʔabl ma timši.",
+        "ja": "案内を待ち、帰る前に尋ねてください。",
+        "wg": [
+          "istanna 待て・男",
+          "it-taʕlīmāt DEF・案内・複",
+          "wisʔal そして・尋ねろ・男",
+          "ʔabl 前に",
+          "ma 従属",
+          "timši 歩く・あなた男"
+        ],
+        "gloss": "待て・男 / DEF・案内・複 / そして・尋ねろ・男 / 前に・従属 / 歩く・あなた男",
+        "memo": "待つ・確認する・移動するの三段階を階段にします。",
+        "note": "訪問後の行動も作例。実際の施設案内ではありません。",
+        "protagonist": "male",
+        "speaker": "clerk"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "修道院の入口か確認し、入場前の許可を聞く。",
+        "tip": "madkhal と istaʔzin を入口の標識と結びます。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "許可を得て入れるか、許可証をどこで尋ねるか確認する。",
+        "tip": "mumkin adkhul? と it-taṣrīḥ を一組で復唱します。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "撮影可否を尋ね、場所によって禁止があると聞く。",
+        "tip": "masmūḥ と mamnūʕ を許可・禁止の対で覚えます。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "入口だけ撮れるか確認し、許可が条件だと聞く。",
+        "tip": "madkhal と il-izn の範囲を狭く確認します。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "責任者名を書いてもらい、門で再確認する。",
+        "tip": "名前を作らず、kida で教材用に保留します。"
+      },
+      {
+        "ask": 10,
+        "reply": 11,
+        "cue": "入れない場合の再訪を尋ね、案内を待つよう聞く。",
+        "tip": "mayinfaʕš と istanna を条件・行動の順で復習します。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 1,
+        "question": "入場前に何をする必要がありますか。",
+        "answers": [
+          "許可を求める",
+          "撮影する",
+          "帰る"
+        ],
+        "correct": 0,
+        "why": "lāzim tistaʔzin ʔabl id-dukhūl で入場前に許可を求めます。"
+      },
+      {
+        "n": 5,
+        "question": "撮影が禁止されている場所もありますか。",
+        "answers": [
+          "はい",
+          "いいえ、全部可能",
+          "列車だけ"
+        ],
+        "correct": 0,
+        "why": "baʕḍ il-amākin mamnūʕ fīha it-taṣwīr で一部は撮影禁止です。"
+      },
+      {
+        "n": 9,
+        "question": "入れない場合、何を尋ねますか。",
+        "answers": [
+          "戻る時期",
+          "切符の値段",
+          "列車のホーム"
+        ],
+        "correct": 0,
+        "why": "law mayinfaʕš adkhul, argʕ imta? で戻る時期を尋ねます。"
+      }
     ]
   }
 ]
