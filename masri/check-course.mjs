@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import vm from 'node:vm'
-const bundle=['content','cairo-index','audio-index','audio','kana','reading','course','levels','letters','quest','field-review','talk','reference-tables','app'].map(n=>readFileSync(new URL(n+'.js',import.meta.url),'utf8')).join('\n').replace(/\nroute\(\);\s*$/,'\n')
+const bundle=['content','cairo-index','kana','reading','course','levels','letters','quest','field-review','talk','reference-tables','app'].map(n=>readFileSync('dist/'+n+'.js','utf8')).join('\n').replace(/\nroute\(\);\s*$/,'\n')
 const dummy={setAttribute(){},addEventListener(){},querySelector:()=>dummy,focus(){},scrollIntoView(){},classList:{toggle(){}}}
 const dialog={...dummy,events:{},addEventListener(name,fn){this.events[name]=fn},showModal(){this.open=true}}
 const context={console,clearTimeout,assert,location:{hash:'#words'},window:dummy,document:{...dummy,body:{append(){}},documentElement:dummy,querySelector:key=>key==='#modal'?dialog:dummy,querySelectorAll:()=>[]},localStorage:{getItem(){return '{"stars":["w2-0","p1-0"],"grammar":[0],"levels":{"w2-0":{"stage":3,"due":0}}}'}}}
@@ -4008,10 +4008,10 @@ console.log('Coptic lesson menu, listening and separate categories passed')
 }
 {
  const original=JSON.stringify(state),ids=travelList(),html=travelHome()
- assert.deepEqual(ids,[38,39,40,42,44,45,47,48,50,52,54,56,58,60,62,63,65,68,70,71,73,75,77,79,81,83,87,90,93,96,99,102,105,108,111,114,117,120,123,126,129,132,137,140,143,146,149,152,155,158,161,164,167,170,173,176,179,182,194,198,201,204,207,210,213,216,219,222,225,228,231,234,237,240,243,246,249,252,255,258,261,264,267,270,273,276,279,282,285,288,291,294,297,300,303,306,309,312,315,318,321,324,327,330,333,334,337,340,343,344,345,346,347,348,349,350,351,352]);const began=state.began;state.began=day();assert(home().includes('href="#travel"'));if(began===undefined)delete state.began;else state.began=began;htmlCheck(html)
+ assert.deepEqual(ids,[38,39,40,42,44,45,47,48,50,52,54,56,58,60,62,63,65,68,70,71,73,75,77,79,81,83,87,90,93,96,99,102,105,108,111,114,117,120,123,126,129,132,137,140,143,146,149,152,155,158,161,164,167,170,173,176,179,182,194,198,201,204,207,210,213,216,219,222,225,228,231,234,237,240,243,246,249,252,255,258,261,264,267,270,273,276,279,282,285,288,291,294,297,300,303,306,309,312,315,318,321,324,327,330,333,334,337,340,343,344,345,346,347,348,349,350,351,352,353]);const began=state.began;state.began=day();assert(home().includes('href="#travel"'));if(began===undefined)delete state.began;else state.began=began;htmlCheck(html)
  page='field';category=-5;query='';starOnly=false;assert.equal(filtered().length,ids.reduce((n,i)=>n+less[i].cards.length,0));assert(filtered().every(c=>less[c.group].series==='travel'))
  for(const [k,i] of ids.entries()){
-  const talk=[32,33,34,36,38,39,41,42,44,46,48,50,52,54,56,57,59,62,64,65,67,69,71,73,75,77,81,84,87,90,93,96,99,102,105,108,111,114,117,120,123,126,131,134,137,140,143,146,149,152,155,158,161,164,167,170,173,176,188,192,195,198,201,204,207,210,213,216,219,222,225,228,231,234,237,240,243,246,249,252,255,258,261,264,267,270,273,276,279,282,285,288,291,294,297,300,303,306,309,312,315,318,321,324,327,328,331,334,337,338,339,340,341,342,343,344,345,346][k],turns=k>=3?6:5;assert.equal(less[i].cards.length,2*turns);assert.equal(digTalk(i),talk);assert.equal(DATA.dialogues[talk].turns.length,turns)
+  const talk=[32,33,34,36,38,39,41,42,44,46,48,50,52,54,56,57,59,62,64,65,67,69,71,73,75,77,81,84,87,90,93,96,99,102,105,108,111,114,117,120,123,126,131,134,137,140,143,146,149,152,155,158,161,164,167,170,173,176,188,192,195,198,201,204,207,210,213,216,219,222,225,228,231,234,237,240,243,246,249,252,255,258,261,264,267,270,273,276,279,282,285,288,291,294,297,300,303,306,309,312,315,318,321,324,327,328,331,334,337,338,339,340,341,342,343,344,345,346,347][k],turns=k>=3?6:5;assert.equal(less[i].cards.length,2*turns);assert.equal(digTalk(i),talk);assert.equal(DATA.dialogues[talk].turns.length,turns)
   for(const route of ['lesson/'+i+'/0','talk/'+talk,'travellisten/'+i])assert(html.includes('href="#'+route+'"'))
   if(i===258){
    assert.equal(talk,252);assert(html.includes(less[i].title))
@@ -5672,7 +5672,7 @@ console.log('Coptic lesson menu, listening and separate categories passed')
  for(let i=0;i<forms.length+actor.length;i++){const h=compareForms(i);htmlCheck(h);assert(h.includes('id="formType"')&&h.includes('id="formPerson"'));}
  page='words';const wordHtml=finder();assert(wordHtml.includes('href="#plurals"')&&wordHtml.includes('href="#verbs"'));
  
- for(const [fn,count,series] of [[copticHome,120,'coptic'],[digHome,104,'dig'],[travelHome,118,'travel']]){
+ for(const [fn,count,series] of [[copticHome,120,'coptic'],[digHome,104,'dig'],[travelHome,119,'travel']]){
   const h=fn();htmlCheck(h);
   const links=h.match(/<a [^>]*href="https:[/][/](?:www[.])?coelang[.]tufs[.]ac[.]jp[/][^>]+>.*?<[/]a>/g)||[];
   assert(links.length>0 && links.every(a=>a.includes('TUFS言語モジュール（東京外国語大学21世紀COEプログラム「言語運用を基盤とする言語情報学拠点」）')));
@@ -6694,6 +6694,36 @@ console.log('Coptic lesson menu, listening and separate categories passed')
  for(const q of digRun.order){assert(digQuestion().includes('data-lat="'+phrase(i,q.n).lat+'"'));digAction('digAnswer',q.correct);digAction('digNext')}
  assert.equal(digRun.right,3);assert.equal(JSON.stringify(state),snapshot);
  console.log('Travel 109, Nobiin memo, illustration coverage, audio and four-row checks passed');
+}
+{
+ const snapshot=JSON.stringify(state),i=344,l=less[i];
+ assert.equal(digTalk(i),338);
+ assert.equal(DATA.dialogues[338].turns.length,6);
+ const h=travelHome();
+ for(const url of ['lesson/344/0','talk/338','travellisten/344'])assert(h.includes('href="#'+url+'"'));
+ assert(less[343].tip.includes('#lesson/344/0'));
+ assert(h.includes('切符と乗換ホーム'));
+ for(const d of DATA.dialogues)assert(Talk.sceneIllustration(Talk.seriesKey(d),d.lesson).includes('<svg'));
+ for(const [id,begin,recall] of [[344,0,[]],[10,520,[520,522,524,526]]]){
+  const {cards,tip}=less[id];
+  for(const [k,c] of cards.slice(begin).entries()){
+   const parts=wordParts(c);
+   assert.equal(parts.length,c.wg.length);
+   for(const w of parts)assert(w.gloss&&Kana.html(w.lat)&&window.CairoAudio[w.lat].length===2);
+   assert.equal(window.CairoAudio[c.lat].length,2);
+   if(recall.includes(k+begin)){
+    const panel=tip.split('<summary>'+c.ja+'</summary>').at(-1).split('</details>')[0];
+    for(const r of [1,0.68])assert(panel.includes('data-lat="'+c.lat+'" data-rate="'+r+'"'));
+    const cells=panel.split('class="iw"').slice(1);
+    assert.equal(cells.length,parts.length);
+    for(const [j,w] of parts.entries())for(const row of [w.ar,w.lat,Kana.html(w.lat),w.gloss])assert(cells[j].includes(row));
+   }
+  }
+ }
+ page='travellisten';htmlCheck(startDigListen(i));assert.equal(digRun.order.length,3);
+ for(const q of digRun.order){assert(digQuestion().includes('data-lat="'+phrase(i,q.n).lat+'"'));digAction('digAnswer',q.correct);digAction('digNext')}
+ assert.equal(digRun.right,3);assert.equal(JSON.stringify(state),snapshot);
+ console.log('Travel 110, Nobiin memo, illustration coverage, audio and four-row checks passed');
 }
 for(const pageHtml of [MasriReference.adjectivePage(),MasriReference.numberPage()]){assert(!pageHtml.includes('音声未収録'));assert(pageHtml.includes('data-cairo-only="1"'));assert(pageHtml.includes('class="ik"'));htmlCheck(pageHtml)}
 {
