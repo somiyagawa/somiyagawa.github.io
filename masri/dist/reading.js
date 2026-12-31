@@ -68,7 +68,7 @@ function keyText(){
  <div class="kDemo">${lineWords(phrase(2,0),'compactwords','audio')}</div>
  <h3>小さい字は、子音だけ</h3><p>色の付いた小さなカナは母音を付けず、子音で止めます。ㇰ は k、ㇺ は m、ㇳ は t、ㇲ は s、ㇱ は š、ㇽ は r。唇を閉じる m と、舌先をつける n「ン」を分けます。ズ・ブ・グ・ドの縮小字も同じです。</p>
  <div class="contrast">${['mumkin','izzayyak','ḥamām','ḥammām','ʔalam','ʕalam','tīn','ṭīn'].map((l,i)=>`<div><span class="ik">${Kana.html(l)}</span><b>${l}</b><small>${['可能','元気？','鳩','トイレ','ペン','旗','イチジク','泥'][i]}</small></div>`).join('')}</div>
- <h3>定冠詞の連音（リエゾン）</h3><p>一語ずつの表示は元の語形を残し、文中の連音を「‿」で補足します。母音の直後では定冠詞の i/e が落ち、月文字では l が前の音節につながります（ʕala‿l-maktab）。太陽文字では l が同化し、母音の後でも次の子音を重ねます（ʕala‿ṭ-ṭabaʔa）。子音の後で、名詞も子音で始まるときは i/e を補ってつなぎます（min‿il-bāb）。長母音＋閉音節は短くなることがあります（fī → fi‿d-dēr）。句読点で区切る箇所は連音しません。単語単独で聞く場合は必要な母音を戻した読みです。<a href="https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/031.html" target="_blank" rel="noopener">東京外国語大学・定冠詞</a>。発話速度・韻律によって変異します。</p>
+ <h3>定冠詞の連音（リエゾン）</h3><p>一語ずつの表示は元の語形を残し、文中の連音を「‿」で補足します。母音の直後では定冠詞の i/e が落ち、月文字では l が前の音節につながります（ʕala‿l-maktab）。太陽文字では l が同化し、母音の後でも次の子音を重ねます（ʕala‿ṭ-ṭabaʔa）。子音の後で、名詞も子音で始まるときは i/e を補ってつなぎます（min‿il-bāb）。長母音＋閉音節は短くなることがあります（fī → fi‿d-dēr）。句読点で区切る箇所は連音しません。単語単独で聞く場合は必要な母音を戻した読みです。<a href="https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/031.html" target="_blank" rel="noopener">TUFS言語モジュール（東京外国語大学21世紀COEプログラム「言語運用を基盤とする言語情報学拠点」） ｜ 定冠詞</a>。発話速度・韻律によって変異します。</p>
  <h3>yy と ww は、声をつないで</h3>
  <p>iyya は「エィヤ」。子音が前に付くと、hiyya は「ヘィヤ」、miyya は「メィヤ」です。ほかの yy は次の母音に合わせて、yya は「イヤ」、yyu は「イユ」と読みます。huwwa は「フゥワ」。小さい「ィ」「ゥ」で声を切らず、舌や唇の形を少し長く保って次の母音へ移ります。</p>
  <p>語を押して聞き比べましょう。特に「100」と「水」は、最初の母音に注意します。</p>

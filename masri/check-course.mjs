@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import vm from 'node:vm'
-const bundle=['content','cairo-index','kana','reading','course','levels','letters','quest','field-review','talk','reference-tables','app'].map(n=>readFileSync('dist/'+n+'.js','utf8')).join('\n').replace(/\nroute\(\);\s*$/,'\n')
+const bundle=['content','cairo-index','audio-index','audio','kana','reading','course','levels','letters','quest','field-review','talk','reference-tables','app'].map(n=>readFileSync(new URL(n+'.js',import.meta.url),'utf8')).join('\n').replace(/\nroute\(\);\s*$/,'\n')
 const dummy={setAttribute(){},addEventListener(){},querySelector:()=>dummy,focus(){},scrollIntoView(){},classList:{toggle(){}}}
 const dialog={...dummy,events:{},addEventListener(name,fn){this.events[name]=fn},showModal(){this.open=true}}
 const context={console,clearTimeout,assert,location:{hash:'#words'},window:dummy,document:{...dummy,body:{append(){}},documentElement:dummy,querySelector:key=>key==='#modal'?dialog:dummy,querySelectorAll:()=>[]},localStorage:{getItem(){return '{"stars":["w2-0","p1-0"],"grammar":[0],"levels":{"w2-0":{"stage":3,"due":0}}}'}}}
@@ -1489,7 +1489,7 @@ console.log('Coptic lesson menu, listening and separate categories passed')
 {
  const original=JSON.stringify(state),i=17,html=copticHome()
  assert.equal(less[i].series,'coptic');assert.equal(less[i].cards.length,10);assert.equal(digTalk(i),11);assert.equal(DATA.dialogues[11].partner,'修道院の修道士（架空）')
- htmlCheck(html);assert(html.includes('コプト正教会公式：修道士の呼称の使用例'));assert(html.includes('東京外国語大学：初めてを表す口語'))
+ htmlCheck(html);assert(html.includes('コプト正教会公式：修道士の呼称の使用例'));assert(html.includes('TUFS言語モジュール（東京外国語大学21世紀COEプログラム「言語運用を基盤とする言語情報学拠点」） ｜ 初めてを表す口語'))
  for(const route of ['lesson/17/0','talk/11','copticlisten/17'])assert(html.includes('href="#'+route+'"'))
  assert(!listLessons(true).includes('lesson/17/'));assert(!digHome().includes('lesson/17/'))
  assert.equal(endlink(i),'coptic')
@@ -1513,7 +1513,7 @@ console.log('Coptic lesson menu, listening and separate categories passed')
 {
  const original=JSON.stringify(state),i=18,html=copticHome()
  assert.equal(less[i].series,'coptic');assert.equal(less[i].cards.length,10);assert.equal(digTalk(i),12);assert.equal(DATA.dialogues[12].partner,'修道院の電話受付（架空）')
- htmlCheck(html);assert(html.includes('コプト正教会公式：修道院運営指針'));assert(html.includes('東京外国語大学：許可を求めるカイロ口語'))
+ htmlCheck(html);assert(html.includes('コプト正教会公式：修道院運営指針'));assert(html.includes('TUFS言語モジュール（東京外国語大学21世紀COEプログラム「言語運用を基盤とする言語情報学拠点」） ｜ 許可を求めるカイロ口語'))
  for(const route of ['lesson/18/0','talk/12','copticlisten/18'])assert(html.includes('href="#'+route+'"'))
  assert(!listLessons(true).includes('lesson/18/'));assert(!digHome().includes('lesson/18/'))
  assert.equal(endlink(i),'coptic')
@@ -1537,7 +1537,7 @@ console.log('Coptic lesson menu, listening and separate categories passed')
 {
  const original=JSON.stringify(state),i=19,html=copticHome()
  assert.equal(less[i].series,'coptic');assert.equal(less[i].cards.length,10);assert.equal(digTalk(i),13);assert.equal(DATA.dialogues[13].partner,'教会の案内係（架空）')
- htmlCheck(html);assert(html.includes('アレクサンドリア・聖タクラ教会'));assert(html.includes('東京外国語大学：カイロ口語の時刻表現'))
+ htmlCheck(html);assert(html.includes('アレクサンドリア・聖タクラ教会'));assert(html.includes('TUFS言語モジュール（東京外国語大学21世紀COEプログラム「言語運用を基盤とする言語情報学拠点」） ｜ カイロ口語の時刻表現'))
  for(const route of ['lesson/19/0','talk/13','copticlisten/19'])assert(html.includes('href="#'+route+'"'))
  assert(!listLessons(true).includes('lesson/19/'));assert(!digHome().includes('lesson/19/'))
  assert.equal(endlink(i),'coptic')
@@ -1561,7 +1561,7 @@ console.log('Coptic lesson menu, listening and separate categories passed')
 {
  const original=JSON.stringify(state),i=20,html=copticHome()
  assert.equal(less[i].series,'coptic');assert.equal(less[i].cards.length,10);assert.equal(digTalk(i),14);assert.equal(DATA.dialogues[14].partner,'修道院の案内係（架空）')
- htmlCheck(html);assert(html.includes('聖アントニオス修道院公式'));assert(html.includes('東京外国語大学：否定命令と禁止表現'))
+ htmlCheck(html);assert(html.includes('聖アントニオス修道院公式'));assert(html.includes('TUFS言語モジュール（東京外国語大学21世紀COEプログラム「言語運用を基盤とする言語情報学拠点」） ｜ 否定命令と禁止表現'))
  for(const route of ['lesson/20/0','talk/14','copticlisten/20'])assert(html.includes('href="#'+route+'"'))
  assert(!listLessons(true).includes('lesson/20/'));assert(!digHome().includes('lesson/20/'))
  assert.equal(endlink(i),'coptic')
@@ -1609,7 +1609,7 @@ console.log('Coptic lesson menu, listening and separate categories passed')
 {
  const original=JSON.stringify(state),i=22,html=copticHome()
  assert.equal(less[i].series,'coptic');assert.equal(less[i].cards.length,10);assert.equal(digTalk(i),16);assert.equal(DATA.dialogues[16].partner,'教会の案内係（架空・聖堂内部）')
- htmlCheck(html);assert(html.includes('米国南部コプト正教会教区の教会建築教材'));assert(html.includes('東京外国語大学：エジプト口語の指示詞'))
+ htmlCheck(html);assert(html.includes('米国南部コプト正教会教区の教会建築教材'));assert(html.includes('TUFS言語モジュール（東京外国語大学21世紀COEプログラム「言語運用を基盤とする言語情報学拠点」） ｜ エジプト口語の指示詞'))
  for(const route of ['lesson/22/0','talk/16','copticlisten/22'])assert(html.includes('href="#'+route+'"'))
  assert(!listLessons(true).includes('lesson/22/'));assert(!digHome().includes('lesson/22/'))
  assert.equal(endlink(i),'coptic')
@@ -1633,7 +1633,7 @@ console.log('Coptic lesson menu, listening and separate categories passed')
 {
  const original=JSON.stringify(state),i=23,html=copticHome()
  assert.equal(less[i].series,'coptic');assert.equal(less[i].cards.length,10);assert.equal(digTalk(i),17);assert.equal(DATA.dialogues[17].partner,'教会・修道院の案内係（架空・由緒）')
- htmlCheck(html);assert(html.includes('コプト正教会公式：聖マカリオス修道院の名称'));assert(html.includes('東京外国語大学：カイロ口語の疑問文'))
+ htmlCheck(html);assert(html.includes('コプト正教会公式：聖マカリオス修道院の名称'));assert(html.includes('TUFS言語モジュール（東京外国語大学21世紀COEプログラム「言語運用を基盤とする言語情報学拠点」） ｜ カイロ口語の疑問文'))
  for(const route of ['lesson/23/0','talk/17','copticlisten/23'])assert(html.includes('href="#'+route+'"'))
  assert(!listLessons(true).includes('lesson/23/'));assert(!digHome().includes('lesson/23/'))
  assert.equal(endlink(i),'coptic')
@@ -4008,10 +4008,10 @@ console.log('Coptic lesson menu, listening and separate categories passed')
 }
 {
  const original=JSON.stringify(state),ids=travelList(),html=travelHome()
- assert.deepEqual(ids,[38,39,40,42,44,45,47,48,50,52,54,56,58,60,62,63,65,68,70,71,73,75,77,79,81,83,87,90,93,96,99,102,105,108,111,114,117,120,123,126,129,132,137,140,143,146,149,152,155,158,161,164,167,170,173,176,179,182,194,198,201,204,207,210,213,216,219,222,225,228,231,234,237,240,243,246,249,252,255,258,261,264,267,270,273,276,279,282,285,288,291,294,297,300,303,306,309,312,315,318,321,324,327,330,333,334,337,340,343]);const began=state.began;state.began=day();assert(home().includes('href="#travel"'));if(began===undefined)delete state.began;else state.began=began;htmlCheck(html)
+ assert.deepEqual(ids,[38,39,40,42,44,45,47,48,50,52,54,56,58,60,62,63,65,68,70,71,73,75,77,79,81,83,87,90,93,96,99,102,105,108,111,114,117,120,123,126,129,132,137,140,143,146,149,152,155,158,161,164,167,170,173,176,179,182,194,198,201,204,207,210,213,216,219,222,225,228,231,234,237,240,243,246,249,252,255,258,261,264,267,270,273,276,279,282,285,288,291,294,297,300,303,306,309,312,315,318,321,324,327,330,333,334,337,340,343,344,345,346,347,348,349,350,351,352]);const began=state.began;state.began=day();assert(home().includes('href="#travel"'));if(began===undefined)delete state.began;else state.began=began;htmlCheck(html)
  page='field';category=-5;query='';starOnly=false;assert.equal(filtered().length,ids.reduce((n,i)=>n+less[i].cards.length,0));assert(filtered().every(c=>less[c.group].series==='travel'))
  for(const [k,i] of ids.entries()){
-  const talk=[32,33,34,36,38,39,41,42,44,46,48,50,52,54,56,57,59,62,64,65,67,69,71,73,75,77,81,84,87,90,93,96,99,102,105,108,111,114,117,120,123,126,131,134,137,140,143,146,149,152,155,158,161,164,167,170,173,176,188,192,195,198,201,204,207,210,213,216,219,222,225,228,231,234,237,240,243,246,249,252,255,258,261,264,267,270,273,276,279,282,285,288,291,294,297,300,303,306,309,312,315,318,321,324,327,328,331,334,337][k],turns=k>=3?6:5;assert.equal(less[i].cards.length,2*turns);assert.equal(digTalk(i),talk);assert.equal(DATA.dialogues[talk].turns.length,turns)
+  const talk=[32,33,34,36,38,39,41,42,44,46,48,50,52,54,56,57,59,62,64,65,67,69,71,73,75,77,81,84,87,90,93,96,99,102,105,108,111,114,117,120,123,126,131,134,137,140,143,146,149,152,155,158,161,164,167,170,173,176,188,192,195,198,201,204,207,210,213,216,219,222,225,228,231,234,237,240,243,246,249,252,255,258,261,264,267,270,273,276,279,282,285,288,291,294,297,300,303,306,309,312,315,318,321,324,327,328,331,334,337,338,339,340,341,342,343,344,345,346][k],turns=k>=3?6:5;assert.equal(less[i].cards.length,2*turns);assert.equal(digTalk(i),talk);assert.equal(DATA.dialogues[talk].turns.length,turns)
   for(const route of ['lesson/'+i+'/0','talk/'+talk,'travellisten/'+i])assert(html.includes('href="#'+route+'"'))
   if(i===258){
    assert.equal(talk,252);assert(html.includes(less[i].title))
@@ -5672,8 +5672,11 @@ console.log('Coptic lesson menu, listening and separate categories passed')
  for(let i=0;i<forms.length+actor.length;i++){const h=compareForms(i);htmlCheck(h);assert(h.includes('id="formType"')&&h.includes('id="formPerson"'));}
  page='words';const wordHtml=finder();assert(wordHtml.includes('href="#plurals"')&&wordHtml.includes('href="#verbs"'));
  
- for(const [fn,count,series] of [[copticHome,120,'coptic'],[digHome,104,'dig'],[travelHome,109,'travel']]){
+ for(const [fn,count,series] of [[copticHome,120,'coptic'],[digHome,104,'dig'],[travelHome,118,'travel']]){
   const h=fn();htmlCheck(h);
+  const links=h.match(/<a [^>]*href="https:[/][/](?:www[.])?coelang[.]tufs[.]ac[.]jp[/][^>]+>.*?<[/]a>/g)||[];
+  assert(links.length>0 && links.every(a=>a.includes('TUFS言語モジュール（東京外国語大学21世紀COEプログラム「言語運用を基盤とする言語情報学拠点」）')));
+  assert(!h.includes('guidetoarabic.net/') && !h.includes('djvu.online/'));
   const ids=DATA.lessons.map((l,i)=>i).filter(i=>DATA.lessons[i].series===series);
   assert.equal((h.match(/data-series-item=/g)||[]).length,count);
   assert.equal((h.match(/data-series-number="\\d+" hidden/g)||[]).length,count-12);

@@ -119,3 +119,9 @@
 .other383{background:#fff0d8;color:#834612}
 @media(max-width:1100px){#header .head .fieldLink[href="#catalog"]{font-size:.84rem;width:48px;justify-content:center;padding:0}#header .head .fieldLink[href="#catalog"] svg{display:none}}
 @media(max-width:520px){.order383>div{display:grid;grid-template-columns:minmax(0,1fr);font-size:.87rem}.order383 b{padding:5px 6px}}
+
+/* Keep the project credit visible once in a group. Each link retains its full accessible name. */
+a.tufs-link,a[href*="coelang.tufs.ac.jp/"].textbtn{white-space:normal;overflow-wrap:anywhere;max-width:100%;height:auto;line-height:1.65}
+.tufs-link .tufs-credit{font-size:.875rem}
+.tufs-link ~ .tufs-link .tufs-credit{display:none}
+.ref-source.tufs-link{font-size:.875rem}

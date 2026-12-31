@@ -168,7 +168,14 @@ function inlineVoicePicker(c,history=false){
 const controls=c=>`<div class="line middle">${sound(c,false,true)}${sound(c,true,true)}${inlineVoicePicker(c)}</div>`;
 const memory=(s,label='覚え方')=>`<div class="memory"><h4>${ic('bulb',19)}${label}</h4>${s}</div>`;
 const noteBox=(s)=>`<div class="notebox">${s}</div>`;
-const ext=(url,txt)=>`<a href="${url}" target="_blank" rel="noreferrer noopener">${txt}</a>`;
+const moduleCredit='TUFS言語モジュール（東京外国語大学21世紀COEプログラム「言語運用を基盤とする言語情報学拠点」）';
+const ext=(url,txt)=>{
+ const attrs='target="_blank" rel="noreferrer noopener"';
+ if(!/^https:\/\/(?:www\.)?coelang\.tufs\.ac\.jp\//.test(url))return `<a href="${url}" ${attrs}>${txt}</a>`;
+ const topic=txt.replace(moduleCredit,'').replace(/^(?:東京外国語大学|東外大|TUFS)(?:の?言語モジュール)?/,'').replace(/^[\s・：·｜]+/,'');
+ const label=topic?' ｜ '+topic:'';
+ return `<a class="tufs-link" href="${url}" ${attrs} aria-label="${moduleCredit}${esc(label)}"><span class="tufs-credit">${moduleCredit}${topic?' ｜ ':''}</span>${topic}</a>`;
+};
 const head=(small,t,desc,right='')=>`<div class="sectionhead"><div><div class="over">${small}</div><h1>${t}</h1><p>${desc}</p></div>${right}</div>`;
 function realClip(c){
  const clips={'p0-0':[1,'男性に「元気？」と尋ねる会話'],'p0-1':[2,'女性に「元気？」と尋ねる会話'],'p1-0':[3,'名前の言い方'],'p0-6':[4,'丁寧な呼びかけ'],'p6-0':[5,'出身の尋ね方'],'p7-5':[7,'1 から 10 までの数え方']};
@@ -292,7 +299,7 @@ function travelHome(){
 function copticHome(){
  const ids=less.map((l,i)=>i).filter(i=>less[i].series==='coptic'),complete=ids.filter(i=>state.done.includes(i)).length;
  return head('CAIRO / COPTIC ORTHODOX','コプト正教会・修道院訪問','カイロ口語で教会・修道院の訪問と調査に備えます。',link('home','ホーム','outline'))+
- `<div class="sectionrow">${lead('訪問レッスン','book')}<div class="line progress">${bar(complete,ids.length)}${complete} / ${ids.length} 完了</div></div>${MasriReference.seriesTools(ids.length)}<div id="seriesItems" class="stack">${ids.map((i,n)=>{const l=less[i],j=state.done.includes(i)?0:state.seen[i]||0;return `<article class="panel digUnit" ${MasriReference.seriesAttr(i,n)}><a class="digMain" href="#lesson/${i}/${j}">${Talk.sceneIllustration(l.series,i)}<span class="over">${sceneName(i)}${state.done.includes(i)?'　✓ 学習済み':''}</span><h2>${l.title}</h2><p>${l.goal}</p><span class="textbtn">${ic('play',16)}${j?'続きから学ぶ（'+(j+1)+'枚目）':l.cards.length+'枚のカードで学ぶ'}</span></a>${l.listen?digLinks(i):`<div class="line digActions">${link('talk/'+digTalk(i),ic('mic',17)+'会話練習','primary')}${btn('practice','復習','outline',`data-set="lesson" data-i="${i}"`)}</div>`}<details class="detail"><summary>照合した資料と注意</summary><p>${l.focus||''}</p><p>${l.sources?l.sources.map(([url,label])=>ext(url,label)).join('／'):`${ext('https://coelang.tufs.ac.jp/modules/ar-eg/dmod/class/ja_04.html','東京外国語大学：自己紹介と丁寧な呼称')}／${ext('https://opentext.uoregon.edu/introarabic/open/download?type=print_pdf#page=327','オレゴン大学：b-による習慣表現')}／${ext('https://guidetoarabic.net/assets/media/abdel-massih-et-egyptian-arabic-a-comprehensive-study-v4-lexicon3561.pdf#page=67','Abdel-Massih ほか・エジプト口語辞書：研究、学ぶ、教える')}／${ext('https://sea.lisaanmasry.org/online/word.php?cn=3&id=4935&ui=','Lisaan Masry：初対面の挨拶')}／${ext('https://copticorthodox.church/en/coptic-church/coptic-language/','コプト正教会公式：コプト語')}`}。発話は全て架空のカイロ口語作例。質問への承諾は録音・公開の許可と区別します。</p></details></article>`}).join('')}</div>${MasriReference.seriesEnd(ids.length)}`+
+ `<div class="sectionrow">${lead('訪問レッスン','book')}<div class="line progress">${bar(complete,ids.length)}${complete} / ${ids.length} 完了</div></div>${MasriReference.seriesTools(ids.length)}<div id="seriesItems" class="stack">${ids.map((i,n)=>{const l=less[i],j=state.done.includes(i)?0:state.seen[i]||0;return `<article class="panel digUnit" ${MasriReference.seriesAttr(i,n)}><a class="digMain" href="#lesson/${i}/${j}">${Talk.sceneIllustration(l.series,i)}<span class="over">${sceneName(i)}${state.done.includes(i)?'　✓ 学習済み':''}</span><h2>${l.title}</h2><p>${l.goal}</p><span class="textbtn">${ic('play',16)}${j?'続きから学ぶ（'+(j+1)+'枚目）':l.cards.length+'枚のカードで学ぶ'}</span></a>${l.listen?digLinks(i):`<div class="line digActions">${link('talk/'+digTalk(i),ic('mic',17)+'会話練習','primary')}${btn('practice','復習','outline',`data-set="lesson" data-i="${i}"`)}</div>`}<details class="detail"><summary>照合した資料と注意</summary><p>${l.focus||''}</p><p>${l.sources?l.sources.map(([url,label])=>ext(url,label)).join('／'):`${ext('https://coelang.tufs.ac.jp/modules/ar-eg/dmod/class/ja_04.html','東京外国語大学：自己紹介と丁寧な呼称')}／${ext('https://opentext.uoregon.edu/introarabic/open/download?type=print_pdf#page=327','オレゴン大学：b-による習慣表現')}／${ext('https://ci.nii.ac.jp/ncid/BA36321098','Abdel-Massih ほか・エジプト口語辞書：研究、学ぶ、教える（CiNii書誌）')}／${ext('https://sea.lisaanmasry.org/online/word.php?cn=3&id=4935&ui=','Lisaan Masry：初対面の挨拶')}／${ext('https://copticorthodox.church/en/coptic-church/coptic-language/','コプト正教会公式：コプト語')}`}。発話は全て架空のカイロ口語作例。質問への承諾は録音・公開の許可と区別します。</p></details></article>`}).join('')}</div>${MasriReference.seriesEnd(ids.length)}`+
  `<div class="panel sidebox"><h2>音声会話・復習</h2><p>教材用の架空の会話。コプト語やノビーン語の発話ではありません。第1課の質問と案内の4文はエジプト口語合成音声の分かち読み（語単位接続）です。通常・低速で再生できます。</p>${link('talk/5','入口で道を尋ねる','primary')} ${btn('practice','訪問編の復習','outline','data-set="coptic"')}<h3>聞き取り：教会？ 修道院？ 左？</h3><p>音声を聞き、日本語で答えてから答えを開きます。</p>${[2,3,5].map(i=>{const c=phrase(11,i);return `<div class="notebox">${btn('play',ic('speaker',20)+'聞く','voice soft',`data-lat="${esc(c.lat)}" data-rate="1" aria-label="問題の音声を聞く"`)} ${btn('play',ic('turtle',20)+'低速','voice soft',`data-lat="${esc(c.lat)}" data-rate="0.68" aria-label="問題の低速音声を聞く"`)}<details class="detail"><summary>答えを確認</summary>${lineWords(c,'exwords',true)}<p>${c.ja}</p></details></div>`}).join('')}<details class="detail"><summary>照合資料と訪問時の注意</summary><p>${ext('https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/006.html','東京外国語大学：存在文')}／${ext('https://coelang.tufs.ac.jp/modules/ar-eg/dmod/class/ja_33.html','東京外国語大学：場所の疑問と丁寧な依頼')}／${ext('https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=66','カイロ方言辞書：dēr')}／${ext('https://eu.lisaanmasry.org/online/dictionary.php/word.php?cn=321&id=2964&ui=','Lisaan Masry：kinīsa')}／${ext('https://copticorthodox.church/dioceses/old-cairo-manial/','コプト正教会公式：教会の名称')}。作例は施設の公式な訪問規則を示すものではありません。</p></details></div>`;
 }
 function lessonVoiceContent(c){
@@ -351,7 +358,7 @@ function frictionLesson(t){
  <p>会話は学習用の作例です。合成音声の聞こえ方には限界があります。大学教材では wāḥid「1」と ḫamsa「5」を比べてください。</p>
  <ul><li>${ext('https://linguistics.ucla.edu/wp-content/uploads/2021/08/Xu_MA_EgyptianArabic_final.pdf#page=12','UCLA・Xu 第2.1節 表4（子音の調音位置）')}</li>
  <li>${ext('https://eu.lisaanmasry.org/online/verb.php?cn=541&id=10635&ui=','Lisaan Masry・masaḥ の命令形と未来形')}</li>
- <li>東京外国語大学　${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/052.html','未来形')}　${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/card/068.html','目的語の接尾代名詞')}</li></ul></details>`
+ <li>${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/052.html','未来形')}　${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/card/068.html','目的語の接尾代名詞')}</li></ul></details>`
 }
 const mediaAxes=[['listener','誰に尋ねた？',['男性','女性']],['item','何について？',['録音','写真']]];
 const attributionKinds=['特定の人の証言','資料目録の記述','調査報告書の記述'];
@@ -479,7 +486,7 @@ function attributionLesson(t){
  ${examples([a[0],a[2]])}
  <p><i>ʕala</i> は語頭で声を保ち、<i>ḥasab</i> は ḥ で喉を狭めます。<i>kalām</i> は ā を長く。<i>taʔrīr</i> の ق はこのカイロ口語音声では ʔ です。カナでも ʕ・ḥ・ʔ と長音を別々に残します。</p></details>
  <details class="detail"><summary>辞書・文法書とフィールドノート</summary>
- <p>${ext('https://www.lisaanmasry.org/grammar/prepositions.html','Lisaan Masry・Prepositions')} は <i>ḥasab kalām il-būlīs</i> と <i>ḥasab kalām Aḥmad</i> を「〜によれば」の例に挙げます。${ext('https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=46','Zaza-Gain & Cabon・Lexique')} は <i>ḥasab</i> が <i>ʕala</i> を伴う場合と名詞を後置する場合を示します。したがって <i>ʕala ḥasab kalām …</i> は可能ですが、ʕala を必須とはしません。</p>
+ <p>${ext('https://www.lisaanmasry.org/grammar/prepositions.html','Lisaan Masry・Prepositions')} で <i>ḥasab</i> の「〜によれば」という用法を確認できます。本課の作例では、<i>ḥasab il-fihris</i>「目録によれば」に続くのはコピーの点数、<i>ḥasab it-taʔrīr</i>「報告書によれば」に続くのはページの欠落です。<i>ḥasab</i> の直後に、どの資料を根拠にするかを置きます。${ext('https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=46','Zaza-Gain & Cabon・Lexique')} は <i>ḥasab</i> が <i>ʕala</i> を伴う場合と名詞を後置する場合を示します。したがって <i>ʕala ḥasab kalām …</i> は可能ですが、ʕala を必須とはしません。</p>
  <p>Chelliah &amp; de Reuse, ${ext('https://www.linguisticsnetwork.org/wp-content/uploads/Linguistic-Fieldwork-A-Practical-Guide.pdf#page=71','Linguistic Fieldwork: A Practical Guide, Data Organization')} の item metadata（固有ID・話者・記録日・相互参照）に沿い、人物と文書を別欄にし、実際に確認した日を残します。三文と六場面は教材用の作例です。</p></details>
  <div class="line">${link('grammar/184','証言と文書の出所を組み立てる','textbtn')}${link('sounds/33','直接聴取と伝聞を復習','textbtn')}${link('sounds/35','観察と推測の聞き分け','textbtn')}${link('sounds/36','三欄ノート総復習','textbtn')}</div>`
 }
@@ -525,7 +532,7 @@ function evidenceLesson(t){
  ${examples([a[0],a[2]])}
  <p><i>simiʕt</i> の ʕ は声を保ち、最後の t は母音を足さずに閉じます。<i>biyʔūlu</i> は y から ʔ で一度声門を閉じ、ū を長くします。上付きの ʕ・ʔ と小さい ㇳで違いを残します。</p></details>
  <details class="detail"><summary>辞書・文法書とフィールドノート</summary>
- <p>Hinds &amp; Badawi, <i>A Dictionary of Egyptian Arabic</i>（1986）p. 431 の <i>simiʕ</i>「聞く」と p. 723 の <i>bi-yʔūlu</i>「人々が言う」の例を照合しました。${ext('https://djvu.online/file/8PffxZO0sR26w','辞書の全文')}</p>
+ <p>Hinds &amp; Badawi, <i>A Dictionary of Egyptian Arabic</i>（1986）p. 431 の <i>simiʕ</i>「聞く」と p. 723 の <i>bi-yʔūlu</i>「人々が言う」の例を照合しました。${ext('https://ci.nii.ac.jp/ncid/BA12313379','CiNiiで書誌・所蔵館を見る')}</p>
  <p>${ext('https://eu.lisaanmasry.org/online/verb.php?cn=64&id=4814&ui=','Lisaan Masry・simiʕ の活用')} と ${ext('https://eu.lisaanmasry.org/online/download.php?id=pg1.1&send=y#page=53','Lisaan Masry Grammar・inn 内容節')} でも形を確認しました。Chelliah &amp; de Reuse, ${ext('https://www.linguisticsnetwork.org/wp-content/uploads/Linguistic-Fieldwork-A-Practical-Guide.pdf#page=71','Linguistic Fieldwork: A Practical Guide, Data Organization')} に従い、録音の固有番号、話者、日付、相互参照を残します。三例と出所場面は教材用の作例です。</p></details>
  <div class="line">${link('grammar/183','直接聴取と伝聞を組み立てる','textbtn')}${link('sounds/32','条件範囲の記録を復習','textbtn')}${link('sounds/36','三欄ノート総復習','textbtn')}</div>`
 }
@@ -572,7 +579,7 @@ function conditionLesson(t){
  ${examples([a[0],a[5]])}
  <p><i>mahma</i> の h は無印のハです。<i>ḥatta</i> の ḥ は喉の奥を狭め、tt は一度の閉鎖を長く保ちます。カタカナでは上付きの ḥ と小さい ㇳで区別します。</p></details>
  <details class="detail"><summary>辞書・文法研究と調査上の注意</summary>
- <p>Hinds &amp; Badawi, <i>A Dictionary of Egyptian Arabic</i>（1986）p. 839 は <i>mahma</i> を “no matter how much” とし、値を変えても結論が続く実例を挙げます。p. 189 の <i>ḥatta</i> と p. 803 の <i>law</i> の譲歩条件用法も照合しました。${ext('https://djvu.online/file/8PffxZO0sR26w','辞書の全文')}</p>
+ <p>Hinds &amp; Badawi, <i>A Dictionary of Egyptian Arabic</i>（1986）p. 839 は <i>mahma</i> を “no matter how much” とし、値を変えても結論が続く実例を挙げます。p. 189 の <i>ḥatta</i> と p. 803 の <i>law</i> の譲歩条件用法も照合しました。${ext('https://ci.nii.ac.jp/ncid/BA12313379','CiNiiで書誌・所蔵館を見る')}</p>
  <p>${ext('https://scholarsarchive.byu.edu/etd/4440/','Bentley, Conditional Sentences in Egyptian Colloquial and Modern Standard Arabic（BYU, 2015）')} はエジプト口語コーパスで <i>law</i> 条件節を検討しています。${ext('https://resources.lingualism.com/egyptian-arabic/16-of-the-most-common-conjunctions-in-egyptian-arabic/','Lingualism の ḥatta law')} でもカイロ口語の形を確認しました。六例と調査メモは教材用の作例です。発言を一般化するときも、文中で変数として示された範囲だけに限定します。</p></details>
  <div class="line">${link('grammar/182','mahma の範囲を組み立てる','textbtn')}${link('grammar/168','ḥatta law の一条件を組み立てる','textbtn')}${link('sounds/31','否定の作用域を復習','textbtn')}</div>`
 }
@@ -619,7 +626,7 @@ function scopeLesson(t){
  ${examples([a[1],a[3]])}
  <p>否定の wala は l を一つ、選択の walla「それとも」は l を長くします。アラビア文字では後者を ولّا として重子音を示しました。長い l を二つの候補を結ぶ橋として覚えます。</p></details>
  <details class="detail"><summary>辞書・大学教材と調査上の注意</summary>
- <p>Hinds &amp; Badawi, <i>A Dictionary of Egyptian Arabic</i>（1986）p. 927 は <i>walla tneen</i>「それとも二つ」と <i>wala wāḥid</i>「一つもない」を同じ項目で対照し、p. 954 は wala の「極端な最小例すら否定する」用法を説明します。${ext('https://djvu.online/file/8PffxZO0sR26w','辞書の全文')}</p>
+ <p>Hinds &amp; Badawi, <i>A Dictionary of Egyptian Arabic</i>（1986）p. 927 は <i>walla tneen</i>「それとも二つ」と <i>wala wāḥid</i>「一つもない」を同じ項目で対照し、p. 954 は wala の「極端な最小例すら否定する」用法を説明します。${ext('https://ci.nii.ac.jp/ncid/BA12313379','CiNiiで書誌・所蔵館を見る')}</p>
  <p>${ext('https://openlibrary-repo.ecampusontario.ca/jspui/bitstream/123456789/815/2/From%20MSA%20to%20CA_%20A%20Beginners%20Guide%20for%20Transitioning%20into%20Colloqu.pdf#page=67','Lina Gomaa, From MSA to CA, p. 67')} のエジプト口語の miš の説明とも照合しました。例文と集計場面は本教材用の作例です。集計発言の出所を残し、個人別回答は本人ごとの記録で確認します。</p></details>
  <div class="line">${link('grammar/181','否定の作用域を組み立てる','textbtn')}${link('sounds/30','訳と本文の未確認欄','textbtn')}</div>`
 }
@@ -816,7 +823,7 @@ function clarityLesson(t){
  <div id="clarityTask" aria-live="polite">${clarityTurn(t)}</div></div>
  <details class="detail"><summary>語形と発音の出典</summary>
  <p>Hinds &amp; Badawi, <i>A Dictionary of Egyptian Arabic</i>（1986）pp. 437, 601, 859 の bin-nisba li- と一人称の bin-nisbā li、pp. 522, 944 の ḍaʕīf と wāḍiḥ を参照。翻字は教材の表記に統一しました。会話は調査場面を想定した作例です。</p>
- <p>東京外国語大学　${ext('https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/031.html','エジプトのアラビア語・定冠詞の同化')} ／ ${ext('https://www.coelang.tufs.ac.jp/mt/ar/pmod2/1-8-3/1.html','アラビア語の強勢音の調音')}</p></details>
+ <p>${ext('https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/031.html','エジプトのアラビア語・定冠詞の同化')} ／ ${ext('https://www.coelang.tufs.ac.jp/mt/ar/pmod2/1-8-3/1.html','アラビア語の強勢音の調音')}</p></details>
  <div class="line">${link('sounds/24','聞いた後の返事','textbtn')}${link('sounds/27','考える時間を取る','textbtn')}${link('grammar/178','録音・意味・訳を話題にする','textbtn')}${link('grammar/187','それなら、もう一度？','textbtn')}${link('sounds/29','写真と筆跡の対照','textbtn')}</div>`
 }
 function clarityRound(r){
@@ -879,7 +886,7 @@ function easeLesson(t){
  <p>女性一人に説明の仕方を任せるときは、動詞末の i と所有の -ik を一緒に思い出します。</p>${examples([a[4]])}</details>
  <details class="detail"><summary>発音と語形の出典</summary>
  <p>Hinds &amp; Badawi, <i>A Dictionary of Egyptian Arabic</i>（1986）p. 357 の bi-raḥt-ak と bir-raaḥa を教材の綴りに統一。pp. 10, 180, 608, 666, 950 の ḫud / ḫudi、gāwib、ʕādi、fakkar、waʔt も参照。ʕādi の基本義は「普通の」。ここでは相手を安心させる場面に合わせて訳しました。</p>
- <p>東京外国語大学　${ext('https://www.coelang.tufs.ac.jp/mt/ar/pmod2/1-8-1/1.html','子音一覧')} ／ ${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/026.html','女性形の作り方')} ／ ${ext('https://coelang.tufs.ac.jp/mt/ar-eg/dmod/class/en_14_p.html','会話例の 9arfa')}。場面と返答の組み合わせは練習用です。</p></details>
+ <p>${ext('https://www.coelang.tufs.ac.jp/mt/ar/pmod2/1-8-1/1.html','子音一覧')} ／ ${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/026.html','女性形の作り方')} ／ ${ext('https://coelang.tufs.ac.jp/mt/ar-eg/dmod/class/en_14_p.html','会話例の 9arfa')}。場面と返答の組み合わせは練習用です。</p></details>
  <div class="line">${link('sounds/26','同じ速さでもう一度','textbtn')}${link('sounds/28','録音と聞こえ方','textbtn')}${link('grammar/177','答え方を相手にゆだねる','textbtn')}${link('sounds/2','ʔ と ʕ の復習','textbtn')}</div>`
 }
 function easePair(t){
@@ -976,7 +983,7 @@ function paceLesson(t){
  <p>tuʔaf のときは途中の間、targama のときは訳の有無、bir-rāḥa のときは速さを記録します。教材の「ゆっくり」ボタンは自習用です。</p></details>
  <details class="detail"><summary>辞書と大学教材で確かめる</summary>
  <p>Hinds &amp; Badawi, <i>A Dictionary of Egyptian Arabic</i>（1986）p. 635 の min ġēr、min ġēr ma、ġayyar、p. 952 の wiʔif。複数ある未完了形のうち、同頁の二人称の用例に合わせて tuʔaf を採用しました。</p>
- <p>東京外国語大学　${ext('https://www.coelang.tufs.ac.jp/mt/ar/pmod2/1-8-1/1.html','エジプトアラビア語の子音一覧')} ／ ${ext('https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html','「できる」と依頼の表現')}。同大学の表で χ と示される音は、この教材の翻字では ḫ です。会話は練習用の作例です。</p></details>
+ <p>${ext('https://www.coelang.tufs.ac.jp/mt/ar/pmod2/1-8-1/1.html','エジプトアラビア語の子音一覧')} ／ ${ext('https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html','「できる」と依頼の表現')}。同大学の表で χ と示される音は、この教材の翻字では ḫ です。会話は練習用の作例です。</p></details>
  <div class="line">${link('sounds/27','ご自分のペースで','textbtn')}${link('sounds/25','語の位置を聞き取る','textbtn')}${link('grammar/176','「〜せずに」を組み立てる','textbtn')}${link('sounds/21','聞き手と語尾','textbtn')}</div>`
 }
 function pacePlay(lat,label){
@@ -1126,7 +1133,7 @@ function noticeLesson(t){
  <p>知覚判断の欄には本人の表現を残します。持続時間（ms）と基本周波数（Hz）は、別途測った値だけを記入します。声調の分析は、この返答一つからは決められません。</p></details>
  <details class="detail"><summary>辞書と調査法の資料</summary>
  <p>Hinds &amp; Badawi, <i>A Dictionary of Egyptian Arabic</i>（1986）p. 782 の lāḥiẓ と活用例 laḥiẓt、pp. 531–532 の ṭabaʔa（声域・調子）、p. 551 の ṭūl、p. 262 の muḫtalif。ここでは ṭabaʔit iṣ-ṣōt を聞こえの高さについて尋ねる表現として使います。</p>
- <p>東京外国語大学　${ext('https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/002.html','主語と述語の一致')} ／ ${ext('https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/054.html','過去形の人称語尾')} ／ ${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/057.html','能動分詞')}</p>
+ <p>${ext('https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/002.html','主語と述語の一致')} ／ ${ext('https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/054.html','過去形の人称語尾')} ／ ${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/057.html','能動分詞')}</p>
  <p>${ext('https://people.umass.edu/scable/LING748-FA23/Materials/LING748-ElicitationAdvice.pdf','Seth Cable・マサチューセッツ大学の聞き取り調査教材')}。録音番号、返答と質問の組み合わせは練習用の作例です。</p></details>
  <div class="line">${link('sounds/25','再生順と語の位置','textbtn')}${link('sounds/23','六発話の調査票','textbtn')}${link('sounds/28','録音と聞こえ方','textbtn')}${link('grammar/163','違いの尋ね方','textbtn')}${link('grammar/174','同じ長さと高さ','textbtn')}${link('talk/3','会話で練習','textbtn')}</div>`
 }
@@ -1206,7 +1213,7 @@ function repLesson(t){
  ${examples([a[6],a[8],a[7],a[9]])}</details>
  <details class="detail"><summary>出典と翻字について</summary>
  <p>Hinds &amp; Badawi, <i>A Dictionary of Egyptian Arabic</i>（1986）p. 172 の gumla とその複数形、p. 816 の marra と「三回」、pp. 509・935 の「二回」の用例を参照。辞書の marriteen を本教材では marritēn と記します。会話は練習用の作例です。</p>
- <p>東京外国語大学・エジプトのアラビア語　${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/029.html','029 双数形')} ／ ${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/089.html','089 数詞の名詞修飾用')}</p></details>
+ <p>${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/029.html','029 双数形')} ／ ${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/089.html','089 数詞の名詞修飾用')}</p></details>
  <div class="line">${link('sounds/24','録音を聞いて気づきを尋ねる','textbtn')}${link('sounds/22','単独形と文中の用例','textbtn')}${link('grammar/75','回数と時間','textbtn')}${link('lesson/10/1','語を入れ替える','textbtn')}${link('talk/3','声調と母音長の会話','textbtn')}</div>`
 }
 function repGrid(n,m){
@@ -2225,7 +2232,7 @@ function guide(){
  ['https://resources.lingualism.com/egyptian-arabic/food-and-drink/','Lingualism · 食事と日常語'],
  ['https://elon.io/grammar/egyptian-arabic/verbs/dictionary-form','Elon · 代表形と活用'],
  ['https://www.sciencedirect.com/science/article/abs/pii/S0378216616300340','Marmorstein · yaʕni と談話'],
- ['https://guidetoarabic.net/assets/media/abdel-massih-et-egyptian-arabic-a-comprehensive-study-v4-lexicon3561.pdf','Abdel-Massih ほか · A Comprehensive Study of Egyptian Arabic, IV. Lexicon'],
+ ['https://ci.nii.ac.jp/ncid/BA36321098','Abdel-Massih ほか · A Comprehensive Study of Egyptian Arabic, IV. Lexicon（CiNii書誌）'],
  ['https://resources.lingualism.com/egyptian-arabic/egyptian-arabic-pronunciation/','Lingualism · Egyptian Arabic Pronunciation'],
  ['https://assets.cambridge.org/97811087/07305/excerpt/9781108707305_excerpt.pdf#page=9','James P. Allen, Ancient Egyptian Phonology, ch. 1 · コプト語とアラビア語の表記対応'],
  ['https://www.almasryalyoum.com/news/details/3063843','Al-Masry Al-Youm · 宮川創のアラビア文字表記例'],

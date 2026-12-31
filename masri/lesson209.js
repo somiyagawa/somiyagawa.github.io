@@ -34,7 +34,7 @@
     ],
     [
       "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/031.html",
-      "東京外国語大学・定冠詞の同化"
+      "TUFS言語モジュール（東京外国語大学21世紀COEプログラム「言語運用を基盤とする言語情報学拠点」） ｜ 定冠詞の同化"
     ]
   ],
   "cards": [
