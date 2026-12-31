@@ -36807,5 +36807,49 @@
       {"n":7,"question":"何を確認しますか。","answers":["読み","ホテルの部屋","バスの運賃"],"correct":0,"why":"itʔakkid min il-ʔirāya で読みを確認します。"},
       {"n":11,"question":"最後に何を記録しますか。","answers":["ページ番号と要約","列車番号と料金","撮影許可"],"correct":0,"why":"raʔm iṣ-ṣafḥa wil-mulakhkhaṣ でページ番号と要約を記録します。"}
     ]
+  },
+  {
+    "series": "travel",
+    "title": "ワディ・ナトルーン｜修道院の図書室で返却記録を係員に再確認する",
+    "goal": "返却した本の名前・番号・日付を確認し、必要なら書面の確認を受けて研究記録に残す。",
+    "pattern": "maktaba ／ kitāb ／ raggʕ ／ taʔkīd ／ tasgīl ／ ism ／ raʔm ／ nuskha ／ sigill ／ baḥs",
+    "tip": "旅行115の続き。ワディ・ナトルーンを想定した架空の図書室会話で、返却記録を係員に再確認します。実在施設の返却制度・署名・証明書の要否は断定しません。",
+    "partner": "修道院図書室の係員（架空・男性）",
+    "scene": "旅行116｜修道院の図書室で返却記録を係員に再確認する",
+    "focus": "maktaba（図書室）・kitāb（本）・raggʕ（戻す）・taʔkīd（確認）・tasgīl（記録）・ism（名前）・raʔm（番号）・nuskha（版・コピー）・sigill（記録簿）・baḥs（研究）",
+    "sources": [
+      ["https://yaanieh.com/topic/work/", "Yaani Eh｜仕事・学習語彙（研究記録・確認の語彙）"],
+      ["https://yaanieh.com/topic/verbs/", "Yaani Eh｜動詞一覧（raggʕ・taʔkidd など）"],
+      ["https://yaanieh.com/topic/basics/", "Yaani Eh｜基本語彙（ism・raʔm など）"],
+      ["https://yaanieh.com/word/ragaa/", "Yaani Eh｜rāgiʕ「見直す・確認する」"],
+      ["https://coelang.tufs.ac.jp/modules/ar-eg/dmod/index.php?l=e", "東京外国語大学｜エジプト・アラビア語の読み書き・依頼表現"]
+    ],
+    "cards": [
+      {"ar":"ممكن أتأكد إن تسجيل الكتاب تم؟","lat":"mumkin atʔakkid in tasgīl il-kitāb tam?","ja":"本の返却記録が済んだか確認してもよいですか。","wg":["mumkin 〜してよい","atʔakkid 確かめる・私","in 〜ということ","tasgīl 記録","il-kitāb DEF・本","tam 完了した"],"gloss":"〜してよい / 確かめる・私 / 〜ということ / 記録 / DEF・本 / 完了した","memo":"確認印と本のカードを同じ欄に置きます。","note":"返却記録を確認する教材用の架空会話です。実在施設の制度を示しません。","protagonist":"male","speaker":"researcher"},
+      {"ar":"أيوه، اسمك ورقم الكتاب موجودين.","lat":"aywa, ismak wi-raʔm il-kitāb mawgūdīn.","ja":"はい、お名前と本の番号が記録されています。","wg":["aywa はい","ismak 名前・あなたの","wi-raʔm そして・番号","il-kitāb DEF・本","mawgūdīn 存在する・双数/複数"],"gloss":"はい / 名前・あなたの / そして・番号 / DEF・本 / 存在する・双数/複数","memo":"名前カードと番号カードを一つの確認欄に入れます。","note":"記録があるという教材用の返答で、実際の台帳を意味しません。","protagonist":"male","speaker":"clerk"},
+      {"ar":"أنا رجعت الكتاب امبارح.","lat":"ana raggʕt il-kitāb imbāreḥ.","ja":"私は昨日、本を返しました。","wg":["ana 私","raggʕt 戻した・私","il-kitāb DEF・本","imbāreḥ 昨日"],"gloss":"私 / 戻した・私 / DEF・本 / 昨日","memo":"返却矢印を昨日のカレンダーへつなぎます。","note":"返却日の確認を練習する教材用の作例です。","protagonist":"male","speaker":"researcher"},
+      {"ar":"تاريخ الرجوع مكتوب؟","lat":"tārīḫ ir-rugūʕ maktūb?","ja":"返却日は書かれていますか。","wg":["tārīḫ 日付・歴史","ir-rugūʕ DEF・返却","maktūb 書かれた・男"],"gloss":"日付・歴史 / DEF・返却 / 書かれた・男","memo":"日付カードと返却印を並べます。","note":"日付の記載を尋ねる教材用の作例です。","protagonist":"male","speaker":"researcher"},
+      {"ar":"أيوه، بس راجع الاسم ورقم النسخة.","lat":"aywa, bass rāgiʕ il-ism wi-raʔm in-nusḫa.","ja":"はい、ただ名前と版の番号を見直してください。","wg":["aywa はい","bass ただし","rāgiʕ 見直せ・男","il-ism DEF・名前","wi-raʔm そして・番号","in-nusḫa DEF・版/コピー"],"gloss":"はい / ただし / 見直せ・男 / DEF・名前 / そして・番号 / DEF・版/コピー","memo":"名前と版番号に二つのチェック欄を作ります。","note":"rāgiʕ を確認の命令として使う作例です。","protagonist":"male","speaker":"clerk"},
+      {"ar":"ممكن آخد تأكيد مكتوب؟","lat":"mumkin ākhud taʔkīd maktūb?","ja":"書面の確認を受け取ってもよいですか。","wg":["mumkin 〜してよい","ākhud 受け取る・私","taʔkīd 確認","maktūb 書かれた・男"],"gloss":"〜してよい / 受け取る・私 / 確認 / 書かれた・男","memo":"確認カードを紙の上に置きます。","note":"書面の確認を求める教材用の作例で、証明書の発行を約束しません。","protagonist":"male","speaker":"researcher"},
+      {"ar":"التأكيد ده للبحث بس.","lat":"it-taʔkīd da lil-baḥs bass.","ja":"この確認は研究用だけです。","wg":["it-taʔkīd DEF・確認","da これ・男","lil-baḥs DEF・研究のために","bass だけ"],"gloss":"DEF・確認 / これ・男 / DEF・研究のために / だけ","memo":"研究ノートのマークを確認カードに添えます。","note":"利用目的を限定する教材用の作例です。","protagonist":"male","speaker":"clerk"},
+      {"ar":"لو في تعديل، قول لي قبل ما أمشي.","lat":"law fi taʕdīl, ʔūl li ʔabl ma amši.","ja":"修正があれば、帰る前に教えてください。","wg":["law もし","fi ～がある","taʕdīl 修正","ʔūl 言え・男","li 私に","ʔabl 前に","ma 〜する前に・従属","amši 帰る・私"],"gloss":"もし / ～がある / 修正 / 言え・男 / 私に / 前に / 〜する前に・従属 / 帰る・私","memo":"修正カードを帰宅矢印の前に置きます。","note":"再確認が必要な場合の教材用の依頼です。","protagonist":"male","speaker":"researcher"},
+      {"ar":"تمام، سجلنا إن الكتاب رجع.","lat":"tamām, siggilna in il-kitāb rigiʕ.","ja":"わかりました。本が返却されたと記録しました。","wg":["tamām よし・了解","siggilna 記録した・私たち","in 〜ということ","il-kitāb DEF・本","rigiʕ 戻った"],"gloss":"よし・了解 / 記録した・私たち / 〜ということ / DEF・本 / 戻った","memo":"係員の記録欄に返却済みの印を押します。","note":"教材用の返答で、実在の台帳記載を意味しません。","protagonist":"male","speaker":"clerk"},
+      {"ar":"شكراً، هاحتفظ بالنسخة في سجل البحث.","lat":"shukran, haḥtifiz bin-nusḫa fi sigill il-baḥs.","ja":"ありがとうございます。研究記録にこの版を保存します。","wg":["shukran ありがとう","haḥtifiz 保存する・私・未来","bin-nusḫa DEF・版を","fi ～に・～の中で","sigill 記録簿","il-baḥs DEF・研究"],"gloss":"ありがとう / 保存する・私・未来 / DEF・版を / ～に・～の中で / 記録簿 / DEF・研究","memo":"版のカードを研究記録のファイルへしまいます。","note":"研究記録への保存を示す教材用の架空会話です。","protagonist":"male","speaker":"researcher"},
+      {"ar":"اتفضل، وخلي رقم الكتاب معاك.","lat":"itfaḍḍal, wi-khallī raʔm il-kitāb maʕāk.","ja":"どうぞ。本の番号は手元に控えておいてください。","wg":["itfaḍḍal どうぞ・男","wi-khallī そして・保て・男","raʔm 番号","il-kitāb DEF・本","maʕāk あなたと一緒に"],"gloss":"どうぞ・男 / そして・保て・男 / 番号 / DEF・本 / あなたと一緒に","memo":"番号カードを研究ノートのポケットに入れます。","note":"番号を控える教材用の案内で、施設の実際の手続ではありません。","protagonist":"male","speaker":"clerk"},
+      {"ar":"تمام، هاحتفظ بيه في السجل.","lat":"tamām, haḥtifiz bēh fi is-sigill.","ja":"わかりました。記録簿に保存しておきます。","wg":["tamām よし・了解","haḥtifiz 保存する・私・未来","bēh それを・男","fi ～に・～の中で","is-sigill DEF・記録簿"],"gloss":"よし・了解 / 保存する・私・未来 / それを・男 / ～に・～の中で / DEF・記録簿","memo":"番号カードを記録簿の最後の欄にしまいます。","note":"教材用の会話の締めくくりで、実在施設の台帳を示しません。","protagonist":"male","speaker":"researcher"}
+    ],
+    "turns": [
+      {"ask":0,"reply":1,"cue":"本の返却記録が済んだか確認し、名前と番号があると聞く。","tip":"tasgīl と raʔm を同じ確認欄に置きます。"},
+      {"ask":2,"reply":3,"cue":"返却日を伝え、日付が記録されているか尋ねる。","tip":"raggʕt と tārīḫ を昨日のカレンダーで復唱します。"},
+      {"ask":4,"reply":5,"cue":"名前と版番号を見直し、書面の確認を求める。","tip":"rāgiʕ と taʔkīd を二つのチェック欄に分けます。"},
+      {"ask":6,"reply":7,"cue":"確認は研究用だけだと伝え、修正があれば帰る前に知らせてもらう。","tip":"lil-baḥs と ʔabl ma amši を一つの手順にします。"},
+      {"ask":8,"reply":9,"cue":"係員が返却済みと記録し、研究記録に版を保存する。","tip":"siggilna と sigill を記録カードで結びます。"},
+      {"ask":10,"reply":11,"cue":"本の番号を手元に控えて会話を終える。","tip":"返却記録・保存・番号の三段階で復習します。"}
+    ],
+    "listen": [
+      {"n":0,"question":"何が済んだか確認していますか。","answers":["本の返却記録","列車の予約","入場料金"],"correct":0,"why":"tasgīl il-kitāb で本の記録を確認しています。"},
+      {"n":5,"question":"何を受け取りたいですか。","answers":["書面の確認","本の複製","タクシーの領収書"],"correct":0,"why":"taʔkīd maktūb で書面の確認を求めています。"},
+      {"n":9,"question":"最後に何を手元に置きますか。","answers":["本の番号","入場券","ホテルの鍵"],"correct":0,"why":"raʔm il-kitāb を手元に控えます。"}
+    ]
   }
 ]
