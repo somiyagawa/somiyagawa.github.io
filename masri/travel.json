@@ -36759,5 +36759,53 @@
         "why": "raʔm iṣ-ṣafḥa wi mawḍiʕ il-ḥarf でページ番号と字の位置を記録します。"
       }
     ]
+  },
+  {
+    "series": "travel",
+    "title": "ワディ・ナトルーン｜修道院の図書室で返却前に参照箇所を短く要約する",
+    "goal": "返却前に本・ページ・行・文字の位置を確認し、参照箇所を短く要約して記録する。",
+    "pattern": "maktaba ／ kitāb ／ ṣafḥa ／ saṭr ／ mawḍiʕ ／ mulakhkhaṣ ／ ʔara ／ rāgaʕ ／ itʔakkid ／ raggʕ",
+    "tip": "旅行114の続き。ワディ・ナトルーンを想定した架空の図書室会話で、返却前に参照箇所を短くまとめます。実在施設の閲覧規則・返却時刻・許可条件は断定しません。",
+    "partner": "修道院図書室の係員（架空・男性）",
+    "scene": "旅行115｜修道院の図書室で返却前に参照箇所を短く要約する",
+    "focus": "maktaba（図書室）・kitāb（本）・ṣafḥa（ページ）・saṭr（行）・mawḍiʕ（位置）・mulakhkhaṣ（要約）・ʔara（読む）・rāgaʕ（見直す）・itʔakkid（確かめる）・raggʕ（戻す）",
+    "sources": [
+      ["https://yaanieh.com/word/maktaba/", "Yaani Eh｜maktaba「図書館・図書室」"],
+      ["https://yaanieh.com/word/kitab/", "Yaani Eh｜kitāb「本」"],
+      ["https://yaanieh.com/word/safha/", "Yaani Eh｜ṣafḥa「ページ」"],
+      ["https://yaanieh.com/word/satr/", "Yaani Eh｜saṭr「行」"],
+      ["https://yaanieh.com/word/mawdea/", "Yaani Eh｜mawḍiʕ「位置」"],
+      ["https://yaanieh.com/word/ara/", "Yaani Eh｜ʔara「読む」"],
+      ["https://yaanieh.com/word/ragaa/", "Yaani Eh｜rāgaʕ「見直す・確認する」"],
+      ["https://yaanieh.com/topic/verbs/", "Yaani Eh｜動詞一覧（itʾakkid・raggʕ など）"],
+      ["https://coelang.tufs.ac.jp/modules/ar-eg/dmod/index.php?l=e", "東京外国語大学｜エジプト・アラビア語の読み書き・依頼表現"]
+    ],
+    "cards": [
+      {"ar":"مساء الخير، دي المكتبة؟","lat":"masā il-khēr, di il-maktaba?","ja":"こんばんは、ここが図書室ですか。","wg":["masā こんばんは","il-khēr DEF・よい","di これ・女","il-maktaba DEF・図書室"],"gloss":"こんばんは / DEF・よい / これ・女 / DEF・図書室","memo":"入口の標識と本棚を一つの絵にします。","note":"教材用の架空会話。実在施設の図書室の位置や名称を示しません。","protagonist":"male","speaker":"researcher"},
+      {"ar":"أيوه، اتفضل.","lat":"aywa, itfaḍḍal.","ja":"はい、どうぞ。","wg":["aywa はい","itfaḍḍal どうぞ・男"],"gloss":"はい / どうぞ・男","memo":"入口から本棚へ進む矢印を、丁寧な許可と結びます。","note":"一般的な入口の作例で、個別施設の閲覧条件を断定しません。","protagonist":"male","speaker":"clerk"},
+      {"ar":"ممكن أراجع الكتاب قبل ما أرجعه؟","lat":"mumkin arāgeʕ il-kitāb ʔabl ma araggaʕu?","ja":"本を返す前に見直してもよいですか。","wg":["mumkin 〜してよい","arāgeʕ 見直す・私","il-kitāb DEF・本","ʔabl 前に","ma 〜する前に・従属","araggaʕu 戻す・私・目的語"],"gloss":"〜してよい / 見直す・私 / DEF・本 / 前に / 〜する前に・従属 / 戻す・私・目的語","memo":"本にしおりを挟み、返却前の虫眼鏡を添えます。","note":"mumkin の後ろに口語の裸の現在形を置く作例です。","protagonist":"male","speaker":"researcher"},
+      {"ar":"أيوه، اكتب رقم الصفحة.","lat":"aywa, uktub raʔm iṣ-ṣafḥa.","ja":"はい、ページ番号を書いてください。","wg":["aywa はい","uktub 書け・男","raʔm 番号","iṣ-ṣafḥa DEF・ページ"],"gloss":"はい / 書け・男 / 番号 / DEF・ページ","memo":"ページ番号を大きなカードに書きます。","note":"研究記録の取り方を示す教材用の作例です。","protagonist":"male","speaker":"clerk"},
+      {"ar":"الصفحة تلاتة وعشرين.","lat":"iṣ-ṣafḥa talāta wi-ʕišrīn.","ja":"二十三ページです。","wg":["iṣ-ṣafḥa DEF・ページ","talāta 3","wi-ʕišrīn そして・20"],"gloss":"DEF・ページ / 3 / そして・20","memo":"二つの数字カードを足してページを覚えます。","note":"教材用の番号提示で、実在資料の頁を示しません。","protagonist":"male","speaker":"researcher"},
+      {"ar":"أنا بقرأ السطر ده وبكتب ملخص قصير.","lat":"ana baʔra is-saṭr da wi-biktib mulakhkhaṣ ʔaṣīr.","ja":"この行を読んで、短い要約を書いています。","wg":["ana 私","baʔra 読む・私・現在","is-saṭr DEF・行","da これ・男","wi-biktib そして・書く・私・現在","mulakhkhaṣ 要約","ʔaṣīr 短い・男"],"gloss":"私 / 読む・私・現在 / DEF・行 / これ・男 / そして・書く・私・現在 / 要約 / 短い・男","memo":"行を指で追い、その下に一行の要約を書きます。","note":"参照箇所を短くまとめる教材用の作例です。","protagonist":"male","speaker":"researcher"},
+      {"ar":"ممكن أذكر موضع السطر والصفحة؟","lat":"mumkin adkur mawḍiʕ is-saṭr wiṣ-ṣafḥa?","ja":"行とページの位置を記録してもよいですか。","wg":["mumkin 〜してよい","adkur 記録する・私","mawḍiʕ 位置","is-saṭr DEF・行","wiṣ-ṣafḥa そして・DEF・ページ"],"gloss":"〜してよい / 記録する・私 / 位置 / DEF・行 / そして・DEF・ページ","memo":"ページと行を二つの座標としてノートに置きます。","note":"研究ノートの記録手順を示す作例です。","protagonist":"male","speaker":"researcher"},
+      {"ar":"أيوه، بس اتأكد من القراءة.","lat":"aywa, bass itʔakkid min il-ʔirāya.","ja":"はい、ただ読みを確認してください。","wg":["aywa はい","bass ただし","itʔakkid 確かめろ・男","min ～から・～を","il-ʔirāya DEF・読み"],"gloss":"はい / ただし / 確かめろ・男 / ～から・～を / DEF・読み","memo":"確認印を押してから要約欄へ移ります。","note":"itʔakkid は資料の動詞一覧と照合したカイロ口語形です。","protagonist":"male","speaker":"clerk"},
+      {"ar":"الكلمة دي واضحة ولا محتاجة مراجعة؟","lat":"il-kilma di wāḍḥa walla miḥtāga murāgaʕa?","ja":"この語は明瞭ですか、それとも見直しが必要ですか。","wg":["il-kilma DEF・語","di これ・女","wāḍḥa 明瞭な・女","walla それとも","miḥtāga 必要とする・女","murāgaʕa 見直し"],"gloss":"DEF・語 / これ・女 / 明瞭な・女 / それとも / 必要とする・女 / 見直し","memo":"明瞭なカードと見直しカードを左右に並べます。","note":"読みの確実さを尋ねる教材用の作例です。","protagonist":"male","speaker":"researcher"},
+      {"ar":"الملخص يوضح المكان اللي قريته.","lat":"il-mulakhkhaṣ yōḍḍaḥ il-makān illi ʔarētu.","ja":"要約が、読んだ箇所を示しています。","wg":["il-mulakhkhaṣ DEF・要約","yōḍḍaḥ 示す・3男単・現在","il-makān DEF・場所","illi 関係詞・〜するもの","ʔarētu 読んだ・私"],"gloss":"DEF・要約 / 示す・3男単・現在 / DEF・場所 / 関係詞・〜するもの / 読んだ・私","memo":"要約カードからページの位置へ矢印を引きます。","note":"要約と参照箇所の関係を示す教材用の作例です。","protagonist":"male","speaker":"clerk"},
+      {"ar":"تمام، هرجع الكتاب مكانه دلوقتي.","lat":"tamām, harggaʕ il-kitāb makānu dilwaʔti.","ja":"わかりました。今、本を元の場所に戻します。","wg":["tamām よし・了解","harggaʕ 戻す・私・未来","il-kitāb DEF・本","makānu その場所へ","dilwaʔti 今"],"gloss":"よし・了解 / 戻す・私・未来 / DEF・本 / その場所へ / 今","memo":"要約を書いた本を棚へ戻す絵で終えます。","note":"閲覧後の整理を示す教材用の架空会話です。","protagonist":"male","speaker":"researcher"},
+      {"ar":"شكراً، سجلت رقم الصفحة والملخص.","lat":"shukran, saggalt raʔm iṣ-ṣafḥa wil-mulakhkhaṣ.","ja":"ありがとうございます。ページ番号と要約を記録しました。","wg":["shukran ありがとう","saggalt 記録した・私","raʔm 番号","iṣ-ṣafḥa DEF・ページ","wil-mulakhkhaṣ そして・DEF・要約"],"gloss":"ありがとう / 記録した・私 / 番号 / DEF・ページ / そして・DEF・要約","memo":"記録カードをしまい、返却済みの印を付けます。","note":"教材用の架空会話で、実在施設の返却手続を断定しません。","protagonist":"male","speaker":"researcher"}
+    ],
+    "turns": [
+      {"ask":0,"reply":1,"cue":"図書室を確認し、入室の許可を聞く。","tip":"maktaba を場所カードとして覚えます。"},
+      {"ask":2,"reply":3,"cue":"返却前に本を見直し、ページ番号を記録する。","tip":"mumkin と ʔabl を一組で復唱します。"},
+      {"ask":4,"reply":5,"cue":"ページ番号を聞き、この行の短い要約を書く。","tip":"saṭr「行」と mulakhkhaṣ「要約」を同じノートに置きます。"},
+      {"ask":6,"reply":7,"cue":"行とページの位置を記録し、読みを確認する。","tip":"mawḍiʕ と itʔakkid を記録手順に結びます。"},
+      {"ask":8,"reply":9,"cue":"語の読みが明瞭かを尋ね、要約が参照箇所を示すと確認する。","tip":"walla で二択を作り、murāgaʕa に進みます。"},
+      {"ask":10,"reply":11,"cue":"本を元の場所に戻し、ページ番号と要約を記録したと伝える。","tip":"返却・記録の二段階で復習します。"}
+    ],
+    "listen": [
+      {"n":5,"question":"何を書いていますか。","answers":["短い要約","列車の時刻","入場料金"],"correct":0,"why":"mulakhkhaṣ ʔaṣīr で短い要約を書いています。"},
+      {"n":7,"question":"何を確認しますか。","answers":["読み","ホテルの部屋","バスの運賃"],"correct":0,"why":"itʔakkid min il-ʔirāya で読みを確認します。"},
+      {"n":11,"question":"最後に何を記録しますか。","answers":["ページ番号と要約","列車番号と料金","撮影許可"],"correct":0,"why":"raʔm iṣ-ṣafḥa wil-mulakhkhaṣ でページ番号と要約を記録します。"}
+    ]
   }
 ]
