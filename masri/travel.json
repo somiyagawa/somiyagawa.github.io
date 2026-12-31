@@ -36851,5 +36851,49 @@
       {"n":5,"question":"何を受け取りたいですか。","answers":["書面の確認","本の複製","タクシーの領収書"],"correct":0,"why":"taʔkīd maktūb で書面の確認を求めています。"},
       {"n":9,"question":"最後に何を手元に置きますか。","answers":["本の番号","入場券","ホテルの鍵"],"correct":0,"why":"raʔm il-kitāb を手元に控えます。"}
     ]
+  },
+  {
+    "series":"travel",
+    "title":"ワディ・ナトルーン｜修道院の図書室で返却後の次の参照依頼を丁寧に尋ねる",
+    "goal":"返却後に次に参照したい本の題名・所在・予約可否を確認し、研究の次の手順を丁寧に伝える。",
+    "pattern":"maktaba ／ ʔasʔal ／ kitāb ／ ʕunwān ／ fihris ／ ʕagz ／ raf ／ murāgaʕa ／ ʔabl ／ sigill",
+    "tip":"旅行116の続き。ワディ・ナトルーンを想定した架空の図書室会話で、返却後に次の参照依頼を尋ねます。実在施設の蔵書・予約・閲覧条件は断定しません。",
+    "partner":"修道院図書室の係員（架空・男性）",
+    "scene":"旅行117｜修道院の図書室で返却後の次の参照依頼を丁寧に尋ねる",
+    "focus":"maktaba（図書室）・ʔasʔal（尋ねる）・kitāb（本）・ʕunwān（題名）・fihris（目録）・ʕagz（予約する）・raf（棚）・murāgaʕa（見直し）・ʔabl（前に）・sigill（記録簿）",
+    "sources":[
+      ["https://yaanieh.com/topic/work/","Yaani Eh｜仕事・学習語彙（研究記録・依頼の語彙）"],
+      ["https://yaanieh.com/topic/verbs/","Yaani Eh｜動詞一覧（ʔasʔal・ʕagz・murāgaʕ など）"],
+      ["https://yaanieh.com/topic/basics/","Yaani Eh｜基本語彙（kitāb・ʕunwān など）"],
+      ["https://yaanieh.com/word/ragaa/","Yaani Eh｜rāgiʕ「見直す・確認する」"],
+      ["https://coelang.tufs.ac.jp/modules/ar-eg/dmod/index.php?l=e","東京外国語大学｜エジプト・アラビア語の読み書き・依頼表現"]
+    ],
+    "cards":[
+      {"ar":"ممكن أسأل عن كتاب تاني؟","lat":"mumkin ʔasʔal ʕan kitāb tāni?","ja":"別の本について尋ねてもよいですか。","wg":["mumkin 〜してよい","ʔasʔal 尋ねる・私","ʕan 〜について","kitāb 本","tāni 別の・男"],"gloss":"〜してよい / 尋ねる・私 / 〜について / 本 / 別の・男","memo":"返却済みの本から次の本へ、矢印を一本つなぎます。","note":"次の参照を尋ねる教材用の架空会話です。","protagonist":"male","speaker":"researcher"},
+      {"ar":"أيوه، قول اسم الكتاب.","lat":"aywa, ʔūl ism il-kitāb.","ja":"はい、本の名前を言ってください。","wg":["aywa はい","ʔūl 言え・男","ism 名前","il-kitāb DEF・本"],"gloss":"はい / 言え・男 / 名前 / DEF・本","memo":"題名カードを係員に渡します。","note":"教材用の返答で、実際の蔵書を示しません。","protagonist":"male","speaker":"clerk"},
+      {"ar":"أنا بدوّر على كتاب عن تاريخ الأديرة.","lat":"ana badawwar ʕala kitāb ʕan tārīḫ il-adēra.","ja":"修道院史の本を探しています。","wg":["ana 私","badawwar 探す・私・現在","ʕala 〜を","kitāb 本","ʕan 〜について","tārīḫ 歴史","il-adēra DEF・修道院"],"gloss":"私 / 探す・私・現在 / 〜を / 本 / 〜について / 歴史 / DEF・修道院","memo":"修道院の絵と本の表紙を一枚にします。","note":"研究テーマを伝える教材用の作例です。","protagonist":"male","speaker":"researcher"},
+      {"ar":"ممكن تكتب لي العنوان؟","lat":"mumkin taktib lī il-ʕunwān?","ja":"題名を書いてもらえますか。","wg":["mumkin 〜してよい","taktib 書く・あなた・男","lī 私に","il-ʕunwān DEF・題名"],"gloss":"〜してよい / 書く・あなた・男 / 私に / DEF・題名","memo":"題名をノートの一行に写します。","note":"依頼表現の教材用の作例です。","protagonist":"male","speaker":"researcher"},
+      {"ar":"العنوان هو تاريخ وادي النطرون.","lat":"il-ʕunwān huwa tārīḫ wādi in-naṭrūn.","ja":"題名は『ワディ・ナトルーンの歴史』です。","wg":["il-ʕunwān DEF・題名","huwa それは・男","tārīḫ 歴史","wādi 谷","in-naṭrūn DEF・ナトルーン"],"gloss":"DEF・題名 / それは・男 / 歴史 / 谷 / DEF・ナトルーン","memo":"地名カードを本の題名カードの下に置きます。","note":"題名は教材用の例です。実在する本の書誌情報を断定しません。","protagonist":"male","speaker":"researcher"},
+      {"ar":"الكتاب ده موجود دلوقتي؟","lat":"il-kitāb da mawgūd dilwaʔti?","ja":"この本は今ありますか。","wg":["il-kitāb DEF・本","da これ・男","mawgūd 存在する・男","dilwaʔti 今"],"gloss":"DEF・本 / これ・男 / 存在する・男 / 今","memo":"本のカードを在庫欄に置きます。","note":"所在確認の教材用の作例です。","protagonist":"male","speaker":"researcher"},
+      {"ar":"هشوف في الفهرس وأقول لك.","lat":"hašūf fi il-fihris wi-aʔūl lak.","ja":"目録で見て、あなたに伝えます。","wg":["hašūf 見る・私・未来","fi 〜で","il-fihris DEF・目録","wi-aʔūl そして・言う・私","lak あなたに"],"gloss":"見る・私・未来 / 〜で / DEF・目録 / そして・言う・私 / あなたに","memo":"目録から係員の返答へ矢印を引きます。","note":"教材用の案内で、実在目録の検索結果を示しません。","protagonist":"male","speaker":"clerk"},
+      {"ar":"ممكن أحجزه ليوم تاني؟","lat":"mumkin aḥgizu li-yōm tāni?","ja":"別の日に予約してもよいですか。","wg":["mumkin 〜してよい","aḥgizu 予約する・私","li-yōm 別の日に","tāni 別の・男"],"gloss":"〜してよい / 予約する・私 / 別の日に / 別の・男","memo":"予約カードを次の日のカレンダーへ移します。","note":"予約可否は施設ごとに異なるため、教材用の質問に留めます。","protagonist":"male","speaker":"researcher"},
+      {"ar":"لو سمحت، اكتب رقم الرف.","lat":"law samaḥt, uktub raʔm ir-raff.","ja":"すみません、棚の番号を書いてください。","wg":["law もし","samaḥt すみません","uktub 書け・男","raʔm 番号","ir-raff DEF・棚"],"gloss":"もし / すみません / 書け・男 / 番号 / DEF・棚","memo":"棚番号を大きく書いて、矢印で本へ向けます。","note":"所在を記録する教材用の依頼です。","protagonist":"male","speaker":"researcher"},
+      {"ar":"هراجع العنوان قبل ما أطلبه.","lat":"harāgeʕ il-ʕunwān ʔabl ma aṭlubu.","ja":"依頼する前に題名を見直します。","wg":["harāgeʕ 見直す・私・未来","il-ʕunwān DEF・題名","ʔabl 前に","ma 〜する前に・従属","aṭlubu 頼む・私"],"gloss":"見直す・私・未来 / DEF・題名 / 前に / 〜する前に・従属 / 頼む・私","memo":"題名を確認してから依頼ボタンを押します。","note":"確認手順を示す教材用の作例です。","protagonist":"male","speaker":"researcher"},
+      {"ar":"تمام، سيبلي ملاحظة في السجل.","lat":"tamām, sīb-li mulāḥaẓa fi is-sigill.","ja":"わかりました。記録簿にメモを残してください。","wg":["tamām よし・了解","sīb-li 残せ・私に","mulāḥaẓa メモ","fi 〜に","is-sigill DEF・記録簿"],"gloss":"よし・了解 / 残せ・私に / メモ / 〜に / DEF・記録簿","memo":"次の参照依頼を記録簿の欄に残します。","note":"教材用の返答で、実在施設の記録制度を断定しません。","protagonist":"male","speaker":"clerk"},
+      {"ar":"شكراً، هرجع لك بعد المراجعة.","lat":"šukran, harggaʕ lak baʕd il-murāgaʕa.","ja":"ありがとうございます。見直しの後に返事します。","wg":["šukran ありがとう","harggaʕ 戻る・私・未来","lak あなたに","baʕd 後に","il-murāgaʕa DEF・見直し"],"gloss":"ありがとう / 戻る・私・未来 / あなたに / 後に / DEF・見直し","memo":"見直しカードを返答の矢印へつなぎます。","note":"会話の締めくくりを示す教材用の作例です。","protagonist":"male","speaker":"researcher"}
+    ],
+    "turns":[
+      {"ask":0,"reply":1,"cue":"返却後に別の本を尋ね、本の名前を言うよう求められる。","tip":"mumkin と ʔasʔal を一組で復唱します。"},
+      {"ask":2,"reply":3,"cue":"修道院史の本を探し、題名を書いてもらう。","tip":"kitāb と il-ʕunwān を本の表紙で結びます。"},
+      {"ask":4,"reply":5,"cue":"本の題名を伝え、今あるか尋ねる。","tip":"tārīḫ と wādi を題名カードに置きます。"},
+      {"ask":6,"reply":7,"cue":"目録で所在を見てもらい、別の日の予約を尋ねる。","tip":"fihris と ʕagz を次の手順にします。"},
+      {"ask":8,"reply":9,"cue":"棚番号を尋ね、依頼前に題名を見直す。","tip":"raf と murāgaʕa を一つの確認欄に置きます。"},
+      {"ask":10,"reply":11,"cue":"記録簿にメモを残してもらい、見直し後に返事すると伝える。","tip":"sigill と baʕd を最後の復習にします。"}
+    ],
+    "listen":[
+      {"n":2,"question":"どんな本を探していますか。","answers":["修道院史の本","列車時刻表","入場券"],"correct":0,"why":"kitāb ʕan tārīḫ il-adēra で修道院史の本を探しています。"},
+      {"n":7,"question":"何を予約してもよいか尋ねていますか。","answers":["別の日の本","タクシー","ホテルの部屋"],"correct":0,"why":"aḥgizu li-yōm tāni で別の日の予約を尋ねています。"},
+      {"n":11,"question":"いつ返事すると言っていますか。","answers":["見直しの後","今すぐ","昨日"],"correct":0,"why":"baʕd il-murāgaʕa で見直しの後に返事すると言います。"}
+    ]
   }
 ]
