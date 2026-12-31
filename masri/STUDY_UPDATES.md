@@ -2871,7 +2871,7 @@
 - [旅行114](#lesson/348/0) はワディ・ナトルーンを想定した教材用の架空の図書室会話。maktaba「図書館・図書室」、kitāb「本」、ṣafḥa「ページ」、ḥarf「文字」、ʔara「読む」、rāgaʕ「見直す・確認する」、kashaf「調べる」、itʔakkid「確かめる」、nafs「同じ」を６往復・12表現で確認する。同じ本・同じページを開き、未読字を別版の同じ行で見直し、ページ番号と位置を記録する。写本の年代・閲覧規則・実在施設の許可は断定しない。[聞き取り３問](#travellisten/348)、発話４問、旅行113からの復習導線を追加した。
 - Yaani Eh の[maktaba](https://yaanieh.com/word/maktaba/)、[kitāb](https://yaanieh.com/word/kitab/)、[ṣafḥa](https://yaanieh.com/word/safha/)、[ḥarf](https://yaanieh.com/word/harf/)、[ʔara](https://yaanieh.com/word/ara/)、[rāgaʕ](https://yaanieh.com/word/raga/)、[kashaf](https://yaanieh.com/word/kashaf/)、[nafs](https://yaanieh.com/word/nafs/) と動詞一覧、東京外国語大学のエジプト・アラビア語教材を照合した。ق はこの作例でカイロ口語の声門閉鎖音 ʔ とし、標準語への自動切替は行わない。
 - 累計349課（入門8・調査3・訪問120・発掘104・旅行114）、4,574カード、348会話、文法198課、発音47課。新規カイロ口語合成音声54本、全MP3 19,726本・WAV 10本。通常・低速とも同じカイロ口語音源を使う。
-- 新規12文の逐語４段、全348会話の挿絵出力、聞き取り採点、両版の起動、既存IDと模擬学習記録の保持、カードと会話の一致を検証する。`validate.mjs`、`check-dialogues.mjs`、`check-voice.mjs`、`check_audio.py`、`check-arrows.mjs` と JS 構文検査は通過。`check-course.mjs` は全体実行がこの環境のメモリ制限で完走しなかったため、旅行114は前記の系列検証とカード・音声検査で確認した。スマートフォン実機の試聴と母語話者による韻律校閲は未確認。
+- 新規12文の逐語４段、全348会話の挿絵出力、聞き取り採点、両版の起動、既存IDと模擬学習記録の保持、カードと会話の一致を検証する。`validate.mjs`、`check_audio.py`、`check-arrows.mjs` と JS 構文検査は通過。全体版の `check-dialogues.mjs`、`check-voice.mjs`、`check-course.mjs` はこの環境のメモリ制限で完走しなかったため、旅行114はカードの逐語数・生成54本の音声デコード・系列検査で確認した。スマートフォン実機の試聴と母語話者による韻律校閲は未確認。
 
 ## 次の続き
 
