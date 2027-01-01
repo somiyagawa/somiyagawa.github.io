@@ -80,10 +80,15 @@ const MasriReference=(()=>{
  function seriesAttr(i,n){return 'data-series-item="'+i+'" data-series-number="'+n+'"'+(n>=pageSize?' hidden':'')}
  function seriesEnd(count){return '<div class="series-more">'+btn('seriesMore','次の'+pageSize+'課も表示','outline','id="seriesMore"'+(count<=pageSize?' hidden':''))+'</div>'}
  function seriesMatches(ids,q,order,completed){
-  let a=ids.filter(i=>(order!=='unfinished'||!completed.includes(i))&&normal(seriesSearchText(i)).includes(normal(q)));
+  let a=ids.filter(i=>(order!=='unfinished'||!completed.includes(i))&&(!q||normal(seriesSearchText(i)).includes(normal(q))));
   return order==='new'?a.slice().reverse():a;
  }
  let limit=pageSize;
+ const rows=new Map();
+ function seriesBody(i,n,render){
+  rows.set(i,render);
+  return n<pageSize?render():''
+ }
  function updateSeries(reset){
   const group=document.querySelector('#seriesItems'),q=document.querySelector('#seriesQuery'),order=document.querySelector('#seriesOrder'),more=document.querySelector('#seriesMore'),status=document.querySelector('#seriesCount');
   if(!group||!q||!order||!more||!status)return;
@@ -92,14 +97,18 @@ const MasriReference=(()=>{
   const ids=items.map(x=>Number(x.dataset.seriesItem)),matched=seriesMatches(ids,q.value,order.value,state.done),selected=new Set(matched.slice(0,limit));
   const map=new Map(items.map(el=>[Number(el.dataset.seriesItem),el]));
   for(const el of items)el.hidden=!selected.has(Number(el.dataset.seriesItem));
-  for(const i of matched)group.append(map.get(i));
+  for(const i of selected){
+   const el=map.get(i);
+   if(!el.hasChildNodes()&&rows.has(i))el.innerHTML=rows.get(i)();
+   group.append(el);
+  }
   status.textContent=selected.size+' / '+matched.length+' 課表示'+(!matched.length?'（条件に合う課はありません）':'');
   more.hidden=selected.size===matched.length;
  }
  document.addEventListener('input',e=>{if(e.target.id==='seriesQuery')updateSeries(true)});
  document.addEventListener('change',e=>{if(e.target.id==='seriesOrder')updateSeries(true)});
  document.addEventListener('click',e=>{if(e.target.closest('#seriesMore')){limit+=pageSize;updateSeries(false)}});
- const resetSeries=()=>{limit=pageSize};
+ const resetSeries=()=>{rows.clear();limit=pageSize};
  const ex381=(i,ja)=>'<div class="ref-field"><div class="ref-utterance" dir="rtl">'+countedExamples[i].map(w=>cell(...w)).join('')+'</div><p>'+ja+'</p></div>';
  const practice381=(prompt,i,answer)=>'<details class="ref-field"><summary>'+prompt+'</summary>'+ex381(i,answer)+'</details>';
  const refs381=ids=>'<p class="fine">エジプト方言　'+ids.map(id=>moduleLink(tufs(id),id)).join('　')+'</p>';
@@ -169,13 +178,13 @@ const MasriReference=(()=>{
   box.querySelector('p').textContent=right?'正解です。今度は絵を見て声に出しましょう。':'もう一度、上下の形と先生のヒントを見比べましょう。';
  });
  const group383=[
- ['現地で話す',13,false,[['coptic','教会・修道院訪問','訪問・写本・許可'],['dig','考古学発掘','遺物・記録・碑文'],['travel','エジプト各地の旅','交通・宿・道案内'],['nubia','ノビーン語調査','アスワン・聞き取り'],['field','現地フレーズ検索','日本語・アラビア語'],['sim/0','調査のリハーサル','会話の分岐']]],
+ ['現地で話す',13,false,[['time.html','時間の表現','時計・曜日・日付・所要時間・期限・約束'],['islam.html','イスラム文化編','モスク・礼拝・ラマダーン・イード・挨拶'],['coptic','教会・修道院訪問','訪問・写本・許可'],['dig','考古学発掘','遺物・記録・碑文'],['travel','エジプト各地の旅','交通・宿・道案内'],['nubia','ノビーン語調査','アスワン・聞き取り'],['field','現地フレーズ検索','日本語・アラビア語'],['sim/0','調査のリハーサル','会話の分岐']]],
  ['ことばを比べる',7,true,[['fusha','フスハーとの違い','標準語・12課'],['saidi','サイーディーとの違い','サイード・上エジプト方言・7課'],['irregular','不規則な形と例外','語形・使い分け'],['adjectives','不規則形容詞','性・数・比較'],['plurals','不規則複数形','名詞・単数と複数'],['numbers','数の数え方','数字・数詞・双数']]],
  ['基礎から学ぶ',8,true,[['levels','レベル別コース','入門〜上級'],['lesson/0/0','入門会話','あいさつから'],['grammar','文法の目次','例文・解説・テスト'],['letters','アラビア文字','書き方・28字'],['sounds','発音','音の違い・カタカナ'],['words','単語帳','語彙・辞書'],['verbs','動詞活用一覧','命令・時制・人称'],['forms','人称別の活用表','語尾・代名詞']]],
  ['練習と復習',4,false,[['talk','音声ロールプレイ','スキット・会話'],['listen','録音で聞き取り','リスニング'],['review','今日の復習','学習記録'],['saved','保存したカード','お気に入り'],['morph','文法ゲーム','動詞・名詞'],['vocab','単語ゲーム','絵札・語彙'],['quest','街で会話','フィールドゲーム'],['voices','音声設定','カイロ口語の声']]]];
  function hub(home=false){
   const title=home?'<div class="sectionrow"><h2>教材目次</h2>'+link('catalog','目次を広く開く ›','textbtn')+'</div>':head('Masri','教材目次','目的別の入口から選ぶか、キーワードで課を探せます。',link('home','ホーム','outline'));
-  return '<section class="hub383">'+title+'<label class="search383">'+ic('search',19)+'<input type="search" autocomplete="off" id="find383" aria-label="教材を検索" placeholder="'+(home?'課名や教材を検索　例　数、発掘':'課名・教材を検索　例　写真、複数、写本')+'"></label><div id="hits383" aria-live="polite"></div><div class="group383">'+group383.map(([name,i,up,items])=>'<section class="panel"><h3>'+art383(i,name,up)+name+'</h3>'+items.map(([route,t,info])=>'<a href="#'+route+'"><span>'+t+'</span><i aria-hidden="true">›</i></a>').join('')+'</section>').join('')+'</div></section>';
+  return '<section class="hub383">'+title+'<label class="search383">'+ic('search',19)+'<input type="search" autocomplete="off" id="find383" aria-label="教材を検索" placeholder="'+(home?'課名や教材を検索　例　数、発掘':'課名・教材を検索　例　写真、複数、写本')+'"></label><div id="hits383" aria-live="polite"></div><div class="group383">'+group383.map(([name,i,up,items])=>'<section class="panel"><h3>'+art383(i,name,up)+name+'</h3>'+items.map(([route,t,info])=>'<a '+(route.endsWith('.html')?'class="new413" href="':'href="#')+route+'"><span>'+t+'</span><i aria-hidden="true">›</i></a>').join('')+'</section>').join('')+'</div></section>';
  }
  document.addEventListener('input',e=>{
   if(e.target.id!=='find383')return;
@@ -189,7 +198,7 @@ const MasriReference=(()=>{
    grammar.forEach((g,i)=>list.push(['grammar/'+i,g.title,'文法 '+(i+1)]));
   }
   const matches=list.filter(([,t,group])=>q.split(/\s+/).every(part=>normal(t+' '+group).replaceAll('ー','').includes(part)));
-  hits.innerHTML='<p>'+matches.length+'件'+'</p>'+matches.map(([k,t,info])=>'<a href="#'+k+'"><small>'+esc(info)+'</small><b>'+esc(t)+'</b></a>').join('')+(!matches.length?link('field','現地フレーズの中を探す','outline'):'');
+  hits.innerHTML='<p>'+matches.length+'件'+'</p>'+matches.map(([k,t,info])=>'<a href="'+(k.endsWith('.html')?'':'#')+k+'"><small>'+esc(info)+'</small><b>'+esc(t)+'</b></a>').join('')+(!matches.length?link('field','現地フレーズの中を探す','outline'):'');
  });
  const specials383=[["كان","kān","だった・彼"],["كنت","kunt","だった・私"],["يكون","yikūn","なる・彼"],["وصل","wiṣil","到着した・彼"],["يوصل","yiwṣal","着く・彼"],["هات","hāt","持ってきて"],["جيب","gīb","取ってきて"],["ما","ma","否定"],["تكتبش","tiktibš","書く・あなた男・否定"],["إيد","īd","手"],["ودن","widn","耳"],["رجل","rigl","脚"],["أرض","arḍ","土地"],["شمس","šams","太陽"],["حرب","ḥarb","戦争"],["كتابي","kitābi","私の本"],["شايفني","šāyifni","私が見える・男"],["صورة","ṣūra","写真"],["صورة","ṣūrit","写真・連語"],["الباب","il-bāb","定・門"],["على","ʕala","～の上に"],["عليك","ʕalēk","あなた男の上に"],["من","min","～から"],["منّي","minni","私から"],["ليك","līk","あなた男に"],["عندي","ʕandi","私の所にある"],["معايا","maʕāya","手元にある"],["عنديش","ʕandīš","私にはない・否定後半"],["مفيش","mafīš","存在しない"],["مش","miš","～でない"],["كبير","kibīr","大きい"],["أكبر","akbar","より大きい"],["كتير","kitīr","多い"],["أكتر","aktar","より多い"],["كويس","kuwayyis","よい"],["أحسن","aḥsan","よりよい"],["أول","awwil","最初の"],["مرة","marra","一回"],["أولى","ūla","第一・女"],["تاني","tāni","二番目・男"],["تانية","tanya","二番目・女"],["كتابين","kitābēn","二冊"],["فوس","fūs","鍬・複"],["سقف","saʔf","屋根"],["دلوقتي","dilwaʔti","今"],["الشغل","iš-šuġl","定・仕事"],["شغّال","šaġġāl","稼働中"],["جمل","gamal","ラクダ"],["قال","ʔāl","言った・彼"],["باب","bāb","扉"],["الساعة","is-sāʕa","定・時刻"],["واحدة","waḥda","一・女"],["دول","dōl","これら"],["دي","di","これ・女"],["قلم","ʔalam","ペン"]];
  function irregular(){
@@ -245,6 +254,6 @@ const MasriReference=(()=>{
    '<p><b>先生のヒント</b>　過去を聞いたら、まず自分を指して一人称に変え、次は相手に頼む形にしてみましょう。例は šāf、šuft、šūf。どこが変わったかを言えれば、耳と口の両方で復習できます。</p>'+
    refs381(['046','053','054','055','056']));
  }
- return {hub,comparison,irregular,adjectivePage,numberPage,nouns,verbList,pluralPage,verbPage,match,have,fieldSentences,participles,participleExamples,seriesTools,seriesAttr,seriesEnd,seriesMatches,resetSeries};
+ return {hub,comparison,irregular,adjectivePage,numberPage,nouns,verbList,pluralPage,verbPage,match,have,fieldSentences,participles,participleExamples,seriesBody,seriesTools,seriesAttr,seriesEnd,seriesMatches,resetSeries};
 
 })();
