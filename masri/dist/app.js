@@ -118,6 +118,7 @@ function restoreMasriData(full){
  if(typeof applyTravel415==='function')applyTravel415(full);
  if(typeof applyVisit416==='function')applyVisit416(full);
  if(typeof applyTravel417==='function')applyTravel417(full);
+ if(typeof applyVisit419==='function')applyVisit419(full);
  // Keep the array references held by Talk, existing cards and practice sessions.
  const early=window.DATA;
  if(early!==full){
@@ -303,7 +304,7 @@ function travelHome(){
 function copticHome(){
  const ids=less.map((l,i)=>i).filter(i=>less[i].series==='coptic'),complete=ids.filter(i=>state.done.includes(i)).length;
  return head('CAIRO / COPTIC ORTHODOX','コプト正教会・修道院訪問','カイロ口語で教会・修道院の訪問と調査に備えます。',link('home','ホーム','outline'))+
- `<div class="sectionrow">${lead('訪問レッスン','book')}<div class="line progress">${bar(complete,ids.length)}${complete} / ${ids.length} 完了</div></div><a class="outline" href="#lesson/357/0">訪問122　閲覧と撮影の再確認</a><a class="outline" href="#time/4">写本室の予約変更と確定連絡</a><a class="outline" href="#time/3">時間の表現　修道院からの帰りの時間を調整する</a>${MasriReference.seriesTools(ids.length)}<div id="seriesItems" class="stack">${ids.map((i,n)=>{const l=less[i],j=state.done.includes(i)?0:state.seen[i]||0;return `<article class="panel digUnit" ${MasriReference.seriesAttr(i,n)}>${MasriReference.seriesBody(i,n,()=>`<a class="digMain" href="#lesson/${i}/${j}">${Talk.sceneIllustration(l.series,i)}<span class="over">${sceneName(i)}${state.done.includes(i)?'　✓ 学習済み':''}</span><h2>${l.title}</h2><p>${l.goal}</p><span class="textbtn">${ic('play',16)}${j?'続きから学ぶ（'+(j+1)+'枚目）':l.cards.length+'枚のカードで学ぶ'}</span></a>${l.listen?digLinks(i):`<div class="line digActions">${link('talk/'+digTalk(i),ic('mic',17)+'会話練習','primary')}${btn('practice','復習','outline',`data-set="lesson" data-i="${i}"`)}</div>`}<details class="detail"><summary>照合した資料と注意</summary><p>${l.focus||''}</p><p>${l.sources?l.sources.map(([url,label])=>ext(url,label)).join('／'):`${ext('https://coelang.tufs.ac.jp/modules/ar-eg/dmod/class/ja_04.html','東京外国語大学：自己紹介と丁寧な呼称')}／${ext('https://opentext.uoregon.edu/introarabic/open/download?type=print_pdf#page=327','オレゴン大学：b-による習慣表現')}／${ext('https://ci.nii.ac.jp/ncid/BA36321098','Abdel-Massih ほか・エジプト口語辞書：研究、学ぶ、教える（CiNii書誌）')}／${ext('https://sea.lisaanmasry.org/online/word.php?cn=3&id=4935&ui=','Lisaan Masry：初対面の挨拶')}／${ext('https://copticorthodox.church/en/coptic-church/coptic-language/','コプト正教会公式：コプト語')}`}。発話は全て架空のカイロ口語作例。質問への承諾は録音・公開の許可と区別します。</p></details>`)}</article>`}).join('')}</div>${MasriReference.seriesEnd(ids.length)}`+
+ `<div class="sectionrow">${lead('訪問レッスン','book')}<div class="line progress">${bar(complete,ids.length)}${complete} / ${ids.length} 完了</div></div><a class="outline" href="#lesson/359/0">訪問123　写真と補読を分けて記録</a><a class="outline" href="#lesson/357/0">訪問122　閲覧と撮影の再確認</a><a class="outline" href="#time/4">写本室の予約変更と確定連絡</a><a class="outline" href="#time/3">時間の表現　修道院からの帰りの時間を調整する</a>${MasriReference.seriesTools(ids.length)}<div id="seriesItems" class="stack">${ids.map((i,n)=>{const l=less[i],j=state.done.includes(i)?0:state.seen[i]||0;return `<article class="panel digUnit" ${MasriReference.seriesAttr(i,n)}>${MasriReference.seriesBody(i,n,()=>`<a class="digMain" href="#lesson/${i}/${j}">${Talk.sceneIllustration(l.series,i)}<span class="over">${sceneName(i)}${state.done.includes(i)?'　✓ 学習済み':''}</span><h2>${l.title}</h2><p>${l.goal}</p><span class="textbtn">${ic('play',16)}${j?'続きから学ぶ（'+(j+1)+'枚目）':l.cards.length+'枚のカードで学ぶ'}</span></a>${l.listen?digLinks(i):`<div class="line digActions">${link('talk/'+digTalk(i),ic('mic',17)+'会話練習','primary')}${btn('practice','復習','outline',`data-set="lesson" data-i="${i}"`)}</div>`}<details class="detail"><summary>照合した資料と注意</summary><p>${l.focus||''}</p><p>${l.sources?l.sources.map(([url,label])=>ext(url,label)).join('／'):`${ext('https://coelang.tufs.ac.jp/modules/ar-eg/dmod/class/ja_04.html','東京外国語大学：自己紹介と丁寧な呼称')}／${ext('https://opentext.uoregon.edu/introarabic/open/download?type=print_pdf#page=327','オレゴン大学：b-による習慣表現')}／${ext('https://ci.nii.ac.jp/ncid/BA36321098','Abdel-Massih ほか・エジプト口語辞書：研究、学ぶ、教える（CiNii書誌）')}／${ext('https://sea.lisaanmasry.org/online/word.php?cn=3&id=4935&ui=','Lisaan Masry：初対面の挨拶')}／${ext('https://copticorthodox.church/en/coptic-church/coptic-language/','コプト正教会公式：コプト語')}`}。発話は全て架空のカイロ口語作例。質問への承諾は録音・公開の許可と区別します。</p></details>`)}</article>`}).join('')}</div>${MasriReference.seriesEnd(ids.length)}`+
  `<div class="panel sidebox"><h2>音声会話・復習</h2><p>教材用の架空の会話。コプト語やノビーン語の発話ではありません。第1課の質問と案内の4文はエジプト口語合成音声の分かち読み（語単位接続）です。通常・低速で再生できます。</p>${link('talk/5','入口で道を尋ねる','primary')} ${btn('practice','訪問編の復習','outline','data-set="coptic"')}<h3>聞き取り：教会？ 修道院？ 左？</h3><p>音声を聞き、日本語で答えてから答えを開きます。</p>${[2,3,5].map(i=>{const c=phrase(11,i);return `<div class="notebox">${btn('play',ic('speaker',20)+'聞く','voice soft',`data-lat="${esc(c.lat)}" data-rate="1" aria-label="問題の音声を聞く"`)} ${btn('play',ic('turtle',20)+'低速','voice soft',`data-lat="${esc(c.lat)}" data-rate="0.68" aria-label="問題の低速音声を聞く"`)}<details class="detail"><summary>答えを確認</summary>${lineWords(c,'exwords',true)}<p>${c.ja}</p></details></div>`}).join('')}<details class="detail"><summary>照合資料と訪問時の注意</summary><p>${ext('https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/006.html','東京外国語大学：存在文')}／${ext('https://coelang.tufs.ac.jp/modules/ar-eg/dmod/class/ja_33.html','東京外国語大学：場所の疑問と丁寧な依頼')}／${ext('https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=66','カイロ方言辞書：dēr')}／${ext('https://eu.lisaanmasry.org/online/dictionary.php/word.php?cn=321&id=2964&ui=','Lisaan Masry：kinīsa')}／${ext('https://copticorthodox.church/dioceses/old-cairo-manial/','コプト正教会公式：教会の名称')}。作例は施設の公式な訪問規則を示すものではありません。</p></details></div>`;
 }
 function lessonVoiceContent(c){
@@ -367,6 +368,31 @@ function bagDrill417(field=false){
  ${[[161,8,'16:30　4時に半時間を足す'],[358,9,'17:00　預かり期限'],[173,6,'17:45　6時から15分を引く']].map(([i,j,t])=>'<p><b>'+t+'</b></p>'+lineWords(phrase(i,j),'exwords',true)).join('')}
  <p>預かり証の原本を持ってドアのそばの事務室へ。紙を差し出して、鞄を受け取る一言をどうぞ。</p>${link('lesson/358/12','受け取りの発話例','textbtn')}</details></details>`+compare;
 }
+function report419(i){
+ const cases=[{"ar":"ده اقتراح من المسؤول.","lat":"da iqtirāḥ min il-masʔūl.","ja":"これは担当者の提案です。","wg":["これ・男単","提案","〜から","定・担当者"],"gloss":"これ・男単 / 提案 / 〜から / 定・担当者","answer":"補読案","why":"「誰の案か」を min 以下で残します。写真で確認できた文字数は、この一言からは分かりません。"},{"ar":"آخر كلمة مش واضحة في الصورة.","lat":"āḫir kilma miš wāḍḥa fi ṣ-ṣūra.","ja":"最後の語は写真でははっきりしません。","wg":["最後の","語","否定","明瞭な・女単","〜で","定・写真"],"gloss":"最後の / 語 / 否定 / 明瞭な・女単 / 〜で / 定・写真","answer":"写真での観察","why":"ピントや陰影の影響かもしれません。原本に欠損があるかどうかは保留します。"},{"ar":"أوّل كلمة باينة في الصورة.","lat":"awwil kilma bāyna fi ṣ-ṣūra.","ja":"最初の語は写真に写っています。","wg":["最初の","語","見えている・女単","〜で","定・写真"],"gloss":"最初の / 語 / 見えている・女単 / 〜で / 定・写真","answer":"写真での観察","why":"写っていることと、全字が読めることは別です。確認できた字だけを転写します。"}];
+ const hear=(c,label,join=false)=>[1,0.68].map(rate=>btn('play',ic(rate===1?'speaker':'turtle',16)+label+(rate===1?'':'・低速'),'voice soft',
+  `data-rate="${rate}" data-lat="${esc(c.lat)}" data-cairo-only="1"${join?' data-parts="'+esc(c.lat.slice(0,-1))+'"':''}`)).join('');
+ const show=c=>lineWords(c,'exwords',true)+'<p>'+c.ja+'</p>';
+ const field=[208,209,54].map(n=>phrase(10,n));
+ return `<details class="detail"><summary>耳で仕分ける｜写真で見たこと、担当者の案</summary>
+ <p>報告用の三文です。一つずつ聞き、「観察」か「補読案」かを声に出しましょう。通常・低速ともカイロ口語の単語音声をつないでいます。</p>
+ ${cases.map((c,n)=>`<div class="line">${hear(c,'報告 '+(n+1),true)}</div><details class="detail"><summary>報告 ${n+1} の答え</summary><h4>${c.answer}</h4>${show(c)}<p>${c.why}</p></details>`).join('')}
+ <p><b>自分で報告する</b>　写真の最初の一語は見えます。末語は不鮮明です。手元の末語の読みは担当者の案です。この順で三文を言ってみましょう。</p>
+ <details class="detail"><summary>順序と記録例</summary><p>報告 3 → 2 → 1。写真欄には「冒頭語は校訂本と一致。末語は写真では不鮮明」、補読欄には「担当者案。根拠は同じ行の字形。原本未照合」と記します。</p></details>
+ ${link('talk/353','担当者との会話を練習','textbtn')}${link('copticlisten/359','聞き取りで復習','textbtn')}</details>
+ <details class="detail"><summary>ノビーン語調査へ｜一語と語頭を聞き分ける</summary>
+ <p>録音を聞き直した場面です。再生されるのは調査用のカイロ口語だけです。ノビーン語の音や綴りは補っていません。</p>
+ <div class="line">${hear(field[0],'A')}${hear(cases[2],'B',true)}${hear(field[1],'A の続き')}</div>
+ <p>語の一部を話題にしたのはどちらですか。A の続きを聞き、転写できない範囲を特定しましょう。B は写真の報告を単語音声でつないだものです。</p>
+ <details class="detail"><summary>答えと語ごとの読み</summary>
+ <h4>A　その語の始め</h4>${show(field[0])}${show(field[1])}
+ <h4>B　最初の一語</h4>${show(cases[2])}
+ <p>A では il- が聞こえます。awwil il-kilma は「その語の始め」で、wāḍiḥ は awwil を説明します。B の awwil kilma は語を丸ごと一つ数えます。bāyna の -a は kilma に対応します。</p>
+ <p>指先で一語を囲み、今度はその先頭だけを指して、二つの言い方を交互に発音しましょう。wāḍiḥ の語末の ḥ は母音を足さず、wāḍḥa では ḥ のあとに a を出します。</p></details>
+ <p>語末が聞き取れません。該当箇所を空けておくか、カイロ口語で相談してください。</p>
+ <details class="detail"><summary>相談の一例</summary>${show(field[2])}<div class="line">${hear(field[2],'相談')}</div><p>空欄にした場合も録音の位置と理由を控え、後の聞き直しで確認します。</p></details>
+ ${i===10?link('lesson/359/0','訪問123で写真の例を練習','textbtn'):link('lesson/10/208','調査編で語頭と語末を復習','textbtn')}</details>`;
+}
 function visitNotes416(i){
  const hear=(j,label,group=i)=>[1,0.68].map(rate=>{
   const c=phrase(group,j);
@@ -409,10 +435,11 @@ function lesson(i,j){
  state.current=i;state.seen[i]=j;save(true);
  return `<div class="topline">${link(endlink(i),ic('list',19)+'レッスン一覧','textbtn')}${btn('syllables','翻字とカナの見方','textbtn')}</div>
  <div class="columns"><section class="panel study"><div class="sectionrow"><div class="over">${sceneName(i)}　·　${j+1} / ${l.cards.length}</div>${mark(c)}</div><h1>${l.title}</h1>${bar(j+1,l.cards.length)}
- ${i===357?'<p class="over">'+(j<2?'電話で日時を確認':j<10?'木曜日・閲覧室で確認':'調査後の報告')+'</p>':''}${i===358?'<p class="over">'+(j<6?'預け入れ':j<12?'受取条件を確認':'戻って引き取る')+'</p>':''}<div id="lessonVoiceContent">${lessonVoiceContent(c)}</div>
+ ${i===357?'<p class="over">'+(j<2?'電話で日時を確認':j<10?'木曜日・閲覧室で確認':'調査後の報告')+'</p>':''}${i===358?'<p class="over">'+(j<6?'預け入れ':j<12?'受取条件を確認':'戻って引き取る')+'</p>':''}${i===359?'<p class="over">'+(j<6?'閲覧用写真と校訂本を照合':j<8?'担当者が末語の補読案を示したところです':'報告に出典を残す')+'</p>':''}<div id="lessonVoiceContent">${lessonVoiceContent(c)}</div>
  <div class="sectionrow actions">${j?link(`lesson/${i}/${j-1}`,'前のカード','outline'):btn('listcards',ic('list',18)+'全カード','outline')}${last?btn('finish',ic('check',19)+'この課を終える'):link(`lesson/${i}/${j+1}`,'次のカード')}</div>
  ${phoneticNotice()}</section>
- <aside class="stack"><div class="panel sidebox"><div class="asidepic">${Talk.scenePainting(i,i===2&&j>=6)||pic(i)}<h3>この場面の型</h3></div><div class="pattern">${l.pattern}</div>${i===10&&(j===172||j===173)?bagDrill417(true):''}<p>${i===10?fieldTip417(l.tip):l.tip}</p>
+ <aside class="stack"><div class="panel sidebox"><div class="asidepic">${Talk.scenePainting(i,i===2&&j>=6)||pic(i)}<h3>この場面の型</h3></div><div class="pattern">${l.pattern}</div>${i===10&&(j===172||j===173)?bagDrill417(true):''}
+ ${i===359||i===10&&j===208?report419(i):''}<p>${i===10?fieldTip417(l.tip):l.tip}</p>
  ${i===356&&l.series==='travel'?pickupRecall(i):''}
  ${i===357&&l.series==='coptic'?visitNotes416(i):''}
  ${i===358&&l.series==='travel'?bagDrill417():''}
