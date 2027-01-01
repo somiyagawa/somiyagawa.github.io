@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ⲡⲓⲕⲟⲩϫⲓ ⲛ̀ⲁⲣⲭⲱⲛ — Le Petit Prince in Bohairic Coptic</title>
+<meta name="description" content="Le Petit Prince in classical biblical Bohairic Coptic, with morpheme glosses, translation evidence, and Egyptian Arabic, English, German and Japanese translations.">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Coptic&family=Marcellus&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500&family=Noto+Sans+JP:wght@400;500&display=swap">
+<style>
+/* Layout: night-sky masthead over a manuscript reading column; sticky control bar; chapters as illuminated roundels. */
+:root{
+  --bg:#eef1f6; --paper:#fbfcfe; --ink:#1a2140; --muted:#5a6384; --line:#d5dbea;
+  --gold:#a8771c; --gold-soft:#f3e6c4; --red:#b0322a; --green:#2f6b4f; --lapis:#26408f;
+  --sky1:#0c1433; --sky2:#1c2a63; --skyink:#f3ecd6;
+  --tA:#2f6b4f; --tB:#26408f; --tC:#a8771c; --tD:#b0322a;
+  --hl:#fff2b8;
+  --f-cop:"Noto Sans Coptic","Antinoou","New Athena Unicode",serif;
+  --f-disp:"Marcellus","Literata",Georgia,serif;
+  --f-body:"Literata",Georgia,serif;
+  --f-ui:"IBM Plex Sans","Noto Sans JP","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --f-ar:"IBM Plex Sans Arabic","Noto Naskh Arabic",Tahoma,sans-serif;
+  --f-ja:"Noto Sans JP","Hiragino Sans",sans-serif;
+  --fs:1;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0b1024; --paper:#121a36; --ink:#e9e6da; --muted:#9aa3c4; --line:#27325a;
+  --gold:#e0b552; --gold-soft:#3a3218; --red:#e2685c; --green:#6cc39a; --lapis:#8ea7ff;
+  --sky1:#060a1c; --sky2:#152154; --skyink:#f3ecd6;
+  --tA:#6cc39a; --tB:#8ea7ff; --tC:#e0b552; --tD:#e2685c; --hl:#4a3f12; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b1024; --paper:#121a36; --ink:#e9e6da; --muted:#9aa3c4; --line:#27325a;
+  --gold:#e0b552; --gold-soft:#3a3218; --red:#e2685c; --green:#6cc39a; --lapis:#8ea7ff;
+  --sky1:#060a1c; --sky2:#152154; --skyink:#f3ecd6;
+  --tA:#6cc39a; --tB:#8ea7ff; --tC:#e0b552; --tD:#e2685c; --hl:#4a3f12; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--sky1)}
+a{color:var(--lapis)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.cop{font-family:var(--f-cop);font-feature-settings:"liga" 1}
+[lang="ar"],.ar{font-family:var(--f-ar)}
+[lang="ja"],.ja{font-family:var(--f-ja)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:var(--skyink);background:radial-gradient(120% 90% at 70% 10%,var(--sky2),var(--sky1) 70%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .inner{position:relative;padding-block:56px 40px;display:grid;gap:18px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center}
+.eyebrow{font-family:var(--f-ui);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#e0b552}
+.hero h1{margin:0;font-family:var(--f-cop);font-weight:400;font-size:clamp(40px,7vw,84px);line-height:1.05;letter-spacing:.01em;text-wrap:balance}
+.hero h1 .init{color:#e2685c;font-size:1.25em}
+.hero .sub{font-family:var(--f-disp);font-size:clamp(18px,2.2vw,24px);margin:0;color:#d8d2bd}
+.hero p.lede{max-width:60ch;margin:0;color:#c9c7d8;font-family:var(--f-body)}
+.hero .stats{display:flex;flex-wrap:wrap;gap:22px;margin-top:6px}
+.hero .stats div{font-family:var(--f-disp);font-size:26px;line-height:1.1}
+.hero .stats small{display:block;font-family:var(--f-ui);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#a9b0d6}
+.hero .art{justify-self:center;width:min(360px,100%)}
+.dune{display:block;width:100%;height:46px}
+@media (max-width:760px){.hero .inner{grid-template-columns:1fr;padding-block:36px 24px}.hero .art{width:200px;order:-1}}
+
+/* control bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-block:8px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:6px 11px;cursor:pointer;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer;user-select:none;background:transparent}
+.chip input{accent-color:var(--gold);margin:0}
+.chip:has(input:checked){border-color:var(--gold);background:var(--gold-soft)}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grp>.lbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-inline-end:2px}
+.bar select,.bar input[type=search]{border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:5px 8px;font-size:13px}
+.bar input[type=search]{width:min(240px,60vw)}
+.spacer{flex:1}
+.iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;padding:5px 9px;cursor:pointer;font-size:13px}
+.more{display:none}
+@media (max-width:860px){.bar .opt{display:none}.bar.open .opt{display:flex}.more{display:inline-block}}
+
+/* chapter nav */
+.journey{margin:26px 0 0;border-radius:18px;overflow:hidden;background:radial-gradient(120% 120% at 30% 0%,var(--sky2),var(--sky1));border:1px solid var(--line)}.journey svg{display:block;width:100%;height:auto;min-height:150px}.journey .jp{cursor:pointer}.journey .jp:hover circle{filter:brightness(1.2)}.journey figcaption{color:#c9c7d8;font-size:13px;padding:0 16px 12px;font-family:var(--f-body)}
+.home h2{font-family:var(--f-disp);font-weight:400;font-size:28px;margin:34px 0 4px}
+.home .note{color:var(--muted);max-width:70ch;margin:0 0 18px}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding-bottom:40px}
+.chcard{display:grid;justify-items:center;gap:6px;text-align:center;text-decoration:none;color:inherit;padding:16px 10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--paper);transition:transform .15s,border-color .15s}
+.chcard:hover{transform:translateY(-2px);border-color:var(--gold)}
+.chcard .num{font-family:var(--f-cop);color:var(--red);font-size:15px}
+.chcard .t{font-family:var(--f-cop);font-size:13.5px;line-height:1.3}
+.chcard .n{font-size:11.5px;color:var(--muted)}
+.roundel{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;color:var(--gold);background:radial-gradient(circle at 50% 40%,var(--sky2),var(--sky1));box-shadow:inset 0 0 0 2px var(--gold),inset 0 0 0 5px var(--sky1),inset 0 0 0 6px color-mix(in srgb,var(--red) 70%,transparent)}
+.roundel svg{width:40px;height:40px}
+.roundel.big{width:110px;height:110px}.roundel.big svg{width:62px;height:62px}
+
+/* chapter view */
+.chhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding-block:28px 12px}
+.chhead h2{margin:0;font-family:var(--f-cop);font-weight:400;font-size:clamp(26px,4vw,40px);line-height:1.15}
+.chhead .fr{font-family:var(--f-disp);color:var(--muted);font-size:16px}
+.pager{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pager a,.pager button{font-size:13px;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--ink);background:transparent;cursor:pointer}
+.notes{border:1px solid var(--line);border-radius:12px;background:var(--paper);margin:8px 0 18px}
+.notes summary{cursor:pointer;padding:10px 14px;font-weight:500}
+.notes .body{padding:0 16px 12px;font-family:var(--f-body);font-size:calc(14.5px*var(--fs));max-width:80ch}
+.notes h4{font-family:var(--f-ui);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:14px 0 4px}
+
+.ornament{display:flex;align-items:center;gap:10px;color:var(--gold);margin:6px 0 16px}
+.ornament::before,.ornament::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+/* sentence cards */
+.sents{display:grid;gap:14px;padding-bottom:60px}
+.sent{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px 12px;scroll-margin-top:80px}
+.sent.target{box-shadow:0 0 0 2px var(--gold)}
+.sent .top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.sid{font-family:var(--f-ui);font-size:11.5px;color:var(--muted);text-decoration:none;font-variant-numeric:tabular-nums;border:1px solid var(--line);border-radius:6px;padding:0 6px}
+.sid:hover{color:var(--gold);border-color:var(--gold)}
+.boh{font-family:var(--f-cop);font-size:calc(21px*var(--fs));line-height:1.6;flex:1;min-width:0}
+.igl{display:flex;flex-wrap:wrap;gap:10px 16px;margin:10px 0 4px;padding:10px 0 0;border-top:1px dashed var(--line)}
+.w{display:inline-grid;gap:2px}
+.w .m{font-family:var(--f-cop);font-size:calc(17px*var(--fs));cursor:pointer;border-radius:4px;padding:0 2px}
+.w .m:hover{background:var(--gold-soft)}
+.w .g{font-size:calc(12.5px*var(--fs));color:var(--muted);padding:0 2px;white-space:nowrap}
+.g abbr{text-decoration:none;font-variant:small-caps;text-transform:lowercase;letter-spacing:.03em;color:var(--ink);cursor:help}
+.lit{font-family:var(--f-body);font-style:italic;color:var(--muted);font-size:calc(14.5px*var(--fs));margin:6px 0 2px}
+.lit b{font-style:normal;font-weight:500;font-family:var(--f-ui);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-inline-end:6px;color:var(--gold)}
+.tr{display:grid;gap:4px;margin-top:8px;max-width:86ch}
+.tr .row{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:baseline;font-size:calc(15px*var(--fs))}
+.tr .row .k{font-size:10.5px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;border:1px solid var(--line);border-radius:5px;text-align:center;padding:1px 0}
+.tr .row [dir=rtl]{text-align:right}
+.tr .missing{color:var(--muted);font-style:italic;font-size:13px}
+details.ev{margin-top:8px}
+details.ev summary{cursor:pointer;font-size:12.5px;color:var(--gold);font-weight:500;list-style:none}
+details.ev summary::before{content:"✦ "}
+details.ev ul{margin:8px 0 0;padding-inline-start:20px;font-family:var(--f-body);font-size:calc(14px*var(--fs));max-width:82ch}
+details.ev li{margin:0 0 6px}
+.tier{display:inline-block;font:600 10.5px/1.4 var(--f-ui);padding:0 5px;border-radius:4px;color:var(--paper);vertical-align:1px}
+.tier.A{background:var(--tA)}.tier.B{background:var(--tB)}.tier.C{background:var(--tC)}.tier.D{background:var(--tD)}
+.ev .c{font-family:var(--f-cop)}
+mark{background:var(--hl);color:inherit;border-radius:3px}
+
+/* reader mode */
+.reader{display:grid;gap:22px;padding-bottom:60px}
+.para{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.para .bt{font-family:var(--f-cop);font-size:calc(22px*var(--fs));line-height:1.75}
+.para .bt span{cursor:pointer;border-radius:4px}
+.para .bt span:hover{background:var(--gold-soft)}
+.para .bt span.on{background:var(--gold-soft);box-shadow:0 0 0 1px var(--gold)}
+.para .mt{display:grid;gap:10px;font-size:calc(15px*var(--fs))}
+.para .mt p{margin:0}
+.para .pop{grid-column:1/-1}
+.para .dropcap::first-letter{font-size:2.4em;color:var(--red);float:left;line-height:.9;padding-inline-end:6px}
+@media (max-width:760px){.para{grid-template-columns:1fr;gap:10px}}
+
+/* parallel mode */
+.ptable{overflow-x:auto;padding-bottom:60px}
+.ptable table{border-collapse:collapse;width:100%;min-width:640px}
+.ptable td,.ptable th{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:start;font-size:calc(14.5px*var(--fs))}
+.ptable th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);position:sticky;top:0;background:var(--bg)}
+.ptable td.cop{font-size:calc(18px*var(--fs))}
+.ptable td.idc{white-space:nowrap}
+
+/* about / modal */
+.about{font-family:var(--f-body);max-width:78ch}
+.about h3{font-family:var(--f-disp);font-weight:400;font-size:22px;margin:22px 0 6px}
+.abbrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 18px;font-family:var(--f-ui);font-size:13.5px}
+.abbrs abbr{font-variant:small-caps;text-transform:lowercase;font-weight:600;text-decoration:none;display:inline-block;min-width:60px}
+.searchinfo{color:var(--muted);font-size:13px;margin:16px 0 8px}
+.loading{padding:40px 0;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;padding-block:20px 40px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap inner">
+    <div style="display:grid;gap:14px;min-width:0">
+      <div class="eyebrow" data-i18n="eyebrow">Antoine de Saint-Exupéry · Bohairic Coptic translation</div>
+      <h1><span class="init">Ⲡ</span>ⲓⲕⲟⲩϫⲓ<br>ⲛ̀ⲁⲣⲭⲱⲛ</h1>
+      <p class="sub">Le Petit Prince · الأمير الصغير · Der kleine Prinz · 星の王子さま</p>
+      <p class="lede" data-i18n="lede">The complete text in classical biblical Bohairic with jinkim, sentence by sentence, with Leipzig-style morpheme glosses, a literal rendering, translations into Egyptian Arabic, English, German and Japanese, and the evidence behind every lexical and grammatical choice.</p>
+      <div class="stats">
+        <div>1528<small data-i18n="sSent">sentences</small></div>
+        <div>28<small data-i18n="sChap">sections</small></div>
+        <div>62<small data-i18n="sBatch">batches</small></div>
+        <div>5<small data-i18n="sLang">languages</small></div>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 300 312">
+        <defs>
+          <radialGradient id="pl" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#f4d98b"/><stop offset=".55" stop-color="#c98a2a"/><stop offset="1" stop-color="#5a3410"/></radialGradient>
+          <radialGradient id="glow" r="50%"><stop offset="0" stop-color="#e0b552" stop-opacity=".35"/><stop offset="1" stop-color="#e0b552" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="150" cy="150" r="148" fill="url(#glow)"/>
+        <!-- Coptic interlace ring -->
+        <g fill="none" stroke="#e0b552" stroke-width="2">
+          <circle cx="150" cy="150" r="128"/>
+          <circle cx="150" cy="150" r="116" stroke="#e2685c" stroke-width="1.5"/>
+        </g>
+        <g id="knots" fill="none" stroke="#e0b552" stroke-width="1.6"></g>
+        <circle cx="150" cy="158" r="62" fill="url(#pl)"/>
+        <ellipse cx="150" cy="160" rx="96" ry="18" fill="none" stroke="#f3ecd6" stroke-opacity=".7" stroke-width="2" transform="rotate(-14 150 160)"/>
+        <g transform="rotate(-34 150 158)"><path d="M136 98 l6 -14 h8 l6 14z" fill="#7a4a1c" stroke="#f3ecd6" stroke-width="1.2"/><path d="M146 82 q-3 -8 2 -14 q4 6 -1 14" fill="none" stroke="#f3ecd6" stroke-opacity=".6" stroke-width="1.2"/></g>
+        <g transform="rotate(-58 150 158)"><path d="M141 98 l4 -9 h6 l4 9z" fill="#7a4a1c" stroke="#f3ecd6" stroke-width="1.1"/></g>
+        <g transform="rotate(30 150 158)"><path d="M150 97 v-16" stroke="#6cc39a" stroke-width="2"/><path d="M150 88 q-6 -2 -7 -7 q5 0 7 4" fill="#6cc39a"/><path d="M144 76 q6 -12 12 0 q-2 6 -6 6 q-4 0 -6 -6z" fill="#e2685c" stroke="#f3ecd6" stroke-width=".8"/><path d="M137 98 v-16 a13 13 0 0 1 26 0 v16" fill="#f3ecd6" fill-opacity=".1" stroke="#f3ecd6" stroke-opacity=".85" stroke-width="1.3"/><path d="M141 82 a9 9 0 0 1 5 -8" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/></g>
+        <g transform="rotate(78 150 158)"><path d="M150 97 v-8" stroke="#6cc39a" stroke-width="2.5"/><path d="M150 91 l-4 -3 M150 92 l4 -4" stroke="#6cc39a" stroke-width="1.6"/></g>
+        <g fill="#f3ecd6"><path d="M70 70 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/><path d="M232 82 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/><path d="M226 222 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 7 -2.5z"/></g>
+        <text x="150" y="306" text-anchor="middle" font-family="Noto Sans Coptic" font-size="17" fill="#e0b552">ⲡⲓⲕⲟⲩϫⲓ ⲙ̀ⲡⲗⲁⲛⲏⲧⲏⲥ</text>
+      </svg>
+    </div>
+  </div>
+  <svg class="dune" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46 L0 30 C150 6 300 40 470 22 S760 4 900 26 S1100 36 1200 18 L1200 46Z" fill="var(--bg)"/></svg>
+</header>
+
+<nav class="bar" id="bar" aria-label="Display options">
+  <div class="wrap">
+    <a href="#home" class="iconbtn" data-i18n="contents">Contents</a>
+    <select id="chsel" aria-label="Chapter"></select>
+    <div class="seg" role="group" aria-label="View">
+      <button id="vm-int" data-mode="interlinear" aria-pressed="true" data-i18n="mInt">Interlinear</button>
+      <button id="vm-read" data-mode="reader" aria-pressed="false" data-i18n="mRead">Reader</button>
+      <button id="vm-par" data-mode="parallel" aria-pressed="false" data-i18n="mPar">Parallel</button>
+    </div>
+    <input type="search" id="q" placeholder="Search Coptic, glosses, translations…" data-i18n-ph="search">
+    <button class="iconbtn more" id="more" aria-expanded="false" data-i18n="options">Options</button>
+    <div class="spacer"></div>
+    <div class="grp opt">
+      <span class="lbl" data-i18n="layers">Layers</span>
+      <label class="chip"><input type="checkbox" id="o-seg" checked><span data-i18n="oSeg">Morphemes</span></label>
+      <label class="chip"><input type="checkbox" id="o-gl" checked><span data-i18n="oGl">Glosses</span></label>
+      <label class="chip"><input type="checkbox" id="o-lit" checked><span data-i18n="oLit">Literal</span></label>
+      <label class="chip"><input type="checkbox" id="o-ev"><span data-i18n="oEv">Evidence open</span></label>
+      <label class="chip"><input type="checkbox" id="o-notes" checked><span data-i18n="oNotes">Batch notes</span></label>
+    </div>
+    <div class="grp opt">
+      <span class="lbl" data-i18n="trans">Translations</span>
+      <label class="chip"><input type="checkbox" id="t-ar" checked><span class="ar">عامية</span></label>
+      <label class="chip"><input type="checkbox" id="t-en" checked><span>EN</span></label>
+      <label class="chip"><input type="checkbox" id="t-de" checked><span>DE</span></label>
+      <label class="chip"><input type="checkbox" id="t-ja" checked><span class="ja">日本語</span></label>
+    </div>
+    <div class="grp opt">
+      <span class="lbl" data-i18n="ui">Interface</span>
+      <select id="uil" aria-label="Interface language">
+        <option value="en">English</option><option value="ja">日本語</option><option value="de">Deutsch</option><option value="ar">عربي مصري</option>
+      </select>
+      <label class="chip" title="Text size"><span>A</span><input type="range" id="fs" min="0.8" max="1.5" step="0.05" value="1" style="width:80px"><span style="font-size:16px">A</span></label>
+      <button class="iconbtn" id="theme" aria-label="Theme">◐</button>
+      <a href="#about" class="iconbtn" data-i18n="about">About &amp; abbreviations</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap" id="main"><div class="loading">Loading…</div></main>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script>
+(()=>{
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem("lpp."+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("lpp."+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- interface strings ---------- */
+const I18N={
+en:{journey:"The little prince’s journey: from asteroid B 612 through asteroids 325–330 to the Earth. Select a planet to open its chapter.",eyebrow:"Antoine de Saint-Exupéry · Bohairic Coptic translation",lede:"The complete text in classical biblical Bohairic with jinkim, sentence by sentence, with Leipzig-style morpheme glosses, a literal rendering, translations into Egyptian Arabic, English, German and Japanese, and the evidence behind every lexical and grammatical choice.",sSent:"sentences",sChap:"sections",sBatch:"batches",sLang:"languages",contents:"Contents",mInt:"Interlinear",mRead:"Reader",mPar:"Parallel",search:"Search Coptic, glosses, translations…",options:"Options",layers:"Layers",oSeg:"Morphemes",oGl:"Glosses",oLit:"Literal",oEv:"Evidence open",oNotes:"Batch notes",trans:"Translations",ui:"Interface",about:"About & abbreviations",chapters:"Chapters",homeNote:"Choose a chapter. Every sentence carries its ID (chapter.paragraph.sentence); the French source is identified by ID only and is not reproduced here.",sentences:"sentences",evidence:"Evidence and analysis",literal:"Literal",prev:"Previous",next:"Next",notes:"Translator’s notes for this chapter",batch:"Batch",noTr:"Modern-language lines were not made for batches 027–029.",results:"matches",searching:"Searching all chapters…",tapHint:"Tap a sentence to open its interlinear analysis.",dedic:"Dedication",chapter:"Chapter",evLang:"The evidence notes are written in English."},
+ja:{journey:"王子さまの旅：小惑星B612から小惑星325〜330をめぐり、地球へ。惑星を選ぶとその章が開きます。",eyebrow:"サン＝テグジュペリ『星の王子さま』· ボハイラ方言コプト語訳",lede:"古典的な聖書ボハイラ方言（ジンキム付き）による全訳。一文ごとにライプツィヒ式形態素グロス、直訳、エジプト・アラビア語・英語・ドイツ語・日本語訳、そして語彙・文法の選択を支える典拠を付す。",sSent:"文",sChap:"章",sBatch:"バッチ",sLang:"言語",contents:"目次",mInt:"逐語グロス",mRead:"読書",mPar:"対照",search:"コプト語・グロス・訳文を検索…",options:"表示設定",layers:"表示層",oSeg:"形態素",oGl:"グロス",oLit:"直訳",oEv:"典拠を展開",oNotes:"バッチ注記",trans:"訳文",ui:"表示言語",about:"解説と略号",chapters:"章一覧",homeNote:"章を選んでください。各文には ID（章.段落.文）を付しています。フランス語原文は ID でのみ参照し、ここには掲載していません。",sentences:"文",evidence:"典拠と分析",literal:"直訳",prev:"前の章",next:"次の章",notes:"この章の訳者注記",batch:"バッチ",noTr:"バッチ027–029では現代語訳を作成していません。",results:"件",searching:"全章を検索中…",tapHint:"文をタップすると逐語分析が開きます。",dedic:"献辞",chapter:"第",evLang:"典拠注は英語で記述されています。"},
+de:{journey:"Die Reise des kleinen Prinzen: vom Asteroiden B 612 über die Asteroiden 325–330 zur Erde. Wählen Sie einen Planeten, um sein Kapitel zu öffnen.",eyebrow:"Antoine de Saint-Exupéry · Übersetzung ins Bohairische",lede:"Der vollständige Text in klassischem biblischem Bohairisch mit Djinkim, Satz für Satz, mit Morphemglossierung nach den Leipzig Glossing Rules, wörtlicher Wiedergabe, Übersetzungen ins Ägyptisch-Arabische, Englische, Deutsche und Japanische sowie den Belegen für jede lexikalische und grammatische Entscheidung.",sSent:"Sätze",sChap:"Abschnitte",sBatch:"Lieferungen",sLang:"Sprachen",contents:"Inhalt",mInt:"Interlinear",mRead:"Lesen",mPar:"Parallel",search:"Koptisch, Glossen, Übersetzungen suchen…",options:"Optionen",layers:"Ebenen",oSeg:"Morpheme",oGl:"Glossen",oLit:"Wörtlich",oEv:"Belege offen",oNotes:"Anmerkungen",trans:"Übersetzungen",ui:"Oberfläche",about:"Über & Abkürzungen",chapters:"Kapitel",homeNote:"Wählen Sie ein Kapitel. Jeder Satz trägt seine ID (Kapitel.Absatz.Satz); der französische Text wird nur über die ID identifiziert und hier nicht wiedergegeben.",sentences:"Sätze",evidence:"Belege und Analyse",literal:"Wörtlich",prev:"Zurück",next:"Weiter",notes:"Anmerkungen des Übersetzers zu diesem Kapitel",batch:"Lieferung",noTr:"Für die Lieferungen 027–029 wurden keine modernen Übersetzungen angefertigt.",results:"Treffer",searching:"Alle Kapitel werden durchsucht…",tapHint:"Tippen Sie auf einen Satz, um die Interlinearanalyse zu öffnen.",dedic:"Widmung",chapter:"Kapitel",evLang:"Die Belegnotizen sind auf Englisch verfasst."},
+ar:{journey:"رحلة الأمير الصغير: من الكويكب B 612 مرورًا بالكويكبات 325–330 لحد الأرض. اختار كوكب عشان يفتح الفصل بتاعه.",eyebrow:"أنطوان دو سانت إكزوبيري · ترجمة للقبطي البحيري",lede:"النص كامل بالبحيري الكتابي الكلاسيكي بالجنكيم، جملة جملة، مع تقطيع صرفي على طريقة لايبزيج، وترجمة حرفية، وترجمات بالعامية المصرية والإنجليزي والألماني والياباني، والشواهد اللي بتبرر كل اختيار في المفردات والنحو.",sSent:"جملة",sChap:"قسم",sBatch:"دفعة",sLang:"لغات",contents:"الفهرس",mInt:"تحليل سطري",mRead:"قراءة",mPar:"مقارنة",search:"دوّر في القبطي والتحليل والترجمات…",options:"الإعدادات",layers:"الطبقات",oSeg:"المورفيمات",oGl:"التحليل",oLit:"حرفي",oEv:"افتح الشواهد",oNotes:"ملاحظات الدفعات",trans:"الترجمات",ui:"لغة الواجهة",about:"عن المشروع والاختصارات",chapters:"الفصول",homeNote:"اختار فصل. كل جملة ليها رقم (فصل.فقرة.جملة)؛ النص الفرنساوي متعرّف بالرقم بس ومش منشور هنا.",sentences:"جملة",evidence:"الشواهد والتحليل",literal:"حرفي",prev:"اللي قبله",next:"اللي بعده",notes:"ملاحظات المترجم على الفصل ده",batch:"دفعة",noTr:"الدفعات 027–029 اتعملت من غير الترجمات الحديثة.",results:"نتيجة",searching:"بيدوّر في كل الفصول…",tapHint:"دوس على أي جملة عشان يظهر تحليلها السطري.",dedic:"الإهداء",chapter:"الفصل",evLang:"ملاحظات الشواهد مكتوبة بالإنجليزي."}
+};
+let L=store.get("ui","en"); if(!I18N[L])L="en";
+const t=k=>(I18N[L]&&I18N[L][k])||I18N.en[k]||k;
+
+/* ---------- Leipzig abbreviations ---------- */
+const ABBR={
+"1":["first person","一人称","1. Person"],"2":["second person","二人称","2. Person"],"3":["third person","三人称","3. Person"],
+SG:["singular","単数","Singular"],PL:["plural","複数","Plural"],M:["masculine","男性","Maskulinum"],F:["feminine","女性","Femininum"],
+DEF:["definite article","定冠詞","bestimmter Artikel"],INDF:["indefinite article","不定冠詞","unbestimmter Artikel"],ART:["article","冠詞","Artikel"],
+DEM:["demonstrative","指示詞","Demonstrativ"],DIST:["distal","遠称","distal"],POSS:["possessive article","所有冠詞","Possessivartikel"],
+ATTR:["attributive linker ⲛ̀-","属性連結辞 ⲛ̀-","Attributivverbinder ⲛ̀-"],GEN:["genitive","属格","Genitiv"],ACC:["accusative / direct object marker","対格（直接目的語標識）","Akkusativ (Objektmarker)"],
+DAT:["dative","与格","Dativ"],ADV:["adverbial","副詞的","adverbial"],PST:["past / perfect","過去（完了）","Präteritum (Perfekt)"],
+PRET:["preterite converter ⲛⲉ…ⲡⲉ","過去転換辞 ⲛⲉ…ⲡⲉ","Präteritalkonverter ⲛⲉ…ⲡⲉ"],IPFV:["imperfective","未完了","imperfektiv"],
+FUT:["future","未来","Futur"],FUT3:["third (optative) future","第三未来（願望）","drittes Futur (Optativ)"],HAB:["habitual / aorist","習慣（アオリスト）","Habitualis (Aorist)"],AOR:["aorist","アオリスト","Aorist"],
+PRS:["present","現在","Präsens"],CIRC:["circumstantial","状況節","Zirkumstantial"],REL:["relative","関係節","Relativ"],COND:["conditional","条件","Konditional"],
+CONJ:["conjunctive","接続法","Konjunktiv"],TEMP:["temporal","時間節","Temporalis"],NEG:["negation","否定","Negation"],STAT:["stative (qualitative)","状態形","Stativ (Qualitativ)"],
+COP:["copula","コピュラ","Kopula"],COMP:["complementizer ϫⲉ","補文標識 ϫⲉ","Komplementierer ϫⲉ"],SBJ:["postposed subject marker ⲛ̀ϫⲉ","後置主語標識 ⲛ̀ϫⲉ","Marker des nachgestellten Subjekts ⲛ̀ϫⲉ"],
+EXIST:["existential ⲟⲩⲟⲛ","存在詞 ⲟⲩⲟⲛ","Existenzial ⲟⲩⲟⲛ"],INDEP:["independent pronoun","独立人称代名詞","selbständiges Pronomen"],
+NMLZ:["nominalizer ϫⲓⲛ-","名詞化接頭辞 ϫⲓⲛ-","Nominalisierer ϫⲓⲛ-"],ABSTR:["abstract noun ⲙⲉⲧ-","抽象名詞 ⲙⲉⲧ-","Abstraktum ⲙⲉⲧ-"],AGT:["agentive ⲣⲉϥ-","行為者 ⲣⲉϥ-","Agentiv ⲣⲉϥ-"],
+NUM:["numeral","数詞","Numerale"],ORD:["ordinal ⲙⲁϩ-","序数 ⲙⲁϩ-","Ordinale ⲙⲁϩ-"],IMP:["imperative","命令","Imperativ"],CAUS:["causative ⲑⲣⲉ-","使役 ⲑⲣⲉ-","Kausativ ⲑⲣⲉ-"],
+AUG:["augens ϩⲱ⸗","強調 ϩⲱ⸗","Augens ϩⲱ⸗"],PRIV:["privative ⲁⲧ-","欠如 ⲁⲧ-","Privativ ⲁⲧ-"],FOC:["focus","焦点","Fokus"],DO:["direct object","直接目的語","direktes Objekt"],
+YET:["“not yet” ⲙ̀ⲡⲁⲧⲉ-","「まだ〜ない」ⲙ̀ⲡⲁⲧⲉ-","„noch nicht“ ⲙ̀ⲡⲁⲧⲉ-"],IRR:["irrealis","非現実","Irrealis"],PTCL:["particle","小辞","Partikel"],LIM:["limitative ϣⲁ-","限界 ϣⲁ-","Limitativ ϣⲁ-"],
+JUSS:["jussive","指令","Jussiv"],INTJ:["interjection","間投詞","Interjektion"],INTERJ:["interjection","間投詞","Interjektion"],CONSTR:["construct state","連語形","Status constructus"],PREN:["prenominal (construct) infinitive","名詞前不定詞（連語形）","pränominaler Infinitiv"],
+PRON:["pronoun","代名詞","Pronomen"],PRO:["pronoun","代名詞","Pronomen"],Q:["interrogative particle","疑問小辞","Fragepartikel"]};
+const abbrTitle=k=>{const a=ABBR[k];if(!a)return k;const i=L==="ja"?1:L==="de"?2:0;return a[i]};
+const ABBR_RE=/\b([123](?:SG|PL)?|[A-Z][A-Z0-9]{0,6})\b/g;
+
+/* ---------- chapter vignettes (original line drawings) ---------- */
+const P='fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+const ICON={
+"00":`<path ${P} d="M10 38 L10 12 Q10 9 13 9 L24 11 L35 9 Q38 9 38 12 L38 38 L24 40 L10 38Z M24 11 L24 40"/><path ${P} d="M30 6 L40 28"/>`,
+"01":`<path ${P} d="M8 40 L34 14 L40 20 L14 46Z M34 14 L38 10 L44 16 L40 20"/><path ${P} d="M6 30 q6 -10 14 -6"/>`,
+"02":`<path ${P} d="M4 36 q10 -8 20 -2 t20 -2"/><path ${P} d="M24 8 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/><path ${P} d="M8 44 h32"/>`,
+"03":`<circle ${P} cx="24" cy="26" r="11"/><ellipse ${P} cx="24" cy="26" rx="20" ry="5" transform="rotate(-15 24 26)"/><path ${P} d="M38 8 l1 3 3 1 -3 1 -1 3 -1 -3 -3 -1 3 -1z"/>`,
+"04":`<path ${P} d="M10 30 L34 16 L37 21 L13 35Z M34 16 L38 14 L41 19 L37 21"/><path ${P} d="M20 32 L14 44 M22 31 L28 44"/><circle cx="8" cy="10" r="1.6" fill="currentColor"/><circle cx="16" cy="6" r="1" fill="currentColor"/>`,
+"05":`<path ${P} d="M24 44 V24 M24 28 q-10 -2 -14 -10 M24 26 q10 -2 14 -12 M24 24 q-2 -10 2 -16"/><path ${P} d="M8 44 h32"/>`,
+"06":`<path ${P} d="M6 34 h36"/><path ${P} d="M12 34 a12 12 0 0 1 24 0"/><path ${P} d="M24 14 v-6 M12 20 l-4 -4 M36 20 l4 -4 M8 40 h32 M14 45 h20"/>`,
+"07":`<path ${P} d="M24 44 V24"/><path ${P} d="M24 24 q-8 -4 -6 -12 q6 0 6 6 q0 -6 6 -6 q2 8 -6 12"/><path ${P} d="M24 34 q-8 0 -10 -6 M24 36 q8 0 10 -6"/>`,
+"08":`<path ${P} d="M24 44 V26"/><path ${P} d="M24 26 c-8 -2 -9 -12 -4 -16 c2 3 4 3 4 3 c0 0 2 0 4 -3 c5 4 4 14 -4 16Z"/><path ${P} d="M24 38 q6 -1 9 -6 M24 33 l-4 -3"/>`,
+"09":`<path ${P} d="M6 22 q5 -5 10 0 q5 -5 10 0 M20 34 q4 -4 8 0 q4 -4 8 0 M28 12 q3 -3 6 0 q3 -3 6 0"/>`,
+"10":`<path ${P} d="M8 34 L6 14 L16 24 L24 10 L32 24 L42 14 L40 34Z M8 40 h32"/><circle cx="24" cy="28" r="2" fill="currentColor"/>`,
+"11":`<path ${P} d="M14 34 V12 h20 V34 M6 34 h36 q0 6 -18 6 q-18 0 -18 -6Z M14 28 h20"/>`,
+"12":`<path ${P} d="M20 6 h8 v8 l4 6 v22 h-16 v-22 l4 -6Z M16 28 h16"/>`,
+"13":`<ellipse ${P} cx="24" cy="38" rx="14" ry="4"/><path ${P} d="M10 38 v-6 M38 38 v-6"/><ellipse ${P} cx="24" cy="32" rx="14" ry="4"/><ellipse ${P} cx="24" cy="24" rx="10" ry="3"/><path ${P} d="M14 24 v-5 M34 24 v-5"/><ellipse ${P} cx="24" cy="19" rx="10" ry="3"/>`,
+"14":`<path ${P} d="M24 46 V20 M18 46 h12"/><path ${P} d="M16 20 h16 l-3 -10 h-10Z M20 10 l4 -4 4 4"/><path ${P} d="M24 14 v2"/><path ${P} d="M8 14 l-3 -2 M40 14 l3 -2 M10 22 h-4 M38 22 h4"/>`,
+"15":`<circle ${P} cx="24" cy="22" r="14"/><path ${P} d="M10 22 h28 M24 8 q-8 14 0 28 q8 -14 0 -28"/><path ${P} d="M16 44 h16 M24 36 v8"/>`,
+"16":`<circle ${P} cx="24" cy="24" r="16"/><path ${P} d="M14 16 q6 2 4 8 q-4 2 -2 8 M30 12 q-2 6 4 8 q4 2 2 8 q-6 0 -8 6"/>`,
+"17":`<path ${P} d="M8 40 q8 -10 16 -4 t16 -6 q4 -4 0 -10 q-4 -4 -8 0"/><path ${P} d="M32 20 l-3 -3 M32 20 l-1 -4"/><circle cx="35" cy="18" r="1" fill="currentColor"/>`,
+"18":`<path ${P} d="M4 38 q12 -6 22 -2 t18 -2"/><path ${P} d="M24 36 V24 M24 24 l-4 -6 M24 24 l4 -6 M24 24 v-6"/>`,
+"19":`<path ${P} d="M4 42 L18 14 L26 28 L32 18 L44 42Z"/><path ${P} d="M14 22 l4 -8 4 6"/><path ${P} d="M36 8 q4 2 4 6 M40 6 q6 4 6 10"/>`,
+"20":`<g ${P}><path d="M10 44 V30 M24 44 V26 M38 44 V30"/><circle cx="10" cy="26" r="4"/><circle cx="24" cy="21" r="5"/><circle cx="38" cy="26" r="4"/></g>`,
+"21":`<path ${P} d="M8 40 q4 -10 14 -10 l6 -12 4 8 6 -8 -2 14 q-2 8 -12 8 h-16Z"/><path ${P} d="M8 40 q-4 -10 6 -14"/><circle cx="30" cy="24" r="1.2" fill="currentColor"/>`,
+"22":`<rect ${P} x="6" y="18" width="18" height="14" rx="2"/><rect ${P} x="26" y="18" width="16" height="14" rx="2"/><circle ${P} cx="12" cy="36" r="3"/><circle ${P} cx="34" cy="36" r="3"/><path ${P} d="M4 42 h40 M10 14 q2 -6 8 -6"/>`,
+"23":`<rect ${P} x="10" y="18" width="28" height="12" rx="6" transform="rotate(-30 24 24)"/><path ${P} d="M19 31 l10 -14"/>`,
+"24":`<path ${P} d="M12 22 v20 h24 v-20 M10 22 h28 M14 22 V10 h20 V22 M24 10 v6"/><path ${P} d="M18 30 h12 M18 36 h12"/>`,
+"25":`<circle ${P} cx="24" cy="10" r="4"/><path ${P} d="M24 14 V26 M18 26 h12 l-2 14 h-8Z M8 6 h32"/>`,
+"26":`<path ${P} d="M4 40 h40 M6 40 V26 h36 V40 M6 32 h36 M16 26 v6 M28 26 v6 M22 32 v8 M34 32 v8 M10 32 v8"/><path ${P} d="M32 8 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/>`,
+"27":`<g fill="currentColor"><path d="M24 6 l2.4 6.6 7 .3 -5.5 4.3 1.9 6.8 -5.8 -4 -5.8 4 1.9 -6.8 -5.5 -4.3 7 -.3z"/><circle cx="8" cy="30" r="1.6"/><circle cx="40" cy="28" r="1.4"/><circle cx="16" cy="40" r="1.2"/><circle cx="34" cy="42" r="1.6"/><circle cx="26" cy="34" r="1"/></g>`};
+const icon=c=>`<svg viewBox="0 0 48 48" aria-hidden="true">${ICON[c]||ICON["27"]}</svg>`;
+/* Coptic numerals: letters with supralinear stroke */
+const copNum=n=>{const u=["","ⲁ","ⲃ","ⲅ","ⲇ","ⲉ","ⲋ","ⲍ","ⲏ","ⲑ"],te=["","ⲓ","ⲕ"];return [...(te[Math.floor(n/10)]+u[n%10])].map(c=>c+"̅").join("")};
+const FRENCH_ROMAN={};
+
+/* ---------- state ---------- */
+const S={mode:store.get("mode","interlinear"),seg:store.get("seg",true),gl:store.get("gl",true),lit:store.get("lit",true),ev:store.get("ev",false),notes:store.get("notes",true),
+  tr:store.get("tr",{ar:true,en:true,de:true,ja:true}),fs:store.get("fs",1),theme:store.get("theme",null)};
+let META=null; const CH={}; let curCh=null; let q=""; let searchTimer=null;
+
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fold=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ̅⳯-⳱︠-︯]/g,"").toLowerCase();
+function hiCop(s){ if(!q) return esc(s); return markFold(s,q)}
+function markFold(s,needle){ // highlight ignoring diacritics
+  const raw=String(s); const f=[]; const map=[];
+  for(let i=0;i<raw.length;i++){const c=raw[i];const fc=fold(c);for(const ch of fc){f.push(ch);map.push(i)}}
+  const fs=f.join(""), n=fold(needle); if(!n) return esc(raw);
+  let out="",last=0,idx=fs.indexOf(n);
+  if(idx<0) return esc(raw);
+  while(idx>=0){const a=map[idx];let b=map[idx+n.length-1]+1;while(b<raw.length&&fold(raw[b])==="")b++;
+    out+=esc(raw.slice(last,a))+"<mark>"+esc(raw.slice(a,b))+"</mark>";last=b;idx=fs.indexOf(n,idx+n.length)}
+  return out+esc(raw.slice(last));
+}
+const glossHTML=g=>esc(g).replace(ABBR_RE,(m,k)=>{const parts=k.match(/^([123])(SG|PL)$/);if(parts)return `<abbr title="${esc(abbrTitle(parts[1])+" "+abbrTitle(parts[2]))}">${k}</abbr>`;return ABBR[k]?`<abbr title="${esc(abbrTitle(k))}">${k}</abbr>`:k});
+const COPRE=/([Ⲁ-⳿Ϣ-ϯ][Ⲁ-⳿Ϣ-ϯ̀-̣̅̄̈̀́⳯-⳱\-⸗=ⲹ]*)/g;
+function evHTML(x){
+  let h=q?markFold(x,q):esc(x);
+  h=h.replace(/\[([ABCD])(?:,\s*[^\]]*)?\]/g,(m,k)=>`<span class="tier ${k}" title="${({A:"A: verified in a machine-readable Bohairic text",B:"B: unverified citation",C:"C: attested in another dialect only, transposed",D:"D: unattested loan or coinage"})[k]}">${k}</span>`);
+  return h;
+}
+
+/* ---------- data ---------- */
+async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(u+" "+r.status);return r.json()}
+async function loadCh(c){if(!CH[c])CH[c]=(await getJSON(`data/ch${c}.json`)).s;return CH[c]}
+
+/* ---------- render pieces ---------- */
+function chapterTitle(ch,short){
+  if(ch.c==="00") return t("dedic");
+  return L==="ja"?`第${parseInt(ch.c)}章`:L==="ar"?`${t("chapter")} ${parseInt(ch.c)}`:`${t("chapter")} ${ch.roman}`;
+}
+function trRows(s){
+  const order=[["ar","عامية","rtl"],["en","EN",""],["de","DE",""],["ja","JA",""]];
+  const on=order.filter(o=>S.tr[o[0]]);
+  if(!on.length) return "";
+  if(!s.en&&!s.ar) return `<div class="tr"><div class="missing">${esc(t("noTr"))}</div></div>`;
+  return `<div class="tr">`+on.map(([k,lab,d])=>`<div class="row"><span class="k">${lab}</span><span lang="${k}" ${d?'dir="rtl"':''}>${q?markFold(s[k],q):esc(s[k])}</span></div>`).join("")+`</div>`;
+}
+function sentCard(s){
+  let ig="";
+  if(S.seg||S.gl){
+    const ws=[];for(const r of s.r){for(let i=0;i<r[0].length;i++)ws.push([r[0][i],r[1][i]||""])}
+    ig=`<div class="igl">`+ws.map(([m,g])=>`<span class="w">${S.seg?`<span class="m" data-q="${esc(m.replace(/[-=]/g,""))}">${hiCop(m)}</span>`:""}${S.gl?`<span class="g">${glossHTML(g)}</span>`:""}</span>`).join("")+`</div>`;
+  }
+  const lit=S.lit&&s.f?`<div class="lit"><b>${esc(t("literal"))}</b>${q?markFold(s.f,q):esc(s.f)}</div>`:"";
+  const ev=s.e&&s.e.length?`<details class="ev" ${S.ev?"open":""}><summary>${esc(t("evidence"))} · ${s.e.length}</summary><ul>${s.e.map(x=>`<li>${evHTML(x)}</li>`).join("")}</ul></details>`:"";
+  const sid=s.id.replace(/\./g,"-");
+  return `<article class="sent" id="s${sid}"><div class="top"><a class="sid" href="#s${sid}" title="${esc(t("batch"))} ${s.b}">${s.id}</a><div class="boh" lang="cop">${hiCop(s.c)}</div></div>${ig}${lit}${trRows(s)}${ev}</article>`;
+}
+function notesBlock(ch){
+  if(!S.notes) return "";
+  const parts=ch.batches.map(b=>{const n=META.intros[b];if(!n||!n.paras.length)return "";return `<h4>${esc(t("batch"))} ${b} · ${esc(n.range)}</h4>`+n.paras.map(p=>`<p>${evHTML(p)}</p>`).join("")}).join("");
+  if(!parts) return "";
+  return `<details class="notes"><summary>${esc(t("notes"))}</summary><div class="body">${parts}<p style="color:var(--muted);font-size:13px">${esc(t("evLang"))}</p></div></details>`;
+}
+function chHeader(ch){
+  const i=META.chapters.findIndex(x=>x.c===ch.c);
+  const prev=META.chapters[i-1],next=META.chapters[i+1];
+  return `<div class="chhead"><div class="roundel big">${icon(ch.c)}</div><div style="min-width:0">
+   <div class="eyebrow" style="color:var(--gold)">${esc(chapterTitle(ch))}${ch.c!=="00"?` · <span class="cop" style="color:var(--red);letter-spacing:0">${copNum(parseInt(ch.c))}</span>`:""} · ${ch.n} ${esc(t("sentences"))}</div>
+   <h2 lang="cop">${esc(ch.c==="00"?"Ⲡⲓϯⲁⲛⲁⲑⲏⲙⲁ":ch.cop)}</h2>
+   <div class="pager">${prev?`<a href="#ch${prev.c}">← ${esc(t("prev"))}</a>`:""}${next?`<a href="#ch${next.c}">${esc(t("next"))} →</a>`:""}</div></div></div>`;
+}
+function groupParas(arr){const g=[];let cur=null;for(const s of arr){const p=s.id.slice(0,5);if(!cur||cur.p!==p){cur={p,s:[]};g.push(cur)}cur.s.push(s)}return g}
+function readerView(arr){
+  const firstTr=["en","ja","de","ar"].filter(k=>S.tr[k]);
+  return `<p class="searchinfo">${esc(t("tapHint"))}</p><div class="reader">`+groupParas(arr).map((g,gi)=>{
+    const bt=g.s.map(s=>`<span data-id="${s.id}" lang="cop">${hiCop(s.c)}</span>`).join(" ");
+    const mt=firstTr.map(k=>{const txt=g.s.map(s=>s[k]).filter(Boolean).join(" ");return txt?`<p lang="${k}" ${k==="ar"?'dir="rtl"':''}>${q?markFold(txt,q):esc(txt)}</p>`:""}).join("")||(g.s[0].en?"":`<p class="tr missing">${esc(t("noTr"))}</p>`);
+    return `<section class="para" id="p${g.p.replace('.','-')}"><div class="bt ${gi===0?"dropcap":""}">${bt}</div><div class="mt">${mt}</div><div class="pop"></div></section>`}).join("")+`</div>`;
+}
+function parallelView(arr){
+  const cols=[["ar","عامية"],["en","English"],["de","Deutsch"],["ja","日本語"]].filter(c=>S.tr[c[0]]);
+  return `<div class="ptable"><table><thead><tr><th>ID</th><th>Ⲙⲉⲧⲣⲉⲙⲛ̀ⲭⲏⲙⲓ</th>${S.lit?`<th>${esc(t("literal"))}</th>`:""}${cols.map(c=>`<th>${c[1]}</th>`).join("")}</tr></thead><tbody>`+
+   arr.map(s=>`<tr id="s${s.id.replace(/\./g,"-")}"><td class="idc"><a class="sid" href="#s${s.id.replace(/\./g,"-")}">${s.id}</a></td><td class="cop" lang="cop">${hiCop(s.c)}</td>${S.lit?`<td><i>${esc(s.f)}</i></td>`:""}${cols.map(c=>`<td lang="${c[0]}" ${c[0]==="ar"?'dir="rtl"':''}>${q?markFold(s[c[0]],q):esc(s[c[0]])}</td>`).join("")}</tr>`).join("")+`</tbody></table></div>`;
+}
+function body(arr){return S.mode==="reader"?readerView(arr):S.mode==="parallel"?parallelView(arr):`<div class="sents">${arr.map(sentCard).join("")}</div>`}
+
+/* ---------- views ---------- */
+function journey(){
+  const st=[["03","B 612"],["10","325"],["11","326"],["12","327"],["13","328"],["14","329"],["15","330"],["16","Ⲡ̀ⲕⲁϩⲓ"]];
+  const W=1100,H=230,cols=["#c98a2a","#8ea7ff","#e2685c","#6cc39a","#e0b552","#b07ad8","#5fb3c8","#4f8fd6"];
+  let path="",pl="";
+  st.forEach(([c,lab],i)=>{const x=70+i*(W-140)/(st.length-1),y=118+Math.sin(i*1.15)*42,r=i===st.length-1?40:22+((i*7)%3)*4;
+    path+=(i?" L":"M")+x.toFixed(0)+" "+y.toFixed(0);
+    pl+=`<a href="#ch${c}" class="jp"><title>${esc(chapterTitle(META.chapters.find(x=>x.c===c)||{c}))}</title><circle cx="${x}" cy="${y}" r="${r+10}" fill="${cols[i]}" opacity=".18"/><circle cx="${x}" cy="${y}" r="${r}" fill="${cols[i]}"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.5}" fill="#fff" opacity=".18"/><g transform="translate(${x-17} ${y-r-38}) scale(.72)" style="color:#e0b552">${ICON[c]}</g><text x="${x}" y="${y+r+22}" text-anchor="middle" font-family="var(--f-cop)" font-size="15" fill="#f3ecd6">${lab}</text></a>`});
+  const stars=Array.from({length:70},(_,i)=>`<circle cx="${(i*157)%W}" cy="${(i*89)%H}" r="${(i%5)/4+.4}" fill="#f3ecd6" opacity="${.25+(i%4)/6}"/>`).join("");
+  return `<figure class="journey"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Journey across the asteroids">${stars}<path d="${path}" fill="none" stroke="#e0b552" stroke-width="1.6" stroke-dasharray="3 7" stroke-linecap="round"/>${pl}</svg><figcaption>${esc(t("journey"))}</figcaption></figure>`;
+}
+function home(){
+  curCh=null; $("#chsel").value="";
+  $("#main").innerHTML=`<section class="home">${journey()}<h2>${esc(t("chapters"))}</h2><p class="note">${esc(t("homeNote"))}</p>
+   <div class="chgrid">${META.chapters.map(ch=>`<a class="chcard" href="#ch${ch.c}"><div class="roundel">${icon(ch.c)}</div><div class="num">${ch.c==="00"?"✦":copNum(parseInt(ch.c))}</div><div class="t" lang="cop">${esc(ch.c==="00"?"Ⲡⲓϯⲁⲛⲁⲑⲏⲙⲁ":ch.cop.replace(" ⲛ̀ⲕⲉⲫⲁⲗⲉⲟⲛ",""))}</div><div class="n">${esc(chapterTitle(ch))} · ${ch.n}</div></a>`).join("")}</div></section>`;
+}
+async function showCh(c,targetId){
+  const ch=META.chapters.find(x=>x.c===c); if(!ch){home();return}
+  curCh=c; $("#chsel").value=c;
+  if(!CH[c]) $("#main").innerHTML=`<div class="loading">…</div>`;
+  const arr=await loadCh(c);
+  $("#main").innerHTML=chHeader(ch)+notesBlock(ch)+`<div class="ornament">✦ ✦ ✦</div>`+body(arr)+chHeader(ch).replace('class="chhead"','class="chhead" style="opacity:.85"');
+  if(targetId){const el=document.getElementById(targetId)||document.querySelector(`[data-id="${targetId.slice(1).replace(/-/g,".")}"]`);
+    if(el){el.classList.add("target");el.scrollIntoView({block:"center"});if(el.dataset.id)openPop(el)}}
+  else if(!q) window.scrollTo({top:document.querySelector(".bar").offsetTop,behavior:"instant"});
+}
+async function runSearch(){
+  const needle=fold(q);
+  if(needle.length<2){route();return}
+  $("#main").innerHTML=`<p class="searchinfo">${esc(t("searching"))}</p>`;
+  await Promise.all(META.chapters.map(ch=>loadCh(ch.c)));
+  if(fold(q)!==needle) return;
+  const hits=[];
+  for(const ch of META.chapters)for(const s of CH[ch.c]){
+    const hay=[s.c,s.f,s.ar,s.en,s.de,s.ja,...s.r.flat(2)].join(" ¦ ");
+    if(fold(hay).includes(needle))hits.push(s);
+  }
+  const shown=hits.slice(0,200);
+  $("#main").innerHTML=`<p class="searchinfo">“${esc(q)}” · ${hits.length} ${esc(t("results"))}${hits.length>200?" (200)":""}</p>`+body(shown);
+}
+function openPop(span){
+  const sec=span.closest(".para"); const pop=sec.querySelector(".pop");
+  const was=span.classList.contains("on");
+  sec.querySelectorAll(".bt span.on").forEach(x=>x.classList.remove("on"));
+  if(was){pop.innerHTML="";return}
+  span.classList.add("on");
+  const s=CH[span.dataset.id.slice(0,2)].find(x=>x.id===span.dataset.id);
+  pop.innerHTML=sentCard(s);
+}
+
+/* ---------- routing ---------- */
+function route(){
+  const h=location.hash.slice(1);
+  if(h==="about") return about();
+  let m=h.match(/^ch(\d\d)$/); if(m) return showCh(m[1]);
+  m=h.match(/^s(\d\d)-\d\d-\d+$/); if(m) return showCh(m[1],h);
+  home();
+}
+function about(){
+  curCh=null;
+  const keys=Object.keys(ABBR).filter(k=>!["INTERJ","PRO"].includes(k)).sort();
+  $("#main").innerHTML=`<section class="about">
+  <h3>Ⲡⲓⲕⲟⲩϫⲓ ⲛ̀ⲁⲣⲭⲱⲛ</h3>
+  <p>A complete translation of Antoine de Saint-Exupéry’s <i>Le Petit Prince</i> (1943) into Bohairic Coptic, prepared sentence by sentence in 62 batches between September and November 2026. The register is classical biblical Bohairic with jinkim, following the norm of Horner’s New Testament, Lagarde and the Bohairic Psalter. Each sentence is presented on three interlinear lines (segmented Coptic, Leipzig gloss, literal English) with translations into Egyptian Arabic, English, German and Japanese, and with notes giving the evidence for every lexical and constructional choice.</p>
+  <h3>Sentence IDs and the source</h3>
+  <p>Each sentence carries the ID <code>CC.PP.S</code> (chapter.paragraph.sentence; 00 = dedication) from a deterministic segmentation of the Project Gutenberg Australia e-text. The French text is identified by ID only and is not reproduced. French words appear in the notes only where a choice is discussed.</p>
+  <h3>Evidence tiers</h3>
+  <p><span class="tier A">A</span> verified in a machine-readable Bohairic text (Bohairic New Testament e-text or Bohairic examples in the Coptic Dictionary Online). <span class="tier B">B</span> citation not verified (e.g. Crum, <i>A Coptic Dictionary</i>). <span class="tier C">C</span> attested only in another dialect (mostly Sahidic) and transposed. <span class="tier D">D</span> unattested loan or coinage. “CD” = Crum, <i>A Coptic Dictionary</i>, page and column; “CDO” = Coptic Dictionary Online entry.</p>
+  <h3>Modern-language lines</h3>
+  <p>The four modern renderings were composed afresh for each sentence. Batches 027–029 (13.03.8–13.44.1, 75 sentences) were first produced without them; their Egyptian Arabic, English, German and Japanese lines were added on 23 November 2026, rendered from the Bohairic and its literal line. The evidence notes and the batch notes are written in English.</p>
+  <h3>Glossing abbreviations</h3>
+  <div class="abbrs">${keys.map(k=>`<div><abbr>${k}</abbr> ${esc(abbrTitle(k))}</div>`).join("")}</div>
+  <p style="margin-top:14px">Segmentation: <code>-</code> morpheme boundary, <code>=</code> clitic boundary (pronominal suffixes and prefixes), <code>\\</code> non-concatenative feature (e.g. <i>child\\PL</i>, <i>be.firm\\STAT</i>), <code>.</code> several meta-language elements for one morpheme.</p>
+  <h3>Illustrations</h3>
+  <p>The vignettes and the title roundel are original line drawings in the manner of Coptic manuscript ornament. Saint-Exupéry’s own illustrations are not reproduced.</p>
+  <p><a href="#home">← ${esc(t("contents"))}</a></p></section>`;
+  window.scrollTo({top:document.querySelector(".bar").offsetTop});
+}
+
+/* ---------- controls ---------- */
+function applyI18n(){
+  document.documentElement.lang=L;
+  $$("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
+  $$("[data-i18n-ph]").forEach(el=>el.placeholder=t(el.dataset.i18nPh));
+  $("#bar").dir=L==="ar"?"rtl":"ltr";
+  fillSel();
+  $("#foot").innerHTML=`Ⲡⲓⲕⲟⲩϫⲓ ⲛ̀ⲁⲣⲭⲱⲛ · Bohairic Coptic translation of <i>Le Petit Prince</i> · 1528 ${esc(t("sentences"))} · <a href="#about">${esc(t("about"))}</a>`;
+}
+function fillSel(){if(!META)return;const v=curCh||"";$("#chsel").innerHTML=`<option value="">${esc(t("contents"))}</option>`+META.chapters.map(ch=>`<option value="${ch.c}">${esc(chapterTitle(ch))} — ${esc(ch.c==="00"?"Ⲡⲓϯⲁⲛⲁⲑⲏⲙⲁ":ch.cop.replace(" ⲛ̀ⲕⲉⲫⲁⲗⲉⲟⲛ",""))}</option>`).join("");$("#chsel").value=v}
+function syncControls(){
+  $$(".seg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===S.mode)));
+  $("#o-seg").checked=S.seg;$("#o-gl").checked=S.gl;$("#o-lit").checked=S.lit;$("#o-ev").checked=S.ev;$("#o-notes").checked=S.notes;
+  for(const k of ["ar","en","de","ja"])$("#t-"+k).checked=!!S.tr[k];
+  $("#fs").value=S.fs; document.documentElement.style.setProperty("--fs",S.fs);
+  $("#uil").value=L;
+  if(S.theme)document.documentElement.dataset.theme=S.theme;
+}
+function rerender(){ if(q&&fold(q).length>=2) runSearch(); else if(curCh) showCh(curCh); }
+function save(){for(const k of ["mode","seg","gl","lit","ev","notes","tr","fs","theme"])store.set(k,S[k])}
+
+$$(".seg button").forEach(b=>b.onclick=()=>{S.mode=b.dataset.mode;save();syncControls();rerender()});
+[["o-seg","seg"],["o-gl","gl"],["o-lit","lit"],["o-ev","ev"],["o-notes","notes"]].forEach(([id,k])=>$("#"+id).onchange=e=>{S[k]=e.target.checked;save();rerender()});
+for(const k of ["ar","en","de","ja"])$("#t-"+k).onchange=e=>{S.tr[k]=e.target.checked;save();rerender()};
+$("#fs").oninput=e=>{S.fs=+e.target.value;document.documentElement.style.setProperty("--fs",S.fs);save()};
+$("#uil").onchange=e=>{L=e.target.value;store.set("ui",L);applyI18n();if(location.hash==="#about")about();else rerender();if(!curCh&&!q&&location.hash!=="#about")home()};
+$("#theme").onclick=()=>{const cur=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");S.theme=cur==="dark"?"light":"dark";document.documentElement.dataset.theme=S.theme;save()};
+$("#chsel").onchange=e=>{location.hash=e.target.value?"ch"+e.target.value:"home"};
+$("#more").onclick=()=>{const o=$("#bar").classList.toggle("open");$("#more").setAttribute("aria-expanded",String(o))};
+$("#q").oninput=e=>{q=e.target.value.trim();clearTimeout(searchTimer);searchTimer=setTimeout(()=>{if(fold(q).length>=2)runSearch();else route()},250)};
+document.addEventListener("click",e=>{
+  const sp=e.target.closest(".para .bt span[data-id]"); if(sp){openPop(sp);return}
+  const m=e.target.closest(".w .m[data-q]"); if(m){q=m.dataset.q;$("#q").value=q;runSearch();window.scrollTo({top:document.querySelector(".bar").offsetTop})}
+});
+window.addEventListener("hashchange",()=>{q="";$("#q").value="";route()});
+
+/* ---------- sky ---------- */
+function sky(){
+  const cv=$("#sky"),cx=cv.getContext("2d");let W,H,stars=[];const red=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=cv.width=r.width*d;H=cv.height=r.height*d;
+    stars=Array.from({length:Math.round(W*H/5200)},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()**3)*1.8*d+.3*d,p:Math.random()*6.28,s:.4+Math.random()*1.4,g:Math.random()<.12}))}
+  function draw(ts){cx.clearRect(0,0,W,H);for(const s of stars){const a=red?.8:.45+.55*Math.sin(s.p+ts/1000*s.s);cx.globalAlpha=Math.max(.08,a);cx.fillStyle=s.g?"#e0b552":"#f3ecd6";cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill()}
+    if(!red)requestAnimationFrame(draw)}
+  size();addEventListener("resize",size);requestAnimationFrame(draw);
+  // interlace knots on the roundel
+  const g=document.getElementById("knots");let h="";for(let i=0;i<24;i++){const a=i/24*Math.PI*2,x=150+122*Math.cos(a),y=150+122*Math.sin(a);h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6"/>`}g.innerHTML=h;
+}
+
+/* ---------- boot ---------- */
+(async()=>{
+  syncControls();applyI18n();sky();
+  try{META=await getJSON("data/meta.json")}catch(e){$("#main").innerHTML=`<p class="loading">The text data could not be loaded. Reload the page to try again.</p>`;return}
+  fillSel();route();
+})();
+})();
+</script>
+</body>
+</html>
