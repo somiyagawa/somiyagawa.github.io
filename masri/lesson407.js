@@ -1,0 +1,12 @@
+// Masri v407 overlay: preposition and possessive resumptives in relative clauses.
+// Independently authored; no external text, image, or audio is copied.
+(()=>{
+  const lesson={title:'フスハー：前置詞付き関係節と所有の戻り代名詞',pattern:'定名詞 ＋ الذي／التي ＋ 動詞・前置詞・所有の戻り代名詞 ／ カイロ口語 illi',explanation:'フスハーでは、先行詞が関係節内の目的語なら ـهُ／ـها、前置詞の目的語なら فيه／فيها、所有者なら後続名詞の ـهُ／ـها を残します。カイロ口語でも illi と كتبته／فيها／أخوه のように戻りを聞き取ります。サイーディーは地点差を含むため、一形を全域へ一般化しません。音声はカイロ口語のみです。',hook:'関係節の中に三つの空席を描きます。動詞の目的語なら ـهُ／ـها、前置詞の後なら فيه／فيها、所有者なら後ろの名詞に ـهُ／ـها。illi が入口で、戻り代名詞が先行詞へ戻る矢印です。',examples:[
+    {ar:'قريت الكتاب اللي كتبته امبارح.',lat:'ʔarēt il-kitāb illi katabto embāreḥ.',ja:'昨日私が書いた本を読みました。',gloss:'ʔarēt 読んだ・私 ｜ il-kitāb その本 ｜ illi 関係標識 ｜ katabto 書いた・私・それ ｜ embāreḥ 昨日',wg:['読んだ・私','その本','関係標識','書いた・私・それ','昨日']},
+    {ar:'دخلت القاعة اللي قعدت فيها.',lat:'daḫalt il-ʔāʕa illi ʔaʕadt fīha.',ja:'私が座った部屋に入りました。',gloss:'daḫalt 入った・私 ｜ il-ʔāʕa その部屋 ｜ illi 関係標識 ｜ ʔaʕadt 座った・私 ｜ fīha その中で・それ',wg:['入った・私','その部屋','関係標識','座った・私','その中で・それ']},
+    {ar:'قابلت الباحث اللي شفت أخوه.',lat:'ʔābalt il-bāḥes illi šuft aḫūh.',ja:'私は、その兄弟を見た研究者に会いました。',gloss:'ʔābalt 会った・私 ｜ il-bāḥes その研究者 ｜ illi 関係標識 ｜ šuft 見た・私 ｜ aḫūh 彼の兄弟',wg:['会った・私','その研究者','関係標識','見た・私','彼の兄弟']}
+  ],drill:{ja:'本・部屋・研究者の三例を、目的語・前置詞・所有に分けます。フスハーでは الكتابُ الذي كتبتُهُ、القاعةُ التي جلستُ فيها、الباحثُ الذي رأيتُ أخاهُ。会話では illi と كتبته／فيها／أخوه を対応させます。',tokens:['القاعة','التي','جلست','فيها'],lat:'il-ʔāʕa illi ʔaʕadt fīha.',why:'前置詞の目的語が先行詞なら、フスハーもカイロ口語も前置詞に戻り代名詞を残します。所有関係では後続名詞に ـهُ／ـها が付きます。サイーディーは地点ごとの記述を確認せず、カイロ口語の音声を地域方言の証拠にしません。',wg:['その部屋','関係標識','座った・私','その中で・それ']}};
+  const audio={'ʔarēt il-kitāb illi katabto embāreḥ.':['c14780efc1b00b66','77caaae98266fb80'],'daḫalt il-ʔāʕa illi ʔaʕadt fīha.':['cbf53476fdeed4c2','f842bb697f26599b'],'ʔābalt il-bāḥes illi šuft aḫūh.':['7bb354434db43ef0','f672e3c7b697d1c2'],'il-ʔāʕa illi ʔaʕadt fīha.':['e7b28172ea6aecae','faccfc862888c3ca']};
+  const apply=()=>{if(typeof DATA==='undefined'||!Array.isArray(DATA.grammar))return false;if(!DATA.grammar.some(x=>x.title===lesson.title)) DATA.grammar.push(lesson);const p=DATA.pathways?.find(x=>x.id==='advanced');const u=p?.units?.at(-1);if(u)u.lessons=Math.max(u.lessons||0,12);if(typeof window!=='undefined'&&window.CairoAudio)for(const [k,v] of Object.entries(audio))window.CairoAudio[k]=v;return true};
+  if(!apply()&&typeof setInterval==='function'){const t=setInterval(()=>{if(apply())clearInterval(t)},50);setTimeout(()=>clearInterval(t),10000)}
+})();
