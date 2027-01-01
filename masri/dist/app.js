@@ -120,6 +120,7 @@ function restoreMasriData(full){
  if(typeof applyTravel417==='function')applyTravel417(full);
  if(typeof applyVisit419==='function')applyVisit419(full);
  if(typeof applyTravel420==='function')applyTravel420(full);
+ if(typeof applyVisit421==='function')applyVisit421(full);
  // Keep the array references held by Talk, existing cards and practice sessions.
  const early=window.DATA;
  if(early!==full){
@@ -305,7 +306,7 @@ function travelHome(){
 function copticHome(){
  const ids=less.map((l,i)=>i).filter(i=>less[i].series==='coptic'),complete=ids.filter(i=>state.done.includes(i)).length;
  return head('CAIRO / COPTIC ORTHODOX','コプト正教会・修道院訪問','カイロ口語で教会・修道院の訪問と調査に備えます。',link('home','ホーム','outline'))+
- `<div class="sectionrow">${lead('訪問レッスン','book')}<div class="line progress">${bar(complete,ids.length)}${complete} / ${ids.length} 完了</div></div><a class="outline" href="#lesson/359/0">訪問123　写真と補読を分けて記録</a><a class="outline" href="#lesson/357/0">訪問122　閲覧と撮影の再確認</a><a class="outline" href="#time/4">写本室の予約変更と確定連絡</a><a class="outline" href="#time/3">時間の表現　修道院からの帰りの時間を調整する</a>${MasriReference.seriesTools(ids.length)}<div id="seriesItems" class="stack">${ids.map((i,n)=>{const l=less[i],j=state.done.includes(i)?0:state.seen[i]||0;return `<article class="panel digUnit" ${MasriReference.seriesAttr(i,n)}>${MasriReference.seriesBody(i,n,()=>`<a class="digMain" href="#lesson/${i}/${j}">${Talk.sceneIllustration(l.series,i)}<span class="over">${sceneName(i)}${state.done.includes(i)?'　✓ 学習済み':''}</span><h2>${l.title}</h2><p>${l.goal}</p><span class="textbtn">${ic('play',16)}${j?'続きから学ぶ（'+(j+1)+'枚目）':l.cards.length+'枚のカードで学ぶ'}</span></a>${l.listen?digLinks(i):`<div class="line digActions">${link('talk/'+digTalk(i),ic('mic',17)+'会話練習','primary')}${btn('practice','復習','outline',`data-set="lesson" data-i="${i}"`)}</div>`}<details class="detail"><summary>照合した資料と注意</summary><p>${l.focus||''}</p><p>${l.sources?l.sources.map(([url,label])=>ext(url,label)).join('／'):`${ext('https://coelang.tufs.ac.jp/modules/ar-eg/dmod/class/ja_04.html','東京外国語大学：自己紹介と丁寧な呼称')}／${ext('https://opentext.uoregon.edu/introarabic/open/download?type=print_pdf#page=327','オレゴン大学：b-による習慣表現')}／${ext('https://ci.nii.ac.jp/ncid/BA36321098','Abdel-Massih ほか・エジプト口語辞書：研究、学ぶ、教える（CiNii書誌）')}／${ext('https://sea.lisaanmasry.org/online/word.php?cn=3&id=4935&ui=','Lisaan Masry：初対面の挨拶')}／${ext('https://copticorthodox.church/en/coptic-church/coptic-language/','コプト正教会公式：コプト語')}`}。発話は全て架空のカイロ口語作例。質問への承諾は録音・公開の許可と区別します。</p></details>`)}</article>`}).join('')}</div>${MasriReference.seriesEnd(ids.length)}`+
+ `<div class="sectionrow">${lead('訪問レッスン','book')}<div class="line progress">${bar(complete,ids.length)}${complete} / ${ids.length} 完了</div></div><a class="outline" href="#lesson/361/0">訪問124　補読案の紹介と実名掲載</a><a class="outline" href="#lesson/359/0">訪問123　写真と補読を分けて記録</a><a class="outline" href="#lesson/357/0">訪問122　閲覧と撮影の再確認</a><a class="outline" href="#time/4">写本室の予約変更と確定連絡</a><a class="outline" href="#time/3">時間の表現　修道院からの帰りの時間を調整する</a>${MasriReference.seriesTools(ids.length)}<div id="seriesItems" class="stack">${ids.map((i,n)=>{const l=less[i],j=state.done.includes(i)?0:state.seen[i]||0;return `<article class="panel digUnit" ${MasriReference.seriesAttr(i,n)}>${MasriReference.seriesBody(i,n,()=>`<a class="digMain" href="#lesson/${i}/${j}">${Talk.sceneIllustration(l.series,i)}<span class="over">${sceneName(i)}${state.done.includes(i)?'　✓ 学習済み':''}</span><h2>${l.title}</h2><p>${l.goal}</p><span class="textbtn">${ic('play',16)}${j?'続きから学ぶ（'+(j+1)+'枚目）':l.cards.length+'枚のカードで学ぶ'}</span></a>${l.listen?digLinks(i):`<div class="line digActions">${link('talk/'+digTalk(i),ic('mic',17)+'会話練習','primary')}${btn('practice','復習','outline',`data-set="lesson" data-i="${i}"`)}</div>`}<details class="detail"><summary>照合した資料と注意</summary><p>${l.focus||''}</p><p>${l.sources?l.sources.map(([url,label])=>ext(url,label)).join('／'):`${ext('https://coelang.tufs.ac.jp/modules/ar-eg/dmod/class/ja_04.html','東京外国語大学：自己紹介と丁寧な呼称')}／${ext('https://opentext.uoregon.edu/introarabic/open/download?type=print_pdf#page=327','オレゴン大学：b-による習慣表現')}／${ext('https://ci.nii.ac.jp/ncid/BA36321098','Abdel-Massih ほか・エジプト口語辞書：研究、学ぶ、教える（CiNii書誌）')}／${ext('https://sea.lisaanmasry.org/online/word.php?cn=3&id=4935&ui=','Lisaan Masry：初対面の挨拶')}／${ext('https://copticorthodox.church/en/coptic-church/coptic-language/','コプト正教会公式：コプト語')}`}。発話は全て架空のカイロ口語作例。質問への承諾は録音・公開の許可と区別します。</p></details>`)}</article>`}).join('')}</div>${MasriReference.seriesEnd(ids.length)}`+
  `<div class="panel sidebox"><h2>音声会話・復習</h2><p>教材用の架空の会話。コプト語やノビーン語の発話ではありません。第1課の質問と案内の4文はエジプト口語合成音声の分かち読み（語単位接続）です。通常・低速で再生できます。</p>${link('talk/5','入口で道を尋ねる','primary')} ${btn('practice','訪問編の復習','outline','data-set="coptic"')}<h3>聞き取り：教会？ 修道院？ 左？</h3><p>音声を聞き、日本語で答えてから答えを開きます。</p>${[2,3,5].map(i=>{const c=phrase(11,i);return `<div class="notebox">${btn('play',ic('speaker',20)+'聞く','voice soft',`data-lat="${esc(c.lat)}" data-rate="1" aria-label="問題の音声を聞く"`)} ${btn('play',ic('turtle',20)+'低速','voice soft',`data-lat="${esc(c.lat)}" data-rate="0.68" aria-label="問題の低速音声を聞く"`)}<details class="detail"><summary>答えを確認</summary>${lineWords(c,'exwords',true)}<p>${c.ja}</p></details></div>`}).join('')}<details class="detail"><summary>照合資料と訪問時の注意</summary><p>${ext('https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/006.html','東京外国語大学：存在文')}／${ext('https://coelang.tufs.ac.jp/modules/ar-eg/dmod/class/ja_33.html','東京外国語大学：場所の疑問と丁寧な依頼')}／${ext('https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=66','カイロ方言辞書：dēr')}／${ext('https://eu.lisaanmasry.org/online/dictionary.php/word.php?cn=321&id=2964&ui=','Lisaan Masry：kinīsa')}／${ext('https://copticorthodox.church/dioceses/old-cairo-manial/','コプト正教会公式：教会の名称')}。作例は施設の公式な訪問規則を示すものではありません。</p></details></div>`;
 }
 function lessonVoiceContent(c){
@@ -368,6 +369,41 @@ function bagDrill417(field=false){
  <details class="detail"><summary>時刻を照合</summary><p>案1なら30分前。案2は45分遅れます。</p>
  ${[[161,8,'16:30　4時に半時間を足す'],[358,9,'17:00　預かり期限'],[173,6,'17:45　6時から15分を引く']].map(([i,j,t])=>'<p><b>'+t+'</b></p>'+lineWords(phrase(i,j),'exwords',true)).join('')}
  <p>預かり証の原本を持ってドアのそばの事務室へ。紙を差し出して、鞄を受け取る一言をどうぞ。</p>${link('lesson/358/12','受け取りの発話例','textbtn')}</details></details>`+compare;
+}
+const consentExamples421=[{"ar":"أيوه، بس من غير اسمي.","lat":"aywa, bass min ġēr ismi.","ja":"はい、ただし私の名前は入れないでください。","wg":["はい","ただし","〜なしで①","〜なしで②","名前＝私の"],"gloss":"はい / ただし / 〜なしで① / 〜なしで② / 名前＝私の"},{"ar":"لأ، بلاش.","lat":"laʔ, balāš.","ja":"いいえ、やめておいてください。","wg":["いいえ","やめておこう"],"gloss":"いいえ / やめておこう"},{"ar":"حاضر، مش هنشر التسجيل.","lat":"ḥāḍir, miš hanšur it-tasgīl.","ja":"承知しました。録音は公開しません。","wg":["承知しました","否定","未来・公開する・1単","定・録音"],"gloss":"承知しました / 否定 / 未来・公開する・1単 / 定・録音"}];
+const consentPhrases421=new Set(["mumkin aʔaddim il-ʔirāya di fi ʕarḍ il-muʔtamar?","aywa, bass il-ʔirāya miš akīda.","yaʕni aʔūl inn da iqtirāḥ?","mumkin aktib ismak il-ḥaʔīʔi?","il-ʔirāya bass, min ġēr ism wi-min ġēr ṣūra?","aywa, bass min ġēr ismi.","mumkin aktib ismik il-ḥaʔīʔi?","ḥāḍir, miš haktib ismik."]);
+function consentAnswer421(b){
+ const box=b.closest('[data-consent]'),out=box.querySelector('[role="status"]');
+ const ok=b.dataset.answer===box.dataset.consent;
+ out.textContent=ok?'正解。'+box.dataset.why:'もう一度、返事の最後まで聞いてみましょう。';
+ box.querySelectorAll('[data-answer]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
+}
+function consent421(i){
+ const [yes,no,promise]=consentExamples421;
+ const hear=(c,label)=>[1,.68].map(rate=>btn('play',ic(rate===1?'speaker':'turtle',16)+label+(rate===1?'':'・低速'),'voice soft',
+  `data-rate="${rate}" data-lat="${esc(c.lat)}" data-cairo-only="1"`)).join('');
+ const show=c=>lineWords(c,'exwords',true)+'<p>'+c.ja+'</p>';
+ const item=(label,c,answer,why)=>`<div class="notebox" data-consent="${answer}" data-why="${esc(why)}"><b>${label}</b>
+ <div class="line">${hear(c,'返事')}</div><div class="line">${['可（条件を守る）','不可','確認待ち'].map((s,j)=>btn('consent421',s,'outline','data-answer="'+j+'" aria-pressed="false"')).join('')}</div>
+ <p role="status"></p><details class="detail"><summary>返事の読みと意味</summary>${show(c)}</details></div>`;
+ const visit=`<details class="detail"><summary>発表前の確認｜可・不可・確認待ち</summary>
+ <p>項目ごとに返事を聞き、発表用のスライドに何を残せるか選びます。</p>
+ ${item('写真を投影する',phrase(361,9),2,'まず責任者に尋ねます。返事が来るまで画像は外します。')}
+ ${item('読みの案を紹介する',phrase(361,1),0,'未確定の提案と明示します。')}
+ ${item('提案者の実名を出す',phrase(361,5),1,'本人は名前を出さないように希望しています。')}
+ <p>「読みだけ」と先に絞り、続けて除くものを二つ言ってみましょう。</p>
+ <details class="detail"><summary>復唱例</summary>${show(phrase(361,10))}<div class="line">${hear(phrase(361,10),'復唱')}</div></details>
+ ${link('lesson/359/0','訪問123で補読の根拠に戻る','textbtn')}${link('talk/355','役を演じる','textbtn')}${link('copticlisten/361','5問で復習','textbtn')}</details>`;
+ const field=`<details class="detail"><summary>ノビーン語調査｜書き起こしと音声を別々に尋ねる</summary>
+ <p>協力者に公開の希望を尋ねる架空の会話です。ここで聞くのは調査用のカイロ口語です。ノビーン語の録音は含みません。</p>
+ <p>まず書き起こしだけを公開してよいか、声に出して尋ねます。次に音声についても確認します。</p>
+ ${[65,66].map((j,n)=>`<details class="detail"><summary>${n?'音声についての':'本文についての'}質問例</summary>${show(phrase(10,j))}<div class="line">${hear(phrase(10,j),'質問')}</div></details>
+ ${item(n?'音声を公開する':'書き起こしを公開する',n?no:yes,n?1:0,n?'balāš で辞退しています。録音は公開しません。':'名前を出さないことが条件です。本文から個人が分かる場合は改めて相談します。')}`).join('')}
+ <p>返事を受け、「録音は公開しません」と約束してください。続けて、本文から話者が分かりそうか相談します。</p>
+ <details class="detail"><summary>約束と再確認の例</summary>${[promise,phrase(10,71)].map((c,n)=>show(c)+'<div class="line">'+hear(c,n?'再確認':'約束')+'</div>').join('')}
+ <p>min ġēr ismi は「私の名前を出さずに」。氏名を省いても内容が手がかりになる場合があります。min ġēr の二語をひと息で言い、最後の -i を聞き落とさないようにしましょう。</p></details>
+ ${i===10?link('lesson/361/0','訪問124で実名と写真を確認','textbtn'):link('lesson/10/65','調査編で公開の相談を復習','textbtn')}</details>`;
+ return i===10?field:visit+field;
 }
 const numberExamples420=[{"ar":"التسجيل رقم اتنين.","lat":"it-tasgīl raʔm itnēn.","ja":"録音番号は2です。","wg":["定・録音","番号","二"],"gloss":"定・録音 / 番号 / 二"},{"ar":"التسجيل التاني.","lat":"it-tasgīl it-tāni.","ja":"二つ目の録音です。","wg":["定・録音","定・二番目の"],"gloss":"定・録音 / 定・二番目の"},{"ar":"ممكن نسمع التسجيل مرّتين؟","lat":"mumkin nismaʕ it-tasgīl marratēn?","ja":"その録音を2回聞いてもいいですか。","wg":["可能か","聞く・1複","定・録音","回・双数"],"gloss":"可能か / 聞く・1複 / 定・録音 / 回・双数"},{"ar":"رصيف اتناشر، كرسي اتنين.","lat":"raṣīf itnāšar, kursi itnēn.","ja":"12番ホーム、2番の席です。","wg":["ホーム","十二","座席","二"],"gloss":"ホーム / 十二 / 座席 / 二"}];
 const numberPhrases420=new Set(["il-ʔoṭr da rāyiḥ fēn?","min raṣīf itnēn.","ṭabb itnāšar da raʔm ēh?","da kursi raʔm itnāšar.","yaʕni raṣīf itnēn, kursi itnāšar?","il-ʔoṭr da rāyiḥ ʔaswān, ṣaḥḥ?","da kursi raʔm itnāšar?","it-tasgīl raʔm itnēn.","it-tasgīl it-tāni.","mumkin nismaʕ it-tasgīl marratēn?","raṣīf itnāšar, kursi itnēn.","aywa, itfaḍḍali."]);
@@ -461,12 +497,13 @@ function lesson(i,j){
  state.current=i;state.seen[i]=j;save(true);
  return `<div class="topline">${link(endlink(i),ic('list',19)+'レッスン一覧','textbtn')}${btn('syllables','翻字とカナの見方','textbtn')}</div>
  <div class="columns"><section class="panel study"><div class="sectionrow"><div class="over">${sceneName(i)}　·　${j+1} / ${l.cards.length}</div>${mark(c)}</div><h1>${l.title}</h1>${bar(j+1,l.cards.length)}
- ${i===357?'<p class="over">'+(j<2?'電話で日時を確認':j<10?'木曜日・閲覧室で確認':'調査後の報告')+'</p>':''}${i===358?'<p class="over">'+(j<6?'預け入れ':j<12?'受取条件を確認':'戻って引き取る')+'</p>':''}${i===359?'<p class="over">'+(j<6?'閲覧用写真と校訂本を照合':j<8?'担当者が末語の補読案を示したところです':'報告に出典を残す')+'</p>':''}${i===360?'<p class="over">'+(j<8?'ルクソール駅の案内所':j<10?'乗車口で行き先を復唱':'車内で席を確認')+'</p>':''}<div id="lessonVoiceContent">${lessonVoiceContent(c)}</div>
+ ${i===357?'<p class="over">'+(j<2?'電話で日時を確認':j<10?'木曜日・閲覧室で確認':'調査後の報告')+'</p>':''}${i===358?'<p class="over">'+(j<6?'預け入れ':j<12?'受取条件を確認':'戻って引き取る')+'</p>':''}${i===359?'<p class="over">'+(j<6?'閲覧用写真と校訂本を照合':j<8?'担当者が末語の補読案を示したところです':'報告に出典を残す')+'</p>':''}${i===360?'<p class="over">'+(j<8?'ルクソール駅の案内所':j<10?'乗車口で行き先を復唱':'車内で席を確認')+'</p>':''}${i===361?'<p class="over">'+(j<4?'補読案を紹介する':j<8?'実名を載せるか相談する':'写真の扱いと最終確認')+'</p>':''}<div id="lessonVoiceContent">${lessonVoiceContent(c)}</div>
  <div class="sectionrow actions">${j?link(`lesson/${i}/${j-1}`,'前のカード','outline'):btn('listcards',ic('list',18)+'全カード','outline')}${last?btn('finish',ic('check',19)+'この課を終える'):link(`lesson/${i}/${j+1}`,'次のカード')}</div>
  ${phoneticNotice()}</section>
  <aside class="stack"><div class="panel sidebox"><div class="asidepic">${Talk.scenePainting(i,i===2&&j>=6)||pic(i)}<h3>この場面の型</h3></div><div class="pattern">${l.pattern}</div>${i===10&&(j===172||j===173)?bagDrill417(true):''}
  ${i===359||i===10&&j===208?report419(i):''}
- ${i===360||i===10&&j===325?numbers420(i):''}<p>${i===10?fieldTip417(l.tip):l.tip}</p>
+ ${i===360||i===10&&j===325?numbers420(i):''}
+ ${i===361||i===10&&j===65?consent421(i):''}<p>${i===10?fieldTip417(l.tip):l.tip}</p>
  ${i===356&&l.series==='travel'?pickupRecall(i):''}
  ${i===357&&l.series==='coptic'?visitNotes416(i):''}
  ${i===358&&l.series==='travel'?bagDrill417():''}
@@ -2518,7 +2555,7 @@ function play(b,preview=false){
  if(!preview&&b.dataset.sequence)return playWordSequence(b,key,rate);
  const recorded=b.dataset.source==='recorded';
  const v=(b.dataset.voice||(typeof genderVoice==='function'?genderVoice({lat}):'')||currentVoice())==='cairo-f'?1:0;
- const parts=b.dataset.parts||(!recorded&&numberPhrases420.has(lat)&&!window.CairoAudio?.[lat]?.[v]?lat.replace(/[.?,!]/g,''):'');
+ const parts=b.dataset.parts||(!recorded&&(numberPhrases420.has(lat)||consentPhrases421.has(lat))&&!window.CairoAudio?.[lat]?.[v]?lat.replace(/[.?,!]/g,''):'');
  const joined=!preview&&parts?parts.split(' ').map(x=>window.CairoAudio?.[x]?.[v]):null;
  const recordingRef=localRecordings[lat],id=window.CairoAudio?.[b.dataset.clip||lat]?.[v];
  const url=joined?'':recorded?(recordingRef?'recordings/'+recordingRef[0]+'.wav':''):window.MasriAudioFile.cached(id);
@@ -2694,6 +2731,7 @@ document.addEventListener('click',e=>{
  case 'digNext':case 'digAnswer':case 'digRetry':digAction(b.dataset.act,i);break;
  case 'sceneVoice':if(page==='islam'||page==='time')MasriScenes.choose(b);break;
  case 'pickVoice':switchVoice(id,b);break;
+ case 'consent421':consentAnswer421(b);break;
  case 'play':if(Talk.ready())play(b);break;
  case 'syllables':openModal('翻字・カタカナ・グロスの見方',keyText());break;
  case 'letterMap':LetterMap.toggle();break;
