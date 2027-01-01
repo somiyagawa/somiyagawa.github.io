@@ -38314,11 +38314,11 @@
     "series": "travel",
     "title": "ミニヤ・アマルナ｜長距離列車の乗換と乗り場を確認する",
     "goal": "ミニヤ方面の研究旅行を想定し、乗り場・乗換・停車・切符の確認をカイロ口語で尋ねる。",
-    "pattern": "law samaḥt ／ ʔoṭr ／ raṣīf ／ biyitlaʕ ／ yinزل ／ yiʕaddī ／ yiwaʔʔaf ／ taghyīr ／ šibšib ／ šāša ／ ʔistanna ／ safar",
+    "pattern": "nāzil（降りる）と aġayyar（乗り換える）を walla（それとも）でつなぐ。",
     "tip": "旅行119の続き。ミニヤ・アマルナ方面へ向かう教材用の架空会話です。実在の列車番号・時刻・運賃・乗換条件・停車駅は公式情報で確認しない限り断定しません。",
     "partner": "駅の案内係（架空・男性）",
     "scene": "旅行120｜長距離列車の乗換と乗り場を確認する",
-    "focus": "law samaḥt（すみません）・ʔoṭr（列車）・raṣīf（乗り場）・biyitlaʕ（出発する）・yinزل（降りる）・yiʕaddī（通過する）・yiwaʔʔaf（停車する）・taghyīr（乗換）・šibšib（切符）・šāša（画面）・ʔistanna（待つ）・safar（旅行）",
+    "focus": "ʔoṭr 列車・raṣīf 乗り場・biyitlaʕ 出発する・nāzil 降りる・aġayyar 乗り換える・biyiwʔaf 停まる・tazkira 切符・ḥagz 予約・šāša 画面・šubbāk 窓口",
     "sources": [
       [
         "https://enr.gov.eg/o-city/obs/enr/railway/en/booktickets",
@@ -38335,6 +38335,10 @@
       [
         "https://yaanieh.com/topic/basics/",
         "Yaani Eh｜基本語彙（尋ねる・待つ・確認する）"
+      ],
+      [
+        "https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=535",
+        "Lexique d’arabe dialectal du Caire｜切符を表す تذكرة（辞書形 tazkara、会話では tazkira）"
       ]
     ],
     "cards": [
@@ -38402,7 +38406,7 @@
       },
       {
         "ar": "لو رايح بني حسن، اسأل عن التغيير في المنيا.",
-        "lat": "law rāyiḥ Beni Ḥasan, isʔal ʕan it-taghyīr fi il-Minya.",
+        "lat": "law rāyiḥ Beni Ḥasan, isʔal ʕan it-taġyīr fi il-Minya.",
         "ja": "ベニ・ハサンへ行くなら、ミニヤでの乗換を尋ねてください。",
         "wg": [
           "もし",
@@ -38459,7 +38463,7 @@
       },
       {
         "ar": "التذكرة دي شاملة التغيير؟",
-        "lat": "it-tazkira di šāmila it-taghyīr?",
+        "lat": "it-tazkira di šāmila it-taġyīr?",
         "ja": "この切符には乗換が含まれていますか。",
         "wg": [
           "DEF・切符",
@@ -38575,19 +38579,19 @@
         "ask": 2,
         "reply": 3,
         "cue": "どこで降りるか、どこで乗り換えるかを尋ねる。",
-        "tip": "yinزل と taghyīr を別々の駅カードに置きます。"
+        "tip": "nāzil は降りる動作、aġayyar は別の交通手段への乗換。"
       },
       {
         "ask": 4,
         "reply": 5,
         "cue": "停車時間を尋ね、確かな情報は係員に確認する。",
-        "tip": "yiwaʔʔaf と mitʔakkid を保留マークで対比します。"
+        "tip": "biyiwʔaf「停まる」を聞いたら、ʔadd ēh「どのくらい」に耳を向けます。"
       },
       {
         "ask": 6,
         "reply": 7,
         "cue": "切符に乗換が含まれるかを尋ね、窓口で予約内容を確認する。",
-        "tip": "šibšib と ḥagz の組を窓口へつなぎます。"
+        "tip": "tazkira が切符、ḥagz が予約。窓口の šubbāk と組にします。"
       },
       {
         "ask": 8,
@@ -38604,18 +38608,18 @@
     ],
     "listen": [
       {
-        "n": 2,
-        "question": "どこで乗り換えるよう言われていますか。",
+        "n": 3,
+        "question": "どこでの乗換について問い合わせるように言われましたか。",
         "answers": [
           "ミニヤ",
           "ベニ・ハサン",
           "カイロ"
         ],
         "correct": 0,
-        "why": "it-taghyīr fi il-Minya で、ミニヤでの乗換を尋ねています。"
+        "why": "fi il-Minya が問い合わせる乗換の場所。乗換の必要性を断定する返事ではありません。"
       },
       {
-        "n": 6,
+        "n": 7,
         "question": "切符の条件をどこで確認しますか。",
         "answers": [
           "窓口",
@@ -38635,6 +38639,285 @@
         ],
         "correct": 0,
         "why": "ʔabl is-safar で、旅行の前に確認すると言っています。"
+      }
+    ]
+  },
+  {
+    "series": "travel",
+    "title": "アスワン｜送迎の変更を聞き、手帳の2か所を直す",
+    "goal": "朝9時・入口とメモしていた迎えの時刻と場所を、電話で一つずつ聞き返す。",
+    "pattern": "場所は itġayyar、時刻は itġayyarit。新しい値 ＋ badal ＋ 元の値。",
+    "tip": "ノビーン語調査へ向かう前の架空の送迎連絡です。手帳の時刻と集合場所を別々に直し、最後に文字での確認を頼みます。調査の連絡に使うカイロ口語です。ノビーン語やアスワンの地域方言の例ではありません。実際の運行や施設の出入口は現地で確認してください。",
+    "partner": "送迎担当者（架空・男性）",
+    "scene": "旅行121｜送迎の時刻と集合場所の訂正",
+    "focus": "makān 場所・itġayyar 変わった・maḫrag 出口・madḫal 入口・kamān 〜も・ġayyarna 変更した・badal 〜の代わりに・astanna 私が待つ・barra 外・risāla メッセージ",
+    "sources": [
+      [
+        "https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/094.html",
+        "東京外国語大学「年月日」時刻の言い方"
+      ],
+      [
+        "https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/054.html",
+        "東京外国語大学「過去形の作り方1」主語に応じた語尾"
+      ],
+      [
+        "https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=22",
+        "Lexique d’arabe dialectal du Caire｜badal の意味と語順"
+      ]
+    ],
+    "cards": [
+      {
+        "ar": "المكان اتغيّر؟",
+        "lat": "il-makān itġayyar?",
+        "ja": "待ち合わせ場所が変わったんですか。",
+        "wg": [
+          "定・場所",
+          "変わった・男単"
+        ],
+        "gloss": "定・場所 / 変わった・男単",
+        "memo": "まず手帳の地図欄を指し、makān と言ってから変化を尋ねます。",
+        "note": "主語は男性名詞 makān。itġayyar は「変わった」。語尾を3枚目と聞き比べます。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، عند المخرج، مش عند المدخل.",
+        "lat": "aywa, ʕand il-maḫrag, miš ʕand il-madḫal.",
+        "ja": "はい、出口のところです。入口のところではありません。",
+        "wg": [
+          "はい",
+          "〜の所で",
+          "定・出口",
+          "〜ではない",
+          "〜の所で",
+          "定・入口"
+        ],
+        "gloss": "はい / 〜の所で / 定・出口 / 〜ではない / 〜の所で / 定・入口",
+        "memo": "ドアを出る自分を思い浮かべ、maḫrag の最後で g を止めます。",
+        "note": "miš の後ろが取り消される場所。maḫrag は「出る」ḫ-r-g、madḫal は「入る」d-ḫ-l。喉の摩擦音 ḫ の位置も違います。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "والساعة اتغيّرت كمان؟",
+        "lat": "wis-sāʕa itġayyarit kamān?",
+        "ja": "では、時刻も変わったんですか。",
+        "wg": [
+          "それで＋定・時刻",
+          "変わった・女単",
+          "〜も"
+        ],
+        "gloss": "それで＋定・時刻 / 変わった・女単 / 〜も",
+        "memo": "時計の絵に小さな t を書き足します。",
+        "note": "sāʕa は女性名詞。itġayyar-it の語末の t に注目。話し手や聞き手の性別による違いではありません。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، غيّرنا الميعاد.",
+        "lat": "aywa, ġayyarna il-miʕād.",
+        "ja": "はい、こちらで時間を変更しました。",
+        "wg": [
+          "はい",
+          "変えた・私たち",
+          "定・約束の時刻"
+        ],
+        "gloss": "はい / 変えた・私たち / 定・約束の時刻",
+        "memo": "変更した担当者たちを指して、語末の na を言います。",
+        "note": "itġayyar「変わった」に対し、ġayyar-na は「私たちが変えた」。ġ は有声の摩擦音で、g とは別の音です。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني عشرة بدل تسعة؟",
+        "lat": "yaʕni ʕašara badal tisʕa?",
+        "ja": "つまり、9時を10時に変更ですね。",
+        "wg": [
+          "つまり",
+          "10",
+          "〜の代わりに",
+          "9"
+        ],
+        "gloss": "つまり / 10 / 〜の代わりに / 9",
+        "memo": "先に新しい数字を丸で囲み、badal の後ろの数字を消します。",
+        "note": "「新しい値 ＋ badal ＋ 元の値」の順です。最後の数字だけを手帳に写すと逆になります。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، الساعة عشرة الصبح.",
+        "lat": "aywa, is-sāʕa ʕašara iṣ-ṣubḥ.",
+        "ja": "はい、朝10時です。",
+        "wg": [
+          "はい",
+          "定・時刻",
+          "10",
+          "定・朝"
+        ],
+        "gloss": "はい / 定・時刻 / 10 / 定・朝",
+        "memo": "10の横に太陽を書きます。",
+        "note": "iṣ-ṣubḥ の ṣ は普通の s より舌の奥を引きます。末尾の ḥ まで息を通します。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "يعني أستنى عند المخرج؟",
+        "lat": "yaʕni astanna ʕand il-maḫrag?",
+        "ja": "では、出口のところで待てばいいですか。",
+        "wg": [
+          "つまり",
+          "私が待つ",
+          "〜の所で",
+          "定・出口"
+        ],
+        "gloss": "つまり / 私が待つ / 〜の所で / 定・出口",
+        "memo": "胸を指して a、出口を指して maḫrag。",
+        "note": "astanna は話し手自身の行動の確認。次の指示 istanna と語頭の母音が違います。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، استنّى برّه عند المخرج.",
+        "lat": "aywa, istanna barra ʕand il-maḫrag.",
+        "ja": "はい、出口の外で待ってください。",
+        "wg": [
+          "はい",
+          "待って・男性単数",
+          "外で",
+          "〜の所で",
+          "定・出口"
+        ],
+        "gloss": "はい / 待って・男性単数 / 外で / 〜の所で / 定・出口",
+        "memo": "出口を越えてから立ち止まるところを想像します。",
+        "note": "bar-ra は r を重ねます。istanna はこの作例で男性一人に向ける指示です。",
+        "protagonist": "male",
+        "speaker": "staff"
+      },
+      {
+        "ar": "ممكن تبعت لي الميعاد الجديد في رسالة؟",
+        "lat": "mumkin tibʕat li l-mīʕād il-gidīd fi risāla?",
+        "ja": "新しい時刻をメッセージで送ってもらえますか。",
+        "wg": [
+          "可能？",
+          "送る・あなた男単",
+          "私に",
+          "定・約束の時刻",
+          "定・新しい",
+          "〜で",
+          "メッセージ"
+        ],
+        "gloss": "可能？ / 送る・あなた男単 / 私に / 定・約束の時刻 / 定・新しい / 〜で / メッセージ",
+        "memo": "li で自分を指し、fi risāla で携帯を指します。",
+        "note": "li の後は定冠詞の母音を落として l-mīʕād とつなぎます。4枚目と同じ語で、ここでは最初の母音を長く読む形です。",
+        "protagonist": "male",
+        "speaker": "researcher"
+      },
+      {
+        "ar": "أيوه، هبعت لك رسالة لما أتأكد.",
+        "lat": "aywa, habʕat lak risāla lamma atʔakkid.",
+        "ja": "はい、確認したらメッセージを送ります。",
+        "wg": [
+          "はい",
+          "送る予定・私",
+          "あなたに・男単",
+          "メッセージ",
+          "〜したら",
+          "私が確認する"
+        ],
+        "gloss": "はい / 送る予定・私 / あなたに・男単 / メッセージ / 〜したら / 私が確認する",
+        "memo": "まず確認の印、次に送信の印。口に出すときは送る話が先です。",
+        "note": "ha- はこれからの行動。lamma 以下が送信のきっかけです。送信済みという意味ではありません。",
+        "protagonist": "male",
+        "speaker": "staff"
+      }
+    ],
+    "turns": [
+      {
+        "ask": 0,
+        "reply": 1,
+        "cue": "以前は入口で待つ予定でした。場所が変わったか聞いてください。",
+        "tip": "まず手帳の地図欄を指し、makān と言ってから変化を尋ねます。"
+      },
+      {
+        "ask": 2,
+        "reply": 3,
+        "cue": "集合場所に続いて、時間も変わったか尋ねてください。",
+        "tip": "時計の絵に小さな t を書き足します。"
+      },
+      {
+        "ask": 4,
+        "reply": 5,
+        "cue": "手帳には9時とあります。新しい10時を先に言って聞き返してください。",
+        "tip": "先に新しい数字を丸で囲み、badal の後ろの数字を消します。"
+      },
+      {
+        "ask": 6,
+        "reply": 7,
+        "cue": "自分が出口で待つのでよいか確認してください。",
+        "tip": "胸を指して a、出口を指して maḫrag。"
+      },
+      {
+        "ask": 8,
+        "reply": 9,
+        "cue": "新しい時刻をメッセージで送ってもらいましょう。",
+        "tip": "li で自分を指し、fi risāla で携帯を指します。"
+      }
+    ],
+    "listen": [
+      {
+        "n": 1,
+        "question": "取り消されたのはどちらの場所？",
+        "answers": [
+          "出口",
+          "入口",
+          "両方"
+        ],
+        "correct": 1,
+        "why": "miš が打ち消しているのは直後の ʕand il-madḫal です。"
+      },
+      {
+        "n": 2,
+        "question": "追加で変更の有無を尋ねているのは？",
+        "answers": [
+          "料金",
+          "人数",
+          "時刻"
+        ],
+        "correct": 2,
+        "why": "sāʕa と女性形 itġayyarit、最後の kamān「〜も」が目印です。"
+      },
+      {
+        "n": 4,
+        "question": "新しく提案された時刻は？",
+        "answers": [
+          "10時",
+          "9時",
+          "9時10分"
+        ],
+        "correct": 0,
+        "why": "badal の前にある ʕašara が新しい値、後ろにある tisʕa が元の値です。"
+      },
+      {
+        "n": 7,
+        "question": "どこで待ちますか。",
+        "answers": [
+          "入口の外",
+          "出口の外",
+          "出口の内側"
+        ],
+        "correct": 1,
+        "why": "barra で外側、maḫrag で出口が決まります。"
+      },
+      {
+        "n": 9,
+        "question": "メッセージはいつ届く予定ですか。",
+        "answers": [
+          "送信済み",
+          "乗車したあと",
+          "担当者が確認したら"
+        ],
+        "correct": 2,
+        "why": "habʕat はこれから送ること。lamma atʔakkid でそのタイミングを示します。"
       }
     ]
   }

@@ -115,6 +115,7 @@ function recipientComparison(c,mode='major',active=true,showJa=true){
 const due=()=>window.MasriBoot?.light?Object.values(state.levels).filter(x=>x?.due<=day()):all.filter(c=>state.levels[c.id]?.due<=day());
 const initialPacks=window.MasriClips?.items;
 function restoreMasriData(full){
+ if(typeof applyTravel415==='function')applyTravel415(full);
  // Keep the array references held by Talk, existing cards and practice sessions.
  const early=window.DATA;
  if(early!==full){
@@ -293,7 +294,7 @@ function travelHome(){
  const ids=travelList(),complete=ids.filter(i=>state.done.includes(i)).length;
  return head('TRAVEL　/　エジプト各地','エジプト各地の旅','列車・車・街歩き・博物館・遺跡。研究旅行でそのまま使えるカイロ口語を練習しましょう。',link('home','ホーム','outline'))+
  `<section class="stack"><div class="sectionrow">${lead('都市別の旅行レッスン','book')}<div class="line progress">${bar(complete,ids.length)}${complete} / ${ids.length} 完了</div></div>
- <a class="outline" href="time.html#one">時間の表現　駅で発車時刻を聞く</a>${MasriReference.seriesTools(ids.length)}<div id="seriesItems" class="stack">${ids.map((i,n)=>{const l=less[i],j=state.done.includes(i)?0:state.seen[i]||0;return `<article class="panel digUnit" ${MasriReference.seriesAttr(i,n)}>${MasriReference.seriesBody(i,n,()=>`<a class="digMain" href="#lesson/${i}/${j}">${Talk.sceneIllustration(l.series,i)}<span class="over">${sceneName(i)}　/　${DATA.dialogues[digTalk(i)].partner}</span><h2>${l.title}</h2><p>${l.goal}</p><span class="textbtn">${ic('play',16)}${j?'続きから学ぶ（'+(j+1)+'枚目）':l.cards.length+'枚のカードで学ぶ'}</span></a>${digLinks(i)}<details class="detail"><summary>照合した資料と注意</summary><p>${l.sources.map(([url,label])=>ext(url,label)).join('／')}</p><p>${l.tip}</p></details>`)}</article>`}).join('')}</div>${MasriReference.seriesEnd(ids.length)}
+ <a class="outline" href="#lesson/356/0">旅行121　アスワンで送迎の変更を復唱する</a><a class="outline" href="time.html#one">時間の表現　駅で発車時刻を聞く</a>${MasriReference.seriesTools(ids.length)}<div id="seriesItems" class="stack">${ids.map((i,n)=>{const l=less[i],j=state.done.includes(i)?0:state.seen[i]||0;return `<article class="panel digUnit" ${MasriReference.seriesAttr(i,n)}>${MasriReference.seriesBody(i,n,()=>`<a class="digMain" href="#lesson/${i}/${j}">${Talk.sceneIllustration(l.series,i)}<span class="over">${sceneName(i)}　/　${DATA.dialogues[digTalk(i)].partner}</span><h2>${l.title}</h2><p>${l.goal}</p><span class="textbtn">${ic('play',16)}${j?'続きから学ぶ（'+(j+1)+'枚目）':l.cards.length+'枚のカードで学ぶ'}</span></a>${digLinks(i)}<details class="detail"><summary>照合した資料と注意</summary><p>${l.sources.map(([url,label])=>ext(url,label)).join('／')}</p><p>${l.tip}</p></details>`)}</article>`}).join('')}</div>${MasriReference.seriesEnd(ids.length)}
  <div class="panel sidebox"><h2>旅行編をまとめて復習</h2><p>目的地・料金・時刻・許可を、聞く → 思い出す → 発話する。各地域の方言・ノビーン語とは区別したカイロ口語です。会話の返答は架空で、実際の交通・料金・開館・許可を保証するものではありません。</p>${btn('practice','旅行編から5枚','primary','data-set="travel"')} ${link('field','現地フレーズを探す','outline')}</div></section>`;
 }
 function copticHome(){
@@ -305,6 +306,19 @@ function copticHome(){
 function lessonVoiceContent(c){
  return `${viewCard(c)}<details class="detail morph"><summary>文全体の読みと形態素の分解</summary>${recipientForms(c).length?recipientForms(c).map((f,i)=>`<div class="recipientMorph"><b>${i?'女性への形':'男性への形'}</b><p class="latin">${f.lat}</p><div class="gloss">${f.gloss}</div></div>`).join(''):`<p class="latin">${c.lat}</p><div class="gloss">${c.gloss}</div>`}</details>${memory(c.memo,'先生のヒント')}<p class="tip">${c.note}</p>`;
 }
+function pickupRecall(i){
+ const player=(j,label)=>{
+  const c=phrase(i,j);
+  return btn('play',ic('speaker',16)+label,'voice soft',`data-rate="1" data-lat="${esc(c.lat)}" data-voice="${genderVoice(c)}"`)
+ };
+ return `<details class="detail"><summary>電話メモを直す練習</summary>
+ <p>最初のメモは「朝9時・入口」です。返事を2つ聞き、時刻と場所を声に出して訂正してください。</p>
+ <div class="line">${player(5,'時刻を聞く')}${player(7,'場所を聞く')}</div>
+ <details class="detail"><summary>復唱したらメモを開く</summary>
+ <p>集合時刻　<del>09:00</del> → <strong>10:00</strong><br>集合場所　<del>入口</del> → <strong>出口の外</strong></p>
+ ${[4,6].map(j=>lineWords(phrase(i,j),'exwords',true)+player(j,'復唱例を聞く')).join('')}
+ <p>出口の外まで指定したのは相手の返答です。最後に、時刻を文字でも送ってもらいましょう。</p>${link('lesson/'+i+'/8','メッセージを頼む','textbtn')}</details></details>`;
+}
 function lesson(i,j){
  const l=less[i],c=phrase(i,j),last=j===l.cards.length-1;
  state.current=i;state.seen[i]=j;save(true);
@@ -314,6 +328,7 @@ function lesson(i,j){
  <div class="sectionrow actions">${j?link(`lesson/${i}/${j-1}`,'前のカード','outline'):btn('listcards',ic('list',18)+'全カード','outline')}${last?btn('finish',ic('check',19)+'この課を終える'):link(`lesson/${i}/${j+1}`,'次のカード')}</div>
  ${phoneticNotice()}</section>
  <aside class="stack"><div class="panel sidebox"><div class="asidepic">${Talk.scenePainting(i,i===2&&j>=6)||pic(i)}<h3>この場面の型</h3></div><div class="pattern">${l.pattern}</div><p>${l.tip}</p>
+ ${i===356&&l.series==='travel'?pickupRecall(i):''}
  ${i===10&&j===7?link('sounds/25','再生順と語の位置','textbtn'):''}
  ${i===10&&[4,5,6,7].includes(j)?link('sounds/24','気づきを尋ねる','textbtn'):''}
  ${i===10&&[1,2,3].includes(j)?link('sounds/23','文の数と回数を聞く','textbtn'):''}
