@@ -1,0 +1,12 @@
+// Masri v406 overlay: where Fusha relative markers may be omitted.
+// Independently authored; no external text, image, or audio is copied.
+(()=>{
+  const lesson={title:'フスハー：関係代名詞を省略できる場所・できない場所',pattern:'不定先行詞 ＋ 直接節（関係代名詞なし）／ 定先行詞 ＋ 関係代名詞 ＋ 戻り代名詞',explanation:'フスハーでは不定名詞を後ろの節が説明するとき、関係代名詞を置かずに二つの節を続けられます。定名詞では الذي／التي などを置き、節内で先行詞が動詞の目的語なら ـهُ／ـها、前置詞の目的語なら فيه／فيها のような戻り代名詞を省略できません。所有関係では後続名詞に ـهُ／ـها を付けます。カイロ口語は不定名詞の作例では illi を置かず、定名詞の会話では illi と戻りの -hā／-u を使います。サイーディーは複数の方言群なので、地点を特定しない形を一律に当てはめません。音声はカイロ口語のみです。',hook:'先行詞がまだ「ある研究者」なら、後ろの節をそのまま足します。「その研究者」と指さしたら illi／الذي の札を置き、目的語・前置詞・所有の空席には戻り代名詞を残します。札を省略できるのは不定の入口だけ、と覚えます。',examples:[
+    {ar:'في باحث بيقرا المخطوطة.',lat:'fī bāḥes biyʔra il-maḫṭūṭa.',ja:'写本を読んでいる研究者がいます。',gloss:'fī いる ｜ bāḥes 研究者・不定 ｜ biyʔra 読む・彼・未完了 ｜ il-maḫṭūṭa その写本',wg:['いる','研究者・不定','読む・彼','その写本']},
+    {ar:'دخلت المكتبة اللي ذاكرت فيها.',lat:'daḫalt il-maktaba illi zākart fīha.',ja:'私が勉強した図書館に入りました。',gloss:'daḫalt 入った・私 ｜ il-maktaba その図書館 ｜ illi 関係標識 ｜ zākart 勉強した・私 ｜ fīha その中で・それ',wg:['入った・私','その図書館','関係標識','勉強した・私','その中で・それ']},
+    {ar:'قابلت الراجل اللي كتابه قديم.',lat:'ʔābalt ir-rāgil illi kitābu ʔadīm.',ja:'本が古い男性に会いました。',gloss:'ʔābalt 会った・私 ｜ ir-rāgil その男性 ｜ illi 関係標識 ｜ kitābu 彼の本 ｜ ʔadīm 古い',wg:['会った・私','その男性','関係標識','彼の本','古い']}
+  ],drill:{ja:'不定の「写本を読む研究者がいる」では関係標識を足さず、定の「私が勉強した図書館」では illi と fīha を残します。所有なら kitābu（彼の本）のように後続名詞へ戻りを付けます。',tokens:['في','باحث','بيقرأ','المخطوطة'],lat:'fī bāḥes biyʔra il-maḫṭūṭa.',why:'フスハーの不定先行詞＋節では الذي／التي を省略できます。目的語・前置詞・所有の位置では戻り代名詞を省略せず、会話では定名詞の後ろに illi を置きます。ここではカイロ口語の独立作例だけを再生し、サイーディーやフスハーの音声を作りません。',wg:['いる','研究者・不定','読む・彼','その写本']}};
+  const audio={'fī bāḥes biyʔra il-maḫṭūṭa.':['f77d3aa0bf3632d8','82a643d660bafb47'],'daḫalt il-maktaba illi zākart fīha.':['0b71cfb246f6bd0a','a2fd3e17ec3fda64'],'ʔābalt ir-rāgil illi kitābu ʔadīm.':['0bd2538b92320535','a924c178a99a06a0']};
+  const apply=()=>{if(typeof DATA==='undefined'||!Array.isArray(DATA.grammar))return false;if(!DATA.grammar.some(x=>x.title===lesson.title)) DATA.grammar.push(lesson);const p=DATA.pathways?.find(x=>x.id==='advanced');const u=p?.units?.at(-1);if(u)u.lessons=Math.max(u.lessons||0,11);if(typeof window!=='undefined'&&window.CairoAudio) for(const [k,v] of Object.entries(audio)) window.CairoAudio[k]=v;return true};
+  if(!apply()&&typeof setInterval==='function'){const t=setInterval(()=>{if(apply())clearInterval(t)},50);setTimeout(()=>clearInterval(t),10000)}
+})();
