@@ -125,6 +125,7 @@ function restoreMasriData(full){
  if(typeof applyVisit423==='function')applyVisit423(full);
  if(typeof applyTravel424==='function')applyTravel424(full);
  if(typeof applyVisit425==='function')applyVisit425(full);
+ if(typeof applyTravel426==='function')applyTravel426(full);
  // Keep the array references held by Talk, existing cards and practice sessions.
  const early=window.DATA;
  if(early!==full){
@@ -304,7 +305,7 @@ function travelHome(){
  const ids=travelList(),complete=ids.filter(i=>state.done.includes(i)).length;
  return head('TRAVEL　/　エジプト各地','エジプト各地の旅','列車・車・街歩き・博物館・遺跡。研究旅行でそのまま使えるカイロ口語を練習しましょう。',link('home','ホーム','outline'))+
  `<section class="stack"><div class="sectionrow">${lead('都市別の旅行レッスン','book')}<div class="line progress">${bar(complete,ids.length)}${complete} / ${ids.length} 完了</div></div>
- <a class="outline" href="#lesson/364/0">旅行125　印刷店で20部と30部を聞き分ける</a><a class="outline" href="#lesson/362/0">旅行124　部屋の鍵と鞄の引換証</a><a class="outline" href="#lesson/360/0">旅行123　ホームと座席を聞き分ける</a><a class="outline" href="#lesson/358/0">旅行122　ルクソールで鞄を預ける</a><a class="outline" href="#lesson/356/0">旅行121　アスワンで送迎の変更を復唱する</a><a class="outline" href="#time/0">時間の表現　駅で発車時刻を聞く</a>${MasriReference.seriesTools(ids.length)}<div id="seriesItems" class="stack">${ids.map((i,n)=>{const l=less[i],j=state.done.includes(i)?0:state.seen[i]||0;return `<article class="panel digUnit" ${MasriReference.seriesAttr(i,n)}>${MasriReference.seriesBody(i,n,()=>`<a class="digMain" href="#lesson/${i}/${j}">${Talk.sceneIllustration(l.series,i)}<span class="over">${sceneName(i)}　/　${DATA.dialogues[digTalk(i)].partner}</span><h2>${l.title}</h2><p>${l.goal}</p><span class="textbtn">${ic('play',16)}${j?'続きから学ぶ（'+(j+1)+'枚目）':l.cards.length+'枚のカードで学ぶ'}</span></a>${digLinks(i)}<details class="detail"><summary>照合した資料と注意</summary><p>${l.sources.map(([url,label])=>ext(url,label)).join('／')}</p><p>${l.tip}</p></details>`)}</article>`}).join('')}</div>${MasriReference.seriesEnd(ids.length)}
+ <a class="outline" href="#lesson/366/0">旅行126　アスワンで迎えの場所と時刻を復唱</a><a class="outline" href="#lesson/364/0">旅行125　印刷店で20部と30部を聞き分ける</a><a class="outline" href="#lesson/362/0">旅行124　部屋の鍵と鞄の引換証</a><a class="outline" href="#lesson/360/0">旅行123　ホームと座席を聞き分ける</a><a class="outline" href="#lesson/358/0">旅行122　ルクソールで鞄を預ける</a><a class="outline" href="#lesson/356/0">旅行121　アスワンで送迎の変更を復唱する</a><a class="outline" href="#time/0">時間の表現　駅で発車時刻を聞く</a>${MasriReference.seriesTools(ids.length)}<div id="seriesItems" class="stack">${ids.map((i,n)=>{const l=less[i],j=state.done.includes(i)?0:state.seen[i]||0;return `<article class="panel digUnit" ${MasriReference.seriesAttr(i,n)}>${MasriReference.seriesBody(i,n,()=>`<a class="digMain" href="#lesson/${i}/${j}">${Talk.sceneIllustration(l.series,i)}<span class="over">${sceneName(i)}　/　${DATA.dialogues[digTalk(i)].partner}</span><h2>${l.title}</h2><p>${l.goal}</p><span class="textbtn">${ic('play',16)}${j?'続きから学ぶ（'+(j+1)+'枚目）':l.cards.length+'枚のカードで学ぶ'}</span></a>${digLinks(i)}<details class="detail"><summary>照合した資料と注意</summary><p>${l.sources.map(([url,label])=>ext(url,label)).join('／')}</p><p>${l.tip}</p></details>`)}</article>`}).join('')}</div>${MasriReference.seriesEnd(ids.length)}
  <div class="panel sidebox"><h2>旅行編をまとめて復習</h2><p>目的地・料金・時刻・許可を、聞く → 思い出す → 発話する。各地域の方言・ノビーン語とは区別したカイロ口語です。会話の返答は架空で、実際の交通・料金・開館・許可を保証するものではありません。</p>${btn('practice','旅行編から5枚','primary','data-set="travel"')} ${link('field','現地フレーズを探す','outline')}</div></section>`;
 }
 function copticHome(){
@@ -374,9 +375,41 @@ function bagDrill417(field=false){
  ${[[161,8,'16:30　4時に半時間を足す'],[358,9,'17:00　預かり期限'],[173,6,'17:45　6時から15分を引く']].map(([i,j,t])=>'<p><b>'+t+'</b></p>'+lineWords(phrase(i,j),'exwords',true)).join('')}
  <p>預かり証の原本を持ってドアのそばの事務室へ。紙を差し出して、鞄を受け取る一言をどうぞ。</p>${link('lesson/358/12','受け取りの発話例','textbtn')}</details></details>`+compare;
 }
+const pickupExamples426=[{"ar":"الساعة تلاتة إلّا ربع.","lat":"is-sāʕa talāta illa rubʕ.","ja":"3時15分前です。","wg":["～時","3","～を引いて","15分"],"gloss":"～時 / 3 / ～を引いて / 15分"},{"ar":"الساعة تلاتة وربع.","lat":"is-sāʕa talāta wi-rubʕ.","ja":"3時15分です。","wg":["～時","3","＋15分"],"gloss":"～時 / 3 / ＋15分"},{"ar":"قدّام مدخل المكتبة، الساعة تلاتة وربع بعد الضهر، صحّ؟","lat":"ʔuddām madḫal il-maktaba, is-sāʕa talāta wi-rubʕ baʕd iḍ-ḍuhr, ṣaḥḥ?","ja":"図書館の入口の前で、午後3時15分ですね？","wg":["～の前に","入口","図書館の","～時","3","＋15分","～の後","正午","正しい"],"gloss":"～の前に / 入口 / 図書館の / ～時 / 3 / ＋15分 / ～の後 / 正午 / 正しい"},{"ar":"الساعة تمانية إلّا ربع.","lat":"is-sāʕa tamānya illa rubʕ.","ja":"8時15分前（7時45分）です。","wg":["～時","8","～を引いて","15分"],"gloss":"～時 / 8 / ～を引いて / 15分"},{"ar":"الساعة تمانية وربع.","lat":"is-sāʕa tamānya wi-rubʕ.","ja":"8時15分です。","wg":["～時","8","＋15分"],"gloss":"～時 / 8 / ＋15分"}];
+const pickupPhrases426=new Set(["ḥaḍritak fēn dilwaʔti?","ana ʕand il-marsa.","ana ʕand bāb il-funduʔ. āgi l-marsa?","laʔ, istanna hināk.","yaʕni ʕand bāb il-funduʔ?","wil-mīʕād? is-sāʕa tamānya illa rubʕ?","laʔ, is-sāʕa tamānya wi-rubʕ.","aywa, hāgi ana.","yibʔa ʕand bāb il-funduʔ, is-sāʕa tamānya wi-rubʕ, ṣaḥḥ?","aywa, biẓ-ẓabṭ.","is-sāʕa talāta illa rubʕ.","ʔuddām madḫal il-maktaba, is-sāʕa talāta wi-rubʕ baʕd iḍ-ḍuhr, ṣaḥḥ?","ḥaḍritik fēn dilwaʔti?","laʔ, istanni hināk."]);
+function quarterClock426(hour,minute,label){
+ const angle=30*hour+minute/2;
+ const color=minute===45?'#ae4323':'#00695d';
+ return `<svg viewBox="-52 -52 104 104" width="104" height="104" role="img" aria-label="${label}">
+ <circle r="49" fill="#fffcf4" stroke="#52666a"/>
+ <path d="M0 -46 A46 46 0 0 ${minute===45?0:1} ${minute===45?-46:46} 0" fill="none" stroke="${color}" stroke-width="5"/>
+ ${Array.from({length:12},(_,k)=>'<path transform="rotate('+k*30+')" d="M0 -42v4" stroke="#425562" stroke-width="2"/>').join('')}
+ <g fill="#17364b" text-anchor="middle" font-size="11"><text y="-27">12</text><text x="31" y="4">3</text><text y="35">6</text><text x="-31" y="4">9</text></g>
+ <path d="M0 0V-22" transform="rotate(${angle})" stroke="#17364b" stroke-width="5" stroke-linecap="round"/>
+ <path d="M0 0V-39" transform="rotate(${minute*6})" stroke="${color}" stroke-width="2.4"/><circle r="3" fill="#17364b"/></svg>`;
+}
+function pickupDrill426(i,j){
+ const {hear,show,pick,repeat}=listeningTools426();
+ const [early,late,confirm,minus,plus]=pickupExamples426;
+ const face=(c,h,m,label)=>`<div style="flex:1 1 230px;min-width:0;text-align:center">${quarterClock426(h,m,label)}<p><b>${label}</b></p>${show(c)}<div class="line middle">${hear(c,'聞く')}</div></div>`;
+ const travel=i===366?`<details class="detail" ${j===7?'open':''}><summary>時計で比べる｜15分前と15分過ぎ</summary>
+ <p>長針だけを見てみましょう。左なら12まであと四分の一周、右なら12から四分の一周進んでいます。短針はどちらも8の近くです。</p>
+ <div style="display:flex;flex-wrap:wrap;gap:12px">${face(minus,7,45,'07:45　8時 − 15分')}${face(plus,8,15,'08:15　8時 ＋ 15分')}</div>
+ ${pick(phrase(366,3),'旅行者はどう動きますか。',['船着き場へ行く','今いる玄関で待つ','ホテルに戻る'],1,'電話の向こうから見た「そちら」が、旅行者にとっての「ここ」です。')}
+ ${pick(phrase(366,7),'手帳の7時45分から何分ずらしますか。',['15分早く','15分遅く','30分遅く'],2,'8時までの15分と8時からの15分を合わせて30分です。')}
+ ${repeat(phrase(366,10),'手帳を閉じ、合流場所と新しい時刻を一緒に言ってください。')}
+ ${link('talk/360','運転手と話す','textbtn')}${link('travellisten/366','聞き取り5問','textbtn')}${link('time','時間の表現へ','textbtn')}</details>`:'';
+ return travel+`<details class="detail"><summary>ノビーン語調査｜図書館前での約束を15分ずらす</summary>
+ <p>面談の約束は午後3時、図書館の入口前です。協力者から来た二通りの変更案を聞き分けましょう。音声は調査の連絡に使うカイロ口語で、ノビーン語の資料は含みません。架空の練習です。</p>
+ ${repeat(phrase(10,402),'まず元の約束を復唱します。')}
+ ${pick(late,'変更案Aは何時ですか。',['14:45','15:15','15:30'],1,'wi- で15分を足します。')}
+ ${pick(early,'変更案Bは何時ですか。',['14:45','15:15','15:30'],0,'illa なら3時まであと15分です。')}
+ ${repeat(confirm,'Aに決まりました。入口の前という場所を残し、新しい時刻を入れて聞き返します。')}
+ ${i===10?link('lesson/366/7','旅行126の時計で復習','textbtn'):link('lesson/10/402','調査編で面談の約束を復習','textbtn')}</details>`;
+}
 const mailExamples425=[{"ar":"الملاحظة بسّ، مش التسجيل.","lat":"il-mulāḥẓa bass, miš it-tasgīl.","ja":"メモだけです。録音は含めません。","wg":["そのメモ","だけ","～ではない","その録音"],"gloss":"そのメモ / だけ / ～ではない / その録音"},{"ar":"حاضر، مش هبعت التسجيل.","lat":"ḥāḍir, miš habʕat it-tasgīl.","ja":"分かりました。録音は送りません。","wg":["了解","否定","私が送る予定だ","その録音"],"gloss":"了解 / 否定 / 私が送る予定だ / その録音"},{"ar":"العنوان غلط؟ طب مش هبعت دلوقتي.","lat":"il-ʕinwān ġalaṭ? ṭab miš habʕat dilwaʔti.","ja":"宛先が違いますか。では今は送りません。","wg":["その宛先","間違い","では","否定","私が送る予定だ","今"],"gloss":"その宛先 / 間違い / では / 否定 / 私が送る予定だ / 今"}];
 const mailPhrases425=new Set(["il-ʕafw.","aywa, il-mulaḫḫaṣ bass.","ʕala anhi īmēl?","ʕala īmēl il-maktaba, miš il-īmēl bitāʕi.","aywa, da īmēl il-maktaba.","habʕat il-mulaḫḫaṣ min ġēr ṣuwar.","il-mulāḥẓa bass, miš it-tasgīl.","šukran ʕala waʔtik."]);
-function mailDrill425(i){
+function listeningTools426(){
  const hear=(c,label)=>[1,.68].map(rate=>btn('play',ic(rate===1?'speaker':'turtle',16)+label+(rate===1?'':'・低速'),'voice soft',
   `data-rate="${rate}" data-lat="${esc(c.lat)}" data-cairo-only="1"`)).join('');
  const show=c=>lineWords(c,'exwords',true)+'<p>'+c.ja+'</p>';
@@ -384,6 +417,10 @@ function mailDrill425(i){
  <div class="line">${hear(c,'聞く')}</div><div class="line">${choices.map((s,j)=>btn('consent421',s,'outline','data-answer="'+j+'" aria-pressed="false"')).join('')}</div>
  <p role="status"></p><details class="detail"><summary>読みと意味</summary>${show(c)}</details></div>`;
  const repeat=(c,prompt)=>`<p>${prompt}</p><details class="detail"><summary>発話例と音声</summary>${show(c)}<div class="line">${hear(c,'復唱')}</div></details>`;
+ return {hear,show,pick,repeat};
+}
+function mailDrill425(i){
+ const {hear,show,pick,repeat}=listeningTools426();
  const [memo,exclude,hold]=mailExamples425;
  return (i===365?`<details class="detail"><summary>送信前に宛先と添付を選ぶ</summary>
  ${pick(phrase(365,7),'宛先を一つだけ残しましょう。',['担当者個人','図書室','学会事務局'],1,'miš より前の īmēl il-maktaba が指定先です。')}
@@ -600,7 +637,7 @@ function lesson(i,j){
  state.current=i;state.seen[i]=j;save(true);
  return `<div class="topline">${link(endlink(i),ic('list',19)+'レッスン一覧','textbtn')}${btn('syllables','翻字とカナの見方','textbtn')}</div>
  <div class="columns"><section class="panel study"><div class="sectionrow"><div class="over">${sceneName(i)}　·　${j+1} / ${l.cards.length}</div>${mark(c)}</div><h1>${l.title}</h1>${bar(j+1,l.cards.length)}
- ${i===357?'<p class="over">'+(j<2?'電話で日時を確認':j<10?'木曜日・閲覧室で確認':'調査後の報告')+'</p>':''}${i===358?'<p class="over">'+(j<6?'預け入れ':j<12?'受取条件を確認':'戻って引き取る')+'</p>':''}${i===359?'<p class="over">'+(j<6?'閲覧用写真と校訂本を照合':j<8?'担当者が末語の補読案を示したところです':'報告に出典を残す')+'</p>':''}${i===360?'<p class="over">'+(j<8?'ルクソール駅の案内所':j<10?'乗車口で行き先を復唱':'車内で席を確認')+'</p>':''}${i===361?'<p class="over">'+(j<4?'補読案を紹介する':j<8?'実名を載せるか相談する':'写真の扱いと最終確認')+'</p>':''}${i===362?'<p class="over">'+(j<4?'宿でマイク入りの鞄を預ける':j<8?'鍵の所在と引き取りの条件を確認':'宿に戻って鞄を引き取る')+'</p>':''}${i===363?'<p class="over">'+(j<2?'訪問124の後日、投影を確認':j<6?'参加者に送る資料':j<10?'ウェブ掲載の相談':'写真の使い方を復唱')+'</p>':''}${i===364?'<p class="over">'+(j<3?'アレクサンドリアの印刷店で注文':j<7?'ファイル名とページ数を照合':j<9?'聞き違えた部数を訂正':'印刷前に最終確認')+'</p>':''}${i===365?'<p class="over">'+(j<6?'学会後、修道院でお礼と受け取り方法の相談':'送信前に宛先と添付を確認')+'</p>':''}<div id="lessonVoiceContent">${lessonVoiceContent(c)}</div>
+ ${i===357?'<p class="over">'+(j<2?'電話で日時を確認':j<10?'木曜日・閲覧室で確認':'調査後の報告')+'</p>':''}${i===358?'<p class="over">'+(j<6?'預け入れ':j<12?'受取条件を確認':'戻って引き取る')+'</p>':''}${i===359?'<p class="over">'+(j<6?'閲覧用写真と校訂本を照合':j<8?'担当者が末語の補読案を示したところです':'報告に出典を残す')+'</p>':''}${i===360?'<p class="over">'+(j<8?'ルクソール駅の案内所':j<10?'乗車口で行き先を復唱':'車内で席を確認')+'</p>':''}${i===361?'<p class="over">'+(j<4?'補読案を紹介する':j<8?'実名を載せるか相談する':'写真の扱いと最終確認')+'</p>':''}${i===362?'<p class="over">'+(j<4?'宿でマイク入りの鞄を預ける':j<8?'鍵の所在と引き取りの条件を確認':'宿に戻って鞄を引き取る')+'</p>':''}${i===363?'<p class="over">'+(j<2?'訪問124の後日、投影を確認':j<6?'参加者に送る資料':j<10?'ウェブ掲載の相談':'写真の使い方を復唱')+'</p>':''}${i===364?'<p class="over">'+(j<3?'アレクサンドリアの印刷店で注文':j<7?'ファイル名とページ数を照合':j<9?'聞き違えた部数を訂正':'印刷前に最終確認')+'</p>':''}${i===365?'<p class="over">'+(j<6?'学会後、修道院でお礼と受け取り方法の相談':'送信前に宛先と添付を確認')+'</p>':''}${i===366?'<p class="over">'+(j<6?'チェックアウト後の電話｜どちらが移動する？':'手帳の時刻を確認｜15分前？ 15分過ぎ？')+'</p>':''}<div id="lessonVoiceContent">${lessonVoiceContent(c)}</div>
  <div class="sectionrow actions">${j?link(`lesson/${i}/${j-1}`,'前のカード','outline'):btn('listcards',ic('list',18)+'全カード','outline')}${last?btn('finish',ic('check',19)+'この課を終える'):link(`lesson/${i}/${j+1}`,'次のカード')}</div>
  ${phoneticNotice()}</section>
  <aside class="stack"><div class="panel sidebox"><div class="asidepic">${Talk.scenePainting(i,i===2&&j>=6)||pic(i)}<h3>この場面の型</h3></div><div class="pattern">${l.pattern}</div>${i===10&&(j===172||j===173)?bagDrill417(true):''}
@@ -610,7 +647,8 @@ function lesson(i,j){
  ${i===362||i===10&&j===95?keys422(i):''}
  ${i===363||i===10&&(j===466||j===467)?sharing423(i):''}
  ${i===364||i===10&&(j===318||j===323)?printDrill424(i):''}
- ${i===365||i===10&&j===242?mailDrill425(i):''}<p>${i===10?fieldTip417(l.tip):l.tip}</p>
+ ${i===365||i===10&&j===242?mailDrill425(i):''}
+ ${i===366||i===10&&j===402?pickupDrill426(i,j):''}<p>${i===10?fieldTip417(l.tip):l.tip}</p>
  ${i===356&&l.series==='travel'?pickupRecall(i):''}
  ${i===357&&l.series==='coptic'?visitNotes416(i):''}
  ${i===358&&l.series==='travel'?bagDrill417():''}
@@ -2662,7 +2700,7 @@ function play(b,preview=false){
  if(!preview&&b.dataset.sequence)return playWordSequence(b,key,rate);
  const recorded=b.dataset.source==='recorded';
  const v=(b.dataset.voice||(typeof genderVoice==='function'?genderVoice({lat}):'')||currentVoice())==='cairo-f'?1:0;
- const parts=b.dataset.parts||(!recorded&&(numberPhrases420.has(lat)||consentPhrases421.has(lat)||keyPhrases422.has(lat)||sharingPhrases423.has(lat)||printPhrases424.has(lat)||mailPhrases425.has(lat))&&!window.CairoAudio?.[lat]?.[v]?lat.replace(/[.?,!]/g,''):'');
+ const parts=b.dataset.parts||(!recorded&&(numberPhrases420.has(lat)||consentPhrases421.has(lat)||keyPhrases422.has(lat)||sharingPhrases423.has(lat)||printPhrases424.has(lat)||mailPhrases425.has(lat)||pickupPhrases426.has(lat))&&!window.CairoAudio?.[lat]?.[v]?lat.replace(/[.?,!]/g,''):'');
  const joined=!preview&&parts?parts.split(' ').map(x=>window.CairoAudio?.[x]?.[v]):null;
  const recordingRef=localRecordings[lat],id=window.CairoAudio?.[b.dataset.clip||lat]?.[v];
  const url=joined?'':recorded?(recordingRef?'recordings/'+recordingRef[0]+'.wav':''):window.MasriAudioFile.cached(id);
