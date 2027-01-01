@@ -8,7 +8,7 @@ function tell(minutes,hrs,nums){
  const hr=Math.floor(minutes/60),m=minutes%60,minus=m>30,h=(hr+(minus?1:0))%12||12,n=minus?60-m:m;
  const a=[['الساعة','is-sāʕa','時刻'],[hrs[h-1].ar,hrs[h-1].lat,h+'時']];
  if(minus)a.push(['إلا','illa','引く']);
- const frac={1:['دقيقة','diʔīʔa','1分'],2:['دقيقتين','diʔīʔtēn','2分'],15:['ربع','rubʕ','15分'],20:['تلت','tilt','20分'],30:['نص','nuṣṣ','半分']};
+ const frac={1:['دقيقة','diʔīʔa','1分'],2:['دقيقتين','diʔiʔtēn','2分'],15:['ربع','rubʕ','15分'],20:['تلت','tilt','20分'],30:['نص','nuṣṣ','半分']};
  if(n){
   let part=frac[n];
   if(!part){const u=nums[(n>20?n-20:n)-1];part=[u.ar,u.lat,u.ja+(n>20?'':'分')]}
@@ -69,12 +69,24 @@ function dial(t){
 function clock(){
  return '<section class="box" id="dial"><h2>時計を動かして読む</h2><p>短針は緑、長針は朱色です。右半分は今の時に足し、左半分は次の時から引いてみましょう。</p><div class="clock"><div id="face"></div><div><label class="timepick">時刻 <input id="time" type="time" value="06:45" step="60"></label><input id="slider" type="range" min="0" max="59" value="45" aria-label="分"><div class="timeval" id="readout"></div><div id="reading"></div></div></div><div class="choices">'+[0,5,10,15,20,25,30,35,40,45,50,55].map(n=>'<button data-min="'+n+'">'+n+'分</button>').join('')+'</div><p class="muted">1分刻みで指定できます。時計の答えは12時間制の一例です。日付や昼夜は必要に応じて付けます。21〜29分の数は一の位から読みます。</p><details><summary>1時から12時を聞き比べる</summary>'+chart(hours)+'</details></section>'
 }
+function clockAudio(t){
+ const entire=listen(t);
+ if(entire)return entire;
+ // Isolate the numbers for practice. Never pass off a missing conjunction as a full reading.
+ const words=t.lat.split(' ');
+ const chunk=(parts,label)=>'<div><b>'+label+'</b>'+listen({lat:parts.join(' '),wg:parts})+'</div>';
+ const hour=words.slice(0,2),minute=words.slice(2);
+ const link=minute[0].match(/^(wi?-)/);
+ if(!link)return '';
+ minute[0]=minute[0].slice(link[0].length);
+ return '<p class="muted">部分練習です。時と分を別々に聞いて、間に <bdi>'+link[0]+'</bdi> を自分で入れてください。</p><div class="row">'+chunk(hour,'時だけ')+chunk(minute,'分だけ')+'</div>';
+}
 function updateClock(m){
  stop();const val=$('#time').value;if(!val)return;
  let [h,n]=val.split(':').map(Number);if(m!=null)n=Number(m);
  const t=tell(60*h+n,hours,nums);
  $('#slider').value=n;$('#time').value=t.display;$('#face').innerHTML=dial(t);
- $('#readout').textContent=t.ja;$('#reading').innerHTML=line(t)+listen(t);
+ $('#readout').textContent=t.ja;$('#reading').innerHTML=line(t)+clockAudio(t);
  for(const el of document.querySelectorAll('[data-min]'))el.setAttribute('aria-pressed',String(+el.dataset.min===n))
 }
 let current=0,progress={};const storage='masri.illustrated.'+kind+'.1';
@@ -82,19 +94,20 @@ try{progress=JSON.parse(localStorage.getItem(storage)||'{}')||{}}catch{}
 function reflect(){
  for(const el of document.querySelectorAll('nav a')){const n=+el.dataset.scene;el.querySelector('span').textContent=progress[n]?' ✓':'';if(n===current)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')}
  $('#complete').textContent=progress[current]?'復習済みを取り消す':'この場面を復習済みにする';
- $('#count').textContent=lessons.filter((_,i)=>progress[i]).length+' / 4 場面を復習済み'
+ $('#count').textContent=lessons.filter((_,i)=>progress[i]).length+' / '+lessons.length+' 場面を復習済み'
 }
+const nav=['one','two','three','four','five'].slice(0,lessons.length);
 function render(){
- stop();current=Math.max(0,['#one','#two','#three','#four'].indexOf(location.hash));const x=lessons[current],q=x.quiz;
+ stop();current=Math.max(0,nav.indexOf(location.hash.slice(1)));const x=lessons[current],q=x.quiz;
  let extras=x.sections.map(([title,intro,items],i)=>'<details class="box" id="unit'+i+'" '+(i===0?'open':'')+'><summary>'+title+'</summary><p>'+intro+'</p>'+(items.every(c=>c.wg.length===1)?chart(items):items.map(c=>block(c)).join(''))+'</details>').join('');
  let ribbon=kind==='time'&&current===2?'<div class="timeline"><b>過去　min</b><b>今　dilwaʔti</b><b>未来　kamān</b></div>':kind==='islam'&&current===3?'<div class="timeline"><b>夜明け前の食事</b><b>夜明け</b><b>日没の食事</b></div>':'';
- let nav=['one','two','three','four'];
- $('#stage').innerHTML='<section class="scene"><img src="'+kind+'-'+current+'.jpg" width="528" height="'+(kind==='time'?352:396)+'" alt="'+x.alt+'"><div><div class="over">場面 '+(current+1)+' / 4</div><h2>'+x.title+'</h2><p>'+x.lead+'</p><div class="tinynav"><a href="#dialog" data-jump="dialog">会話</a>'+(kind==='time'&&!current?'<a href="#dial" data-jump="dial">時計を動かす</a>':'')+'<a href="#notes" data-jump="notes">表現と解説</a><a href="#practice" data-jump="practice">練習</a></div></div></section>'+
+
+ $('#stage').innerHTML='<section class="scene"><img src="'+kind+'-'+(x.image??current)+'.jpg" width="528" height="'+(kind==='time'?352:396)+'" alt="'+x.alt+'"><div><div class="over">場面 '+(current+1)+' / '+lessons.length+'</div><h2>'+x.title+'</h2><p>'+x.lead+'</p><div class="tinynav"><a href="#dialog" data-jump="dialog">会話</a>'+(kind==='time'&&!current?'<a href="#dial" data-jump="dial">時計を動かす</a>':'')+'<a href="#notes" data-jump="notes">表現と解説</a><a href="#practice" data-jump="practice">練習</a></div></div></section>'+
  '<section id="dialog"><h2>会話を聞く</h2><p class="muted">右から左へ。各語は上からアラビア文字・翻字・発音カナ・日本語の順です。</p>'+x.talk.map((c,i)=>block(c,x.roles[i%2])).join('')+'<div class="tip"><strong>覚え方</strong>'+x.tip+'</div></section>'+
  (kind==='time'&&!current?clock():'')+
  '<section id="notes"><h2>表現と解説</h2>'+ribbon+extras+'</section>'+
  '<section id="practice" class="box quiz"><h2>耳で選ぶ</h2><p>'+q[1]+'</p>'+listen(x.talk[q[0]])+'<div class="choices">'+q[2].map((s,i)=>'<button data-pick="'+i+'">'+s+'</button>').join('')+'</div><div class="answer" id="answer" aria-live="polite"></div><h2>自分で言う</h2><p>'+x.say[1]+'</p><details><summary>言ってから答えを確認</summary>'+block(x.talk[x.say[0]])+'</details></section>'+
- '<div class="row"><button id="complete" class="primary"></button><span class="done" id="count"></span></div><div class="links"><a href="#dialog" data-jump="dialog">会話を復習</a><a href="#'+nav[(current+1)%4]+'">'+(current===3?'最初の場面':lessons[current+1].title)+'</a></div>';
+ '<div class="row"><button id="complete" class="primary"></button><span class="done" id="count"></span></div><div class="links"><a href="#dialog" data-jump="dialog">会話を復習</a><a href="#'+nav[(current+1)%lessons.length]+'">'+(current===lessons.length-1?'最初の場面':lessons[current+1].title)+'</a></div>';
  if($('#time'))updateClock();
  reflect()
 }
