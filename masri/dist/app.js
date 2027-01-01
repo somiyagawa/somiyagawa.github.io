@@ -117,6 +117,7 @@ const initialPacks=window.MasriClips?.items;
 function restoreMasriData(full){
  if(typeof applyTravel415==='function')applyTravel415(full);
  if(typeof applyVisit416==='function')applyVisit416(full);
+ if(typeof applyTravel417==='function')applyTravel417(full);
  // Keep the array references held by Talk, existing cards and practice sessions.
  const early=window.DATA;
  if(early!==full){
@@ -295,7 +296,7 @@ function travelHome(){
  const ids=travelList(),complete=ids.filter(i=>state.done.includes(i)).length;
  return head('TRAVEL　/　エジプト各地','エジプト各地の旅','列車・車・街歩き・博物館・遺跡。研究旅行でそのまま使えるカイロ口語を練習しましょう。',link('home','ホーム','outline'))+
  `<section class="stack"><div class="sectionrow">${lead('都市別の旅行レッスン','book')}<div class="line progress">${bar(complete,ids.length)}${complete} / ${ids.length} 完了</div></div>
- <a class="outline" href="#lesson/356/0">旅行121　アスワンで送迎の変更を復唱する</a><a class="outline" href="time.html#one">時間の表現　駅で発車時刻を聞く</a>${MasriReference.seriesTools(ids.length)}<div id="seriesItems" class="stack">${ids.map((i,n)=>{const l=less[i],j=state.done.includes(i)?0:state.seen[i]||0;return `<article class="panel digUnit" ${MasriReference.seriesAttr(i,n)}>${MasriReference.seriesBody(i,n,()=>`<a class="digMain" href="#lesson/${i}/${j}">${Talk.sceneIllustration(l.series,i)}<span class="over">${sceneName(i)}　/　${DATA.dialogues[digTalk(i)].partner}</span><h2>${l.title}</h2><p>${l.goal}</p><span class="textbtn">${ic('play',16)}${j?'続きから学ぶ（'+(j+1)+'枚目）':l.cards.length+'枚のカードで学ぶ'}</span></a>${digLinks(i)}<details class="detail"><summary>照合した資料と注意</summary><p>${l.sources.map(([url,label])=>ext(url,label)).join('／')}</p><p>${l.tip}</p></details>`)}</article>`}).join('')}</div>${MasriReference.seriesEnd(ids.length)}
+ <a class="outline" href="#lesson/358/0">旅行122　ルクソールで鞄を預ける</a><a class="outline" href="#lesson/356/0">旅行121　アスワンで送迎の変更を復唱する</a><a class="outline" href="time.html#one">時間の表現　駅で発車時刻を聞く</a>${MasriReference.seriesTools(ids.length)}<div id="seriesItems" class="stack">${ids.map((i,n)=>{const l=less[i],j=state.done.includes(i)?0:state.seen[i]||0;return `<article class="panel digUnit" ${MasriReference.seriesAttr(i,n)}>${MasriReference.seriesBody(i,n,()=>`<a class="digMain" href="#lesson/${i}/${j}">${Talk.sceneIllustration(l.series,i)}<span class="over">${sceneName(i)}　/　${DATA.dialogues[digTalk(i)].partner}</span><h2>${l.title}</h2><p>${l.goal}</p><span class="textbtn">${ic('play',16)}${j?'続きから学ぶ（'+(j+1)+'枚目）':l.cards.length+'枚のカードで学ぶ'}</span></a>${digLinks(i)}<details class="detail"><summary>照合した資料と注意</summary><p>${l.sources.map(([url,label])=>ext(url,label)).join('／')}</p><p>${l.tip}</p></details>`)}</article>`}).join('')}</div>${MasriReference.seriesEnd(ids.length)}
  <div class="panel sidebox"><h2>旅行編をまとめて復習</h2><p>目的地・料金・時刻・許可を、聞く → 思い出す → 発話する。各地域の方言・ノビーン語とは区別したカイロ口語です。会話の返答は架空で、実際の交通・料金・開館・許可を保証するものではありません。</p>${btn('practice','旅行編から5枚','primary','data-set="travel"')} ${link('field','現地フレーズを探す','outline')}</div></section>`;
 }
 function copticHome(){
@@ -306,6 +307,64 @@ function copticHome(){
 }
 function lessonVoiceContent(c){
  return `${viewCard(c)}<details class="detail morph"><summary>文全体の読みと形態素の分解</summary>${recipientForms(c).length?recipientForms(c).map((f,i)=>`<div class="recipientMorph"><b>${i?'女性への形':'男性への形'}</b><p class="latin">${f.lat}</p><div class="gloss">${f.gloss}</div></div>`).join(''):`<p class="latin">${c.lat}</p><div class="gloss">${c.gloss}</div>`}</details>${memory(c.memo,'先生のヒント')}<p class="tip">${c.note}</p>`;
+}
+// Keep all field-review headings in the document. Only mount an exercise when opened.
+let fieldTipIndex;
+function fieldTip417(source){
+ if(fieldTipIndex?.source===source)return fieldTipIndex.html;
+ let depth=0,start=0,cursor=0,html='';
+ const bodies=[];
+ for(const m of source.matchAll(/<\/?details\b[^>]*>/gi)){
+  if(m[0][1]!=='/'){if(depth++===0)start=m.index;continue}
+  if(--depth<0)return source;
+  if(depth)continue;
+  const block=source.slice(start,m.index);
+  const h=block.match(/^<details\b[^>]*>\s*(<summary\b[^>]*>[\s\S]*?<\/summary>)/i);
+  if(!h)return source;
+  html+=source.slice(cursor,start)+'<details class="detail" data-field-tip="'+bodies.length+'">'+h[1]+'</details>';
+  bodies.push(block.slice(h[0].length));
+  cursor=m.index+m[0].length;
+ }
+ if(depth||!bodies.length)return source;
+ html+=source.slice(cursor);
+ fieldTipIndex={source,bodies,html};
+ return html;
+}
+function mountFieldTip417(e){
+ const el=e.target;
+ if(!el.open||el.dataset?.fieldTip===undefined||!fieldTipIndex)return;
+ const body=fieldTipIndex.bodies[Number(el.dataset.fieldTip)];
+ if(body===undefined)return;
+ delete el.dataset.fieldTip;
+ el.insertAdjacentHTML('beforeend',body);
+ applyKana();updateVoice();
+}
+document.addEventListener('toggle',mountFieldTip417,true);
+function bagDrill417(field=false){
+ const hear=(c,label)=>[1,0.68].map(rate=>btn('play',ic(rate===1?'speaker':'turtle',16)+label+(rate===1?'':'・低速'),'voice soft',`data-rate="${rate}" data-lat="${esc(c.lat)}" data-voice="${genderVoice(c)}"`)).join('');
+ const compare=`<details class="detail"><summary>調査の電話と旅先で asīb を使い分ける</summary>
+ <p>カイロ口語で何を、誰のところに残しますか。ノビーン語調査の連絡を想定した例と、鞄を預ける例を比べます。</p>
+ <div class="line">${hear(phrase(10,172),'電話')}${hear(phrase(358,0),'旅先')}</div>
+ <details class="detail"><summary>二つの目的語を言って答え合わせ</summary>
+ ${[phrase(10,172),phrase(358,0)].map(c=>lineWords(c,'exwords',true)+'<p>'+c.ja+'</p>').join('')}
+ <p>raʔmi は自分の番号。maʕāh は電話に出た人に託すことを示します。旅先では šanṭa を ʕanduku「そちらに」置きます。</p>
+ <p>電話で番号を残さないよう頼まれたら、どう答えますか。</p>
+ <details class="detail"><summary>返答例を開く</summary>${lineWords(phrase(10,173),'exwords',true)}<p>${phrase(10,173).ja}</p>
+ <div class="line">${hear(phrase(10,173),'返答')}</div><p>miš ＋ ha-sīb で「残さない」とこれからの行動を伝えます。</p></details>
+ ${field?link('lesson/358/0','ルクソールで鞄を預ける','textbtn'):link('lesson/10/172','ノビーン語調査の電話に戻る','textbtn')}</details></details>`;
+ if(field)return compare;
+ const places=mix([[358,7,'ドアのそばの事務室'],[161,5,'フロント'],[137,5,'この窓口']]);
+ return `<details class="detail"><summary>耳で選ぶ　どこへ、何時に戻る？</summary>
+ <p>三つの別々の窓口で「どこで受け取りますか」と聞きました。返答を聞いて、ドアのそばの事務室に案内するものを選んでください。</p>
+ ${places.map(([i,j],k)=>'<div class="line">'+hear(phrase(i,j),'ABC'[k])+'</div>').join('')}
+ <details class="detail"><summary>行き先を照合</summary>
+ ${places.map(([i,j,place],k)=>'<p><b>'+'ABC'[k]+'　'+place+'</b></p>'+lineWords(phrase(i,j),'exwords',true)).join('')}
+ </details>
+ <p>午後の予定です。締切を聞いてから、間に合う案を声に出しましょう。</p>
+ <div class="line">${hear(phrase(358,9),'締切')}${hear(phrase(161,8),'案1')}${hear(phrase(173,6),'案2')}</div>
+ <details class="detail"><summary>時刻を照合</summary><p>案1なら30分前。案2は45分遅れます。</p>
+ ${[[161,8,'16:30　4時に半時間を足す'],[358,9,'17:00　預かり期限'],[173,6,'17:45　6時から15分を引く']].map(([i,j,t])=>'<p><b>'+t+'</b></p>'+lineWords(phrase(i,j),'exwords',true)).join('')}
+ <p>預かり証の原本を持ってドアのそばの事務室へ。紙を差し出して、鞄を受け取る一言をどうぞ。</p>${link('lesson/358/12','受け取りの発話例','textbtn')}</details></details>`+compare;
 }
 function visitNotes416(i){
  const hear=(j,label,group=i)=>[1,0.68].map(rate=>{
@@ -349,12 +408,13 @@ function lesson(i,j){
  state.current=i;state.seen[i]=j;save(true);
  return `<div class="topline">${link(endlink(i),ic('list',19)+'レッスン一覧','textbtn')}${btn('syllables','翻字とカナの見方','textbtn')}</div>
  <div class="columns"><section class="panel study"><div class="sectionrow"><div class="over">${sceneName(i)}　·　${j+1} / ${l.cards.length}</div>${mark(c)}</div><h1>${l.title}</h1>${bar(j+1,l.cards.length)}
- ${i===357?'<p class="over">'+(j<2?'電話で日時を確認':j<10?'木曜日・閲覧室で確認':'調査後の報告')+'</p>':''}<div id="lessonVoiceContent">${lessonVoiceContent(c)}</div>
+ ${i===357?'<p class="over">'+(j<2?'電話で日時を確認':j<10?'木曜日・閲覧室で確認':'調査後の報告')+'</p>':''}${i===358?'<p class="over">'+(j<6?'預け入れ':j<12?'受取条件を確認':'戻って引き取る')+'</p>':''}<div id="lessonVoiceContent">${lessonVoiceContent(c)}</div>
  <div class="sectionrow actions">${j?link(`lesson/${i}/${j-1}`,'前のカード','outline'):btn('listcards',ic('list',18)+'全カード','outline')}${last?btn('finish',ic('check',19)+'この課を終える'):link(`lesson/${i}/${j+1}`,'次のカード')}</div>
  ${phoneticNotice()}</section>
- <aside class="stack"><div class="panel sidebox"><div class="asidepic">${Talk.scenePainting(i,i===2&&j>=6)||pic(i)}<h3>この場面の型</h3></div><div class="pattern">${l.pattern}</div><p>${l.tip}</p>
+ <aside class="stack"><div class="panel sidebox"><div class="asidepic">${Talk.scenePainting(i,i===2&&j>=6)||pic(i)}<h3>この場面の型</h3></div><div class="pattern">${l.pattern}</div>${i===10&&(j===172||j===173)?bagDrill417(true):''}<p>${i===10?fieldTip417(l.tip):l.tip}</p>
  ${i===356&&l.series==='travel'?pickupRecall(i):''}
  ${i===357&&l.series==='coptic'?visitNotes416(i):''}
+ ${i===358&&l.series==='travel'?bagDrill417():''}
  ${i===10&&j===7?link('sounds/25','再生順と語の位置','textbtn'):''}
  ${i===10&&[4,5,6,7].includes(j)?link('sounds/24','気づきを尋ねる','textbtn'):''}
  ${i===10&&[1,2,3].includes(j)?link('sounds/23','文の数と回数を聞く','textbtn'):''}
