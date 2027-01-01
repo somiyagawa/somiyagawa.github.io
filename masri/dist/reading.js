@@ -54,10 +54,10 @@ function lineWords(c,mode='',active=false,hideGloss=false){
  const csize=parts.length===1?'single':parts.length>=4?'several':'few';
  return `<span dir="rtl" class="inter ${mode} ${csize}">${parts.map(w=>{
   const tag=active?'button':'span';
-  return `<${tag} dir="ltr" class="iw"${active?` type="button" data-act="${active==='audio'?'wordAudio':'wordInfo'}" data-ar="${esc(w.ar)}" data-lat="${esc(w.lat)}" data-voice="${typeof genderVoice==='function'?genderVoice(c):''}" data-rate="1" data-gl="${esc(w.gloss)}" aria-label="${esc(w.ar)}、${esc(w.lat)} の発音を聞く${active==='audio'?'':'・詳細を見る'}" title="${active==='audio'?'この語だけを再生':'この語を再生して発音の詳細を見る'}"`:''}><bdi dir="rtl" class="ia" lang="ar-EG">${esc(w.ar)}</bdi><bdi class="ir" dir="ltr">${esc(w.lat)}</bdi><span class="ik" lang="ja">${Kana.html(w.lat)}</span>${hideGloss?'':`<span class="ig">${esc(w.gloss)}</span>`}</${tag}>`
+  return `<${tag} dir="ltr" class="iw"${active?` type="button" data-act="${active==='audio'?'wordAudio':'wordInfo'}" data-ar="${esc(w.ar)}" data-lat="${esc(w.lat)}" data-voice="${typeof genderVoice==='function'?genderVoice(c):''}" data-rate="1" data-gl="${esc(w.gloss)}" aria-label="${esc(w.ar)}、${esc(w.lat)}${active==='audio'?' の発音を聞く':' の意味・発音を見る'}" title="${active==='audio'?'この語だけを再生':'この語の意味と発音を見る'}"`:''}><bdi dir="rtl" class="ia" lang="ar-EG">${esc(w.ar)}</bdi><bdi class="ir" dir="ltr">${esc(w.lat)}</bdi><span class="ik" lang="ja">${Kana.html(w.lat)}</span>${hideGloss?'':`<span class="ig">${esc(w.gloss)}</span>`}</${tag}>`
  }).join('')}</span>`+(parts.length>1&&!hideGloss?articleGuide(c):'')
 }
-function readingButtons(){return `<div class="readTools"><small class="wordAudioHint">単語をタップして発音を聞く</small>${btn('syllables',ic('info',16)+'記号の見方','textbtn')}${btn('kana','','textbtn kswitch')}${LetterMap.button()}${LetterMap.hint()}</div>`}
+function readingButtons(){return `<div class="readTools"><small class="wordAudioHint">${page==='islam'||page==='time'?'単語をタップして意味・発音を見る':'単語をタップして発音を聞く'}</small>${btn('syllables',ic('info',16)+'記号の見方','textbtn')}${btn('kana','','textbtn kswitch')}${LetterMap.button()}${LetterMap.hint()}</div>`}
 function applyKana(){
  document.documentElement.classList.toggle('no-kana',!!state.hideKana);
  LetterMap.start();LetterMap.refresh();
@@ -93,11 +93,13 @@ function wordDetails(b,autoplay=false){
  const w=b.dataset,seq=Kana.parse(w.lat);
  const display={ar:w.ar,lat:w.lat,ja:w.gl,voice:w.voice};
  const marks=[...new Set(seq.map(s=>s.c).filter(c=>Kana.legend[c]))];
- openModal('一語ずつ、音を確認',`<div class="kaHelp">${lineWords(display,'focusword','audio')}<div class="phonbits">${seq.filter(s=>s.lat).map(s=>`<div><strong>${s.lat}</strong><span class="ik">${Kana.unit(s)}</span><small>${s.iyya?'iyya の i（エ段）':s.geminate&&'yw'.includes(s.c)?'渡り音を長く':s.geminate?'重子音（次の子音を長く）':s.closed?'子音のみ':s.v&&'āīūēō'.includes(s.v)?'長母音':s.v?'短母音':'固有名'}</small></div>`).join('')}</div><p>左から順に音をつなぎます。小さい字で母音を足さず、重なる子音は長く保ちます。</p>
- ${marks.map(c=>`<div class="keyline"><strong>${c}</strong>${Kana.legend[c]}</div>`).join('')}${controls(display)}<div class="line middle">${nativeButton(display)}</div><p class="fine">スピーカーはカイロ口語の合成音声です。定冠詞などは文中での発音と変わることがあります。</p>
+ const scene=page==='islam'||page==='time',usage=scene&&MasriScenes.note(w.lat);
+ const available=!scene||!!window.CairoAudio?.[w.lat];
+ openModal('一語ずつ、音を確認',`<div class="kaHelp">${lineWords(display,'focusword',available?'audio':false)}${usage?'<p class="notebox">'+esc(usage)+'</p>':''}<div class="phonbits">${seq.filter(s=>s.lat).map(s=>`<div><strong>${s.lat}</strong><span class="ik">${Kana.unit(s)}</span><small>${s.iyya?'iyya の i（エ段）':s.geminate&&'yw'.includes(s.c)?'渡り音を長く':s.geminate?'重子音（次の子音を長く）':s.closed?'子音のみ':s.v&&'āīūēō'.includes(s.v)?'長母音':s.v?'短母音':'固有名'}</small></div>`).join('')}</div><p>左から順に音をつなぎます。小さい字で母音を足さず、重なる子音は長く保ちます。</p>
+ ${marks.map(c=>`<div class="keyline"><strong>${c}</strong>${Kana.legend[c]}</div>`).join('')}${available?controls(display):'<p class="fine">この語の単独音声は未収録です。</p>'}<div class="line middle">${nativeButton(display)}</div><p class="fine">スピーカーはカイロ口語の合成音声です。定冠詞などは文中での発音と変わることがあります。</p>
  <details class="detail"><summary>カタカナの記号をすべて見る</summary>${keyText()}</details></div>`,nav)
  // Start the selected word, not the surrounding sentence. The visible controls remain available.
- if(autoplay){
+ if(autoplay&&available){
   const normal=$('[data-act="play"][data-rate="1"]:not([data-source])',modal);
   if(normal?.dataset?.lat===w.lat)play(normal);
  }

@@ -143,7 +143,7 @@ document.addEventListener('keydown',e=>{
  const refs=$('.g-reference[open]');if(refs&&e.key==='Escape'){refs.open=false;$('summary',refs).focus()}
 });
 function header(){
- const a=({vocab:'words',morph:'grammar',lesson:'home',dig:'home',diglisten:'sounds',copticlisten:'sounds',coptic:'home',travel:'home',travellisten:'sounds',nubia:'talk',sim:'talk',listen:'sounds',train:'review',forms:'grammar',verbs:'grammar',plurals:'words',numbers:'grammar',adjectives:'grammar',levels:'grammar',letters:'sounds'})[page]||page;
+ const a=({time:'home',islam:'home',vocab:'words',morph:'grammar',lesson:'home',dig:'home',diglisten:'sounds',copticlisten:'sounds',coptic:'home',travel:'home',travellisten:'sounds',nubia:'talk',sim:'talk',listen:'sounds',train:'review',forms:'grammar',verbs:'grammar',plurals:'words',numbers:'grammar',adjectives:'grammar',levels:'grammar',letters:'sounds'})[page]||page;
  $('#header').innerHTML=`<div class="wrap head">${logo}<nav>${nav.map(([key,id,title])=>`<a href="#${key}" ${a===key?'aria-current="page"':''}>${ic(id,20)}${title}${key==='review'&&due().length?`<span class="count">${due().length}</span>`:''}</a>`).join('')}</nav><div class="tools">${voiceDock()}<a title="教材目次" aria-label="教材目次" class="fieldLink ${page==='catalog'?'active':''}" href="#catalog">${ic('list')}目次</a><a href="#saved" aria-label="保存したカード" class="icon ${page==='saved'?'active':''}" title="保存したカード">${ic('mark',22,page==='saved')}</a><button class="avatar" data-act="profile" title="学習記録・音声設定" aria-label="宮川先生の学習記録と音声設定">SM</button></div></div>`;
  $('#footer').innerHTML=`<div class="wrap foot"><span>Masri　/　宮川創のフィールドノート</span><div class="line"><button data-act="guide">使い方と参考資料</button><button data-act="profile">学習記録・音声設定</button></div></div>`
 }
@@ -156,19 +156,20 @@ const ar=(text,cls='')=>`<bdi class="arab ${cls}" lang="ar-EG" dir="rtl">${text}
 const mark=c=>`<button class="icon star ${state.stars.includes(c.id)?'saved':''}" data-act="star" data-id="${c.id}" aria-pressed="${state.stars.includes(c.id)}" title="保存・解除" aria-label="カードを保存">${ic('mark',22,state.stars.includes(c.id))}</button>`;
 const sound=(c,slow=false,full=false)=>btn('play',ic(slow?'turtle':'speaker',full?20:22)+(full?(slow?'ゆっくり':'発音を聞く'):''),`voice ${full?'soft':'icon'} ${slow?'slow':''}`,`data-ar="${esc(c.ar)}" data-lat="${esc(c.lat)}" data-voice="${genderVoice(c)}" data-rate="${slow?0.68:1}" aria-label="${esc(c.lat)} を${slow?'ゆっくり':''}再生" title="${slow?'ゆっくり・0.68倍':'通常速度'}"`);
 // Local two-button selector next to playback; the same state drives the current lesson.
-function inlineVoicePicker(c,history=false){
+function inlineVoicePicker(c,history=false,role=null){
  const reviewed=c?.genderLabel&&!c.genderLabel.startsWith('固定')&&GenderData[c.id];
- const fixed=genderVoice(c);
+ const fixed=role?'':genderVoice(c);
  const glyph=id=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${id==='cairo-f'?'<circle cx="12" cy="8" r="5.5"/><path d="M12 13.5v9M8 19h8"/>':'<circle cx="9" cy="15" r="5.5"/><path d="m13 11 8-8m-7 0h7v7"/>'}</svg>`;
  const name=id=>id==='cairo-f'?'女声':'男声';
  if(history||(!reviewed&&fixed)||(reviewed?.kind==='recipient'&&c.voice)||c?.genderLabel?.startsWith('固定')){
   return fixed?`<span class="nearVoiceFixed" title="この例文の役・語形に合わせた固定音声">${glyph(fixed)}${name(fixed)}・固定</span>`:'';
  }
- const kind=reviewed?.kind==='recipient'||recipientSex(c)?'話者の声':reviewed?'話者の男女形':'音声のみ';
- const hint=reviewed?.kind==='recipient'||recipientSex(c)?'話者の声だけ切り替えます。聞き手の男女形は独立しています。':reviewed?'例文・逐語4段・音声の男女を一緒に切り替えます。':'この例文は音声のみ切替。語形が共通、または男女の対照形は未校訂です。';
- return `<div class="nearVoice" role="group" aria-label="女声・男声の切替：${kind}" title="${hint}"><span class="nearVoiceLabel">${kind}</span><div class="nearVoiceButtons">${['cairo-f','cairo-m'].map(id=>btn('pickVoice',glyph(id)+`<span>${name(id)}</span>`,'nearVoiceBtn '+(id===currentVoice()?'sel':''),`data-id="${id}" aria-label="${name(id)}に切替" aria-pressed="${id===currentVoice()}"`)).join('')}</div></div>`;
+ const selected=role?.voice||currentVoice();
+ const kind=role?role.name:reviewed?.kind==='recipient'||recipientSex(c)?'話者の声':reviewed?'話者の男女形':'音声のみ';
+ const hint=role?'この役の声と、話し手・聞き手に応じた語形を切り替えます。':reviewed?.kind==='recipient'||recipientSex(c)?'話者の声だけ切り替えます。聞き手の男女形は独立しています。':reviewed?'例文・逐語4段・音声の男女を一緒に切り替えます。':'この例文は音声のみ切替。語形が共通、または男女の対照形は未校訂です。';
+ return `<div class="nearVoice" role="group" aria-label="女声・男声の切替：${kind}" title="${hint}"><span class="nearVoiceLabel">${kind}</span><div class="nearVoiceButtons">${['cairo-f','cairo-m'].map(id=>btn(role?'sceneVoice':'pickVoice',glyph(id)+`<span>${name(id)}</span>`,'nearVoiceBtn '+(id===selected?'sel':''),`${role?'data-role="'+role.i+'" ':''}data-id="${id}" aria-label="${role?role.name+'を':''}${name(id)}に切替" aria-pressed="${id===selected}"`)).join('')}</div></div>`;
 }
-const controls=c=>`<div class="line middle">${sound(c,false,true)}${sound(c,true,true)}${inlineVoicePicker(c)}</div>`;
+const controls=c=>c.sceneRole!=null?MasriScenes.controls(c):`<div class="line middle">${sound(c,false,true)}${sound(c,true,true)}${inlineVoicePicker(c)}</div>`;
 const memory=(s,label='覚え方')=>`<div class="memory"><h4>${ic('bulb',19)}${label}</h4>${s}</div>`;
 const noteBox=(s)=>`<div class="notebox">${s}</div>`;
 const moduleCredit='TUFS言語モジュール（東京外国語大学21世紀COEプログラム「言語運用を基盤とする言語情報学拠点」）';
@@ -212,7 +213,7 @@ function home(nubia=false){
  <div class="line">${link(nubia?'talk':`lesson/${i}/${j}`,ic(nubia?'mic':'play',17)+(nubia?'音声で会話する':again?'会話の続き':'入門会話を始める'))}${link(nubia?'home':'grammar',ic('book',20)+(nubia?'入門会話に戻る':'文法を学ぶ'),'secondary')}</div></div></section>
  ${nubia?'':MasriReference.hub(true)+homeStages()}
  <div class="columns homecols"><div>${listLessons(nubia)}
- ${nubia?`<div class="space"></div>${lead('調査のリハーサル','chat')}<a class="outline" href="time.html#three">調査に使える時間を相談する</a>${simLinks()}<div class="space"></div>${noteBox('この実習ではカイロ口語を調査の媒介語として使います。ヌビア諸語を一括りにせず、ノビーン語とケンジ語（マットキ）を区別します。アスワンの現地アラビア語には、ここで学ぶ発音や語形と異なるものもあります。')}`:`<a class="trip" href="#nubia"><span class="over">ASWAN</span><h3>ノビーン語調査編</h3><p>聞き取りの実習へ</p></a>`}</div>
+ ${nubia?`<div class="space"></div>${lead('調査のリハーサル','chat')}<a class="outline" href="#time/2">調査に使える時間を相談する</a>${simLinks()}<div class="space"></div>${noteBox('この実習ではカイロ口語を調査の媒介語として使います。ヌビア諸語を一括りにせず、ノビーン語とケンジ語（マットキ）を区別します。アスワンの現地アラビア語には、ここで学ぶ発音や語形と異なるものもあります。')}`:`<a class="trip" href="#nubia"><span class="over">ASWAN</span><h3>ノビーン語調査編</h3><p>聞き取りの実習へ</p></a>`}</div>
  <aside class="stack"><section id="daily" class="panel">${daily(nubia)}</section>
  ${nubia?`<div class="panel sidebox">${lead(nubia?'調査の準備':'練習メニュー','target')}
  ${[['levels','レベル別に学ぶ','compass'],['letters','アラビア文字28字','note'],['talk','音声ロールプレイ','mic'],['grammar','文法の目次　'+grammar.length+'課','book'],['words','単語帳　'+vocab.length+'語','vocab'],['forms','人称別の活用表','list'],['verbs','動詞活用一覧','book'],['plurals','不規則複数形','vocab'],['adjectives','不規則形容詞','book'],['numbers','数の数え方','list'],[nubia?'lesson/2/0':'sim/0',nubia?'録音と同意を確認':'調査のリハーサル',nubia?'mic':'chat'],['voices','カイロ口語の声を選ぶ','speaker'],['listen','録音で聞き取り','phones'],['field','現地フレーズを探す','map']].map(([k,t,id])=>link(k,ic(id)+t,'sidelink')).join('')}</div>`:''}
@@ -296,13 +297,13 @@ function travelHome(){
  const ids=travelList(),complete=ids.filter(i=>state.done.includes(i)).length;
  return head('TRAVEL　/　エジプト各地','エジプト各地の旅','列車・車・街歩き・博物館・遺跡。研究旅行でそのまま使えるカイロ口語を練習しましょう。',link('home','ホーム','outline'))+
  `<section class="stack"><div class="sectionrow">${lead('都市別の旅行レッスン','book')}<div class="line progress">${bar(complete,ids.length)}${complete} / ${ids.length} 完了</div></div>
- <a class="outline" href="#lesson/358/0">旅行122　ルクソールで鞄を預ける</a><a class="outline" href="#lesson/356/0">旅行121　アスワンで送迎の変更を復唱する</a><a class="outline" href="time.html#one">時間の表現　駅で発車時刻を聞く</a>${MasriReference.seriesTools(ids.length)}<div id="seriesItems" class="stack">${ids.map((i,n)=>{const l=less[i],j=state.done.includes(i)?0:state.seen[i]||0;return `<article class="panel digUnit" ${MasriReference.seriesAttr(i,n)}>${MasriReference.seriesBody(i,n,()=>`<a class="digMain" href="#lesson/${i}/${j}">${Talk.sceneIllustration(l.series,i)}<span class="over">${sceneName(i)}　/　${DATA.dialogues[digTalk(i)].partner}</span><h2>${l.title}</h2><p>${l.goal}</p><span class="textbtn">${ic('play',16)}${j?'続きから学ぶ（'+(j+1)+'枚目）':l.cards.length+'枚のカードで学ぶ'}</span></a>${digLinks(i)}<details class="detail"><summary>照合した資料と注意</summary><p>${l.sources.map(([url,label])=>ext(url,label)).join('／')}</p><p>${l.tip}</p></details>`)}</article>`}).join('')}</div>${MasriReference.seriesEnd(ids.length)}
+ <a class="outline" href="#lesson/358/0">旅行122　ルクソールで鞄を預ける</a><a class="outline" href="#lesson/356/0">旅行121　アスワンで送迎の変更を復唱する</a><a class="outline" href="#time/0">時間の表現　駅で発車時刻を聞く</a>${MasriReference.seriesTools(ids.length)}<div id="seriesItems" class="stack">${ids.map((i,n)=>{const l=less[i],j=state.done.includes(i)?0:state.seen[i]||0;return `<article class="panel digUnit" ${MasriReference.seriesAttr(i,n)}>${MasriReference.seriesBody(i,n,()=>`<a class="digMain" href="#lesson/${i}/${j}">${Talk.sceneIllustration(l.series,i)}<span class="over">${sceneName(i)}　/　${DATA.dialogues[digTalk(i)].partner}</span><h2>${l.title}</h2><p>${l.goal}</p><span class="textbtn">${ic('play',16)}${j?'続きから学ぶ（'+(j+1)+'枚目）':l.cards.length+'枚のカードで学ぶ'}</span></a>${digLinks(i)}<details class="detail"><summary>照合した資料と注意</summary><p>${l.sources.map(([url,label])=>ext(url,label)).join('／')}</p><p>${l.tip}</p></details>`)}</article>`}).join('')}</div>${MasriReference.seriesEnd(ids.length)}
  <div class="panel sidebox"><h2>旅行編をまとめて復習</h2><p>目的地・料金・時刻・許可を、聞く → 思い出す → 発話する。各地域の方言・ノビーン語とは区別したカイロ口語です。会話の返答は架空で、実際の交通・料金・開館・許可を保証するものではありません。</p>${btn('practice','旅行編から5枚','primary','data-set="travel"')} ${link('field','現地フレーズを探す','outline')}</div></section>`;
 }
 function copticHome(){
  const ids=less.map((l,i)=>i).filter(i=>less[i].series==='coptic'),complete=ids.filter(i=>state.done.includes(i)).length;
  return head('CAIRO / COPTIC ORTHODOX','コプト正教会・修道院訪問','カイロ口語で教会・修道院の訪問と調査に備えます。',link('home','ホーム','outline'))+
- `<div class="sectionrow">${lead('訪問レッスン','book')}<div class="line progress">${bar(complete,ids.length)}${complete} / ${ids.length} 完了</div></div><a class="outline" href="#lesson/357/0">訪問122　閲覧と撮影の再確認</a><a class="outline" href="time.html#five">写本室の予約変更と確定連絡</a><a class="outline" href="time.html#four">時間の表現　修道院からの帰りの時間を調整する</a>${MasriReference.seriesTools(ids.length)}<div id="seriesItems" class="stack">${ids.map((i,n)=>{const l=less[i],j=state.done.includes(i)?0:state.seen[i]||0;return `<article class="panel digUnit" ${MasriReference.seriesAttr(i,n)}>${MasriReference.seriesBody(i,n,()=>`<a class="digMain" href="#lesson/${i}/${j}">${Talk.sceneIllustration(l.series,i)}<span class="over">${sceneName(i)}${state.done.includes(i)?'　✓ 学習済み':''}</span><h2>${l.title}</h2><p>${l.goal}</p><span class="textbtn">${ic('play',16)}${j?'続きから学ぶ（'+(j+1)+'枚目）':l.cards.length+'枚のカードで学ぶ'}</span></a>${l.listen?digLinks(i):`<div class="line digActions">${link('talk/'+digTalk(i),ic('mic',17)+'会話練習','primary')}${btn('practice','復習','outline',`data-set="lesson" data-i="${i}"`)}</div>`}<details class="detail"><summary>照合した資料と注意</summary><p>${l.focus||''}</p><p>${l.sources?l.sources.map(([url,label])=>ext(url,label)).join('／'):`${ext('https://coelang.tufs.ac.jp/modules/ar-eg/dmod/class/ja_04.html','東京外国語大学：自己紹介と丁寧な呼称')}／${ext('https://opentext.uoregon.edu/introarabic/open/download?type=print_pdf#page=327','オレゴン大学：b-による習慣表現')}／${ext('https://ci.nii.ac.jp/ncid/BA36321098','Abdel-Massih ほか・エジプト口語辞書：研究、学ぶ、教える（CiNii書誌）')}／${ext('https://sea.lisaanmasry.org/online/word.php?cn=3&id=4935&ui=','Lisaan Masry：初対面の挨拶')}／${ext('https://copticorthodox.church/en/coptic-church/coptic-language/','コプト正教会公式：コプト語')}`}。発話は全て架空のカイロ口語作例。質問への承諾は録音・公開の許可と区別します。</p></details>`)}</article>`}).join('')}</div>${MasriReference.seriesEnd(ids.length)}`+
+ `<div class="sectionrow">${lead('訪問レッスン','book')}<div class="line progress">${bar(complete,ids.length)}${complete} / ${ids.length} 完了</div></div><a class="outline" href="#lesson/357/0">訪問122　閲覧と撮影の再確認</a><a class="outline" href="#time/4">写本室の予約変更と確定連絡</a><a class="outline" href="#time/3">時間の表現　修道院からの帰りの時間を調整する</a>${MasriReference.seriesTools(ids.length)}<div id="seriesItems" class="stack">${ids.map((i,n)=>{const l=less[i],j=state.done.includes(i)?0:state.seen[i]||0;return `<article class="panel digUnit" ${MasriReference.seriesAttr(i,n)}>${MasriReference.seriesBody(i,n,()=>`<a class="digMain" href="#lesson/${i}/${j}">${Talk.sceneIllustration(l.series,i)}<span class="over">${sceneName(i)}${state.done.includes(i)?'　✓ 学習済み':''}</span><h2>${l.title}</h2><p>${l.goal}</p><span class="textbtn">${ic('play',16)}${j?'続きから学ぶ（'+(j+1)+'枚目）':l.cards.length+'枚のカードで学ぶ'}</span></a>${l.listen?digLinks(i):`<div class="line digActions">${link('talk/'+digTalk(i),ic('mic',17)+'会話練習','primary')}${btn('practice','復習','outline',`data-set="lesson" data-i="${i}"`)}</div>`}<details class="detail"><summary>照合した資料と注意</summary><p>${l.focus||''}</p><p>${l.sources?l.sources.map(([url,label])=>ext(url,label)).join('／'):`${ext('https://coelang.tufs.ac.jp/modules/ar-eg/dmod/class/ja_04.html','東京外国語大学：自己紹介と丁寧な呼称')}／${ext('https://opentext.uoregon.edu/introarabic/open/download?type=print_pdf#page=327','オレゴン大学：b-による習慣表現')}／${ext('https://ci.nii.ac.jp/ncid/BA36321098','Abdel-Massih ほか・エジプト口語辞書：研究、学ぶ、教える（CiNii書誌）')}／${ext('https://sea.lisaanmasry.org/online/word.php?cn=3&id=4935&ui=','Lisaan Masry：初対面の挨拶')}／${ext('https://copticorthodox.church/en/coptic-church/coptic-language/','コプト正教会公式：コプト語')}`}。発話は全て架空のカイロ口語作例。質問への承諾は録音・公開の許可と区別します。</p></details>`)}</article>`}).join('')}</div>${MasriReference.seriesEnd(ids.length)}`+
  `<div class="panel sidebox"><h2>音声会話・復習</h2><p>教材用の架空の会話。コプト語やノビーン語の発話ではありません。第1課の質問と案内の4文はエジプト口語合成音声の分かち読み（語単位接続）です。通常・低速で再生できます。</p>${link('talk/5','入口で道を尋ねる','primary')} ${btn('practice','訪問編の復習','outline','data-set="coptic"')}<h3>聞き取り：教会？ 修道院？ 左？</h3><p>音声を聞き、日本語で答えてから答えを開きます。</p>${[2,3,5].map(i=>{const c=phrase(11,i);return `<div class="notebox">${btn('play',ic('speaker',20)+'聞く','voice soft',`data-lat="${esc(c.lat)}" data-rate="1" aria-label="問題の音声を聞く"`)} ${btn('play',ic('turtle',20)+'低速','voice soft',`data-lat="${esc(c.lat)}" data-rate="0.68" aria-label="問題の低速音声を聞く"`)}<details class="detail"><summary>答えを確認</summary>${lineWords(c,'exwords',true)}<p>${c.ja}</p></details></div>`}).join('')}<details class="detail"><summary>照合資料と訪問時の注意</summary><p>${ext('https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/006.html','東京外国語大学：存在文')}／${ext('https://coelang.tufs.ac.jp/modules/ar-eg/dmod/class/ja_33.html','東京外国語大学：場所の疑問と丁寧な依頼')}／${ext('https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=66','カイロ方言辞書：dēr')}／${ext('https://eu.lisaanmasry.org/online/dictionary.php/word.php?cn=321&id=2964&ui=','Lisaan Masry：kinīsa')}／${ext('https://copticorthodox.church/dioceses/old-cairo-manial/','コプト正教会公式：教会の名称')}。作例は施設の公式な訪問規則を示すものではありません。</p></details></div>`;
 }
 function lessonVoiceContent(c){
@@ -2370,11 +2371,13 @@ function voiceDock(){
  return `<details class="soundMenu"><summary title="音声と文字の設定" aria-label="音声と文字の設定">${ic("speaker",20)}<span>音声</span></summary><aside class="globalVoice voiceDock" aria-label="音声・話者の切替"><div class="voiceDockTitle"><strong>音声・話者の切替</strong><small>カイロ口語</small></div>${voicePicker()}<small class="voiceDockHint">♀・♂ は話者の声。聞き手の男女形は別々に表示。</small><div class="lmDock">${LetterMap.button()}${LetterMap.hint(true)}</div></aside></details>`
 }
 function switchVoice(id,b){
- if(!Talk.ready()||!['cairo-m','cairo-f'].includes(id)||id===currentVoice())return;
+ const scene=page==='islam'||page==='time';
+ if(!Talk.ready()||!['cairo-m','cairo-f'].includes(id)||(id===currentVoice()&&!(scene&&state.scenePartner)))return;
  if(recording?.state==='recording'){toast('録音を止めてから操作してください。');return}
- stop();pauseMedia();state.voice=id;save();
+ stop();pauseMedia();state.voice=id;delete state.scenePartner;save();
  // Refresh just the visible learning material, without resetting progress or routing.
- if(page==='talk')Talk.refreshGender();
+ if(scene)MasriScenes.refresh();
+ else if(page==='talk')Talk.refreshGender();
  else if(page==='lesson'&&$('#lessonVoiceContent')){
   const c=phrase(idx,sub),open=$('.morph')?.open;
   $('#lessonVoiceContent').innerHTML=lessonVoiceContent(c);
@@ -2460,8 +2463,10 @@ function play(b,preview=false){
  const key=seq,lat=preview?phrase(0,0).lat:b.dataset.lat,rate=preview?1:Number(b.dataset.rate)||1;
  if(!preview&&b.dataset.sequence)return playWordSequence(b,key,rate);
  const recorded=b.dataset.source==='recorded';
- const recordingRef=localRecordings[lat],id=window.CairoAudio?.[lat]?.[(b.dataset.voice||(typeof genderVoice==='function'?genderVoice({lat}):'')||currentVoice())==='cairo-f'?1:0];
- const url=recorded?(recordingRef?'recordings/'+recordingRef[0]+'.wav':''):window.MasriAudioFile.cached(id);
+ const v=(b.dataset.voice||(typeof genderVoice==='function'?genderVoice({lat}):'')||currentVoice())==='cairo-f'?1:0;
+ const joined=!preview&&b.dataset.parts?b.dataset.parts.split(' ').map(x=>window.CairoAudio?.[x]?.[v]):null;
+ const recordingRef=localRecordings[lat],id=window.CairoAudio?.[b.dataset.clip||lat]?.[v];
+ const url=joined?'':recorded?(recordingRef?'recordings/'+recordingRef[0]+'.wav':''):window.MasriAudioFile.cached(id);
  playing=b;b.original=b.innerHTML;
  if(!preview&&b.dataset.act!=='wordAudio')b.innerHTML=ic('stop',17)+(b.classList.contains('soft')||recorded?'停止':'');
  b.classList.add('playing');
@@ -2475,7 +2480,7 @@ function play(b,preview=false){
   if(b.dataset.cairoOnly==='1'){done();toast('カイロ口語の音声を再生できません。通信状態を確認してください。');return}
   done();toast('カイロ口語の音声を再生できませんでした。通信を確認して再度お試しください。');
  }
- if(!url&&(recorded||!id)){fallback();return}
+ if(!url&&(recorded||(!id&&!joined))){fallback();return}
  try{
   const clip=liveClip=new Audio();
   function begin(src){
@@ -2490,13 +2495,14 @@ function play(b,preview=false){
     fallback()
    })
   }
-  speechTimer=setTimeout(fallback,12000);
+  speechTimer=setTimeout(fallback,joined?30000:12000);
   if(url)begin(url);
   else{
    // Keep this element activated by the tap while the requested clip arrives.
    clip.src='data:audio/wav;base64,UklGRpwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YXgAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIA=';
    clip.play()?.catch(()=>{});
-   window.MasriAudioFile.get(id).then(begin).catch(fallback)
+   const file=joined?window.MasriAudioFile.join(joined,lat,b.dataset.spaced==='1'):window.MasriAudioFile.get(id);
+   file.then(begin).catch(fallback)
   }
  }catch{fallback()}
 }
@@ -2548,6 +2554,7 @@ function route(){
  if(page==='train'&&!session)page='review';
  const content=()=>{switch(page){
   case 'quest':if(parts[1]==='pictures')return PictureGames.open();return Quest.open(parts[1]==='adventure');
+  case 'time':case 'islam':return MasriScenes.render(page,idx);
   case 'talk':return Talk.start(idx);
   case 'lesson':return lesson(idx,sub);
   case 'nubia':return home(true);
@@ -2630,6 +2637,7 @@ document.addEventListener('click',e=>{
   $('#digStudy').innerHTML=digGallery(o,b.dataset.act==='digObject'?0:i);break
  }
  case 'digNext':case 'digAnswer':case 'digRetry':digAction(b.dataset.act,i);break;
+ case 'sceneVoice':if(page==='islam'||page==='time')MasriScenes.choose(b);break;
  case 'pickVoice':switchVoice(id,b);break;
  case 'play':if(Talk.ready())play(b);break;
  case 'syllables':openModal('翻字・カタカナ・グロスの見方',keyText());break;

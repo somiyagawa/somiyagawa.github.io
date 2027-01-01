@@ -4,6 +4,8 @@
  const names=new Map(entries.map(s=>[s.getAttribute('src').split(/[.?]/)[0],s.getAttribute('src')]));
  const full=['content','gender-data','cairo-index','field-review','field-practice'];
  const bundles=[
+  [/^time$/,['time-data','fieldnotes'],['fieldnotes']],
+  [/^islam$/,['islam-data','fieldnotes'],['fieldnotes']],
   [/^quest$/,['world-cpu','world-gl','picture-art','pictures','quest'],['quest','pictures']],
   [/^(words|vocab|morph|saved|train|review)$/,['vocab-cues','morph','vocab','dig-games'],['vocab','dig-games']],
   [/^dig$/,['dig-games'],['dig-games']],
@@ -11,13 +13,13 @@
   [/^(grammar|levels|forms|verbs|plurals|adjectives|numbers|fusha|saidi|irregular)$/,['grammar-games'],['grammar-guide']]
  ];
  const optional=new Set(bundles.flatMap(b=>b[1]));
- const lite=()=>!/^#vocab\/field(?:\/|$)/.test(location.hash)&&/^#?(?:$|(?:home|catalog|words|grammar|levels|vocab|morph|forms|plurals|verbs|train)(?:\/|$))/.test(location.hash);
+ const lite=()=>!/^#vocab\/field(?:\/|$)/.test(location.hash)&&/^#?(?:$|(?:home|catalog|islam|time|words|grammar|levels|vocab|morph|forms|plurals|verbs|train)(?:\/|$))/.test(location.hash);
  const cache=new Map(),done=new Set();
  function load(key){
   if(!cache.has(key))cache.set(key,new Promise((ok,no)=>{
    const css=key.startsWith('css:');
    const tag=document.createElement(css?'link':'script');
-   if(css){tag.rel='stylesheet';tag.href=key.slice(4)+'.css?v=413'}
+   if(css){tag.rel='stylesheet';tag.href=key.slice(4)+'.css?v='+(key==='css:fieldnotes'?'418scene':'413')}
    else {tag.async=false;tag.src=names.get(key)}
    tag.onload=()=>{done.add(key);ok()};tag.onerror=()=>{cache.delete(key);tag.remove();no(Error(key))};
    document.head.append(tag);
