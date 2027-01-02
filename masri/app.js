@@ -129,6 +129,7 @@ function restoreMasriData(full){
  if(typeof applyVisit427==='function')applyVisit427(full);
  if(typeof applyTravel428==='function')applyTravel428(full);
  if(typeof applyVisit429==='function')applyVisit429(full);
+ if(typeof applyTravel430==='function')applyTravel430(full);
  // Keep the array references held by Talk, existing cards and practice sessions.
  const early=window.DATA;
  if(early!==full){
@@ -308,7 +309,7 @@ function travelHome(){
  const ids=travelList(),complete=ids.filter(i=>state.done.includes(i)).length;
  return head('TRAVEL　/　エジプト各地','エジプト各地の旅','列車・車・街歩き・博物館・遺跡。研究旅行でそのまま使えるカイロ口語を練習しましょう。',link('home','ホーム','outline'))+
  `<section class="stack"><div class="sectionrow">${lead('都市別の旅行レッスン','book')}<div class="line progress">${bar(complete,ids.length)}${complete} / ${ids.length} 完了</div></div>
- <a class="outline" href="#lesson/368/0">旅行127　ミニヤからベニハサンへの往復送迎</a><a class="outline" href="#lesson/366/0">旅行126　アスワンで迎えの場所と時刻を復唱</a><a class="outline" href="#lesson/364/0">旅行125　印刷店で20部と30部を聞き分ける</a><a class="outline" href="#lesson/362/0">旅行124　部屋の鍵と鞄の引換証</a><a class="outline" href="#lesson/360/0">旅行123　ホームと座席を聞き分ける</a><a class="outline" href="#lesson/358/0">旅行122　ルクソールで鞄を預ける</a><a class="outline" href="#lesson/356/0">旅行121　アスワンで送迎の変更を復唱する</a><a class="outline" href="#time/0">時間の表現　駅で発車時刻を聞く</a>${MasriReference.seriesTools(ids.length)}<div id="seriesItems" class="stack">${ids.map((i,n)=>{const l=less[i],j=state.done.includes(i)?0:state.seen[i]||0;return `<article class="panel digUnit" ${MasriReference.seriesAttr(i,n)}>${MasriReference.seriesBody(i,n,()=>`<a class="digMain" href="#lesson/${i}/${j}">${Talk.sceneIllustration(l.series,i)}<span class="over">${sceneName(i)}　/　${DATA.dialogues[digTalk(i)].partner}</span><h2>${l.title}</h2><p>${l.goal}</p><span class="textbtn">${ic('play',16)}${j?'続きから学ぶ（'+(j+1)+'枚目）':l.cards.length+'枚のカードで学ぶ'}</span></a>${digLinks(i)}<details class="detail"><summary>照合した資料と注意</summary><p>${l.sources.map(([url,label])=>ext(url,label)).join('／')}</p><p>${l.tip}</p></details>`)}</article>`}).join('')}</div>${MasriReference.seriesEnd(ids.length)}
+ <a class="outline" href="#lesson/370/0">旅行128　アレクサンドリアの博物館で資料を探す</a><a class="outline" href="#lesson/368/0">旅行127　ミニヤからベニハサンへの往復送迎</a><a class="outline" href="#lesson/366/0">旅行126　アスワンで迎えの場所と時刻を復唱</a><a class="outline" href="#lesson/364/0">旅行125　印刷店で20部と30部を聞き分ける</a><a class="outline" href="#lesson/362/0">旅行124　部屋の鍵と鞄の引換証</a><a class="outline" href="#lesson/360/0">旅行123　ホームと座席を聞き分ける</a><a class="outline" href="#lesson/358/0">旅行122　ルクソールで鞄を預ける</a><a class="outline" href="#lesson/356/0">旅行121　アスワンで送迎の変更を復唱する</a><a class="outline" href="#time/0">時間の表現　駅で発車時刻を聞く</a>${MasriReference.seriesTools(ids.length)}<div id="seriesItems" class="stack">${ids.map((i,n)=>{const l=less[i],j=state.done.includes(i)?0:state.seen[i]||0;return `<article class="panel digUnit" ${MasriReference.seriesAttr(i,n)}>${MasriReference.seriesBody(i,n,()=>`<a class="digMain" href="#lesson/${i}/${j}">${Talk.sceneIllustration(l.series,i)}<span class="over">${sceneName(i)}　/　${DATA.dialogues[digTalk(i)].partner}</span><h2>${l.title}</h2><p>${l.goal}</p><span class="textbtn">${ic('play',16)}${j?'続きから学ぶ（'+(j+1)+'枚目）':l.cards.length+'枚のカードで学ぶ'}</span></a>${digLinks(i)}<details class="detail"><summary>照合した資料と注意</summary><p>${l.sources.map(([url,label])=>ext(url,label)).join('／')}</p><p>${l.tip}</p></details>`)}</article>`}).join('')}</div>${MasriReference.seriesEnd(ids.length)}
  <div class="panel sidebox"><h2>旅行編をまとめて復習</h2><p>目的地・料金・時刻・許可を、聞く → 思い出す → 発話する。各地域の方言・ノビーン語とは区別したカイロ口語です。会話の返答は架空で、実際の交通・料金・開館・許可を保証するものではありません。</p>${btn('practice','旅行編から5枚','primary','data-set="travel"')} ${link('field','現地フレーズを探す','outline')}</div></section>`;
 }
 function copticHome(){
@@ -377,6 +378,40 @@ function bagDrill417(field=false){
  <details class="detail"><summary>時刻を照合</summary><p>案1なら30分前。案2は45分遅れます。</p>
  ${[[161,8,'16:30　4時に半時間を足す'],[358,9,'17:00　預かり期限'],[173,6,'17:45　6時から15分を引く']].map(([i,j,t])=>'<p><b>'+t+'</b></p>'+lineWords(phrase(i,j),'exwords',true)).join('')}
  <p>預かり証の原本を持ってドアのそばの事務室へ。紙を差し出して、鞄を受け取る一言をどうぞ。</p>${link('lesson/358/12','受け取りの発話例','textbtn')}</details></details>`+compare;
+}
+const museumExamples430=[{"ar":"التسجيل رقم تلاتة.","lat":"it-tasgīl raʔm talāta.","ja":"録音は3番です。","wg":["録音","番号","3"],"gloss":"録音 / 番号 / 3"},{"ar":"الجزء رقم تلاتين.","lat":"il-guzʔ raʔm talatīn.","ja":"区間は30番です。","wg":["区間","番号","30"],"gloss":"区間 / 番号 / 30"},{"ar":"تلاتة رقم التسجيل ولّا رقم الجزء؟","lat":"talāta raʔm it-tasgīl walla raʔm il-guzʔ?","ja":"3は録音番号ですか、それとも区間番号ですか。","wg":["3","番号","録音の","それとも","番号","区間の"],"gloss":"3 / 番号 / 録音の / それとも / 番号 / 区間の"},{"ar":"رقم التسجيل تلاتة، ورقم الجزء تلاتين.","lat":"raʔm it-tasgīl talāta, wi-raʔm il-guzʔ talatīn.","ja":"録音番号は3で、区間番号は30です。","wg":["番号","録音の","3","そして・番号","区間の","30"],"gloss":"番号 / 録音の / 3 / そして・番号 / 区間の / 30"}];
+const museumPhrases430=new Set(["law samaḥt, il-ʔiṭʕa di maʕrūḍa walla fi l-maḫzan?","raʔm talatīn.","aywa, maʕrūḍa dilwaʔti.","fi anhi ʔāʕa?","buṣṣ ʕala l-ḫarīṭa. ʔāʕa raʔm talāta.","wi-raʔm ṣandūʔ il-ʕarḍ kām?","ṣandūʔ raʔm sabʕa.","yaʕni il-ʔāʕa sabʕa?","laʔ, sabʕa raʔm iṣ-ṣandūʔ.","ʔāʕa talāta, ṣandūʔ sabʕa, ʔiṭʕa talatīn, ṣaḥḥ?","biẓ-ẓabṭ. rāgiʕ raʔm il-ʔiṭʕa ʕala l-biṭāʔa.","it-tasgīl raʔm talāta.","il-guzʔ raʔm talatīn.","talāta raʔm it-tasgīl walla raʔm il-guzʔ?","raʔm it-tasgīl talāta, wi-raʔm il-guzʔ talatīn.","law samaḥti, il-ʔiṭʕa di maʕrūḍa walla fi l-maḫzan?","buṣṣi ʕala l-ḫarīṭa. ʔāʕa raʔm talāta.","biẓ-ẓabṭ. rāgiʕi raʔm il-ʔiṭʕa ʕala l-biṭāʔa."]);
+function museumDrill430(i){
+ const {pick,repeat}=listeningTools426();
+ const [file,part,which,both]=museumExamples430;
+ const desk=i===370?`<details class="detail"><summary>案内図を見て、資料までの順路を言う</summary>
+ <p>博物館の受付で二つの数字を聞き取ります。まず音だけで、メモに書く欄と数字を組み合わせてください。</p>
+ ${pick(phrase(370,2),'① 目録で示した資料の番号は？',['٣（3）','٣٠（30）','٧（7）'],1,'talatīn の後ろで ī が伸び、n で閉じます。')}
+ ${pick(phrase(370,5),'② 地図で探す場所は？',['第7室','第30室','第3室'],2,'ʔāʕa に続く番号は talāta。真ん中の ā が長く、最後は短い a です。')}
+ <details class="detail"><summary>図を開いて、外側から順に復唱する</summary>
+ <svg viewBox="0 0 330 195" width="100%" style="display:block;max-width:430px;margin:auto" role="img" aria-label="架空の第3展示室の中にケース7番。その中に資料30番。">
+ <rect width="330" height="195" rx="15" fill="#f9edd4"/>
+ <path d="M66 175H17V19H313V175H121" fill="none" stroke="#774829" stroke-width="6"/>
+ <path d="M67 175V123A52 52 0 0 1 119 175" stroke="#855e41" stroke-width="1.8" fill="none"/>
+ <rect x="100" y="55" width="193" height="103" rx="5" fill="#e1f3f1" stroke="#186b66" stroke-width="3"/>
+ <g fill="#1c514e" font-weight="bold" font-size="15"><text x="32" y="43">展示室　٣</text><text x="114" y="79">ケース　٧</text></g>
+ <path d="M168 90l30 4-4 12q30 30-1 39h-29q-24-17 7-39Z" fill="#bf6e42" stroke="#763d26" stroke-width="2"/>
+ <path d="M160 121q21 6 43 3m-46 5q23 6 48 3" stroke="#ffdf93" stroke-width="3" fill="none"/>
+ <rect x="215" y="113" width="68" height="30" fill="#fff8e9" stroke="#866143"/><text x="249" y="133" text-anchor="middle" font-size="14" fill="#663e22">資料 ٣٠</text>
+ </svg><p>地図で部屋、室内でケース、ケース内で資料のラベルを指します。図の数字は架空です。</p>
+ ${repeat(phrase(370,10),'展示室、ケース、資料の順で、名詞の直後に番号を添えて確認しましょう。')}</details>
+ ${repeat(phrase(66,2),'もし展示が見当たらなければ、今は収蔵庫にあるかと尋ねてみましょう。')}
+ ${link('lesson/75/4','資料の登録番号と展示室を復習','textbtn')}${link('talk/364','受付と話す','textbtn')}${link('travellisten/370','聞き取り5問','textbtn')}</details>`:'';
+ return desk+`<details class="detail"><summary>ノビーン語調査｜録音番号と区間番号を聞き直す</summary>
+ <p>再生の許可を得た録音の一部を共同で聞く設定です。区間には調査用の番号を付けています。会話は連絡用のカイロ口語の作例です。調査対象のノビーン語や実際の録音は使いません。</p>
+ ${pick(part,'① 最初に聞こえた番号はどの欄に書きますか。',['録音3番','区間3番','区間30番'],2,'guzʔ は部分。語末で声を止めます。続く番号は ī が長い talatīn。')}
+ ${pick(file,'② もう一方の欄に何と書きますか。',['録音3番','録音30番','区間30番'],0,'tasgīl が録音です。talāta の真ん中の ā を聞いて3と書きます。')}
+ <p>覚え方は「3は真ん中、30は後ろ」。ta-lā-ta では真ん中で手を伸ばし、ta-la-tīn では最後で手を伸ばして n で閉じます。</p>
+ ${repeat(which,'3が録音か区間か、walla で二択にして聞き返してください。')}
+ ${repeat(both,'手帳を見ず、録音と区間の両方を番号付きで復唱してください。')}
+ ${repeat(phrase(10,326),'再生位置を指して、この部分をもう一度一緒に聞いてよいか尋ねてください。')}
+ ${link('lesson/10/211','2番目と番号2を復習','textbtn')}
+ ${i===10?link('lesson/370/5','旅行128の案内図で復習','textbtn'):link('lesson/10/326','調査編で再生を依頼','textbtn')}</details>`;
 }
 const sideExamples429=[{"ar":"التسجيل التاني؟","lat":"it-tasgīl it-tāni?","ja":"2番目の録音ですか。","wg":["その録音","2番目の"],"gloss":"その録音 / 2番目の"},{"ar":"التسجيل رقم اتنين؟","lat":"it-tasgīl raʔm itnēn?","ja":"録音番号2ですか。","wg":["録音","番号","2"],"gloss":"録音 / 番号 / 2"},{"ar":"التسجيل التاني رقمه تلاتاشر.","lat":"it-tasgīl it-tāni raʔmu talattāšar.","ja":"2番目の録音の番号は13です。","wg":["その録音","2番目の","その番号","13"],"gloss":"その録音 / 2番目の / その番号 / 13"},{"ar":"ممكن نسمع آخر الكلمة تاني؟","lat":"mumkin nismaʕ āḫir il-kilma tāni?","ja":"語末をもう一度聞けますか。","wg":["できる","私たちが聞く","末尾","語の","もう一度"],"gloss":"できる / 私たちが聞く / 末尾 / 語の / もう一度"}];
 const sidePhrases429=new Set(["law samaḥt, mumkin niʔārin iṣ-ṣūritēn?","aywa, rāgiʕ raʔm il-waraʔa l-ʔawwil.","il-waraʔa raʔm talattāšar, ṣaḥḥ?","aywa, raʔm il-ḥifẓ talatīn.","iṣ-ṣūra raʔm talattāšar lil-wišš walla liḍ-ḍahr?","liḍ-ḍahr, miš lil-wišš.","wiṣ-ṣūra raʔm arbaʕtāšar?","yaʕni arbaʕtāšar lil-wišš, talattāšar liḍ-ḍahr?","biẓ-ẓabṭ.","it-tasgīl it-tāni?","it-tasgīl raʔm itnēn?","it-tasgīl it-tāni raʔmu talattāšar.","mumkin nismaʕ āḫir il-kilma tāni?","law samaḥti, mumkin niʔārin iṣ-ṣūritēn?","aywa, rāgiʕi raʔm il-waraʔa l-ʔawwil."]);
@@ -731,7 +766,7 @@ function lesson(i,j){
  state.current=i;state.seen[i]=j;save(true);
  return `<div class="topline">${link(endlink(i),ic('list',19)+'レッスン一覧','textbtn')}${btn('syllables','翻字とカナの見方','textbtn')}</div>
  <div class="columns"><section class="panel study"><div class="sectionrow"><div class="over">${sceneName(i)}　·　${j+1} / ${l.cards.length}</div>${mark(c)}</div><h1>${l.title}</h1>${bar(j+1,l.cards.length)}
- ${i===357?'<p class="over">'+(j<2?'電話で日時を確認':j<10?'木曜日・閲覧室で確認':'調査後の報告')+'</p>':''}${i===358?'<p class="over">'+(j<6?'預け入れ':j<12?'受取条件を確認':'戻って引き取る')+'</p>':''}${i===359?'<p class="over">'+(j<6?'閲覧用写真と校訂本を照合':j<8?'担当者が末語の補読案を示したところです':'報告に出典を残す')+'</p>':''}${i===360?'<p class="over">'+(j<8?'ルクソール駅の案内所':j<10?'乗車口で行き先を復唱':'車内で席を確認')+'</p>':''}${i===361?'<p class="over">'+(j<4?'補読案を紹介する':j<8?'実名を載せるか相談する':'写真の扱いと最終確認')+'</p>':''}${i===362?'<p class="over">'+(j<4?'宿でマイク入りの鞄を預ける':j<8?'鍵の所在と引き取りの条件を確認':'宿に戻って鞄を引き取る')+'</p>':''}${i===363?'<p class="over">'+(j<2?'訪問124の後日、投影を確認':j<6?'参加者に送る資料':j<10?'ウェブ掲載の相談':'写真の使い方を復唱')+'</p>':''}${i===364?'<p class="over">'+(j<3?'アレクサンドリアの印刷店で注文':j<7?'ファイル名とページ数を照合':j<9?'聞き違えた部数を訂正':'印刷前に最終確認')+'</p>':''}${i===365?'<p class="over">'+(j<6?'学会後、修道院でお礼と受け取り方法の相談':'送信前に宛先と添付を確認')+'</p>':''}${i===366?'<p class="over">'+(j<6?'チェックアウト後の電話｜どちらが移動する？':'手帳の時刻を確認｜15分前？ 15分過ぎ？')+'</p>':''}${i===367?'<p class="over">'+(j<3?'受領確認｜送った要旨では請求記号13・第30葉':j<8?'二つの欄を訂正して復唱する':'修正版を送る前に確認')+'</p>':''}${i===368?'<p class="over">'+(j<3?'ミニヤの宿で往復を頼む':j<6?'待機か、迎えに戻るか':'時間の起点と乗る場所を確認')+'</p>':''}${i===369?'<p class="over">'+(j<4?'修道院の図書室で修正版と照合':j<6?'画面で2枚を指し分ける':'写真番号で面を聞き直す')+'</p>':''}<div id="lessonVoiceContent">${lessonVoiceContent(c)}</div>
+ ${i===357?'<p class="over">'+(j<2?'電話で日時を確認':j<10?'木曜日・閲覧室で確認':'調査後の報告')+'</p>':''}${i===358?'<p class="over">'+(j<6?'預け入れ':j<12?'受取条件を確認':'戻って引き取る')+'</p>':''}${i===359?'<p class="over">'+(j<6?'閲覧用写真と校訂本を照合':j<8?'担当者が末語の補読案を示したところです':'報告に出典を残す')+'</p>':''}${i===360?'<p class="over">'+(j<8?'ルクソール駅の案内所':j<10?'乗車口で行き先を復唱':'車内で席を確認')+'</p>':''}${i===361?'<p class="over">'+(j<4?'補読案を紹介する':j<8?'実名を載せるか相談する':'写真の扱いと最終確認')+'</p>':''}${i===362?'<p class="over">'+(j<4?'宿でマイク入りの鞄を預ける':j<8?'鍵の所在と引き取りの条件を確認':'宿に戻って鞄を引き取る')+'</p>':''}${i===363?'<p class="over">'+(j<2?'訪問124の後日、投影を確認':j<6?'参加者に送る資料':j<10?'ウェブ掲載の相談':'写真の使い方を復唱')+'</p>':''}${i===364?'<p class="over">'+(j<3?'アレクサンドリアの印刷店で注文':j<7?'ファイル名とページ数を照合':j<9?'聞き違えた部数を訂正':'印刷前に最終確認')+'</p>':''}${i===365?'<p class="over">'+(j<6?'学会後、修道院でお礼と受け取り方法の相談':'送信前に宛先と添付を確認')+'</p>':''}${i===366?'<p class="over">'+(j<6?'チェックアウト後の電話｜どちらが移動する？':'手帳の時刻を確認｜15分前？ 15分過ぎ？')+'</p>':''}${i===367?'<p class="over">'+(j<3?'受領確認｜送った要旨では請求記号13・第30葉':j<8?'二つの欄を訂正して復唱する':'修正版を送る前に確認')+'</p>':''}${i===368?'<p class="over">'+(j<3?'ミニヤの宿で往復を頼む':j<6?'待機か、迎えに戻るか':'時間の起点と乗る場所を確認')+'</p>':''}${i===369?'<p class="over">'+(j<4?'修道院の図書室で修正版と照合':j<6?'画面で2枚を指し分ける':'写真番号で面を聞き直す')+'</p>':''}${i===370?'<p class="over">'+(j<4?'目録を示して展示の有無を尋ねる':j<8?'地図で部屋とケースを確認':'番号の取り違えを直して復唱')+'</p>':''}<div id="lessonVoiceContent">${lessonVoiceContent(c)}</div>
  <div class="sectionrow actions">${j?link(`lesson/${i}/${j-1}`,'前のカード','outline'):btn('listcards',ic('list',18)+'全カード','outline')}${last?btn('finish',ic('check',19)+'この課を終える'):link(`lesson/${i}/${j+1}`,'次のカード')}</div>
  ${phoneticNotice()}</section>
  <aside class="stack"><div class="panel sidebox"><div class="asidepic">${Talk.scenePainting(i,i===2&&j>=6)||pic(i)}<h3>この場面の型</h3></div><div class="pattern">${l.pattern}</div>${i===10&&(j===172||j===173)?bagDrill417(true):''}
@@ -745,7 +780,8 @@ function lesson(i,j){
  ${i===366||i===10&&j===402?pickupDrill426(i,j):''}
  ${i===367||i===10&&j===192?folioDrill427(i):''}
  ${i===368||i===10&&j===273?rideDrill428(i):''}
- ${i===369||i===10&&j===211?sideDrill429(i):''}<p>${i===10?fieldTip417(l.tip):l.tip}</p>
+ ${i===369||i===10&&j===211?sideDrill429(i):''}
+ ${i===370||i===10&&j===326?museumDrill430(i):''}<p>${i===10?fieldTip417(l.tip):l.tip}</p>
  ${i===356&&l.series==='travel'?pickupRecall(i):''}
  ${i===357&&l.series==='coptic'?visitNotes416(i):''}
  ${i===358&&l.series==='travel'?bagDrill417():''}
@@ -2797,7 +2833,7 @@ function play(b,preview=false){
  if(!preview&&b.dataset.sequence)return playWordSequence(b,key,rate);
  const recorded=b.dataset.source==='recorded';
  const v=(b.dataset.voice||(typeof genderVoice==='function'?genderVoice({lat}):'')||currentVoice())==='cairo-f'?1:0;
- const parts=b.dataset.parts||(!recorded&&(numberPhrases420.has(lat)||consentPhrases421.has(lat)||keyPhrases422.has(lat)||sharingPhrases423.has(lat)||printPhrases424.has(lat)||mailPhrases425.has(lat)||pickupPhrases426.has(lat)||folioPhrases427.has(lat)||ridePhrases428.has(lat)||sidePhrases429.has(lat))&&!window.CairoAudio?.[lat]?.[v]?lat.replace(/[.?,!]/g,''):'');
+ const parts=b.dataset.parts||(!recorded&&(numberPhrases420.has(lat)||consentPhrases421.has(lat)||keyPhrases422.has(lat)||sharingPhrases423.has(lat)||printPhrases424.has(lat)||mailPhrases425.has(lat)||pickupPhrases426.has(lat)||folioPhrases427.has(lat)||ridePhrases428.has(lat)||sidePhrases429.has(lat)||museumPhrases430.has(lat))&&!window.CairoAudio?.[lat]?.[v]?lat.replace(/[.?,!]/g,''):'');
  const joined=!preview&&parts?parts.split(' ').map(x=>window.CairoAudio?.[x]?.[v]):null;
  const recordingRef=localRecordings[lat],id=window.CairoAudio?.[b.dataset.clip||lat]?.[v];
  const url=joined?'':recorded?(recordingRef?'recordings/'+recordingRef[0]+'.wav':''):window.MasriAudioFile.cached(id);
