@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ⲡⲓⲕⲟⲩϫⲓ ⲛ̀ⲁⲣⲭⲱⲛ — Le Petit Prince in Bohairic Coptic</title>
+<title>Ⲡⲓⲕⲟⲩϫⲓ ⲛ̀ϣⲏⲣⲓ ⲛ̀ⲧⲉ ⲡⲓⲟⲩⲣⲟ — Le Petit Prince in Bohairic Coptic</title>
 <meta name="description" content="Le Petit Prince in classical biblical Bohairic Coptic, with morpheme glosses, translation evidence, and Egyptian Arabic, English, German and Japanese translations.">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,12 +11,12 @@
 <style>
 /* Layout: pastel-nebula masthead over a manuscript reading column; sticky control bar; chapters as illuminated roundels. */
 :root{
-  --bg:#f4effc; --paper:#fffdff; --ink:#2b2458; --muted:#584789; --line:#dcd2f2;
-  --gold:#8a5713; --gold-soft:#ffeecb; --red:#b02f66; --green:#2b6f5b; --lapis:#4a4cae; --sel:#d8caf8;
-  --sky1:#aab6f0; --sky2:#dcc8f7; --neb1:#ffcfe2; --neb2:#bfe9ec; --neb3:#ffe2c4;
-  --skyink:#2b2458; --skysub:#3d3269; --skyacc:#6d2f66; --skyrose:#a82a66; --star:#ffffff; --stargold:#fff3b0; --trail:#ffffff;
-  --tA:#2b6f5b; --tB:#4a4cae; --tC:#8a5713; --tD:#b02f66;
-  --hl:#fff0b0;
+  --bg:#f3edff; --paper:#ffffff; --ink:#140d3a; --muted:#3a2a72; --line:#b3a2e0;
+  --gold:#6e3f00; --gold-soft:#ffe3a3; --red:#98114d; --green:#0f5a44; --lapis:#2a2fa0; --sel:#bfa8f7;
+  --sky1:#a9b9fb; --sky2:#dccbff; --neb1:#ffc2dd; --neb2:#a9ebf0; --neb3:#ffd9b0;
+  --skyink:#120a38; --skysub:#211650; --skyacc:#5a1452; --skyrose:#9c0f52; --star:#ffffff; --stargold:#fff2a0; --trail:#4a2f9e; --rim:#4a2f9e;
+  --tA:#0f5a44; --tB:#2a2fa0; --tC:#6e3f00; --tD:#98114d;
+  --hl:#ffe680;
   --f-cop:"Noto Sans Coptic","Antinoou","New Athena Unicode",serif;
   --f-disp:"Marcellus","Literata",Georgia,serif;
   --f-body:"Literata",Georgia,serif;
@@ -26,17 +26,17 @@
   --fs:1;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#1f1b40; --paper:#2a2554; --ink:#f4eeff; --muted:#cfc2f2; --line:#463d7c;
-  --gold:#ffdca0; --gold-soft:#4d4170; --red:#ffaecb; --green:#a9e8cf; --lapis:#bcc8ff; --sel:#62529f;
-  --sky1:#2b2760; --sky2:#54478f; --neb1:#8a5590; --neb2:#3f6d92; --neb3:#7d5a80;
-  --skyink:#f8f2ff; --skysub:#e3d9fa; --skyacc:#ffe0a6; --skyrose:#ffb3d0; --star:#ffffff; --stargold:#ffe6a6; --trail:#ffe0a6;
-  --tA:#a9e8cf; --tB:#bcc8ff; --tC:#ffdca0; --tD:#ffaecb; --hl:#6a5630; color-scheme:dark}}
+  --bg:#110d28; --paper:#1b163c; --ink:#ffffff; --muted:#e6dcff; --line:#7466b8;
+  --gold:#ffdf94; --gold-soft:#4a3a78; --red:#ffb0cd; --green:#a6f0d2; --lapis:#c6d0ff; --sel:#6b52c4;
+  --sky1:#1a1548; --sky2:#3a2f7a; --neb1:#6f3b78; --neb2:#25567c; --neb3:#5f3d66;
+  --skyink:#ffffff; --skysub:#f1eaff; --skyacc:#ffe7a8; --skyrose:#ffb8d4; --star:#ffffff; --stargold:#ffe9a8; --trail:#ffe7a8; --rim:#ffffff;
+  --tA:#a6f0d2; --tB:#c6d0ff; --tC:#ffdf94; --tD:#ffb0cd; --hl:#7a5f22; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#1f1b40; --paper:#2a2554; --ink:#f4eeff; --muted:#cfc2f2; --line:#463d7c;
-  --gold:#ffdca0; --gold-soft:#4d4170; --red:#ffaecb; --green:#a9e8cf; --lapis:#bcc8ff; --sel:#62529f;
-  --sky1:#2b2760; --sky2:#54478f; --neb1:#8a5590; --neb2:#3f6d92; --neb3:#7d5a80;
-  --skyink:#f8f2ff; --skysub:#e3d9fa; --skyacc:#ffe0a6; --skyrose:#ffb3d0; --star:#ffffff; --stargold:#ffe6a6; --trail:#ffe0a6;
-  --tA:#a9e8cf; --tB:#bcc8ff; --tC:#ffdca0; --tD:#ffaecb; --hl:#6a5630; color-scheme:dark}
+  --bg:#110d28; --paper:#1b163c; --ink:#ffffff; --muted:#e6dcff; --line:#7466b8;
+  --gold:#ffdf94; --gold-soft:#4a3a78; --red:#ffb0cd; --green:#a6f0d2; --lapis:#c6d0ff; --sel:#6b52c4;
+  --sky1:#1a1548; --sky2:#3a2f7a; --neb1:#6f3b78; --neb2:#25567c; --neb3:#5f3d66;
+  --skyink:#ffffff; --skysub:#f1eaff; --skyacc:#ffe7a8; --skyrose:#ffb8d4; --star:#ffffff; --stargold:#ffe9a8; --trail:#ffe7a8; --rim:#ffffff;
+  --tA:#a6f0d2; --tB:#c6d0ff; --tC:#ffdf94; --tD:#ffb0cd; --hl:#7a5f22; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.55}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--sky1)}
@@ -53,10 +53,10 @@ button,select,input{font:inherit;color:inherit}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero .inner{position:relative;padding-block:56px 40px;display:grid;gap:18px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center}
 .eyebrow{font-family:var(--f-ui);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--skyacc)}
-.hero h1{margin:0;font-family:var(--f-cop);font-weight:400;font-size:clamp(40px,7vw,84px);line-height:1.05;letter-spacing:.01em;text-wrap:balance}
+.hero h1{margin:0;font-family:var(--f-cop);font-weight:400;font-size:clamp(38px,6vw,72px);line-height:1.08;letter-spacing:.01em;text-wrap:balance}
 .hero h1 .init{color:var(--skyrose);font-size:1.25em}
-.hero .sub{font-family:var(--f-disp);font-size:clamp(18px,2.2vw,24px);margin:0;color:var(--skysub)}
-.hero p.lede{max-width:60ch;margin:0;color:var(--skysub);font-family:var(--f-body)}
+.hero .sub{word-break:keep-all;font-family:var(--f-disp);font-size:clamp(18px,2.2vw,24px);margin:0;color:var(--skysub)}
+.hero p.lede{font-size:16.5px;max-width:60ch;margin:0;color:var(--skysub);font-family:var(--f-body)}
 .hero .stats{display:flex;flex-wrap:wrap;gap:22px;margin-top:6px}
 .hero .stats div{font-family:var(--f-disp);font-size:26px;line-height:1.1}
 .hero .stats small{display:block;font-family:var(--f-ui);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--skysub)}
@@ -70,6 +70,7 @@ button,select,input{font:inherit;color:inherit}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{border:0;background:transparent;padding:6px 11px;cursor:pointer;font-size:13px}
 .seg button[aria-pressed="true"]{background:var(--sel);color:var(--ink);font-weight:600}
+.chip,.seg button,.iconbtn,.bar select{font-weight:500}
 .chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer;user-select:none;background:transparent}
 .chip input{accent-color:var(--gold);margin:0}
 .chip:has(input:checked){border-color:var(--gold);background:var(--gold-soft)}
@@ -181,7 +182,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;padd
   <div class="wrap inner">
     <div style="display:grid;gap:14px;min-width:0">
       <div class="eyebrow" data-i18n="eyebrow">Antoine de Saint-Exupéry · Bohairic Coptic translation</div>
-      <h1><span class="init">Ⲡ</span>ⲓⲕⲟⲩϫⲓ<br>ⲛ̀ⲁⲣⲭⲱⲛ</h1>
+      <h1><span class="init">Ⲡ</span>ⲓⲕⲟⲩϫⲓ<br>ⲛ̀ϣⲏⲣⲓ<br>ⲛ̀ⲧⲉ ⲡⲓⲟⲩⲣⲟ</h1>
       <p class="sub">Le Petit Prince · الأمير الصغير · Der kleine Prinz · 星の王子さま</p>
       <p class="lede" data-i18n="lede">The complete text in classical biblical Bohairic with jinkim, sentence by sentence, with Leipzig-style morpheme glosses, a literal rendering, translations into Egyptian Arabic, English, German and Japanese, and the evidence behind every lexical and grammatical choice.</p>
       <div class="stats">
@@ -194,22 +195,22 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;padd
     <div class="art" aria-hidden="true">
       <svg viewBox="0 0 300 312">
         <defs>
-          <radialGradient id="pl" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff3cf"/><stop offset=".55" stop-color="#f9c3d9"/><stop offset="1" stop-color="#a493e0"/></radialGradient>
+          <radialGradient id="pl" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#ffeeb0"/><stop offset=".55" stop-color="#ff9fc4"/><stop offset="1" stop-color="#7f66d6"/></radialGradient>
           <radialGradient id="glow" r="50%"><stop offset="0" stop-color="#ffffff" stop-opacity=".6"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
         </defs>
         <circle cx="150" cy="150" r="148" fill="url(#glow)"/>
         <!-- Coptic interlace ring -->
         <g fill="none" stroke="var(--trail)" stroke-width="2">
           <circle cx="150" cy="150" r="128"/>
-          <circle cx="150" cy="150" r="116" stroke="#f285ae" stroke-width="1.5"/>
+          <circle cx="150" cy="150" r="116" stroke="#d93f80" stroke-width="1.5"/>
         </g>
         <g id="knots" fill="none" stroke="var(--trail)" stroke-width="1.6"></g>
         <circle cx="150" cy="158" r="62" fill="url(#pl)"/>
         <ellipse cx="150" cy="160" rx="96" ry="18" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="2" transform="rotate(-14 150 160)"/>
-        <g transform="rotate(-34 150 158)"><path d="M136 98 l6 -14 h8 l6 14z" fill="#c9a2e4" stroke="#ffffff" stroke-width="1.2"/><path d="M146 82 q-3 -8 2 -14 q4 6 -1 14" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.2"/></g>
-        <g transform="rotate(-58 150 158)"><path d="M141 98 l4 -9 h6 l4 9z" fill="#c9a2e4" stroke="#ffffff" stroke-width="1.1"/></g>
-        <g transform="rotate(30 150 158)"><path d="M150 97 v-16" stroke="#6cc7a4" stroke-width="2"/><path d="M150 88 q-6 -2 -7 -7 q5 0 7 4" fill="#6cc7a4"/><path d="M144 76 q6 -12 12 0 q-2 6 -6 6 q-4 0 -6 -6z" fill="#f285ae" stroke="#ffffff" stroke-width=".8"/><path d="M137 98 v-16 a13 13 0 0 1 26 0 v16" fill="#ffffff" fill-opacity=".1" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.3"/><path d="M141 82 a9 9 0 0 1 5 -8" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/></g>
-        <g transform="rotate(78 150 158)"><path d="M150 97 v-8" stroke="#6cc7a4" stroke-width="2.5"/><path d="M150 91 l-4 -3 M150 92 l4 -4" stroke="#6cc7a4" stroke-width="1.6"/></g>
+        <g transform="rotate(-34 150 158)"><path d="M136 98 l6 -14 h8 l6 14z" fill="#a56fd6" stroke="#ffffff" stroke-width="1.2"/><path d="M146 82 q-3 -8 2 -14 q4 6 -1 14" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.2"/></g>
+        <g transform="rotate(-58 150 158)"><path d="M141 98 l4 -9 h6 l4 9z" fill="#a56fd6" stroke="#ffffff" stroke-width="1.1"/></g>
+        <g transform="rotate(30 150 158)"><path d="M150 97 v-16" stroke="#1f9a72" stroke-width="2"/><path d="M150 88 q-6 -2 -7 -7 q5 0 7 4" fill="#1f9a72"/><path d="M144 76 q6 -12 12 0 q-2 6 -6 6 q-4 0 -6 -6z" fill="#d93f80" stroke="#ffffff" stroke-width=".8"/><path d="M137 98 v-16 a13 13 0 0 1 26 0 v16" fill="#ffffff" fill-opacity=".1" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.3"/><path d="M141 82 a9 9 0 0 1 5 -8" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/></g>
+        <g transform="rotate(78 150 158)"><path d="M150 97 v-8" stroke="#1f9a72" stroke-width="2.5"/><path d="M150 91 l-4 -3 M150 92 l4 -4" stroke="#1f9a72" stroke-width="1.6"/></g>
         <g fill="#ffffff"><path d="M70 70 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/><path d="M232 82 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/><path d="M226 222 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 7 -2.5z"/></g>
         <text x="150" y="306" text-anchor="middle" font-family="Noto Sans Coptic" font-size="17" fill="var(--skyink)">ⲡⲓⲕⲟⲩϫⲓ ⲙ̀ⲡⲗⲁⲛⲏⲧⲏⲥ</text>
       </svg>
@@ -420,13 +421,13 @@ function body(arr){return S.mode==="reader"?readerView(arr):S.mode==="parallel"?
 /* ---------- views ---------- */
 function journey(){
   const st=[["03","B 612"],["10","325"],["11","326"],["12","327"],["13","328"],["14","329"],["15","330"],["16","Ⲡ̀ⲕⲁϩⲓ"]];
-  const W=1100,H=230,cols=["#ffc9a3","#a9b9ff","#ffa9c2","#a6e6cb","#ffe08f","#cfa6f2","#9adfe9","#9cc6fb"];
+  const W=1100,H=230,cols=["#ffb07c","#8ea4ff","#ff8fb3","#7fdcb5","#ffd35c","#bd8bf0","#6fd3e2","#7fb4fb"];
   let path="",pl="";
   st.forEach(([c,lab],i)=>{const x=70+i*(W-140)/(st.length-1),y=118+Math.sin(i*1.15)*42,r=i===st.length-1?40:22+((i*7)%3)*4;
     path+=(i?" L":"M")+x.toFixed(0)+" "+y.toFixed(0);
-    pl+=`<a href="#ch${c}" class="jp"><title>${esc(chapterTitle(META.chapters.find(x=>x.c===c)||{c}))}</title><circle cx="${x}" cy="${y}" r="${r+10}" fill="#fff" opacity=".38"/><circle cx="${x}" cy="${y}" r="${r}" fill="${cols[i]}" stroke="#fff" stroke-opacity=".8" stroke-width="1.5"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.45}" fill="#fff" opacity=".45"/><g transform="translate(${x-17} ${y-r-38}) scale(.72)" style="color:var(--skyacc)">${ICON[c]}</g><text x="${x}" y="${y+r+22}" text-anchor="middle" font-family="var(--f-cop)" font-size="15" fill="var(--skyink)">${lab}</text></a>`});
+    pl+=`<a href="#ch${c}" class="jp"><title>Ⲡⲓⲕⲟⲩϫⲓ ⲛ̀ϣⲏⲣⲓ ⲛ̀ⲧⲉ ⲡⲓⲟⲩⲣⲟ — Le Petit Prince in Bohairic Coptic</title><circle cx="${x}" cy="${y}" r="${r+10}" fill="#fff" opacity=".38"/><circle cx="${x}" cy="${y}" r="${r}" fill="${cols[i]}" stroke="var(--rim)" stroke-width="2"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.45}" fill="#fff" opacity=".45"/><g transform="translate(${x-17} ${y-r-38}) scale(.72)" style="color:var(--skyacc)">${ICON[c]}</g><text x="${x}" y="${y+r+22}" text-anchor="middle" font-family="var(--f-cop)" font-size="16" font-weight="600" fill="var(--skyink)">${lab}</text></a>`});
   const stars=Array.from({length:70},(_,i)=>`<circle cx="${(i*157)%W}" cy="${(i*89)%H}" r="${(i%5)/4+.4}" fill="var(--star)" opacity="${.45+(i%4)/6}"/>`).join("");
-  return `<figure class="journey"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Journey across the asteroids">${stars}<path d="${path}" fill="none" stroke="var(--trail)" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/>${pl}</svg><figcaption>${esc(t("journey"))}</figcaption></figure>`;
+  return `<figure class="journey"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Journey across the asteroids">${stars}<path d="${path}" fill="none" stroke="var(--trail)" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round"/>${pl}</svg><figcaption>${esc(t("journey"))}</figcaption></figure>`;
 }
 function home(){
   curCh=null; $("#chsel").value="";
@@ -479,8 +480,9 @@ function about(){
   curCh=null;
   const keys=Object.keys(ABBR).filter(k=>!["INTERJ","PRO"].includes(k)).sort();
   $("#main").innerHTML=`<section class="about">
-  <h3>Ⲡⲓⲕⲟⲩϫⲓ ⲛ̀ⲁⲣⲭⲱⲛ</h3>
+  <h3>Ⲡⲓⲕⲟⲩϫⲓ ⲛ̀ϣⲏⲣⲓ ⲛ̀ⲧⲉ ⲡⲓⲟⲩⲣⲟ</h3>
   <p>A complete translation of Antoine de Saint-Exupéry’s <i>Le Petit Prince</i> (1943) into Bohairic Coptic, prepared sentence by sentence in 62 batches between September and November 2026. The register is classical biblical Bohairic with jinkim, following the norm of Horner’s New Testament, Lagarde and the Bohairic Psalter. Each sentence is presented on three interlinear lines (segmented Coptic, Leipzig gloss, literal English) with translations into Egyptian Arabic, English, German and Japanese, and with notes giving the evidence for every lexical and constructional choice.</p>
+  <p>The Coptic title means “the king’s little son”. It was revised on 2 January 2027 from an earlier version with ⲁⲣⲭⲱⲛ (“ruler”); the reasons are given at sentence 02.33.1.</p>
   <h3>Sentence IDs and the source</h3>
   <p>Each sentence carries the ID <code>CC.PP.S</code> (chapter.paragraph.sentence; 00 = dedication) from a deterministic segmentation of the Project Gutenberg Australia e-text. The French text is identified by ID only and is not reproduced. French words appear in the notes only where a choice is discussed.</p>
   <h3>Evidence tiers</h3>
@@ -503,7 +505,7 @@ function applyI18n(){
   $$("[data-i18n-ph]").forEach(el=>el.placeholder=t(el.dataset.i18nPh));
   $("#bar").dir=L==="ar"?"rtl":"ltr";
   fillSel();
-  $("#foot").innerHTML=`Ⲡⲓⲕⲟⲩϫⲓ ⲛ̀ⲁⲣⲭⲱⲛ · Bohairic Coptic translation of <i>Le Petit Prince</i> · 1528 ${esc(t("sentences"))} · <a href="#about">${esc(t("about"))}</a>`;
+  $("#foot").innerHTML=`Ⲡⲓⲕⲟⲩϫⲓ ⲛ̀ϣⲏⲣⲓ ⲛ̀ⲧⲉ ⲡⲓⲟⲩⲣⲟ · Bohairic Coptic translation of <i>Le Petit Prince</i> · 1528 ${esc(t("sentences"))} · <a href="#about">${esc(t("about"))}</a>`;
 }
 function fillSel(){if(!META)return;const v=curCh||"";$("#chsel").innerHTML=`<option value="">${esc(t("contents"))}</option>`+META.chapters.map(ch=>`<option value="${ch.c}">${esc(chapterTitle(ch))} — ${esc(ch.c==="00"?"Ⲡⲓϯⲁⲛⲁⲑⲏⲙⲁ":ch.cop.replace(" ⲛ̀ⲕⲉⲫⲁⲗⲉⲟⲛ",""))}</option>`).join("");$("#chsel").value=v}
 function syncControls(){
@@ -537,7 +539,7 @@ function sky(){
   const cv=$("#sky"),cx=cv.getContext("2d");let W,H,stars=[];const red=matchMedia("(prefers-reduced-motion: reduce)").matches;
   function size(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=cv.width=r.width*d;H=cv.height=r.height*d;
     stars=Array.from({length:Math.round(W*H/5200)},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()**3)*1.8*d+.3*d,p:Math.random()*6.28,s:.4+Math.random()*1.4,g:Math.random()<.12}))}
-  function draw(ts){cx.clearRect(0,0,W,H);const cs=getComputedStyle(document.documentElement),c1=cs.getPropertyValue("--stargold").trim(),c2=cs.getPropertyValue("--star").trim();for(const s of stars){const a=red?.8:.45+.55*Math.sin(s.p+ts/1000*s.s);cx.globalAlpha=Math.max(.2,a);cx.fillStyle=s.g?c1:c2;cx.beginPath();cx.arc(s.x,s.y,s.r*1.25,0,6.283);cx.fill();if(s.r>1){cx.globalAlpha*=.3;cx.beginPath();cx.arc(s.x,s.y,s.r*3.2,0,6.283);cx.fill()}}
+  function draw(ts){cx.clearRect(0,0,W,H);const cs=getComputedStyle(document.documentElement),c1=cs.getPropertyValue("--stargold").trim(),c2=cs.getPropertyValue("--star").trim();for(const s of stars){const a=red?.8:.45+.55*Math.sin(s.p+ts/1000*s.s);cx.globalAlpha=Math.max(.2,a);cx.fillStyle=s.g?c1:c2;cx.beginPath();cx.arc(s.x,s.y,s.r*1.25,0,6.283);cx.fill();if(s.r>1){cx.globalAlpha*=.2;cx.beginPath();cx.arc(s.x,s.y,s.r*3.2,0,6.283);cx.fill()}}
     if(!red)requestAnimationFrame(draw)}
   size();addEventListener("resize",size);requestAnimationFrame(draw);
   // interlace knots on the roundel
