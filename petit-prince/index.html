@@ -9,13 +9,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Coptic&family=Marcellus&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500&family=Noto+Sans+JP:wght@400;500&display=swap">
 <style>
-/* Layout: night-sky masthead over a manuscript reading column; sticky control bar; chapters as illuminated roundels. */
+/* Layout: pastel-nebula masthead over a manuscript reading column; sticky control bar; chapters as illuminated roundels. */
 :root{
-  --bg:#eef1f6; --paper:#fbfcfe; --ink:#1a2140; --muted:#5a6384; --line:#d5dbea;
-  --gold:#a8771c; --gold-soft:#f3e6c4; --red:#b0322a; --green:#2f6b4f; --lapis:#26408f;
-  --sky1:#0c1433; --sky2:#1c2a63; --skyink:#f3ecd6;
-  --tA:#2f6b4f; --tB:#26408f; --tC:#a8771c; --tD:#b0322a;
-  --hl:#fff2b8;
+  --bg:#f4effc; --paper:#fffdff; --ink:#2b2458; --muted:#584789; --line:#dcd2f2;
+  --gold:#8a5713; --gold-soft:#ffeecb; --red:#b02f66; --green:#2b6f5b; --lapis:#4a4cae; --sel:#d8caf8;
+  --sky1:#aab6f0; --sky2:#dcc8f7; --neb1:#ffcfe2; --neb2:#bfe9ec; --neb3:#ffe2c4;
+  --skyink:#2b2458; --skysub:#3d3269; --skyacc:#6d2f66; --skyrose:#a82a66; --star:#ffffff; --stargold:#fff3b0; --trail:#ffffff;
+  --tA:#2b6f5b; --tB:#4a4cae; --tC:#8a5713; --tD:#b02f66;
+  --hl:#fff0b0;
   --f-cop:"Noto Sans Coptic","Antinoou","New Athena Unicode",serif;
   --f-disp:"Marcellus","Literata",Georgia,serif;
   --f-body:"Literata",Georgia,serif;
@@ -25,15 +26,17 @@
   --fs:1;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0b1024; --paper:#121a36; --ink:#e9e6da; --muted:#9aa3c4; --line:#27325a;
-  --gold:#e0b552; --gold-soft:#3a3218; --red:#e2685c; --green:#6cc39a; --lapis:#8ea7ff;
-  --sky1:#060a1c; --sky2:#152154; --skyink:#f3ecd6;
-  --tA:#6cc39a; --tB:#8ea7ff; --tC:#e0b552; --tD:#e2685c; --hl:#4a3f12; color-scheme:dark}}
+  --bg:#1f1b40; --paper:#2a2554; --ink:#f4eeff; --muted:#cfc2f2; --line:#463d7c;
+  --gold:#ffdca0; --gold-soft:#4d4170; --red:#ffaecb; --green:#a9e8cf; --lapis:#bcc8ff; --sel:#62529f;
+  --sky1:#2b2760; --sky2:#54478f; --neb1:#8a5590; --neb2:#3f6d92; --neb3:#7d5a80;
+  --skyink:#f8f2ff; --skysub:#e3d9fa; --skyacc:#ffe0a6; --skyrose:#ffb3d0; --star:#ffffff; --stargold:#ffe6a6; --trail:#ffe0a6;
+  --tA:#a9e8cf; --tB:#bcc8ff; --tC:#ffdca0; --tD:#ffaecb; --hl:#6a5630; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0b1024; --paper:#121a36; --ink:#e9e6da; --muted:#9aa3c4; --line:#27325a;
-  --gold:#e0b552; --gold-soft:#3a3218; --red:#e2685c; --green:#6cc39a; --lapis:#8ea7ff;
-  --sky1:#060a1c; --sky2:#152154; --skyink:#f3ecd6;
-  --tA:#6cc39a; --tB:#8ea7ff; --tC:#e0b552; --tD:#e2685c; --hl:#4a3f12; color-scheme:dark}
+  --bg:#1f1b40; --paper:#2a2554; --ink:#f4eeff; --muted:#cfc2f2; --line:#463d7c;
+  --gold:#ffdca0; --gold-soft:#4d4170; --red:#ffaecb; --green:#a9e8cf; --lapis:#bcc8ff; --sel:#62529f;
+  --sky1:#2b2760; --sky2:#54478f; --neb1:#8a5590; --neb2:#3f6d92; --neb3:#7d5a80;
+  --skyink:#f8f2ff; --skysub:#e3d9fa; --skyacc:#ffe0a6; --skyrose:#ffb3d0; --star:#ffffff; --stargold:#ffe6a6; --trail:#ffe0a6;
+  --tA:#a9e8cf; --tB:#bcc8ff; --tC:#ffdca0; --tD:#ffaecb; --hl:#6a5630; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.55}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--sky1)}
@@ -46,17 +49,17 @@ button,select,input{font:inherit;color:inherit}
 [lang="ja"],.ja{font-family:var(--f-ja)}
 
 /* hero */
-.hero{position:relative;overflow:hidden;color:var(--skyink);background:radial-gradient(120% 90% at 70% 10%,var(--sky2),var(--sky1) 70%)}
+.hero{position:relative;overflow:hidden;color:var(--skyink);background:radial-gradient(60% 80% at 88% 8%,var(--neb1),transparent 70%),radial-gradient(50% 70% at 8% 95%,var(--neb2),transparent 72%),radial-gradient(45% 60% at 58% 100%,var(--neb3),transparent 70%),radial-gradient(120% 90% at 60% 10%,var(--sky2),var(--sky1) 75%)}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero .inner{position:relative;padding-block:56px 40px;display:grid;gap:18px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center}
-.eyebrow{font-family:var(--f-ui);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#e0b552}
+.eyebrow{font-family:var(--f-ui);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--skyacc)}
 .hero h1{margin:0;font-family:var(--f-cop);font-weight:400;font-size:clamp(40px,7vw,84px);line-height:1.05;letter-spacing:.01em;text-wrap:balance}
-.hero h1 .init{color:#e2685c;font-size:1.25em}
-.hero .sub{font-family:var(--f-disp);font-size:clamp(18px,2.2vw,24px);margin:0;color:#d8d2bd}
-.hero p.lede{max-width:60ch;margin:0;color:#c9c7d8;font-family:var(--f-body)}
+.hero h1 .init{color:var(--skyrose);font-size:1.25em}
+.hero .sub{font-family:var(--f-disp);font-size:clamp(18px,2.2vw,24px);margin:0;color:var(--skysub)}
+.hero p.lede{max-width:60ch;margin:0;color:var(--skysub);font-family:var(--f-body)}
 .hero .stats{display:flex;flex-wrap:wrap;gap:22px;margin-top:6px}
 .hero .stats div{font-family:var(--f-disp);font-size:26px;line-height:1.1}
-.hero .stats small{display:block;font-family:var(--f-ui);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#a9b0d6}
+.hero .stats small{display:block;font-family:var(--f-ui);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--skysub)}
 .hero .art{justify-self:center;width:min(360px,100%)}
 .dune{display:block;width:100%;height:46px}
 @media (max-width:760px){.hero .inner{grid-template-columns:1fr;padding-block:36px 24px}.hero .art{width:200px;order:-1}}
@@ -66,7 +69,7 @@ button,select,input{font:inherit;color:inherit}
 .bar .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-block:8px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{border:0;background:transparent;padding:6px 11px;cursor:pointer;font-size:13px}
-.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button[aria-pressed="true"]{background:var(--sel);color:var(--ink);font-weight:600}
 .chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer;user-select:none;background:transparent}
 .chip input{accent-color:var(--gold);margin:0}
 .chip:has(input:checked){border-color:var(--gold);background:var(--gold-soft)}
@@ -74,13 +77,14 @@ button,select,input{font:inherit;color:inherit}
 .grp>.lbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-inline-end:2px}
 .bar select,.bar input[type=search]{border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:5px 8px;font-size:13px}
 .bar input[type=search]{width:min(240px,60vw)}
+.bar input::placeholder{color:var(--muted);opacity:1}
 .spacer{flex:1}
 .iconbtn{border:1px solid var(--line);background:transparent;border-radius:8px;padding:5px 9px;cursor:pointer;font-size:13px}
 .more{display:none}
 @media (max-width:860px){.bar .opt{display:none}.bar.open .opt{display:flex}.more{display:inline-block}}
 
 /* chapter nav */
-.journey{margin:26px 0 0;border-radius:18px;overflow:hidden;background:radial-gradient(120% 120% at 30% 0%,var(--sky2),var(--sky1));border:1px solid var(--line)}.journey svg{display:block;width:100%;height:auto;min-height:150px}.journey .jp{cursor:pointer}.journey .jp:hover circle{filter:brightness(1.2)}.journey figcaption{color:#c9c7d8;font-size:13px;padding:0 16px 12px;font-family:var(--f-body)}
+.journey{margin:26px 0 0;border-radius:18px;overflow:hidden;background:radial-gradient(60% 80% at 88% 8%,var(--neb1),transparent 70%),radial-gradient(50% 70% at 8% 95%,var(--neb2),transparent 72%),radial-gradient(45% 60% at 58% 100%,var(--neb3),transparent 70%),radial-gradient(120% 120% at 30% 0%,var(--sky2),var(--sky1));border:1px solid var(--line)}.journey svg{display:block;width:100%;height:auto;min-height:150px}.journey .jp{cursor:pointer}.journey .jp:hover circle{filter:brightness(1.2)}.journey figcaption{color:var(--skysub);font-size:13px;padding:0 16px 12px;font-family:var(--f-body)}
 .home h2{font-family:var(--f-disp);font-weight:400;font-size:28px;margin:34px 0 4px}
 .home .note{color:var(--muted);max-width:70ch;margin:0 0 18px}
 .chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding-bottom:40px}
@@ -89,7 +93,7 @@ button,select,input{font:inherit;color:inherit}
 .chcard .num{font-family:var(--f-cop);color:var(--red);font-size:15px}
 .chcard .t{font-family:var(--f-cop);font-size:13.5px;line-height:1.3}
 .chcard .n{font-size:11.5px;color:var(--muted)}
-.roundel{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;color:var(--gold);background:radial-gradient(circle at 50% 40%,var(--sky2),var(--sky1));box-shadow:inset 0 0 0 2px var(--gold),inset 0 0 0 5px var(--sky1),inset 0 0 0 6px color-mix(in srgb,var(--red) 70%,transparent)}
+.roundel{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;color:var(--skyacc);background:radial-gradient(circle at 72% 22%,var(--neb1),transparent 60%),radial-gradient(circle at 20% 85%,var(--neb2),transparent 55%),radial-gradient(circle at 50% 40%,var(--sky2),var(--sky1));box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--star) 75%,transparent),0 0 0 1.5px var(--sky1),0 4px 16px color-mix(in srgb,var(--sky1) 55%,transparent)}
 .roundel svg{width:40px;height:40px}
 .roundel.big{width:110px;height:110px}.roundel.big svg{width:62px;height:62px}
 
@@ -190,24 +194,24 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;padd
     <div class="art" aria-hidden="true">
       <svg viewBox="0 0 300 312">
         <defs>
-          <radialGradient id="pl" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#f4d98b"/><stop offset=".55" stop-color="#c98a2a"/><stop offset="1" stop-color="#5a3410"/></radialGradient>
-          <radialGradient id="glow" r="50%"><stop offset="0" stop-color="#e0b552" stop-opacity=".35"/><stop offset="1" stop-color="#e0b552" stop-opacity="0"/></radialGradient>
+          <radialGradient id="pl" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff3cf"/><stop offset=".55" stop-color="#f9c3d9"/><stop offset="1" stop-color="#a493e0"/></radialGradient>
+          <radialGradient id="glow" r="50%"><stop offset="0" stop-color="#ffffff" stop-opacity=".6"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
         </defs>
         <circle cx="150" cy="150" r="148" fill="url(#glow)"/>
         <!-- Coptic interlace ring -->
-        <g fill="none" stroke="#e0b552" stroke-width="2">
+        <g fill="none" stroke="var(--trail)" stroke-width="2">
           <circle cx="150" cy="150" r="128"/>
-          <circle cx="150" cy="150" r="116" stroke="#e2685c" stroke-width="1.5"/>
+          <circle cx="150" cy="150" r="116" stroke="#f285ae" stroke-width="1.5"/>
         </g>
-        <g id="knots" fill="none" stroke="#e0b552" stroke-width="1.6"></g>
+        <g id="knots" fill="none" stroke="var(--trail)" stroke-width="1.6"></g>
         <circle cx="150" cy="158" r="62" fill="url(#pl)"/>
-        <ellipse cx="150" cy="160" rx="96" ry="18" fill="none" stroke="#f3ecd6" stroke-opacity=".7" stroke-width="2" transform="rotate(-14 150 160)"/>
-        <g transform="rotate(-34 150 158)"><path d="M136 98 l6 -14 h8 l6 14z" fill="#7a4a1c" stroke="#f3ecd6" stroke-width="1.2"/><path d="M146 82 q-3 -8 2 -14 q4 6 -1 14" fill="none" stroke="#f3ecd6" stroke-opacity=".6" stroke-width="1.2"/></g>
-        <g transform="rotate(-58 150 158)"><path d="M141 98 l4 -9 h6 l4 9z" fill="#7a4a1c" stroke="#f3ecd6" stroke-width="1.1"/></g>
-        <g transform="rotate(30 150 158)"><path d="M150 97 v-16" stroke="#6cc39a" stroke-width="2"/><path d="M150 88 q-6 -2 -7 -7 q5 0 7 4" fill="#6cc39a"/><path d="M144 76 q6 -12 12 0 q-2 6 -6 6 q-4 0 -6 -6z" fill="#e2685c" stroke="#f3ecd6" stroke-width=".8"/><path d="M137 98 v-16 a13 13 0 0 1 26 0 v16" fill="#f3ecd6" fill-opacity=".1" stroke="#f3ecd6" stroke-opacity=".85" stroke-width="1.3"/><path d="M141 82 a9 9 0 0 1 5 -8" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/></g>
-        <g transform="rotate(78 150 158)"><path d="M150 97 v-8" stroke="#6cc39a" stroke-width="2.5"/><path d="M150 91 l-4 -3 M150 92 l4 -4" stroke="#6cc39a" stroke-width="1.6"/></g>
-        <g fill="#f3ecd6"><path d="M70 70 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/><path d="M232 82 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/><path d="M226 222 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 7 -2.5z"/></g>
-        <text x="150" y="306" text-anchor="middle" font-family="Noto Sans Coptic" font-size="17" fill="#e0b552">ⲡⲓⲕⲟⲩϫⲓ ⲙ̀ⲡⲗⲁⲛⲏⲧⲏⲥ</text>
+        <ellipse cx="150" cy="160" rx="96" ry="18" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="2" transform="rotate(-14 150 160)"/>
+        <g transform="rotate(-34 150 158)"><path d="M136 98 l6 -14 h8 l6 14z" fill="#c9a2e4" stroke="#ffffff" stroke-width="1.2"/><path d="M146 82 q-3 -8 2 -14 q4 6 -1 14" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.2"/></g>
+        <g transform="rotate(-58 150 158)"><path d="M141 98 l4 -9 h6 l4 9z" fill="#c9a2e4" stroke="#ffffff" stroke-width="1.1"/></g>
+        <g transform="rotate(30 150 158)"><path d="M150 97 v-16" stroke="#6cc7a4" stroke-width="2"/><path d="M150 88 q-6 -2 -7 -7 q5 0 7 4" fill="#6cc7a4"/><path d="M144 76 q6 -12 12 0 q-2 6 -6 6 q-4 0 -6 -6z" fill="#f285ae" stroke="#ffffff" stroke-width=".8"/><path d="M137 98 v-16 a13 13 0 0 1 26 0 v16" fill="#ffffff" fill-opacity=".1" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.3"/><path d="M141 82 a9 9 0 0 1 5 -8" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/></g>
+        <g transform="rotate(78 150 158)"><path d="M150 97 v-8" stroke="#6cc7a4" stroke-width="2.5"/><path d="M150 91 l-4 -3 M150 92 l4 -4" stroke="#6cc7a4" stroke-width="1.6"/></g>
+        <g fill="#ffffff"><path d="M70 70 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/><path d="M232 82 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/><path d="M226 222 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 7 -2.5z"/></g>
+        <text x="150" y="306" text-anchor="middle" font-family="Noto Sans Coptic" font-size="17" fill="var(--skyink)">ⲡⲓⲕⲟⲩϫⲓ ⲙ̀ⲡⲗⲁⲛⲏⲧⲏⲥ</text>
       </svg>
     </div>
   </div>
@@ -416,13 +420,13 @@ function body(arr){return S.mode==="reader"?readerView(arr):S.mode==="parallel"?
 /* ---------- views ---------- */
 function journey(){
   const st=[["03","B 612"],["10","325"],["11","326"],["12","327"],["13","328"],["14","329"],["15","330"],["16","Ⲡ̀ⲕⲁϩⲓ"]];
-  const W=1100,H=230,cols=["#c98a2a","#8ea7ff","#e2685c","#6cc39a","#e0b552","#b07ad8","#5fb3c8","#4f8fd6"];
+  const W=1100,H=230,cols=["#ffc9a3","#a9b9ff","#ffa9c2","#a6e6cb","#ffe08f","#cfa6f2","#9adfe9","#9cc6fb"];
   let path="",pl="";
   st.forEach(([c,lab],i)=>{const x=70+i*(W-140)/(st.length-1),y=118+Math.sin(i*1.15)*42,r=i===st.length-1?40:22+((i*7)%3)*4;
     path+=(i?" L":"M")+x.toFixed(0)+" "+y.toFixed(0);
-    pl+=`<a href="#ch${c}" class="jp"><title>${esc(chapterTitle(META.chapters.find(x=>x.c===c)||{c}))}</title><circle cx="${x}" cy="${y}" r="${r+10}" fill="${cols[i]}" opacity=".18"/><circle cx="${x}" cy="${y}" r="${r}" fill="${cols[i]}"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.5}" fill="#fff" opacity=".18"/><g transform="translate(${x-17} ${y-r-38}) scale(.72)" style="color:#e0b552">${ICON[c]}</g><text x="${x}" y="${y+r+22}" text-anchor="middle" font-family="var(--f-cop)" font-size="15" fill="#f3ecd6">${lab}</text></a>`});
-  const stars=Array.from({length:70},(_,i)=>`<circle cx="${(i*157)%W}" cy="${(i*89)%H}" r="${(i%5)/4+.4}" fill="#f3ecd6" opacity="${.25+(i%4)/6}"/>`).join("");
-  return `<figure class="journey"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Journey across the asteroids">${stars}<path d="${path}" fill="none" stroke="#e0b552" stroke-width="1.6" stroke-dasharray="3 7" stroke-linecap="round"/>${pl}</svg><figcaption>${esc(t("journey"))}</figcaption></figure>`;
+    pl+=`<a href="#ch${c}" class="jp"><title>${esc(chapterTitle(META.chapters.find(x=>x.c===c)||{c}))}</title><circle cx="${x}" cy="${y}" r="${r+10}" fill="#fff" opacity=".38"/><circle cx="${x}" cy="${y}" r="${r}" fill="${cols[i]}" stroke="#fff" stroke-opacity=".8" stroke-width="1.5"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.45}" fill="#fff" opacity=".45"/><g transform="translate(${x-17} ${y-r-38}) scale(.72)" style="color:var(--skyacc)">${ICON[c]}</g><text x="${x}" y="${y+r+22}" text-anchor="middle" font-family="var(--f-cop)" font-size="15" fill="var(--skyink)">${lab}</text></a>`});
+  const stars=Array.from({length:70},(_,i)=>`<circle cx="${(i*157)%W}" cy="${(i*89)%H}" r="${(i%5)/4+.4}" fill="var(--star)" opacity="${.45+(i%4)/6}"/>`).join("");
+  return `<figure class="journey"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Journey across the asteroids">${stars}<path d="${path}" fill="none" stroke="var(--trail)" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/>${pl}</svg><figcaption>${esc(t("journey"))}</figcaption></figure>`;
 }
 function home(){
   curCh=null; $("#chsel").value="";
@@ -533,7 +537,7 @@ function sky(){
   const cv=$("#sky"),cx=cv.getContext("2d");let W,H,stars=[];const red=matchMedia("(prefers-reduced-motion: reduce)").matches;
   function size(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=cv.width=r.width*d;H=cv.height=r.height*d;
     stars=Array.from({length:Math.round(W*H/5200)},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()**3)*1.8*d+.3*d,p:Math.random()*6.28,s:.4+Math.random()*1.4,g:Math.random()<.12}))}
-  function draw(ts){cx.clearRect(0,0,W,H);for(const s of stars){const a=red?.8:.45+.55*Math.sin(s.p+ts/1000*s.s);cx.globalAlpha=Math.max(.08,a);cx.fillStyle=s.g?"#e0b552":"#f3ecd6";cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill()}
+  function draw(ts){cx.clearRect(0,0,W,H);const cs=getComputedStyle(document.documentElement),c1=cs.getPropertyValue("--stargold").trim(),c2=cs.getPropertyValue("--star").trim();for(const s of stars){const a=red?.8:.45+.55*Math.sin(s.p+ts/1000*s.s);cx.globalAlpha=Math.max(.2,a);cx.fillStyle=s.g?c1:c2;cx.beginPath();cx.arc(s.x,s.y,s.r*1.25,0,6.283);cx.fill();if(s.r>1){cx.globalAlpha*=.3;cx.beginPath();cx.arc(s.x,s.y,s.r*3.2,0,6.283);cx.fill()}}
     if(!red)requestAnimationFrame(draw)}
   size();addEventListener("resize",size);requestAnimationFrame(draw);
   // interlace knots on the roundel
