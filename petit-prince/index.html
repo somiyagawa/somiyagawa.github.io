@@ -11,12 +11,12 @@
 <style>
 /* Layout: pastel-nebula masthead over a manuscript reading column; sticky control bar; chapters as illuminated roundels. */
 :root{
-  --bg:#f3edff; --paper:#ffffff; --ink:#140d3a; --muted:#3a2a72; --line:#b3a2e0;
-  --gold:#6e3f00; --gold-soft:#ffe3a3; --red:#98114d; --green:#0f5a44; --lapis:#2a2fa0; --sel:#bfa8f7;
-  --sky1:#a9b9fb; --sky2:#dccbff; --neb1:#ffc2dd; --neb2:#a9ebf0; --neb3:#ffd9b0;
-  --skyink:#120a38; --skysub:#211650; --skyacc:#5a1452; --skyrose:#9c0f52; --star:#ffffff; --stargold:#fff2a0; --trail:#4a2f9e; --rim:#4a2f9e;
-  --tA:#0f5a44; --tB:#2a2fa0; --tC:#6e3f00; --tD:#98114d;
-  --hl:#ffe680;
+  --bg:#e3d8ff; --paper:#fffcff; --ink:#140d3a; --muted:#35246e; --line:#9a84d8;
+  --gold:#6a3a00; --gold-soft:#ffd27a; --red:#9a0f4e; --green:#0b5540; --lapis:#25299a; --sel:#a98af2;
+  --sky1:#3a3a9e; --sky2:#6a45b0; --neb1:#963580; --neb2:#196886; --neb3:#964156;
+  --skyink:#ffffff; --skysub:#f6f0ff; --skyacc:#ffe9a6; --skyrose:#ffc4dc; --star:#ffffff; --stargold:#ffe98a; --trail:#ffe9a6; --rim:#ffffff;
+  --tA:#0b5540; --tB:#25299a; --tC:#6a3a00; --tD:#9a0f4e;
+  --hl:#ffdf5c;
   --f-cop:"Noto Sans Coptic","Antinoou","New Athena Unicode",serif;
   --f-disp:"Marcellus","Literata",Georgia,serif;
   --f-body:"Literata",Georgia,serif;
@@ -26,17 +26,17 @@
   --fs:1;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#110d28; --paper:#1b163c; --ink:#ffffff; --muted:#e6dcff; --line:#7466b8;
-  --gold:#ffdf94; --gold-soft:#4a3a78; --red:#ffb0cd; --green:#a6f0d2; --lapis:#c6d0ff; --sel:#6b52c4;
-  --sky1:#1a1548; --sky2:#3a2f7a; --neb1:#6f3b78; --neb2:#25567c; --neb3:#5f3d66;
-  --skyink:#ffffff; --skysub:#f1eaff; --skyacc:#ffe7a8; --skyrose:#ffb8d4; --star:#ffffff; --stargold:#ffe9a8; --trail:#ffe7a8; --rim:#ffffff;
-  --tA:#a6f0d2; --tB:#c6d0ff; --tC:#ffdf94; --tD:#ffb0cd; --hl:#7a5f22; color-scheme:dark}}
+  --bg:#130c33; --paper:#211850; --ink:#ffffff; --muted:#e6dcff; --line:#8070d0;
+  --gold:#ffdb85; --gold-soft:#55409a; --red:#ffa8c9; --green:#98f0cc; --lapis:#c2ccff; --sel:#7452dc;
+  --sky1:#1c1560; --sky2:#43309a; --neb1:#8a3585; --neb2:#14607f; --neb3:#7a3a5e;
+  --skyink:#ffffff; --skysub:#f4eeff; --skyacc:#ffe7a0; --skyrose:#ffb8d4; --star:#ffffff; --stargold:#ffe48a; --trail:#ffe7a0; --rim:#ffffff;
+  --tA:#98f0cc; --tB:#c2ccff; --tC:#ffdb85; --tD:#ffa8c9; --hl:#7a5f22; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#110d28; --paper:#1b163c; --ink:#ffffff; --muted:#e6dcff; --line:#7466b8;
-  --gold:#ffdf94; --gold-soft:#4a3a78; --red:#ffb0cd; --green:#a6f0d2; --lapis:#c6d0ff; --sel:#6b52c4;
-  --sky1:#1a1548; --sky2:#3a2f7a; --neb1:#6f3b78; --neb2:#25567c; --neb3:#5f3d66;
-  --skyink:#ffffff; --skysub:#f1eaff; --skyacc:#ffe7a8; --skyrose:#ffb8d4; --star:#ffffff; --stargold:#ffe9a8; --trail:#ffe7a8; --rim:#ffffff;
-  --tA:#a6f0d2; --tB:#c6d0ff; --tC:#ffdf94; --tD:#ffb0cd; --hl:#7a5f22; color-scheme:dark}
+  --bg:#130c33; --paper:#211850; --ink:#ffffff; --muted:#e6dcff; --line:#8070d0;
+  --gold:#ffdb85; --gold-soft:#55409a; --red:#ffa8c9; --green:#98f0cc; --lapis:#c2ccff; --sel:#7452dc;
+  --sky1:#1c1560; --sky2:#43309a; --neb1:#8a3585; --neb2:#14607f; --neb3:#7a3a5e;
+  --skyink:#ffffff; --skysub:#f4eeff; --skyacc:#ffe7a0; --skyrose:#ffb8d4; --star:#ffffff; --stargold:#ffe48a; --trail:#ffe7a0; --rim:#ffffff;
+  --tA:#98f0cc; --tB:#c2ccff; --tC:#ffdb85; --tD:#ffa8c9; --hl:#7a5f22; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.55}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--sky1)}
@@ -195,22 +195,22 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;padd
     <div class="art" aria-hidden="true">
       <svg viewBox="0 0 300 312">
         <defs>
-          <radialGradient id="pl" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#ffeeb0"/><stop offset=".55" stop-color="#ff9fc4"/><stop offset="1" stop-color="#7f66d6"/></radialGradient>
+          <radialGradient id="pl" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#ffe27a"/><stop offset=".55" stop-color="#ff7fb0"/><stop offset="1" stop-color="#6a48d0"/></radialGradient>
           <radialGradient id="glow" r="50%"><stop offset="0" stop-color="#ffffff" stop-opacity=".6"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
         </defs>
         <circle cx="150" cy="150" r="148" fill="url(#glow)"/>
         <!-- Coptic interlace ring -->
         <g fill="none" stroke="var(--trail)" stroke-width="2">
           <circle cx="150" cy="150" r="128"/>
-          <circle cx="150" cy="150" r="116" stroke="#d93f80" stroke-width="1.5"/>
+          <circle cx="150" cy="150" r="116" stroke="#ff6fa5" stroke-width="1.5"/>
         </g>
         <g id="knots" fill="none" stroke="var(--trail)" stroke-width="1.6"></g>
         <circle cx="150" cy="158" r="62" fill="url(#pl)"/>
         <ellipse cx="150" cy="160" rx="96" ry="18" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="2" transform="rotate(-14 150 160)"/>
-        <g transform="rotate(-34 150 158)"><path d="M136 98 l6 -14 h8 l6 14z" fill="#a56fd6" stroke="#ffffff" stroke-width="1.2"/><path d="M146 82 q-3 -8 2 -14 q4 6 -1 14" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.2"/></g>
-        <g transform="rotate(-58 150 158)"><path d="M141 98 l4 -9 h6 l4 9z" fill="#a56fd6" stroke="#ffffff" stroke-width="1.1"/></g>
-        <g transform="rotate(30 150 158)"><path d="M150 97 v-16" stroke="#1f9a72" stroke-width="2"/><path d="M150 88 q-6 -2 -7 -7 q5 0 7 4" fill="#1f9a72"/><path d="M144 76 q6 -12 12 0 q-2 6 -6 6 q-4 0 -6 -6z" fill="#d93f80" stroke="#ffffff" stroke-width=".8"/><path d="M137 98 v-16 a13 13 0 0 1 26 0 v16" fill="#ffffff" fill-opacity=".1" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.3"/><path d="M141 82 a9 9 0 0 1 5 -8" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/></g>
-        <g transform="rotate(78 150 158)"><path d="M150 97 v-8" stroke="#1f9a72" stroke-width="2.5"/><path d="M150 91 l-4 -3 M150 92 l4 -4" stroke="#1f9a72" stroke-width="1.6"/></g>
+        <g transform="rotate(-34 150 158)"><path d="M136 98 l6 -14 h8 l6 14z" fill="#c58bf5" stroke="#ffffff" stroke-width="1.2"/><path d="M146 82 q-3 -8 2 -14 q4 6 -1 14" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.2"/></g>
+        <g transform="rotate(-58 150 158)"><path d="M141 98 l4 -9 h6 l4 9z" fill="#c58bf5" stroke="#ffffff" stroke-width="1.1"/></g>
+        <g transform="rotate(30 150 158)"><path d="M150 97 v-16" stroke="#4fd6a0" stroke-width="2"/><path d="M150 88 q-6 -2 -7 -7 q5 0 7 4" fill="#4fd6a0"/><path d="M144 76 q6 -12 12 0 q-2 6 -6 6 q-4 0 -6 -6z" fill="#ff6fa5" stroke="#ffffff" stroke-width=".8"/><path d="M137 98 v-16 a13 13 0 0 1 26 0 v16" fill="#ffffff" fill-opacity=".1" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.3"/><path d="M141 82 a9 9 0 0 1 5 -8" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/></g>
+        <g transform="rotate(78 150 158)"><path d="M150 97 v-8" stroke="#4fd6a0" stroke-width="2.5"/><path d="M150 91 l-4 -3 M150 92 l4 -4" stroke="#4fd6a0" stroke-width="1.6"/></g>
         <g fill="#ffffff"><path d="M70 70 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/><path d="M232 82 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/><path d="M226 222 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 7 -2.5z"/></g>
         <text x="150" y="306" text-anchor="middle" font-family="Noto Sans Coptic" font-size="17" fill="var(--skyink)">ⲡⲓⲕⲟⲩϫⲓ ⲙ̀ⲡⲗⲁⲛⲏⲧⲏⲥ</text>
       </svg>
@@ -421,11 +421,11 @@ function body(arr){return S.mode==="reader"?readerView(arr):S.mode==="parallel"?
 /* ---------- views ---------- */
 function journey(){
   const st=[["03","B 612"],["10","325"],["11","326"],["12","327"],["13","328"],["14","329"],["15","330"],["16","Ⲡ̀ⲕⲁϩⲓ"]];
-  const W=1100,H=230,cols=["#ffb07c","#8ea4ff","#ff8fb3","#7fdcb5","#ffd35c","#bd8bf0","#6fd3e2","#7fb4fb"];
+  const W=1100,H=230,cols=["#ff9a5c","#7f96ff","#ff7aa6","#5fd6a4","#ffc93c","#c084ff","#4fcfe3","#5fa4ff"];
   let path="",pl="";
   st.forEach(([c,lab],i)=>{const x=70+i*(W-140)/(st.length-1),y=118+Math.sin(i*1.15)*42,r=i===st.length-1?40:22+((i*7)%3)*4;
     path+=(i?" L":"M")+x.toFixed(0)+" "+y.toFixed(0);
-    pl+=`<a href="#ch${c}" class="jp"><title>Ⲡⲓⲕⲟⲩϫⲓ ⲛ̀ϣⲏⲣⲓ ⲛ̀ⲧⲉ ⲡⲓⲟⲩⲣⲟ — Le Petit Prince in Bohairic Coptic</title><circle cx="${x}" cy="${y}" r="${r+10}" fill="#fff" opacity=".38"/><circle cx="${x}" cy="${y}" r="${r}" fill="${cols[i]}" stroke="var(--rim)" stroke-width="2"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.45}" fill="#fff" opacity=".45"/><g transform="translate(${x-17} ${y-r-38}) scale(.72)" style="color:var(--skyacc)">${ICON[c]}</g><text x="${x}" y="${y+r+22}" text-anchor="middle" font-family="var(--f-cop)" font-size="16" font-weight="600" fill="var(--skyink)">${lab}</text></a>`});
+    pl+=`<a href="#ch${c}" class="jp"><title>${esc(chapterTitle(META.chapters.find(x=>x.c===c)||{c}))}</title><circle cx="${x}" cy="${y}" r="${r+10}" fill="#fff" opacity=".22"/><circle cx="${x}" cy="${y}" r="${r}" fill="${cols[i]}" stroke="var(--rim)" stroke-width="2"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.45}" fill="#fff" opacity=".45"/><g transform="translate(${x-17} ${y-r-38}) scale(.72)" style="color:var(--skyacc)">${ICON[c]}</g><text x="${x}" y="${y+r+22}" text-anchor="middle" font-family="var(--f-cop)" font-size="16" font-weight="600" fill="var(--skyink)">${lab}</text></a>`});
   const stars=Array.from({length:70},(_,i)=>`<circle cx="${(i*157)%W}" cy="${(i*89)%H}" r="${(i%5)/4+.4}" fill="var(--star)" opacity="${.45+(i%4)/6}"/>`).join("");
   return `<figure class="journey"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Journey across the asteroids">${stars}<path d="${path}" fill="none" stroke="var(--trail)" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round"/>${pl}</svg><figcaption>${esc(t("journey"))}</figcaption></figure>`;
 }
