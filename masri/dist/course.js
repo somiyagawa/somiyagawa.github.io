@@ -2,7 +2,8 @@
 const {chapters,collections,forms}=DATA;
 const actor=['私','あなた〈男〉','あなた〈女〉','彼','彼女','私たち','皆さん','彼ら'];
 const formCards=forms.flatMap((t,i)=>t.ar.map((ar,j)=>({ar,lat:t.lat[j],ja:t.pattern.replace('〜',actor[j]),id:`f${i}-${j}`,tag:'活用表・'+t.title,memo:t.note,form:i,person:j})));
-const usageCards=DATA.grammar.flatMap((lesson,i)=>lesson.examples.map((c,j)=>({...c,id:`g${i}-${j}`,tag:lesson.title,memo:lesson.hook,grammarNo:i})));
+const grammarCards=lessons=>lessons.flatMap((lesson,i)=>lesson.examples.map((c,j)=>({...c,id:`g${i}-${j}`,tag:lesson.title,memo:lesson.hook,grammarNo:i})));
+const usageCards=grammarCards(DATA.grammar);
 const chapterOf=i=>chapters.find(c=>i>=c.start&&i<c.start+c.size);
 const courseNext=()=>{const i=grammar.findIndex((_,j)=>!state.grammar.includes(j));return i===-1?0:i};
 const lessonList=c=>Array.from({length:c.size},(_,k)=>k+c.start);

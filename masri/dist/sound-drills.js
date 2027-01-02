@@ -1,0 +1,1651 @@
+'use strict';
+function frictionLesson(t){
+ const scene=DATA.dialogues[4].turns;
+ const line=a=>({ar:a[0],lat:a[1],wg:a[2].split('|'),ja:a[3]});
+ const request=line(scene[0].alternative.reply),reply=line(scene[1].alternative.ask);
+ return `<h3>同じ ā で比べる</h3><p class="fine">三つとも発音練習用の音節です。下の日本語は発音のコツです。無印のハは h、上付きの ḥ と ḫ はそれぞれ別の子音を示します。</p>
+ <div class="hSounds">${t.examples.slice(0,3).map(c=>`<div>${lineWords(c,'exwords',true)}<div class="line middle">${sound(c)}${sound(c,true)}${inlineVoicePicker(c)}</div></div>`).join('')}</div>
+ <div class="earTask"><h3>音だけで選ぶ</h3><p class="fine">最初の3問は音節、後半は調査で使う単語です。合成音で迷ったら、ゆっくり再生してみましょう。</p><div id="frictionTrial" aria-live="polite">${frictionTurn(t)}</div></div>
+ <h3>協力者からの依頼</h3>${examples([request])}
+ <p>imsaḥ-u は男性一人への命令形に「それを」を付けた形。min faḍlak で「お願いします」と添えます。</p>
+ <h3>調査者の返事</h3>${examples([reply])}
+ <p>ḥāḍir で受けてから、h-amsaḥ-u と続けます。未来の h を外しても、語根 m–s–ḥ の ḥ は残ります。ㇺ は唇を閉じるだけで、ムと読まずに s へ進みます。</p>
+ <h3>別の返答なら</h3><p>研究用に残すことに同意し、コピーを希望するか確認する場合の例です。削除を希望されたら、ここには進みません。</p>
+ ${examples([line(scene.at(-1).ask)])}
+ <p>nusḫa の ㇲ は母音なし。そのまま舌の奥で ḫ を作ります。</p>
+ <details class="detail"><summary>復習と出典</summary><div class="line">${link('sounds/1','h と ḥ','textbtn')}${link('sounds/3','ḫ と ġ','textbtn')}${link('listen/7','大学教材の数詞で ḥ と ḫ を聞く','textbtn')}</div>
+ <p>会話は学習用の作例です。合成音声の聞こえ方には限界があります。大学教材では wāḥid「1」と ḫamsa「5」を比べてください。</p>
+ <ul><li>${ext('https://linguistics.ucla.edu/wp-content/uploads/2021/08/Xu_MA_EgyptianArabic_final.pdf#page=12','UCLA・Xu 第2.1節 表4（子音の調音位置）')}</li>
+ <li>${ext('https://eu.lisaanmasry.org/online/verb.php?cn=541&id=10635&ui=','Lisaan Masry・masaḥ の命令形と未来形')}</li>
+ <li>${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/052.html','未来形')}　${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/card/068.html','目的語の接尾代名詞')}</li></ul></details>`
+}
+const mediaAxes=[['listener','誰に尋ねた？',['男性','女性']],['item','何について？',['録音','写真']]];
+const attributionKinds=['特定の人の証言','資料目録の記述','調査報告書の記述'];
+const attributionContexts=[
+ '直前に「彼」が協力者 C17 を指すと確認してから、この発言を聞きました。',
+ '資料目録 CAT-04 の該当項目を開いて、この要約を聞きました。',
+ '調査報告書 REP-12 の該当ページを開いて、この要約を聞きました。',
+ '「彼」が誰を指すか未確認のまま、この発言だけを聞きました。',
+ 'どの資料目録・版か未確認のまま、この発言だけを聞きました。',
+ 'どの調査報告書・頁か未確認のまま、この発言だけを聞きました。'
+];
+const attributionSafe=[
+ '人物出所：C17／文書出所：空欄／確認日：証言を聞いた日',
+ '人物出所：空欄／文書出所：CAT-04・該当箇所／確認日：目録を照合した日',
+ '人物出所：空欄／文書出所：REP-12・該当頁／確認日：報告書を照合した日',
+ '人物出所：未特定／文書出所：空欄／確認日：人物を同定するまで空欄',
+ '人物出所：空欄／文書出所：目録名・版を確認するまで未特定／確認日：照合日を後で記入',
+ '人物出所：空欄／文書出所：報告書名・頁を確認するまで未特定／確認日：照合日を後で記入'
+];
+function attributionChoices(k){return [attributionSafe[k],'人物出所と文書出所の両方に同じ主張を書き、確認済みにする','出所の種類を省き、内容だけを調査者の確認済み事実として書く']}
+const inferenceContexts=['録音の照合場面。','録音の照合場面。','ページの照合場面。','ページの照合場面。','調査票の照合場面。','調査票の照合場面。'];
+const inferenceNotes=['観察：無音がある。タイムコードを記録する。','推量：録音の欠落の可能性。原録音と照合する。','観察：末行が不明瞭。対象ページと箇所を記録する。','推量：ページの欠落の可能性。別画像・現物と照合する。','観察：欄が空。欄名・対象票を記録する。','推量：記入不足の可能性。必須欄か任意欄か確認する。'];
+function inferenceChoices(k){const a=[inferenceNotes[k],inferenceNotes[k^1],'観察と推量を区別せず欠落確定と記録する'];return a.map((_,i)=>a[(i-k%3+3)%3])}
+function inferenceStart(){return {order:mix([0,1,2,3,4,5]),at:0,step:0,miss:new Set(),score:[0,0]}}
+
+// Fieldwork: keep the original recording, paraphrase, explanation and translations distinct.
+function translationReviewStart(t){
+ return {order:mix(t.examples.map((_,k)=>k)),choices:t.cases.map(d=>mix(d.options.map((_,j)=>j))),at:0,miss:new Set(),solved:false,score:0}
+}
+function translationReviewLesson(t){
+ attempt.translationReview??=translationReviewStart(t);
+ const article=t.fieldFocus==='articleLinkReview',voicing=t.fieldFocus==='voicingReview',vowel=t.fieldFocus==='vowelLengthReview',geminate=t.fieldFocus==='geminateReview',emphatic=t.fieldFocus==='emphaticReview',throat=t.fieldFocus==='throatReview',wordEnd=t.fieldFocus==='wordEndReview',prompt=t.fieldFocus==='promptReview',choice=t.fieldFocus==='languageChoice',n=t.examples.length;
+ const evidence=article?'定冠詞の音節化・同化と変異を東外大の文法教材で確かめます。連結形と単独形、語境界と音節境界を分けます。':voicing?'子音体系と辞書により有声・無声と語義を確認します。最小対と非最小対、合成音と実録音の違いを分けます。':vowel?'カイロ口語の辞書の語義と母音体系・強勢の研究を比較します。引用形と文中の発音、合成音の限界を分けます。':geminate?'Davis & Ragheb のカイロ口語の最小対と辞書の派生動詞を比較します。子音の長さ・母音長・語義・合成音の限界を分けます。':emphatic?'t・ṭ、s・ṣ の音素対立と周辺への強調の波及を区別する。合成音では近似的な手がかりのみで、母語話者の実発話とは別に確認する。':throat?'声門・咽頭・口の奥の調音の違いを、資料請求の語と依頼文で確認します。母語の音韻を推測で決めず、再発話の条件も記録します。':wordEnd?'カイロ口語の語末二子音と、文中の挿入母音を区別します。再発話の条件と、聞き取れた音・判断を保留した箇所を別々に記録します。':prompt?'自発発話・語りの依頼・質問・非言語的なきっかけ・言語例を区別し、記録上できっかけと応答を対応づけます。':choice?'話者の自己報告・実際の観察・研究者の分析は別の欄に記録します。切替と借用を同一視せず、録音・筆記・公開の意向を別々に確かめます。':'逐語訳は形態素グロスと同一ではありません。ELAN の階層例を参考に、原発話と訳の対応を別々に管理します。';
+ const review=article?link('sounds/9','定冠詞の同化','textbtn')+link('sounds/7','子音の長さ','textbtn')+link('sounds/22','単独と文の中','textbtn')+link('sounds/26','同じ速さで再発話','textbtn'):voicing?link('sounds/42','強調音との対立','textbtn')+link('sounds/44','母音の長さ','textbtn')+link('sounds/26','同じ速さで再発話','textbtn'):vowel?link('sounds/6','長母音 ē・ō','textbtn')+link('sounds/8','語の強勢','textbtn')+link('sounds/26','同じ速さで再発話','textbtn')+link('sounds/43','子音の長さ','textbtn'):geminate?link('sounds/7','子音の長さ','textbtn')+link('sounds/26','同じ速さで再発話','textbtn')+link('lesson/77/0','アスワンの資料返却','textbtn'):emphatic?link('sounds/5','t・ṭ の復習','textbtn')+link('sounds/41','喉・口の奥の子音','textbtn')+link('lesson/75/0','博物館の資料番号','textbtn'):throat?link('sounds/1','h・ḥ','textbtn')+link('sounds/3','ḫ の復習','textbtn')+link('sounds/2','ʔ・ʕ','textbtn')+link('lesson/73/0','旅行編の資料請求','textbtn'):wordEnd?link('sounds/25','語の位置','textbtn')+link('sounds/26','同じ速さ','textbtn')+link('sounds/22','単独と文の中','textbtn'):prompt?link('sounds/38','言語選択と切替の復習','textbtn')+link('sounds/37','言い換え・翻訳の復習','textbtn'):choice?link('sounds/37','言い換え・翻訳の復習','textbtn')+link('lesson/8/0','言語歴の復習','textbtn'):link('sounds/36','情報源の総復習','textbtn')+link('sounds/23','再発話の条件','textbtn')+link('sounds/38','言語選択と切替','textbtn');
+ return `<div class="earTask"><h3>${n}つの確認：${article?'語境界と定冠詞の同化':voicing?'有声・無声の子音と聞き返し':vowel?'母音の長さと意味':geminate?'単子音・重子音と資料の登録':emphatic?'普通音と強調音・資料照合':throat?'子音の聞き分け・聞き返し':wordEnd?'語末の子音・聞き返し':'音声だけで依頼の種類を選ぶ'}</h3><p>${article?'4語と6つの前置詞句はカイロ口語の作例。k の前の二通りの発音を認めます。文中の部分音のクリックと句全体の発音を区別しましょう。ノビーン語の音声ではありません。':voicing?'6語と4表現はカイロ口語の作例。tīn/dīn だけが最小対。ノビーン語の音声ではありません。':vowel?'6語と4表現はカイロ口語の作例。母音長と強勢、文中での発音を区別します。ノビーン語の音声ではありません。':geminate?'5語と5表現はカイロ口語の作例。kasar / kassar は最小対ですが、rigiʕ / raggaʕ は母音も異なります。ノビーン語の音声ではありません。':emphatic?'5語と5表現はカイロ口語の作例。最小対ではありません。強調音の合成は近似なので、聞き分けが難しいときは文字で確認します。ノビーン語音声ではありません。':throat?'5語はカイロ口語の単独語（最小対ではありません）、続く5表現は調査者役の架空の発話。ノビーン語の音声ではありません。':wordEnd?'最初の3語はカイロ口語の単独語、続く8表現は調査者役の架空の発話です。ノビーン語の音声ではありません。':'カイロ口語の調査者役の問いかけ・提案です。'}正解後、日本語を見て自分で声に出してから見本を開きます。</p><div id="translationReviewTask" aria-live="polite">${translationReviewTurn(t)}</div></div><details class="detail"><summary>${n}つの表現と逐語4段表示</summary>${examples(t.examples)}</details><details class="detail"><summary>文法・辞書・調査方法の根拠</summary><ul>${t.sources.map(([url,title])=>'<li>'+ext(url,esc(title))+'</li>').join('')}</ul><p>${evidence} 学習用の特殊カタカナは発音の補助です。</p></details><div class="line">${review}${link('talk/4','録音の同意','textbtn')}${link('lesson/10/0','ノビーン語の調査例','textbtn')}</div>`;
+}
+function translationReviewTurn(t){
+ const r=attempt.translationReview??=translationReviewStart(t);
+ if(r.at===r.order.length)return `<div class="result ok"><b>初回正解　${r.score} / ${r.order.length}</b><p>${t.fieldFocus==='articleLinkReview'?'単独形と連結形、語境界と聞こえた音の違い、発話条件を分けて記録しましょう。':t.fieldFocus==='voicingReview'?'聞こえた音と語義、発話条件、不確実な箇所を分けて記録しましょう。':t.fieldFocus==='vowelLengthReview'?'母音長と意味の関係を同じ発話条件で確かめ、強勢や調査対象言語の違いを記録しましょう。':t.fieldFocus==='geminateReview'?'単子音と重子音を同じ再生速度で比べ、意味と聞き取りの不確実性を記録しましょう。':t.fieldFocus==='emphaticReview'?'強調音の音素対立と実際に聞こえた音質を区別し、判断の根拠と不確実性を記録しましょう。':t.fieldFocus==='throatReview'?'音を決めつけず、聞こえた特徴と不確実性、再発話の条件を分けましょう。':t.fieldFocus==='wordEndReview'?'語末を決めつけず、聞こえた音・不確実な箇所・再発話の条件を分けて記録しましょう。':t.fieldFocus==='promptReview'?'質問・画像・例示と応答の順序、対象言語、本人の同意を別々に記録しましょう。':t.fieldFocus==='languageChoice'?'相手・場面・話題・切替の自己報告、実際の観察、記録の可否を区別しましょう。':'原発話・言い換え・説明・逐語訳・自由訳を区別して記録しましょう。'}</p></div>${btn('translationReviewReset','順を替えて再挑戦','outline')}`;
+ const k=r.order[r.at],c=t.examples[k],d=t.cases[k],title=`<p><b>確認 ${r.at+1} / ${r.order.length}</b><br>${esc(d.context)}</p>`;
+ if(r.solved)return title+`<div class="result ok"><b>${esc(d.options[0])}</b><p>${esc(d.why)}</p></div><p><b>声に出す：</b>${esc(c.ja)}</p><details class="detail"><summary>発話の見本・逐語4段・通常／低速音声</summary>${examples([c])}<div class="line">${pacePlay(c.lat,'カイロ口語の見本')}</div></details>${btn('translationReviewNext',r.at===r.order.length-1?'結果を見る':'次の確認へ')}`;
+ return title+`<div class="line">${pacePlay(c.lat,(t.fieldFocus==='articleLinkReview'&&k<4||['voicingReview','vowelLengthReview'].includes(t.fieldFocus)&&k<6||t.fieldFocus==='wordEndReview'&&k<3||['throatReview','emphaticReview','geminateReview'].includes(t.fieldFocus)&&k<5)?'カイロ口語の単語':t.fieldFocus==='articleLinkReview'?'カイロ口語の前置詞句':'調査者役の発話')}</div><p>${esc(d.question)}</p><div class="choices">${r.choices[k].map(j=>btn('translationReviewPick',esc(d.options[j]),'choice',`data-i="${j}" ${r.miss.has(j)?'disabled':''}`)).join('')}</div>${r.miss.size?'<p class="error">音や依頼の内容をもう一度聞いてみましょう。</p>':''}<details class="detail"><summary>文字で確認</summary>${examples([c])}</details>`;
+}
+function translationReviewAction(action,i){
+ const t=sounds[idx],r=attempt?.translationReview;
+ if(page!=='sounds'||!['translationReview','languageChoice','promptReview','wordEndReview','throatReview','emphaticReview','geminateReview','vowelLengthReview','voicingReview','articleLinkReview'].includes(t?.fieldFocus)||!r)return;
+ if(action==='translationReviewReset'&&r.at===r.order.length)delete attempt.translationReview;
+ else if(action==='translationReviewPick'&&!r.solved&&r.at<r.order.length&&Number.isInteger(i)&&i>=0&&i<3&&!r.miss.has(i)){
+  if(i!==0)r.miss.add(i);else{if(!r.miss.size)r.score++;r.solved=true}
+ }else if(action==='translationReviewNext'&&r.solved){r.at++;r.solved=false;r.miss.clear()}
+ else return;
+ stop();const el=$('#translationReviewTask');el.innerHTML=translationReviewTurn(t);applyKana();
+ $('button:not(:disabled)',el)?.focus({preventScroll:true});el.scrollIntoView({block:'nearest'})
+}
+
+const sourceReviewKinds=['直接見た・聞いたこと','協力者の報告','手がかりからの推量'];
+function sourceReviewStart(t){return {order:mix(t.examples.map((_,k)=>k)),at:0,step:0,miss:new Set(),score:[0,0]}}
+function sourceReviewOptions(t,k){
+ const c=t.cases[k],a=c.wrong.slice();a.splice(Math.floor(k/3),0,c.safe);return a
+}
+function sourceReviewLesson(t){
+ const trio=(i)=>`<h3>${['録音を確認するとき','資料画像を確認するとき','調査票を確認するとき'][i]}</h3>${examples(t.examples.slice(i*3,i*3+3))}`;
+ return `<div class="earTask"><h3>三欄ノート：音声で情報源を判定</h3><p>9場面をランダムな順で練習します。研究者役の発話を聞き、情報源と記録の仕方を選択。最後に日本語だけから発話を再現してください。</p><div id="sourceReviewTask" aria-live="polite">${sourceReviewTurn(t)}</div></div>
+ <details class="detail"><summary>三つの対象と9例文をまとめて確認</summary>${[0,1,2].map(trio).join('')}</details>
+ <details class="detail"><summary>出典と文法</summary><p>${ext('https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=87','Zaza-Gain & Cabon：samaʕ（聞く）')}、${ext('https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=97','šāf（見る）')}、${ext('https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=150','ʔāl（言う）')}、${ext('https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=96','šakl（様子）')}、${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/055.html','東京外国語大学：過去形の作り方2')}、${ext('https://coelang.tufs.ac.jp/mt/ar-eg/dmod/class/en_18.html','東京外国語大学：ʔūl と内容節の会話例')} で語彙・活用・内容節を確認。<i>ʔāl</i> / <i>ʔālit</i> は男性／女性の完了形。<i>ʔāl li inn …</i> は「私に〜と言った」。直接聴取・伝聞・推量は、ここでは情報源を明示する構文の区別です。</p><p>${ext('https://www.linguisticsnetwork.org/wp-content/uploads/Linguistic-Fieldwork-A-Practical-Guide.pdf#page=71','Linguistic Fieldwork: A Practical Guide・Data Organization')} の項目ID、資料の種別、調査対象言語、調査用の言語、関連資料へのリンク、利用条件を踏まえた架空の記録練習です。実際の協力者や資料の情報は含みません。</p></details>
+ <div class="line">${link('sounds/33','直接聴取と伝聞','textbtn')}${link('sounds/34','出所の帰属','textbtn')}${link('sounds/35','観察と推量','textbtn')}${link('grammar/183','直接聴取と伝聞の文法','textbtn')}${link('grammar/184','出所の文法','textbtn')}${link('grammar/185','šakl の文法','textbtn')}</div>`
+}
+function sourceReviewTurn(t){
+ const r=attempt.sourceReview??=sourceReviewStart(t);
+ if(r.at===r.order.length)return `<div class="result ok"><b>初回正解</b><p>情報源　${r.score[0]} / 9<br>記録の選択　${r.score[1]} / 9</p></div>${btn('sourceReviewReset','順を替えて再挑戦','outline')}`;
+ const k=r.order[r.at],c=t.examples[k],d=t.cases[k],title=`<p><b>調査ノート ${r.at+1} / ${r.order.length}</b><br>${r.step?esc(d.context):["録音の照合場面。","資料画像の照合場面。","調査票の照合場面。"][Math.floor(k/3)]}</p>`;
+ if(r.step===2)return title+`<div class="result ok"><b>${esc(d.safe)}</b><p>今度は声に出してみましょう。${esc(c.ja)}</p></div><details class="detail"><summary>発話の見本・逐語4段・通常と低速音声</summary>${examples([c])}</details>${btn('sourceReviewNext',r.at===r.order.length-1?'結果を見る':'次の場面へ')}`;
+ const opts=r.step?sourceReviewOptions(t,k):sourceReviewKinds;
+ return title+`<div class="line">${pacePlay(c.lat,'研究者役の発話')}</div><p>${r.step?'記録に残すのは？':'発話が示す情報源は？'}</p><div class="choices">${opts.map((v,i)=>btn('sourceReviewPick',esc(v),'choice',`data-i="${i}" ${r.miss.has(i)?'disabled':''}`)).join('')}</div>${r.miss.size?'<p class="error">発話の主語・情報源をよく聞いて、確認した対象と確認していない内容を分けましょう。</p>':''}<details class="detail"><summary>文字で確認</summary>${examples([c])}</details>`
+}
+function sourceReviewAction(action,i){
+ const t=sounds[idx],r=attempt?.sourceReview;
+ if(page!=='sounds'||t?.fieldFocus!=='sourceReview'||!r)return;
+ if(r.at===r.order.length){if(action!=='sourceReviewReset')return;delete attempt.sourceReview}
+ else if(action==='sourceReviewPick'&&r.step<2&&Number.isInteger(i)&&i>=0&&i<3&&!r.miss.has(i)){
+  const k=r.order[r.at],correct=r.step?Math.floor(k/3):k%3;
+  if(i!==correct)r.miss.add(i);else{if(!r.miss.size)r.score[r.step]++;r.step++;r.miss.clear()}
+ }else if(action==='sourceReviewNext'&&r.step===2){r.at++;r.step=0}
+ else return;
+ stop();const el=$('#sourceReviewTask');el.innerHTML=sourceReviewTurn(t);
+ $(r.step===2?'[data-act="sourceReviewNext"]':'button:not(:disabled)',el)?.focus({preventScroll:true});el.scrollIntoView({block:'nearest'})
+}
+
+function inferenceLesson(t){
+ return `<h3>観察 → 推量 → 照合</h3>${examples(t.examples)}
+ <p>録音 <i>it-tasgīl</i> は男性、ページ <i>iṣ-ṣafḥa</i> と調査票 <i>il-istimāra</i> は女性。男性対象に <i>šaklu</i>、女性対象に <i>šaklaha</i> を使い、形容詞も一致させます。<i>šakl</i> は視覚だけでなく状況からの推量にも使えます。直接観察の文であっても、話者の報告を聞いた側が自ら確認したとは限りません。</p>
+ <div class="earTask"><h3>宮川先生の観察・推量ノート</h3><p>六つの架空場面の音声を聞き、観察か推量かを選んでから、記録内容を選びます。選んだら答えを声に出し、文字で確認します。</p><div id="inferenceTask" aria-live="polite">${inferenceTurn(t)}</div></div>
+ <details class="detail"><summary>辞書・文法・現場ノート</summary><p>${ext('https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=96','Zaza-Gain & Cabon・Lexique（šakl）')} の形・外見、所有接尾辞付きの推量表現と、${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/023.html','東京外国語大学言語モジュール・接尾代名詞')} を照合。Chelliah &amp; de Reuse の ${ext('https://www.linguisticsnetwork.org/wp-content/uploads/Linguistic-Fieldwork-A-Practical-Guide.pdf#page=71','Linguistic Fieldwork: A Practical Guide（Data Organization）')} を参照し、観察と解釈を分けて対象ID・位置・照合予定を残す練習にしました。無音は休止、空欄は任意欄、見づらさは撮影条件によることもあり、欠落とは限りません。</p></details>
+ <div class="line">${link('grammar/185','šakl の文法を組み立てる','textbtn')}${link('sounds/34','証言と文書の出所を復習','textbtn')}${link('sounds/36','三欄ノート総復習','textbtn')}</div>`
+}
+function inferenceTurn(t){
+ const r=attempt.inference??=inferenceStart();
+ if(r.at===r.order.length)return `<div class="result ok"><b>初回正解</b><p>観察・推量　${r.score[0]} / 6<br>記録の選択　${r.score[1]} / 6</p></div>${btn('inferenceReset','順を替えて再挑戦','outline')}`;
+ const k=r.order[r.at],c=t.examples[k],title=`<p><b>調査ノート　${r.at+1} / 6</b><br>${inferenceContexts[k]}</p>`;
+ if(r.step===2)return title+`<div class="result ok"><b>${inferenceNotes[k]}</b><p>確認できた事実と解釈を別欄にし、未確認の原因を断定しません。</p></div>${examples([c])}${btn('inferenceNext',r.at===5?'結果を見る':'次の場面へ')}`;
+ const opts=r.step?inferenceChoices(k):['観察の報告','手がかりからの推量'];
+ return title+`<div class="line">${pacePlay(c.lat,'場面の発話を聞く')}</div><p>${r.step?'安全な記録は？':'聞こえた文はどちら？'}</p><div class="choices">${opts.map((v,i)=>btn('inferencePick',v,'choice',`data-i="${i}" ${r.miss.has(i)?'disabled':''}`)).join('')}</div>${r.miss.size?'<p class="error">šaklu / šaklaha が聞こえるか、文の根拠を確認しましょう。</p>':''}<details class="detail"><summary>文字で確認</summary>${examples([c])}</details>`
+}
+function inferenceAction(action,i){
+ const t=sounds[idx],r=attempt?.inference;
+ if(page!=='sounds'||t?.fieldFocus!=='inference'||!r)return;
+ if(r.at===r.order.length){if(action!=='inferenceReset')return;delete attempt.inference}
+ else if(action==='inferencePick'&&r.step<2&&Number.isInteger(i)&&i>=0&&i<(r.step?3:2)){
+  const correct=r.step?r.order[r.at]%3:r.order[r.at]%2;
+  if(i!==correct)r.miss.add(i);else{if(!r.miss.size)r.score[r.step]++;r.step++;r.miss.clear()}
+ }else if(action==='inferenceNext'&&r.step===2){r.at++;r.step=0}
+ else return;
+ stop();const el=$('#inferenceTask');el.innerHTML=inferenceTurn(t);
+ $(r.step===2?'[data-act="inferenceNext"]':'button:not(:disabled)',el)?.focus({preventScroll:true});el.scrollIntoView({block:'nearest'})
+}
+function attributionLesson(t){
+ const a=t.examples;
+ return `<h3>吹き出し・紙のタブ・カレンダー</h3>
+ ${examples(a)}
+ <p><i>ʕala ḥasab kalāmu</i> は「彼の話に基づけば」で、人物の証言を指します。<i>ḥasab il-fihris</i> と <i>ḥasab it-taʔrīr</i> は文書を指します。どの形も、述べた内容を調査者が独立に確認したという印にはしません。</p>
+ <div class="earTask"><h3>宮川先生の出所カード</h3>
+ <p>六つの練習場面で、まず人物証言・資料目録・調査報告書を選びます。次に人物出所・文書出所・確認日の三欄を埋めます。欠けたIDや日付は推測しません。練習内容は実際のノビーン語調査記録には書き込みません。</p>
+ <div id="attributionTask" aria-live="polite">${attributionTurn(t)}</div></div>
+ <details class="detail"><summary>ʕ・ḥ・ʔ と長い ā</summary>
+ ${examples([a[0],a[2]])}
+ <p><i>ʕala</i> は語頭で声を保ち、<i>ḥasab</i> は ḥ で喉を狭めます。<i>kalām</i> は ā を長く。<i>taʔrīr</i> の ق はこのカイロ口語音声では ʔ です。カナでも ʕ・ḥ・ʔ と長音を別々に残します。</p></details>
+ <details class="detail"><summary>辞書・文法書とフィールドノート</summary>
+ <p>${ext('https://www.lisaanmasry.org/grammar/prepositions.html','Lisaan Masry・Prepositions')} で <i>ḥasab</i> の「〜によれば」という用法を確認できます。本課の作例では、<i>ḥasab il-fihris</i>「目録によれば」に続くのはコピーの点数、<i>ḥasab it-taʔrīr</i>「報告書によれば」に続くのはページの欠落です。<i>ḥasab</i> の直後に、どの資料を根拠にするかを置きます。${ext('https://www.egypt.edu/pdf/arabe/lexique-arabe-francais.pdf#page=46','Zaza-Gain & Cabon・Lexique')} は <i>ḥasab</i> が <i>ʕala</i> を伴う場合と名詞を後置する場合を示します。したがって <i>ʕala ḥasab kalām …</i> は可能ですが、ʕala を必須とはしません。</p>
+ <p>Chelliah &amp; de Reuse, ${ext('https://www.linguisticsnetwork.org/wp-content/uploads/Linguistic-Fieldwork-A-Practical-Guide.pdf#page=71','Linguistic Fieldwork: A Practical Guide, Data Organization')} の item metadata（固有ID・話者・記録日・相互参照）に沿い、人物と文書を別欄にし、実際に確認した日を残します。三文と六場面は教材用の作例です。</p></details>
+ <div class="line">${link('grammar/184','証言と文書の出所を組み立てる','textbtn')}${link('sounds/33','直接聴取と伝聞を復習','textbtn')}${link('sounds/35','観察と推測の聞き分け','textbtn')}${link('sounds/36','三欄ノート総復習','textbtn')}</div>`
+}
+function attributionStart(){return {order:mix([0,1,2,3,4,5]),at:0,step:0,miss:new Set(),score:[0,0]}}
+function attributionTurn(t){
+ const r=attempt.attribution??=attributionStart(),a=t.examples;
+ if(r.at===r.order.length)return `<div class="result ok"><b>初回正解</b><p>出所の種類　${r.score[0]} / 6<br>三欄の記録　${r.score[1]} / 6</p></div>${btn('attributionReset','順を替えて再挑戦','outline')}`;
+ const k=r.order[r.at],ex=k%3,c=a[ex],title=`<p><b>出所カード　${r.at+1} / 6</b><br>${attributionContexts[k]}</p>`;
+ if(r.step===2){
+  const why=k<3?'確認できたIDと実際の照合日だけを該当欄に残します。出所を示しても、内容を独立に実見したことにはなりません。':'出所の種類は分かっても、固有ID・版・頁・確認日を推測で補いません。未特定のまま次の確認事項に残します。';
+  return title+`<div class="result ok"><b>${attributionSafe[k]}</b><p>${why}</p></div>${examples([c])}${btn('attributionNext',r.at===5?'結果を見る':'次の出所へ')}`
+ }
+ const opts=r.step?attributionChoices(k):attributionKinds,prompt=r.step?'人物出所・文書出所・確認日の安全な記録は？':'この文が指す出所は？';
+ return title+`<div class="line">${pacePlay(c.lat,'出所発言を聞く')}</div><p>${prompt}</p>
+ <div class="choices">${opts.map((v,i)=>btn('attributionPick',v,'choice',`data-i="${i}" ${r.miss.has(i)?'disabled':''}`)).join('')}</div>
+ ${r.miss.size?`<p class="error">${r.step?'未確認のID・頁・日付を埋めず、人物欄と文書欄を分けます。':'kalām の人か、fihris・taʔrīr の文書かを聞き直しましょう。'}</p>`:''}
+ <details class="detail"><summary>文字で確認</summary>${examples([c])}</details>`
+}
+function attributionAction(action,i){
+ const t=sounds[idx],r=attempt?.attribution;
+ if(page!=='sounds'||t?.fieldFocus!=='attribution'||!r)return;
+ if(r.at===r.order.length){if(action!=='attributionReset')return;delete attempt.attribution}
+ else if(action==='attributionPick'&&r.step<2&&Number.isInteger(i)&&i>=0&&i<3){
+  const correct=r.step?0:r.order[r.at]%3;
+  if(i!==correct)r.miss.add(i);else{if(!r.miss.size)r.score[r.step]++;r.step++;r.miss.clear()}
+ }else if(action==='attributionNext'&&r.step===2){r.at++;r.step=0}
+ else return;
+ stop();const el=$('#attributionTask');el.innerHTML=attributionTurn(t);
+ $(r.step===2?'[data-act="attributionNext"]':'button:not(:disabled)',el)?.focus({preventScroll:true});
+ el.scrollIntoView({block:el.getBoundingClientRect?.().height>window.innerHeight?'start':'nearest'})
+}
+const evidenceKinds=['自分で聞いた対象を述べる','命題を聞いたが、情報源は未提示','発信者を特定しない流布情報'];
+const evidenceNotes=['録音ID・再生位置・確認者を記録','伝聞と明記し、話者・日時は確認まで空欄','流布情報と明記し、発信者不明のまま保留'];
+function evidenceLesson(t){
+ const a=t.examples;
+ return `<h3>耳・吹き出し・人だかり</h3>
+ ${examples(a)}
+ <p><i>simiʕt it-tasgīl bi-nafsi</i> は、話し手自身が録音を聞いたという記録です。録音内の主張が真だと直接観察した、という意味にはしません。<i>simiʕt inn …</i> は聞いた命題、<i>biyʔūlu inn …</i> は発信者を特定しない流布情報です。</p>
+ <div class="earTask"><h3>宮川先生の出所ノート</h3>
+ <p>六つの練習場面で、まず情報へのアクセスの仕方を選びます。次に、その文だけから記入できる出所欄を選びます。練習結果は実際のノビーン語調査記録には書き込みません。</p>
+ <div id="evidenceTask" aria-live="polite">${evidenceTurn(t)}</div></div>
+ <details class="detail"><summary>ʕ・ʔ と語末 t を耳で分ける</summary>
+ ${examples([a[0],a[2]])}
+ <p><i>simiʕt</i> の ʕ は声を保ち、最後の t は母音を足さずに閉じます。<i>biyʔūlu</i> は y から ʔ で一度声門を閉じ、ū を長くします。上付きの ʕ・ʔ と小さい ㇳで違いを残します。</p></details>
+ <details class="detail"><summary>辞書・文法書とフィールドノート</summary>
+ <p>Hinds &amp; Badawi, <i>A Dictionary of Egyptian Arabic</i>（1986）p. 431 の <i>simiʕ</i>「聞く」と p. 723 の <i>bi-yʔūlu</i>「人々が言う」の例を照合しました。${ext('https://ci.nii.ac.jp/ncid/BA12313379','CiNiiで書誌・所蔵館を見る')}</p>
+ <p>${ext('https://eu.lisaanmasry.org/online/verb.php?cn=64&id=4814&ui=','Lisaan Masry・simiʕ の活用')} と ${ext('https://eu.lisaanmasry.org/online/download.php?id=pg1.1&send=y#page=53','Lisaan Masry Grammar・inn 内容節')} でも形を確認しました。Chelliah &amp; de Reuse, ${ext('https://www.linguisticsnetwork.org/wp-content/uploads/Linguistic-Fieldwork-A-Practical-Guide.pdf#page=71','Linguistic Fieldwork: A Practical Guide, Data Organization')} に従い、録音の固有番号、話者、日付、相互参照を残します。三例と出所場面は教材用の作例です。</p></details>
+ <div class="line">${link('grammar/183','直接聴取と伝聞を組み立てる','textbtn')}${link('sounds/32','条件範囲の記録を復習','textbtn')}${link('sounds/36','三欄ノート総復習','textbtn')}</div>`
+}
+function evidenceStart(){return {order:mix([0,1,2,0,1,2]),at:0,step:0,miss:new Set(),score:[0,0]}}
+function evidenceTurn(t){
+ const r=attempt.evidence??=evidenceStart(),a=t.examples;
+ if(r.at===r.order.length)return `<div class="result ok"><b>初回正解</b><p>出所の種類　${r.score[0]} / 6<br>記録できる範囲　${r.score[1]} / 6</p></div>${btn('evidenceReset','順を替えて再挑戦','outline')}`;
+ const k=r.order[r.at],opts=r.step?evidenceNotes:evidenceKinds;
+ const title=`<p><b>出所メモ　${r.at+1} / 6</b></p>`;
+ if(r.step===2){
+  const why=k===0?'自分で聞いた対象は録音です。内容の真偽まで直接観察したとは記しません。':k===1?'inn 以下は聞いた命題です。誰から聞いたかは、この文だけでは分かりません。':'biyʔūlu は発信者を特定しない伝聞です。実在や真偽は別に確認します。';
+  return title+`<div class="result ok"><b>${evidenceNotes[k]}</b><p>${why}</p></div>${examples([a[k]])}${btn('evidenceNext',r.at===5?'結果を見る':'次の出所へ')}`
+ }
+ const prompt=r.step?'調査ノートへ記入できるのは？':'情報へのアクセスはどれですか？';
+ return title+`<div class="line">${pacePlay(a[k].lat,'出所発言を聞く')}</div><p>${prompt}</p>
+ <div class="choices">${opts.map((v,i)=>btn('evidencePick',v,'choice',`data-i="${i}" ${r.miss.has(i)?'disabled':''}`)).join('')}</div>
+ ${r.miss.size?`<p class="error">${r.step?'録音ID・話者・発信者不明を推測で埋めません。':'名詞を聞いたのか、inn 以下の命題を聞いたのか確かめましょう。'}</p>`:''}
+ <details class="detail"><summary>文字で確認</summary>${examples([a[k]])}</details>`
+}
+function evidenceAction(action,i){
+ const t=sounds[idx],r=attempt?.evidence;
+ if(page!=='sounds'||t?.fieldFocus!=='evidence'||!r)return;
+ if(r.at===r.order.length){if(action!=='evidenceReset')return;delete attempt.evidence}
+ else if(action==='evidencePick'&&r.step<2&&Number.isInteger(i)&&i>=0&&i<3){
+  const correct=r.order[r.at];
+  if(i!==correct)r.miss.add(i);else{if(!r.miss.size)r.score[r.step]++;r.step++;r.miss.clear()}
+ }else if(action==='evidenceNext'&&r.step===2){r.at++;r.step=0}
+ else return;
+ stop();const el=$('#evidenceTask');el.innerHTML=evidenceTurn(t);
+ $(r.step===2?'[data-act="evidenceNext"]':'button:not(:disabled)',el)?.focus({preventScroll:true});
+ el.scrollIntoView({block:el.getBoundingClientRect?.().height>window.innerHeight?'start':'nearest'})
+}
+const conditionKinds=['条件の幅を開いている（mahma）','一つの条件を極端な例として挙げる（ḥatta law）','条件を述べていない'];
+const conditionNotes=['文中で指定された範囲に限り、一般方針として記録','挙げられた一条件だけを記録し、他の条件は未確認','すべての条件に同じ方針だと記録'];
+function conditionLesson(t){
+ const a=t.examples;
+ return `<h3>扇を開くか、一点に旗を立てるか</h3>
+ ${examples([a[2],a[4]])}
+ <p><i>mahma kān ṭūl it-tasgīl</i> は、短い・長いなど録音の長さの値を開いたままにします。ただし、共有や保存など別の条件まで含みません。<i>ḥatta law ʔuṣayyara</i> は「短い」という一条件を挙げます。他の長さや事情は、この一文だけでは未確認です。</p>
+ <div class="earTask"><h3>宮川先生の条件メモ</h3>
+ <p>六つの発言を聞き、まず条件の示し方を選びます。次に、調査ノートへ一般方針として残せる範囲を決めます。練習結果は実際のノビーン語調査記録には書き込みません。</p>
+ <div id="conditionTask" aria-live="polite">${conditionTurn(t)}</div></div>
+ <details class="detail"><summary>h・ḥ と tt を耳で分ける</summary>
+ ${examples([a[0],a[5]])}
+ <p><i>mahma</i> の h は無印のハです。<i>ḥatta</i> の ḥ は喉の奥を狭め、tt は一度の閉鎖を長く保ちます。カタカナでは上付きの ḥ と小さい ㇳで区別します。</p></details>
+ <details class="detail"><summary>辞書・文法研究と調査上の注意</summary>
+ <p>Hinds &amp; Badawi, <i>A Dictionary of Egyptian Arabic</i>（1986）p. 839 は <i>mahma</i> を “no matter how much” とし、値を変えても結論が続く実例を挙げます。p. 189 の <i>ḥatta</i> と p. 803 の <i>law</i> の譲歩条件用法も照合しました。${ext('https://ci.nii.ac.jp/ncid/BA12313379','CiNiiで書誌・所蔵館を見る')}</p>
+ <p>${ext('https://scholarsarchive.byu.edu/etd/4440/','Bentley, Conditional Sentences in Egyptian Colloquial and Modern Standard Arabic（BYU, 2015）')} はエジプト口語コーパスで <i>law</i> 条件節を検討しています。${ext('https://resources.lingualism.com/egyptian-arabic/16-of-the-most-common-conjunctions-in-egyptian-arabic/','Lingualism の ḥatta law')} でもカイロ口語の形を確認しました。六例と調査メモは教材用の作例です。発言を一般化するときも、文中で変数として示された範囲だけに限定します。</p></details>
+ <div class="line">${link('grammar/182','mahma の範囲を組み立てる','textbtn')}${link('grammar/168','ḥatta law の一条件を組み立てる','textbtn')}${link('sounds/31','否定の作用域を復習','textbtn')}</div>`
+}
+function conditionStart(){return {order:mix([0,1,2,3,4,5]),at:0,step:0,miss:new Set(),score:[0,0]}}
+function conditionTurn(t){
+ const r=attempt.condition??=conditionStart(),a=t.examples;
+ if(r.at===r.order.length)return `<div class="result ok"><b>初回正解</b><p>条件の示し方　${r.score[0]} / 6<br>記録の範囲　${r.score[1]} / 6</p></div>${btn('conditionReset','順を替えて再挑戦','outline')}`;
+ const k=r.order[r.at],broad=k<3,correct=broad?0:1,opts=r.step?conditionNotes:conditionKinds;
+ const title=`<p><b>条件メモ　${r.at+1} / 6</b></p>`;
+ if(r.step===2){
+  const why=broad?'mahma が開くのは、文中に示された出来事・理由・長さの範囲です。別の条件には広げません。':'ḥatta law は挙げられた一条件でも結論が保たれると述べます。ほかの条件は未確認です。';
+  return title+`<div class="result ok"><b>${conditionNotes[correct]}</b><p>${why}</p></div>${examples([a[k]])}${btn('conditionNext',r.at===5?'結果を見る':'次の条件へ')}`
+ }
+ const prompt=r.step?'調査ノートへ残せる範囲は？':'条件はどう示されていますか？';
+ return title+`<div class="line">${pacePlay(a[k].lat,'条件発言を聞く')}</div><p>${prompt}</p>
+ <div class="choices">${opts.map((v,i)=>btn('conditionPick',v,'choice',`data-i="${i}" ${r.miss.has(i)?'disabled':''}`)).join('')}</div>
+ ${r.miss.size?`<p class="error">${r.step?'文にある条件の範囲だけを記録します。':'mahma と ḥatta law のどちらを聞いたか確かめましょう。'}</p>`:''}
+ <details class="detail"><summary>文字で確認</summary>${examples([a[k]])}</details>`
+}
+function conditionAction(action,i){
+ const t=sounds[idx],r=attempt?.condition;
+ if(page!=='sounds'||t?.fieldFocus!=='condition'||!r)return;
+ if(r.at===r.order.length){if(action!=='conditionReset')return;delete attempt.condition}
+ else if(action==='conditionPick'&&r.step<2&&Number.isInteger(i)&&i>=0&&i<3){
+  const correct=r.order[r.at]<3?0:1;
+  if(i!==correct)r.miss.add(i);else{if(!r.miss.size)r.score[r.step]++;r.step++;r.miss.clear()}
+ }else if(action==='conditionNext'&&r.step===2){r.at++;r.step=0}
+ else return;
+ stop();const el=$('#conditionTask');el.innerHTML=conditionTurn(t);
+ $(r.step===2?'[data-act="conditionNext"]':'button:not(:disabled)',el)?.focus({preventScroll:true});
+ el.scrollIntoView({block:el.getBoundingClientRect?.().height>window.innerHeight?'start':'nearest'})
+}
+const scopeMeaning=['少なくとも一人は当てはまらない。該当人数は未確定','当てはまる人はゼロ','全員が当てはまる'];
+const scopeRecord=['発言者・時刻と集計発言だけ記録し、個人欄は空白','個人名に「はい」を推定記入','個人名に「いいえ」を推定記入'];
+function scopeLesson(t){
+ const a=t.examples;
+ return `<h3>輪に斜線か、丸がゼロか</h3>
+ ${examples(a.slice(0,3))}
+ <p>miš kull は「全員」という一般化を退けます。該当者が一人以上いるとは、この形だけでは言っていません。wala wāḥid は極小量の一人さえ否定します。複数の集合を受ける wāfiʔu・ʔālu と、wāḥid を受ける単数の wāfiʔ も聞き分けましょう。</p>
+ <div class="earTask"><h3>宮川先生の集計ノート</h3>
+ <p>六つの練習場面で、まず集計発言が保証する範囲を選びます。次に、その発言だけから個人別の欄を埋めてよいかを判断します。練習結果は実際の調査記録には書き込みません。</p>
+ <div id="scopeTask" aria-live="polite">${scopeTurn(t)}</div></div>
+ <details class="detail"><summary>wala と walla を耳で分ける</summary>
+ ${examples([a[1],a[3]])}
+ <p>否定の wala は l を一つ、選択の walla「それとも」は l を長くします。アラビア文字では後者を ولّا として重子音を示しました。長い l を二つの候補を結ぶ橋として覚えます。</p></details>
+ <details class="detail"><summary>辞書・大学教材と調査上の注意</summary>
+ <p>Hinds &amp; Badawi, <i>A Dictionary of Egyptian Arabic</i>（1986）p. 927 は <i>walla tneen</i>「それとも二つ」と <i>wala wāḥid</i>「一つもない」を同じ項目で対照し、p. 954 は wala の「極端な最小例すら否定する」用法を説明します。${ext('https://ci.nii.ac.jp/ncid/BA12313379','CiNiiで書誌・所蔵館を見る')}</p>
+ <p>${ext('https://openlibrary-repo.ecampusontario.ca/jspui/bitstream/123456789/815/2/From%20MSA%20to%20CA_%20A%20Beginners%20Guide%20for%20Transitioning%20into%20Colloqu.pdf#page=67','Lina Gomaa, From MSA to CA, p. 67')} のエジプト口語の miš の説明とも照合しました。例文と集計場面は本教材用の作例です。集計発言の出所を残し、個人別回答は本人ごとの記録で確認します。</p></details>
+ <div class="line">${link('grammar/181','否定の作用域を組み立てる','textbtn')}${link('sounds/30','訳と本文の未確認欄','textbtn')}</div>`
+}
+function scopeStart(){return {order:mix([0,1,2,0,1,2]),at:0,step:0,miss:new Set(),score:[0,0]}}
+function scopeTurn(t){
+ const r=attempt.scope??=scopeStart(),a=t.examples;
+ if(r.at===r.order.length)return `<div class="result ok"><b>初回正解</b><p>意味の範囲　${r.score[0]} / 6<br>記録の範囲　${r.score[1]} / 6</p></div>${btn('scopeReset','順を替えて再挑戦','outline')}`;
+ const k=r.order[r.at],semantic=k===1?1:0,correct=r.step?0:semantic,opts=r.step?scopeRecord:scopeMeaning;
+ const title=`<p><b>集計メモ　${r.at+1} / 6</b></p>`;
+ if(r.step===2){
+  const why=k===1?'wala wāḥid は「一人さえ〜ない」。集計上の該当者数はゼロです。':'miš kull は全員への一般化を退けますが、該当人数は決めません。';
+  return title+`<div class="result ok"><b>${scopeMeaning[semantic]}</b><p>${why} 発言者と時刻を添えて集計発言として残し、個人別の欄は本人ごとの回答を確認するまで空白にします。</p></div>${examples([a[k]])}${btn('scopeNext',r.at===5?'結果を見る':'次の集計へ')}`
+ }
+ const prompt=r.step?'この集計発言だけを聞いた段階で、個人別の欄は？':'この発言が保証するのは？';
+ return title+`<div class="line">${pacePlay(a[k].lat,'集計発言を聞く')}</div><p>${prompt}</p>
+ <div class="choices">${opts.map((v,i)=>btn('scopePick',v,'choice',`data-i="${i}" ${r.miss.has(i)?'disabled':''}`)).join('')}</div>
+ ${r.miss.size?`<p class="error">${r.step?'集計発言の出所と、個々の回答の出所を分けます。':'miš kull と wala wāḥid のどちらを聞いたか確かめましょう。'}</p>`:''}
+ <details class="detail"><summary>文字で確認</summary>${examples([a[k]])}</details>`
+}
+function scopeAction(action,i){
+ const t=sounds[idx],r=attempt?.scope;
+ if(page!=='sounds'||t?.fieldFocus!=='scope'||!r)return;
+ if(r.at===r.order.length){if(action!=='scopeReset')return;delete attempt.scope}
+ else if(action==='scopePick'&&r.step<2&&Number.isInteger(i)&&i>=0&&i<3){
+  const correct=r.step?0:r.order[r.at]===1?1:0;
+  if(i!==correct)r.miss.add(i);else{if(!r.miss.size)r.score[r.step]++;r.step++;r.miss.clear()}
+ }else if(action==='scopeNext'&&r.step===2){r.at++;r.step=0}
+ else return;
+ stop();const el=$('#scopeTask');el.innerHTML=scopeTurn(t);
+ $(r.step===2?'[data-act="scopeNext"]':'button:not(:disabled)',el)?.focus({preventScroll:true});
+ el.scrollIntoView({block:el.getBoundingClientRect?.().height>window.innerHeight?'start':'nearest'})
+}
+const revisionNotes=['修正済み','変更なし','未確認'];
+const revisionKeys=[[0,1],[1,0],[0,2],[2,0],[1,2],[2,1],[0,0],[1,1]];
+function revisionLesson(t){
+ const a=t.examples;
+ return `<h3>どちらも「本文はそのまま」。訳は？</h3>
+ ${examples([a[0],a[5]])}
+ <p>上の文では「訳を直した」と明言しています。下の文で分かるのは本文のことだけです。訳まで「修正済み」と記入すると、元の発言に情報を足してしまいます。</p>
+ <div class="earTask"><h3>宮川先生の修正記録</h3>
+ <p>各場面で返答を聞き、訳と本文の順に記入してください。片方が未確認ならその欄だけを聞き返し、両方分かったらお礼で終えます。練習の選択は実際の調査資料には書き込まれません。</p>
+ <div id="revisionTask" aria-live="polite">${revisionTurn(t)}</div></div>
+ <details class="detail"><summary>語末を聞く　ㇽㇳ と ㇽティㇱ</summary>
+ ${examples(a.slice(13,15))}
+ <p>最初の ʕ では声を保ちます。dd は舌先の閉鎖を少し長く保ち、一度だけ離します。小さい「ド」にウやオを足しません。上付きの L は舌の脇に息を通す音です。</p>
+ <p>ʕaddil-t に否定の -š を直接足すと、l・t・š が並びます。そこで t と š の間に i を入れ、ma ʕaddil-t-i-š と言います。最後の š は子音だけです。</p></details>
+ <details class="detail"><summary>聞き返す相手を変える</summary>
+ <p>誰が作業したか分かっている場面です。男性一人には ʕaddilt、女性一人には ʕaddilti。返答の「私が直した」も ʕaddilt なので、話し手と聞き手の交替に注目します。</p>
+ <p class="waitSpeaker">男性一人へ</p>${examples(a.slice(8,10))}<p class="waitSpeaker">女性一人へ</p>${examples(a.slice(10,12))}
+ <p>一方を直したと分かっていて、どちらかだけ聞き逃したときは短く尋ねられます。walla の後では in-naṣṣ の i が落ち、n が長く続きます。両方やどちらでもない可能性があるときは、二択を前提にせず、別々に確かめましょう。</p>${examples([a[15]])}</details>
+ <details class="detail"><summary>辞書と文法書で確認した点</summary>
+ <p>Hinds &amp; Badawi, <i>A Dictionary of Egyptian Arabic</i>（1986）pp. 125, 567, 866 の targama、ʕaddil、naṣṣ、p. 918 の miš による対照例、p. 956 の walla を参照しました。</p>
+ <p>${ext('https://media.lingualism.com/wp-content/uploads/SAMPLE-Egyptian-Colloquial-Arabic-Verbs-Lingualism.pdf','Egyptian Colloquial Arabic Verbs')} の完了形の否定例 ma-katábtiš と同じ仕組みで練習します。会話は調査場面に合わせた作例です。</p></details>
+ <div class="line">${link('grammar/7','否定の基本','textbtn')}${link('grammar/180','事実の一部だけを訂正する','textbtn')}${link('sounds/29','写真と筆跡の対照','textbtn')}</div>`
+}
+function revisionStart(){
+ const pairs=mix([0,1,2,3,4,5,6,7]),who=Math.random()<.5?0:1;
+ return {pairs,who,at:0,step:0,miss:new Set(),score:[0,0,0],orders:pairs.map(()=>mix([0,1,2]))}
+}
+function revisionRound(r){
+ if(r.at===8)return null;
+ const k=r.pairs[r.at],notes=revisionKeys[k],other=notes.indexOf(2),female=(Math.floor(k/2)+r.who)%2;
+ const clips=r.orders[r.at].map(n=>n===2?12:8+2*female+n);
+ const key=r.step<2?notes[r.step]:r.orders[r.at].indexOf(other<0?2:other);
+ return {k,notes,other,female,clips,key}
+}
+function revisionTurn(t){
+ const r=attempt.revision??=revisionStart(),q=revisionRound(r),a=t.examples;
+ if(!q)return `<div class="result ok"><b>初回正解</b><p>訳　${r.score[0]} / 8<br>本文　${r.score[1]} / 8<br>次の一言　${r.score[2]} / 8</p></div>${btn('revisionReset','順を替えて再挑戦','outline')}`;
+ const {k,notes,other,female,clips,key}=q;
+ const title=`<p><b>場面　${r.at+1} / 8</b>　協力者は${female?'女性':'男性'}一人</p>`;
+ const memo=`<div class="line">${['訳','本文'].map((name,i)=>`<b>${name}　${r.step>i?revisionNotes[notes[i]]:'＿＿'}</b>`).join('')}</div>`;
+ const pick=(i,label)=>btn('revisionPick',label,'choice',`data-i="${i}" ${r.miss.has(i)?'disabled':''}`);
+ if(r.step===3){
+  const why=other>=0?`${other?'本文':'訳'}についてはまだ発言がありません。${female?'女性一人への -ti':'男性一人への -t'} で尋ね、答えを聞くまで未確認のままにします。`:k<2?'miš の後の候補だけが退けられました。両欄が埋まったので、ここでお礼を言います。':k===6?'il-itnēn は「両方」。訳も本文も修正済みです。':'否定文の ḥāga はここでは「何も」。両方とも変更なしです。';
+  return title+`<div class="result ok">${memo}<p>${why}</p></div><p class="waitSpeaker">協力者</p>${examples([a[k]])}<p class="waitSpeaker">宮川先生</p>${examples([a[clips[key]]])}${btn('revisionNext',r.at===7?'結果を見る':'次の場面へ')}`
+ }
+ if(r.step===2)return title+memo+`<p>次の一言を音声で選んでください。</p>
+ <div class="rowClips">${clips.map((id,i)=>`<div>${pacePlay(a[id].lat,'候補 '+(i+1))}${pick(i,(i+1)+' を選ぶ')}</div>`).join('')}</div>
+ ${r.miss.size?'<p class="error">未確認の欄がなければお礼、あればその欄だけを尋ねます。</p>':''}
+ <details class="detail"><summary>候補を文字で確認</summary>${examples(clips.map(i=>a[i]))}</details>`;
+ const hint=k<2?'miš の後ろにあるのは、手を加えなかったほうです。':k<6?'言及されなかった欄は未確認です。動詞が ma と š に挟まれているかも聞いてください。':'il-itnēn「両方」と、否定文の ḥāga「何も」に注目しましょう。';
+ return title+memo+`<p>${r.step?'本文':'訳'}の欄には何と記入しますか？</p>
+ <div class="line">${pacePlay(a[k].lat,'返答を聞く')}</div>
+ <div class="choices">${revisionNotes.map((v,i)=>pick(i,v)).join('')}</div>
+ ${r.miss.size?`<p class="error">${hint}</p>`:''}<details class="detail"><summary>文字で確認</summary>${examples([a[k]])}</details>`
+}
+function revisionAction(action,i){
+ const t=sounds[idx],r=attempt?.revision;
+ if(page!=='sounds'||t?.fieldFocus!=='revision'||!r)return;
+ const q=revisionRound(r);
+ if(action==='revisionReset'&&!q)delete attempt.revision;
+ else if(q&&r.step<3&&action==='revisionPick'&&Number.isInteger(i)&&i>=0&&i<3){
+  if(i!==q.key)r.miss.add(i);
+  else{if(!r.miss.size)r.score[r.step]++;r.step++;r.miss.clear()}
+ }else if(q&&r.step===3&&action==='revisionNext'){r.at++;r.step=0}
+ else return;
+ stop();const el=$('#revisionTask');el.innerHTML=revisionTurn(t);
+ $(r.step===3?'[data-act="revisionNext"]':'button:not(:disabled)',el)?.focus({preventScroll:true});
+ el.scrollIntoView({block:el.getBoundingClientRect?.().height>window.innerHeight?'start':'nearest'})
+}
+
+
+const contrastNames=['録音','写真','筆跡','本文'];
+function contrastLesson(t){
+ return `<p>再生するのは調査用のカイロ口語の合成音声です。ノビーン語の発話は含みません。ここでは書き起こしたテキストを naṣṣ「本文」と呼びます。</p>
+ <div class="earTask"><h3>資料を指して短く答える</h3>
+ <div id="contrastPair" aria-live="polite">${contrastPair(t)}</div></div>
+ <div class="earTask"><h3>二つの評価を聞き分ける</h3>
+ <p>八つの独立した場面です。まず amma の直後に来る資料を選び、次に、協力者が不明瞭だと言った資料を選びます。</p>
+ <div id="contrastTask" aria-live="polite">${contrastTurn(t)}</div></div>
+ <details class="detail"><summary>写真と筆跡を入れ替えて復唱する</summary>
+ <p>次の二文では、どちらも写真は鮮明で、筆跡は読み取りにくいままです。話す順序を変えると否定の miš はどこに移りますか？</p>
+ ${examples([t.examples[10],t.examples[13]])}
+ <p>最初の文では amma で筆跡に移り、fa-miš と続けます。二つ目では最初から筆跡の話なので、miš に fa- は付きません。写真の評価は fa-wāḍiḥa の一語です。</p></details>
+ <details class="detail"><summary>辞書で確かめた形と教材の読み方</summary>
+ <p>Hinds &amp; Badawi, <i>A Dictionary of Egyptian Arabic</i>（1986）p. 37 の amma の第2義と fa- を伴う用例、pp. 256, 400, 514, 866, 944 の ḫaṭṭ・tasgīl・ṣūra・naṣṣ・wāḍiḥ を参照。調査場面の文は練習用の作例です。</p>
+ <p>${ext('https://www.lisaanmasry.org/online/dictionary.php?coll=1&amp;language=EN&amp;rowid=6745&amp;ui=','Lisaan Masry の男女両形')}に合わせ、ここでは女性形でも ā を伸ばし、ḍ と ḥ の間の i を発音します。合成音声の強調音は近似です。</p></details>
+ <div class="line">${link('grammar/11','形容詞の一致','textbtn')}${link('grammar/179','二つの話題を対照させる','textbtn')}${link('sounds/30','訳と本文を聞き返す','textbtn')}${link('sounds/28','録音と聞こえ方','textbtn')}</div>`
+}
+function contrastPair(t){
+ const i=attempt.material??=1,a=t.examples;
+ return `<div class="line">${contrastNames.map((v,k)=>btn('contrastMaterial',v,k===i?'primary':'outline',`data-i="${k}" aria-pressed="${i===k}"`)).join('')}</div>
+ <p class="waitSpeaker">資料に付ける見出し</p>${examples([a[16+i]])}
+ <p class="waitSpeaker">その資料について答える</p>${examples([a[2*i],a[2*i+1]])}
+ <p>名詞だけに定冠詞を付けると「その${contrastNames[i]}は〜だ」という文になります。否定するときは形容詞の直前に miš を入れます。</p>
+ <p>${['tasgīl の g はガ行。語末の ㇽ は舌先を付けて息を横から逃がす L です。','ṣūra は女性名詞。wāḍiḥa の最後は ḥ から a へ。ḍ は舌の奥も引く d です。','ḫaṭṭ の ḫ は舌の奥で摩擦を作り、最後の ṭṭ は閉鎖を保ちます。wāḍiḥ の ḥ はもっと喉の奥で息を通し、ㇵ で止めます。','naṣṣ は最後の ṣ の摩擦を長く保ちます。本文が読み取れても、転写が正確かどうかは、別途録音と照合します。'][i]}</p>`
+}
+function contrastTurn(t){
+ const r=attempt.contrast??={order:mix([0,1,2,3,4,5,6,7]),pos:0,step:0,miss:new Set(),score:[0,0]};
+ if(r.pos===8)return `<div class="result ok"><b>初回正解</b><p>話題の切り替え　${r.score[0]} / 8<br>否定のかかる対象　${r.score[1]} / 8</p></div>${btn('contrastReset','順を替えて再挑戦','outline')}`;
+ const k=r.order[r.pos],card=t.examples[8+k],i=Math.floor(k/2),j=3-i;
+ const title=`<p><b>場面　${r.pos+1} / 8</b>　`;
+ if(r.step===2)return title+'調査メモ</p>'+`<div class="result ok"><b>${card.ja}</b><p>${k%2?'miš は amma より前。初めの話題「'+contrastNames[i]+'」が不明瞭で、後半は肯定です。':'後半の fa-miš が手がかり。「'+contrastNames[j]+'」の明瞭さを否定しています。'}</p></div>
+ ${examples([card])}<details class="detail"><summary>同じ内容を短い二文で聞く</summary>${examples([t.examples[k],t.examples[2*j+1-k%2]])}</details>${btn('contrastNext',r.pos===7?'結果を見る':'次の場面へ')}`;
+ const hint=r.step?'miš は amma の前にありましたか、後にありましたか？':'amma のすぐ後の名詞だけを拾ってみましょう。';
+ return title+(r.step?'不明瞭なのはどちらですか？':'amma の後、何の話に移りましたか？')+`</p>
+ <div class="line">${pacePlay(card.lat,'協力者の説明を聞く')}</div>
+ <div class="choices">${contrastNames.map((v,h)=>r.step&&h!==i&&h!==j?'':btn('contrastPick',v,'choice',`data-i="${h}" ${r.miss.has(h)?'disabled':''}`)).join('')}</div>
+ ${r.miss.size?`<p class="error">${hint}</p>`:''}
+ <details class="detail"><summary>文字で確認</summary>${examples([card])}</details>`
+}
+function contrastAction(action,h){
+ const t=sounds[idx],r=attempt?.contrast;
+ if(page!=='sounds'||t?.fieldFocus!=='contrast'||!r)return;
+ if(action==='contrastMaterial'&&Number.isInteger(h)&&contrastNames[h]){
+  stop();attempt.material=h;const box=$('#contrastPair');box.innerHTML=contrastPair(t);$('[aria-pressed="true"]',box)?.focus({preventScroll:true});return
+ }
+ if(r.pos===8){if(action!=='contrastReset')return;delete attempt.contrast}
+ else{
+  const k=r.order[r.pos],i=Math.floor(k/2),j=3-i;
+  if(action==='contrastPick'&&r.step<2&&Number.isInteger(h)&&contrastNames[h]&&(!r.step||[i,j].includes(h))){
+   if(h!==(r.step&&k%2?i:j))r.miss.add(h);
+   else{if(!r.miss.size)r.score[r.step]++;r.step++;r.miss.clear()}
+  }else if(action==='contrastNext'&&r.step===2){r.pos++;r.step=0}
+  else return
+ }
+ stop();const el=$('#contrastTask');el.innerHTML=contrastTurn(t);
+ $(r.step===2?'[data-act="contrastNext"]':'button:not(:disabled)',el)?.focus({preventScroll:true});
+ el.scrollIntoView({block:el.getBoundingClientRect?.().height>window.innerHeight?'start':'nearest'})
+}
+
+
+const clarityTopics=['録音の状態','違いの知覚','意味','訳'];
+const clarityNotes=[
+ ['音が弱く聞こえる','音がはっきりしない'],
+ ['違いは聞き取れなかった','判断はまだ保留している'],
+ ['自分には意味がわかる','意味について質問がある'],
+ ['訳について提案がある','訳について質問がある'],
+ ['この一組を一度だけ再生する','再生せず、お礼を言って終える']
+];
+const clarityWhy=[
+ 'ḍaʕīf は「弱い」。音量の数値や機材の故障まではわかりません。',
+ 'miš wāḍiḥ は「はっきりしない」。音量を上げれば解決するかは未確認です。',
+ 'sāmiʕ は男性話者の形。今回の聞き取りを記録し、音韻対立の判断は残しておきます。',
+ 'samʕa は女性話者の形。「わからない」なら miš ʕarfa。ここでは farʔ「違い」が聞こえなかったと答えています。',
+ 'bin-nisbā li で自分の立場を示しています。ほかの人の理解度はわかりません。',
+ 'lil-maʕna で話題を意味に絞り、suʔāl「質問」と続けました。',
+ 'lit-targama で話題を訳に絞り、iqtirāḥ「提案」と続けました。',
+ 'suʔāl だけでは何についての質問かわかりません。冒頭の lit-targama が決め手です。',
+ '提案に対する了解です。今回尋ねた一組だけを、もう一度聞きます。',
+ '「今はやめておく」という返事です。ここで終了し、再開するときは改めて意向を確認します。'
+];
+function clarityLesson(t){
+ const a=t.examples;
+ return `<h3>音を説明する二つの言い方</h3>${examples(a.slice(0,2))}
+ <p>ṣ と ḍ は、s と d を作るときより舌の奥を後ろに引きます。ḍaʕīf の途中の ʕ は声を保ち、farʔ の最後の ʔ は声門で切ります。ㇳ と ㇷ は子音だけです。</p>
+ <p>カイロ口語の合成音声では強調音を近似しています。舌の位置は調音の説明と照らし合わせてください。</p>
+ <details class="detail"><summary>録音・意味・訳を指して尋ねる</summary>
+ <p>同じ資料を見ながら、欄を一つ指して「こちらのほうは？」と尋ねる練習です。bin-nisba の n、lit-tasgīl と lit-targama の t は定冠詞の l が次の子音に同化して重なります。lil-maʕna は m の前に l が残ります。</p>${examples(a.slice(13))}
+ <p>一度話題が決まれば「音がはっきりしません」だけでも通じます。続けて「違いが聞こえません」と比べましょう。</p>${examples([a[12],a[2],a[3]])}</details>
+ <div class="earTask"><h3>聞いて書く調査ノート</h3>
+ <p>八つの返答を一つずつ聞き、記入する欄とメモを選びます。最後の二場面では、返事に合わせて次の行動を決めます。ノビーン語の録音は再生されません。</p>
+ <div id="clarityTask" aria-live="polite">${clarityTurn(t)}</div></div>
+ <details class="detail"><summary>語形と発音の出典</summary>
+ <p>Hinds &amp; Badawi, <i>A Dictionary of Egyptian Arabic</i>（1986）pp. 437, 601, 859 の bin-nisba li- と一人称の bin-nisbā li、pp. 522, 944 の ḍaʕīf と wāḍiḥ を参照。翻字は教材の表記に統一しました。会話は調査場面を想定した作例です。</p>
+ <p>${ext('https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/031.html','エジプトのアラビア語・定冠詞の同化')} ／ ${ext('https://www.coelang.tufs.ac.jp/mt/ar/pmod2/1-8-3/1.html','アラビア語の強勢音の調音')}</p></details>
+ <div class="line">${link('sounds/24','聞いた後の返事','textbtn')}${link('sounds/27','考える時間を取る','textbtn')}${link('grammar/178','録音・意味・訳を話題にする','textbtn')}${link('grammar/187','それなら、もう一度？','textbtn')}${link('sounds/29','写真と筆跡の対照','textbtn')}</div>`
+}
+function clarityRound(r){
+ const k=r.list[r.at],group=k>=8?4:Math.floor(k/2);
+ const first=group<4&&r.step===0,notes=clarityNotes[group],key=group===1?0:k%2;
+ return {k,group,first,done:r.step===(group<4?2:1),note:notes[key],answer:first?group:key,options:first?clarityTopics:notes}
+}
+function clarityTurn(t){
+ const r=attempt.clarity??={list:[...mix([0,1,2,3,4,5,6,7]),...mix([8,9])],at:0,step:0,miss:new Set(),order:mix([0,1]),score:[0,0,0]};
+ if(r.at===10)return `<div class="result ok"><b>初回正解</b><p>記入欄　${r.score[0]} / 8<br>メモ　${r.score[1]} / 8<br>再生の判断　${r.score[2]} / 2</p></div>${btn('clarityReset','順を替えて再挑戦','outline')}`;
+ const {k,group,first,done,note,options}=clarityRound(r),a=t.examples,replay=k>=8,card=a[replay?k+1:k];
+ const title=replay?`<p><b>再生の判断　${r.at-7} / 2</b></p><p>宮川先生が「この一組をもう一度聞きますか」と提案しました。</p>${examples([a[8]])}`:`<p><b>返答　${r.at+1} / 8</b>　${done?clarityTopics[group]:first?'どの欄に記入しますか？':clarityTopics[group]+'の欄に何と書きますか？'}</p>`;
+ if(done)return title+`<div class="result ok"><b>${note}</b><p>${clarityWhy[k]}</p></div>${examples([card])}${k===9?'<p class="waitSpeaker">宮川先生</p>'+examples([a[11]]):''}${btn('clarityNext',r.at===9?'結果を見る':r.at===7?'再生の判断へ':'次の場面へ')}`;
+ const order=first?[0,1,2,3]:r.order;
+ const hint=replay?'aywa と laʔ のどちらで始まりましたか？':first?'音そのもの、聞く人、意味、訳のどれについて話していますか？':'文末の語に注目してもう一度聞きましょう。';
+ return title+`<div class="line">${pacePlay(card.lat,'返答を聞く')}</div>
+ <div class="choices">${order.map(i=>btn('clarityPick',options[i],'choice',`data-i="${i}" ${r.miss.has(i)?'disabled':''}`)).join('')}</div>
+ ${r.miss.size?`<p class="error">${hint}</p>`:''}<details class="detail"><summary>文字で確認</summary>${examples([card])}</details>`
+}
+function clarityAction(action,i){
+ const t=sounds[idx],r=attempt?.clarity;
+ if(page!=='sounds'||t?.fieldFocus!=='clarity'||!r)return;
+ if(r.at===10){if(action!=='clarityReset')return;delete attempt.clarity}
+ else{
+  const q=clarityRound(r);
+  if(action==='clarityPick'&&!q.done&&Number.isInteger(i)&&q.options[i]&&!r.miss.has(i)){
+   if(i!==q.answer)r.miss.add(i);
+   else{if(!r.miss.size)r.score[q.k>=8?2:r.step]++;r.step++;r.miss.clear()}
+  }else if(action==='clarityNext'&&q.done){r.at++;r.step=0;r.order=mix([0,1])}
+  else return
+ }
+ stop();const el=$('#clarityTask');el.innerHTML=clarityTurn(t);
+ $(r.at<10&&clarityRound(r).done?'[data-act="clarityNext"]':'button:not(:disabled)',el)?.focus({preventScroll:true});
+ el.scrollIntoView({block:el.getBoundingClientRect?.().height>window.innerHeight?'start':'nearest'})
+}
+
+
+const easeNotes=[
+ ['考える時間がほしい','afakkar は「私が考える」。速さを変える依頼はせず、話し始めるまで待ちます。'],
+ ['判断がつかない','ʕārif / ʕarfa を miš で否定。答えは保留のままです。同じだったとは記録しません。'],
+ ['違いを聞き取れない','sāmiʕ / samʕa は聞こえ方の報告です。この一組についての返答をそのまま記し、音韻対立の有無は保留します。'],
+ ['答えを控えたい','ʕāyiz / ʕayza の後の agāwib は「私が答える」。理由は聞かず、辞退としてここで終了します。']
+];
+const easeClips=[[2,1,0],[3,1,0],[5,2,0],[5,3,1],[9,1,1],[12,1,1]];
+function easeLesson(t){
+ const a=t.examples;
+ return `<h3>「ゆっくり」を二つに分ける</h3>
+ <p>ここで聞くのは、ノビーン語の調査中に交わすカイロ口語の合成音声です。調査対象のノビーン語の音声や判断は含みません。</p>
+ <div class="earTask"><h3>同じ相手に言い分ける</h3><div id="easePair" aria-live="polite">${easePair(t)}</div></div>
+ <div class="earTask"><h3>返事を聞いて、調査票に残す</h3>
+ <p>八つの独立した場面です。相手の返事を聞いてメモを選び、次に宮川先生の一言を選びます。最後に六つの単語で ʔ と ʕ を聞き分けます。</p>
+ <div id="easeTask" aria-live="polite">${easeTurn(t)}</div></div>
+ <details class="detail"><summary>「差なし」と「保留」を分ける理由</summary>
+ ${examples([a[9],a[11],a[13]])}
+ <p>三つとも否定の miš で始まります。続く語で、判断・聞こえ方・答える意思のどれについて話しているかを聞き取ります。沈黙だけでは、この三つのどれかは決められません。</p>
+ <p>次の一言は、差がなくてもよいことを伝える例です。先に候補を示したくないときは、お礼だけで終えても構いません。</p>${examples([a[5]])}</details>
+ <details class="detail"><summary>ʔ は声を切る。ʕ は声を保つ</summary>
+ <p>waʔtak は wa の直後で声門を閉じ、母音を挟まず t へ。farʔ は最後で声を切ります。ʕādi は咽頭を軽く狭め、声を保ったまま長い ā に入ります。上付き記号は発音の手がかりです。</p>
+ ${examples([a[2],a[5]])}
+ <p>女性一人に説明の仕方を任せるときは、動詞末の i と所有の -ik を一緒に思い出します。</p>${examples([a[4]])}</details>
+ <details class="detail"><summary>発音と語形の出典</summary>
+ <p>Hinds &amp; Badawi, <i>A Dictionary of Egyptian Arabic</i>（1986）p. 357 の bi-raḥt-ak と bir-raaḥa を教材の綴りに統一。pp. 10, 180, 608, 666, 950 の ḫud / ḫudi、gāwib、ʕādi、fakkar、waʔt も参照。ʕādi の基本義は「普通の」。ここでは相手を安心させる場面に合わせて訳しました。</p>
+ <p>${ext('https://www.coelang.tufs.ac.jp/mt/ar/pmod2/1-8-1/1.html','子音一覧')} ／ ${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/026.html','女性形の作り方')} ／ ${ext('https://coelang.tufs.ac.jp/mt/ar-eg/dmod/class/en_14_p.html','会話例の 9arfa')}。場面と返答の組み合わせは練習用です。</p></details>
+ <div class="line">${link('sounds/26','同じ速さでもう一度','textbtn')}${link('sounds/28','録音と聞こえ方','textbtn')}${link('grammar/177','答え方を相手にゆだねる','textbtn')}${link('sounds/2','ʔ と ʕ の復習','textbtn')}</div>`
+}
+function easePair(t){
+ const who=attempt.easeWho??=0,a=t.examples;
+ return `<div class="line">${['男性一人','女性一人'].map((v,i)=>btn('easeWho',v,i===who?'primary':'outline',`data-i="${i}" aria-pressed="${i===who}"`)).join('')}</div>
+ <p class="waitSpeaker">聞き取れないので、話す速さを落としてほしい</p>${examples([a[who]])}
+ <p>bir-rāḥa は r が重なり、ā を伸ばします。</p>
+ <p class="waitSpeaker">相手が考えているので、急がなくてよいと伝える</p>${examples([a[2+who]])}
+ <p>bi-raḥt${who?'ik':'ak'} は r が一つで a は短く、ḥ から直接 t へ。${who?'ḫudi の i と二つの -ik':'ḫud の語末 d と二つの -ak'} に注目しましょう。話す速度は相手に任せます。</p>`
+}
+function easeStart(){
+ return {orders:Array.from({length:8},()=>mix([0,1,2,3])),list:[...mix([0,1,2,3,4,5,6,7]),...mix([8,9,10,11,12,13])],at:0,step:0,miss:new Set(),score:[0,0,0]}
+}
+function easeRound(t,r){
+ const k=r.list[r.at],a=t.examples;
+ if(k===undefined)return null;
+ if(k>=8){
+  const [line,pos,key]=easeClips[k-8],w=wordParts(a[line])[pos];
+  return {lat:w.lat,card:{ar:w.ar,lat:w.lat,wg:[w.gloss],ja:w.gloss},key,opts:['ʔ　声門で切る','ʕ　声を保つ'],hint:'上付きの記号がどこに来るか、文字でも確かめましょう。'}
+ }
+ const who=k%2,n=Math.floor(k/2),card=a[n===0?8:7+2*n+who];
+ return {who,n,card,lat:card.lat,key:r.step?r.orders[r.at].indexOf(n===0?who:2):n,opts:r.step?['男性に時間をゆだねる','女性に時間をゆだねる','お礼を言って終了','少しゆっくりと頼む']:easeNotes.map(e=>e[0]),hint:r.step?'考える時間を求められたときだけ、相手に合わせて時間をゆだねます。':'miš の後の語、または mumkin の後の動詞が手がかりです。'}
+}
+function easeTurn(t){
+ const r=attempt.ease??=easeStart(),s=easeRound(t,r),a=t.examples;
+ if(!s)return `<div class="result ok"><b>初回正解</b><p>返答の記録　${r.score[0]} / 8<br>次の一言　${r.score[1]} / 8<br>ʔ と ʕ　${r.score[2]} / 6</p></div>${btn('easeReset','順を替えて再挑戦','outline')}`;
+ const word=r.at>=8,done=r.step===(word?1:2);
+ const title=word?`<p><b>一語　${r.at-7} / 6</b>　どちらの子音ですか？</p>`:`<p><b>場面　${r.at+1} / 8</b>　${s.who?'女性':'男性'}一人に「何に気づきましたか」と尋ねました。</p>`;
+ const next=btn('easeNext',r.at===13?'結果を見る':r.at===7?'一語の聞き分けへ':word?'次の語へ':'次の場面へ');
+ if(done){
+  if(word)return title+`<div class="result ok">${s.opts[s.key]}</div><p>元の文で確認</p>${examples([a[easeClips[r.list[r.at]-8][0]]])}`+next;
+  return title+`<div class="result ok"><b>${easeNotes[s.n][0]}</b><p>${easeNotes[s.n][1]}</p></div><p class="waitSpeaker">協力者</p>${examples([s.card])}<p class="waitSpeaker">宮川先生</p>${examples([a[s.n===0?2+s.who:15]])}`+next
+ }
+ const pick=(i,label)=>btn('easePick',label,'choice',`data-i="${i}" ${r.miss.has(i)?'disabled':''}`);
+ const hint=r.miss.size?`<p class="error">${s.hint}</p>`:'';
+ if(!word&&r.step===1){
+  const ids=r.orders[r.at].map(i=>[2,3,15,s.who][i]);
+  return title+`<p>メモ　<b>${easeNotes[s.n][0]}</b></p><p>${s.n===0?'この相手に、考える時間を取ってよいと伝えましょう。':'ここではお礼だけ伝えて、質問を終えましょう。'}</p>
+  <div class="rowClips">${ids.map((id,i)=>`<div>${pacePlay(a[id].lat,'候補 '+(i+1))}${pick(i,(i+1)+' を選ぶ')}</div>`).join('')}</div>${hint}<details class="detail"><summary>候補を文字で確認</summary>${examples(ids.map(i=>a[i]))}</details>`
+ }
+ return title+(word?'':`<details class="detail"><summary>質問を聞く</summary>${examples([a[6+s.who]])}</details>`)+`<div class="line">${pacePlay(s.lat,word?'一語を聞く':'返事を聞く')}</div><div class="choices">${s.opts.map((v,i)=>pick(i,v)).join('')}</div>${hint}<details class="detail"><summary>文字で確認</summary>${examples([s.card])}</details>`
+}
+function easeAction(action,i){
+ const t=sounds[idx],r=attempt?.ease;
+ if(page!=='sounds'||t?.fieldFocus!=='ease'||!r)return;
+ if(action==='easeWho'&&[0,1].includes(i)){
+  stop();attempt.easeWho=i;const box=$('#easePair');box.innerHTML=easePair(t);$('[aria-pressed="true"]',box)?.focus({preventScroll:true});return
+ }
+ const s=easeRound(t,r),limit=r.at>=8?1:2;
+ if(action==='easePick'&&s&&r.step<limit&&Number.isInteger(i)&&i>=0&&i<s.opts.length){
+  if(i!==s.key)r.miss.add(i);
+  else{if(!r.miss.size)r.score[r.at>=8?2:r.step]++;r.step++;r.miss.clear()}
+ }else if(action==='easeNext'&&s&&r.step===limit){r.step=0;r.at++}
+ else if(action==='easeReset'&&!s)delete attempt.ease;
+ else return;
+ stop();const el=$('#easeTask');el.innerHTML=easeTurn(t);
+ $(r.step===limit?'[data-act="easeNext"]':'button:not(:disabled)',el)?.focus({preventScroll:true});
+ el.scrollIntoView({block:el.getBoundingClientRect?.().height>window.innerHeight?'start':'nearest'})
+}
+
+
+const paceCues=[
+ [0,0,'h','anhi の n から息を軽く通して hi へ。次の語の ḥ と違い、咽頭を狭めません。'],
+ [0,1,'ḥ','ḥitta は咽頭を軽く狭めて始めます。途中の ㇳ は閉鎖を保ち、母音を足さずに ta へ。'],
+ [1,1,'ḫ','āḫir は長い ā の後で、舌の奥と口蓋垂の付近に摩擦を作ります。'],
+ [2,1,'l','awwil の上付き L の ㇽ は舌先を上の歯茎につけ、側面から息を流して終えます。'],
+ [1,1,'r','āḫir の ㇽ は舌先を軽く弾くか震わせます。「ル」と伸ばさず、ここで止めます。'],
+ [6,5,'f','tuʔaf は tu の直後で声を切り、最後は上の歯と下唇の間で息を通します。ㇷ にウを足しません。']
+];
+const paceGoals=[
+ ['同じ速さで（前置詞句）・男性に','tiʔulha の l から h に直結します。bi-nafs is-surʕa は同じ速さを指定します。'],
+ ['同じ速さで（前置詞句）・女性に','tiʔulīha の ī に注目。女性一人に頼んでいます。最後の -ha はどちらの相手でも「その文を」です。'],
+ ['少しゆっくり','bir-rāḥa šuwayya は聞き取り用に速さを落としてもらう依頼です。別の試行として記録します。'],
+ ['途中で止まらずに','tuʔaf は「あなたが止まる」。間を置かないよう頼んでも、速さはまだ指定していません。'],
+ ['訳を付けずに','min ġēr に名詞 targama が直結しています。訳を省く依頼です。'],
+ ['速さを変えずに（節）・男性に','min ġēr ma の後の tiġayyar は「あなたが変える」。目的語は is-surʕa。bi-nafs is-surʕa と同じ条件を動詞で伝えました。']
+];
+function paceLesson(t){
+ const a=t.examples;
+ return `<h3>語末の指摘から、文の再発話へ</h3>
+ <p>練習の音声はすべて調査に使うカイロ口語です。協力者がノビーン語で言い直す文は、ご本人の発話を待つ箇所です。</p>
+ <p class="waitSpeaker">宮川先生　どこが長く聞こえたか尋ねる</p>${examples([a[0]])}
+ <p class="waitSpeaker">協力者　位置を答える</p>${examples([a[1]])}
+ <p>ここで分かったのは語末という位置まで。どの母音や子音かは保留し、先ほどの自然な発話と同じ速さで文全体をお願いします。</p>
+ <div class="earTask"><h3>依頼する相手を選ぶ</h3><div id="paceTalk" aria-live="polite">${paceTalk(t)}</div></div>
+ <div class="earTask"><h3>耳で確かめる　子音と依頼</h3>
+ <p>前半は一語、後半は依頼の全文を再生できます。後半では、同じ意味でも前置詞句で頼んだか、動詞を含む節で頼んだかを聞き分けます。</p>
+ <div id="paceTask" aria-live="polite">${paceTurn(t)}</div></div>
+ <details class="detail"><summary>同じ速さを二通りの言い方で</summary>
+ ${examples([a[3],a[8]])}
+ <p>まず bi-nafs「同じ〜で」を覚え、次に min ġēr ma「〜せずに」から動詞を続けます。ma に否定の -š は呼応しません。</p></details>
+ <details class="detail"><summary>間・翻訳・速さのどれを変える？</summary>
+ ${examples([a[6],a[7],a[5]])}
+ <p>tuʔaf のときは途中の間、targama のときは訳の有無、bir-rāḥa のときは速さを記録します。教材の「ゆっくり」ボタンは自習用です。</p></details>
+ <details class="detail"><summary>辞書と大学教材で確かめる</summary>
+ <p>Hinds &amp; Badawi, <i>A Dictionary of Egyptian Arabic</i>（1986）p. 635 の min ġēr、min ġēr ma、ġayyar、p. 952 の wiʔif。複数ある未完了形のうち、同頁の二人称の用例に合わせて tuʔaf を採用しました。</p>
+ <p>${ext('https://www.coelang.tufs.ac.jp/mt/ar/pmod2/1-8-1/1.html','エジプトアラビア語の子音一覧')} ／ ${ext('https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/074.html','「できる」と依頼の表現')}。同大学の表で χ と示される音は、この教材の翻字では ḫ です。会話は練習用の作例です。</p></details>
+ <div class="line">${link('sounds/27','ご自分のペースで','textbtn')}${link('sounds/25','語の位置を聞き取る','textbtn')}${link('grammar/176','「〜せずに」を組み立てる','textbtn')}${link('sounds/21','聞き手と語尾','textbtn')}</div>`
+}
+function pacePlay(lat,label){
+ return [false,true].map(slow=>btn('play',ic(slow?'turtle':'speaker',17)+(slow?'ゆっくり':label),'soft voice',`data-lat="${esc(lat)}" data-rate="${slow?0.68:1}" aria-label="${label}${slow?'・ゆっくり':''}"`)).join('')
+}
+function paceTalk(t){
+ const a=t.examples,p=attempt.paceTalk??={who:0,reply:Math.floor(Math.random()*2),pick:null};
+ const done=p.pick!==null;
+ return `<div class="line">${['男性一人','女性一人'].map((label,i)=>btn('paceWho',label,i===p.who?'primary':'outline',`data-i="${i}" aria-pressed="${i===p.who}"`)).join('')}</div>
+ ${examples([a[3+p.who]])}
+ <p class="waitSpeaker">協力者の返事を聞く</p><div class="line">${pacePlay(a[9+p.reply].lat,'返事を聞く')}</div>
+ ${done?`<div class="result ${p.pick===p.reply?'ok':'no'}"><b>${p.pick===p.reply?'正解':'もう一度確認しましょう'}</b><p>${p.reply?'今は難しいとのこと。ここで終えてお礼を言います。':'引き受けてくれました。ここで話すのをやめ、ノビーン語の文を待ちます。'}</p></div>
+ ${examples([a[9+p.reply]])}${p.reply?'<p class="waitSpeaker">宮川先生</p>'+examples([a[11]]):'<p>調査票には「同じ速さで依頼」と書き、実際の速さや母音の長さの欄は測定まで空けます。</p>'}
+ ${btn('paceOther','もう一つの返事を聞く','outline')}`:
+ `<div class="choices">${['発話を待つ','お礼を言って終える'].map((v,i)=>btn('paceRespond',v,'choice',`data-i="${i}"`)).join('')}</div><details class="detail"><summary>返事を文字で確認</summary>${examples([a[9+p.reply]])}</details>`}`
+}
+function paceTurn(t){
+ const r=attempt.pace??={list:[...mix([0,1,2,3,4,5]),...mix([6,7,8,9,10,11])],at:0,miss:new Set(),score:[0,0],done:false};
+ if(r.at===12)return `<div class="result ok"><b>初回正解</b><p>子音　${r.score[0]} / 6　依頼　${r.score[1]} / 6</p></div>${btn('paceReset','順を替えて再挑戦','outline')}`;
+ const k=r.list[r.at],c=paceCues[k],x=t.examples[c?c[0]:k-3],lat=c?wordParts(x)[c[1]].lat:x.lat;
+ const q=k<3?'h・ḥ・ḫ のどれが聞こえますか？':k<6?'語末に聞こえる子音は？':'どの表現で頼みましたか？';
+ const choices=k<3?[0,1,2]:k<6?[3,4,5]:[6,7,8,9,10,11];
+ return `<p><b>${r.at+1} / 12</b>　${q}</p><div class="line">${pacePlay(lat,c?'一語を聞く':'依頼を聞く')}</div>
+ ${r.done?`<div class="result ok"><b>${c?c[2]:paceGoals[k-6][0]}</b><p>${c?c[3]:paceGoals[k-6][1]}</p></div>${examples([x])}${btn('paceNext',r.at===11?'結果を見る':'次へ')}`:
+ `<div class="choices">${choices.map(i=>btn('pacePick',c?paceCues[i][2]:paceGoals[i-6][0],'choice',`data-i="${i}" ${r.miss.has(i)?'disabled':''}`)).join('')}</div>
+ ${r.miss.size?`<p class="error">${c?c[3]:'tiʔulha と tiʔulīha を区別してから、後半に ma と動詞が続くか聞き直しましょう。'}</p>`:''}
+ <details class="detail"><summary>文を見て確認</summary>${examples([x])}</details>`}`
+}
+function paceAction(action,i){
+ const t=sounds[idx],r=attempt?.pace,p=attempt?.paceTalk;
+ if(page!=='sounds'||t?.fieldFocus!=='pace'||!r||!p)return;
+ let talk=true;
+ if(action==='paceWho'&&[0,1].includes(i))p.who=i;
+ else if(action==='paceRespond'&&p.pick===null&&[0,1].includes(i))p.pick=i;
+ else if(action==='paceOther'&&p.pick!==null){p.reply=1-p.reply;p.pick=null}
+ else{
+  talk=false;
+  const k=r.list[r.at];
+  if(action==='pacePick'&&!r.done&&Number.isInteger(i)&&i>=0&&i<12&&k!=null&&Math.min(2,Math.floor(i/3))===Math.min(2,Math.floor(k/3))){
+   if(k!==i)r.miss.add(i);
+   else{r.done=true;if(!r.miss.size)r.score[Number(k>=6)]++}
+  }else if(action==='paceNext'&&r.done){r.at++;r.done=false;r.miss.clear()}
+  else if(action==='paceReset'&&r.at===12)delete attempt.pace;
+  else return
+ }
+ stop();const el=$(talk?'#paceTalk':'#paceTask');el.innerHTML=talk?paceTalk(t):paceTurn(t);
+ const focus=talk?(action==='paceWho'?'[aria-pressed="true"]':p.pick===null?'.line .voice':'[data-act="paceOther"]'):r.done?'[data-act="paceNext"]':'button:not(:disabled)';
+ $(focus,el)?.focus({preventScroll:true});el.scrollIntoView({block:'nearest'})
+}
+
+
+const whereParts=['語の最初','語の真ん中','語の最後','文全体','語全体','位置は未確認'];
+function whereLesson(t){
+ const a=t.examples;
+ return `<h3>文の番号と語の位置を分ける</h3>
+ <p>再生を了承してもらい、二つの文で比べる語も一緒に確認した場面です。A と B はノビーン語の録音を表す仮の記号です。聞こえるのは調査に使うカイロ口語の合成音声だけです。</p>
+ <div class="earTask"><h3>聞き取りメモを作る</h3>
+ <p>一つ目か二つ目かを聞いて録音を選び、続いてどの部分かを聞き取ります。12通りの場面はそれぞれ独立しています。</p>
+ <div id="whereTask" aria-live="polite">${whereTurn(t)}</div></div>
+ <details class="detail"><summary>再生順を表す二つの返事</summary>
+ <p>ここでは gumla「文」を指すので、どちらも女性形です。二番目という返事だけでは、長く聞こえたのが文全体か、語の一部かは分かりません。</p>${examples(a.slice(0,2))}</details>
+ <h3>「どの部分？」から始める</h3>${examples([a[2]])}
+ <p>anhi の h は軽く息を通します。ḥitta の ḥ は咽頭を狭め、ㇳ で舌をつけたまま次の ta へ。相手の返事を待ってから、必要なら該当箇所を一緒に指しましょう。</p>
+ <details class="detail"><summary>語の最初・真ん中・最後を聞き比べる</summary>
+ ${examples(a.slice(3,6))}
+ <p>awwil の ww は唇を丸めたまま保ちます。nuṣṣ は舌の奥を引いて ㇲ の摩擦を長めに。āḫir の ḫ はドイツ語 Bach の ch が手がかりです。語末の ㇽ は上付き L があれば l、なければ r。どちらにも「ル」の母音を足しません。</p></details>
+ <details class="detail"><summary>「その真ん中」と「その全部」の -ha</summary>
+ <p>直前に「語」が話題になっているとき、il-kilma を -ha で受けられます。nuṣṣ-a-ha は「その真ん中」。ここでの a は重子音と -ha の間をつなぐ短い母音です。</p>
+ ${examples([a[4],a[9]])}
+ <p>kull-a-ha は「その全部」。文も語も女性名詞なので、どちらを指すかは前の名詞で聞き分けます。</p>
+ ${examples(a.slice(6,8))}</details>
+ <details class="detail"><summary>判断を保留する返事と調査の記録</summary>${examples([a[8]])}
+ <p>ここでは「どの部分か分からない」という返事です。最初の比較は残し、位置は未確認と書いて終えます。どの例でも母音の持続時間やノビーン語の音韻的な長短は別途調べる項目です。</p></details>
+ <details class="detail"><summary>辞書と文法教材</summary><p>Hinds &amp; Badawi, <i>A Dictionary of Egyptian Arabic</i>（1986）pp. 11, 44, 190, 678, 866 で āḫir、awwil、ḥitta、fi、nuṣṣ を、p. 213 で kull-a-ha の用例を参照。${ext('https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/096.html','東京外国語大学「1番目、最後の、2番目」')}。発話の組み合わせとメモは練習用の作例です。</p></details>
+ <div class="line">${link('sounds/26','同じ速さでもう一度','textbtn')}${link('sounds/24','気づきを尋ねる','textbtn')}${link('grammar/175','語の位置を組み立てる','textbtn')}${link('talk/3','調査会話に戻る','textbtn')}</div>`
+}
+function whereStart(){
+ const parts=mix(whereParts.map((_,i)=>i));
+ const rounds=mix(parts.flatMap((part,i)=>[0,1].map(rank=>({
+  rank,part,order:i%2?['A','B']:['B','A']
+ }))));
+ return {rounds,at:0,step:0,score:[0,0],miss:new Set()}
+}
+function whereTurn(t){
+ const r=attempt.where??=whereStart(),s=r.rounds[r.at],a=t.examples;
+ if(!s)return `<div class="result ok"><b>初回正解</b><p>録音の特定　${r.score[0]} / 12<br>部分の特定　${r.score[1]} / 12</p></div>${btn('whereReset','順番を替えて再挑戦','outline')}`;
+ const {rank,part,order}=s,file=order[rank],reply=a[rank],area=a[part+3];
+ const title=`<p><b>${r.at+1} / 12</b>　再生順　① 文 ${order[0]}　② 文 ${order[1]}</p>`;
+ const pick=(i,label)=>btn(r.step?'wherePart':'whereHear',label,'choice',`data-i="${i}" ${r.miss.has(i)?'disabled':''}`);
+ const hear=x=>`<div class="line">${[false,true].map(slow=>btn('play',ic(slow?'turtle':'speaker',17)+(slow?'ゆっくり':'返事を聞く'),'soft voice',`data-lat="${esc(x.lat)}" data-rate="${slow?0.68:1}"`)).join('')}</div>`;
+ const reveal=x=>`<details class="detail"><summary>返事を文字で確認</summary>${examples([x])}</details>`;
+ const note=`${rank?'二':'一'}番目に聞いた文 ${file} のほうが少し長く聞こえた。`;
+ if(!r.step)return title+'<p>長く聞こえたのはどちらですか？</p>'+hear(reply)+
+ `<div class="choices">${pick(0,'文 A')}${pick(1,'文 B')}</div>${r.miss.size?'<p class="error">ūla は①、tānya は②。上の再生順と照らしてみましょう。</p>':''}${reveal(reply)}`;
+ if(r.step===1)return title+`<p>${note}</p><p class="waitSpeaker">宮川先生</p>${examples([a[2]])}
+ <p>協力者の答えをどう記録しますか？</p>${hear(area)}
+ <div class="choices">${whereParts.map((v,i)=>pick(i,v)).join('')}</div>
+ ${r.miss.size?'<p class="error">fi の後の位置、kullaha の前の名詞、miš の有無を聞き取ってみましょう。</p>':''}${reveal(area)}`;
+ return title+`<div class="result ok"><b>聞き取りメモ　文 ${file} ／ ${whereParts[part]}</b><p>${note}${part===5?'どの部分かは分からないとのこと。ここで終了。':part===3?'文全体についての判断。特定の語や母音については未確認。':part===4?'語全体についての判断。語内の位置や母音については未確認。':'語内の位置まで確認。母音か子音かは未確認。'}</p></div>
+ ${examples([reply,area])}${btn('whereNext',r.at===11?'結果を見る':'次の場面へ')}`
+}
+function whereAction(action,i){
+ const t=sounds[idx],r=attempt?.where;
+ if(page!=='sounds'||t?.fieldFocus!=='location'||!r)return;
+ const s=r.rounds[r.at];
+ if(s&&action===['whereHear','wherePart'][r.step]&&Number.isInteger(i)&&i>=0&&i<(r.step?6:2)){
+  if(r.step?i!==s.part:['A','B'][i]!==s.order[s.rank])r.miss.add(i);
+  else{if(!r.miss.size)r.score[r.step]++;r.step++;r.miss.clear()}
+ }else if(action==='whereNext'&&r.step===2){r.step=0;r.at++}
+ else if(action==='whereReset'&&!s)delete attempt.where;
+ else return;
+ stop();const el=$('#whereTask');el.innerHTML=whereTurn(t);
+ $(r.step===2?'[data-act="whereNext"]':r.step===1?'.line .voice':'button:not(:disabled)',el)?.focus({preventScroll:true});
+ el.scrollIntoView({block:el.getBoundingClientRect?.().height>window.innerHeight?'start':'nearest'})
+}
+
+
+const noticeCases=[
+ {label:'違いを感じる',goal:'どこに違いを感じたか、本人のことばで説明してもらう。',answer:9,why:'fīh farʔ で違いに触れました。まだ高さとも長さとも言っていません。'},
+ {label:'違いが聞こえない',goal:'この比較をここで終え、お礼を言う。',answer:10,why:'miš が否定するのは「違いが聞こえる」こと。この一組への返事だけを記し、音韻対立の有無は保留します。'},
+ {label:'音が不明瞭',goal:'音量や雑音を確かめた後、再び聞くか相談する。',answer:11,why:'wāḍiḥ は明瞭さの話。聞き取りにくさを「違いなし」に数えません。再生するのは相手が応じたときだけです。'},
+ {label:'判断を保留',goal:'答えを求めず、お礼を言って終える。',answer:10,why:'miš ʕārif は判断がつかないという返事。「同じ」「違う」のどちらにも振り分けません。'},
+ {label:'高さは同じ',goal:'追加確認に同意を得ました。まだ聞いていない長さだけを尋ねる。',answer:13,why:'nafs ṭabaʔit iṣ-ṣōt は知覚した高さについての報告です。長さは別の欄に記録します。'},
+ {label:'長さは同じ',goal:'追加確認に同意を得ました。まだ聞いていない高さだけを尋ねる。',answer:12,why:'nafs iṭ-ṭūl は長さについての報告です。声の高さが同じとは限りません。'}
+];
+function noticeLesson(t){
+ const a=t.examples;
+ return `<h3>比べる一組を選ぶ</h3>
+ <p>文 A と文 B から一つずつ選びます。番号は各文の反復順。選んだ番号は下の聞き取りメモに入ります。六通りの返事は互いに独立した想定です。</p>
+ <div id="noticePair">${noticePair()}</div>
+ <p class="waitSpeaker">宮川先生　再生を提案する</p>${examples([a[0]])}
+ <p class="waitSpeaker">二つを順に聞いた後　男性一人に</p>${examples([a[1]])}
+ <p>相手が話し始めるまで待ちます。比較したい箇所を指さしたり、先に高低や長短の候補を挙げたりせず、返答をそのまま書き留めましょう。</p>
+ <div class="earTask"><h3>返事を聞いて、次の一言を選ぶ</h3>
+ <p>同じ質問への六通りの返答を練習します。まず調査票に残す内容を選び、次に目的に合う音声を選んでください。</p>
+ <div id="noticeTask" aria-live="polite">${noticeTurn(t)}</div></div>
+ <h3>聞き手の性と、名詞の性を分ける</h3>
+ <p>女性一人に尋ねるときは、laḥiẓt の最後の ㇳ を ti に替えます。小さいズは上付きの ẓ に合わせ、舌の奥を引き、母音を足さずに次へ進みます。</p>
+ ${examples([a[2]])}
+ <p>次の二問は、本人が追加の比較に応じたときの例です。語尾を決めるのは「高さ」「長さ」に当たる名詞です。</p>
+ <p class="waitSpeaker">高さ　ṭabaʔa は女性名詞</p>${examples([a[12]])}
+ <p>ṭabaʔit の ʔ で声を一瞬切ります。hiyya hiyya は「同じ」。muḫtalif<b>a</b> の最後に a が聞こえます。</p>
+ <p class="waitSpeaker">長さ　ṭūl は男性名詞</p>${examples([a[13]])}
+ <p>ṭūl は ū を伸ばし、上付き L の ㇽ で止めます。muḫtalif の語末は f だけです。</p>
+ <details class="detail"><summary>返答例を調査票に転記する</summary>
+ ${examples([a[14]])}<p>ここでは二つの文を指しているので、it-tānya は二番目に再生した文。再生順が B、A なら「A のほうが少し長く聞こえた」と記します。対象母音だけの長さを指したかは未確認です。</p>
+ <p>知覚判断の欄には本人の表現を残します。持続時間（ms）と基本周波数（Hz）は、別途測った値だけを記入します。声調の分析は、この返答一つからは決められません。</p></details>
+ <details class="detail"><summary>辞書と調査法の資料</summary>
+ <p>Hinds &amp; Badawi, <i>A Dictionary of Egyptian Arabic</i>（1986）p. 782 の lāḥiẓ と活用例 laḥiẓt、pp. 531–532 の ṭabaʔa（声域・調子）、p. 551 の ṭūl、p. 262 の muḫtalif。ここでは ṭabaʔit iṣ-ṣōt を聞こえの高さについて尋ねる表現として使います。</p>
+ <p>${ext('https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/002.html','主語と述語の一致')} ／ ${ext('https://www.coelang.tufs.ac.jp/mt/ar-eg/gmod/contents/explanation/054.html','過去形の人称語尾')} ／ ${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/057.html','能動分詞')}</p>
+ <p>${ext('https://people.umass.edu/scable/LING748-FA23/Materials/LING748-ElicitationAdvice.pdf','Seth Cable・マサチューセッツ大学の聞き取り調査教材')}。録音番号、返答と質問の組み合わせは練習用の作例です。</p></details>
+ <div class="line">${link('sounds/25','再生順と語の位置','textbtn')}${link('sounds/23','六発話の調査票','textbtn')}${link('sounds/28','録音と聞こえ方','textbtn')}${link('grammar/163','違いの尋ね方','textbtn')}${link('grammar/174','同じ長さと高さ','textbtn')}${link('talk/3','会話で練習','textbtn')}</div>`
+}
+function noticePair(){
+ const p=attempt.noticePair??=[0,3];
+ return ['A','B'].map((name,j)=>`<div class="repPicks">${[0,1,2].map(i=>{
+  const k=3*j+i;
+  return btn('noticePair',name+(i+1),p[j]===k?'primary':'outline',`data-i="${k}" aria-pressed="${p[j]===k}"`)
+ }).join('')}</div>`).join('')+`<p aria-live="polite">選択中の一組　<b>A${p[0]+1}・B${p[1]-2}</b></p>`
+}
+function noticeStart(){
+ const rounds=mix(noticeCases.map(({answer},k)=>({
+  k,notes:mix(k<3?[0,1,2,3]:[1,3,4,5]),
+  options:mix([answer,...mix([9,10,11,12,13].filter(v=>v!==answer)).slice(0,2)])
+ })));
+ return {rounds,at:0,step:0,score:[0,0],miss:new Set()}
+}
+function noticeTurn(t){
+ const r=attempt.notice??=noticeStart(),s=r.rounds[r.at],a=t.examples;
+ if(!s)return `<div class="result ok"><b>初回正解</b><p>返事の記録　${r.score[0]} / 6<br>次の一言　${r.score[1]} / 6</p></div>${btn('noticeReset','順番を替えて再挑戦','outline')}`;
+ const {k,notes,options}=s,c=noticeCases[k],reply=a[k+3];
+ const pair=attempt.noticePair;
+ const title=`<p>文 A${pair[0]+1}・文 B${pair[1]-2}　<b>${r.at+1} / 6　${['何と記録しますか？','次の一言は？','聞き取りメモ'][r.step]}</b></p>`;
+ const play=(x,label)=>[false,true].map(slow=>btn('play',ic(slow?'turtle':'speaker',17)+(slow?'ゆっくり':label),'soft voice',`data-lat="${esc(x.lat)}" data-rate="${slow?0.68:1}" aria-label="${label}${slow?'をゆっくり再生':'を再生'}"`)).join('');
+ const pick=(i,label)=>btn(r.step?'noticeSay':'noticeHear',label,'choice',`data-i="${i}" ${r.miss.has(i)?'disabled':''}`);
+ if(r.step===0)return title+`<div class="line">${play(reply,'返事を聞く')}</div>
+ <div class="choices">${notes.map((v,i)=>pick(i,noticeCases[v].label)).join('')}</div>
+ ${r.miss.size?'<p class="error">miš の後ろの語や、nafs の後ろの名詞に注意しましょう。</p>':''}
+ <details class="detail"><summary>文字で確認する</summary>${examples([reply])}</details>`;
+ if(r.step===1)return title+`<p><b>${c.label}</b>　${c.goal}</p>
+ <div class="rowClips">${options.map((v,i)=>`<div>${play(a[v],'候補 '+(i+1))}${pick(i,(i+1)+' を選ぶ')}</div>`).join('')}</div>
+ ${r.miss.size?`<p class="error">${c.why}</p>`:''}
+ <details class="detail"><summary>候補を文字で比べる</summary>${examples(options.map(v=>a[v]))}</details>`;
+ return title+`<div class="result ok"><b>${c.label}</b><p>${c.why}</p></div>
+ <p class="waitSpeaker">協力者</p>${examples([reply])}<p class="waitSpeaker">宮川先生</p>${examples([a[c.answer]])}
+ ${btn('noticeNext',r.at===5?'結果を見る':'別の返答を聞く')}`
+}
+function noticeAction(action,i){
+ const t=sounds[idx],r=attempt?.notice;
+ if(page!=='sounds'||t?.fieldFocus!=='noticing'||!r)return;
+ if(action==='noticePair'&&Number.isInteger(i)&&i>=0&&i<6){
+  attempt.noticePair[Math.floor(i/3)]=i;
+  const el=$('#noticePair');el.innerHTML=noticePair();
+  $('#noticeTask').innerHTML=noticeTurn(t);
+  $('button[data-i="'+i+'"]',el)?.focus({preventScroll:true});return
+ }
+ const s=r.rounds[r.at];
+ if(s&&action===['noticeHear','noticeSay'][r.step]&&Number.isInteger(i)&&i>=0&&i<(r.step?3:4)){
+  if(r.step?s.options[i]!==noticeCases[s.k].answer:s.notes[i]!==s.k)r.miss.add(i);
+  else{if(!r.miss.size)r.score[r.step]++;r.step++;r.miss.clear()}
+ }else if(action==='noticeNext'&&r.step===2){r.at++;r.step=0}
+ else if(action==='noticeReset'&&!s)delete attempt.notice;
+ else return;
+ stop();const el=$('#noticeTask');el.innerHTML=noticeTurn(t);
+ $(r.step===2?'[data-act="noticeNext"]':'button:not(:disabled)',el)?.focus({preventScroll:true});
+ el.scrollIntoView({block:el.getBoundingClientRect?.().height>window.innerHeight?'start':'nearest'})
+}
+
+function repLesson(t){
+ const a=t.examples;
+ return `<h3>語を替えて、回数と速さを相談する</h3>
+ <p>一つ目の文はすでに教えてもらいました。もう一方の語に替えても自然か確かめてから、回数を相談します。A・B は記録用のラベルです。ノビーン語の発話は協力者から聞き取ります。</p>
+ ${[10,11,5,12,6].map((k,i)=>`<p class="waitSpeaker">${i%2?'協力者':'宮川先生'}</p>${examples([a[k]])}`).join('')}
+ ${repGrid(2,3)}
+ <p>この表は必要な発話数を示します。実際には A と B を交ぜて録り、録音順も別に記録します。</p>
+ <div class="earTask"><h3>依頼を聞いて調査票を作る</h3>
+ <p>まず文の数、次に一文あたりの回数を聞き取ります。最後に、指定された相手に同じ速さを頼む音声を選びます。聞き直しは何度でもできます。</p>
+ <div id="repTask" aria-live="polite">${repTurn(t)}</div></div>
+ <h3>二文と二回は、語頭から聞く</h3>
+ <p>gum-li-<b>tēn</b> は ㇺ で唇を閉じ、母音を挟まず L のリへ。mar-ri-<b>tēn</b> は ッリ をひと続きの長い r として発音。両方とも最後の ē を長く強く読みます。</p>
+ ${examples([a[1],a[4]])}
+ <details class="detail"><summary>一つ・三つの言い方を聞き比べる</summary>
+ <p>一つなら名詞の後ろに waḥda。三つなら前に talat を置き、文は gumla から gumal、回は marra から marrāt に替えます。marrāt の ㇳ は母音なし。kull gumla「各文」の gumla は単数のままです。</p>
+ ${examples([a[0],a[3],a[2],a[5]])}</details>
+ <details class="detail"><summary>同じ速さと、もう少しゆっくり</summary>
+ <p>bi-nafs is-surʕa なら今の速さを保ちます。ʕ は喉の奥を軽く狭めて声を出します。bir-rāḥa šuwayya は速度を落としてほしいとき。ḥ では声を出さず息を通します。</p>
+ ${examples([a[6],a[8],a[7],a[9]])}</details>
+ <details class="detail"><summary>出典と翻字について</summary>
+ <p>Hinds &amp; Badawi, <i>A Dictionary of Egyptian Arabic</i>（1986）p. 172 の gumla とその複数形、p. 816 の marra と「三回」、pp. 509・935 の「二回」の用例を参照。辞書の marriteen を本教材では marritēn と記します。会話は練習用の作例です。</p>
+ <p>${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/029.html','029 双数形')} ／ ${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/089.html','089 数詞の名詞修飾用')}</p></details>
+ <div class="line">${link('sounds/24','録音を聞いて気づきを尋ねる','textbtn')}${link('sounds/22','単独形と文中の用例','textbtn')}${link('grammar/75','回数と時間','textbtn')}${link('lesson/10/1','語を入れ替える','textbtn')}${link('talk/3','声調と母音長の会話','textbtn')}</div>`
+}
+function repGrid(n,m){
+ const range=k=>Array.from({length:k},(_,i)=>i+1);
+ return `<table class="repGrid"><caption>${n}文 × 各${m}回 ＝ 計${n*m}発話</caption><thead><tr><th scope="col">文</th>${range(m).map(i=>`<th scope="col">${i}回目</th>`).join('')}</tr></thead><tbody>${range(n).map(i=>`<tr><th scope="row">${'ABC'[i-1]}</th>${range(m).map(j=>`<td>${'ABC'[i-1]}${j}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+}
+function repStart(){
+ const rounds=mix(Array.from({length:9},(_,k)=>{
+  const who=k%2;
+  return {n:1+Math.floor(k/3),m:1+k%3,who,options:mix([6,7,8+who])}
+ }));
+ return {rounds,at:0,step:0,miss:new Set(),score:[0,0,0]}
+}
+function repTurn(t){
+ const a=t.examples,r=attempt.reps??=repStart(),s=r.rounds[r.at];
+ if(!s)return `<div class="result ok"><b>初回正解</b><p>文の数　${r.score[0]} / 9<br>各文の回数　${r.score[1]} / 9<br>速度の依頼　${r.score[2]} / 9</p></div>${btn('repReset','順番を替えてもう一度','outline')}`;
+ const {n,m,who,options}=s;
+ const title=`<p><b>${r.at+1} / 9　${['何文を頼みましたか？',n+'文です。各文を何回ずつ？','同じ速さを頼む','調査票を確認'][r.step]}</b></p>`;
+ const clips=(k,label)=>[false,true].map(slow=>btn('play',ic(slow?'turtle':'speaker',17)+(slow?'ゆっくり':label),'soft voice',`data-lat="${esc(a[k].lat)}" data-rate="${slow?0.68:1}" aria-label="${label}${slow?'をゆっくり再生':'を再生'}"`)).join('');
+ const pick=(i,label)=>btn(['repRows','repCols','repSpeed'][r.step],label,'choice',`data-i="${i}" ${r.miss.has(i)?'disabled':''}`);
+ if(r.step<2){
+  const k=r.step?m+2:n-1;
+  return title+`<div class="line">${clips(k,'依頼を聞く')}</div>
+  <div class="repPicks">${[0,1,2].map(i=>pick(i,(i+1)+(r.step?'回':'文'))).join('')}</div>
+  ${r.miss.size?`<p class="error">${r.step?'kull gumla の後で marra waḥda、marritēn、talat marrāt を聞き分けます。':'gumla waḥda は一文、gumlitēn は二文、talat gumal は三文。'}</p>`:''}
+  <details class="detail"><summary>文字でも確認する</summary>${examples([a[k]])}</details>`
+ }
+ if(r.step===2)return title+repGrid(n,m)+`<p>${who?'女性':'男性'}一人に「同じ速さでお願いします」。</p>
+ <div class="rowClips">${options.map((k,i)=>`<div>${clips(k,'候補 '+(i+1))}${pick(i,(i+1)+' を選ぶ')}</div>`).join('')}</div>
+ ${r.miss.size?'<p class="error">bi-nafs で始めて、男性には samaḥt、女性には samaḥti で終えます。</p>':''}
+ <details class="detail"><summary>候補を文字でも確認する</summary>${examples(options.map(k=>a[k]))}</details>`;
+ return title+repGrid(n,m)+`<p>文の数、各文の回数、速さの順にもう一度声に出しましょう。</p>${examples([a[n-1],a[m+2],a[6+who]])}${btn('repNext',r.at===8?'結果を見る':'次の調査票へ','primary')}`
+}
+function repAction(action,i){
+ const t=sounds[idx],r=attempt?.reps;
+ if(page!=='sounds'||t?.fieldFocus!=='repetitions'||!r)return;
+ const s=r.rounds[r.at];
+ if(s&&action===['repRows','repCols','repSpeed'][r.step]&&Number.isInteger(i)&&i>=0&&i<3){
+  const target=[s.n-1,s.m-1,s.options.indexOf(6+s.who)][r.step];
+  if(i!==target)r.miss.add(i);
+  else{if(!r.miss.size)r.score[r.step]++;r.miss.clear();r.step++}
+ }else if(action==='repNext'&&r.step===3){r.at++;r.step=0}
+ else if(action==='repReset'&&!s)delete attempt.reps;
+ else return;
+ stop();
+ const el=$('#repTask');el.innerHTML=repTurn(t);
+ $(r.step===3?'[data-act="repNext"]':'button:not(:disabled)',el)?.focus({preventScroll:true});
+ el.scrollIntoView({block:el.getBoundingClientRect?.().height>window.innerHeight?'start':'nearest'})
+}
+
+const takeLabels=['単独形','文中の用例'];
+function takeLesson(t){
+ const a=t.examples;
+ return `<p class="waitSpeaker">協力者からの確認</p>${examples([a[12]])}
+ <p>ノビーン語の回答は「語 A」として記録します。ここでは語形や声調を仮定しません。</p>
+ <p class="waitSpeaker">宮川先生からの依頼（男性一人に）</p>${examples([a[0]])}
+ <p><b>marra</b> の直後が一回目の条件、<b>wi-marra</b> の直後がもう一回の条件です。wi- は「そして」。依頼で挙げた順と録音順が違っても、録れた内容で分類しましょう。</p>
+ <div class="earTask"><h3>調査票の空欄を埋める</h3>
+ <p>依頼を聞いて、先に挙げた条件を選びます。次に、届いた録音のメモを読み、残る一つだけを頼んでください。</p>
+ <div id="takeTask" aria-live="polite">${takeTurn(t)}</div></div>
+ <h3>語だけと、文の中を聞き比べる</h3>
+ <p><b>li-waḥ-da-ha</b> の ḥ は咽頭を軽く狭める音。小さい ㇵ に母音を足さず d へ。最後の ha は息を通す普通の h です。次の依頼の二つの -ha はどちらも女性名詞 kilma「語」を指します。</p>
+ ${examples([a[2]])}
+ <p><b>fi gum-la</b> は fi を短く添えます。g はガ行の音。ㇺ で唇を閉じ、舌先を上の歯茎に付けて L の音に移ります。間に「ウ」を入れません。</p>
+ ${examples([a[3]])}
+ <details class="detail"><summary>相手と順番を替えて頼む</summary>
+ <p>動詞は聞き手によって変わります。指している語は同じなので liwaḥdaha はそのままです。marra の ッラ は r を二つ分、続けて発音します。</p>
+ ${[0,1,2].map(i=>`<p class="waitSpeaker">${addressWho[i]}に</p>${examples(a.slice(4*i,4*i+2))}`).join('')}</details>
+ <details class="detail"><summary>用法と出典</summary><p>Hinds &amp; Badawi, <i>A Dictionary of Egyptian Arabic</i>（1986）の gumla（p. 172）、fi-（p. 678）、marra（p. 816）、waḥd（p. 926）と照合。連続した発話を意識し、ここでは前置詞を fi と記します。marra … wi-marra … は別の文脈では「ある時は…、別の時は…」にもなります。</p>
+ <p>${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/084.html','東京外国語大学・エジプトのアラビア語 084（状況語）')}。会話は調査用の作例です。二つの録音欄は練習用で、実際の音声ファイルは保存しません。</p></details>
+ <div class="line">${link('sounds/23','文の数と回数を聞く','textbtn')}${link('sounds/21','相手を替えて練習','textbtn')}${link('grammar/173','依頼を組み立てる','textbtn')}${link('talk/2','島の写真で会話','textbtn')}</div>`
+}
+function takeStart(){
+ const flips=mix([0,1,mix([0,1])[0]]);
+ const recorded=flips.flatMap(i=>[i,1-i]);
+ const rounds=recorded.map((got,k)=>{
+  const base=4*Math.floor(k/2),prompt=base+k%2;
+  return {got,prompt,options:mix([base+2,base+3,prompt]),need:base+2+(1-got)}
+ });
+ return {rounds:mix(rounds),at:0,step:0,miss:new Set(),score:[0,0]}
+}
+function takeTurn(t){
+ const r=attempt.takes??=takeStart(),s=r.rounds[r.at],a=t.examples;
+ if(!s)return `<div class="result ok"><b>初回正解</b><p>順番の聞き取り　${r.score[0]} / 6<br>追加の依頼　${r.score[1]} / 6</p></div>${btn('takeReset','もう一度練習','outline')}`;
+ const {got,prompt,options,need}=s;
+ const listen=(k,label)=>[false,true].map(slow=>btn('play',ic(slow?'turtle':'speaker',17)+(slow?'ゆっくり':label),'soft voice',`data-lat="${esc(a[k].lat)}" data-rate="${slow?0.68:1}" aria-label="${label}${slow?'をゆっくり再生':'を再生'}"`)).join('');
+ const pick=(i,label)=>btn(r.step?'takeSay':'takeHear',label,'choice',`data-i="${i}" ${r.miss.has(i)?'disabled':''}`);
+ const title=`<p><b>${r.at+1} / 6　${['先に挙げたのは？','残り一つを頼むには？','両方の欄が埋まりました'][r.step]}</b></p>`;
+ if(!r.step)return title+`<div class="line">${listen(prompt,'依頼')}</div><div class="rowPicks">${takeLabels.map((l,i)=>pick(i,l)).join('')}</div>
+ ${r.miss.size?'<p class="error">最初の marra の次で止めるつもりで、liwaḥdaha か fi gumla かを聞きましょう。</p>':''}`;
+ const ledger=`<div class="rowLedger">${takeLabels.map((l,i)=>`<div class="${i===got?'':'rowCurrent'}"><small>語 A</small><b>${l}</b><span>${i===got?'収録済み':r.step===1?'未収録':'追加分'}</span></div>`).join('')}</div>`;
+ if(r.step===1)return title+`<p>先に頼んだのは${takeLabels[prompt%2]}。${addressWho[Math.floor(prompt/4)]}から届いた録音には、${got?'語 A を含む文':'語 A だけ'}が入っています。</p>${ledger}
+ <div class="rowClips">${options.map((k,i)=>`<div>${listen(k,'候補 '+(i+1))}${pick(i,(i+1)+' を選ぶ')}</div>`).join('')}</div>
+ ${r.miss.size?'<p class="error">両方を頼む必要はありません。未収録の条件だけが聞こえる候補を探してください。</p>':''}
+ <details class="detail"><summary>候補を文字でも確認する</summary>${examples(options.map(i=>a[i]))}</details>`;
+ return title+ledger+`<p class="waitSpeaker">最初の依頼</p>${examples([a[prompt]])}
+ <p class="waitSpeaker">追加の依頼　${takeLabels[1-got]}だけ</p>${examples([a[need]])}
+ ${btn('takeNext',r.at===5?'結果を見る':'次の録音へ','primary')}`
+}
+function takeAction(action,i){
+ const t=sounds[idx],r=attempt?.takes;
+ if(page!=='sounds'||t?.fieldFocus!=='takes'||!r)return;
+ const s=r.rounds[r.at];
+ if(s&&action===['takeHear','takeSay'][r.step]&&Number.isInteger(i)&&i>=0&&i<(r.step?3:2)){
+  if(r.step?s.options[i]!==s.need:i!==s.prompt%2)r.miss.add(i);
+  else{if(!r.miss.size)r.score[r.step]++;r.miss.clear();r.step++}
+ }else if(action==='takeNext'&&r.step===2){r.at++;r.step=0}
+ else if(action==='takeReset'&&!s)delete attempt.takes;
+ else return;
+ stop();
+ const el=$('#takeTask');el.innerHTML=takeTurn(t);
+ $(r.step===2?'[data-act="takeNext"]':'button:not(:disabled)',el)?.focus({preventScroll:true});
+ el.scrollIntoView({block:el.getBoundingClientRect?.().height>window.innerHeight?'start':'nearest'})
+}
+
+const addressWho=['男性一人','女性一人','二人以上'];
+const addressAccent=['ti-<b>ʔūl</b>','ti-<b>ʔū</b>-li','ti-<b>ʔū</b>-lu','ti-<b>ʔul</b>-ha','ti-ʔu-<b>lī</b>-ha','ti-ʔu-<b>lū</b>-ha'];
+function addressLesson(t){
+ return `<p class="waitSpeaker">聞くのは宮川先生の依頼です。音声はカイロ口語。調査対象のノビーン語は「語 A」として扱い、発音は協力者に確認します。</p>
+ <h3>同じ人に、二通りで頼む</h3>
+ <p>調査票の語 A をはっきり示すときは il-kilma。どの語か共有できたら、動詞の末尾で -ha「それを」と受けます。太字が強勢のある音節です。</p>
+ <div id="addressCompare">${addressCompare(t,0)}</div>
+ <div class="earTask"><h3>声を聞いて、相手を替える</h3>
+ <p>依頼の相手を聞き分けます。次に、別の相手への言い方を声に出し、使った動詞を選んでください。</p>
+ <div id="addressTask" aria-live="polite">${addressTurn(t)}</div></div>
+ <details class="detail"><summary>音の手がかりと照合資料</summary>
+ <p>ʔ は声門を一度閉じる音。ㇽ は舌先を上の歯茎に付け、母音を足さない l です。tiʔulha では l から h へ直接移ります。-ha の h は喉を強く狭める ḥ と区別します。</p>
+ <p>例文は活用表と母音の規則を組み合わせた調査用の作例です。ここでは語を区切って il-kilma と読みます。母音の後でつなげると、冠詞の i が落ちて l-kilma と聞こえます。</p>
+ <ul><li>Woidich &amp; Heinen-Nasr, <i>Kullu Tamām!</i> 第III・VII・VIII課（接尾辞、依頼、母音長）</li>
+ <li>${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/023.html','東京外国語大学・エジプトのアラビア語 023（接尾代名詞）')}</li>
+ <li>${ext('https://resources.lingualism.com/wp-content/uploads/Egyptian-Arabic-Pronunciation-Linguallism.pdf#page=4','Lingualism, Egyptian Arabic Pronunciation, pp. 4–5（母音の交替）')}</li>
+ <li>${ext('https://en.wiktionary.org/wiki/قال#Egyptian_Arabic','Wiktionary・「言う」のエジプト口語活用表（補助資料）')}</li></ul></details>
+ <div class="line">${link('sounds/22','単独形と文中の用例を頼む','textbtn')}${link('sounds/20','どの語か確かめる','textbtn')}${link('grammar/5','mumkin で頼む','textbtn')}${link('grammar/166','別の語も頼む','textbtn')}</div>`
+}
+function addressCompare(t,i){
+ const a=t.examples;
+ const note=['l と h が並ぶ前で ū が短くなります。強勢のある ʔul は短いまま、舌先を l で止めます。','女性一人への -i が -ha の前で長くなり、強勢が lī に移ります。最初の ū は短くなります。','複数への -u が -ha の前で長くなり、強勢が lū に移ります。最初の ū は短くなります。'][i];
+ return `<div class="line">${addressWho.map((w,k)=>btn('addressCompare',w,k===i?'primary':'outline',`data-i="${k}" aria-pressed="${k===i}"`)).join('')}</div>
+ <div aria-live="polite">${[i,i+3].map(k=>`<p class="waitSpeaker">${k<3?'その語を':'それを'}　${addressAccent[k]}</p>${examples([a[k]])}`).join('')}
+ <p>${note}</p></div>`
+}
+function addressTurn(t){
+ const r=attempt.address??={order:mix([0,1,2,3,4,5]),at:0,step:0,miss:new Set(),score:[0,0]},k=r.order[r.at],a=t.examples;
+ if(k==null)return `<div class="result ok"><b>初回正解</b><p>聞き分け　${r.score[0]} / 6<br>言い換え　${r.score[1]} / 6</p></div>${btn('addressReset','順番を替えてもう一度','outline')}`;
+ const title=`<p><b>${r.at+1} / 6　${['誰に頼んでいますか？','同じ語を別の人に頼む','動詞の音を聞き比べる'][r.step]}</b></p>`;
+ const play=slow=>btn('play',ic(slow?'turtle':'speaker',17)+(slow?'ゆっくり':'依頼を聞く'),'soft voice',`data-lat="${esc(a[k].lat)}" data-rate="${slow?0.68:1}"`);
+ const pick=(i,label)=>btn(r.step?'addressSay':'addressHear',label,'choice',`data-i="${i}" ${r.miss.has(i)?'disabled':''}`);
+ const listen=`<div class="line">${play(false)}${play(true)}</div>`;
+ if(!r.step)return title+listen+`<div class="choices">${addressWho.map((w,i)=>pick(i,w)).join('')}</div>${r.miss.size?'<p class="error">l で止まるか、l の後に i 系か u 系の母音が聞こえるか、もう一度聞きましょう。</p>':''}`;
+ const target=r.target;
+ if(r.step===1)return title+`<p>今の相手は${addressWho[k%3]}。次は <b>${addressWho[target%3]}</b> に、${target<3?'il-kilma「その語」を明示して':'-ha「それを」を使って'}頼みましょう。</p>
+ <div class="choices">${r.choices.map((v,i)=>pick(i,esc(a[v].lat.split(' ')[1]))).join('')}</div>
+ ${r.miss.size?'<p class="error">聞き手に合わせるのは l の直後です。-ha は「語」を指します。</p>':''}`;
+ return title+`<div class="result ok"><b>${addressWho[k%3]} → ${addressWho[target%3]}</b><p>${addressAccent[k]} → ${addressAccent[target]}</p></div>
+ ${examples([a[k],a[target]])}${btn('addressNext',r.at===5?'結果を見る':'次の依頼へ','primary')}`
+}
+function addressAction(action,i){
+ const t=sounds[idx],r=attempt?.address;
+ if(page!=='sounds'||t?.fieldFocus!=='address'||!r)return;
+ const k=r.order[r.at],valid=Number.isInteger(i)&&i>=0&&i<3;
+ if(action==='addressCompare'&&valid){
+  stop();const box=$('#addressCompare');box.innerHTML=addressCompare(t,i);
+  $('[aria-pressed="true"]',box)?.focus({preventScroll:true});return
+ }
+ if(k!=null&&action===['addressHear','addressSay'][r.step]&&valid){
+  if(r.step?r.choices[i]!==r.target:i!==k%3)r.miss.add(i);
+  else{
+   if(!r.step){
+    const base=k<3?3:0;
+    r.target=base+(k+(k<3?1:2))%3;r.choices=mix([base,base+1,base+2])
+   }
+   if(!r.miss.size)r.score[r.step]++;
+   r.miss.clear();r.step++
+  }
+ }else if(action==='addressNext'&&r.step===2){r.at++;r.step=0}
+ else if(action==='addressReset'&&k==null)delete attempt.address;
+ else return;
+ stop();const el=$('#addressTask');el.innerHTML=addressTurn(t);
+ $(r.step===2?'[data-act="addressNext"]':'button:not(:disabled)',el)?.focus({preventScroll:true});
+ el.scrollIntoView({block:el.getBoundingClientRect?.().height>window.innerHeight?'start':'nearest'})
+}
+
+const rowRequests=[
+ ['順番を明示して、最初の語を頼む','一番目を指定','l-ūla は kilma に合わせた女性形です。'],
+ ['順番を明示して、二番目の語を頼む','二番目を指定','il-kilma t-tānya は二語とも定形。ここでは二番目の語を指します。'],
+ ['今特定した語を、番号を言わずにもう一度頼む','同じ行に発話を追加','il-kilma は今の語です。tāni は「言う」という動作を繰り返す副詞です。'],
+ ['番号を指定せず、別の語を一つ頼む','新しい行を用意','kilma tānya はこの依頼では「別の語」。実際にどの語が出るかは返事を待ちます。']
+];
+function rowLesson(t){
+ const a=t.examples;
+ return `<h3>調査票のどの行に書く？</h3>
+ <p>ノビーン語の語彙調査で二つの語を順に聞きました。A・B は調査票の仮ラベルです。ここで再生するのは調査に使うカイロ口語だけで、ノビーン語の語形や録音は含みません。</p>
+ <p class="waitSpeaker">宮川先生　どちらを指しているか確かめる</p>${examples(a.slice(0,2))}
+ <div class="earTask"><h3>聞き取って、次の依頼を選ぶ</h3>
+ <p>最初に協力者の返事を聞き、該当する行を選びます。次に、目的に合う宮川先生の一言を音声で選びましょう。各場面で発話の順番を確認してください。</p>
+ <div id="rowTask" aria-live="polite">${rowTurn(t)}</div></div>
+ <h3>語末を聞いてから、定冠詞を確認</h3>
+ <p>男性一人への依頼を比べます。tāni のニは i で終わります。tānya の「ンヤ」は舌先を n に付けたら、間に母音を入れずに ya へ移ります。</p>
+ ${[2,3,1].map(i=>`<p class="waitSpeaker">${rowRequests[i][1]}</p>${examples([a[6+i]])}`).join('')}
+ <p>t-tānya の最初の ㇳ は、舌先で一度閉じたまま少し長く待つ合図です。定冠詞の l が t に同化します。定形でも文脈によって「もう一方」を指すので、順番を共有しておきます。</p>
+ <details class="detail"><summary>「その語」を -ha で受ける</summary>${examples([a[14]])}
+ <p>-ha は女性名詞 kilma を受ける「それを」です。話し相手は男性一人。女性に頼むときの tiʔūli の -i とは役割が違います。</p></details>
+ <details class="detail"><summary>女性一人に頼む四つの言い方</summary>${examples(a.slice(10,14))}<p>tiʔūl が tiʔūli に変わります。語の順番を言うときの形は、話し相手にかかわらず女性名詞 kilma に合わせます。</p></details>
+ <details class="detail"><summary>練習用の作例と照合資料</summary><p>転写は本教材の方式です。定冠詞が先行母音に続くときは、例文中で l- や t- と表します。</p><ul>
+ <li>${ext('https://eu.lisaanmasry.org/online/download.php?id=pg1.1&send=y#page=82','Lisaan Masry・序数表と女性名詞の用例')}</li>
+ <li>${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/037.html','東京外国語大学・エジプトのアラビア語 037（定名詞と修飾語）')}</li>
+ <li>Hinds &amp; Badawi, A Dictionary of Egyptian Arabic, p. 140, tāni（序数・別の・再び）</li>
+ <li>${ext('https://mywce.org/egyptian-dialect/Basic_Egyptian_Dialect_Revised_2026.pdf#page=7','Basic Egyptian Dialect・再発話の依頼')}</li></ul></details>
+ <div class="line">${link('sounds/21','相手を替えて頼む','textbtn')}${link('sounds/19','「どの」の使い方','textbtn')}${link('grammar/71','序数を組み立てる','textbtn')}${link('grammar/164','候補を絞る','textbtn')}${link('grammar/166','別の語を頼む','textbtn')}</div>`
+}
+function rowStart(){
+ const rounds=[],orders=mix([0,1,0,1,0,1,0,1]);
+ for(let who=0;who<2;who++)for(let goal=0;goal<4;goal++){
+  const pos=goal<2?1-goal:who===0?goal-2:3-goal;
+  const order=orders.pop()?['A','B']:['B','A'];
+  rounds.push({who,goal,pos,order,reply:2+pos+2*((goal+who)%2),choices:mix([1-pos,2,3])})
+ }
+ return {rounds:mix(rounds),at:0,step:0,miss:new Set(),score:[0,0]}
+}
+function rowTurn(t){
+ const r=attempt.elicit??=rowStart(),s=r.rounds[r.at],a=t.examples;
+ if(!s)return `<div class="result ok"><b>初回正解</b><p>語の特定　${r.score[0]} / 8<br>依頼の選択　${r.score[1]} / 8</p></div>${btn('rowReset','順番を替えてもう一度','outline')}`;
+ const {who,goal,pos,order,reply,choices}=s,base=6+4*who;
+ const title=`<p><b>${r.at+1} / 8　${['協力者が指した語は？','どの依頼を使う？','調査票を確認'][r.step]}</b></p>`;
+ const board=`<div class="rowLedger">${order.map((x,i)=>`<div class="${r.step&&pos===i?'rowCurrent':''}"><small>${i+1}番目</small><b>語 ${x}</b>${r.step&&pos===i?'<span>話題の語</span>':''}</div>`).join('')}</div>`;
+ const playRow=(clip,slow,label)=>btn('play',ic(slow?'turtle':'speaker',17)+(slow?'ゆっくり':label),'soft voice',`data-lat="${esc(clip.lat)}" data-rate="${slow?0.68:1}" aria-label="${label}${slow?'（ゆっくり）':''}"`);
+ const pair=(c,label)=>playRow(c,false,label)+playRow(c,true,label);
+ const pick=(i,label)=>btn(r.step?'rowSay':'rowHear',label,'choice',`data-i="${i}" ${r.miss.has(i)?'disabled':''}`);
+ if(!r.step)return title+board+`<div class="line">${pair(a[reply],'返事を聞く')}</div>
+ <div class="rowPicks">${order.map((x,i)=>pick(i,'語 '+x)).join('')}</div>${r.miss.size?'<p class="error">ūla は最初、tānya は二番目。今回はどちらのラベルが先に並んでいますか？</p>':''}`;
+ const request=`<p class="waitSpeaker">${who?'女性':'男性'}一人に、${rowRequests[goal][0]}</p>`;
+ if(r.step===1)return title+board+request+`<div class="rowClips">${choices.map((k,i)=>`<div>${pair(a[base+k],'候補 '+(i+1))}${pick(i,(i+1)+' を選ぶ')}</div>`).join('')}</div>
+ ${r.miss.size?'<p class="error">語の前の il- と、最後が ni か nya かを組み合わせて聞いてみましょう。</p>':''}
+ <details class="detail"><summary>文字を見て聞き比べる</summary>${choices.map((k,i)=>`<b>候補 ${i+1}</b>${examples([a[base+k]])}`).join('')}</details>`;
+ const note=goal===3?'別の語のために空行を用意。まだ語の内容は未確定です。':goal===2?'語 '+order[pos]+' の行に、次の発話欄を用意します。':'語 '+order[goal]+' の行を指定しました。';
+ return title+board+`<div class="result ok"><b>${note}</b><p>${rowRequests[goal][2]}</p></div>
+ <p class="waitSpeaker">協力者の返事</p>${examples([a[reply]])}${request}${examples([a[base+goal]])}
+ ${btn('rowNext',r.at===7?'結果を見る':'次の組へ')}`
+}
+function rowAction(action,i){
+ const t=sounds[idx],r=attempt?.elicit;
+ if(page!=='sounds'||t?.fieldFocus!=='elicitation'||!r)return;
+ const s=r.rounds[r.at];
+ if(s&&action===['rowHear','rowSay'][r.step]&&Number.isInteger(i)&&i>=0&&i<(r.step?3:2)){
+  if(r.step?s.choices[i]!==s.goal:i!==s.pos)r.miss.add(i);
+  else{if(!r.miss.size)r.score[r.step]++;r.miss.clear();r.step++}
+ }else if(action==='rowNext'&&r.step===2){r.at++;r.step=0}
+ else if(action==='rowReset'&&!s)delete attempt.elicit;
+ else return;
+ stop();
+ const el=$('#rowTask');el.innerHTML=rowTurn(t);
+ $(r.step===2?'[data-act="rowNext"]':'button:not(:disabled)',el)?.focus({preventScroll:true});
+ el.scrollIntoView({block:el.getBoundingClientRect?.().height>window.innerHeight?'start':'nearest'})
+}
+
+function gateLesson(t){
+ const a=t.examples;
+ return `<h3>入口は二つ。どちらで待つ？</h3>
+ <p>ノビーン語調査の再訪前、協力者と同じ駅の正面を外から見ています。ここでの打ち合わせはカイロ口語です。</p>
+ ${examples([a[0]])}
+ <p>「どの」は名詞の直前に置きます。入口を選んでほしいので、madḫal に定冠詞を付けずに尋ねます。</p>
+ <div class="earTask"><h3>聞き取って、待つ場所を決める</h3>
+ <p>それぞれ別の駅を想定した練習です。左右や目印がわかれば入口を選び、まだ一つに絞れなければ聞き返してください。</p>
+ <div id="gateTask" aria-live="polite">${gateTurn(t)}</div></div>
+ <h3>駅から調査机へ　名詞を入れ替える</h3>
+ <p>候補が駅なら maḥaṭṭa、ノビーン語の調査票に並ぶ単語なら kilma。二つの質問自体はどちらもエジプト・アラビア語です。</p>
+ ${examples(a.slice(2,4))}
+ <details class="detail"><summary>anhi と anhu の両方を聞く</summary>
+ <p>男性名詞に anhu、女性名詞に anhi を使い分ける言い方と、男性名詞にも anhi を使う言い方があります。男性名詞 madḫal で聞き比べてください。ここでは先に習った anhi で練習します。</p>
+ ${examples(a.slice(0,2))}</details>
+ <details class="detail"><summary>「右のほう？　左のほう？」と候補を示す</summary>
+ ${examples([a[14]])}
+ <p>illi はここでは「〜のほう」。二つの候補を walla「それとも」でつなぎます。右の l-yamīn では定冠詞の l が残り、左の š-šimāl では次の š に同化します。小さいㇱで息を止めず、シまで摩擦を長く続けます。</p>
+ ${examples([a[11],a[10]])}</details>
+ <details class="detail"><summary>目印を聞く　銀行とホテル</summary>
+ <p>il-madḫal「その入口」の後に illi を置き、どの入口かを説明します。il-bank は最後の ㇰ で舌の奥を閉じ、il-funduʔ は声門で切ります。</p>
+ ${examples(a.slice(8,10))}</details>
+ <details class="detail"><summary>作例と照合した資料</summary><p>架空の配置を使ったカイロ口語の作例と合成音声です。ノビーン語の発話や現地録音は含みません。転写は教材の表記にそろえ、右は yamīn を採用しました。yimīn という発音もあります。</p>
+ <ul><li>${ext('https://www.egypt.edu/pdf/arabe/lexiquextrait.pdf#page=12','Zaza-Gain &amp; Cabon・エジプト口語アラビア語仏語辞典抜粋（anhu と anhi）')}</li>
+ <li>${ext('https://www.getyallamasry.com/lessons/alexandria/the-train','Yalla Masry・anhi と無冠詞の名詞')}</li>
+ <li>${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/037.html','東京外国語大学・エジプトのアラビア語 037（定名詞の修飾と関係詞）')}</li>
+ <li>${ext('https://yaanieh.com/topic/city/','Yaani Eh・左右の表現')} ／ ${ext('https://www.lisaanmasry.org/online/thesaurus.php?cat=501&language=MS','Lisaan Masry・左と北の対照')} ／ ${ext('https://products.innovativelanguage.com/books/findaway_PDFs/Arabic/arabic_egyptian_survival_phrases_2_audiobook.pdf#page=36','Asking Directions・yamīn の例')}</li></ul></details>
+ <div class="line">${link('sounds/20','調査票で「どの語？」を練習','textbtn')}${link('sounds/18','駅での待ち合わせ','textbtn')}${link('grammar/127','どの路線・どの駅か','textbtn')}${link('grammar/164','どれが言いやすいか','textbtn')}</div>`
+}
+function gateStart(){
+ // Each direction and each landmark occurs both directly and after clarification.
+ const flip=mix([0,1])[0];
+ const order=mix(Array.from({length:8},(_,n)=>{
+  const clue=n%4,ask=n>=4,bank=(flip+Number(ask)+Number(clue>=2))%2;
+  return {clue,ask,bank,side:clue<2?clue:clue===2?bank:1-bank,first:ask?4+n%2:6+clue}
+ }));
+ return {order,at:0,step:0,miss:new Set(),score:[0,0,0],questions:mix([0,2,3])}
+}
+function gateTurn(t){
+ const r=attempt.gate??=gateStart(),s=r.order[r.at],a=t.examples;
+ if(!s)return `<div class="result ok"><b>初回正解</b><p>最初の判断　${r.score[0]} / 8<br>聞き返し　${r.score[1]} / 4<br>返事の聞き取り　${r.score[2]} / 4</p></div>${btn('gateReset','もう一度練習する','outline')}`;
+ const title=`<p><b>${r.at+1} / 8　${['どこで待ちますか？','どの質問で絞りますか？','聞き返した後の返事は？','調査ノート'][r.step]}</b></p>`;
+ const sides=['左','右'],marks=s.bank?['ホテル','銀行']:['銀行','ホテル'];
+ const memo=`<div class="stationMemo">明日　08:30　<b>${r.step===3?sides[s.side]+'の入口（'+marks[s.side]+'の隣）':'入口は未確定'}</b></div>`;
+ const first=examples([a[s.first]]);
+ if(r.step===3){
+  const clue=['šimāl は左','yamīn は右','il-bank は銀行','il-funduʔ はホテル'][s.clue];
+  return title+memo+`<p>${clue}。この図では${marks[s.side]}の隣が${sides[s.side]}の入口です。</p>
+  <p class="waitSpeaker">協力者</p>${first}${s.ask?`<p class="waitSpeaker">宮川先生</p>${examples([a[0]])}<p class="waitSpeaker">協力者</p>${examples([a[10+s.clue]])}`:''}
+  ${btn('gateNext',r.at===7?'結果を見る':'次の駅へ')}`
+ }
+ const pick=(i,label)=>btn(['gatePick','gateAsk','gateFinish'][r.step],label,'choice',`data-i="${i}" ${r.miss.has(i)?'disabled':''}`);
+ if(r.step===1)return title+memo+first+`<p>どちらの入口にも当てはまります。入口だけを尋ねましょう。</p>
+ <div class="choices">${r.questions.map(i=>pick(i,lineWords(a[i],'choicewords',false,true))).join('')}</div>${r.miss.size?'<p class="error">駅は maḥaṭṭa、単語は kilma。入口は madḫal です。</p>':''}`;
+ const clip=a[r.step===2?10+s.clue:s.first];
+ const playCue=slow=>btn('play',ic(slow?'turtle':'speaker',17)+(slow?'ゆっくり':'協力者の声を聞く'),'soft voice',`data-lat="${esc(clip.lat)}" data-rate="${slow?0.68:1}"`);
+ const hint=s.ask&&!r.step?'「入口」の後に説明が続きましたか？　二つとも候補に残るときは聞き返します。':'長い īn と āl、あるいは銀行とホテルのどちらかを聞き取って、もう一度図を見てください。';
+ return title+memo+(r.step===2?`<p class="waitSpeaker">宮川先生</p>${examples([a[0]])}`:'')+`
+ <div class="line gatePlay">${playCue(false)}${playCue(true)}</div>
+ <div class="gateMap" dir="ltr" role="group" aria-label="駅の外から正面を見た図">
+ ${sides.map((side,i)=>pick(i,`<span>${marks[i]}</span><b>${side}の入口</b>`)).join('')}
+ ${r.step===0?pick(2,'まだ決めずに聞き返す'):''}</div>
+ ${r.miss.size?`<p class="error">${hint}</p>`:''}`
+}
+function gateAction(action,i){
+ const t=sounds[idx],r=attempt?.gate;
+ if(page!=='sounds'||t?.fieldFocus!=='gate'||!r)return;
+ const s=r.order[r.at];
+ if(s&&action===['gatePick','gateAsk','gateFinish'][r.step]&&[[0,1,2],r.questions,[0,1]][r.step].includes(i)){
+  const goal=r.step===1?0:r.step===0&&s.ask?2:s.side;
+  if(i!==goal)r.miss.add(i);
+  else{
+   if(!r.miss.size)r.score[r.step]++;
+   r.miss.clear();r.step=s.ask?r.step+1:3
+  }
+ }else if(action==='gateNext'&&r.step===3){r.step=0;r.at++;r.questions=mix([0,2,3])}
+ else if(action==='gateReset'&&!s)delete attempt.gate;
+ else return;
+ stop();
+ const el=$('#gateTask');el.innerHTML=gateTurn(t);
+ $('.gatePlay button,.choices button:not(:disabled),[data-act="gateNext"],[data-act="gateReset"]',el)?.focus({preventScroll:true});
+ el.scrollIntoView({block:el.getBoundingClientRect?.().height>window.innerHeight?'start':'nearest'})
+}
+
+const stationNames=['駅の前','駅の中','入口の横','出口の横'];
+const stationHints=[
+ 'ʔuddām は最初に声門を閉じ、dd を長く保ちます。続く駅を目印に、その前で待ちます。',
+ 'guwwa は g で始まり、唇を丸めて ww を長く。駅の建物の内側です。',
+ 'gamb の後に madḫal。ḫ の前で d が聞こえ、最後は舌先を付ける l です。',
+ 'gamb の後に maḫrag。ma のすぐ後が ḫ で、最後は舌の奥を閉じる g です。'
+];
+const stationRounds=[[0,1],[1,0],[2,3],[3,2],[0,0],[3,3],[1,1],[2,2]];
+function stationLesson(t){
+ const a=t.examples;
+ return `<h3>再訪の時刻は明朝8時半。場所は？</h3>
+ <p>ノビーン語の調査を再開する前に、協力者と駅で落ち合います。二人が打ち合わせに使うのはエジプト・アラビア語（カイロ口語）です。</p>
+ <p class="waitSpeaker">宮川先生</p>${examples([a[0]])}
+ <div class="earTask"><h3>見取り図で集合場所を選ぶ</h3>
+ <p>まず、宮川先生が復唱した場所を選びます。次に、協力者の返事を聞いて場所を確定します。合っていたら同じ場所をもう一度選びましょう。</p>
+ <div id="stationTask" aria-live="polite">${stationTurn(t)}</div></div>
+ <h3>場所を伝える二つの組み立て方</h3>
+ <p>「駅」を残して、その前を ʔuddām「前で」から guwwa「中で」に替えます。今度は gamb「横で」を残して、後ろの目印を入口から出口に替えてみましょう。</p>
+ ${examples(a.slice(13))}
+ <details class="detail"><summary>耳と口で確かめる　ㇺ と小さいブ</summary>
+ <p>gamb は <span class="ik">${Kana.html("gamb")}</span>。ㇺ で唇を閉じて鼻に響かせ、唇を閉じたまま鼻への息を止めて b に移ります。小さいブの後にウを足しません。綴りの ن が次の ب に引かれ、発音では m に近づきます。</p>
+ <p>駅の maḥaṭṭa の ḥ は喉で息をこすります。入口と出口の ḫ はドイツ語 Bach の ch を思い出して、舌の奥で摩擦を作ります。小さいドは d の閉鎖だけ。ṭṭ は一度の閉鎖を長めに保ちます。</p></details>
+ <details class="detail"><summary>作例と照合した資料</summary><p>練習用の見取り図とカイロ口語の作例です。入口と出口の配置は架空です。ノビーン語の発話や実地録音は含みません。転写は本教材の方式です。</p>
+ <ul><li>${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/instances/001.html','東京外国語大学・エジプトのアラビア語 001「駅前」の例文')}</li>
+ <li>${ext('https://www.lisaanmasry.org/grammar/prepositions.html','Lisaan Masry・Prepositions（横と中）')}</li>
+ <li>Jane Wightwick &amp; Mahmoud Gaafar, Colloquial Arabic of Egypt, madkhal と makhrag の語彙解説</li>
+ <li>${ext('https://elon.io/grammar/egyptian-arabic/word-formation/prefix-ma','Elon.io・場所を表す名詞と入口の横の用例')}</li></ul></details>
+ <div class="line">${link('sounds/19','どの入口ですか？','textbtn')}${link('sounds/17','時刻を聞く','textbtn')}${link('grammar/36','空間を示す語','textbtn')}${link('lesson/7/6','待ち合わせの問いに戻る','textbtn')}</div>`
+}
+function stationTurn(t){
+ const r=attempt.station??={order:mix(stationRounds.map((_,i)=>i)),at:0,step:0,miss:new Set(),score:[0,0]};
+ const pair=stationRounds[r.order[r.at]];
+ if(!pair)return `<div class="result ok"><b>初回正解</b><p>復唱　${r.score[0]} / 8　　確定　${r.score[1]} / 8</p></div>${btn('stationReset','順番を替えてもう一度','outline')}`;
+ const [first,last]=pair,a=t.examples,ask=a[1+first],reply=a[(first===last?9:5)+last],clip=r.step?reply:ask;
+ const title=`<p><b>${r.at+1} / 8　${['宮川先生の復唱は？','協力者の返事を聞いて確定','調査ノートを確認'][r.step]}</b></p>`;
+ const memo=`<div class="stationMemo">明日　08:30　<b>${r.step===0?'場所未定':r.step===1?'仮記入　'+stationNames[first]:stationNames[last]}</b></div>`;
+ if(r.step===2)return title+memo+`<p>${first===last?'aywa で確認できました。場所はそのままです。':'laʔ で訂正されました。'+stationNames[first]+' から '+stationNames[last]+' に直します。'}${stationHints[last]}</p>
+ <p class="waitSpeaker">宮川先生の復唱</p>${examples([ask])}<p class="waitSpeaker">協力者の返事</p>${examples([reply])}
+ ${btn('stationNext',r.at===7?'結果を見る':'次の場面へ')}`;
+ const playClip=slow=>btn('play',ic(slow?'turtle':'speaker',17)+(slow?'ゆっくり':r.step?'返事を聞く':'復唱を聞く'),'soft voice',`data-lat="${esc(clip.lat)}" data-rate="${slow?0.68:1}"`);
+ const pins=[1,2,3,0].map(i=>btn(r.step?'stationWrite':'stationHear',stationNames[i],'choice',`data-i="${i}" ${r.miss.has(i)?'disabled':''}`)).join('');
+ const hint=r.step?'aywa ならそのまま。laʔ ならその後の場所を聞き直します。':'最初の音に注目。ʔuddām なら前、guwwa なら中。gamb なら次の語の最後が l か g かを聞きます。';
+ return title+memo+`<div class="line stationPlay">${playClip(false)}${playClip(true)}</div>
+ <div class="stationMap" role="group" aria-label="練習用の駅の見取り図">${pins}</div>
+ ${r.miss.size?`<p class="error">${hint}</p>`:''}`
+}
+function stationAction(action,i){
+ const t=sounds[idx],r=attempt?.station;
+ if(page!=='sounds'||t?.fieldFocus!=='station'||!r)return;
+ const pair=stationRounds[r.order[r.at]];
+ if(pair&&action===['stationHear','stationWrite'][r.step]&&stationNames[i]){
+  if(i!==pair[r.step])r.miss.add(i);
+  else{if(!r.miss.size)r.score[r.step]++;r.step++;r.miss.clear()}
+ }else if(action==='stationNext'&&r.step===2){r.step=0;r.at++}
+ else if(action==='stationReset'&&!pair)delete attempt.station;
+ else return;
+ stop();
+ const el=$('#stationTask');el.innerHTML=stationTurn(t);
+ const focus=$('.stationPlay button,[data-act="stationNext"],[data-act="stationReset"]',el);
+ focus?.focus({preventScroll:true});el.scrollIntoView({block:el.getBoundingClientRect?.().height>window.innerHeight?'start':'nearest'})
+}
+
+const clockCases=[
+ {time:465,ask:5,reply:6,final:465,other:495,why:'illa で8時から15分戻します。朝とわかったので、07:45 と記入します。'},
+ {time:480,ask:5,reply:7,final:1200,other:510,why:'tamānya で止まったら8時ちょうど。夜の8時は、24時間表記で20:00 です。'},
+ {time:495,ask:8,reply:9,final:1215,other:465,why:'訂正されたのは朝か夜かだけです。wi-rubʕ の15分は残し、08:15 を20:15 に直します。'},
+ {time:510,ask:10,reply:11,final:510,other:480,why:'復唱で抜けた wi-nuṣṣ「と半分」を戻します。朝のままで、08:00 を08:30 に直します。'}
+];
+const clockLabel=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+function clockFace(m){
+ const hand=(len,angle,width,color)=>`<path d="M50 50v-${len}" transform="rotate(${angle} 50 50)" stroke="${color}" stroke-width="${width}" stroke-linecap="round"/>`;
+ return `<div class="fieldClock"><svg aria-hidden="true" viewBox="0 0 100 100" width="72" height="72">
+ <circle cx="50" cy="50" r="47" fill="white" stroke="currentColor" stroke-width="2"/>
+ ${Array.from({length:12},(_,n)=>`<path d="M50 6v${n%3?4:8}" transform="rotate(${n*30} 50 50)" stroke="currentColor" stroke-width="${n%3?2:3}"/>`).join('')}
+ ${hand(23,m%720/2,6,'currentColor')}${hand(36,m%60*6,4,'#ab4b2d')}<circle cx="50" cy="50" r="4" fill="currentColor"/></svg><b>${clockLabel(m)}</b></div>`
+}
+function clockLesson(t){
+ const a=t.examples;
+ return `<h3>再訪の約束を取る</h3>
+ <p>ノビーン語の調査を明日も続けることになりました。ここでの相談はすべてエジプト・アラビア語（カイロ口語）です。</p>
+ <p class="waitSpeaker">宮川先生</p>${examples([a[0]])}
+ <div class="earTask"><h3>調査ノートに何時と書く？</h3>
+ <p>まず時刻を聞きます。次に、聞き返しや復唱に対する返事を聞いて、24時間表記で記録しましょう。</p>
+ <div id="clockTask" aria-live="polite">${clockTurn(t)}</div></div>
+ <h3>「四分の一」と「半分」の語末</h3>
+ <p>rubʕ の小さい「ブ」は唇を閉じる合図。ウを足さず、声を保って喉を狭めて ʕ へ。nuṣṣ では舌の奥を引き、ṣ の摩擦を長く続けます。合成音の ṣ と s の差は近似です。</p>
+ <details class="detail"><summary>時計と音を比べる　15分前・定時・15分後・半</summary>
+ ${clockCases.map((c,k)=>clockFace(c.time)+examples([a[k+1]])).join('')}</details>
+ <details class="detail"><summary>朝か夜かを聞き返す</summary>
+ <p>walla は二つの選択肢の間に置きます。bil-lēl は「夜に」。午後全般を表す語ではありません。iṣ-ṣubḥ の最後の ḥ は声を出さず、喉を狭めて息を通します。</p>
+ ${examples(a.slice(5,8))}</details>
+ <details class="detail"><summary>作例と照合した資料</summary>
+ <p>調査日程を相談するための作例と合成音声です。ノビーン語の実例や現地録音は含みません。転写は本教材の方式にそろえました。</p>
+ <ul><li>${ext('https://eu.lisaanmasry.org/online/download.php?id=pg1.1&send=y#page=101','Lisaan Masry・Time（8時15分前）')}</li>
+ <li>${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/094.html','東京外国語大学・エジプトのアラビア語 094（時刻）')}</li>
+ <li>${ext('https://www.getyallamasry.com/lessons/taxi-metro/time','Yalla Masry・15分過ぎと15分前')}</li>
+ <li>${ext('https://vle.pce.edu.bt/pluginfile.php/32283/mod_page/content/8/From%20MSA%20to%20CA-%20A%20Beginners%20Guide%20for%20Transitioning%20into%20Colloqu.pdf#page=34','Lina Gomaa, From MSA to CA, p. 34（朝と夜）')}</li></ul></details>
+ <div class="line">${link('sounds/16','日程の相談に戻る','textbtn')}${link('grammar/72','時計の言い方','textbtn')}${link('grammar/77','選択疑問文','textbtn')}${link('sounds/18','集合場所を聞き取る','textbtn')}${link('lesson/7/6','集合場所を聞く','textbtn')}</div>`
+}
+function clockTurn(t){
+ const r=attempt.clock??={order:mix([0,1,2,3]),at:0,step:0,miss:new Set(),score:[0,0]};
+ const k=r.order[r.at],a=t.examples,c=clockCases[k];
+ if(!c)return `<div class="result ok"><b>初回正解</b><p>時刻の聞き取り　${r.score[0]} / 4　　記録　${r.score[1]} / 4</p></div>${btn('clockReset','順番を替えてもう一度','outline')}`;
+ const title=`<p><b>${r.at+1} / 4　${['聞こえた時刻は？','最後の返事を聞いて記録','記録を確認'][r.step]}</b></p>`;
+ const transcript=r.step?`<p class="waitSpeaker">協力者</p>${examples([a[k+1]])}<p class="waitSpeaker">宮川先生の${c.ask===5?'聞き返し':'復唱'}</p>${examples([a[c.ask]])}`:'';
+ if(r.step===2)return title+transcript+`<p class="waitSpeaker">協力者の返事</p>${examples([a[c.reply]])}<div class="result ok"><b>調査ノート　明日</b>${clockFace(c.final)}<p>${c.why}</p></div>${btn('clockNext',r.at===3?'結果を見る':'次の場面へ')}`;
+ const clip=a[r.step?c.reply:k+1];
+ const playReply=slow=>btn('play',ic(slow?'turtle':'speaker',17)+(slow?'ゆっくり':'返事を聞く'),'soft voice',`data-lat="${esc(clip.lat)}" data-rate="${slow?0.68:1}"`);
+ const times=r.step?[c.time,c.other,c.time+720,c.other+720].sort((a,b)=>a-b):clockCases.map(x=>x.time);
+ const choices=times.map(m=>btn(r.step?'clockWrite':'clockHear',clockLabel(m),'choice',`data-i="${m}" ${r.miss.has(m)?'disabled':''}`)).join('');
+ const hint=r.step?'朝か夜かを聞きます。laʔ が聞こえたら、その後の訂正を優先しましょう。':'8の後をもう一度。何も続かないか、illa で戻るか、wi- で進むかを聞きます。';
+ return title+transcript+`<p class="waitSpeaker">協力者の返事</p><div class="line clockPlay">${playReply(false)}${playReply(true)}</div><div class="choices">${choices}</div>${r.miss.size?`<p class="error">${hint}</p>`:''}`
+}
+function clockAction(action,i){
+ const t=sounds[idx],r=attempt?.clock;
+ if(page!=='sounds'||t?.fieldFocus!=='clock'||!r)return;
+ const c=clockCases[r.order[r.at]];
+ if(c&&action===['clockHear','clockWrite'][r.step]){
+  if(i!==(r.step?c.final:c.time))r.miss.add(i);
+  else{if(!r.miss.size)r.score[r.step]++;r.step++;r.miss.clear()}
+ }else if(action==='clockNext'&&r.step===2){r.at++;r.step=0}
+ else if(action==='clockReset'&&!c)delete attempt.clock;
+ else return;
+ stop();
+ const el=$('#clockTask');el.innerHTML=clockTurn(t);
+ const focus=$('.clockPlay button,[data-act="clockNext"],[data-act="clockReset"]',el);
+ focus?.focus({preventScroll:true});(r.miss.size?focus:el)?.scrollIntoView({block:'nearest'})
+}
+
+
+const visitCases=[
+ {day:'明日なら都合がつく',ear:'yinfaʕ の最後を聞きます。喉を狭めた ʕ で終わるか、さらに ㇱ が続くか。',say:'明日でよいので、残る空欄は時刻です。',memo:'日付　明日　／　時刻　返事を待つ',why:'is-sāʕa kām は「何時」。ここでは先頭の bukra で、明日の何時かを尋ねています。'},
+ {day:'明日は難しいので別の日がよい',ear:'bukra の後の ma と語末の ㇱ を探しましょう。続く yōm は「日」です。',say:'先に別の日を相談しましょう。「いつ」を文末に置きます。',memo:'日付　別日を相談　／　時刻　未定',why:'ma … š で「都合がつかない」。yōm tāni は「別の日」で、具体的な日付はまだ出ていません。nitʔābil の後ろの imta が答えの入る位置です。'},
+ {day:'日程の相談はあとにしたい',ear:'語末の長い ē と n に注目。baʕdēn は「あとで」です。',say:'今は日付も時刻も尋ねず、相手の希望を受けてお礼を伝えます。',memo:'日付　保留　／　時刻　保留',why:'「あとで話そう」から再訪日は決まりません。今回はここでお礼を言い、日付を空欄のままにします。'}
+];
+function visitLesson(t){
+ const a=t.examples;
+ return `<h3>自分の希望と相手の都合</h3>
+ <p>宮川先生は明日も調査を続けたいと思っています。まず希望を伝え、それから相手に都合を尋ねます。</p>
+ ${examples(a.slice(0,2))}
+ <p>yā rēt は二語で「〜だといいな」。yinfaʕ は「都合がつく」。どちらを言っても、相手の返事を待つところまでが一組です。</p>
+ <div class="earTask"><h3>返事を聞いて、次の一言を選ぶ</h3>
+ <p>同じ「明日で大丈夫ですか？」への三通りの返事です。まず相手の希望を聞き取り、次に宮川先生の役で答えましょう。</p>
+ <div id="visitTask" aria-live="polite">${visitTurn(t)}</div></div>
+ <h3>ㇰ と ㇺ で一瞬止める</h3>
+ <p>bukra はブㇰラ。ㇰ で舌の奥を上げ、ウを挟まず舌先で r を弾きます。imta はイㇺタ。ㇺ で唇を閉じたまま舌先を t の位置へ。どちらも母音は二つです。</p>
+ ${examples([a[5],a[6]])}
+ <details class="detail"><summary>三つの会話を並べて復習</summary>${visitCases.map((c,i)=>`<h3>${c.day}</h3>${visitPair(a,i)}`).join('')}</details>
+ <details class="detail"><summary>作例と照合した資料</summary><p>ノビーン語調査のために作ったカイロ口語の会話です。ノビーン語の語形や現地録音は含みません。転写は本教材の表記に統一しています。</p>
+ <ul><li>${ext('https://eu.lisaanmasry.org/online/download.php?id=pg1.1&send=y#page=40','Lisaan Masry・時の副詞 bukra、baʕdēn')} ／ ${ext('https://eu.lisaanmasry.org/online/download.php?id=pg1.1&send=y#page=92','疑問詞 imta と文末位置')}</li>
+ <li>${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/card/005.html','東京外国語大学・エジプトのアラビア語 005 疑問文')}</li>
+ <li>${ext('https://www.getyallamasry.com/lessons/mohandessin/plans-in-the-group','Yalla Masry・日程の相談と yinfaʕ の否定')}</li>
+ <li>DK『15-Minute Arabic』招待への返答での yōm tāni「別の日」</li></ul></details>
+ <div class="line">${link('sounds/17','明日は何時に？','textbtn')}${link('sounds/15','休憩後の会話に戻る','textbtn')}${link('grammar/144','希望を伝える語順','textbtn')}${link('grammar/145','都合を聞く語順','textbtn')}</div>`
+}
+function visitPair(a,k){
+ const c=visitCases[k];
+ return `<p class="waitSpeaker">協力者</p>${examples([a[2+k]])}<p class="waitSpeaker">宮川先生の応答例</p>${examples([a[5+k]])}<p>${c.why}</p><p><b>調査ノートの例</b><br>${c.memo}</p>`
+}
+function visitTurn(t){
+ const r=attempt.visit??={order:mix([0,1,2]),at:0,step:0,miss:new Set(),score:[0,0],choices:mix([0,1,2])};
+ const a=t.examples,k=r.order[r.at],c=visitCases[k];
+ if(!c)return `<div class="result ok"><b>最初の答えで正解した数</b><p>聞き取り　${r.score[0]} / 3　　応答　${r.score[1]} / 3</p></div>${btn('visitReset','順番を替えてもう一度','outline')}`;
+ const title=`<p><b>${r.at+1} / 3　${['協力者の希望は？','続けて何と言う？','二人の会話を確認'][r.step]}</b></p>`;
+ if(r.step===2)return title+`<div class="result ok"><b>正解</b>${visitPair(a,k)}</div>${btn('visitNext',r.at===2?'結果を見る':'次の場面へ')}`;
+ const playReply=slow=>btn('play',ic(slow?'turtle':'speaker',17)+(slow?'ゆっくり':'返事を聞く'),'soft voice',`data-lat="${esc(a[k+2].lat)}" data-rate="${slow?0.68:1}"`);
+ const cue=r.step?`<p>正解　${c.day}</p>${examples([a[k+2]])}`:`<div class="line">${playReply(false)}${playReply(true)}</div>`;
+ const choices=r.choices.map(j=>btn(r.step?'visitSay':'visitHear',r.step?esc(a[5+j].lat):visitCases[j].day,r.step?'choice latin':'choice',`data-i="${j}" ${r.miss.has(j)?'disabled':''}`)).join('');
+ return title+cue+`<div class="choices">${choices}</div>${r.miss.size?`<p class="error">${r.step?c.say:c.ear}</p>`:''}`
+}
+function visitAction(action,i){
+ const t=sounds[idx],r=attempt?.visit;
+ if(page!=='sounds'||t?.fieldFocus!=='visit'||!r)return;
+ if(action===['visitHear','visitSay'][r.step]&&r.at<3&&r.choices.includes(i)){
+  if(i!==r.order[r.at])r.miss.add(i);
+  else{
+   if(!r.miss.size)r.score[r.step]++;
+   r.step++;r.miss.clear();r.choices=mix([0,1,2])
+  }
+ }else if(action==='visitNext'&&r.step===2){r.at++;r.step=0}
+ else if(action==='visitReset'&&r.at===3)delete attempt.visit;
+ else return;
+ stop();
+ const el=$('#visitTask');el.innerHTML=visitTurn(t);
+ $(r.step===0?'button:not(:disabled)':'.choices button:not(:disabled),[data-act="visitNext"]',el)?.focus({preventScroll:true});el.scrollIntoView({block:'nearest'})
+}
+
+
+const resumeCases=[
+ ['一枚目から始める','最後は daʔ。まだ写真を見せていない場面です。','「一枚目」の ʔūla は ṣūra「写真」に合わせた女性形です。'],
+ ['中断したところから続ける','yalla の後で唇を閉じて mm を保ちます。続く条件はありますか？','休憩前の写真に戻ります。会話の再開だけが決まりました。録音は止めたままです。'],
+ ['録音しないと明言して続ける','nikammil の後に続く三語が条件です。','min ġēr は二語で「〜なしで」。録音しないことを言葉でも確認してから続けます。'],
+ ['お礼を言って今日は終える','最初の語の真ん中で ā が伸びます。「十分」という意味です。','kifāya kida は「これで十分」。この場では次の写真を出さず、お礼を言って終えます。「今日」は文脈で補っています。']
+];
+function resumeLesson(t){
+ const a=t.examples;
+ return `<h3>最初の一枚か、途中の一枚か</h3>
+ ${examples(a.slice(0,2))}
+ <p>どちらも n- は「私たち」。一緒にすることを尋ねています。nibdaʔ の小さなブは唇を閉じ、ウを足さずに da へ。da の後は声門を閉じて切ります。nikammil の ッミ は唇を閉じたまま鼻に長く響かせ、最後の ㇽ は舌先をつけて L で止めます。</p>
+ <div class="earTask"><h3>協力者の声を聞いて応じる</h3><p>四つの別々の場面です。最後まで聞いて、希望にいちばん合う行動を選んでください。</p><div id="resumeTask" aria-live="polite">${resumeTurn(t)}</div></div>
+ <details class="detail"><summary>四つのやりとりを見比べる</summary>${resumeCases.map(([label],k)=>`<h3>${label}</h3>${resumePair(a,k)}`).join('')}</details>
+ <details class="detail"><summary>発音の揺れと出典</summary>
+ <p>会話は調査用の作例で、ノビーン語の発話は含みません。ここでは語末の閉鎖を練習するため nibdaʔ に統一しました。「始める」の辞書形には語末に閉鎖を置かない発音もあります。実際の聞き取りでは bd と mm にも注目しましょう。</p>
+ <ul><li>${ext('https://kratylos.org/~raphael/arabicProject/wp-content/uploads/2017/11/Othman-2011.pdf#page=130','Othman（2011）エジプト口語の yibdaʔ')} ／ ${ext('https://www.parallel-arabic.com/egyptian-arabic/conjugations/bada2','Parallel Arabic・語末のハムザ')} ／ ${ext('https://en.wiktionary.org/wiki/بدا#Egyptian_Arabic','Wiktionary・辞書形の異音（補助資料）')}</li>
+ <li>${ext('https://www.lisaanmasry.org/online/word.php?id=16756','Lisaan Masry・kammil')} ／ ${ext('https://m.lisaanmasry.org/help/online/en/arabic.html','重子音とシャッダ')}</li>
+ <li>${ext('https://yaanieh.com/word/kifaya-kida/','Yaani Eh・kifāya kida の語義')}</li></ul></details>
+ <div class="line">${link('sounds/16','次はいつ会いましょうか？','textbtn')}${link('sounds/14','少し待ってください','textbtn')}${link('grammar/'+grammar.findIndex(g=>g.title==='提案と控えめな依頼'),'提案の文法を復習','textbtn')}</div>`
+}
+function resumePair(a,k){
+ return `<p class="waitSpeaker">協力者</p>${examples([a[k+2]])}<p class="waitSpeaker">宮川先生の応答例</p>${examples([a[k+6]])}<p>${resumeCases[k][2]}</p>`
+}
+function resumeTurn(t){
+ const r=attempt.resume??={order:mix([0,1,2,3]),at:0,miss:new Set(),score:0,done:false};
+ const k=r.order[r.at];
+ if(k===undefined)return `<div class="result ok"><b>一度で聞き取れた場面　${r.score} / 4</b><p>「続ける」が聞こえても、後ろに条件があるか最後まで聞きます。</p></div>${btn('resumeReset','順番を替えてもう一度','outline')}`;
+ const title=`<p><b>${r.at+1} / 4　${r.done?resumeCases[k][0]:'協力者の希望は？'}</b></p>`;
+ if(r.done)return title+`<div class="result ok"><b>正解</b>${resumePair(t.examples,k)}</div>${btn('resumeNext',r.at===3?'結果を見る':'次の場面へ')}`;
+ const playReply=slow=>btn('play',ic(slow?'turtle':'speaker',17)+(slow?'ゆっくり':'協力者の声を聞く'),'soft voice',`data-lat="${esc(t.examples[k+2].lat)}" data-rate="${slow?0.68:1}"`);
+ return title+`<div class="line">${playReply(false)}${playReply(true)}</div><div class="choices">${resumeCases.map(([label],j)=>btn('resumePick',label,'choice',`data-i="${j}" ${r.miss.has(j)?'disabled':''}`)).join('')}</div>${r.miss.size?`<p class="error">${resumeCases[k][1]}</p>`:''}`
+}
+function resumeAction(action,i){
+ const t=sounds[idx],r=attempt?.resume;
+ if(page!=='sounds'||t?.fieldFocus!=='resume'||!r)return;
+ if(action==='resumePick'&&!r.done&&r.at<4&&Number.isInteger(i)&&resumeCases[i]){
+  if(i===r.order[r.at]){r.done=true;if(!r.miss.size)r.score++}
+  else r.miss.add(i)
+ }else if(action==='resumeNext'&&r.done){r.at++;r.done=false;r.miss.clear()}
+ else if(action==='resumeReset'&&r.at===4)delete attempt.resume;
+ else return;
+ stop();
+ const el=$('#resumeTask');el.innerHTML=resumeTurn(t);
+ $('button:not(:disabled)',el)?.focus({preventScroll:true});el.scrollIntoView({block:'nearest'})
+}
+
+
+function waitLesson(t){
+ const a=t.examples;
+ return `<h3>相手を替えて、二つの語尾を比べる</h3>
+ <div class="line waitWho" role="group" aria-label="話しかける相手">${a.slice(0,3).map((c,i)=>btn('waitWho',c.who,'outline',`data-i="${i}" aria-pressed="${i===0}"`)).join('')}</div>
+ <div id="waitScene" aria-live="polite">${waitScene(t,0)}</div>
+ <p>law samaḥt は直訳すると「もし許してくれたら」。依頼に添えると「すみませんが」になります。istanna の ㇲ には母音を足さず、続く nn は舌先をつけたまま長く保ちます。šuwayya は「少し」で、三通りとも同じです。</p>
+ <div class="earTask"><h3>半分聞いて、依頼を完成させる</h3><p>前半は呼びかけを聞き、「待って」を選びます。後半は「少し待って」を聞き、呼びかけを補います。</p><div id="waitTask" aria-live="polite">${waitTurn(t)}</div></div>
+ <details class="detail"><summary>三通りを並べて復習・出典</summary>${examples(a.slice(0,3))}
+ <p>調査用の作例です。聞き取り用に前半と後半を分けて合成しています。続けて言うときの音のつながりは、文全体の再生で確かめてください。</p>
+ <ul><li>${ext('https://www.lisaanmasry.org/online/search.php?action=s&key=please&language=EN&ui=en','Lisaan Masry・please の三つの形')} ／ ${ext('https://www.lisaanmasry.org/online/word.php?cn=4&id=10410','istanna の意味と語形')}</li>
+ <li>${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/053.html','東京外国語大学・エジプトのアラビア語 053 命令形')}</li>
+ <li>${ext('https://www.parallel-arabic.com/grammar/egyptian-arabic/imperative','Parallel Arabic・wait の命令形と複数の用例')}</li></ul></details>
+ <div class="line">${link('sounds/15','休憩のあと、続けますか？','textbtn')}${link('grammar/143','「日付を書いてください」に応用','textbtn')}${link('sounds/13','録音と写真の指し分け','textbtn')}</div>`
+}
+function waitScene(t,i){
+ const a=t.examples;
+ return `<p class="waitSpeaker">宮川先生から${a[i].who}へ</p>${examples([a[i]])}
+ <p>${a[i].tip}</p><p class="waitSpeaker">協力者の返事</p>${examples([a[9]])}
+ <p class="waitSpeaker">ファイルを確認した後、宮川先生から同じ相手へ</p>${examples([a[i+10]])}
+ <p>「待つ」のは相手なので、命令形は相手に合わせます。「残す」のは私なので、aḫallīh は変わりません。ここでの ḥāḍir は「待って」への返事です。録音を残してよいかは、この後の返事で確かめます。</p>`
+}
+function waitTurn(t){
+ const r=attempt.wait??={order:[...mix([0,1,2]),...mix([0,1,2])],at:0,miss:new Set(),scores:[0,0],done:false};
+ const a=t.examples,k=r.order[r.at],back=r.at>=3;
+ if(k===undefined)return `<div class="result ok"><b>最初の答えで正解した数</b><p>命令形　${r.scores[0]} / 3　　呼びかけ　${r.scores[1]} / 3</p></div>${btn('waitReset','順番を替えてもう一度','outline')}`;
+ const part=a[3+2*k+Number(back)],title=`<p><b>${r.at+1} / 6　${back?'どの呼びかけを前に置く？':'どの「待って」を続ける？'}</b></p>`;
+ if(r.done)return title+`<div class="result ok"><b>正解　${a[k].who}に</b>${examples([a[k]])}<p>${a[k].tip}</p></div>${btn('waitNext',r.at===5?'結果を見る':'次の問題')}`;
+ const playPart=slow=>btn('play',ic(slow?'turtle':'speaker',17)+(slow?'ゆっくり':'問題を聞く'),'soft voice',`data-lat="${esc(part.lat)}" data-rate="${slow?0.68:1}"`);
+ const options=a.slice(0,3).map((c,i)=>btn('waitPick',back?c.lat.split(',')[0]:c.lat.split(' ')[2],'outline latin',`data-i="${i}" ${r.miss.has(i)?'disabled':''}`)).join('');
+ return title+`<div class="line">${playPart(false)}${playPart(true)}</div><div class="line recordPicks">${options}</div>${r.miss.size?`<p class="error">${back?'šuwayya の直前、nn の後の母音を聞きましょう。':'t で止まるか、i か u が続くかを聞きましょう。'}</p>`:''}`
+}
+function waitAction(action,i){
+ const t=sounds[idx],r=attempt?.wait;
+ if(page!=='sounds'||t?.fieldFocus!=='wait'||!r)return;
+ if(action==='waitWho'&&[0,1,2].includes(i)){
+  stop();
+  $$('[data-act="waitWho"]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));
+  $('#waitScene').innerHTML=waitScene(t,i);return
+ }
+ if(action==='waitPick'&&!r.done&&r.at<6&&[0,1,2].includes(i)){
+  if(i===r.order[r.at]){r.done=true;if(!r.miss.size)r.scores[Number(r.at>=3)]++}
+  else r.miss.add(i)
+ }else if(action==='waitNext'&&r.done){r.at++;r.done=false;r.miss.clear()}
+ else if(action==='waitReset'&&r.at===6)delete attempt.wait;
+ else return;
+ stop();
+ const el=$('#waitTask');el.innerHTML=waitTurn(t);
+ $('button:not(:disabled)',el)?.focus({preventScroll:true});el.scrollIntoView({block:'nearest'})
+}
+
+function mediaLesson(t){
+ const lesson=grammar.findIndex(g=>g.title==='残すか消すか、対象を言い直す');
+ const pair=t.examples.slice(8);
+ return `<h3>相手は同じ。資料を替える</h3>
+ ${examples(grammar[lesson].examples.slice(1))}
+ <p>録音は男性名詞 tasgīl。da と、動詞の末尾の -h または -u が対応します。写真は女性名詞 ṣūra。di と -ha が対応します。どちらの質問でも、残したり消したりするのは「私」です。</p>
+ <h3>同じ写真。相手を替える</h3>
+ ${examples(t.examples.slice(2,4))}
+ <p>law samaḥt は男性一人に、law samaḥti は女性一人に「すみませんが」。小さい ㇳ は母音を付けずに止める t、ティは ti です。後ろの aḫallī-ha は変わりません。</p>
+ <h3>写真を「消す」ときの ḥ と h</h3>
+ <div class="mediaPair">${pair.map((c,i)=>`<div><b>${i?'同化した読み':'形を確かめる読み'}</b>${lineWords(c,'exwords',true)}<div class="line middle">${sound(c)}${sound(c,true)}${inlineVoicePicker(c)}</div></div>`).join('')}</div>
+ <p>amsaḥ-ha は「私が消す」と「それを」の境目で ḥ と h が接します。上付きの ḥ が付く ㇵ は咽頭の摩擦だけ。次のハまで ḥ にそろうと、摩擦を長く保つ amsaḥḥa になります。間に母音を入れません。どちらの読みでも写真を指します。</p>
+ <div class="earTask"><h3>耳で調査票を埋める</h3>
+ <p>録音と写真が一つずつある場面です。質問を聞き、相手と資料を一つずつ選びます。各欄の初答を別々に採点します。</p>
+ <div id="mediaRound" aria-live="polite">${mediaTurn(t)}</div></div>
+ <details class="detail"><summary>転写と出典</summary>
+ <p>調査会話は学習用の作例です。文法課は接尾辞の形が見える amsaḥha、聞き取りでは同化を反映した amsaḥḥa を使います。二つの音声は Youssef の同化規則をこの語に応用した合成例で、自然発話での頻度は示しません。</p>
+ <ul><li>${ext('https://munin.uit.no/bitstream/handle/10037/5347/thesis.pdf?isAllowed=y&sequence=2#page=53','Youssef (2013), Place Assimilation in Arabic, §2.2.2.6, (24b)')}</li>
+ <li>${ext('https://www.lisaanmasry.org/grammar/pronouns.html','Lisaan Masry・指示詞と人称代名詞')} ／ ${ext('https://eu.lisaanmasry.org/online/download.php?id=pg1.1&send=y#page=32','動詞と目的語')}</li>
+ <li>${ext('https://d2fahduf2624mg.cloudfront.net/pre_purchase_docs/BK_INNO_001875/2020-06-24-04-27-33/bk_inno_001875.pdf#page=16','ArabicPod101・エジプト口語での呼びかけ（第3課）')}</li></ul></details>
+ <div class="line">${link('grammar/'+lesson,'録音と写真の語順練習','textbtn')}${link('sounds/12','録音の保存条件を復習','textbtn')}${link('sounds/14','相手に合わせて「待って」と頼む','textbtn')}</div>`
+}
+function mediaTurn(t){
+ const r=attempt.media??={order:mix(t.examples.filter(c=>c.item)),at:0,score:{listener:0,item:0},tried:{},ok:{}};
+ const c=r.order[r.at],n=r.order.length;
+ if(!c)return `<div class="result ok"><b>初答の正解数</b><p>相手　${r.score.listener} / ${n}　　資料　${r.score.item} / ${n}</p><p>${r.score.listener<r.score.item?'次は samaḥt の後に i があるかに集中しましょう。':r.score.item<n?'次は動詞の最後に a が聞こえるかに集中しましょう。':'同じ質問を自分の声で下の録音欄に吹き込んでみましょう。'}</p></div>${btn('mediaReset','順番を替えてもう一度','outline')}`;
+ const title=`<p><b>質問 ${r.at+1} / ${n}</b></p>`;
+ if(r.ok.listener&&r.ok.item)return title+`<div class="result ok"><b>正解　${c.listener}に・${c.item}について</b>${examples([c])}<p>${c.lat.split(',')[0]} は${c.listener}一人への呼びかけ。末尾の ${c.analysis} は${c.item}を指す接尾辞を含みます。${c.lat.includes('ḥḥ')?'ここでは ḥh が同化しています。':''}</p></div>${btn('mediaNext',r.at===n-1?'結果を見る':'次の質問')}`;
+ const hear=slow=>btn('play',ic(slow?'turtle':'speaker',18)+(slow?'ゆっくり':'質問を聞く'),'soft voice',`data-rate="${slow?0.68:1}" data-lat="${esc(c.lat)}"`);
+ return title+`<div class="line">${hear(false)}${hear(true)}</div>`+mediaAxes.map(([axis,label,opts])=>{
+  const hint=axis==='listener'?'最初の二語を聞き直しましょう。t で止まるか、ti まで続くか。':'最後の動詞を聞き直しましょう。写真なら a で終わります。';
+  return `<div class="mediaAxis" role="group" aria-label="${label}"><b>${label}</b><div class="line">${opts.map(x=>btn('mediaPick',(r.ok[axis]&&c[axis]===x?ic('check',16):'')+x,r.ok[axis]&&c[axis]===x?'primary':'outline',`data-id="${axis}" data-value="${x}" ${r.ok[axis]||r.tried[axis]===x?'disabled':''}`)).join('')}</div>${!r.ok[axis]&&r.tried[axis]?`<p class="error">${hint}</p>`:''}</div>`
+ }).join('')
+}
+function mediaAction(action,axis,value){
+ const t=sounds[idx],r=attempt?.media;
+ if(page!=='sounds'||t?.fieldFocus!=='media'||!r)return;
+ const c=r.order[r.at];
+ if(action==='mediaReset'&&!c)delete attempt.media;
+ else if(action==='mediaNext'&&c&&r.ok.listener&&r.ok.item){r.at++;r.tried={};r.ok={}}
+ else if(action==='mediaPick'&&c&&mediaAxes.some(([a,,opts])=>axis===a&&opts.includes(value))&&!r.ok[axis]){
+  if(c[axis]===value){r.ok[axis]=true;if(!r.tried[axis])r.score[axis]++}
+  r.tried[axis]=value
+ }else return;
+ stop();
+ const el=$('#mediaRound');el.innerHTML=mediaTurn(t);
+ $('.mediaAxis button:not(:disabled),[data-act="mediaNext"],[data-act="mediaReset"]',el)?.focus({preventScroll:true});
+ el.scrollIntoView({block:'nearest'})
+}
+
+function recordingLesson(t){
+ const ask=DATA.dialogues[4].turns[0].ask;
+ return `<h3>まず、こちらから尋ねる</h3>
+ ${examples([{ar:ask[0],lat:ask[1],wg:ask[2].split('|'),ja:ask[3]}])}
+ <p>自分の動作を尋ねる aḫallī-h「私がそれを残す」と amsaḥ-u「私がそれを消す」。協力者の返事では、男性一人に向けた命令形になります。</p>
+ <h3>同じ「それを」、違う語尾</h3>
+ <div class="hSounds">${t.examples.slice(0,3).map((c,i)=>`<div><b>${['長母音の後に -h','同じ語で h が脱落','子音の後に -u'][i]}</b>${lineWords(c,'exwords',true)}<div class="line middle">${sound(c)}${sound(c,true)}${inlineVoicePicker(c)}</div></div>`).join('')}</div>
+ <p>どれも最後の文字は同じです。男性名詞 tasgīl を受ける三人称男性単数の接尾代名詞です。ḫallī-h の h はゆっくり、または強調して言うときに現れやすく、落ちても最後の ī に強勢が残ります。ㇵ は息だけ。imsaḥ-u の ḥ は語根 m–s–ḥ の一部です。</p>
+ <p class="fine">音声はカイロ口語の合成例です。最初の二つは h の有無を指定して合成しました。低速ボタンは同じ音声を引き伸ばします。</p>
+ <div class="earTask"><h3>協力者の返事を聞く</h3><p>前半は動作、後半は発話全体の意味を選びます。後半の返事はそれぞれ別の設問です。</p><div id="frictionTrial" aria-live="polite">${frictionTurn(t)}</div></div>
+ <details class="detail"><summary>答えを復習する・条件を聞き返す</summary>
+ ${examples(t.examples.slice(3))}<p>目的と聞き手を分けて記録します。研究用の保存が認められたら、次のように聞ける人を尋ねます。削除の依頼なら保存手続きに進みません。</p>
+ ${examples([DATA.dialogues[4].turns[1].ask].map(([ar,lat,g,ja])=>({ar,lat,wg:g.split('|'),ja})))}</details>
+ <details class="detail"><summary>根拠と復習</summary><p>会話は調査用の作例です。資料によっては子音後の形を -uh とも記します。この課では -u で示します。</p>
+ <ul><li>${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/023.html','東京外国語大学・接尾代名詞 023')} ／ ${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/card/068.html','動詞と目的語 068')}</li>
+ <li>${ext('https://pure.mpg.de/rest/items/item_401166_4/component/file_401165/content#page=115','McCarthy, Formal Problems in Semitic Phonology and Morphology（規則16・語末の h と強勢）')}</li>
+ <li>${ext('https://eu.lisaanmasry.org/online/download.php?id=pg1.1&send=y#page=32','Lisaan Masry・目的語の接尾辞')}</li></ul>
+ ${link('sounds/11','h・ḥ・ḫ を聞き分ける','textbtn')}</details>`
+}
+function frictionTurn(t){
+ const r=attempt.friction??={order:[...mix([0,1,2]),...mix([3,4,5])],at:0,miss:new Set(),score:0,done:false};
+ const c=t.examples[r.order[r.at]],field=t.fieldFocus==='recording';
+ if(!c)return `<p>最初の答えで ${r.score} / 6 問正解。${field?'次は下の復習欄で保存の条件を確認しましょう。':'次は下の会話で同じ音を探しましょう。'}</p>${btn('frRestart','順番を替えてもう一度','outline')}`;
+ const title=field?`<p><b>${r.at+1} / 6　${r.at<3?"何をしてほしい？":"調査者としてどう受け取る？"}</b></p>`:`<p><b>${r.at+1} / 6　${c.cue}</b>はどの音ですか？</p>`;
+ if(r.done)return title+`<div class="result ok"><b>正解　${c.target}</b>${examples([c])}<p>${c.note||Kana.legend[c.target]}</p></div>${btn('frNext',r.at===5?'結果を見る':'次の音')}`;
+ const hear=(slow)=>btn('play',ic(slow?'turtle':'speaker',17)+(slow?'ゆっくり':'問題音を聞く'),'soft voice',`data-lat="${esc(c.lat)}" data-rate="${slow?0.68:1}" aria-label="${slow?'問題音をゆっくり再生':'問題音を聞く'}"`);
+ const choices=field?(r.at<3?['残して','消して']:['研究用に限る','聞き手は私だけ','削除を希望']):['h','ḥ','ḫ'];
+ const pick=choices.map(x=>btn('frPick',x,'outline',`data-id="${x}" ${r.miss.has(x)?'disabled':''}`)).join('');
+ return title+`<div class="line">${hear(false)}${hear(true)}</div><div class="line ${field?'recordPicks':'frPicks'}">${pick}</div>${r.miss.size?`<p class="error">もう一度。${c.hint||t.examples.find(e=>e.target===c.target).ja+'音です。'}</p>`:''}`
+}
+function frictionAction(action,x){
+ const r=attempt?.friction,t=sounds[idx];
+ if(!r||page!=='sounds'||!['friction','recording'].includes(t?.fieldFocus))return;
+ stop();
+ if(action==='frRestart')delete attempt.friction;
+ else if(action==='frNext'&&r.done){r.at++;r.done=false;r.miss.clear()}
+ else if(action==='frPick'&&!r.done&&r.at<6){
+  if(t.examples[r.order[r.at]].target===x){r.done=true;if(!r.miss.size)r.score++}
+  else r.miss.add(x)
+ }
+ const el=$('#frictionTrial');
+ el.innerHTML=frictionTurn(t);
+ $('button:not(:disabled)',el)?.focus({preventScroll:true});
+ el.scrollIntoView({block:'nearest'})
+}
+
+function recipientItem(c){
+ const target=wordParts(c)[c.word];
+ const row=lineWords(c,'exwords',true).replace('>'+target.lat+'</bdi>','>'+target.lat.slice(0,-c.ending.length+1)+'<strong class="heardEnd">'+c.ending.slice(1)+'</strong></bdi>');
+ return `<div class="suffixItem"><div><b>${c.to}</b><span>${c.ending}</span></div><div class="grow">${row}</div><div class="line">${sound(c)}${sound(c,true)}${inlineVoicePicker(c)}</div></div>`
+}
+function recipientLesson(t){
+ const a=t.examples;
+ return `<div class="suffixLab">
+ <h3>名札　<span>誰の名前？</span></h3><p>${a[0].ja}</p>
+ ${a.slice(0,2).map(recipientItem).join('')}
+ <h3>封筒　<span>誰に送る？</span></h3><p>${a[2].ja}</p>
+ ${a.slice(2).map(recipientItem).join('')}
+ <p class="fine">色の付いた語尾を比べてください。各語を押すと一語ずつ確認できます。合成音声では母音の違いが聞き取りにくいことがあります。</p>
+ <div class="earTask"><h3>相手を替えて言う</h3><p>上の例を見ずに一度言ってから、語尾を選びましょう。</p>
+ <div id="endingTrial" aria-live="polite">${recipientTurn(t)}</div></div>
+ <details class="detail"><summary>大学教材の音声で a と i を比べる</summary>
+ <p>オレゴン大学の挨拶の会話です。冒頭の「元気？」の最後に注目。k の直前に聞こえる母音を、名札の ismak と ismik に移して言ってみましょう。コピーの依頼文は本教材の作例です。</p>
+ <div class="line">${link('listen/1',ic('phones',16)+'ユースフへの挨拶','outline')}${link('listen/2',ic('phones',16)+'アミーラへの挨拶','outline')}</div>
+ </details>
+ <details class="detail"><summary>文法と語彙の参照先</summary><ul>
+ <li>${ext('https://opentext.uoregon.edu/introarabic/back-matter/useful-vocabulary/','オレゴン大学・Useful Vocabulary（名前の所有者）')}</li>
+ <li>${ext('https://coelang.tufs.ac.jp/modules/ar-eg/gmod/contents/explanation/069.html','東京外国語大学・接尾代名詞間接目的語（語順）')}</li>
+ <li>${ext('https://www.lisaanmasry.org/online/verb.php?id=8483&ui=en','Lisaan Masry・「送る」の活用')}　${ext('https://www.lisaanmasry.org/grammar/verbs.html','動詞に付く人称形')}</li>
+ </ul></details>
+ </div>`
+}
+function recipientTurn(t){
+ const a=t.examples;
+ const round=attempt.recipient??={ids:mix(a.map((_,i)=>i)),pos:0,miss:new Set(),score:0,solved:false};
+ if(round.pos===round.ids.length)return `<p>5問のうち、最初の答えで ${round.score} 問正解。</p>${btn('endReset','順番を替えてもう一度','outline')}`;
+ const c=a[round.ids[round.pos]];
+ const targets=a.filter(v=>v.word===c.word);
+ const prompt=`<p><b>${round.pos+1} / ${a.length}　${c.to}に</b><br>${c.ja}</p>`;
+ if(round.solved)return prompt+`<div class="result ok"><b>正解　${c.ending}</b>${recipientItem(c)}</div>${btn('endNext',round.pos===a.length-1?'結果を見る':'次の場面')}`;
+ const wrong=round.miss.size>0;
+ const cue=c.to==='複数の人'?'最後は u まで発音します。':c.to==='男性一人'?'最後の k の前は a です。':'最後の k の前は i です。';
+ return prompt+`<div class="line">${targets.map(v=>btn('endPick',v.ending,'outline',`data-ending="${v.ending}" ${round.miss.has(v.ending)?'disabled':''}`)).join('')}</div>${wrong?'<p class="error">'+cue+' もう一度。</p>':''}`
+}
+function handleRecipient(action,ending){
+ const round=attempt.recipient,t=sounds[idx];
+ if(!round||!t?.fieldFocus)return;
+ stop();
+ if(action==='endReset')delete attempt.recipient;
+ if(action==='endNext'&&round.solved){round.pos++;round.solved=false;round.miss.clear()}
+ if(action==='endPick'&&!round.solved){
+  if(t.examples[round.ids[round.pos]].ending===ending){
+   round.solved=true;
+   if(!round.miss.size)round.score++;
+  }else round.miss.add(ending)
+ }
+ const area=$('#endingTrial');
+ area.innerHTML=recipientTurn(t);applyKana();
+ $('button:not(:disabled)',area)?.focus({preventScroll:true});
+ area.scrollIntoView({block:'nearest'})
+}
+
